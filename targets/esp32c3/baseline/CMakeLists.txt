@@ -12,6 +12,12 @@ set(C3_PROBE_SSID "C3-Prime-Rate-Probe" CACHE STRING "SSID of the board's privat
 set(C3_AP_PSK "" CACHE STRING "WPA2 PSK of the controlled AP; empty means the AP is open")
 set(C3_PROBE_PSK "" CACHE STRING "Fixed WPA2 PSK for the board SoftAP; empty means random per boot")
 option(C3_COVERAGE "Record every reconstructed function the diagnostic enters, with its caller" OFF)
+set(C3_NET80211 "retail" CACHE STRING
+    "libnet80211 implementation: pinned retail, complete reconstructed C, or Rust with explicit C bridge")
+set_property(CACHE C3_NET80211 PROPERTY STRINGS retail c rust)
+if(NOT C3_NET80211 MATCHES "^(retail|c|rust)$")
+    message(FATAL_ERROR "C3_NET80211 must be retail, c or rust")
+endif()
 set(C3_COVERAGE_ARCHIVES "libnet80211.a" CACHE STRING
     "Archives whose reconstructed sources C3_COVERAGE instruments (\"all\" for every archive)")
 # ON links only the replacements something calls (Wi-Fi image 897 KB, 127 KiB heap);
@@ -104,6 +110,8 @@ if(C3_GETTER_PILOT)
 endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_diagnostic)
+set(C3_REPO_DIR "${CMAKE_CURRENT_LIST_DIR}/../../..")
+include("${CMAKE_CURRENT_LIST_DIR}/../../../tools/net80211.cmake")
 # Hybrid bisection builds: symbols kept retail members import from C. Neither
 # target_link_options on the .elf nor the LINK_OPTIONS build property reaches this ESP-IDF's
 # link line; "-u" link items do (as components/cxx uses them), and resolve each symbol from
@@ -147,7 +155,6 @@ option(C3_DATA_MEMBERS "Define retail data members in C and drop the graded memb
 # which then collides with the C definition; data_verify.py grades the result either way.
 option(C3_BTDM_REGIONS "Place the IRAM controller's C data in ESP-IDF's _bt_controller_* regions" ON)
 option(C3_DATA_DROP_PENDING "Also drop data members whose rows are not yet graded" OFF)
-set(C3_REPO_DIR "${CMAKE_CURRENT_LIST_DIR}/../../..")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${C3_REPO_DIR}/tools/data-members.txt")
 function(c3_data_members archive edits_var)
     if(NOT C3_DATA_MEMBERS OR NOT C3_RATE_HELPERS)

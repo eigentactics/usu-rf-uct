@@ -29,16 +29,25 @@ class ThumbSurvivors(unittest.TestCase):
     def test_review_rule_is_determined_by_the_measured_effect(self):
         cases = (
             ({"value_equal": True}, "R-SAMEVAL"),
+            ({"value_equal": True, "range_bound": True}, "R-RANGE"),
             ({"dead_registers": {"r3"}}, "R-DEADREG"),
             ({"dead_flags": {"N", "Z"}}, "R-FLAGS"),
             ({"modulus": True}, "R-MOD"),
-            ({"range_equal": True}, "R-RANGE"),
         )
         for measured, expected in cases:
             with self.subTest(measured=measured):
                 self.assertEqual(measured_effect_rule(**measured), expected)
         with self.assertRaises(ValueError):
             measured_effect_rule()
+        with self.assertRaises(ValueError):
+            measured_effect_rule(range_bound=True)
+
+    def test_discarded_widening_is_modulus_not_same_value(self):
+        self.assertEqual(measured_effect_rule(modulus=True), "R-MOD")
+
+    def test_narrowing_load_equality_records_its_range_assumption(self):
+        self.assertEqual(measured_effect_rule(value_equal=True), "R-SAMEVAL")
+        self.assertEqual(measured_effect_rule(value_equal=True, range_bound=True), "R-RANGE")
 
     def test_flag_written_before_conditional_branch(self):
         original = instruction(0, "mov", "r0", "r1")

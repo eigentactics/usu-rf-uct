@@ -36,9 +36,16 @@ under ignored `local/`; reduced privacy-safe receipts are in `ledger/receipts/es
 Each port is compiled under its own `port_name` cfg, so the reduced receipt keeps the per-function
 object hash as its stable identity. Adding an unrelated cfg-gated port does not churn older
 receipts; their source hash continues to name the exact whole-crate snapshot used for that grade.
-Tier 2 rebuilds every published port from the current `lib.rs` with the pinned toolchain and
-requires its object hash to match the receipt, so retained grade provenance cannot hide a changed
-port body.
+Tier 2 assembles the selectable `libnet80211_rust.a` from a separate rebuild of every published
+port and requires each object hash to match its receipt. The exact bytes checked here are therefore
+also the bytes shipped in firmware; retained grade provenance cannot hide a changed port body and
+whole-crate inlining cannot silently change the graded implementation.
+
+Set `C3_NET80211=rust` for the complete archive boundary. It prints and records `349 of 1,222
+bodies in Rust; 873 bridged from C`, compiles the bridge from an explicit generated list, and never
+falls back to retail libnet80211. The final-map audit distinguishes receipt-bound Rust objects,
+declared bridge bodies and the five named ESP-IDF strong platform overrides, and rejects panic
+machinery in the shipped Rust archive.
 
 For cumulative firmware builds, pass the port names as `C3_RUST_HELPERS` beside the existing
 `C3_RATE_HELPERS` selection. A Rust port may be a registry body or a helper pulled in beside one;

@@ -376,6 +376,8 @@ def main():
     parser.add_argument("function", choices=FUNCTIONS)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--expect-object-sha256",
+                        help="fail unless the rebuilt object's bytes match this receipt hash")
     parser.add_argument("--trace", action="store_true",
                         help="call the firmware probe at entry (not for oracle grading)")
     args = parser.parse_args()
@@ -397,6 +399,12 @@ def main():
     ]
     subprocess.run(command, cwd=HERE, check=True)
     rustc = subprocess.check_output(["rustc", "-vV"], cwd=HERE, text=True)
+    object_sha256 = sha256(args.output)
+    if args.expect_object_sha256 and object_sha256 != args.expect_object_sha256:
+        raise SystemExit(
+            f"{args.function}: rebuilt object {object_sha256} does not match receipt "
+            f"{args.expect_object_sha256}"
+        )
     manifest = {
         "schema": "usu-c3-rust-object/1",
         "function": args.function,
@@ -404,7 +412,7 @@ def main():
         "target": "riscv32imc-unknown-none-elf",
         "rustc_vV": rustc,
         "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in INPUTS},
-        "object": {"sha256": sha256(args.output), "bytes": args.output.stat().st_size},
+        "object": {"sha256": object_sha256, "bytes": args.output.stat().st_size},
     }
     args.manifest.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"{args.output}: {manifest['object']['bytes']} bytes {manifest['object']['sha256']}")
