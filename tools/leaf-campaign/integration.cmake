@@ -102,6 +102,26 @@ set(C3_RUST_FUNCTIONS
     ieee80211_mt_key_set_mask
     chm_get_band_from_chan
     chm_mhz2num
+    chm_acquire_lock
+    chm_cancel_op
+    chm_check_channel_is_valid
+    ieee80211_regdomain_chan_in_range
+    ieee80211_regdomain_check_channel
+    ieee80211_regdomain_check_ap_channel
+    scan_check_hidden
+    scan_get_apnum
+    check_bss_queue
+    ieee80211_setup_phy_mode
+    ieee80211_setup_rates
+    ieee80211_set_max_rate
+    ieee80211_setup_basic_htrates
+    ieee80211_setup_htrates
+    ieee80211_phy_type_get
+    ieee80211_setup_ratetable
+    chm_end_op
+    chm_get_chan_info
+    chm_get_channel_index
+    chm_get_snd_chan_mode
     ieee80211_sta_is_connected
     wifi_ant_to_ant_type
     wifi_init_key
@@ -436,6 +456,12 @@ foreach(symbol IN LISTS C3_RATE_HELPERS)
         string(APPEND trace_symbols "TRACE_SYMBOL(${symbol})\n")
     endif()
 endforeach()
+if("scan_check_hidden" IN_LIST C3_RUST_HELPERS)
+    target_sources(${main_lib} PRIVATE "${C3_SUPPORT_DIR}/scan_check_hidden_diag.c")
+endif()
+if("check_bss_queue" IN_LIST C3_RUST_HELPERS)
+    target_sources(${main_lib} PRIVATE "${C3_SUPPORT_DIR}/check_bss_queue_diag.c")
+endif()
 
 # Static helpers belonging to retired wl_chm.o global functions.
 if("chm_init" IN_LIST C3_RATE_HELPERS)

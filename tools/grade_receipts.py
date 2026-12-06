@@ -11,6 +11,8 @@ mutation-sweep counts, outcome, evidence strength and date; nothing else. This c
     and no receipt is orphaned;
   * S3: the receipt's source_sha256 is the ledger's and the published file's bytes, and its
     closure hash is the ledger's and the published closure's (oracle/xtensa/oracle/bundle.py);
+  * C3 Rust: the cfg-specific object hash is the stable per-body source identity; source_sha256
+    records the whole-crate source graded at that object's last material change;
   * C3: the receipt's published_sha256 is the published source's bytes; a receipt without a raw
     grading receipt behind it says so (historical: true, receipt_unavailable) and has no grade fields;
   * receipts carry only the allowed fields (no retail bytes, disassembly, cases or survivor sites).
@@ -297,7 +299,11 @@ def check(closure=True):
             if ledger_src != src["path"]:
                 problems.append(f"{name}: source path {src['path']} != ledger {ledger_src}")
             if target != "esp32c3":
-                if not (src.get("sha256") == row.get("source_sha256") == sha(published)):
+                if target == "esp32c3-rust":
+                    if (src.get("sha256") != row.get("source_sha256") or
+                            not HEX64.match(src.get("sha256") or "")):
+                        problems.append(f"{name}: source_sha256 does not bind the graded crate snapshot")
+                elif not (src.get("sha256") == row.get("source_sha256") == sha(published)):
                     problems.append(f"{name}: source_sha256 does not bind the published bytes")
                 if closure and row.get("source_closure_sha256") and not (
                         src.get("closure_sha256") == row["source_closure_sha256"] == bundle.closure_sha256(published)):

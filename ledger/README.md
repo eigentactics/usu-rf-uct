@@ -39,7 +39,7 @@ Strength labels are reported as they are; nothing in this tree promotes a label 
 a new grade. To re-grade, regenerate the case pools (`oracle/regenerate-cases.py`) and run
 the regression (`tools/regress.py`) or the S3 `oracle/xtensa` verifier.
 
-## S3 source hashes
+## S3 and C3 Rust source hashes
 
 `source_sha256` is the SHA-256 of the exact source bytes graded and `source_closure_sha256` the hash
 of the source with its quoted-include closure (`oracle/xtensa/oracle/bundle.py`). Those files are
@@ -49,6 +49,11 @@ hashes against the files in this tree. The closure hash names each file by its p
 the closure's directory; for the one closure that spans directories (`coex_schm_status_change`),
 `bundle.py` names the files in the layout the grade was recorded in (`GRADED_LAYOUT`), and the
 root-level `baseline` link keeps that source's include resolving. No hash was edited.
+
+For the C3 Rust pilot, `rustc` compiles `lib.rs` separately for each `port_name`. The receipt's
+`build.object_sha256` is therefore the stable per-function source identity. `source_sha256` records
+the exact whole-crate snapshot graded when that object last changed; an unrelated cfg-gated port
+can change the current `lib.rs` hash without changing or republishing older function objects.
 
 ## Grading receipts (`receipts/`, schema `usu-grade-receipt/1`)
 
