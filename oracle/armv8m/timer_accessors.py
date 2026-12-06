@@ -272,6 +272,17 @@ def wake_reset_cases():
         (1, 0x4000, (0,), 15, 1),
         (0xffffffff, 0xffffffff, (0, 0x01000000, 0x0f000000), 0, 0),
         (0, 0x12345678, (0xfe010203,), 0xc4, 1),
+        # Exercise every bit discarded by the four-bit shift-field mask.
+        (1, 1, (0, 0x02000000), 0x10, 0),
+        (1, 1, (0, 0x02000000), 0x20, 0),
+        (1, 1, (0, 0x02000000), 0x40, 0),
+        (1, 1, (0, 0x02000000), 0x80, 0),
+        # Keep the retail RAC-state mask at the loop boundary while exposing
+        # added, removed, or unmasked state bits in a one-bit mutant.
+        (0, 0, (0x01f00000, 0x02000000), 0, 0),
+        (0, 0, (0x05000000, 0x02000000), 0, 0),
+        (0, 0, (0x09000000, 0x02000000), 0, 0),
+        (0, 0, (0x01000001, 0x02000000), 0, 0),
     )
     for row, fill in itertools.product(rows, FILLS):
         threshold, flags, status, shift, context = row
