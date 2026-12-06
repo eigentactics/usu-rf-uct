@@ -24,6 +24,11 @@ with no debugger or DMA writes.
 Review the affected cases again for a Non-secure image or with the
 divide-by-zero trap enabled. [Armv8-M Architecture Reference Manual](https://developer.arm.com/documentation/ddi0553/latest).
 
+RX proofs that use the FIFO-size domain are scoped to the linked built-in
+512-byte FIFO (`sl_rail_builtin_rx_fifo_bytes = 0x200`). A build with a
+different configured FIFO size, or one that calls the runtime RX-FIFO setter,
+requires a fresh review of those bodies.
+
 The reviewers checked the startup code, interrupt vectors, writes to the
 System Control Space and security state transfers in the linked images.
 The SDK's `SystemInit` writes `SAU_CTRL.ALLNS` with the SAU disabled. This
@@ -43,7 +48,7 @@ at its reset value. [Pinned EFR32MG21 startup source](https://github.com/Silicon
 | R-DEADREG | The extra destination is dead on every path, with any callee-saved value restored. Follow it through pass-through callees and inspect same-object callers after each `bl`. Interprocedural register allocation can leave `r2`, `r3` or `r12` live across the return. |
 | R-SAMEVAL | The old and new operands or stored values agree on every incoming path. Prove any required register equalities and check side effects. |
 | R-RANGE | The differing operation agrees for all reachable operands. Establish the range from load width, structural bounds, or every relevant direct and indirect caller. |
-| R-MOD | The changed intermediate value gives the same result at each use after the actual arithmetic modulus or truncation. |
+| R-MOD | The changed intermediate value gives the same result at each use after the actual arithmetic modulus or truncation. A sign/zero-extension substitution qualifies only when every consumer truncates to the same or narrower width and the differing wider value is dead before return. |
 | R-TBB | The redirected table branch reaches the same observable path. Any extra instructions may change only dead state, and their execution must be architecturally valid. |
 | R-DIV0 | The extra unsigned divide has a zero numerator. The result is zero for a nonzero divisor, and a possible zero divisor requires `DIV_0_TRP = 0`. |
 | R-SCRATCH | A different stack output is correctly sized and aligned, remains disjoint from outgoing arguments and saved state, and is never read back by the caller. Check the linked callee's access contract. |

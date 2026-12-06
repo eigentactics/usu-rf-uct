@@ -1103,42 +1103,42 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/chip_v7_set_chan.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/chip_v7_set_chan.json",
+   "evidence_strength": "strong",
    "member": "phy_rfpll.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "outside-domain",
      "offset": "0x74",
      "replacement": "70a620"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x9e",
      "replacement": "30a330"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0xc6",
      "replacement": "bd07"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x6",
      "replacement": "202084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x12",
      "replacement": "303084"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 285/290 caught; 5 survivor(s) classified (4 equivalent, 1 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 285/290 caught; 5 survivor(s) classified (4 equivalent, 1 outside-domain), review approved.",
    "offset": 40,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan",
@@ -1146,10 +1146,8 @@
    "source_closure_sha256": "0aa500bab5a16c87990a34a2e34d69399fc6e9714b088e28dcdecd53a88c7001",
    "source_kind": "claude-writer",
    "source_sha256": "800b3cca7c56a34287d120933b9ef5c319d21f1bf7bbbde51ee094c056b2dfee",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "chip_v7_set_chan_ana": {
    "archive": "libphy.a",
@@ -1195,18 +1193,18 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/chip_v7_set_chan_misc.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/chip_v7_set_chan_misc.json",
+   "evidence_strength": "strong",
    "member": "phy_rfpll.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x2b",
      "replacement": "30a330"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 228/229 caught; 1 survivor(s) classified (1 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 228/229 caught; 1 survivor(s) classified (1 equivalent), review approved.",
    "offset": 24,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan_misc",
@@ -1214,10 +1212,8 @@
    "source_closure_sha256": "1b1220a88473c9617d29bb28c3ea4eb85dcf0274d27fc6023a5bbc52248b7899",
    "source_kind": "claude-writer",
    "source_sha256": "2e91c1bb2d4fe145079164fefb4b3e38f4764923e409a20e344799b31d51435c",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "chip_v7_set_chan_offset": {
    "archive": "libphy.a",
@@ -1230,30 +1226,30 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/chip_v7_set_chan_offset.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/chip_v7_set_chan_offset.json",
+   "evidence_strength": "strong",
    "member": "phy_rfpll.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x3",
      "replacement": "903223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1c",
      "replacement": "908823"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x68",
      "replacement": "bd05"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 154/157 caught; 3 survivor(s) classified (3 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 154/157 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan_offset",
@@ -1261,10 +1257,8 @@
    "source_closure_sha256": "ab1c7f43c94891210112a40d142c4239a71242d8dc80fa04800161f463a95258",
    "source_kind": "claude-writer",
    "source_sha256": "9a612129764fef75859db1538555f2a83c4c9189af159818c3a0331abb76693f",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "coex_bt_release": {
    "archive": "libcoexist.a",
@@ -5905,30 +5899,30 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/meas_tone_pwr_db.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/meas_tone_pwr_db.json",
+   "evidence_strength": "strong",
    "member": "phy_pwdet.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "902223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "802233"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "702223"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 47/50 caught; 3 survivor(s) classified (3 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 47/50 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 12,
    "provisional_questions": [],
    "section": ".text.meas_tone_pwr_db",
@@ -5936,10 +5930,8 @@
    "source_closure_sha256": "8c723e116c823ba69ae1faf59af3fecff1d2dc29b32d3c402033cc5fa1ca2b79",
    "source_kind": "claude-writer",
    "source_sha256": "10113dacb8b69a1fe50285ae28c459df9c69ce6d5a57425af7a341d56653265e",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "noise_check_loop": {
    "archive": "libphy.a",
@@ -8203,18 +8195,18 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/phy_get_mac_addr.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/phy_get_mac_addr.json",
+   "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x32",
      "replacement": "821100"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 58/59 caught; 1 survivor(s) classified (1 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 58/59 caught; 1 survivor(s) classified (1 equivalent), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.phy_get_mac_addr",
@@ -8222,10 +8214,8 @@
    "source_closure_sha256": "6bf0bd68a961d6899cba4f3cddf1f68175a6886bab63f74dbf01e906cc6852fd",
    "source_kind": "claude-writer",
    "source_sha256": "b062b968c038b98e95b4a6845353729f42b8ba04d92fbf9d4c438eaa0178a9d0",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "phy_get_most_tpw": {
    "archive": "libphy.a",
@@ -8708,6 +8698,32 @@
    "source_closure_sha256": "1044e95460cad4e00fab8f59d331ab2960a1f63977146854a0ca629c628a4f63",
    "source_kind": "coordinator-smoke",
    "source_sha256": "2455c5ce1cbfc13ca5661c69ebc9a38c5edf1f8b3b33660f44194e1694328b4e",
+   "strength_blockers": [],
+   "survivor_approval": "none"
+  },
+  "phy_i2c_bbtop_wakeup": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "4/4",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/promo2/phy_i2c_bbtop_wakeup.json",
+   "evidence_strength": "strong",
+   "member": "phy_i2c.o",
+   "mutation_survivors": [],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 75/75 caught; 0 survivor(s) classified (none), review none.",
+   "offset": 1020,
+   "provisional_questions": [],
+   "section": ".iram1",
+   "source": "oracle/xtensa/oracle/candidates/phy/phy_i2c_bbtop_wakeup.c",
+   "source_closure_sha256": "f786523a2a70363b8f799926d90bbad773fc31f7606f0d3ad8c090de4e885c30",
+   "source_kind": "claude-writer",
+   "source_sha256": "cfe9a5677e9d8c6772060340c3f9088ff39a0640b6a9011edb9e0855a3b722c7",
    "strength_blockers": [],
    "survivor_approval": "none"
   },
@@ -10236,6 +10252,63 @@
    "strength_blockers": [],
    "survivor_approval": "none"
   },
+  "phy_tx_gain_print": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "12/12",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/promo2/phy_tx_gain_print.json",
+   "evidence_strength": "strong",
+   "member": "phy_debug.o",
+   "mutation_survivors": [
+    {
+     "approval": "claude-integrator",
+     "class": "equivalent",
+     "offset": "0x16",
+     "replacement": "703620"
+    },
+    {
+     "approval": "claude-integrator",
+     "class": "equivalent",
+     "offset": "0x24",
+     "replacement": "202064"
+    },
+    {
+     "approval": "claude-integrator",
+     "class": "equivalent",
+     "offset": "0x24",
+     "replacement": "202084"
+    },
+    {
+     "approval": "claude-integrator",
+     "class": "equivalent",
+     "offset": "0x70",
+     "replacement": "202064"
+    },
+    {
+     "approval": "claude-integrator",
+     "class": "equivalent",
+     "offset": "0x70",
+     "replacement": "202084"
+    }
+   ],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 1626/1631 caught; 5 survivor(s) classified (5 equivalent), review approved.",
+   "offset": 100,
+   "provisional_questions": [],
+   "section": ".text.phy_tx_gain_print",
+   "source": "oracle/xtensa/oracle/candidates/phy/phy_tx_gain_print.c",
+   "source_closure_sha256": "2249515dec7b61f4a4e1552c65a794f5a495d9f647980c80befc378e588c462e",
+   "source_kind": "claude-writer",
+   "source_sha256": "46c60a8ec9734133905f28748a2fdb8a423c354114a1218f6dd3f74e535c841c",
+   "strength_blockers": [],
+   "survivor_approval": "approved"
+  },
   "phy_txpwr_backoff": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
@@ -11060,402 +11133,402 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/pwr_limit_force.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/pwr_limit_force.json",
+   "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x26",
      "replacement": "76991c"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:01"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:02"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:04"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:08"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:10"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:20"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:40"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1c:80"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:00"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:03"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:05"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:09"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:11"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:21"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:41"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1d:81"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:01"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:02"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:04"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:08"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:10"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:20"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:40"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1e:80"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:00"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:03"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:05"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:09"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:11"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:21"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:41"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x1f:81"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:01"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:02"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:04"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:08"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:10"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:20"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:40"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x20:80"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:00"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:03"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:05"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:09"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:11"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:21"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:41"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x21:81"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:01"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:02"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:04"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:08"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:10"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:20"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:40"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x22:80"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:00"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:03"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:05"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:09"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:11"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:21"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:41"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5",
      "replacement": "rodata+0x23:81"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 367/432 caught; 65 survivor(s) classified (65 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 367/432 caught; 65 survivor(s) classified (65 equivalent), review approved.",
    "offset": 20,
    "provisional_questions": [],
    "section": ".text.pwr_limit_force",
@@ -11463,10 +11536,8 @@
    "source_closure_sha256": "86f959030b299709b2e84d3c5092aac3684a3dccef16a59951ae5594ee357c4a",
    "source_kind": "claude-writer",
    "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_bb_reg_init": {
    "archive": "libphy.a",
@@ -11584,6 +11655,47 @@
    "source_sha256": "4945e2baf69f6b15b23d1bd11e6076ea33b93808aff8b10d2f7e8757e24d06f9",
    "strength_blockers": [],
    "survivor_approval": "none"
+  },
+  "ram_bt_track_pll_cap": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "6/6",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/promo2/ram_bt_track_pll_cap.json",
+   "evidence_strength": "survivors-pending",
+   "member": "phy_track.o",
+   "mutation_survivors": [
+    {
+     "approval": "pending",
+     "class": "equivalent",
+     "offset": "0x17",
+     "replacement": "5d0a"
+    },
+    {
+     "approval": "pending",
+     "class": "equivalent",
+     "offset": "0x46",
+     "replacement": "bd04"
+    }
+   ],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 158/160 caught; 2 survivor(s) classified (2 equivalent), review pending.",
+   "offset": 16,
+   "provisional_questions": [],
+   "section": ".text.ram_bt_track_pll_cap",
+   "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_track_pll_cap.c",
+   "source_closure_sha256": "70bd8131519b6f925e787f8e56c3bf1c4cf9c501a3def3ce666c9bdcc53db892",
+   "source_kind": "claude-writer",
+   "source_sha256": "59eaf397f317e4efb68e149dca178672421eaa57f35b576a82eaf786db23c0de",
+   "strength_blockers": [
+    "survivor-review-pending"
+   ],
+   "survivor_approval": "pending"
   },
   "ram_bt_track_tx_power": {
    "archive": "libphy.a",
@@ -11768,18 +11880,18 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/ram_chip_i2c_readReg.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/ram_chip_i2c_readReg.json",
+   "evidence_strength": "strong",
    "member": "phy_i2c.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x4c",
      "replacement": "bd05"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 87/88 caught; 1 survivor(s) classified (1 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 87/88 caught; 1 survivor(s) classified (1 equivalent), review approved.",
    "offset": 796,
    "provisional_questions": [],
    "section": ".iram1",
@@ -11787,10 +11899,8 @@
    "source_closure_sha256": "48a5300d65d4f6ea44f926057d330a7a09e9a51ae9d42f8cc4f7ed2a15603277",
    "source_kind": "claude-writer",
    "source_sha256": "c999eafe9b2bf85482aa9652553c82dd6901070fcf155c51e47a2b4246810cc6",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_chip_i2c_writeReg": {
    "archive": "libphy.a",
@@ -11803,54 +11913,54 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/ram_chip_i2c_writeReg.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/ram_chip_i2c_writeReg.json",
+   "evidence_strength": "strong",
    "member": "phy_i2c.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x3b",
      "replacement": "804430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x3e",
      "replacement": "606430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x41",
      "replacement": "505630"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5c",
      "replacement": "bd03"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x14",
      "replacement": "505084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x30",
      "replacement": "00380058"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x30",
      "replacement": "00380098"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 188/195 caught; 7 survivor(s) classified (7 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 188/195 caught; 7 survivor(s) classified (7 equivalent), review approved.",
    "offset": 908,
    "provisional_questions": [],
    "section": ".iram1",
@@ -11858,10 +11968,8 @@
    "source_closure_sha256": "74743e40b1ffb43202d31ac6be8df1d8f95b8fefc64af2754599e30f8af7bd9f",
    "source_kind": "claude-writer",
    "source_sha256": "e4988f3bddb9e744747ce2927a337a5779ee5b87f80364bef53dcd7c2f6fe449",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_disable_wifi_agc": {
    "archive": "libphy.a",
@@ -23862,6 +23970,59 @@
     }
    ]
   },
+  "ram_tx_pwctrl_background": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "4/4",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/promo2/ram_tx_pwctrl_background.json",
+   "evidence_strength": "survivors-pending",
+   "member": "phy_track.o",
+   "mutation_survivors": [
+    {
+     "approval": "pending",
+     "class": "equivalent",
+     "offset": "0x1d",
+     "replacement": "7d0a"
+    },
+    {
+     "approval": "pending",
+     "class": "equivalent",
+     "offset": "0x48",
+     "replacement": "bd06"
+    },
+    {
+     "approval": "pending",
+     "class": "outside-domain",
+     "offset": "0x6",
+     "replacement": "202084"
+    },
+    {
+     "approval": "pending",
+     "class": "outside-domain",
+     "offset": "0xb",
+     "replacement": "303084"
+    }
+   ],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review pending.",
+   "offset": 16,
+   "provisional_questions": [],
+   "section": ".text.ram_tx_pwctrl_background",
+   "source": "oracle/xtensa/oracle/candidates/phy/ram_tx_pwctrl_background.c",
+   "source_closure_sha256": "397e4c2d063bfc4636eb3eca04c31c1dfb58f1a7ad73cc2e1f9b06b667100137",
+   "source_kind": "claude-writer",
+   "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
+   "strength_blockers": [
+    "survivor-review-pending"
+   ],
+   "survivor_approval": "pending"
+  },
   "ram_wifi_get_tx_gain": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
@@ -24107,90 +24268,90 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/ram_wifi_tx_dig_gain_reg.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/ram_wifi_tx_dig_gain_reg.json",
+   "evidence_strength": "strong",
    "member": "phy_reg.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0xf",
      "replacement": "b0a930"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x15",
      "replacement": "a09830"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "908830"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x35",
      "replacement": "b0a930"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x3b",
      "replacement": "a09830"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x44",
      "replacement": "908830"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5e",
      "replacement": "b0a930"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x61",
      "replacement": "a09830"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x6a",
      "replacement": "908830"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x7b",
      "replacement": "108823"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x81",
      "replacement": "209930"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x8d",
      "replacement": "202930"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x93",
      "replacement": "808230"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 247/260 caught; 13 survivor(s) classified (13 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 247/260 caught; 13 survivor(s) classified (13 equivalent), review approved.",
    "offset": 1396,
    "provisional_questions": [],
    "section": ".iram1",
@@ -24198,10 +24359,8 @@
    "source_closure_sha256": "69d9b92524037522abc71309787c8960879e8bd1785ab50babb8104c82c92d4b",
    "source_kind": "claude-writer",
    "source_sha256": "3f61ddbd75047a766578a9bd4957bf20a2049d6fe702b6d0e753ba3d364a0b5c",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_write_pll_cap": {
    "archive": "libphy.a",
@@ -26918,8 +27077,8 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_coordinator-smoke/rfcal_rxiq.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/rfcal_rxiq.json",
+   "evidence_strength": "strong",
    "member": "phy_rx_cal.o",
    "mutation_survivors": [
     {
@@ -26929,13 +27088,13 @@
      "replacement": "f0ef30"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x5e",
      "replacement": "221100"
     }
    ],
-   "notes": "COORDINATOR-AUTHORED SMOKE SOURCE (written by the coordinator, Claude, from the retail disassembly to validate the harness; not a worker submission). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 165/167 caught; 2 survivor(s) classified (2 equivalent), review pending.",
+   "notes": "COORDINATOR-AUTHORED SMOKE SOURCE (written by the coordinator, Claude, from the retail disassembly to validate the harness; not a worker submission). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 165/167 caught; 2 survivor(s) classified (2 equivalent), review approved.",
    "offset": 24,
    "provisional_questions": [],
    "section": ".text.rfcal_rxiq",
@@ -26943,10 +27102,8 @@
    "source_closure_sha256": "ae88e0ee1530c29dd9fbb64a0eb46a20fa9d6b05f37a7dce10bb803d171c5a45",
    "source_kind": "coordinator-smoke",
    "source_sha256": "16cb8070b3cc7e86ac45796cec5bd0d6fc87070c4f86bca4807edede5936a1d2",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "rfcal_txcap": {
    "archive": "libphy.a",
@@ -27087,36 +27244,36 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/simple/rfcal_txiq.json",
+   "evidence": "local/s3-lane/promo2/rfcal_txiq.json",
    "evidence_strength": "provisional",
    "member": "phy_tx_cal.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0xd7",
      "replacement": "321100"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x106",
      "replacement": "321100"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x115",
      "replacement": "803330"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x47",
      "replacement": "606084"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/rfcal_txiq.c (claude-writer, 65 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 446/450 caught; 4 survivor(s) classified (4 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/rfcal_txiq.c (claude-writer, 65 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 446/450 caught; 4 survivor(s) classified (4 equivalent), review approved.",
    "offset": 44,
    "provisional_questions": [
     "unaligned"
@@ -27127,10 +27284,9 @@
    "source_kind": "claude-writer",
    "source_sha256": "47facb2eed2bf8cdda3d00ced6bfc0a3ee1a7ec5d2d7adb90e08631ebf4aebdb",
    "strength_blockers": [
-    "provisional-questions",
-    "survivor-review-pending"
+    "provisional-questions"
    ],
-   "survivor_approval": "pending"
+   "survivor_approval": "approved"
   },
   "rfpll_cap_init_cal": {
    "archive": "libphy.a",
@@ -27333,24 +27489,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/rfpll_set_freq.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/rfpll_set_freq.json",
+   "evidence_strength": "strong",
    "member": "phy_rfpll.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "outside-domain",
      "offset": "0x12",
      "replacement": "303084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x29",
      "replacement": "b80b0080"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 111/113 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 111/113 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.rfpll_set_freq",
@@ -27358,10 +27514,8 @@
    "source_closure_sha256": "5546ea7d6672ced241ee2b26d92f19196a4d9a760913adceeff6f9f7f9ffbc50",
    "source_kind": "claude-writer",
    "source_sha256": "5c30d1cb4bbc7970fcfa8b6fc433a4239d9c220355a5af844a800248109dea33",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "rfrx_sat_rst": {
    "archive": "libphy.a",
@@ -32799,84 +32953,84 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/rom_phy_xpd_rf.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/rom_phy_xpd_rf.json",
+   "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x10",
      "replacement": "b03a20"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "outside-domain",
      "offset": "0x10",
      "replacement": "a03a30"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x71",
      "replacement": "808930"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x79",
      "replacement": "bd03"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "0100ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "0400ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "1000ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "4000ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "0001ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "0004ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "0010ffff"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x65",
      "replacement": "0040ffff"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 305/317 caught; 12 survivor(s) classified (11 equivalent, 1 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 305/317 caught; 12 survivor(s) classified (11 equivalent, 1 outside-domain), review approved.",
    "offset": 28,
    "provisional_questions": [],
    "section": ".iram1",
@@ -32884,10 +33038,8 @@
    "source_closure_sha256": "c75d16fca34a4eff3d6e723562bf86da9ab0d687e7a2353d04657f7bbeb3931f",
    "source_kind": "claude-writer",
    "source_sha256": "bce8ae7b958df2248ebf07f53e293fb705da1756f0db066f90c5b83b808cf3e1",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "rom_phy_xpd_tsens": {
    "archive": "libphy.a",
@@ -41120,8 +41272,8 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/wr_rf_freq_mem.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo2/wr_rf_freq_mem.json",
+   "evidence_strength": "strong",
    "member": "phy_hw_freq.o",
    "mutation_survivors": [
     {
@@ -41131,31 +41283,31 @@
      "replacement": "a0af30"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x3",
      "replacement": "202084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0xf",
      "replacement": "202084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x4d",
      "replacement": "808064"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x4d",
      "replacement": "808084"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: targets/esp32c3/baseline/main/rate_helpers/wr_rf_freq_mem.c (c3-reconstruction, 19 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 134/139 caught; 5 survivor(s) classified (5 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: targets/esp32c3/baseline/main/rate_helpers/wr_rf_freq_mem.c (c3-reconstruction, 19 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 134/139 caught; 5 survivor(s) classified (5 equivalent), review approved.",
    "offset": 8,
    "provisional_questions": [],
    "section": ".text.wr_rf_freq_mem",
@@ -41163,10 +41315,8 @@
    "source_closure_sha256": "8851da0995d7b26bde13ae9a926a81bf92bb02f536d1f464b0e713388d7685c0",
    "source_kind": "claude-writer",
    "source_sha256": "af2c9a67c70c72b4980358d68e8744591fdbe24d173cf3a59fd3a208f5d459cb",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "write_freq_mem_all": {
    "archive": "libphy.a",

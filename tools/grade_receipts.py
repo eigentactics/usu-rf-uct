@@ -42,7 +42,7 @@ TOP = {"schema", "target", "ledger_key", "body", "source", "oracle", "engines", 
 SOURCE = {"path", "kind", "sha256", "closure_sha256", "published_sha256"}
 ORACLE = {"recorded_in_commit", "oracle_files_sha256", "family"}
 ENGINES = {"used", "dual_engine", "identities"}
-FIXTURE = {"digest", "case_set_sha256", "validated", "cases", "held", "unclassified_survivors"}
+FIXTURE = {"digest", "case_set_sha256", "validated", "cases", "held", "unclassified_survivors", "result_basis"}
 SWEEP = {"tried", "caught", "by_kind", "survivors", "unreviewed_survivors", "survivor_classes", "survivor_approval",
          "survivors_reviewed", "survivor_positions_sha256"}
 EFR32_REVIEW = "docs/efr32mg21-survivor-rules.md"

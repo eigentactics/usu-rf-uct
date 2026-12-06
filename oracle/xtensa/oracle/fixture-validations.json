@@ -236,6 +236,24 @@
     "dual_engine": "agree"
    }
   ],
+  "chip_v7_set_chan": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan.c",
+    "source_sha256": "800b3cca7c56a34287d120933b9ef5c319d21f1bf7bbbde51ee094c056b2dfee",
+    "fixture": "e3a166c9c313b344285400222aa4a8a06edb5ecb11f7ea914c430c63f198abb7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 40,
+     "rejected": 40,
+     "identical_object": 5
+    }
+   }
+  ],
   "chip_v7_set_chan_ana": [
    {
     "kind": "coordinator-smoke",
@@ -247,6 +265,42 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "chip_v7_set_chan_misc": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan_misc.c",
+    "source_sha256": "2e91c1bb2d4fe145079164fefb4b3e38f4764923e409a20e344799b31d51435c",
+    "fixture": "ae3fc23841fd8d14dd6124b02be6ada385598137bbd022030e2935eb218a8993",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 2
+    }
+   }
+  ],
+  "chip_v7_set_chan_offset": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan_offset.c",
+    "source_sha256": "9a612129764fef75859db1538555f2a83c4c9189af159818c3a0331abb76693f",
+    "fixture": "329a95604f275ac9e3fbd9dca5cf6c8644ad249470f7f2a1faf23bd0de838f8e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 23,
+     "rejected": 23,
+     "identical_object": 4
+    }
    }
   ],
   "coex_bt_release": [
@@ -1648,6 +1702,24 @@
     "dual_engine": "agree"
    }
   ],
+  "get_phy_version_str": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_phy_version_str.c",
+    "source_sha256": "9bc8e6a196f3efa7b0890975f4cf9b644ce35e2c3e52860353e0a4ab0b4e73a5",
+    "fixture": "f559f727a339f77118d5300d47912132b9c39d8c7f4df3e03433e680ede06ccf",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 2,
+     "rejected": 2,
+     "identical_object": 0
+    }
+   }
+  ],
   "get_pll_ref_code": [
    {
     "kind": "c3-unchanged",
@@ -1841,6 +1913,24 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "meas_tone_pwr_db": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/meas_tone_pwr_db.c",
+    "source_sha256": "10113dacb8b69a1fe50285ae28c459df9c69ce6d5a57425af7a341d56653265e",
+    "fixture": "4d94c1f307219d188588034a051a3d7465365338713de75db88d77f4fc1ae0dd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 15,
+     "rejected": 15,
+     "identical_object": 0
+    }
    }
   ],
   "noise_check_loop": [
@@ -2153,6 +2243,24 @@
     "dual_engine": "agree"
    }
   ],
+  "phy_get_mac_addr": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_mac_addr.c",
+    "source_sha256": "b062b968c038b98e95b4a6845353729f42b8ba04d92fbf9d4c438eaa0178a9d0",
+    "fixture": "ed9161c58e7bf08adb88ff8695d212b361e52b29a36b852aea542342ff12c391",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 23,
+     "rejected": 23,
+     "identical_object": 1
+    }
+   }
+  ],
   "phy_get_noise_floor": [
    {
     "kind": "c3-unchanged",
@@ -2190,6 +2298,24 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "phy_get_romfunc_addr": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_romfunc_addr.c",
+    "source_sha256": "6d9c6b405d1f4756dbb91a03d89d8471fbe0f2787ae7df502cd6e23395ed34fc",
+    "fixture": "89ac43b7b349d3c92cff70220a018d43b93ba8d0a46d9e9ff05c52c07950e04d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 63,
+     "rejected": 63,
+     "identical_object": 30
+    }
    }
   ],
   "phy_get_rssi": [
@@ -2284,6 +2410,24 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "phy_i2c_bbtop_wakeup": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_i2c_bbtop_wakeup.c",
+    "source_sha256": "cfe9a5677e9d8c6772060340c3f9088ff39a0640b6a9011edb9e0855a3b722c7",
+    "fixture": "8e65ac42342c65e5b75d6cac345316bdb3be258e52393315326e190fbb1f2806",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 10,
+     "rejected": 10,
+     "identical_object": 0
+    }
    }
   ],
   "phy_i2c_check": [
@@ -2598,6 +2742,24 @@
     "dual_engine": "agree"
    }
   ],
+  "phy_tx_gain_print": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_tx_gain_print.c",
+    "source_sha256": "46c60a8ec9734133905f28748a2fdb8a423c354114a1218f6dd3f74e535c841c",
+    "fixture": "b4046485bdea2e86616bf50e98b4f6ada8471f7fcb928156457df5cdce2e15b3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 47,
+     "rejected": 47,
+     "identical_object": 0
+    }
+   }
+  ],
   "phy_txpwr_backoff": [
    {
     "kind": "c3-unchanged",
@@ -2752,6 +2914,24 @@
     "dual_engine": "agree"
    }
   ],
+  "pwr_limit_force": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/pwr_limit_force.c",
+    "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
+    "fixture": "33672faca96a85f84a05f56ef82fa6916b33307f2242a00dc986d3a9e35c4165",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 1
+    }
+   }
+  ],
   "ram_bb_reg_init": [
    {
     "kind": "coordinator-smoke",
@@ -2778,6 +2958,24 @@
     "dual_engine": "agree"
    }
   ],
+  "ram_bt_track_pll_cap": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_track_pll_cap.c",
+    "source_sha256": "59eaf397f317e4efb68e149dca178672421eaa57f35b576a82eaf786db23c0de",
+    "fixture": "7774d5ec3b6bc6291c774d8c20438afed2cfc4f7ae3dd5f9e285985bd8f5fa18",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 4
+    }
+   }
+  ],
   "ram_bt_track_tx_power": [
    {
     "kind": "coordinator-smoke",
@@ -2789,6 +2987,42 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "ram_chip_i2c_readReg": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_chip_i2c_readReg.c",
+    "source_sha256": "c999eafe9b2bf85482aa9652553c82dd6901070fcf155c51e47a2b4246810cc6",
+    "fixture": "965d873bf5d07ee75e42ef99caef8a0ca3086458ad7c5453992d1bdee6874940",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 8,
+     "rejected": 8,
+     "identical_object": 6
+    }
+   }
+  ],
+  "ram_chip_i2c_writeReg": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_chip_i2c_writeReg.c",
+    "source_sha256": "e4988f3bddb9e744747ce2927a337a5779ee5b87f80364bef53dcd7c2f6fe449",
+    "fixture": "d2ff8ba836d266d1b06a3c542a4eac4b76902bcb0a9537c694cdcd9bdeeca318",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 4
+    }
    }
   ],
   "ram_disable_wifi_agc": [
@@ -3002,6 +3236,24 @@
     ]
    }
   ],
+  "ram_tx_pwctrl_background": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_tx_pwctrl_background.c",
+    "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
+    "fixture": "87915fc7bc75e4a379529b22d816862ca7622a408f05b325362d44439de25993",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 4
+    }
+   }
+  ],
   "ram_wifi_track_tx_power": [
    {
     "kind": "coordinator-smoke",
@@ -3013,6 +3265,24 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "ram_wifi_tx_dig_gain_reg": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_wifi_tx_dig_gain_reg.c",
+    "source_sha256": "3f61ddbd75047a766578a9bd4957bf20a2049d6fe702b6d0e753ba3d364a0b5c",
+    "fixture": "9832625ef8794efd99a2c15f0bd55e42c0477b9ecfa9dd0f3a0d1d3788224991",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 36,
+     "rejected": 36,
+     "identical_object": 0
+    }
    }
   ],
   "ram_write_pll_cap": [
@@ -3104,6 +3374,24 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "rfpll_set_freq": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/rfpll_set_freq.c",
+    "source_sha256": "5c30d1cb4bbc7970fcfa8b6fc433a4239d9c220355a5af844a800248109dea33",
+    "fixture": "2e53000e00ec43fd44db4a3996ea7d0ac52ea8c8b55ff91f4312047c77a67bb0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 29,
+     "rejected": 29,
+     "identical_object": 0
+    }
    }
   ],
   "rfrx_sat_rst": [
@@ -3234,6 +3522,24 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "rom_phy_xpd_rf": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_xpd_rf.c",
+    "source_sha256": "bce8ae7b958df2248ebf07f53e293fb705da1756f0db066f90c5b83b808cf3e1",
+    "fixture": "bbf1c937c6a2becf11e3ed88252399bf9d36e8cc28bf252a9d4ffe3603c975a9",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 20,
+     "rejected": 20,
+     "identical_object": 7
+    }
    }
   ],
   "rom_phy_xpd_tsens": [
