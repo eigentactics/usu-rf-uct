@@ -199,6 +199,22 @@ def branch_implied_zero_proof(flow, original, mutant, body, entries):
             predecessors[successor] = site if successor not in predecessors else None
 
     boundaries = {min(body), *entries}
+    if original.predicate == "eq":
+        current = original.pc
+        for _ in range(8):
+            prior = predecessors.get(current)
+            if current in boundaries or prior is None:
+                break
+            instruction = body[prior]
+            if (instruction.op == "cmp" and instruction.predicate == ""
+                    and instruction.operands == (destination, "#0")):
+                return {"rule": measured_effect_rule(value_equal=True),
+                        "classification": "equivalent", "path_fact": f"{destination}=0",
+                        "guard": instruction.pc}
+            if destination in effect(instruction).writes:
+                break
+            current = prior
+
     current = original.pc
     guard = None
     tested = None
