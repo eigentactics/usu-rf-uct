@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "esp_now_add_peer",
+ "body": {
+  "archive": "libespnow.a",
+  "archive_sha256": "5e12275896a7d56ca2cef900ad8a0a8a6dc8a0279c58bf4a7bf55f996620c226",
+  "member": "espnow.o",
+  "section": ".text.esp_now_add_peer",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "db42ee34d4622675f76bbb9cc31f43133e67a29bc3fbc05f12dc90b392f42eb0",
+   "caller": "cand_sta_workloads",
+   "site": null,
+   "workload": "c3-reach-04/espnow-20261206T223903",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-04/espnow-20261206T223903/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "db42ee34d4622675f76bbb9cc31f43133e67a29bc3fbc05f12dc90b392f42eb0",
+   "caller": "cand_sta_workloads",
+   "site": null,
+   "workload": "c3-reach-04/espnow-20261206T224154",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-04/espnow-20261206T224154/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}

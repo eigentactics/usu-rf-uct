@@ -160,6 +160,10 @@ def schedule_cases():
     for mode, current, owner, ready, status in (
         (2, 1, 0, 0, 0), (0, 7, 5, 1, 0), (0, 0, 1, 0, 0), (0, 0, 1, 1, 0),
         (1, 7, 7, 1, 33), (1, 7, 7, 1, 3), (0xffffffff, 5, 0, 1, 33),
+        # The ownership test is equality, not a bit-subset test.
+        (0, 1, 3, 1, 0),
+        # Only status 33 dispatches the follow-up action.
+        (1, 7, 7, 1, 34),
     ):
         for before, after in ((0x6293412, 0x7013ae02), (0, 0), (0xffffffff, 0x85b167)):
             for fill in FILLS:

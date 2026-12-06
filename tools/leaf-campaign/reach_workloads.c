@@ -18,6 +18,15 @@
  *   restart      esp_wifi_stop / esp_wifi_start (PHY disable and enable, partial calibration),
  *                then reconnect.
  *
+ * C3_PS_BCAST_PROBE (opt-in; then only this probe runs): the S3 lane's modem-sleep broadcast
+ * defect (our MAC on S3 missed DTIM-buffered broadcast ARP after ~10 s idle in modem sleep, about
+ * 45 s of no route; retail never did). Six rounds: 10 s idle in the default minimum-modem sleep,
+ * then the host sends broadcast ARP requests (10/s for 2 s, as ARP retries would; who-has between
+ * two unused link-local addresses) and the board records
+ * the time to the first one it receives (5 s window); then a unicast burst as a control. A seventh
+ * round with power save off checks that the board receives these broadcasts at all.
+ * Reported as "CANDINFO reach psbcast ..." lines: a miss is counted, not a workload failure.
+ *
  * "CAND reach ..." lines carry results both stacks must agree on (verify-candidate-workloads.py
  * compares them with retail line by line); "CANDINFO reach ..." lines carry RF-dependent counts.
  */
@@ -232,6 +241,68 @@ static esp_err_t reach_restart(void)
     return reach_reconnect("reconnect after restart");
 }
 
+#ifdef C3_PS_BCAST_PROBE
+static volatile TickType_t bcast_first, ucast_first;
+static volatile unsigned bcast_frames, ucast_frames;
+
+static esp_err_t reach_bcast_rxcb(void *buffer, uint16_t len, void *eb)
+{
+    const uint8_t *frame = buffer;
+    if (len >= 14 && ((frame[12] == 0x88 && frame[13] == 0xb5) || (frame[12] == 0x08 && frame[13] == 0x06))) {
+        bool bcast = frame[0] == 0xff && frame[1] == 0xff && frame[2] == 0xff &&
+                     frame[3] == 0xff && frame[4] == 0xff && frame[5] == 0xff;
+        TickType_t now = xTaskGetTickCount();
+        if (bcast) {
+            if (!bcast_frames++) {
+                bcast_first = now;
+            }
+        } else if (!ucast_frames++) {
+            ucast_first = now;
+        }
+    }
+    esp_wifi_internal_free_rx_buffer(eb);
+    return ESP_OK;
+}
+
+static esp_err_t reach_ps_bcast(const uint8_t mac[6])
+{
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "psbcast ps min-modem");
+    REACH_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, reach_bcast_rxcb), "psbcast rxcb");
+    unsigned missed = 0;
+    /* Rounds 1-6 in minimum-modem sleep; round 7 with power save off, as a control that the board
+     * receives these broadcasts at all. */
+    for (unsigned round = 1; round <= 7; round++) {
+        if (round == 7) {
+            REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "psbcast control ps none");
+        }
+        vTaskDelay(pdMS_TO_TICKS(10000));
+        bcast_frames = ucast_frames = 0;
+        TickType_t asked = xTaskGetTickCount();
+        reach_host("bcast", mac, 2);
+        for (unsigned i = 0; i < 50 && !bcast_frames; i++) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+        }
+        int bcast_ms = bcast_frames ? (int)pdTICKS_TO_MS(bcast_first - asked) : -1;
+        missed += round <= 6 && !bcast_frames;
+        vTaskDelay(pdMS_TO_TICKS(2500));  /* let the broadcast burst finish */
+        unsigned bcast_total = bcast_frames;
+        asked = xTaskGetTickCount();
+        reach_host("traffic", mac, 1);
+        for (unsigned i = 0; i < 50 && !ucast_frames; i++) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+        }
+        int ucast_ms = ucast_frames ? (int)pdTICKS_TO_MS(ucast_first - asked) : -1;
+        vTaskDelay(pdMS_TO_TICKS(1500));
+        printf("CANDINFO reach psbcast round=%u%s bcast_first_ms=%d bcast_frames=%u ucast_first_ms=%d ucast_frames=%u\n",
+               round, round == 7 ? " control-ps-none" : "", bcast_ms, bcast_total, ucast_ms, ucast_frames);
+    }
+    printf("CANDINFO reach psbcast missed=%u of 6\n", missed);
+    REACH_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, NULL), "psbcast rxcb off");
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "psbcast ps none");
+    return ESP_OK;
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -239,6 +310,9 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
     REACH_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "sta mac");
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, reach_on_event, NULL), "connected handler");
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, reach_on_event, NULL), "disconnected handler");
+#ifdef C3_PS_BCAST_PROBE
+    esp_err_t err = reach_ps_bcast(mac);
+#else
     esp_err_t err = reach_power_save(ap, mac);
     if (err == ESP_OK) {
         err = reach_tx_power(ap, mac);
@@ -252,6 +326,7 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
     if (err == ESP_OK) {
         err = reach_restart();
     }
+#endif
     esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, reach_on_event);
     esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, reach_on_event);
     ESP_RETURN_ON_ERROR(err, "reach", "reach STA workloads");
