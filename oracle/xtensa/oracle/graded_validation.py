@@ -120,7 +120,8 @@ def operators(text, name):
         if mutated != text and mutated not in seen:
             seen.add(mutated)
             line = text.count("\n", 0, a) + 1
-            out.append((f"{label} @L{line}: `{text[a:b]}` -> `{new}`", mutated))
+            column = a - (text.rfind("\n", 0, a) + 1) + 1
+            out.append((f"{label} @L{line}:{column}: `{text[a:b]}` -> `{new}`", mutated))
 
     region = masked[start:end]
     for found in re.finditer(r"\breturn\b\s*([^;]+);", region):
@@ -186,7 +187,7 @@ def equivalents(path=None):
 
 
 def validate(name, source=None, engine_names=None):
-    """Grade the base and its mutants.  {"function", "source", "source_sha256", "base", "mutants": {label: outcome},
+    """Grade the base and its mutants.  {"function", "source", "source_sha256", "base", "mutants": {mutated_sha256: {label, outcome}},
     "holes": [labels accepted], "passed": bool, "receipt": the base receipt (accepted) or None}."""
     entry = ledger.load()["entries"].get(name)
     if source is None:
@@ -217,13 +218,14 @@ def validate(name, source=None, engine_names=None):
                 result["identical_object"].append(label)      # the same machine code: not a mutant at all
                 continue
             _, receipt = verify.run(name, path, engine_names)
-            result["mutants"][label] = receipt["outcome"]
+            # keyed by the mutated text's SHA-256: two edits can share a label's words (review 02: `0` -> `1` twice on L21)
+            result["mutants"][mutated_sha256(mutated)] = dict(label=label, outcome=receipt["outcome"])
             if receipt["outcome"] not in REJECTED:
                 if (name, digest, mutated_sha256(mutated)) in reviewed:
                     result["reviewed_equivalent"].append(label)
                 else:
                     result["holes"].append(label)
-                    result["hole_sha256"][label] = mutated_sha256(mutated)
+                    result["hole_sha256"][mutated_sha256(mutated)] = label
     result["passed"] = bool(result["mutants"]) and not result["holes"]
     result["receipt"] = base
     return result

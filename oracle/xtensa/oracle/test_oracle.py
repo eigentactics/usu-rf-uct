@@ -635,7 +635,7 @@ class GradedSourceValidation(unittest.TestCase):
         self.assertTrue(result["passed"])
         self.assertEqual(result["holes"], [])
         self.assertGreater(len(result["mutants"]), 10)
-        self.assertTrue(all(outcome == "behavior_failure" for outcome in result["mutants"].values()))
+        self.assertTrue(all(row["outcome"] == "behavior_failure" for row in result["mutants"].values()))
 
     def test_a_mutant_that_compiles_to_the_same_object_is_not_graded(self):
         # the constant 0xff -> 0x100 compiles (say) to the base's object: listed, not graded, not a hole even if accepted
@@ -643,7 +643,7 @@ class GradedSourceValidation(unittest.TestCase):
         result = self._run(lambda text: "0x100" in text, same)
         self.assertTrue(result["passed"])
         self.assertEqual([label.split()[0] for label in result["identical_object"]], ["constant"])
-        self.assertFalse(any("0x100" in label for label in result["mutants"]))
+        self.assertFalse(any("0x100" in row["label"] for row in result["mutants"].values()))
 
     def test_a_reviewed_equivalent_mutant_is_not_a_hole_but_a_self_approved_one_is(self):
         from oracle import graded_validation
@@ -662,6 +662,24 @@ class GradedSourceValidation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work, unittest.mock.patch.object(graded_validation, "EQUIVALENTS", Path(work) / "eq.json"):
             (Path(work) / "eq.json").write_text(json.dumps(dict(equivalents=[dict(row, approved_by="reviewer", argument=argument + " edited")])))
             self.assertFalse(self._run(hole)["passed"])           # an edited argument voids the approval
+
+    def test_two_edits_with_the_same_words_are_two_mutants_and_each_hole_is_kept(self):
+        # review 02: on `if (atten < 0) atten = 0;` both zeros become `1`; one mutant is equivalent, the other wrong
+        from oracle import graded_validation
+        source = self.SOURCE.replace("    note(d);\n", "    if (d < 0) d = 0;\n    note(d);\n")
+        ops = [(label, text) for label, text in graded_validation.operators(source, "pick") if "`0` -> `1`" in label]
+        self.assertEqual(len({label for label, _ in ops}), len(ops))        # labels name the column too
+        self.assertGreaterEqual(len(ops), 2)
+        original = self.SOURCE
+        try:
+            self.SOURCE = source
+            result = self._run(lambda text: text != source and "if (d < 1) d = 0;" in text)   # one of the two is a hole
+        finally:
+            self.SOURCE = original
+        same_line = [row for row in result["mutants"].values() if "`0` -> `1`" in row["label"]]
+        self.assertGreaterEqual(len(same_line), 2)                               # both graded and counted
+        self.assertEqual(len(result["holes"]), 1)
+        self.assertEqual(len(result["hole_sha256"]), 1)
 
     def test_a_fixture_with_a_known_hole_fails_and_is_not_recorded(self):
         from oracle import graded_validation, validations
