@@ -69,6 +69,8 @@ def rate_case(mode, phy, flags, options, channel, fill):
 def rate_cases():
     yield from sweep(rate_case, (0, 5, 6, 7, 8, 255), (0, 1, 2, 3, 255), (0,), (0,), (0,))
     yield from sweep(rate_case, (7,), (3,), (0, 0x80), (0, 13, 15, 0x10d, 0xff), (26, 27, 0xffff))
+    yield from sweep(rate_case, (1, 2), (3,), (0,), (0,), (0,))
+    yield from sweep(rate_case, (7,), (3,), (0x80,), (0x1d, 0x2d, 0x4d, 0x8d, 0x1000d), (27,))
 
 
 def no_arguments_cases():
