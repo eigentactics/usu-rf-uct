@@ -252,6 +252,8 @@ class RealTree(unittest.TestCase):
                   "tools/parallel-queue", "tools/rate-negotiation"):
             self.assertIn("tools/leaf-campaign/", affected.verifier_roots(d))
             self.assertIn("tools/build-wifi-archive.py", affected.verifier_roots(d))
+            self.assertIn("tools/reach-receipts/", affected.verifier_roots(d))
+        self.assertIn("tools/reach-receipts/", affected.verifier_roots("tools/leaf-campaign"))
         rv = affected.verifier_roots("oracle/rv32")
         self.assertTrue(affected.under("oracle/rv32/verify_btdm_flash.py", rv))
         self.assertTrue(affected.under("tools/leaf-campaign/support.S", rv))
