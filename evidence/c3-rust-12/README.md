@@ -22,14 +22,12 @@ attribution only. Serial logs and local machine, interface, network and board id
 published. After the run the timer image passed its self-check, the transient AP profile was
 deleted, and the assigned AP interface was left down.
 
-## Correction (2026-12-06): no AP-to-board traffic in this run
+## Host-action confirmation (2026-12-06)
 
-`tools/rig_traffic.py`, the host side of the candidates-02 `traffic`, `agg` and `delba` steps, was
-missing from this tree until commit 4519ee57, and the capture tool did not then report a failed
-host step. This run's retained `retail-host-actions.log` and `source-host-actions.log` both record
-exit 2 for every `traffic`, `agg` and `delba` host action because `tools/rig_traffic.py` was absent.
-Therefore no AP-to-board data was sent: the A-MPDU downlink, the AP's block-ack session towards the
-board, and the DELBA teardown did not happen.
-The board's own uplink, its TX block-ack session and the action-frame steps did run. The reach
-records are unaffected, because they list only bodies observed reached. Since 4519ee57 the helper is
-back, and a failed host step now makes the scenario inconclusive.
+Although `tools/rig_traffic.py` was then missing from the public tree, this run used a working local
+copy. Its retained `retail-host-actions.log` and `source-host-actions.log` each record exit zero for
+`agg` and `delba`, show the block-ack state before and after teardown, and record two successful
+1,200-frame downlink traffic steps with no send errors. The AP-to-board traffic, RX block-ack
+session and DELBA teardown therefore did run in both scenarios. The earlier conditional warning
+that the unpublished logs needed to settle this is resolved by those logs. Since 4519ee57 the
+helper is public, and a failed host step makes a scenario inconclusive.

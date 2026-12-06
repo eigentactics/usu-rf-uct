@@ -98,6 +98,12 @@ def ring_write_cases():
             yield ring_write_case(offset, count, fill, exponent=exponent, base=RAM + 0x100, start_byte=first)
     for count, fill in itertools.product((1, 2, 3, 4), FILLS):
         yield ring_write_case(3, count, fill, start_byte=0xe1)
+    # Only the low three configuration bits encode the FIFO size.  Exercise
+    # the other fields independently so widened masks and wrong destinations
+    # cannot accidentally agree with the retail exponent calculation.
+    for config in (8, 16, 32, 64, 128, 0x70000):
+        for fill in FILLS:
+            yield ring_write_case(61, 10, fill, exponent=config, start_byte=0x51)
 
 
 def service_case(flags, position, fill):

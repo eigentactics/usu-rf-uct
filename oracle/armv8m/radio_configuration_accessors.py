@@ -197,6 +197,10 @@ def protimer_clock_case(frequency, divisions, fill):
 def protimer_clock_cases():
     yield from sweep(protimer_clock_case, (0, 999, 1000, 38400000, 0xffffffff),
                      ((0, 0x1111aaaaaaaaaaaa, 0x2222acbd12345678), (256, 0x1245fffffffffffe, 0x4321abcdef012345)))
+    # The final scale register rounds (scale + 2) down by two bits.  Exercise
+    # the residue where changing that bias to 3 crosses the rounding boundary.
+    for fill in FILLS:
+        yield protimer_clock_case(38400000, (256, 1, 0x4321abcdef012345), fill)
     for frequency in (32000000, 38399999, 38400000, 38400001, 39000000, 40000000):
         kilo = frequency // 1000
         period = (kilo * 500 * 256 + 500000) // 1000000
