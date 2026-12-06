@@ -106,12 +106,12 @@ def service_case(flags, position, fill):
     return Fixture(bytes([fill]) * PAGE, (), fill, registers)
 
 
-def queue_state(fill, position, queued, latch):
+def queue_state(fill, position, queued, latch, *, rx_size=128):
     ram = bytearray([fill] * PAGE)
     struct.pack_into("<II", ram, 0x300, HANDLE, latch)
     struct.pack_into("<H", ram, 0x100 + 18, 256)
     struct.pack_into("<II", ram, 0x100 + 24, QUEUE, BUFFER)
-    struct.pack_into("<HHH", ram, 0x100 + 58, 128, position, queued)
+    struct.pack_into("<HHH", ram, 0x100 + 58, rx_size, position, queued)
     struct.pack_into("<I", ram, 0x100 + 148, 0xcafebabe)
     for index in range(16):
         struct.pack_into("<HBB", ram, 0x500 + index * 8, 20 + index, 1, 0xa4)
@@ -160,9 +160,11 @@ def packet_info_cases():
         (120, 32, QUEUE + 8, 0, INFO, 4, 0x2d, 0x63, 24, 0, 0, 0),
         (0, 16, 1, 0, INFO, 3, 0x43, 0x7001, 0, 126, 129, 0x01000000),
     )
-    for row, fill in itertools.product(rows, FILLS):
+    sized_rows = [(row, 128) for row in rows]
+    sized_rows.append(((0, 9, 3, 0, INFO, 1, 0x12, 20, 8, 0, 0, 0), 64))
+    for (row, rx_size), fill in itertools.product(sized_rows, FILLS):
         position, queued, packet, latch, output, status, filter_mask, header, completed, cursor, end, state = row
-        ram = queue_state(fill, position, queued, latch)
+        ram = queue_state(fill, position, queued, latch, rx_size=rx_size)
         for index in range(16):
             struct.pack_into("<HBB", ram, 0x500 + index * 8, header + index, status, filter_mask)
         registers = (Register(BUFC + 68, cursor), Register(BUFC + 136, completed), Register(BUFC + 64, end),

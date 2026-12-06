@@ -39,9 +39,15 @@ def empty_case(fill):
     return Fixture(bytes([fill]) * PAGE, (), fill)
 
 
-def sequencer_field_case(match, field, fill):
+def sequencer_field_case(match, field, fill, *, current=0xfedcba98):
     return Fixture(bytes([fill]) * PAGE, (match, field), fill,
-                   (Register(0xb802000c, 0xd43abc92), Register(0xb0001f3c, 0xfedcba98, writable=True)))
+                   (Register(0xb802000c, 0xd43abc92), Register(0xb0001f3c, current, writable=True)))
+
+
+def sequencer_field_cases():
+    yield from sweep(sequencer_field_case, (0, 3, 4, 15, 0x100c), (0, 1, 0x2ed))
+    for fill in FILLS:
+        yield sequencer_field_case(4, 0, fill, current=0xfedcba9a)
 
 
 def decode_case(encoded, fill):
@@ -119,14 +125,14 @@ RADIO_CLOCK_ACCESSORS = (
     Accessor("sli_rail_4520652711d56d79a92b925080040a23", "rail_power_manager.o", "power-manager-idle-status.c",
              (), (), partial(sweep, empty_case), local=True),
     Accessor("sli_rail_98702195dd5df205b66d73f7f1b701b5", RADIO, "radio-update-sequencer-field.c", ("state", "field"),
-             (0xa,), partial(sweep, sequencer_field_case, (0, 3, 4, 15, 0x100c), (0, 1, 0x2ed)),
+             (0xa,), sequencer_field_cases,
              result_words=0),
     Accessor("sli_rail_d0c1b6aa0db6742c099aa9a06dbabf70", RADIO, "radio-decode-signed-offset.c", ("encoded",),
              (6, 0x16, 0x22), partial(sweep, decode_case,
                                      tuple(((value & 0x3ff) << 6) | 0x27
                                            for value in (-512, -511, -312, -311, -310, -1, 0, 200, 511)))),
     Accessor(ENABLE_CLOCKS, RADIO, "radio-enable-block-clocks.c", (), (),
-             partial(sweep, block_clocks_case, (0xa598b6e2, 0x58c70915)), result_words=0),
+             partial(sweep, block_clocks_case, (0xa598b6e2, 0xa598b6ea, 0x58c70915)), result_words=0),
     Accessor("sli_rail_83b3e2e99c8f4d3fd0b62943447c7cff", RADIO, "radio-initialize-antenna-state.c", (), (),
              partial(sweep, antenna_case, (0, 1, 3)),
              calls=(Call(ENABLE_CLOCKS, ()), Call(CONFIG_SYNTH, ()), Call(CHIP_SETTINGS, ()),

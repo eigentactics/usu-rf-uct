@@ -5,6 +5,7 @@
 import itertools
 import json
 from pathlib import Path
+from random import Random
 import struct
 import tempfile
 import time
@@ -13,7 +14,7 @@ from elftools.elf.relocation import RelocationSection
 from unicorn import UcError, __version__ as unicorn_version
 
 from .accessors import ACCESSORS, FIRST_CHANNEL
-from .engine import CODE, STUB_OFFSET, execute
+from .engine import CODE, STUB_OFFSET, default_entry_flags, execute
 from .objects import DRIVER, ELFFile, TARGET, compile_c, read_member
 
 R_ARM_ABS32 = 2
@@ -86,6 +87,19 @@ def bind(code, relocations, address, targets):
     return bytes(result)
 
 
+def varied_entry_flags(fixtures, private_frame):
+    random = Random(0)
+    for left, right in zip(fixtures[::2], fixtures[1::2], strict=True):
+        # Keep the RAM-fill pairing while trying both carry values for each
+        # input and varying the remaining NZCV flags reproducibly.
+        mask = (random.getrandbits(4) | 2) << 28
+        for fixture in (left, right):
+            flags = fixture.entry_flags
+            if flags is None:
+                flags = default_entry_flags(fixture.fill, private_frame or len(fixture.registers) > 4)
+            yield fixture._replace(entry_flags=flags ^ mask)
+
+
 def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     spec = ACCESSORS[symbol]
     retail, retail_relocations = code_for(read_member(pinned[DRIVER], spec.member), symbol)
@@ -99,6 +113,7 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
                "resume_after_it_store": spec.resume_after_it_store}
     comparisons = []
     fixtures = tuple(spec.fixtures())
+    execution_cases = (*fixtures, *varied_entry_flags(fixtures, bool(spec.calls or spec.private_frame)))
     successors = {site: 2 for site in spec.branch_sites} | dict(spec.jump_sites)
     branches = {site: set() for site in successors}
     for code_base, stub_offset in EXECUTION_LAYOUTS:
@@ -108,7 +123,7 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
         original = bind(retail, retail_relocations, code_base, targets)
         replacement = bind(candidate, candidate_relocations, code_base, targets)
         observations = []
-        for fixture in fixtures:
+        for fixture in execution_cases:
             if len(fixture.registers) < len(spec.arguments):
                 raise ValueError(f"{symbol} fixture omits ABI arguments")
             expected, trace = execute(original, *fixture, **layout)
@@ -129,7 +144,7 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
         raise ValueError("the pilot did not exercise all outcomes at each retail branch")
 
     def detected(variant, observations, layout):
-        for fixture, expected in zip(fixtures, observations):
+        for fixture, expected in zip(execution_cases, observations):
             try:
                 actual, _ = execute(variant, *fixture, **layout)
             except (UcError, ValueError):

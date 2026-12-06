@@ -76,7 +76,8 @@ def registers_case(arguments, addresses, fill):
 
 
 def capture_case(channel, source, fill):
-    return registers_case((channel, source), (0xb801c000 + (channel + 16) * 16,), fill)
+    address = (0xb801c000 + (channel + 16) * 16) & 0xffffffff
+    return registers_case((channel, source), (address,), fill)
 
 
 def buffer_counter_case(limit, initial, fill):
@@ -123,7 +124,7 @@ RADIO_CONTROL_ACCESSORS = (
              partial(sweep, scalar_case, (0, 1, 99, 100, 101, 999999, 1000000, 1000001, 0xfffffffe, 0xffffffff)),
              local=True),
     Accessor("sl_rail_set_state_timing", RF, "set-state-timing.c", ("handle", "timings"), (0x28, 0x2e, 0x38, 0x3e),
-             partial(sweep, timing_case, ((0xffffffff, 0xffffffff), (0, 1000001), (1000001, 0)), (0, 33)),
+             partial(sweep, timing_case, ((0xffffffff, 0xffffffff), (0, 1000001), (1000001, 0), (0x80000000, 0)), (0, 33)),
              calls=(Call(CLAMP, ("delay",), local=True, preserves=(1, 2)),
                     Call(APPLY_TIMING, ("handle", "timings"))), aliases=("RAIL_SetStateTiming",), instruction_budget=128),
     Accessor(VALID_MODE, RF, "radio-validate-state-mode.c", ("mode",), (4,),
@@ -175,7 +176,8 @@ RADIO_CONTROL_ACCESSORS = (
     Accessor("sli_rail_2867cf1f7327fd002fccf5d8ded311be", "rfhal_protimer.o", "radio-enable-protimer-irq.c", (), (),
              partial(sweep, registers_case, ((),), ((0xe000e284, 0xe000e104, 0xb801c00c),)), result_words=0),
     Accessor("sli_rail_6fba69fb8464276fb40686c982612f36", "rfhal_protimer_shared.o", "radio-configure-protimer-capture.c",
-             ("channel", "source"), (), partial(sweep, capture_case, (0, 1, 7, 15), (0, 0x00200000, 0x01000000, 0xffdeadbe)), result_words=0),
+             ("channel", "source"), (), partial(sweep, capture_case, (0, 1, 7, 15, 0xfffffff0),
+                                                  (0, 0x00200000, 0x01000000, 0xffdeadbe)), result_words=0),
     Accessor("sli_rail_cdbd2ef4368f95ff8e91482f629bd134", BUFC, "radio-configure-buffer-counter.c", ("limit", "initial"), (),
              partial(sweep, buffer_counter_case, (0, 0x14b2, 0x12345678), (0, 0x73a, 0xf45afa39)), result_words=0),
     Accessor("sli_rail_32732aa1d78833fa65026efd536f2c3e", BUFC, "radio-configure-buffer-fifo.c", ("configuration",), (),
