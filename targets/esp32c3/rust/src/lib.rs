@@ -56,6 +56,7 @@ unsafe extern "C" {
     static mut g_beacon_eb: [*mut u8; 2];
     static esp_mesh_quick_funcs: u8;
     static g_mesh_init_ps_type: u32;
+    static g_mesh_is_root: u8;
     static mut g_beacon_idx: u8;
     static mut tim_offset: u8;
     static mut g_beacon_dtim_send_mc: u8;
@@ -88,6 +89,11 @@ unsafe extern "C" {
     static mut s_current_channel_duration: u32;
     static mut s_current_scan_duration: u32;
     static mut s_max_scan_duration: u32;
+    static mut g_authmode_threshold_failure: u8;
+    static mut g_authmode_incompatible: u8;
+    static mut g_rssi_threshold_failure: u8;
+    static mut g_in_blacklist_flag: u8;
+    static mut g_in_blacklist_scanned_again: u8;
 
     #[link_name = "cipher_type_map_public_to_internal"]
     fn cipher_type_map_public_to_internal_external(cipher: u32) -> u32;
@@ -137,6 +143,13 @@ unsafe extern "C" {
     fn strncpy(destination: *mut u8, source: *const u8, count: usize) -> *mut u8;
     fn sprintf(destination: *mut u8, format: *const u8, ...) -> c_int;
     fn wifi_log(level: u32, module: u32, severity: u32, format: *const u8, ...);
+    fn sta_is_11r_enabled() -> c_int;
+    fn sta_is_wifi_ent_enabled() -> c_int;
+    fn sta_is_wpa3_enabled() -> c_int;
+    fn is_rsne_override_oui(ie: *const u8) -> c_int;
+    #[link_name = "rsn_cipher"]
+    fn rsn_cipher_external(selector: *const u8, output: *mut u8) -> u32;
+    fn ieee80211_better_rsn_pairwise_cipher(cipher: u32) -> c_int;
     #[link_name = "chm_get_snd_chan_mode"]
     fn chm_get_snd_chan_mode_external(channel: u8) -> u32;
     fn current_task_is_wifi_task() -> c_int;
@@ -306,6 +319,72 @@ unsafe extern "C" {
     fn scan_inter_channel_timeout(argument: *mut c_void);
     fn scan_enter_oper_channel(argument: *mut c_void);
     fn sta_get_owe_data() -> *mut u8;
+    fn scan_parse_owe_opclass_chan(ie: *const u8, opclass: *mut u8, channel: *mut u8) -> c_int;
+    fn scan_add_owe_channel(channel: u8);
+    fn scan_check_hidden(ssid: *const u8) -> c_int;
+    #[link_name = "scan_send_probe"]
+    fn scan_send_probe_external() -> c_int;
+    fn sta_support_auto_mode_connect_passive_channel_hidden_ap() -> c_int;
+    #[link_name = "ieee80211_regdomain_is_active_scan"]
+    fn ieee80211_regdomain_is_active_scan_external(channel: u32) -> c_int;
+    fn scan_owe_trans_bssid_valid(transition_bssid: *const u8, bssid: *const u8) -> c_int;
+    fn check_bss_queue(bssid: *const u8) -> c_int;
+    fn scan_add_ssid(
+        frame: *const u8,
+        parsed: *const u8,
+        rssi: c_int,
+        rx_info: c_int,
+        rx_flag: u32,
+        ftm: u32,
+    );
+    fn scan_add_ssid_do(
+        entry: *mut u8,
+        frame: *const u8,
+        parsed: *const u8,
+        rssi: c_int,
+        rx_info: c_int,
+        rx_flag: u32,
+    );
+    fn scan_parse_ht2040_coex(parsed: *const u8) -> c_int;
+    fn scan_fill_wps_scan_ie(parsed: *const u8, output: *mut u8) -> c_int;
+    #[link_name = "scan_profile_check"]
+    fn scan_profile_check_external(
+        frame: *const u8,
+        profile: *mut u8,
+        flag: u32,
+        transition: u32,
+    ) -> c_int;
+    #[link_name = "scan_update_scan_history"]
+    fn scan_update_scan_history_external(
+        ssid: *const u8,
+        channel: u8,
+        length: u32,
+        ftm: u8,
+    ) -> c_int;
+    fn owe_trans_data_del() -> c_int;
+    fn cnx_bss_alloc(bssid: *const u8, rssi: c_int, phy: u8) -> *mut u8;
+    fn cnx_bss_init(node: *mut u8, vif: *mut u8, retained_phy: u32);
+    fn cnx_rc_update_rssi(node: *mut u8, rssi: c_int, weight: c_int);
+    fn cnx_rc_update_state_metric(node: *mut u8, metric: c_int, update: c_int);
+    fn cnx_rc_update_age(node: *mut u8, age: c_int, update: c_int);
+    fn cnx_update_bss(node: *mut u8, parsed: *const u8, frame: *const u8);
+    #[link_name = "ieee80211_amsdu_negotiate"]
+    fn ieee80211_amsdu_negotiate_external(node: *mut u8, capable: u8, required: u8);
+    fn cnx_update_bss_more(node: *mut u8, parsed: *const u8, flag: u32);
+    fn cnx_add_rc(node: *mut u8) -> c_int;
+    #[link_name = "scan_reset_cipher_and_akm"]
+    fn scan_reset_cipher_and_akm_external();
+    #[link_name = "ieee80211_parse_rsn"]
+    fn ieee80211_parse_rsn_external(profile: *mut u8, ie: *const u8) -> c_int;
+    fn ieee80211_parse_wpa(profile: *mut u8) -> c_int;
+    fn ieee80211_parse_wapi(profile: *mut u8) -> c_int;
+    #[link_name = "ieee80211_cipher_name"]
+    fn ieee80211_cipher_name_external(cipher: u32) -> *const u8;
+    #[link_name = "wifi_sta_get_prof_password"]
+    fn wifi_sta_get_prof_password_external() -> *mut u8;
+    #[link_name = "cnx_get_authtype_strength"]
+    fn cnx_get_authtype_strength_external(authentication: u32) -> i8;
+    fn cnx_check_bssid_in_blacklist(address: *const u8) -> c_int;
     #[link_name = "chm_get_channel_index"]
     fn chm_get_channel_index_external(channel: u8) -> u32;
     fn scan_set_global_scan_times();
@@ -2648,6 +2727,66 @@ pub unsafe extern "C" fn ieee80211_add_countryie(out: *mut u8) -> *mut u8 {
         *out.add(6) = (*c).nchan;
         *out.add(7) = (*c).max_tx_power as u8;
         out.add(8)
+    }
+}
+
+#[cfg(port_name = "ieee80211_add_dsparams")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_add_dsparams(out: *mut u8, channel: *const u8) -> *mut u8 {
+    trace_entry!(ieee80211_add_dsparams);
+    if channel.is_null()
+        || (unsafe { ptr::read(channel.add(8)) } & 0x80 == 0
+            && unsafe { ptr::read(channel.add(9)) } & 1 == 0)
+    {
+        return out;
+    }
+    unsafe {
+        ptr::write(out, 3);
+        ptr::write(out.add(1), 1);
+        ptr::write(out.add(2), ptr::read(channel));
+        out.add(3)
+    }
+}
+
+#[cfg(port_name = "ieee80211_add_rates")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_add_rates(out: *mut u8, rates: *const u8) -> *mut u8 {
+    trace_entry!(ieee80211_add_rates);
+    let count = unsafe { ptr::read(rates) }.min(8);
+    if count == 0 {
+        return out;
+    }
+    unsafe {
+        ptr::write(out, 1);
+        ptr::write(out.add(1), count);
+        ptr::copy_nonoverlapping(rates.add(1), out.add(2), usize::from(count));
+        out.add(2 + usize::from(count))
+    }
+}
+
+#[cfg(port_name = "ieee80211_add_xrates")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_add_xrates(out: *mut u8, rates: *const u8) -> *mut u8 {
+    trace_entry!(ieee80211_add_xrates);
+    let count = unsafe { ptr::read(rates) };
+    if count <= 8 {
+        return out;
+    }
+    let extra = count - 8;
+    let advertise_h2e = unsafe { ptr::read(nvs_ptr(1196)) } == 1;
+    let payload = unsafe {
+        ptr::write(out, 50);
+        ptr::write(out.add(1), extra + u8::from(advertise_h2e));
+        if advertise_h2e {
+            ptr::write(out.add(2), 0xfb);
+            out.add(3)
+        } else {
+            out.add(2)
+        }
+    };
+    unsafe {
+        ptr::copy_nonoverlapping(rates.add(9), payload, usize::from(extra));
+        payload.add(usize::from(extra))
     }
 }
 
@@ -7239,4 +7378,2816 @@ pub unsafe extern "C" fn scan_prefer_chan(ssid: *const u8) -> u8 {
         )
     };
     1
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const RSN_CAP_MFPR: u32 = 0x0040;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const RSN_CAP_MFPC: u32 = 0x0080;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const RSN_CAP_SPP_AMSDU_CAPABLE: u32 = 0x0400;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const RSN_CAP_SPP_AMSDU_REQUIRED: u32 = 0x0800;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_8021X: u32 = 0x00010;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_PSK: u32 = 0x00020;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_PSK_SHA256: u32 = 0x00100;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_SAE: u32 = 0x00200;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_8021X_SHA256: u32 = 0x00400;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_8021X_SUITE_B_192: u32 = 0x02000;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_FT_PSK: u32 = 0x04000;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_OWE: u32 = 0x08000;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_SAE_EXT_KEY: u32 = 0x10000;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_DPP: u32 = 0x20000;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AKM_FT_SAE: u32 = 0x40000;
+#[cfg(port_name = "ieee80211_parse_rsn")]
+const AUTHMODE_INVALID: u8 = 19;
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+unsafe fn rsn_load_le16(p: *const u8) -> u32 {
+    u32::from(unsafe { ptr::read(p) }) | (u32::from(unsafe { ptr::read(p.add(1)) }) << 8)
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+unsafe fn rsn_load_le32(p: *const u8) -> u32 {
+    unsafe { rsn_load_le16(p) | (rsn_load_le16(p.add(2)) << 16) }
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+unsafe fn rsn_store_profile_u32(profile: *mut u8, offset: usize, value: u32) {
+    unsafe { ptr::write_unaligned(profile.add(offset).cast(), value) };
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+unsafe fn rsn_profile_u32(profile: *const u8, offset: usize) -> u32 {
+    unsafe { ptr::read_unaligned(profile.add(offset).cast()) }
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+fn rsn_akm_mask(selector: u32) -> u32 {
+    match selector {
+        0x01ac_0f00 => AKM_8021X,
+        0x02ac_0f00 => AKM_PSK,
+        0x04ac_0f00 => AKM_FT_PSK,
+        0x05ac_0f00 => AKM_8021X_SHA256,
+        0x06ac_0f00 => AKM_PSK_SHA256,
+        0x08ac_0f00 => AKM_SAE,
+        0x09ac_0f00 => AKM_FT_SAE,
+        0x0cac_0f00 => AKM_8021X_SUITE_B_192,
+        0x12ac_0f00 => AKM_OWE,
+        0x18ac_0f00 => AKM_SAE_EXT_KEY,
+        0x029a_6f50 => AKM_DPP,
+        _ => 0,
+    }
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+fn rsn_legacy_pmf_cipher(cipher: u8) -> bool {
+    cipher == 3 || cipher == 11 || cipher == 12
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[inline(always)]
+unsafe fn rsn_incompatible(profile: *mut u8) -> c_int {
+    unsafe { ptr::write(profile.add(136), 1) };
+    0
+}
+
+#[cfg(port_name = "ieee80211_parse_rsn")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_parse_rsn(profile: *mut u8, ie: *const u8) -> c_int {
+    trace_entry!(ieee80211_parse_rsn);
+    if ie.is_null() {
+        return 0;
+    }
+
+    unsafe {
+        ic_write_u8(0x200, 3);
+        ic_write_u8(0x1fe, 3);
+        ic_write_u16(0x1fc, 0x0403);
+        ic_write_u8(0x206, 9);
+    }
+    let pmf_enabled = u32::from(unsafe { nvs_u8(0x360) });
+    let pmf_required = if unsafe { nvs_u8(0x361) } != 0 {
+        1
+    } else {
+        u32::from(unsafe { ic_u8(0x293) })
+    };
+    let mut remaining = c_int::from(unsafe { ptr::read(ie.add(1)) });
+    if remaining == 1 {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"rsn: %s truncated".as_ptr().cast(),
+                c"version".as_ptr(),
+            )
+        };
+        return 0;
+    }
+    let mut p = unsafe { ie.add(2) };
+    if unsafe { is_rsne_override_oui(ie) } != 0 {
+        p = unsafe { ie.add(6) };
+        remaining -= 4;
+    }
+    if unsafe { rsn_load_le16(p) } != 1 {
+        unsafe { wifi_log(1, 8, 4, c"rsn: invalid version".as_ptr().cast()) };
+        return 0;
+    }
+
+    let mut caps = 0u32;
+    let mut default_pairwise = true;
+    let mut default_akm = true;
+    let mut akm = 0u32;
+    let mut cipher_arg = 0u8;
+    let mut no_capabilities = false;
+
+    if remaining == 2 {
+        unsafe { wifi_log(1, 8, 4, c"rsn: end version".as_ptr().cast()) };
+        no_capabilities = true;
+    } else {
+        if (remaining - 3) as u32 <= 2 {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"rsn: %s truncated".as_ptr().cast(),
+                    c"group cipher suite".as_ptr(),
+                )
+            };
+            return 0;
+        }
+        let cipher = unsafe { rsn_cipher_external(p.add(2), &raw mut cipher_arg) };
+        if cipher & !32 == 0 {
+            return unsafe { rsn_incompatible(profile) };
+        }
+        unsafe { ic_write_u8(0x200, cipher as u8) };
+        if remaining == 6 {
+            unsafe { wifi_log(1, 8, 4, c"rsn: end gcipher".as_ptr().cast()) };
+            no_capabilities = true;
+        } else {
+            if remaining == 7 {
+                unsafe {
+                    wifi_log(
+                        1,
+                        8,
+                        4,
+                        c"rsn: %s truncated".as_ptr().cast(),
+                        c"pairwise cipher suite count".as_ptr(),
+                    )
+                };
+                return 0;
+            }
+            let count = unsafe { rsn_load_le16(p.add(6)) };
+            p = unsafe { p.add(8) };
+            remaining -= 8;
+            if count != 0 {
+                if remaining > 0 && remaining < 4 {
+                    unsafe {
+                        wifi_log(
+                            1,
+                            8,
+                            4,
+                            c"rsn: %s truncated".as_ptr().cast(),
+                            c"pairwise cipher suite".as_ptr(),
+                        )
+                    };
+                    return 0;
+                }
+                unsafe { ic_write_u8(0x1fe, 32) };
+                for _ in 0..count {
+                    if remaining <= 0 {
+                        break;
+                    }
+                    let cipher = unsafe { rsn_cipher_external(p, &raw mut cipher_arg) };
+                    if cipher != 32 && unsafe { ieee80211_better_rsn_pairwise_cipher(cipher) } != 0
+                    {
+                        unsafe { ic_write_u8(0x1fe, cipher as u8) };
+                    }
+                    p = unsafe { p.add(4) };
+                    remaining -= 4;
+                }
+                default_pairwise = false;
+            } else if remaining == 0 {
+                unsafe { wifi_log(1, 8, 4, c"rsn: end pcipher counter".as_ptr().cast()) };
+                no_capabilities = true;
+            }
+
+            if !no_capabilities {
+                if unsafe { ic_u8(0x1fe) } == 32 {
+                    unsafe { wifi_log(1, 8, 4, c"invalid pcipher".as_ptr().cast()) };
+                    return unsafe { rsn_incompatible(profile) };
+                }
+                if remaining == 0 {
+                    unsafe { wifi_log(1, 8, 4, c"rsn: end pcipher".as_ptr().cast()) };
+                    no_capabilities = true;
+                } else {
+                    if remaining == 1 {
+                        unsafe {
+                            wifi_log(
+                                1,
+                                8,
+                                4,
+                                c"rsn: %s truncated".as_ptr().cast(),
+                                c"AKM suite count".as_ptr(),
+                            )
+                        };
+                        return 0;
+                    }
+                    let count = unsafe { rsn_load_le16(p) };
+                    p = unsafe { p.add(2) };
+                    remaining -= 2;
+                    if count != 0 {
+                        if remaining > 0 && remaining < 4 {
+                            unsafe {
+                                wifi_log(
+                                    1,
+                                    8,
+                                    4,
+                                    c"rsn: %s truncated".as_ptr().cast(),
+                                    c"AKM suite".as_ptr(),
+                                )
+                            };
+                            return 0;
+                        }
+                        unsafe { ic_write_u8(0x1fd, AUTHMODE_INVALID) };
+                        for _ in 0..count {
+                            if remaining <= 0 {
+                                break;
+                            }
+                            akm |= rsn_akm_mask(unsafe { rsn_load_le32(p) });
+                            p = unsafe { p.add(4) };
+                            remaining -= 4;
+                        }
+                        default_akm = false;
+                    } else if remaining == 0 {
+                        unsafe { wifi_log(1, 8, 4, c"rsn: end pcipher counter".as_ptr().cast()) };
+                        no_capabilities = true;
+                    }
+                    unsafe { rsn_store_profile_u32(profile, 140, akm) };
+                    if !no_capabilities {
+                        if remaining == 0 {
+                            no_capabilities = true;
+                        } else {
+                            if remaining == 1 {
+                                unsafe {
+                                    wifi_log(
+                                        1,
+                                        8,
+                                        4,
+                                        c"rsn: %s truncated".as_ptr().cast(),
+                                        c"Cap".as_ptr(),
+                                    )
+                                };
+                                return 0;
+                            }
+                            caps = unsafe { rsn_load_le16(p) };
+                            if remaining != 2 {
+                                if remaining == 3 {
+                                    unsafe {
+                                        wifi_log(
+                                            1,
+                                            8,
+                                            4,
+                                            c"rsn: %s truncated".as_ptr().cast(),
+                                            c"PMKID count".as_ptr(),
+                                        )
+                                    };
+                                    return 0;
+                                }
+                                let pmkid_bytes =
+                                    (16 * unsafe { rsn_load_le16(p.add(2)) }) as c_int;
+                                remaining -= 4;
+                                if remaining > 0 && remaining < pmkid_bytes {
+                                    unsafe {
+                                        wifi_log(
+                                            1,
+                                            8,
+                                            4,
+                                            c"rsn: %s truncated".as_ptr().cast(),
+                                            c"PMKID list".as_ptr(),
+                                        )
+                                    };
+                                    return 0;
+                                }
+                                remaining -= pmkid_bytes;
+                                if remaining != 0 {
+                                    if pmf_enabled == 0 {
+                                        if caps & RSN_CAP_MFPR != 0 {
+                                            return unsafe { rsn_incompatible(profile) };
+                                        }
+                                    } else {
+                                        if (remaining - 1) as u32 <= 2 {
+                                            unsafe {
+                                                wifi_log(
+                                                    1,
+                                                    8,
+                                                    4,
+                                                    c"rsn: %s truncated".as_ptr().cast(),
+                                                    c"Group Mgmt cipher suite".as_ptr(),
+                                                )
+                                            };
+                                            return 0;
+                                        }
+                                        let cipher = unsafe {
+                                            rsn_cipher_external(
+                                                p.add(4 + pmkid_bytes as usize),
+                                                &raw mut cipher_arg,
+                                            )
+                                        };
+                                        if cipher != 9 && cipher != 13 && cipher != 14 {
+                                            unsafe {
+                                                wifi_log(
+                                                    1,
+                                                    32,
+                                                    2,
+                                                    c"Unsupported Group Mgmt cipher %d"
+                                                        .as_ptr()
+                                                        .cast(),
+                                                    cipher as c_int,
+                                                )
+                                            };
+                                            return unsafe { rsn_incompatible(profile) };
+                                        }
+                                        unsafe { ic_write_u8(0x206, cipher as u8) };
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if no_capabilities {
+        if pmf_enabled != 0 && pmf_required != 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    32,
+                    3,
+                    c"AP not PMF Capable when STA requires, reject profile"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            return unsafe { rsn_incompatible(profile) };
+        }
+        caps = 0;
+    } else if pmf_enabled == 0 {
+        if caps & RSN_CAP_MFPR != 0 {
+            return unsafe { rsn_incompatible(profile) };
+        }
+    } else if caps & RSN_CAP_MFPC == 0 {
+        if pmf_required != 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    32,
+                    3,
+                    c"AP not PMF Capable when STA requires, reject profile"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            return unsafe { rsn_incompatible(profile) };
+        }
+    } else if rsn_legacy_pmf_cipher(unsafe { ic_u8(0x1fe) }) {
+        unsafe { ic_write_u16(0x204, 1) };
+    } else if caps & RSN_CAP_MFPR != 0 {
+        let suffix = if unsafe { rsn_profile_u32(profile, 52) } != 0 {
+            c", will try fallback with WPA IE".as_ptr()
+        } else {
+            c"".as_ptr()
+        };
+        unsafe {
+            wifi_log(
+                1,
+                32,
+                2,
+                c"PMF required but TKIP-only pairwise in RSN IE%s"
+                    .as_ptr()
+                    .cast(),
+                suffix,
+            )
+        };
+        return 0;
+    } else if !rsn_legacy_pmf_cipher(unsafe { ic_u8(0x200) })
+        && (matches!(akm, AKM_OWE | AKM_SAE_EXT_KEY | AKM_SAE | AKM_FT_SAE)
+            || akm == AKM_FT_SAE | AKM_SAE_EXT_KEY | AKM_SAE)
+    {
+        unsafe {
+            wifi_log(
+                1,
+                32,
+                2,
+                c"Rejecting PMF incapable ciphers for OWE/WPA3-Personal only auth mode"
+                    .as_ptr()
+                    .cast(),
+            )
+        };
+        return 0;
+    } else {
+        unsafe {
+            wifi_log(
+                1,
+                32,
+                2,
+                c"Pairwise cipher must be AES-CCM/GCM for PMF %d,  Disable PMF for this connection."
+                    .as_ptr()
+                    .cast(),
+                c_int::from(ic_u8(0x1fe)),
+            );
+            ic_write_u16(0x204, 0);
+        }
+    }
+
+    if caps & RSN_CAP_SPP_AMSDU_CAPABLE != 0 {
+        unsafe { ptr::write(profile.add(125), 1) };
+    }
+    if caps & RSN_CAP_SPP_AMSDU_REQUIRED != 0 {
+        unsafe { ptr::write(profile.add(126), 1) };
+    }
+
+    let wpa2_cb = unsafe { ic_u32(0x1b8) } != 0;
+    let pmf_config = unsafe { ic_u16(0x204) } != 0;
+
+    if unsafe { sta_is_wifi_ent_enabled() } != 0
+        && akm & AKM_8021X_SUITE_B_192 != 0
+        && wpa2_cb
+        && pmf_config
+        && caps & RSN_CAP_MFPR != 0
+    {
+        unsafe {
+            ic_write_u8(0x1fd, 0x0d);
+            ptr::write(profile.add(124), 10);
+        }
+    } else if akm & AKM_DPP != 0
+        && pmf_enabled != 0
+        && caps & RSN_CAP_MFPC != 0
+        && unsafe { ic_u8(0x2f4) } != 0
+    {
+        unsafe {
+            ic_write_u8(0x1fd, 0x11);
+            ptr::write(profile.add(124), 13);
+        }
+    } else if akm & (AKM_FT_SAE | AKM_SAE_EXT_KEY | AKM_SAE) != 0 {
+        let mut rejected: Option<(*const u8, u32)> = None;
+        if unsafe { sta_is_wpa3_enabled() } == 0 || !pmf_config || unsafe { ic_u8(0x200) } == 1 {
+            if akm & AKM_PSK_SHA256 != 0 {
+                unsafe {
+                    wifi_log(
+                        1,
+                        4,
+                        4,
+                        c"AP does not fulfill WPA3 requirements. Using auth WPA2_AUTH_PSK_SHA256"
+                            .as_ptr()
+                            .cast(),
+                    );
+                    ic_write_u8(0x1fd, 8);
+                    ptr::write(profile.add(124), 3);
+                }
+            } else if akm & AKM_PSK != 0 {
+                unsafe {
+                    wifi_log(
+                        1,
+                        4,
+                        4,
+                        c"AP does not fulfill WPA3 requirements. Using auth WPA2_AUTH_PSK"
+                            .as_ptr()
+                            .cast(),
+                    );
+                    ic_write_u8(0x1fd, 5);
+                    ptr::write(profile.add(124), 3);
+                }
+            } else {
+                rejected = Some((
+                    c"AP does not fulfill WPA3 requirements Invalid AP configuration".as_ptr(),
+                    4,
+                ));
+            }
+        } else if caps & RSN_CAP_MFPC != 0 && akm & (AKM_FT_PSK | AKM_PSK_SHA256 | AKM_PSK) != 0 {
+            if akm & AKM_SAE_EXT_KEY != 0 {
+                unsafe {
+                    ic_write_u16(0x1fc, 0x1006);
+                    ptr::write(profile.add(124), 7);
+                }
+            } else if akm & AKM_FT_SAE != 0 {
+                if unsafe { nvs_u8(0x414) } != 0 && unsafe { sta_is_11r_enabled() } != 0 {
+                    unsafe {
+                        ic_write_u16(0x1fc, 0x1206);
+                        ptr::write(profile.add(124), 7);
+                    }
+                } else if akm & AKM_SAE == 0 {
+                    if akm & (AKM_PSK_SHA256 | AKM_PSK) != 0 {
+                        unsafe {
+                            ic_write_u8(0x1fd, if akm & AKM_PSK_SHA256 != 0 { 8 } else { 5 });
+                            wifi_log(
+                                1,
+                                4,
+                                2,
+                                c"FT-SAE present but FT disabled, falling back to WPA2-PSK"
+                                    .as_ptr()
+                                    .cast(),
+                            );
+                            ptr::write(profile.add(124), 3);
+                        }
+                    } else {
+                        rejected = Some((
+                            c"Only FT AKMs present but FT disabled, cannot connect".as_ptr(),
+                            2,
+                        ));
+                    }
+                }
+            }
+            if rejected.is_none() && akm & AKM_SAE != 0 {
+                unsafe {
+                    ic_write_u16(0x1fc, 0x0906);
+                    ptr::write(profile.add(124), 7);
+                }
+            }
+        } else if caps & RSN_CAP_MFPR != 0 {
+            if akm & AKM_SAE_EXT_KEY != 0 {
+                unsafe { ic_write_u8(0x1fd, 0x10) };
+            } else if akm & AKM_FT_SAE != 0 {
+                if unsafe { nvs_u8(0x414) } != 0 && unsafe { sta_is_11r_enabled() } != 0 {
+                    unsafe { ic_write_u8(0x1fd, 0x12) };
+                } else if akm & AKM_SAE != 0 {
+                    unsafe { ic_write_u8(0x1fd, 9) };
+                } else {
+                    rejected = Some((
+                        c"FT-SAE present but FT disabled, cannot use WPA3-only profile".as_ptr(),
+                        2,
+                    ));
+                }
+            } else if akm & AKM_SAE != 0 {
+                unsafe { ic_write_u8(0x1fd, 9) };
+            }
+            if rejected.is_none() {
+                unsafe {
+                    ic_write_u8(0x1fc, 6);
+                    ptr::write(profile.add(124), 6);
+                }
+            }
+        } else {
+            rejected = Some((
+                c"WPA3 AP does not have PMF-required capability in RSNE".as_ptr(),
+                4,
+            ));
+        }
+        if let Some((message, level)) = rejected {
+            unsafe {
+                wifi_log(1, 4, level, message.cast());
+                ic_write_u8(0x1fd, AUTHMODE_INVALID);
+            }
+            return unsafe { rsn_incompatible(profile) };
+        }
+    } else if akm & AKM_OWE != 0 && pmf_enabled != 0 {
+        if caps & RSN_CAP_MFPR == 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    4,
+                    c"Rejecting OWE AP as it does not advertise PMF-required RSN capability"
+                        .as_ptr()
+                        .cast(),
+                );
+                ic_write_u8(0x1fd, AUTHMODE_INVALID);
+            }
+            return unsafe { rsn_incompatible(profile) };
+        }
+        unsafe {
+            ic_write_u16(0x1fc, 0x0f09);
+            ptr::write(profile.add(124), 9);
+        }
+    } else if unsafe { sta_is_wifi_ent_enabled() } != 0
+        && wpa2_cb
+        && akm & (AKM_8021X_SHA256 | AKM_8021X) != 0
+    {
+        if !pmf_config || unsafe { ic_u8(0x200) } == 1 {
+            unsafe {
+                ic_write_u8(0x1fd, if akm & AKM_8021X_SHA256 != 0 { 0x0a } else { 4 });
+                ptr::write(profile.add(124), 5);
+            }
+        } else if akm & AKM_8021X_SHA256 == 0 {
+            unsafe {
+                ic_write_u8(0x1fd, 4);
+                ptr::write(profile.add(124), 5);
+            }
+        } else if unsafe { rsn_profile_u32(profile, 52) } != 0 {
+            unsafe {
+                ic_write_u8(0x1fd, 0x0a);
+                ptr::write(profile.add(124), 5);
+            }
+        } else {
+            let mode = if akm == AKM_8021X_SHA256 && caps & RSN_CAP_MFPR != 0 {
+                14
+            } else if caps & RSN_CAP_MFPC != 0 {
+                15
+            } else {
+                5
+            };
+            unsafe {
+                ptr::write(profile.add(124), mode);
+                ic_write_u8(0x1fd, 0x0a);
+            }
+        }
+    } else if akm & AKM_FT_PSK != 0 {
+        if unsafe { nvs_u8(0x414) } != 0 && unsafe { sta_is_11r_enabled() } != 0 {
+            unsafe {
+                ic_write_u16(0x1fc, 0x0e08);
+                ptr::write(profile.add(124), 3);
+            }
+        } else if akm & AKM_PSK_SHA256 != 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    2,
+                    c"FT-PSK present but FT disabled, falling back to WPA2-PSK"
+                        .as_ptr()
+                        .cast(),
+                );
+                ic_write_u8(0x1fd, 8);
+                ptr::write(profile.add(124), 3);
+            }
+        } else if akm & AKM_PSK != 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    2,
+                    c"FT-PSK present but FT disabled, falling back to WPA2-PSK"
+                        .as_ptr()
+                        .cast(),
+                );
+                ic_write_u8(0x1fd, 5);
+                ptr::write(profile.add(124), 3);
+            }
+        } else {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    2,
+                    c"FT-PSK present but FT disabled, cannot connect"
+                        .as_ptr()
+                        .cast(),
+                );
+                ic_write_u8(0x1fd, AUTHMODE_INVALID);
+            }
+            return unsafe { rsn_incompatible(profile) };
+        }
+    } else if akm & AKM_PSK_SHA256 != 0 {
+        unsafe {
+            ic_write_u8(0x1fd, 8);
+            ptr::write(profile.add(124), 3);
+        }
+    } else if akm & AKM_PSK != 0 {
+        unsafe {
+            ic_write_u8(0x1fd, 5);
+            ptr::write(profile.add(124), 3);
+        }
+    } else if akm & AKM_DPP != 0 && pmf_enabled != 0 {
+        if caps & RSN_CAP_MFPR == 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    4,
+                    c"Rejecting DPP AP as it does not advertise PMF-required RSN capability"
+                        .as_ptr()
+                        .cast(),
+                );
+                ic_write_u8(0x1fd, AUTHMODE_INVALID);
+            }
+            return unsafe { rsn_incompatible(profile) };
+        }
+        if unsafe { ic_u8(0x2f4) } != 0 {
+            unsafe {
+                ic_write_u8(0x1fd, 0x11);
+                ptr::write(profile.add(124), 13);
+            }
+        } else {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    4,
+                    c"DPP-only AP but no DPP credentials".as_ptr().cast(),
+                );
+                ic_write_u8(0x1fd, AUTHMODE_INVALID);
+            }
+            return unsafe { rsn_incompatible(profile) };
+        }
+    }
+
+    let authmode = unsafe { ic_u8(0x1fd) };
+    if wpa2_cb {
+        if authmode != 4 && authmode != 0x0a && authmode != 0x0d {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"AKM mismatch: AP is not Enterprise".as_ptr().cast(),
+                )
+            };
+            return unsafe { rsn_incompatible(profile) };
+        }
+    } else if authmode == AUTHMODE_INVALID {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                if akm & (AKM_8021X_SUITE_B_192 | AKM_8021X_SHA256 | AKM_8021X) != 0 {
+                    c"AKM mismatch: AP is Enterprise".as_ptr().cast()
+                } else {
+                    c"invalid akm".as_ptr().cast()
+                },
+            )
+        };
+        return unsafe { rsn_incompatible(profile) };
+    }
+
+    if authmode == 0x0f {
+        if unsafe { nvs_u8(0x415) } == 0 {
+            unsafe {
+                ptr::write(profile.add(136), 1);
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"OWE beacon received but OWE is not enabled"
+                        .as_ptr()
+                        .cast(),
+                );
+            }
+            return 0;
+        }
+    } else if authmode == AUTHMODE_INVALID {
+        return unsafe { rsn_incompatible(profile) };
+    }
+
+    if default_akm || default_pairwise {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"RSNE no completed: akm=%d pairwise=%d".as_ptr().cast(),
+                c_int::from(default_akm),
+                c_int::from(default_pairwise),
+            );
+            ic_write_u8(0x203, 0);
+        }
+    } else {
+        unsafe { ic_write_u8(0x203, 1) };
+    }
+
+    if unsafe { ic_u8(0x1fe) } == 1 {
+        let mode = unsafe { ptr::read(profile.add(124)) };
+        if mode == 3 {
+            unsafe {
+                wifi_log(
+                    1,
+                    32,
+                    2,
+                    c"TKIP-only pairwise in RSN IE, downgrading WPA2-PSK to WPA-PSK"
+                        .as_ptr()
+                        .cast(),
+                );
+                ptr::write(profile.add(124), 2);
+            }
+        } else if mode == 5 {
+            unsafe {
+                wifi_log(
+                    1,
+                    32,
+                    2,
+                    c"TKIP-only pairwise in RSN IE, downgrading WPA2-Enterprise to WPA-Enterprise"
+                        .as_ptr()
+                        .cast(),
+                );
+                ptr::write(profile.add(124), 16);
+            }
+        }
+    }
+
+    let threshold = u32::from(unsafe { ic_u8(0x293) });
+    if threshold == 0 {
+        return 1;
+    }
+    if wpa2_cb && (akm == AKM_8021X || caps & RSN_CAP_MFPR == 0) {
+        unsafe {
+            wifi_log(1, 4, 4, c"Received WPA3-Enterprise disable transition bit, required authmode is greater than WPA2".as_ptr().cast());
+            ptr::write(&raw mut g_authmode_threshold_failure, 1);
+        }
+        return 0;
+    }
+    let mode = unsafe { ptr::read(profile.add(124)) };
+    if mode == 6 || mode == 7 {
+        return threshold as c_int;
+    }
+    unsafe {
+        wifi_log(1, 4, 4, c"Received WPA3-Personal disable transition bit, required authmode is greater than WPA2".as_ptr().cast());
+        ptr::write(&raw mut g_authmode_threshold_failure, 1);
+    }
+    0
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn beacon_load_u16(p: *const u8) -> u16 {
+    u16::from(unsafe { ptr::read(p) }) | (u16::from(unsafe { ptr::read(p.add(1)) }) << 8)
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn beacon_load_u32(p: *const u8) -> u32 {
+    u32::from(unsafe { ptr::read(p) })
+        | (u32::from(unsafe { ptr::read(p.add(1)) }) << 8)
+        | (u32::from(unsafe { ptr::read(p.add(2)) }) << 16)
+        | (u32::from(unsafe { ptr::read(p.add(3)) }) << 24)
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn beacon_store_u16(p: *mut u8, value: u16) {
+    unsafe {
+        ptr::write(p, value as u8);
+        ptr::write(p.add(1), (value >> 8) as u8);
+    }
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn beacon_store_u32(p: *mut u8, value: u32) {
+    unsafe { ptr::write_unaligned(p.cast(), value) };
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn parse_beacon_pointer(p: *const u8) -> *mut u8 {
+    unsafe { beacon_load_u32(p) as usize as *mut u8 }
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn beacon_store_pointer(p: *mut u8, value: *const u8) {
+    unsafe { beacon_store_u32(p, value as usize as u32) };
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[inline(always)]
+unsafe fn beacon_override_enabled() -> bool {
+    unsafe { nvs_u8(0x4a8) == 0 && nvs_u8(0x360) != 0 }
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+unsafe fn beacon_parse_vendor(
+    context: *mut u8,
+    output: *mut u8,
+    ie: *mut u8,
+    sender: *const u8,
+    doubled: u32,
+    argument: c_int,
+) {
+    let mut length = u32::from(unsafe { ptr::read(ie.add(1)) });
+    if length > 3 && unsafe { beacon_load_u32(ie.add(2)) } == 0x01f2_5000 {
+        unsafe { beacon_store_pointer(output.add(52), ie) };
+        return;
+    }
+    if unsafe { is_rsne_override_oui(ie) } != 0 && unsafe { beacon_override_enabled() } {
+        unsafe { beacon_store_pointer(output.add(152), ie) };
+        return;
+    }
+    if length > 3 {
+        let kind = unsafe { beacon_load_u32(ie.add(2)) };
+        if kind == 0x2b9a_6f50 && unsafe { beacon_override_enabled() } {
+            unsafe { beacon_store_pointer(output.add(156), ie) };
+            return;
+        }
+        if length > 5 && kind == 0x02f2_5000 && unsafe { ptr::read(ie.add(6)) } <= 1 {
+            unsafe { beacon_store_pointer(output.add(64), ie) };
+            return;
+        }
+        if kind == 0x04f2_5000 {
+            unsafe { beacon_store_pointer(output.add(80), ie) };
+            return;
+        }
+        if kind == 0x1c9a_6f50 {
+            unsafe { beacon_store_pointer(output.add(128), ie) };
+            return;
+        }
+    }
+
+    if unsafe { ic_u32(0x2a8) } != 0
+        && length > 3
+        && unsafe { beacon_load_u32(ie.add(2)) } == 0x0734_fe18
+    {
+        unsafe {
+            ptr::write(output.add(112), 1);
+            memcpy(output.add(148).cast(), ie.add(7).cast(), 4);
+        }
+        return;
+    }
+
+    if unsafe { ic_u32(0x74) } != 0 {
+        let raw = unsafe { beacon_load_u32((&raw const esp_mesh_quick_funcs).add(8)) };
+        let matches: unsafe extern "C" fn(*const u8, *const u8) -> c_int =
+            unsafe { mem::transmute(raw as usize) };
+        if unsafe { matches(ie, sender) } == 0 {
+            const SLOTS: [usize; 8] = [76, 84, 88, 92, 96, 100, 80, 104];
+            const OFFSETS: [usize; 8] = [84, 36, 88, 92, 96, 100, 104, 108];
+            for index in 0..SLOTS.len() {
+                let raw =
+                    unsafe { beacon_load_u32((&raw const esp_mesh_quick_funcs).add(SLOTS[index])) };
+                let test: unsafe extern "C" fn(*const u8) -> c_int =
+                    unsafe { mem::transmute(raw as usize) };
+                if unsafe { test(ie) } != 0 {
+                    let value = if index == 1 { unsafe { ie.add(7) } } else { ie };
+                    unsafe { beacon_store_pointer(output.add(OFFSETS[index]), value) };
+                    break;
+                }
+            }
+            return;
+        }
+    }
+
+    length = u32::from(unsafe { ptr::read(ie.add(1)) });
+    if length > 3 {
+        let kind = unsafe { beacon_load_u32(ie.add(2)) };
+        if kind == 0x0334_fe18 {
+            return;
+        }
+        if kind == 0xdd34_fe18 {
+            let raw = unsafe { ic_u32(0x9c) };
+            if raw != 0 {
+                let callback: unsafe extern "C" fn(u8, *const u8, *const u8, *const u8, u8, c_int) =
+                    unsafe { mem::transmute(raw as usize) };
+                unsafe {
+                    callback(
+                        doubled as u8,
+                        sender,
+                        ie.add(7),
+                        ie.add(10),
+                        length.wrapping_sub(8) as u8,
+                        argument,
+                    )
+                };
+            }
+            return;
+        }
+    }
+
+    let vap = unsafe { parse_beacon_pointer(context) };
+    if unsafe { beacon_load_u32(vap.add(0x144)) } & 0x1000_0000 == 0 {
+        if length > 3 && unsafe { beacon_load_u32(ie.add(2)) } & 0x00ff_ffff != 0x0034_fe18 {
+            let raw = unsafe { ic_u32(0xc8) };
+            if raw != 0 {
+                let callback: unsafe extern "C" fn(*mut c_void, u32, *const u8, *const u8, c_int) =
+                    unsafe { mem::transmute(raw as usize) };
+                unsafe { callback(ic_pointer(0xcc), doubled, sender, ie, argument) };
+            }
+        }
+    } else if length > 3 {
+        let kind = unsafe { beacon_load_u32(ie.add(2)) };
+        if (kind == 0x334c_9000 && unsafe { parse_beacon_pointer(output.add(68)) }.is_null())
+            || (kind == 0x344c_9000 && unsafe { parse_beacon_pointer(output.add(72)) }.is_null())
+        {
+            unsafe { beacon_store_pointer(output.add(68), ie) };
+        }
+    }
+}
+
+#[cfg(port_name = "ieee80211_parse_beacon")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_parse_beacon(
+    context: *mut u8,
+    rx: *mut u8,
+    output: *mut u8,
+    selector: u32,
+    argument: c_int,
+) -> c_int {
+    trace_entry!(ieee80211_parse_beacon);
+    if context.is_null() || unsafe { beacon_load_u32(context) } == 0 {
+        unsafe {
+            wifi_log(
+                1,
+                2048,
+                1,
+                c"%s %d\n".as_ptr().cast(),
+                c"ieee80211_input.c".as_ptr(),
+                663,
+            )
+        };
+        loop {
+            core::hint::spin_loop();
+        }
+    }
+
+    let body_length = u32::from(unsafe { beacon_load_u16(rx.add(0x16)) });
+    let descriptor = unsafe { parse_beacon_pointer(rx.add(4)) };
+    let frame = unsafe { parse_beacon_pointer(descriptor.add(4)) };
+    if body_length <= 11 {
+        return 1;
+    }
+    unsafe { memset(output.add(4).cast(), 0, 156) };
+
+    let sender = unsafe { frame.add(10) };
+    let mut ie = unsafe { frame.add(36) };
+    let mut remaining = body_length as c_int - 12;
+    unsafe {
+        beacon_store_u32(output.add(144), argument as u32);
+        beacon_store_pointer(output.add(28), frame.add(24));
+        beacon_store_pointer(output, sender);
+        beacon_store_u16(output.add(10), beacon_load_u16(frame.add(32)));
+        beacon_store_u16(output.add(6), beacon_load_u16(frame.add(34)));
+    }
+    let metadata = unsafe { parse_beacon_pointer(rx.add(0x2c)) };
+    let mut channel = u32::from(unsafe { ptr::read(metadata.add(8)) });
+    unsafe {
+        ptr::write(output.add(5), channel as u8);
+        ptr::write(output.add(4), channel as u8);
+        beacon_store_u32(output.add(20), remaining as u32);
+        beacon_store_pointer(output.add(16), ie);
+    }
+
+    let mut seen_ssid = false;
+    let mut seen_ds = false;
+    let doubled = selector.wrapping_shl(1);
+    while remaining > 1 {
+        let length = u32::from(unsafe { ptr::read(ie.add(1)) });
+        if length + 1 >= remaining as u32 {
+            return 1;
+        }
+        match unsafe { ptr::read(ie) } {
+            0 => {
+                if !seen_ssid {
+                    unsafe { beacon_store_pointer(output.add(36), ie) };
+                    seen_ssid = true;
+                }
+            }
+            1 => unsafe { beacon_store_pointer(output.add(40), ie) },
+            3 => {
+                unsafe { ptr::write(output.add(4), ptr::read(ie.add(2))) };
+                seen_ds = true;
+            }
+            5 => unsafe {
+                beacon_store_pointer(output.add(24), ie);
+                let base = parse_beacon_pointer(parse_beacon_pointer(rx.add(4)).add(4));
+                ptr::write(
+                    output.add(12),
+                    (ie as usize).wrapping_sub(base as usize) as u8,
+                );
+            },
+            7 => unsafe { beacon_store_pointer(output.add(32), ie) },
+            37 => unsafe { beacon_store_pointer(output.add(76), ie) },
+            42 => {
+                if length == 1 {
+                    unsafe {
+                        beacon_store_u16(output.add(8), 0x100 | u16::from(ptr::read(ie.add(2))))
+                    };
+                }
+            }
+            45 => unsafe { beacon_store_pointer(output.add(68), ie) },
+            48 => unsafe { beacon_store_pointer(output.add(60), ie) },
+            50 => unsafe { beacon_store_pointer(output.add(44), ie) },
+            61 => unsafe { beacon_store_pointer(output.add(72), ie) },
+            68 => unsafe { beacon_store_pointer(output.add(56), ie) },
+            74 => unsafe { beacon_store_pointer(output.add(116), ie) },
+            127 => unsafe { beacon_store_pointer(output.add(120), ie) },
+            221 => unsafe { beacon_parse_vendor(context, output, ie, sender, doubled, argument) },
+            244 => unsafe { beacon_store_pointer(output.add(132), ie) },
+            _ => {}
+        }
+        let step = u32::from(unsafe { ptr::read(ie.add(1)) }) + 2;
+        remaining -= step as c_int;
+        ie = unsafe { ie.add(step as usize) };
+    }
+
+    let rates = unsafe { parse_beacon_pointer(output.add(40)) };
+    let mut result = if rates.is_null() {
+        2
+    } else {
+        let rates_length = u32::from(unsafe { ptr::read(rates.add(1)) });
+        let extended = unsafe { parse_beacon_pointer(output.add(44)) };
+        let mut value = if rates_length >= 16 { 2 } else { 0 };
+        if !extended.is_null()
+            && c_int::from(unsafe { ptr::read(extended.add(1)) }) > 15 - rates_length as c_int
+        {
+            value |= 4;
+        }
+        value
+    };
+    let ssid = unsafe { parse_beacon_pointer(output.add(36)) };
+    if ssid.is_null() || unsafe { ptr::read(ssid.add(1)) } > 32 {
+        result |= 8;
+    }
+    let country = unsafe { parse_beacon_pointer(output.add(32)) };
+    if !country.is_null() && unsafe { ptr::read(country.add(1)) } <= 2 {
+        unsafe { beacon_store_u32(output.add(32), 0) };
+    }
+    if unsafe { ic_u32(0x74) } != 0 {
+        let csa = unsafe { parse_beacon_pointer(output.add(76)) };
+        if !csa.is_null() && unsafe { ptr::read(csa.add(1)) } <= 2 {
+            result |= 128;
+        }
+    }
+    let htcap = unsafe { parse_beacon_pointer(output.add(68)) };
+    if !htcap.is_null()
+        && unsafe { ptr::read(htcap.add(1)) }
+            < if unsafe { ptr::read(htcap) } == 221 {
+                30
+            } else {
+                26
+            }
+    {
+        unsafe { beacon_store_u32(output.add(68), 0) };
+    }
+    let htinfo = unsafe { parse_beacon_pointer(output.add(72)) };
+    if htinfo.is_null() {
+        if !seen_ds {
+            let control = unsafe { parse_beacon_pointer(rx.add(0x2c)) };
+            unsafe { ptr::write(output.add(4), ptr::read(control.add(8))) };
+        }
+    } else {
+        if unsafe { ptr::read(htinfo.add(1)) }
+            < if unsafe { ptr::read(htinfo) } == 221 {
+                26
+            } else {
+                22
+            }
+        {
+            unsafe { beacon_store_u32(output.add(72), 0) };
+        }
+        if !seen_ds {
+            let mut current = unsafe { parse_beacon_pointer(output.add(72)) };
+            if !current.is_null() {
+                if unsafe { ptr::read(current) } == 221 {
+                    current = unsafe { current.add(4) };
+                }
+                let candidate = unsafe { ptr::read(current.add(2)) };
+                if unsafe { ieee80211_regdomain_chan_in_range_external(u32::from(candidate)) } != 0
+                {
+                    unsafe { ptr::write(output.add(4), candidate) };
+                }
+            }
+        }
+    }
+    channel = u32::from(unsafe { ptr::read(output.add(4)) });
+    if unsafe { ieee80211_regdomain_chan_in_range_external(channel) } != 0 {
+        return result;
+    }
+    unsafe {
+        wifi_log(
+            1,
+            8,
+            4,
+            c"illegal channel number in ap ds, drop it , dsss is %d"
+                .as_ptr()
+                .cast(),
+            channel,
+        )
+    };
+    -1
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_u16(p: *const u8) -> u16 {
+    u16::from(unsafe { ptr::read(p) }) | (u16::from(unsafe { ptr::read(p.add(1)) }) << 8)
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_u32(p: *const u8) -> u32 {
+    u32::from(unsafe { ptr::read(p) })
+        | (u32::from(unsafe { ptr::read(p.add(1)) }) << 8)
+        | (u32::from(unsafe { ptr::read(p.add(2)) }) << 16)
+        | (u32::from(unsafe { ptr::read(p.add(3)) }) << 24)
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_i32(p: *const u8) -> i32 {
+    unsafe { spc_u32(p) as i32 }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_put_u32(p: *mut u8, value: u32) {
+    unsafe {
+        ptr::write(p, value as u8);
+        ptr::write(p.add(1), (value >> 8) as u8);
+        ptr::write(p.add(2), (value >> 16) as u8);
+        ptr::write(p.add(3), (value >> 24) as u8);
+    }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_ptr(p: *const u8) -> *mut u8 {
+    unsafe { spc_u32(p) as usize as *mut u8 }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_nvs() -> *mut u8 {
+    unsafe { ptr::read(&raw const g_wifi_nvs) }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_vif() -> *mut u8 {
+    unsafe { spc_ptr((&raw const g_ic).add(0x10)) }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_set_privacy(enabled: bool) {
+    let vif = unsafe { spc_vif() };
+    let flags = unsafe { spc_u32(vif.add(0xa4)) };
+    unsafe {
+        spc_put_u32(
+            vif.add(0xa4),
+            if enabled { flags | 0x10 } else { flags & !0x10 },
+        )
+    };
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_parse_rsn(profile: *mut u8, ie: *const u8) -> c_int {
+    let result = unsafe { ieee80211_parse_rsn_external(profile, ie) };
+    unsafe {
+        ptr::write(
+            &raw mut g_authmode_incompatible,
+            ptr::read(profile.add(136)),
+        )
+    };
+    result
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_rsn_ext_parser() -> Option<unsafe extern "C" fn(*const u8, u32, *mut u8) -> c_int> {
+    let table = unsafe { spc_ptr((&raw const g_ic).add(0x1b4)) };
+    if table.is_null() {
+        None
+    } else {
+        let raw = unsafe { spc_u32(table.add(60)) };
+        if raw == 0 {
+            None
+        } else {
+            Some(unsafe { mem::transmute(raw as usize) })
+        }
+    }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_wep_parser() -> Option<unsafe extern "C" fn(*const u8, *mut u32) -> *mut u8> {
+    let table = unsafe { spc_ptr((&raw const g_ic).add(0x1b4)) };
+    if table.is_null() {
+        None
+    } else {
+        let raw = unsafe { spc_u32(table.add(56)) };
+        if raw == 0 {
+            None
+        } else {
+            Some(unsafe { mem::transmute(raw as usize) })
+        }
+    }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_free(p: *mut u8) {
+    let table = unsafe { ptr::read(&raw const g_osi_funcs_p) };
+    let raw = unsafe { spc_u32(table.add(0xb0)) };
+    let free_fn: unsafe extern "C" fn(*mut c_void) = unsafe { mem::transmute(raw as usize) };
+    unsafe { free_fn(p.cast()) };
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_misc_has_config() -> bool {
+    let misc = unsafe { ptr::read(&raw const g_misc_nvs) };
+    if unsafe { spc_u32(misc.add(4)) } == 0 {
+        false
+    } else {
+        let mode = unsafe { spc_u32(misc.add(8)) };
+        mode != 0 && mode != 3
+    }
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_incompatible() -> c_int {
+    unsafe { ptr::write(&raw mut g_authmode_incompatible, 1) };
+    0
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[inline(always)]
+unsafe fn spc_threshold_failure() -> c_int {
+    unsafe { ptr::write(&raw mut g_authmode_threshold_failure, 1) };
+    0
+}
+
+#[cfg(port_name = "scan_profile_check")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn scan_profile_check(
+    frame: *const u8,
+    profile: *mut u8,
+    _unused: u32,
+    skip_bssid_check: u32,
+) -> c_int {
+    trace_entry!(scan_profile_check);
+    let mut rsn_ext = [0u8; 36];
+    let mut nvs = unsafe { spc_nvs() };
+    let reject_wpa = if unsafe { ptr::read(nvs.add(0x361)) } != 0 {
+        1
+    } else {
+        u32::from(unsafe { ptr::read((&raw const g_ic).add(0x293)) })
+    };
+    if unsafe { ptr::read((&raw const g_ic).add(24)) } == 2 {
+        return 1;
+    }
+
+    if unsafe { ptr::read(nvs.add(0x415)) } != 0 {
+        let owe = unsafe { sta_get_owe_data() };
+        if unsafe { ptr::read((&raw const g_ic).add(0x299)) } != 0
+            && unsafe { spc_u16(profile.add(6)) } & 0x10 == 0
+            && unsafe { spc_u32(profile.add(128)) } == 0
+        {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"OWE transition is disabled, reject legacy open bss profile"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            return unsafe { spc_threshold_failure() };
+        }
+        let owe_len = unsafe { spc_i32(owe) };
+        if owe_len > 0 {
+            let current = unsafe { spc_nvs() };
+            if owe_len as u32 == unsafe { spc_u32(current.add(4)) }
+                && unsafe { memcmp(current.add(8).cast(), owe.add(4).cast(), owe_len as usize) }
+                    == 0
+            {
+                unsafe {
+                    wifi_log(
+                        1,
+                        8,
+                        1,
+                        c"Error : SSID of open and owe bss are same".as_ptr().cast(),
+                    )
+                };
+                return 0;
+            }
+        }
+        let mut opclass = 0u8;
+        let mut channel = 0u8;
+        if unsafe {
+            scan_parse_owe_opclass_chan(
+                spc_ptr(profile.add(128)),
+                &raw mut opclass,
+                &raw mut channel,
+            )
+        } != 0
+        {
+            unsafe { scan_add_owe_channel(channel) };
+        }
+    }
+
+    let ssid = unsafe { spc_ptr(profile.add(36)) };
+    if unsafe { scan_check_hidden(ssid) } == 0 {
+        let length = unsafe { spc_u32(nvs.add(4)) };
+        if length != u32::from(unsafe { ptr::read(ssid.add(1)) })
+            || unsafe { memcmp(nvs.add(8).cast(), ssid.add(2).cast(), length as usize) } != 0
+        {
+            return 0;
+        }
+    }
+    nvs = unsafe { spc_nvs() };
+    if unsafe { ptr::read(nvs.add(0x92)) } != 0
+        && skip_bssid_check == 0
+        && unsafe { memcmp(nvs.add(0x93).cast(), frame.add(16).cast(), 6) } != 0
+    {
+        return 0;
+    }
+    let capability = unsafe { spc_u16(profile.add(6)) };
+    if capability & 2 != 0 {
+        return unsafe { spc_incompatible() };
+    }
+    let mut vif = unsafe { spc_vif() };
+    if unsafe { ptr::read(vif.add(0x140)) } == 5 {
+        return 1;
+    }
+    let state = unsafe { spc_u32(vif.add(0x98)) };
+    if (2..=3).contains(&state) || state == 5 {
+        return 0;
+    }
+
+    unsafe { ptr::write(profile.add(124), 0) };
+    if unsafe { spc_u32(profile.add(60)) } != 0
+        || unsafe { spc_u32(profile.add(52)) } != 0
+        || unsafe { spc_u32(profile.add(152)) } != 0
+    {
+        let mut alt_ok = 0;
+        let mut rsn_ok = 0;
+        unsafe { scan_reset_cipher_and_akm_external() };
+        vif = unsafe { spc_vif() };
+        unsafe { ptr::write(profile.add(124), 5) };
+        let flags = unsafe { spc_u32(vif.add(0xa4)) } & !0x10;
+        let mut ie = unsafe { spc_ptr(profile.add(152)) };
+        unsafe { spc_put_u32(vif.add(0xa4), flags) };
+        if !ie.is_null() {
+            let current = unsafe { spc_nvs() };
+            if unsafe { ptr::read(current.add(0x4a8)) } == 0
+                && unsafe { ptr::read(current.add(0x360)) } != 0
+            {
+                unsafe { spc_put_u32(vif.add(0xa4), flags | 0x10) };
+                alt_ok = unsafe { spc_parse_rsn(profile, ie) };
+                if alt_ok != 0 {
+                    let group = unsafe {
+                        ieee80211_cipher_name_external(u32::from(ptr::read(
+                            (&raw const g_ic).add(0x200),
+                        )))
+                    };
+                    let pairwise = unsafe {
+                        ieee80211_cipher_name_external(u32::from(ptr::read(
+                            (&raw const g_ic).add(0x1fe),
+                        )))
+                    };
+                    unsafe {
+                        wifi_log(1, 8, 4, c"rsn override valid: gcipher=%s ucipher=%s akm=%d mac=%02x:%02x:%02x:%02x:%02x:%02x".as_ptr().cast(), group, pairwise, u32::from(ptr::read((&raw const g_ic).add(0x1fd))), u32::from(ptr::read(frame.add(10))), u32::from(ptr::read(frame.add(11))), u32::from(ptr::read(frame.add(12))), u32::from(ptr::read(frame.add(13))), u32::from(ptr::read(frame.add(14))), u32::from(ptr::read(frame.add(15))))
+                    };
+                    ie = unsafe { spc_ptr(profile.add(156)) };
+                    if ie.is_null() {
+                        alt_ok = 0;
+                    } else if let Some(parse_ext) = unsafe { spc_rsn_ext_parser() } {
+                        if unsafe {
+                            parse_ext(
+                                ie,
+                                u32::from(ptr::read(ie.add(1))) + 2,
+                                rsn_ext.as_mut_ptr(),
+                            )
+                        } != 0
+                        {
+                            unsafe { wifi_log(1, 4, 4, c"RSNXE parsing failed".as_ptr().cast()) };
+                            alt_ok = 0;
+                        }
+                    } else {
+                        unsafe { wifi_log(1, 8, 1, c"null wpa_parse_wpa_ie".as_ptr().cast()) };
+                    }
+                }
+            }
+        }
+        ie = unsafe { spc_ptr(profile.add(60)) };
+        if !ie.is_null() && alt_ok == 0 {
+            unsafe { spc_set_privacy(true) };
+            rsn_ok = unsafe { spc_parse_rsn(profile, ie) };
+            if rsn_ok != 0 {
+                let group = unsafe {
+                    ieee80211_cipher_name_external(u32::from(ptr::read(
+                        (&raw const g_ic).add(0x200),
+                    )))
+                };
+                let pairwise = unsafe {
+                    ieee80211_cipher_name_external(u32::from(ptr::read(
+                        (&raw const g_ic).add(0x1fe),
+                    )))
+                };
+                unsafe {
+                    wifi_log(1, 8, 4, c"rsn valid: gcipher=%s ucipher=%s akm=%d mac=%02x:%02x:%02x:%02x:%02x:%02x".as_ptr().cast(), group, pairwise, u32::from(ptr::read((&raw const g_ic).add(0x1fd))), u32::from(ptr::read(frame.add(10))), u32::from(ptr::read(frame.add(11))), u32::from(ptr::read(frame.add(12))), u32::from(ptr::read(frame.add(13))), u32::from(ptr::read(frame.add(14))), u32::from(ptr::read(frame.add(15))))
+                };
+            }
+        }
+        ie = unsafe { spc_ptr(profile.add(132)) };
+        if !ie.is_null() && rsn_ok != 0 {
+            if let Some(parse_ext) = unsafe { spc_rsn_ext_parser() } {
+                if unsafe {
+                    parse_ext(
+                        ie,
+                        u32::from(ptr::read(ie.add(1))) + 2,
+                        rsn_ext.as_mut_ptr(),
+                    )
+                } != 0
+                {
+                    unsafe { wifi_log(1, 4, 4, c"RSNXE parsing failed".as_ptr().cast()) };
+                    return unsafe { spc_incompatible() };
+                }
+            } else {
+                unsafe { wifi_log(1, 8, 1, c"null wpa_parse_wpa_ie".as_ptr().cast()) };
+            }
+        }
+        let has_wpa = unsafe { spc_u32(profile.add(52)) };
+        if has_wpa != 0 && reject_wpa == 0 && unsafe { ptr::read(spc_nvs().add(0x364)) } == 0 {
+            if alt_ok == 0 {
+                if rsn_ok != 0 {
+                    if unsafe { ieee80211_parse_wpa(profile) } != 0 {
+                        unsafe { scan_reset_cipher_and_akm_external() };
+                        unsafe { spc_parse_rsn(profile, spc_ptr(profile.add(60))) };
+                        if unsafe { ptr::read(profile.add(124)) } != 7
+                            && unsafe { spc_u32((&raw const g_ic).add(0x1b8)) } == 0
+                        {
+                            unsafe {
+                                ptr::write(
+                                    profile.add(124),
+                                    if ptr::read((&raw const g_ic).add(0x1fe)) == 1 {
+                                        2
+                                    } else {
+                                        4
+                                    },
+                                )
+                            };
+                        }
+                    }
+                } else {
+                    unsafe { scan_reset_cipher_and_akm_external() };
+                    unsafe { spc_set_privacy(true) };
+                    if unsafe { ieee80211_parse_wpa(profile) } == 0 {
+                        unsafe {
+                            ptr::write(
+                                &raw mut g_authmode_incompatible,
+                                ptr::read(profile.add(136)),
+                            )
+                        };
+                        let group = unsafe {
+                            ieee80211_cipher_name_external(u32::from(ptr::read(
+                                (&raw const g_ic).add(0x200),
+                            )))
+                        };
+                        let pairwise = unsafe {
+                            ieee80211_cipher_name_external(u32::from(ptr::read(
+                                (&raw const g_ic).add(0x1fe),
+                            )))
+                        };
+                        unsafe {
+                            wifi_log(1, 8, 4, c"wpa invalid: gcipher=%s ucipher=%s akm=%d mac=%02x:%02x:%02x:%02x:%02x:%02x".as_ptr().cast(), group, pairwise, u32::from(ptr::read((&raw const g_ic).add(0x1fd))), u32::from(ptr::read(frame.add(10))), u32::from(ptr::read(frame.add(11))), u32::from(ptr::read(frame.add(12))), u32::from(ptr::read(frame.add(13))), u32::from(ptr::read(frame.add(14))), u32::from(ptr::read(frame.add(15))))
+                        };
+                        return 0;
+                    }
+                    unsafe {
+                        ptr::write(
+                            &raw mut g_authmode_incompatible,
+                            ptr::read(profile.add(136)),
+                        )
+                    };
+                }
+            }
+        } else if alt_ok == 0 && rsn_ok == 0 {
+            if has_wpa == 0 || reject_wpa == 0 {
+                return 0;
+            }
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"WPA AP beacon recieved but sta has set PMF required configuration"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            return unsafe { spc_incompatible() };
+        }
+    } else if unsafe { spc_u32(profile.add(56)) } != 0 {
+        unsafe { scan_reset_cipher_and_akm_external() };
+        unsafe { ieee80211_parse_wapi(profile) };
+        unsafe { spc_set_privacy(true) };
+    } else if capability & 0x10 != 0 {
+        let password = unsafe { nvs.add(0x2f) };
+        let mut key_len = unsafe { strlen(password) as u32 };
+        let Some(parse_key) = (unsafe { spc_wep_parser() }) else {
+            unsafe { wifi_log(1, 8, 1, c"wpa_config_parse_string is null".as_ptr().cast()) };
+            return unsafe { spc_incompatible() };
+        };
+        let key = unsafe { parse_key(password, &raw mut key_len) };
+        if key.is_null() {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    2,
+                    c"WEP key pasrsing failed%s".as_ptr().cast(),
+                    spc_nvs().add(0x2f),
+                )
+            };
+            return unsafe { spc_incompatible() };
+        }
+        let masked_len = key_len & !8;
+        if masked_len != 5 {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"Invalid WEP key %s".as_ptr().cast(),
+                    spc_nvs().add(0x2f),
+                )
+            };
+            unsafe { spc_free(key) };
+            return unsafe { spc_incompatible() };
+        }
+        unsafe { scan_reset_cipher_and_akm_external() };
+        if key_len == masked_len {
+            unsafe { ptr::write((&raw mut g_ic).add(0x1fe), 7) };
+        } else if key_len == 13 {
+            unsafe { ptr::write((&raw mut g_ic).add(0x1fe), 8) };
+        }
+        let destination = unsafe { (&raw mut g_ic).add(0x1ec) };
+        unsafe {
+            spc_put_u32(destination, 0);
+            spc_put_u32(destination.add(4), 0);
+            spc_put_u32(destination.add(8), 0);
+            spc_put_u32(destination.add(12), 0);
+            memcpy(destination.cast(), key.cast(), key_len as usize);
+            spc_free(key);
+            spc_set_privacy(true);
+            ptr::write(profile.add(124), 1);
+        }
+    } else {
+        unsafe {
+            scan_reset_cipher_and_akm_external();
+            spc_set_privacy(false);
+            ptr::write(profile.add(124), 0);
+        }
+    }
+
+    let rates = unsafe { spc_ptr(profile.add(44)) };
+    if !rates.is_null() {
+        let end = u32::from(unsafe { ptr::read(rates.add(1)) }) + 2;
+        nvs = unsafe { spc_nvs() };
+        for index in 2..end {
+            if unsafe { ptr::read(rates.add(index as usize)) } & 127 == 123
+                && unsafe { ptr::read(nvs.add(0x417)) } == 0
+                && unsafe { ptr::read(profile.add(124)) } == 6
+            {
+                unsafe {
+                    wifi_log(
+                        1,
+                        4,
+                        1,
+                        c"Station SAE H2E disabled, which is required by AP"
+                            .as_ptr()
+                            .cast(),
+                    )
+                };
+                return unsafe { spc_incompatible() };
+            }
+        }
+    }
+    if unsafe { spc_u32(profile.add(132)) } != 0 || unsafe { spc_u32(profile.add(156)) } != 0 {
+        if unsafe { spc_rsn_ext_parser() }.is_none() {
+            unsafe { wifi_log(1, 8, 1, c"null wpa_parse_wpa_ie".as_ptr().cast()) };
+        } else {
+            nvs = unsafe { spc_nvs() };
+            let h2e = unsafe { ptr::read(nvs.add(0x417)) };
+            if h2e != 0 && h2e != 3 && rsn_ext[32] & 32 != 0 {
+                unsafe { ptr::write((&raw mut g_ic).add(0x290), 1) };
+            }
+            if unsafe { ptr::read(nvs.add(0x418)) } != 2 && rsn_ext[32] & 64 != 0 {
+                unsafe { ptr::write((&raw mut g_ic).add(0x291), 1) };
+            }
+        }
+    }
+    nvs = unsafe { spc_nvs() };
+    if (unsafe { ptr::read(nvs.add(0x418)) } == 1
+        || unsafe { ptr::read((&raw const g_ic).add(0x292)) } != 0)
+        && unsafe { ptr::read((&raw const g_ic).add(0x291)) } == 0
+    {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                3,
+                c"SAE-PK is mandatory but AP does not support it"
+                    .as_ptr()
+                    .cast(),
+            )
+        };
+        return unsafe { spc_incompatible() };
+    }
+    let policy = u32::from(unsafe { ptr::read(nvs.add(0x417)) });
+    if policy == 1 && unsafe { ptr::read((&raw const g_ic).add(0x290)) } == 0 {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                3,
+                c"SAE H2E is configured as mandatory but AP does not support it"
+                    .as_ptr()
+                    .cast(),
+            )
+        };
+        return unsafe { spc_incompatible() };
+    }
+    if unsafe { ptr::read((&raw const g_ic).add(0x1fd)) } == 0x10 {
+        let ext_bit = u32::from(rsn_ext[32] & 32);
+        let policy_index = policy.wrapping_sub(1) as u8;
+        if ext_bit == 0 || policy_index > 1 {
+            let akm_bits = unsafe { spc_u32(profile.add(140)) };
+            let auth = u32::from(unsafe { ptr::read(profile.add(124)) });
+            let status = if ext_bit != 0 { c"STA" } else { c"AP" };
+            if akm_bits & 512 != 0 {
+                if auth == 6 || auth == 7 {
+                    unsafe {
+                        wifi_log(
+                            1,
+                            4,
+                            3,
+                            c"%s does not have H2E enabled. Using SAE to connect"
+                                .as_ptr()
+                                .cast(),
+                            status.as_ptr(),
+                        )
+                    };
+                    unsafe { ptr::write((&raw mut g_ic).add(0x1fd), 9) };
+                } else {
+                    unsafe {
+                        wifi_log(1, 4, 1, c"AP's AKM suite is 'SAE Extended Key' but %s does not have H2E enabled".as_ptr().cast(), status.as_ptr())
+                    };
+                    if ext_bit != 0 && policy_index > 1 {
+                        return unsafe { spc_incompatible() };
+                    }
+                    return 0;
+                }
+            } else if auth == 7 {
+                if akm_bits & 256 != 0 {
+                    unsafe {
+                        wifi_log(
+                            1,
+                            4,
+                            3,
+                            c"%s does not have H2E enabled. Using WPA2-PSK-SHA256 to connect"
+                                .as_ptr()
+                                .cast(),
+                            status.as_ptr(),
+                        )
+                    };
+                    unsafe { ptr::write((&raw mut g_ic).add(0x1fd), 8) };
+                } else {
+                    unsafe {
+                        wifi_log(
+                            1,
+                            4,
+                            3,
+                            c"%s does not have H2E enabled. Using WPA2-PSK to connect"
+                                .as_ptr()
+                                .cast(),
+                            status.as_ptr(),
+                        )
+                    };
+                    unsafe { ptr::write((&raw mut g_ic).add(0x1fd), 5) };
+                }
+            } else {
+                unsafe {
+                    wifi_log(
+                        1,
+                        4,
+                        1,
+                        c"AP's AKM suite is 'SAE Extended Key' but %s does not have H2E enabled"
+                            .as_ptr()
+                            .cast(),
+                        status.as_ptr(),
+                    )
+                };
+                if ext_bit != 0 && policy_index > 1 {
+                    return unsafe { spc_incompatible() };
+                }
+                return 0;
+            }
+        }
+    }
+
+    if unsafe { ptr::read(profile.add(124)) } == 9 {
+        nvs = unsafe { spc_nvs() };
+        if unsafe { ptr::read(nvs.add(0x35f)) } == 9 && unsafe { ptr::read(nvs.add(0x415)) } == 0 {
+            unsafe { wifi_log(1, 4, 4, c"Authmode is bad".as_ptr().cast()) };
+            return unsafe { spc_incompatible() };
+        }
+        if unsafe { ptr::read(wifi_sta_get_prof_password_external()) } != 0 {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    4,
+                    c"Rejecting OWE beacon - password configured but OWE doesn't use passwords"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            return unsafe { spc_incompatible() };
+        }
+    }
+    if unsafe { ptr::read(wifi_sta_get_prof_password_external()) } == 0
+        && !unsafe { spc_misc_has_config() }
+        && unsafe { spc_u32((&raw const g_ic).add(0x1b8)) } == 0
+        && unsafe { ptr::read((&raw const g_ic).add(0x2f4)) } == 0
+    {
+        let auth = u32::from(unsafe { ptr::read(profile.add(124)) });
+        if auth != 0 && auth & 251 != 9 {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    4,
+                    c"receive encrypted ap, but password is empty and no DPP credentials"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            return unsafe { spc_incompatible() };
+        }
+    }
+    if unsafe { ptr::read((&raw const g_ic).add(0x1fd)) } == 0x0f
+        && unsafe { ptr::read(wifi_sta_get_prof_password_external()) } != 0
+    {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"Ignoring OWE beacon, password is notempty."
+                    .as_ptr()
+                    .cast(),
+            )
+        };
+        return 0;
+    }
+    if unsafe { ptr::read(profile.add(124)) } == 13
+        && unsafe { ptr::read((&raw const g_ic).add(0x2f4)) } == 0
+    {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"DPP AP but DPP credentials not configured".as_ptr().cast(),
+            )
+        };
+        return unsafe { spc_incompatible() };
+    }
+    let has_password = unsafe { ptr::read(wifi_sta_get_prof_password_external()) } != 0;
+    let auth = u32::from(unsafe { ptr::read(profile.add(124)) });
+    let enterprise = unsafe { spc_u32((&raw const g_ic).add(0x1b8)) } != 0;
+    let check_enterprise = if !has_password && !unsafe { spc_misc_has_config() } {
+        if enterprise {
+            true
+        } else {
+            if unsafe { ptr::read((&raw const g_ic).add(0x2f4)) } != 0
+                && ((2..=4).contains(&auth) || auth == 6 || auth == 7)
+            {
+                unsafe {
+                    wifi_log(
+                        1,
+                        4,
+                        4,
+                        c"PSK AP requires password, but only DPP credentials configured"
+                            .as_ptr()
+                            .cast(),
+                    )
+                };
+                return unsafe { spc_incompatible() };
+            }
+            false
+        }
+    } else {
+        enterprise
+    };
+    if check_enterprise && !matches!(auth, 5 | 10 | 14 | 15 | 16) {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"Enterprise mode enabled, but AP is open/PSK"
+                    .as_ptr()
+                    .cast(),
+            )
+        };
+        return unsafe { spc_incompatible() };
+    }
+    nvs = unsafe { spc_nvs() };
+    let threshold = u32::from(unsafe { ptr::read(nvs.add(0x35f)) });
+    if auth > 17
+        || unsafe { cnx_get_authtype_strength_external(auth) }
+            < unsafe { cnx_get_authtype_strength_external(threshold) }
+    {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                2,
+                c"authmode threshold failure, ignore!, (recvd, thresh) : (%d, %d)"
+                    .as_ptr()
+                    .cast(),
+                auth,
+                threshold,
+            )
+        };
+        return unsafe { spc_threshold_failure() };
+    }
+    let rssi = unsafe { spc_i32(profile.add(144)) };
+    let minimum_rssi = i32::from(unsafe { ptr::read(nvs.add(0x35e)) } as i8);
+    if rssi < minimum_rssi {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"rssi(%d)is below threshold(%d), ignore!".as_ptr().cast(),
+                rssi,
+                minimum_rssi,
+            )
+        };
+        unsafe { ptr::write(&raw mut g_rssi_threshold_failure, 1) };
+        return 0;
+    }
+    if unsafe { cnx_check_bssid_in_blacklist(frame.add(16)) } == 0 {
+        return 1;
+    }
+    unsafe {
+        wifi_log(
+            1,
+            4,
+            4,
+            c"find the %02x:%02x:%02x:%02x:%02x:%02x in blacklist.\n"
+                .as_ptr()
+                .cast(),
+            u32::from(ptr::read(frame.add(16))),
+            u32::from(ptr::read(frame.add(17))),
+            u32::from(ptr::read(frame.add(18))),
+            u32::from(ptr::read(frame.add(19))),
+            u32::from(ptr::read(frame.add(20))),
+            u32::from(ptr::read(frame.add(21))),
+        )
+    };
+    unsafe {
+        ptr::write(&raw mut g_in_blacklist_flag, 1);
+        ptr::write(&raw mut g_in_blacklist_scanned_again, 1);
+    }
+    0
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_u16(p: *const u8) -> u16 {
+    u16::from(unsafe { ptr::read(p) }) | (u16::from(unsafe { ptr::read(p.add(1)) }) << 8)
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_u32(p: *const u8) -> u32 {
+    u32::from(unsafe { ptr::read(p) })
+        | (u32::from(unsafe { ptr::read(p.add(1)) }) << 8)
+        | (u32::from(unsafe { ptr::read(p.add(2)) }) << 16)
+        | (u32::from(unsafe { ptr::read(p.add(3)) }) << 24)
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_put_u32(p: *mut u8, value: u32) {
+    unsafe {
+        ptr::write(p, value as u8);
+        ptr::write(p.add(1), (value >> 8) as u8);
+        ptr::write(p.add(2), (value >> 16) as u8);
+        ptr::write(p.add(3), (value >> 24) as u8);
+    }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_ptr(p: *const u8) -> *mut u8 {
+    unsafe { spb_u32(p) as usize as *mut u8 }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_element(parsed: *const u8, offset: usize) -> *mut u8 {
+    unsafe { spb_ptr(parsed.add(offset)) }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_nvs() -> *mut u8 {
+    unsafe { ptr::read(&raw const g_wifi_nvs) }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_scan() -> *mut u8 {
+    unsafe { ptr::read(&raw const g_scan) }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_vif() -> *mut u8 {
+    unsafe { spb_ptr((&raw const g_ic).add(0x10)) }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_mac_equal(left: *const u8, right: *const u8) -> bool {
+    unsafe { memcmp(left.cast(), right.cast(), 6) == 0 }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+fn spb_passive_channel_bit(channel: u8) -> u32 {
+    if channel.wrapping_sub(1) <= 13 {
+        1u32.wrapping_shl(u32::from(channel))
+    } else {
+        let mut offset = i32::from(channel) - 36;
+        if offset as u8 <= 28 && offset & 3 == 0 {
+            return 1u32.wrapping_shl((offset / 4 + 1) as u32);
+        }
+        offset = i32::from(channel) - 100;
+        if offset as u8 <= 44 && offset & 3 == 0 {
+            return 1u32.wrapping_shl((offset / 4 + 9) as u32);
+        }
+        offset = i32::from(channel) - 149;
+        if channel.wrapping_add(107) <= 28 && offset & 3 == 0 {
+            return 1u32.wrapping_shl((offset / 4 + 21) as u32);
+        }
+        1
+    }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+unsafe fn spb_timer_disarm(timer: *mut u8) {
+    let table = unsafe { ptr::read(&raw const g_osi_funcs_p) };
+    let raw = unsafe { spb_u32(table.add(0xe4)) };
+    let callback: unsafe extern "C" fn(*mut c_void) = unsafe { mem::transmute(raw as usize) };
+    unsafe { callback(timer.cast()) };
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+unsafe fn spb_timer_arm(timer: *mut u8, timeout: u32, repeat: bool) {
+    let table = unsafe { ptr::read(&raw const g_osi_funcs_p) };
+    let raw = unsafe { spb_u32(table.add(0xe0)) };
+    let callback: unsafe extern "C" fn(*mut c_void, u32, bool) =
+        unsafe { mem::transmute(raw as usize) };
+    unsafe { callback(timer.cast(), timeout, repeat) };
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_open_transition(owe_ie: *const u8, bssid: *const u8, in_range: c_int) -> c_int {
+    let owe = unsafe { sta_get_owe_data() };
+    let vif = unsafe { spb_vif() };
+    let vif_state = unsafe { spb_u32(vif.add(0x98)) };
+    let length = unsafe { ptr::read(owe_ie.add(1)) };
+    if length <= 10 {
+        return 0;
+    }
+    let ssid_length = unsafe { ptr::read(owe_ie.add(12)) };
+    if ssid_length.wrapping_add(10) >= length {
+        return 0;
+    }
+    if unsafe { ptr::read(vif.add(0x140)) } != 5 {
+        let owe_bssid = unsafe { owe_ie.add(6) };
+        if unsafe { scan_owe_trans_bssid_valid(owe_bssid, bssid) } == 0 {
+            return 0;
+        }
+        let nvs = unsafe { spb_nvs() };
+        if u32::from(ssid_length) == unsafe { spb_u32(nvs.add(4)) }
+            && unsafe {
+                memcmp(
+                    nvs.add(8).cast(),
+                    owe_ie.add(13).cast(),
+                    ssid_length as usize,
+                )
+            } == 0
+        {
+            unsafe {
+                wifi_log(
+                    1,
+                    8,
+                    1,
+                    c"Error : SSID of open and owe bss are same".as_ptr().cast(),
+                )
+            };
+            return 0;
+        }
+        if unsafe { ptr::read((&raw const g_ic).add(0x2f6)) } & 2 != 0 {
+            if !unsafe { spb_mac_equal(owe.add(78), bssid) }
+                || !unsafe { spb_mac_equal(owe.add(72), owe_bssid) }
+            {
+                unsafe {
+                    wifi_log(1, 8, 4, c"OWE and open transition ap bssid mismatch, not treated as OWE transition beacon".as_ptr().cast())
+                };
+                return 0;
+            }
+            unsafe { *(&raw mut g_ic).add(0x2f5) |= 4 };
+        }
+        if vif_state != 0 {
+            if !unsafe { spb_mac_equal(owe.add(78), bssid) }
+                || !unsafe { spb_mac_equal(owe.add(72), owe_bssid) }
+            {
+                return 0;
+            }
+        } else {
+            unsafe {
+                ptr::write(owe.add(85), ptr::read(chm_get_current_channel_external()));
+                let count = u32::from(ssid_length.min(32));
+                spb_put_u32(owe, count);
+                memset(owe.add(4).cast(), 0, 32);
+                memcpy(owe.add(4).cast(), owe_ie.add(13).cast(), count as usize);
+                memcpy(owe.add(72).cast(), owe_bssid.cast(), 6);
+                memcpy(owe.add(78).cast(), bssid.cast(), 6);
+                let rc = cnx_rc_search(owe_bssid.cast_mut());
+                if !rc.is_null() {
+                    let saved = spb_u32(owe);
+                    ptr::write(rc.add(0x3cd), saved as u8);
+                    memset(rc.add(0x3ce).cast(), 0, 32);
+                    memcpy(rc.add(0x3ce).cast(), owe.add(4).cast(), saved as usize);
+                }
+            }
+        }
+    }
+    if unsafe { ptr::read((&raw const g_ic).add(0x2f6)) } == 0 {
+        unsafe { ptr::write((&raw mut g_ic).add(0x2f6), 1) };
+    }
+    in_range
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[inline(always)]
+unsafe fn spb_owe_transition(parsed: *const u8, bssid: *const u8, open_bssid: *mut u8) -> c_int {
+    let owe_ie = unsafe { spb_element(parsed, 128) };
+    let owe = unsafe { sta_get_owe_data() };
+    let vif = unsafe { spb_vif() };
+    let vif_state = unsafe { spb_u32(vif.add(0x98)) };
+    let length = unsafe { ptr::read(owe_ie.add(1)) };
+    if length <= 10 {
+        return 0;
+    }
+    let ssid_length = unsafe { ptr::read(owe_ie.add(12)) };
+    if ssid_length.wrapping_add(10) >= length {
+        return 0;
+    }
+    if unsafe { ptr::read(vif.add(0x140)) } != 5 {
+        let nvs = unsafe { spb_nvs() };
+        if u32::from(ssid_length) != unsafe { spb_u32(nvs.add(4)) }
+            || unsafe {
+                memcmp(
+                    nvs.add(8).cast(),
+                    owe_ie.add(13).cast(),
+                    ssid_length as usize,
+                )
+            } != 0
+        {
+            unsafe { wifi_log(1, 8, 4, c"SSID mismatch".as_ptr().cast()) };
+            return 0;
+        }
+        let open = unsafe { owe_ie.add(6) };
+        if unsafe { scan_owe_trans_bssid_valid(open, bssid) } == 0 {
+            return 0;
+        }
+        if unsafe { ptr::read((&raw const g_ic).add(0x2f6)) } & 1 != 0 {
+            if !unsafe { spb_mac_equal(owe.add(72), bssid) }
+                || !unsafe { spb_mac_equal(owe.add(78), open) }
+            {
+                unsafe {
+                    wifi_log(1, 8, 4, c"OWE and open transition ap bssid mismatch, not treated as OWE transition beacon".as_ptr().cast())
+                };
+                return 0;
+            }
+            unsafe { *(&raw mut g_ic).add(0x2f5) |= 4 };
+        }
+        if vif_state != 0 {
+            if !unsafe { spb_mac_equal(owe.add(72), bssid) }
+                || !unsafe { spb_mac_equal(owe.add(78), open) }
+            {
+                return 0;
+            }
+        } else {
+            unsafe {
+                memcpy(owe.add(78).cast(), open.cast(), 6);
+                memcpy(owe.add(36).cast(), spb_nvs().add(4).cast(), 36);
+                ptr::write(owe.add(84), ptr::read(chm_get_current_channel_external()));
+                memcpy(owe.add(72).cast(), bssid.cast(), 6);
+            }
+        }
+    }
+    if unsafe { ptr::read((&raw const g_ic).add(0x2f6)) } == 0 {
+        unsafe { ptr::write((&raw mut g_ic).add(0x2f6), 2) };
+    }
+    unsafe { memcpy(open_bssid.cast(), owe_ie.add(6).cast(), 6) };
+    1
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+unsafe fn spb_queue_result(
+    frame: *const u8,
+    parsed: *const u8,
+    channel: u8,
+    rssi: c_int,
+    rx_info: c_int,
+    rx_flag: u32,
+    ftm: u32,
+) -> c_int {
+    let ta = unsafe { frame.add(10) };
+    let mut scan = unsafe { spb_scan() };
+    if unsafe { ptr::read(scan.add(0x46)) } & 1 == 0
+        || unsafe { ptr::read(scan.add(0x98)) } != 0
+        || unsafe { check_bss_queue(ta) } != 0
+    {
+        return 0;
+    }
+    scan = unsafe { spb_scan() };
+    let matched;
+    if unsafe { ptr::read(scan.add(0x99)) } == 1 {
+        let ssid = unsafe { spb_element(parsed, 36) };
+        let length = unsafe { spb_u32(scan.add(0x74)) };
+        if length != u32::from(unsafe { ptr::read(ssid.add(1)) })
+            || unsafe { strncmp(scan.add(0x78), ssid.add(2), length as usize) } != 0
+        {
+            return 0;
+        }
+        if unsafe { ptr::read(scan.add(0xa2)) } == 1 {
+            if !unsafe { spb_mac_equal(scan.add(0x9c), ta) } {
+                return 0;
+            }
+            matched = c"find matched ssid/bssid state";
+        } else {
+            matched = c"find matched ssid state";
+        }
+    } else if unsafe { ptr::read(scan.add(0xa2)) } == 1 {
+        if !unsafe { spb_mac_equal(scan.add(0x9c), ta) } {
+            return 0;
+        }
+        matched = c"find matched bssid";
+    } else {
+        unsafe { scan_add_ssid(frame, parsed, rssi, rx_info, rx_flag, ftm) };
+        return 0;
+    }
+    unsafe {
+        scan_add_ssid(frame, parsed, rssi, rx_info, rx_flag, ftm);
+        wifi_log(1, 8, 5, matched.as_ptr().cast());
+    }
+    if unsafe { spb_u32(spb_scan()) } & 0x400 != 0 {
+        unsafe { *spb_scan().add(0x46) |= 4 };
+        unsafe { wifi_log(1, 8, 5, c"set terminate flag".as_ptr().cast()) };
+    }
+    unsafe {
+        scan_update_scan_history_external(
+            spb_scan().add(0x78),
+            channel,
+            u32::from(ptr::read(spb_element(parsed, 36).add(1))),
+            ftm as u8,
+        )
+    };
+    1
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+unsafe fn spb_same_element(ie: *const u8, saved: *const u8, saved_length: u8) -> bool {
+    if ie.is_null() {
+        saved_length == 0
+    } else {
+        saved_length != 0 && unsafe { memcmp(ie.cast(), saved.cast(), saved_length as usize) } == 0
+    }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+unsafe fn spb_same_id(ie: *const u8, saved: *const u8) -> bool {
+    if ie.is_null() {
+        saved.is_null()
+    } else {
+        !saved.is_null() && unsafe { ptr::read(ie.add(2)) == ptr::read(saved.add(2)) }
+    }
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+unsafe fn spb_same_security(parsed: *const u8, ap: *const u8) -> bool {
+    if !unsafe {
+        spb_same_element(
+            spb_element(parsed, 60),
+            ap.add(0x33e),
+            ptr::read(ap.add(0x33d)),
+        )
+    } || !unsafe {
+        spb_same_element(
+            spb_element(parsed, 52),
+            ap.add(0x33),
+            ptr::read(ap.add(0x30)),
+        )
+    } {
+        return false;
+    }
+    for (offset, saved_offset, message) in [
+        (132usize, 0x338usize, c"RSNXE did not match correctly"),
+        (152, 0x3b8, c"RSNE Override IE did not match correctly"),
+        (156, 0x3bc, c"RSNE Override IE did not match correctly"),
+    ] {
+        if !unsafe { spb_same_id(spb_element(parsed, offset), spb_ptr(ap.add(saved_offset))) } {
+            unsafe { wifi_log(1, 8, 4, message.as_ptr().cast()) };
+            return false;
+        }
+    }
+    true
+}
+
+#[cfg(port_name = "scan_parse_beacon")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn scan_parse_beacon(rx: *const u8, parsed: *mut u8, flag: u32) -> c_int {
+    trace_entry!(scan_parse_beacon);
+    let chan_record = unsafe { spb_ptr(rx.add(0x2c)) };
+    let rx_control = unsafe { spb_ptr(rx.add(0x10)) };
+    let channel = unsafe { ptr::read(chan_record.add(8)) };
+    let vif = unsafe { spb_vif() };
+    let rssi = i32::from(unsafe { ptr::read(rx_control) } as i8);
+    let rx_flag = unsafe { spb_u32(rx_control.add(0x1c)) } >> 31;
+    let owe_data = unsafe { sta_get_owe_data() };
+    let owe_enabled = unsafe { ptr::read(spb_nvs().add(0x415)) };
+    let mut open_bssid = [0u8; 6];
+    let descriptor = unsafe { spb_ptr(rx.add(4)) };
+    let frame = unsafe { spb_ptr(descriptor.add(4)) };
+    let bssid = unsafe { frame.add(16) };
+    let mut connected_ap = false;
+    if !vif.is_null() {
+        let ap = unsafe { spb_ptr(vif.add(0xe4)) };
+        if !ap.is_null() && unsafe { ptr::read(vif.add(0x140)) } == 5 {
+            connected_ap = unsafe { spb_mac_equal(ap.add(4), bssid) };
+        }
+    }
+    let hidden = unsafe { scan_check_hidden(spb_element(parsed, 36)) };
+    if unsafe { chm_get_chan_info_external(channel) }.is_null() {
+        unsafe {
+            wifi_log(
+                1,
+                0x800,
+                1,
+                c"%s %d\n".as_ptr().cast(),
+                c"ieee80211_scan.c".as_ptr(),
+                3608u32,
+            )
+        };
+        loop {
+            core::hint::spin_loop();
+        }
+    }
+    let in_range =
+        unsafe { ieee80211_regdomain_chan_in_range_external(u32::from(ptr::read(parsed.add(4)))) }
+            as c_int;
+    if in_range == 0 {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"illegal scan channel = %d, drop it".as_ptr().cast(),
+                u32::from(ptr::read(parsed.add(4))),
+            )
+        };
+        return -1;
+    }
+    if unsafe { ptr::read(parsed.add(4)) } != channel {
+        return -1;
+    }
+    let passive_bit = spb_passive_channel_bit(channel);
+    let passive_bits =
+        unsafe { ptr::read_unaligned((&raw const passive_scan_send_probereq).cast::<u16>()) };
+    if unsafe { sta_support_auto_mode_connect_passive_channel_hidden_ap() } != 0
+        && passive_bit & u32::from(passive_bits) == 0
+        && unsafe { ieee80211_regdomain_is_active_scan_external(u32::from(channel)) } == 0
+    {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"receive beacon in passive scan channel = %d, send probe request"
+                    .as_ptr()
+                    .cast(),
+                u32::from(channel),
+            )
+        };
+        unsafe {
+            ptr::write_unaligned(
+                (&raw mut passive_scan_send_probereq).cast::<u16>(),
+                passive_bits | passive_bit as u16,
+            )
+        };
+        unsafe { scan_send_probe_external() };
+    }
+
+    let mut transition = 0;
+    let owe_ie = unsafe { spb_element(parsed, 128) };
+    if unsafe { ptr::read(spb_nvs().add(0x415)) } != 0 && !owe_ie.is_null() {
+        let ssid = unsafe { spb_element(parsed, 36) };
+        let ssid_length = unsafe { ptr::read(ssid.add(1)) };
+        let ssid_hidden = unsafe { scan_check_hidden(ssid) };
+        let nvs = unsafe { spb_nvs() };
+        if ssid_length != 0
+            && unsafe { spb_element(parsed, 60) }.is_null()
+            && unsafe { spb_u32(nvs.add(4)) } == u32::from(ssid_length)
+            && unsafe { memcmp(nvs.add(8).cast(), ssid.add(2).cast(), ssid_length as usize) } == 0
+        {
+            transition = unsafe { spb_open_transition(owe_ie, bssid, in_range) };
+        }
+        if transition != 0 || !(ssid_length != 0 && unsafe { spb_element(parsed, 60) }.is_null()) {
+            if unsafe { ptr::read(spb_scan().add(0xa3)) } == 0
+                && ssid_hidden != 0
+                && !unsafe { spb_element(parsed, 60) }.is_null()
+            {
+                transition =
+                    if unsafe { spb_owe_transition(parsed, bssid, open_bssid.as_mut_ptr()) } != 0 {
+                        ssid_hidden
+                    } else {
+                        0
+                    };
+            }
+        }
+    }
+
+    let keep = if hidden == 0 {
+        0
+    } else if connected_ap {
+        connected_ap as c_int
+    } else if transition != 0 && !vif.is_null() && unsafe { ptr::read(vif.add(0x140)) } & 0xfb == 1
+    {
+        transition
+    } else {
+        if unsafe { ptr::read(spb_scan().add(0xa3)) } == 0 {
+            return -1;
+        }
+        hidden
+    };
+    if unsafe { ptr::read(spb_scan().add(0x46)) } & 1 != 0 {
+        unsafe { spb_timer_disarm(ptr::read(&raw const g_chm).add(36)) };
+    }
+    if flag == 0 && unsafe { spb_u32((&raw const g_ic).add(0x23c)) } & 1 != 0 {
+        unsafe { scan_parse_ht2040_coex(parsed) };
+    }
+    let ext = unsafe { spb_element(parsed, 120) };
+    let ftm = if !ext.is_null() && unsafe { ptr::read(ext.add(1)) } > 8 {
+        u32::from(unsafe { ptr::read(ext.add(10)) } >> 6 & 1)
+    } else {
+        0
+    };
+    let ta = unsafe { frame.add(10) };
+    let rx_info = i32::from(unsafe { spb_u16(rx.add(0x18)) } as i16);
+    let mut notify = 0;
+    if transition != 0 {
+        if hidden == 0
+            && unsafe { ptr::read(wifi_sta_get_prof_password_external()) } == 0
+            && unsafe { ptr::read(spb_scan().add(0x44)) } != 3
+        {
+            let mut opclass = 0u8;
+            let mut owe_channel = 0u8;
+            if unsafe { ptr::read(spb_scan().add(0x46)) } & 1 != 0
+                && unsafe { check_bss_queue(ta) } == 0
+            {
+                unsafe { scan_add_ssid(frame, parsed, rssi, rx_info, rx_flag, ftm) };
+            }
+            unsafe {
+                scan_parse_owe_opclass_chan(
+                    spb_element(parsed, 128),
+                    &raw mut opclass,
+                    &raw mut owe_channel,
+                )
+            };
+            if opclass == 81 || opclass == 0 {
+                return 0;
+            }
+            unsafe { ptr::write((&raw mut g_ic).add(0x2f6), 0) };
+            notify = transition;
+        }
+    } else if owe_enabled != 0
+        && !unsafe { spb_element(parsed, 128) }.is_null()
+        && unsafe { ptr::read(spb_scan().add(0x44)) } != 3
+    {
+        return 0;
+    }
+    if unsafe { spb_queue_result(frame, parsed, channel, rssi, rx_info, rx_flag, ftm) } != 0 {
+        notify = in_range;
+    }
+
+    let wps = unsafe { spb_ptr((&raw const g_ic).add(0x1bc)) };
+    if !wps.is_null() {
+        let raw = unsafe { spb_u32(wps) };
+        if raw != 0 && unsafe { spb_u32(ptr::read(&raw const g_misc_nvs).add(4)) } != 0 {
+            let mut info = [0u8; 24];
+            unsafe { scan_fill_wps_scan_ie(parsed, info.as_mut_ptr()) };
+            let callback: unsafe extern "C" fn(*mut u8) = unsafe { mem::transmute(raw as usize) };
+            unsafe { callback(info.as_mut_ptr()) };
+        }
+    }
+    let wpa = unsafe { spb_ptr((&raw const g_ic).add(0x1b4)) };
+    let rx_mgmt_raw = unsafe { spb_u32(wpa.add(84)) };
+    if rx_mgmt_raw != 0 && notify != 0 {
+        let kind = if flag != 0 { 5u8 } else { 8u8 };
+        if unsafe { spb_u32((&raw const g_ic).add(0x268)) } & (1 << kind) != 0
+            || unsafe { ptr::read(spb_scan().add(0x46)) } & 1 != 0
+        {
+            let callback: unsafe extern "C" fn(u8, *mut u8, usize, *mut u8, i8, u8, u64) -> c_int =
+                unsafe { mem::transmute(rx_mgmt_raw as usize) };
+            let rx_frame = unsafe { spb_ptr(spb_ptr(rx.add(4)).add(4)) };
+            let length = unsafe { spb_u16(rx.add(0x16)) };
+            let rx_rssi = unsafe { ptr::read(spb_ptr(rx.add(0x10))) } as i8;
+            let rx_channel = unsafe { ptr::read(spb_ptr(rx.add(0x2c)).add(8)) };
+            unsafe {
+                callback(
+                    kind,
+                    rx_frame.add(24),
+                    length as usize,
+                    rx_frame.add(10),
+                    rx_rssi,
+                    rx_channel,
+                    hal_get_tsf_time(0) as u64,
+                )
+            };
+        }
+    }
+
+    let mut nvs = unsafe { spb_nvs() };
+    let nvs_ssid_length = unsafe { spb_u32(nvs.add(4)) };
+    if nvs_ssid_length.wrapping_add(1) <= 1 {
+        unsafe { wifi_log(1, 8, 5, c"ssid not configure".as_ptr().cast()) };
+        return 0;
+    }
+    if unsafe { ptr::read(spb_scan().add(0x44)) } == 3 {
+        return 0;
+    }
+    if transition == 0 {
+        let ssid = unsafe { spb_element(parsed, 36) };
+        let mut ours = keep == 0
+            && nvs_ssid_length == u32::from(unsafe { ptr::read(ssid.add(1)) })
+            && unsafe {
+                memcmp(
+                    nvs.add(8).cast(),
+                    ssid.add(2).cast(),
+                    nvs_ssid_length as usize,
+                )
+            } == 0;
+        if !ours
+            && unsafe { ptr::read(nvs.add(0x92)) } != 0
+            && unsafe { spb_mac_equal(nvs.add(0x93), bssid) }
+        {
+            ours = true;
+        }
+        if !ours && keep != 0 && !vif.is_null() {
+            let ap = unsafe { spb_ptr(vif.add(0xe4)) };
+            if !ap.is_null() && unsafe { spb_mac_equal(ap.add(4), bssid) } {
+                ours = true;
+            }
+        }
+        if !ours && !connected_ap {
+            return 0;
+        }
+    }
+    if unsafe { ptr::read(spb_vif().add(0x140)) } & 0xfb != 1 {
+        return 0;
+    }
+    if unsafe { ptr::read(wifi_sta_get_prof_password_external()) } != 0
+        || unsafe { spb_u32((&raw const g_ic).add(0x1b8)) } != 0
+        || unsafe { ptr::read((&raw const g_ic).add(0x2f4)) } != 0
+    {
+        if unsafe { spb_u16(parsed.add(6)) } & 0x10 == 0
+            && unsafe { spb_u32((&raw const g_ic).add(0x74)) } == 0
+        {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    4,
+                    c"Open AP, but we want an encrypted AP, ignore"
+                        .as_ptr()
+                        .cast(),
+                )
+            };
+            unsafe { ptr::write(&raw mut g_authmode_incompatible, 1) };
+            return -1;
+        }
+    }
+    if unsafe { ptr::read(spb_vif().add(0x140)) } == 5 {
+        let ap = unsafe { spb_ptr(spb_vif().add(0xe4)) };
+        if ap.is_null()
+            || (unsafe { ptr::read((&raw const g_ic).add(0x1fd)) }.wrapping_sub(11) > 1
+                && !unsafe { spb_same_security(parsed, ap) })
+        {
+            unsafe {
+                wifi_log(
+                    1,
+                    4,
+                    4,
+                    c"Not our AP, security level doesn't match".as_ptr().cast(),
+                )
+            };
+            return -1;
+        }
+    }
+
+    let mut node = unsafe { cnx_rc_search(bssid) };
+    let profile_ok = unsafe { scan_profile_check_external(frame, parsed, flag, transition as u32) };
+    if profile_ok == 0
+        && unsafe { ptr::read(&raw const g_in_blacklist_scanned_again) } == 0
+        && !connected_ap
+    {
+        if !node.is_null() && unsafe { spb_u32((&raw const g_ic).add(0x74)) } == 0 {
+            unsafe { spb_put_u32(node.add(0xc), spb_u32(node.add(0xc)) & !4) };
+        }
+        return 0;
+    }
+    if !node.is_null() {
+        unsafe {
+            ptr::write(node.add(0xab), channel);
+            cnx_rc_update_rssi(node, rssi, 2);
+        }
+        let threshold = unsafe { spb_u32((&raw const g_ic).add(0x264)) as i32 };
+        if unsafe { ptr::read(spb_vif().add(0x140)) } == 5
+            && threshold != 0
+            && i32::from(unsafe { ptr::read(node.add(0xa4)) } as i8) < threshold
+        {
+            let event_rssi = i32::from(unsafe { ptr::read(node.add(0xa4)) } as i8);
+            unsafe {
+                spb_put_u32((&raw mut g_ic).add(0x264), 0);
+                wifi_event_post_external(18, (&raw const event_rssi).cast(), 4);
+            }
+        }
+        unsafe {
+            cnx_rc_update_state_metric(node, 6, 1);
+            cnx_rc_update_age(node, 5, 0);
+        }
+        let tim = unsafe { spb_element(parsed, 24) };
+        if !tim.is_null() {
+            unsafe {
+                ptr::write(node.add(0x2f), ptr::read(tim.add(2)));
+                ptr::write(node.add(0x2e), ptr::read(tim.add(3)));
+            }
+        }
+        unsafe {
+            spb_put_u32(node.add(0x20), spb_u32(spb_ptr(rx.add(0x2c)).add(4)));
+            cnx_update_bss_more(node, parsed, flag);
+        }
+    } else {
+        node = unsafe { cnx_bss_alloc(bssid, rssi, ptr::read(parsed.add(124))) };
+        if node.is_null() {
+            unsafe { ptr::write(&raw mut g_in_blacklist_scanned_again, 0) };
+            return -1;
+        }
+        unsafe {
+            cnx_bss_init(node, spb_vif(), u32::from(ptr::read(parsed.add(124))));
+            ptr::write(node.add(0x2f6), 0);
+            ptr::write(node.add(0x3cd), 0);
+            ptr::write(node.add(0x2f8), ftm as u8);
+            cnx_rc_update_rssi(node, rssi, 2);
+            cnx_rc_update_state_metric(node, 10, 0);
+            cnx_rc_update_age(node, 5, 0);
+            cnx_update_bss(node, parsed, frame);
+            ieee80211_amsdu_negotiate_external(
+                node,
+                ptr::read(parsed.add(125)),
+                ptr::read(parsed.add(126)),
+            );
+            ptr::write(node.add(0xab), channel);
+            ptr::write(node.add(0xac), 0);
+            ptr::write(node.add(0x28b), ptr::read(parsed.add(124)));
+            spb_put_u32(node.add(0x20), spb_u32(spb_ptr(rx.add(0x2c)).add(4)));
+        }
+        if unsafe { ptr::read(&raw const g_in_blacklist_scanned_again) } != 0 {
+            unsafe {
+                ptr::write(node.add(0x3c4), 1);
+                spb_put_u32(node.add(0xc), spb_u32(node.add(0xc)) & !4);
+            }
+        }
+        unsafe {
+            cnx_update_bss_more(node, parsed, flag);
+            ptr::write(node.add(0x28a), (ptr::read(parsed.add(112)) != 0) as u8);
+        }
+        if unsafe { spb_u32((&raw const g_ic).add(0x74)) } != 0
+            && unsafe { ptr::read(&raw const g_mesh_is_root) } == 0
+            && unsafe { spb_element(parsed, 84) }.is_null()
+        {
+            unsafe { wifi_mesh_event_post(62, ptr::null_mut(), 0) };
+        } else {
+            unsafe { cnx_add_rc(node) };
+        }
+        unsafe {
+            scan_add_ssid_do(
+                (&raw mut g_ic).add(0xd0),
+                frame,
+                parsed,
+                rssi,
+                rx_info,
+                rx_flag,
+            )
+        };
+        if unsafe { ptr::read(spb_nvs().add(0x35c)) } == 0
+            && unsafe { ptr::read(spb_scan().add(0x44)) } == 2
+        {
+            let timer = unsafe { ptr::read(&raw const g_chm).add(56) };
+            unsafe {
+                spb_timer_disarm(timer);
+                spb_timer_arm(timer, 0, false);
+            }
+        }
+    }
+
+    if unsafe { ptr::read(vif.add(0x140)) } != 5 && unsafe { spb_u32(vif.add(0x98)) } == 0 {
+        if transition != 0 && hidden != 0 {
+            unsafe { memcpy(node.add(0x32c).cast(), open_bssid.as_ptr().cast(), 6) };
+            if unsafe { ptr::read((&raw const g_ic).add(0x2f6)) } & 1 != 0
+                && unsafe { spb_mac_equal(owe_data.add(78), open_bssid.as_ptr()) }
+            {
+                let count = unsafe { spb_u32(owe_data) }.min(32);
+                unsafe {
+                    ptr::write(node.add(0x3cd), count as u8);
+                    memset(node.add(0x3ce).cast(), 0, 32);
+                    memcpy(
+                        node.add(0x3ce).cast(),
+                        owe_data.add(4).cast(),
+                        count as usize,
+                    );
+                }
+            }
+        } else {
+            unsafe {
+                memset(node.add(0x32c).cast(), 0, 6);
+                ptr::write(node.add(0x3cd), 0);
+            }
+        }
+    }
+    if unsafe { ptr::read(&raw const g_in_blacklist_scanned_again) } != 0 {
+        unsafe { ptr::write(&raw mut g_in_blacklist_scanned_again, 0) };
+        return 0;
+    }
+    nvs = unsafe { spb_nvs() };
+    if unsafe { ptr::read(nvs.add(0x92)) } != 0
+        && (unsafe { spb_mac_equal(nvs.add(0x93), bssid) }
+            || (transition != 0 && unsafe { spb_mac_equal(nvs.add(0x93), node.add(4)) }))
+    {
+        unsafe { *spb_scan().add(0x46) |= 4 };
+        if owe_enabled != 0 && unsafe { spb_element(parsed, 128) }.is_null() {
+            unsafe { owe_trans_data_del() };
+        }
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"bssid equal: ss_state=0x%x".as_ptr().cast(),
+                u32::from(ptr::read(spb_scan().add(0x46))),
+            )
+        };
+    }
+    if unsafe { spb_u32(spb_scan()) } & 0x400 != 0 {
+        unsafe { *spb_scan().add(0x46) |= 4 };
+        if owe_enabled != 0 && unsafe { spb_element(parsed, 128) }.is_null() {
+            unsafe { owe_trans_data_del() };
+        }
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"profile match: ss_state=0x%x".as_ptr().cast(),
+                u32::from(ptr::read(spb_scan().add(0x46))),
+            )
+        };
+    }
+    unsafe { *node.add(10) |= 4 };
+    nvs = unsafe { spb_nvs() };
+    unsafe {
+        scan_update_scan_history_external(
+            nvs.add(8),
+            channel,
+            u32::from(ptr::read(nvs.add(4))),
+            ftm as u8,
+        )
+    };
+    0
 }

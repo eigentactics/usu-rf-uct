@@ -5,6 +5,15 @@
 # Each tuple defines the member, RV32 prototype, input family, and a retail
 # instruction mutation which the fixture must detect.
 TARGETS = {
+    # Promoted leaf-campaign fixtures: direct cases and mutation controls from
+    # tools/leaf-campaign, admitted here so Rust objects use the unified oracle.
+    "ieee80211_is_support_rate": ("ieee80211_input.o", "int", "const uint8_t *, const uint8_t *, uint8_t", "leaf", (0x46, 0x4505, 0x4501, 2)),
+    "ieee80211_is_lr_only": ("ieee80211_input.o", "int", "const uint8_t *", "leaf", (0x06, 0x00A03533, 0x00000513, 4)),
+    "ieee80211_add_dsparams": ("ieee80211_output.o", "uint8_t *", "uint8_t *, const uint8_t *", "leaf", (0x0C, 0x00F50023, 0x00000013, 4)),
+    "ieee80211_add_rates": ("ieee80211_output.o", "uint8_t *", "uint8_t *, const uint8_t *", "leaf", (0x14, 0x00F50023, 0x00000013, 4)),
+    "ieee80211_add_xrates": ("ieee80211_output.o", "uint8_t *", "uint8_t *, const uint8_t *", "leaf", (0x14, 0x00E50023, 0x00000013, 4)),
+    "ieee80211_regdomain_is_active_scan": ("ieee80211_regdomain.o", "int", "uint32_t", "leaf", (0x0E, 0x00C53513, 0x00B53513, 4)),
+    "chm_mhz2num": ("wl_chm.o", "int", "uint32_t, uint32_t", "leaf", (0x0C, 0x4539, 0x4501, 2)),
     "chm_get_current_channel": ("wl_chm.o", "uint8_t *", "void", "manager", (8, 0x05250513, 0x05050513, 4)),
     "chm_get_home_channel": ("wl_chm.o", "uint8_t *", "void", "manager", (8, 0x05050513, 0x05250513, 4)),
     "chm_get_current_band": ("wl_chm.o", "int", "void", "manager", (0, 0x4505, 0x4501, 2)),
