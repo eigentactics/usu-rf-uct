@@ -1,0 +1,48 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_970d9248a37232567f89ad6c94dd6fe8",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_timings.o",
+    "section": ".text.sli_rail_970d9248a37232567f89ad6c94dd6fe8",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/apply-radio-timing-registers.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "4bf118322d51d0f298688d2d7e4290ee7380db7eb66fd6cfd794541cf488ae8c",
+    "closure_sha256": "60426839ea020109b1b10b7eade6ba9b09fe7738e8cae8104afa324f3d3ea1f6"
+  },
+  "oracle": {
+    "family": "apply-radio-timing-registers",
+    "oracle_files_sha256": "e4f2058a28cba2cb7f92fad08b8d86d822d47d18fe94c87a7c1d9379523d4009"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 150,
+    "held": true,
+    "unclassified_survivors": 92
+  },
+  "mutation_sweep": {
+    "tried": 3040,
+    "caught": 2948,
+    "survivors": 92,
+    "survivor_positions_sha256": "1417b2227d81e42d285ea16b4c12ec3165bc3b76d21e370cf423c63d53796aff",
+    "unreviewed_survivors": 92
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "14/14",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}

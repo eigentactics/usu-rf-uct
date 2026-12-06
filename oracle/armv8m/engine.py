@@ -228,6 +228,8 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                     raise ValueError("callee arguments lie outside the private stack")
                 values.extend(int.from_bytes(core.mem_read(sp + index * 4, 4), "little")
                               for index in range(stack_words))
+            output_buffer = call.stack_output or call.ram_output
+            output_pointer = values[output_buffer[0]] if output_buffer is not None else None
             if call.stack_input is not None:
                 index, size = call.stack_input
                 pointer = values[index]
@@ -235,14 +237,14 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                     values[index] = bytes(core.mem_read(pointer, size))
                 elif not (call.stack_input_allows_ram and RAM <= pointer <= RAM + PAGE - size):
                     raise ValueError("callee input lies outside the allowed fixture buffers")
-            output_buffer = call.stack_output or call.ram_output
             if output_buffer is not None:
                 index, size = output_buffer
-                pointer = values[index]
+                pointer = output_pointer
                 if call.stack_output is not None:
                     if not sp + stack_words * 4 <= pointer <= stack - size or pointer % 4:
                         raise ValueError("callee output lies outside its aligned private stack frame")
-                    values[index] = "stack output"
+                    if call.stack_input is None or call.stack_input[0] != index:
+                        values[index] = "stack output"
                 elif not RAM <= pointer <= RAM + PAGE - size:
                     raise ValueError("callee output lies outside fixture RAM")
                 output = outputs.get(call.symbol, bytes(size))

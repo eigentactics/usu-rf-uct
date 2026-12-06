@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "configure-timer-interval",
-    "oracle_files_sha256": "23b2d9bc6fef1b052c9c25dd256f61863b09fdfb8e95c97fe02fbc6b938293e3"
+    "oracle_files_sha256": "e4f2058a28cba2cb7f92fad08b8d86d822d47d18fe94c87a7c1d9379523d4009"
   },
   "engines": {
     "used": [
@@ -30,18 +30,30 @@
   },
   "fixture": {
     "cases": 240,
-    "held": true,
-    "unclassified_survivors": 24
+    "held": false,
+    "unclassified_survivors": 0
   },
   "mutation_sweep": {
     "tried": 672,
     "caught": 648,
     "survivors": 24,
-    "unreviewed_survivors": 24,
-    "survivor_positions_sha256": "8b698d4f311c2aef763c217dc572e13fb6c10c93af75a9aa07d595807ef08d0c"
+    "unreviewed_survivors": 0,
+    "survivor_positions_sha256": "8b698d4f311c2aef763c217dc572e13fb6c10c93af75a9aa07d595807ef08d0c",
+    "survivors_reviewed": {
+      "count": 24,
+      "rules": {
+        "R-DEADREG": 1,
+        "R-FLAGS": 5,
+        "R-PAD": 16,
+        "R-RANGE": 1,
+        "R-SAMEVAL": 1
+      },
+      "review_date": "2026-12-06",
+      "evidence": "docs/efr32mg21-survivor-rules.md"
+    }
   },
   "outcome": "accepted",
-  "evidence_strength": "fixture-held",
+  "evidence_strength": "strong",
   "branch_coverage": "2/2",
   "coverage": "whole",
   "date": "2026-12-05"

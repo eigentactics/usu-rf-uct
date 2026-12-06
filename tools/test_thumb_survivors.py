@@ -97,6 +97,76 @@ class ThumbSurvivors(unittest.TestCase):
         mutation = instruction(0, "mov", "r3", "r1")
         self.assertEqual(self.decide(body, original, mutation)["reason"], "a changed register is live")
 
+    def test_unshifted_logical_flags_preserve_live_carry(self):
+        for shifter in ((), ("lsl #1",)):
+            with self.subTest(shifter=shifter):
+                original = instruction(0, "and", "r2", "r0", "r1", *shifter, size=4)
+                mutant = instruction(0, "ands", "r2", "r0", "r1", *shifter, size=4)
+                body = instructions(original, instruction(4, "adc", "r0", "r2", "#0", size=4),
+                                    instruction(8, "bx", "lr"))
+                decision = self.decide(body, original, mutant)
+                if shifter:
+                    self.assertEqual(decision["reason"], "a changed flag is live")
+                else:
+                    self.assertEqual(decision["rule"], "R-FLAGS")
+
+    def test_store_double_with_negative_zero_addresses_the_same_words(self):
+        original = instruction(0, "strd", "r2", "r1", "[sp]", size=4)
+        body = instructions(original, instruction(4, "bx", "lr"))
+        mutation = instruction(0, "strd", "r2", "r1", "[sp, #-0]", size=4)
+        self.assertEqual(self.decide(body, original, mutation)["rule"], "R-SAMEVAL")
+        for address in ("[sp, #-4]", "[sp, #-0]!"):
+            with self.subTest(address=address):
+                different = instruction(0, "strd", "r2", "r1", address, size=4)
+                self.assertNotIn("rule", self.decide(body, original, different))
+
+    def test_store_address_can_use_a_proven_equal_base_register(self):
+        original = instruction(4, "strh", "r2", "[r0, #62]")
+        mutation = instruction(4, "strh", "r2", "[r4, #62]")
+        body = instructions(instruction(0, "mov", "r4", "r0"), instruction(2, "nop"), original,
+                            instruction(6, "bx", "lr"))
+        decision = self.decide(body, original, mutation)
+        self.assertEqual(decision["rule"], "R-SAMEVAL")
+        self.assertEqual(decision["base_copy"], 0)
+        flow = analyze(body, 0, entries=(4,))
+        self.assertNotIn("rule", mechanical_rule(flow, original, mutation, body=body, entries=(4,)))
+        body[2] = instruction(2, "mov", "r4", "r1")
+        self.assertNotIn("rule", self.decide(body, original, mutation))
+
+    def test_liveness_starting_inside_it_reads_the_remaining_condition(self):
+        body = parse_listing(
+            "   0: bf4c\tite mi\n"
+            "   2: 460a\tmovmi r2, r1\n"
+            "   4: 461a\tmovpl r2, r3\n"
+            "   6: 4770\tbx lr\n"
+        )
+        continuation = analyze(body, 4, exits=frozenset())
+        self.assertIn("N", continuation.live_in[4])
+        self.assertNotIn(0, continuation.reachable)
+
+    def test_call_overwrites_old_link_register_but_preserves_target_reads(self):
+        callee = instructions(instruction(0x100, "push", "{lr}"), instruction(0x102, "pop", "{pc}"))
+        summary = summarize(callee, 0x100)
+        self.assertIn("lr", summary.reads)
+        continuation = instruction(4, "mov", "r0", "lr")
+        stack_return = instruction(6, "pop", "{pc}")
+        for call, indirect in ((instruction(0, "bl", "100", size=4), {}),
+                               (instruction(0, "blx", "lr", size=4), {0: 0x100})):
+            with self.subTest(call=call.op):
+                flow = analyze(instructions(call, continuation, stack_return), 0, exits=frozenset(),
+                               callees={0x100: summary}, indirect=indirect)
+                self.assertIn("lr", flow.live_out[0])
+                self.assertEqual("lr" in flow.live_in[0], call.op == "blx")
+
+    def test_postindexed_stack_load_to_pc_is_a_return(self):
+        compare = instruction(0, "cmp", "r0", "#0")
+        stack_return = instruction(2, "ldr", "pc", "[sp]", "#4", size=4)
+        body = instructions(compare, stack_return)
+        self.assertFalse(analyze(body, 0).unknown_flow)
+        self.assertIn("C", summarize(body, 0).writes)
+        indirect = instruction(2, "ldr", "pc", "[r0]", size=4)
+        self.assertTrue(analyze(instructions(compare, indirect), 0).unknown_flow)
+
     def test_two_dead_registers(self):
         original = instruction(0, "mov", "r2", "r1")
         body = instructions(original, instruction(2, "bx", "lr"))
@@ -448,6 +518,22 @@ slot:
         self.assertFalse(initializers["table_caller"]["assumed_preserved_at"])
         self.assertEqual(len(initializers["table_caller_after_callback"]["assumed_preserved_at"]), 1)
         self.assertFalse(image.ordinary_entry(image.function("initialized_leaf")))
+
+    @unittest.skipUnless(find_spec("unicorn") and find_spec("elftools"), "the stack fixture test needs Unicorn and pyelftools")
+    def test_stack_input_and_output_share_the_same_word(self):
+        from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
+        from oracle.armv8m.pilot import thumb_branch
+        from oracle.armv8m.spec import Call, PAGE
+
+        before, after = 0x12456789, 0xfed321cb
+        # Put the input on the stack, call its updater and return the resulting word.
+        body = bytes.fromhex("10b5 82b0 0090 6846") + thumb_branch(CODE + 8, CODE + STUB_OFFSET, link=True)
+        body += bytes.fromhex("0098 02b0 10bd")
+        update = Call("update_word", ("word",), stack_input=(0, 4), stack_output=(0, 4))
+        observed, _ = execute(body, bytes(PAGE), (before,), 0x25, calls=(update,),
+                              call_outputs=(("update_word", after.to_bytes(4, "little")),))
+        self.assertEqual(observed.result, after)
+        self.assertEqual(observed.calls, ((0, "update_word", (before.to_bytes(4, "little"),)),))
 
     @unittest.skipUnless(find_spec("unicorn"), "the encoding execution regression needs Unicorn")
     def test_thumb_gate_rejects_bx_before_final_it_slot(self):
