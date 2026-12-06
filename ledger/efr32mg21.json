@@ -802,7 +802,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Update expired timers, deliver pending callbacks in priority order, and arm the next deadline while handling reentry.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_2af208258cadf4bd85c12ebb02c90137.json",
-      "notes": "96 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "95 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_c9f5f82992a5491cdc5f474e9fb4397f": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2230,7 +2230,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Compute and program the radio timing scale from the clock and interval.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_4baddb3f7581dff171ab25f7b0ebdad3.json",
-      "notes": "10 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "8 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_ba62dd308ed15b1ffe7bd5b874af6d40": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2757,7 +2757,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Compute PROTIMER conversion factors and program the clocks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_a2bb09bbf0f5a66273c06b6551b0acd9.json",
-      "notes": "51 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "49 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "RAIL_GetTxPowerDbm": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -3284,7 +3284,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Claim and program the HAL compare timer, then dispatch the radio status and action callbacks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_ac518f867270b9f0917e2ebaa1bf7e9f.json",
-      "notes": "33 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "32 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_c1ee6010aaf86bbd071153c63f21d1bb": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

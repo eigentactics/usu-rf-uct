@@ -299,6 +299,11 @@ class SimplicityParity(unittest.TestCase):
             ((0xf365, 0x0341), (0xf365, 0x0f41)),  # BFI with PC as the destination
             ((0xf36f, 0x0341), (0xf36f, 0x0d41)),  # BFC with SP as the destination
             ((0xf36f, 0x0341), (0xf36f, 0x0340)),  # BFC with an inverted bit interval
+            ((0xf04f, 0x0300), (0xf00f, 0x0300)),  # MOV versus AND with PC as the source
+            ((0xf000, 0x0300), (0xf00d, 0x0300)),  # AND with SP as the source
+            ((0xf000, 0x0300), (0xf000, 0x0d00)),  # AND with SP as the destination
+            ((0xf010, 0x0f00), (0xf000, 0x0f00)),  # TST versus AND with PC as the destination
+            ((0xf010, 0x0f00), (0xf01f, 0x0f00)),  # TST with PC as the source
         )
         for valid, invalid in pairs:
             with self.subTest(instruction=invalid):

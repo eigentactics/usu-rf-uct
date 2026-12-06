@@ -44,6 +44,13 @@ def validate_thumb32(first, second):
     if first & 0xfbef == 0xf04d and second & 0x8000 == 0:
         raise ValueError("UNPREDICTABLE Thumb ORR (immediate) with SP as source")
 
+    # DDI0553B.y C2.4.9 and C2.4.252. With S set, Rd == 15 selects TST.
+    if first & 0xfbe0 == 0xf000 and second & 0x8000 == 0:
+        source = first & 15
+        destination = (second >> 8) & 15
+        if source in (13, 15) or destination == 13 or (destination == 15 and not first & 0x10):
+            raise ValueError("UNPREDICTABLE Thumb AND/TST immediate encoding")
+
     # DDI0553B.y C2.4.21–22, BFC and BFI T1. Rn == 15 selects BFC.
     if first & 0xfff0 == 0xf360 and second & 0x8020 == 0:
         source = first & 15

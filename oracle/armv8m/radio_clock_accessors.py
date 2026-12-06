@@ -154,7 +154,7 @@ RADIO_CLOCK_ACCESSORS = (
                                   (0x12e42, 0x400000, 0xffbfffff, 0xffffffff), (0, 1, 0x80)),
              result_words=0),
     Accessor("sli_rail_4baddb3f7581dff171ab25f7b0ebdad3", "rfhal_timings.o", "radio-program-timing-scale.c", (), (0x40,),
-             partial(sweep, timing_scale_case, (0, 1, 38400000, 0xafffffff, 0xffffffff), (0, 32768, 0x71fedfaf)),
+             partial(sweep, timing_scale_case, (0, 1, 38400000, 1 << 27, 0xafffffff, 0xffffffff), (0, 32768, 0x71fedfaf)),
              globals=(Global(TIMER_CLOCK, INPUT), Global(SCALE, STATE, f".bss.{SCALE}")),
              calls=(DIVIDE_CALL, Call(CONVERT_OFFSET, ("offset",)), Call(CONVERT_INTERVAL, ("interval",))),
              result_words=0, instruction_budget=96),
