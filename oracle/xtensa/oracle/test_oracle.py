@@ -591,6 +591,65 @@ class MachineHelpers(unittest.TestCase):
         self.assertEqual(engines.compare_digests(same)["reason"], "different observation sets")
 
 
+class GradedSourceValidation(unittest.TestCase):
+    """The graded-source validation kind (ruling 2026-12-06): base accepted and every wrong-C mutant rejected."""
+    SOURCE = ("#include <stdint.h>\n"
+              "extern uint8_t table[];\n"
+              "extern void note(uint32_t);\n"
+              "/* a comment with 7 < 8 that the operators leave alone */\n"
+              "uint32_t pick(uint32_t a)\n"
+              "{\n"
+              "    uint32_t d = a & 0xff;\n"
+              "    note(d);\n"
+              "    if (d == 5)\n"
+              "        return 1;\n"
+              "    table[2] = (uint8_t)(d + 3);\n"
+              "    return d < 9 ? 2 : 0;\n"
+              "}\n")
+
+    def _run(self, accept):
+        from oracle import graded_validation
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "pick.c"
+            path.write_text(self.SOURCE)
+            def fake(name, candidate, engine_names=None):
+                text = Path(candidate).read_text()
+                ok = text == self.SOURCE or accept(text)
+                return (0 if ok else 22), dict(outcome="accepted" if ok else "behavior_failure", source_sha256="x")
+            with unittest.mock.patch.object(graded_validation.verify, "run", fake), \
+                 unittest.mock.patch.object(graded_validation.ledger, "load", lambda: dict(entries={})):
+                return graded_validation.validate("pick", path)
+
+    def test_operators_edit_only_the_function_body(self):
+        from oracle import graded_validation
+        labels = [label for label, _ in graded_validation.operators(self.SOURCE, "pick")]
+        kinds = {label.split()[0] for label in labels}
+        self.assertEqual(kinds, {"return-0", "constant", "compare", "arith", "delete"})
+        self.assertFalse(any("@L4" in label or "@L1:" in label for label in labels))     # comment, include
+        self.assertTrue(any("`note(d);` -> `;`" in label for label in labels))
+        self.assertFalse(any("uint32_t d" in label and label.startswith("delete") for label in labels))   # a declaration
+
+    def test_a_passing_base_with_every_mutant_rejected_validates(self):
+        result = self._run(lambda text: False)
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["holes"], [])
+        self.assertGreater(len(result["mutants"]), 10)
+        self.assertTrue(all(outcome == "behavior_failure" for outcome in result["mutants"].values()))
+
+    def test_a_fixture_with_a_known_hole_fails_and_is_not_recorded(self):
+        from oracle import graded_validation, validations
+        # the fixture never looks at what note() receives: deleting the call is accepted (a hole)
+        result = self._run(lambda text: "    ;\n    if (d == 5)" in text)
+        self.assertFalse(result["passed"])
+        self.assertEqual(len(result["holes"]), 1)
+        self.assertIn("note(d);", result["holes"][0])
+        with self.assertRaises(ValueError):
+            graded_validation.record(validations.load(), result)
+        with self.assertRaises(ValueError):          # the record itself refuses a graded-source row without its mutants
+            validations.record(dict(validations={}), types.SimpleNamespace(name="pick"), [], "graded-source", "pick.c",
+                               dict(outcome="accepted", source_sha256="x", engines=[], dual_engine="agree"))
+
+
 class Proxy:
     """An engine object that exposes engines.INTERFACE and nothing else."""
     ALLOWED = set(engines.INTERFACE["methods"]) | set(engines.INTERFACE["attributes"]) | {"br", "fcr", "fsr", "scompare1",
