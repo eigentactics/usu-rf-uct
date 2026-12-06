@@ -98,6 +98,14 @@ unsafe extern "C" {
     fn ieee80211_send_action(node: *mut c_void, category: u32, action: u32, data: *mut c_void);
 }
 
+#[cfg(port_name = "wifi_softap_cur_max_ap_bss_num")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn wifi_softap_cur_max_ap_bss_num() -> u32 {
+    trace_entry!(wifi_softap_cur_max_ap_bss_num);
+    // SAFETY: g_wifi_nvs points to the pinned NVS layout; ap_max_conn is +0x3f6.
+    u32::from(unsafe { ptr::read(ptr::read(&raw const g_wifi_nvs).add(0x3f6)) }).wrapping_add(1)
+}
+
 #[inline(always)]
 unsafe fn load8(base: *const u8, offset: usize) -> u8 {
     // SAFETY: callers establish a readable pinned-ABI byte.

@@ -29,8 +29,8 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 | Target | What works | Strength |
 |---|---|---|
 | ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 83 have committed raw per-body grading receipts, while 8,238 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 1,641 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,680 are `candidate` (board reach not yet shown). See below. |
-| ESP32-C3 Rust pilot | 477 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 254 `candidate`, 449 `strong`, 28 `partial`, 223 `whole`; 365 link in the selectable Rust firmware and 223 have Rust-specific board caller receipts. |
-| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: all 367 S3 ledger entries are `candidate` (293 `strong`, 73 `fixture-held`). See below. |
+| ESP32-C3 Rust pilot | 548 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 325 `candidate`, 520 `strong`, 28 `partial`, 223 `whole`; 419 link in the default selectable Rust firmware and 223 have Rust-specific board caller receipts. |
+| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 364 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 239 `candidate` (290 `strong`, 73 `fixture-held`; 3 more revoked). See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 20 `fixture-held`, 175 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
 
 The chips' mask ROMs stay in place. Some ledger bodies (982 on the C3) have copies in ROM
@@ -77,12 +77,15 @@ BLE flash controller still have many `partial` bodies. Read the labels before re
 
 | Archive | Entries | `strong` | `survivors-pending` | `provisional` | `fixture-held` | Whole |
 |---|---:|---:|---:|---:|---:|---:|
-| libphy | 270 | 196 | 0 | 1 | 73 | 0 |
-| libcoexist | 97 | 97 | 0 | 0 | 0 | 0 |
-| **Total** | **367** | **293** | **0** | **1** | **73** | **0** |
+| libphy | 267 | 193 | 0 | 1 | 73 | 91 |
+| libcoexist | 97 | 97 | 0 | 0 | 0 | 34 |
+| **Total** | **364** | **290** | **0** | **1** | **73** | **125** |
 
-Every S3 entry is a `candidate`: graded on two independent emulators (xtemu and Unicorn's Xtensa
-port, which agree on all of them), none yet reached on hardware. `strong` means every retail
+Every S3 entry is graded on two independent emulators (xtemu and Unicorn's Xtensa port, which
+agree on all of them). 125 are `whole`: a coverage build of our libphy and libcoexist on an
+ESP32-S3 board reached each one's C from a real call site (a `call8`/`callx8` ending at the
+recorded return address), under Wi-Fi traffic, RF calibration boots, TX power and channel changes
+and BLE coexistence (`tools/reach-receipts/esp32s3/`); the rest are `candidate`. `strong` means every retail
 mutation was caught or its survivor class was approved by a second reviewer. A **fixture-held**
 entry was graded on a stored case search that still leaves retail mutation survivors without a
 class, so it can never be `strong` until the fixture is fixed; `survivors-pending` waits on a

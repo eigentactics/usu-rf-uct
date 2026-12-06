@@ -1,0 +1,12 @@
+{
+ "cases": [
+  {"args": [1, 20], "seed": 2001},
+  {"args": [7, 20], "seed": 2002},
+  {"args": [255, 21], "seed": 2003}
+ ],
+ "notes": {
+  "0": "div = 20 exactly with band != 0: retail clamps it to 19 (bltui/minu), so the slot-0x28 argument is base*19/19 - 8; a mutant or candidate that clamps above 20 divides by 20 instead (graded-source hole `div > 19` -> `div > 20`)",
+  "1": "the same boundary with another band byte",
+  "2": "just above the boundary, both clamp"
+ }
+}

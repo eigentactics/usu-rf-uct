@@ -12,7 +12,7 @@ section and start offset; aliases at the same start share an entry.
 - `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. A port remains
   `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt
   under `tools/reach-receipts/esp32c3-rust/`.
-- `esp32s3.json`: 367 entries for ESP32-S3 `libphy` (270) and `libcoexist` (97, every body of the archive), all `candidate`.
+- `esp32s3.json`: 367 entries for ESP32-S3 `libphy` (270, 3 of them revoked: listed, counted nowhere) and `libcoexist` (97, every body of the archive); 125 `whole` with a board reach receipt under `tools/reach-receipts/esp32s3/`, the rest `candidate`.
 - `efr32mg21.json`: the RAIL Arm M33 accessors, MGM210L PA data, and coherent 2.4 GHz channel config and shared metadata. Data parity is recorded separately from function grading. EFR32MG21 board reach receipts live under `tools/reach-receipts/efr32mg21/`.
 - `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,
   `receipts/efr32mg21/`: one public grading receipt per function entry (below).

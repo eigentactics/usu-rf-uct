@@ -1,0 +1,179 @@
+{
+ "cases": [
+  {
+   "args": [
+    0,
+    0,
+    1,
+    129,
+    0,
+    0
+   ],
+   "seed": 1,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "00"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "seed": 2,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "00"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "seed": 3,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "01"
+    },
+    "phy_param+0x2d7": {
+     "hex": "0a"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "seed": 4,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "01"
+    },
+    "phy_param+0x2d7": {
+     "hex": "0b"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ]
+   }
+  },
+  {
+   "args": [
+    15,
+    0,
+    0,
+    0,
+    16384,
+    0
+   ],
+   "seed": 5,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "00"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ],
+    "phyfun_slot_0x50": [
+     1
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "seed": 6,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "00"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ]
+   },
+   "reads": {
+    "1610730568": [
+     301989888
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "seed": 7,
+   "memory": {
+    "phy_param+0x2a6": {
+     "hex": "00"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0x1d4": [
+     1
+    ]
+   },
+   "reads": {
+    "1610730568": [
+     385875968
+    ]
+   }
+  }
+ ],
+ "notes": {
+  "0": "0x11 extui a12,a5,0,8 -> 0,7: a5=0x81, a4=1 (takes the slot_0x50 path), phy_param+0x2a6=0: retail a12=0x81 gives a8=40, the mutant a12=1 gives a8=26; slot_0x50 receives a8 as a12",
+  "1": "0x1c bgei a3,2 -> bgei a3,3: a3=2, a4=1: retail passes a11=20 to slot_0x50, the mutant 10",
+  "2": "0x5f movi.n a12,10 -> 9: a4=0, phy_param+0x2a6=1, phy_param+0x2d7=10: retail (10 <= 10) does the MMIO RMW of 0x6001d014, the mutant calls slot_0x50 and slot_0x4c",
+  "3": "0x5f movi.n a12,10 -> 11: as case 2 with phy_param+0x2d7=11: retail calls slot_0x50/slot_0x4c, the mutant does the 0x6001d014 RMW",
+  "4": "0xc2 srli a4,a6,14 -> 13 or 15: a2=15 (shift 14), a6=0x4000, slot_0x50 returns 1: retail a4=1 and (0x4000>>14)&1 set, so slot_0x4c gets a11=10; the mutants give a4=2 or 0, bit 0 clear, a11=0",
+  "5": "0x131 literal 0x00ffffff -> 0x01ffffff: 0x6001cc48 reads 0x12000000, slot_0x1d4 returns 1: (80<<18)/1=0x1400000; retail stores 0x12400000, the mutant 0x13400000",
+  "6": "0x131 literal 0x00ffffff -> 0x20ffffff: 0x6001cc48 reads 0x17000000: (80<<23)=0x28000000; retail stores 0x17000000, the mutant 0x37000000"
+ }
+}

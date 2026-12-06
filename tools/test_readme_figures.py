@@ -101,7 +101,9 @@ class S3Figures(unittest.TestCase):
         rows = self.recount()
         status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-S3 |"))
         n = sum(r["entries"] for r in rows.values())
-        self.assertIn(f"all {n} S3 ledger entries are `candidate`", status)
+        whole = sum(r["whole"] for r in rows.values())
+        self.assertIn(f"{n} S3 ledger entries, {whole} `whole`", status)
+        self.assertIn(f"{n - whole} `candidate`", status)
         self.assertIn(f"{sum(r['strong'] for r in rows.values())} `strong`", status)
         self.assertIn(f"{sum(r['fixture-held'] for r in rows.values())} `fixture-held`", status)
 

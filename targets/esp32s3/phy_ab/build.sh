@@ -12,12 +12,14 @@
 #   ours_radio      our libphy (strong) + our libcoexist, retail MAC (the reach image of the S3 lane)
 #   ours_radio_all  EXPERIMENTAL: the all-accepted libphy + our libcoexist, retail MAC (anomaly attribution)
 #   ours_mac        our pure-C MAC only: retail libphy and libcoexist (anomaly attribution)
+#   ours_mac_coex   our MAC + our libcoexist, retail libphy;  ours_mac_phy  our MAC + strong libphy, retail libcoexist
 #
 #   build.sh OUT_DIR SSID PSK_ENV_FILE [MODE ...]          MODE: none (default), adv, scan
 #
 # Environment:
 #   IMAGES      which images to build (default all five; IMAGES=retail validates a rig)
 #   COEX_TRIAL  libcoexist trial (default: none; every body's strong ledger entry, all 97 since 2026-12-06)
+#   WIFI_PS     none: the app turns modem sleep off after esp_wifi_start (CONFIG_APP_WIFI_PS_NONE; anomaly attribution)
 #   COVERAGE    1: a coverage build for board reach. The app links targets/esp32s3/coverage/s3_coverage.c
 #               (wrapping app_main), and our libphy/libcoexist are compiled with -finstrument-functions
 #               (build_radio.py --coverage). Coverage images are reach evidence, not replacement images.
@@ -68,6 +70,7 @@ for mode in "${modes[@]}"; do
         echo "CONFIG_APP_PHY_HOOKS=y"
         echo "CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y"
         echo "CONFIG_ESP_PHY_RF_CAL_PARTIAL=y"
+        if [[ ${WIFI_PS:-} == none ]]; then echo "CONFIG_APP_WIFI_PS_NONE=y"; fi
     } > "$app/sdkconfig.defaults"
     ( source "$pskfile"; printf 'CONFIG_APP_WIFI_PASSWORD="%s"\n' "$C3_AP_PSK" ) > "$app/sdkconfig.psk"
     ( cd "$app" && SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.psk" idf.py set-target esp32s3 >/dev/null \
@@ -91,6 +94,12 @@ for mode in "${modes[@]}"; do
                 flags=(--phy --phy-set "$set_" "${coex_flag[@]}" --mac-libs "$macs");;
             ours_radio) flags=(--phy --phy-set strong "${coex_flag[@]}");;
             ours_radio_all) flags=(--phy --phy-set all-accepted "${coex_flag[@]}");;
+            ours_mac_coex|ours_mac_phy)
+                if [[ ! -f $macs/libpp.a ]]; then
+                    ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \
+                        -j "${JOBS:-16}" >"$out/build_libs.log" 2>&1 )
+                fi
+                if [[ $image == ours_mac_coex ]]; then flags=(--mac-libs "$macs" "${coex_flag[@]}"); else flags=(--mac-libs "$macs" --phy --phy-set strong); fi;;
             ours_mac)
                 if [[ ! -f $macs/libpp.a ]]; then
                     ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \
