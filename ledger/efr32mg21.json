@@ -1006,7 +1006,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Return the active PHY's configured clock rate or dispatch to the default clock helper.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_5f12b34062831b04c973e29e5af1c3e1.json",
-      "notes": "4 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "3 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_d0624f6fcee08e0118682e206e15dbd7": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1261,7 +1261,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Handle the buffer controller's pending receive state and emit the controller's eight-byte state update.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_893fd72dfcf6ebbe2598a01d375fa2c0.json",
-      "notes": "22 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "21 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_0906929bba6a17fd8a9605e65064a9f4": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2264,7 +2264,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Validate state transition delays and apply the timing configuration.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sl_rail_set_state_timing.json",
-      "notes": "19 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "18 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_a690160bdcee277d32012935fb6dead8": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

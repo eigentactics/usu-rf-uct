@@ -243,7 +243,7 @@ FIFO_ACCESSORS = (
              ring_write_cases,
              jump_sites=((0x88, 4),), result_words=0, calls=(COPY,), instruction_budget=128),
     Accessor(RX_SERVICE, "rfhal_bufc.o", "service-rx-buffer-state.c", (), (0x8,),
-             partial(sweep, service_case, (0x0000ffff, 0x80010000), (0, 0xaf01f3e8)),
+             partial(sweep, service_case, (0x0000ffff, 0x00010000, 0x80010000), (0, 0xaf01f3e8)),
              local=True, result_words=0),
     Accessor("sli_rail_0906929bba6a17fd8a9605e65064a9f4", "rfhal_bufc.o", "latch-rx-fifo-packet.c", (), (0x44, 0x4c),
              partial(sweep, latch_case, (8, 120), (8, 16), (*range(8), 0xfc)), globals=(ACTIVE, LATCH), private_frame=True),
