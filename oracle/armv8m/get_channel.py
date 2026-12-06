@@ -2,35 +2,32 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """Stage and audit the RAIL accessor replacements."""
 
+from collections import defaultdict
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 
+from .accessors import ACCESSORS, GET_CHANNEL, select_accessors
 from .objects import DRIVER, ELFFile, TARGET, compile_c, data_signature, digest, members, read_member
-from .pilot import (ASSERT_HELPER, GET_CHANNEL, MEMBER, SYMBOL_RATE, TX_POWER, TX_POWER_MEMBER,
-                    bind_assert_call, code_for)
+from .pilot import R_ARM_ABS32, R_ARM_THM_CALL, R_ARM_THM_JUMP24, bind, code_for
 from .relink import replay_images
 
-ALIAS = "RAIL_GetChannel"
-REPLACEMENT = "get-channel.o"
-TX_POWER_REPLACEMENT = "get-tx-power.o"
-ACCESSORS = {GET_CHANNEL: (MEMBER, REPLACEMENT, (GET_CHANNEL, ALIAS)),
-             TX_POWER: (TX_POWER_MEMBER, TX_POWER_REPLACEMENT, (TX_POWER,)),
-             SYMBOL_RATE: (TX_POWER_MEMBER, "get-symbol-rate.o", (SYMBOL_RATE,))}
 
-
-def accessor(elf, symbol=GET_CHANNEL):
-    symbols = elf.get_section_by_name(".symtab")
+def accessor(elf, symbol=GET_CHANNEL, *, retail=False, symbols=None):
+    if symbols is None:
+        symbols = elf.get_section_by_name(".symtab")
     exports = []
-    for name in ACCESSORS[symbol][2]:
+    binding = "STB_LOCAL" if retail and ACCESSORS[symbol].local else "STB_GLOBAL"
+    for name in ACCESSORS[symbol].exports:
         matches = symbols.get_symbol_by_name(name)
         if not matches or len(matches) != 1:
             raise ValueError(f"expected one definition of {name}")
         definition, = matches
-        if definition["st_info"]["bind"] != "STB_GLOBAL" or definition["st_info"]["type"] != "STT_FUNC":
-            raise ValueError(f"{name} must be a global function")
+        if definition["st_info"]["bind"] != binding or definition["st_info"]["type"] != "STT_FUNC":
+            raise ValueError(f"{name} must be a {binding} function")
         exports.append((definition["st_shndx"], definition["st_value"], definition["st_size"]))
     if len(set(exports)) != 1:
         raise ValueError("the accessor symbols must name the same body")
@@ -45,77 +42,161 @@ def accessor(elf, symbol=GET_CHANNEL):
     return address, section.data()[offset:offset + size]
 
 
-def stage(pinned, output, symbol=GET_CHANNEL):
-    member, replacement_name, aliases = ACCESSORS[symbol]
-    section = f".text.{symbol}"
+def detach_functions(path, names):
+    """Make retained intra-member calls resolve to the separate replacement objects."""
+    with path.open("r+b") as stream:
+        elf = ELFFile(stream)
+        symbols = elf.get_section_by_name(".symtab")
+        if not elf.little_endian or elf.elfclass != 32 or symbols["sh_entsize"] != 16:
+            raise ValueError("expected an ELF32 little-endian symbol table")
+        for index, symbol in enumerate(symbols.iter_symbols()):
+            if symbol.name in names:
+                if (not isinstance(symbol["st_shndx"], int) or symbol["st_info"]["bind"] != "STB_GLOBAL"
+                        or symbol["st_info"]["type"] != "STT_FUNC"):
+                    raise ValueError(f"expected a defined global function for {symbol.name}")
+                stream.seek(symbols["sh_offset"] + 16 * index + 4)
+                # Keep st_name and set the remaining fields to an undefined global function.
+                stream.write(struct.pack("<IIBBH", 0, 0, 0x12, 0, 0))
+
+
+def stage(pinned, output, symbols=GET_CHANNEL):
+    specs = select_accessors(symbols)
+    by_member = defaultdict(list)
+    for spec in specs:
+        by_member[spec.member].append(spec)
     retail = pinned[DRIVER]
     output = output.resolve()
     destination = output / DRIVER
     if destination.resolve() == retail.resolve():
         raise ValueError("choose an output directory outside the vendor archive directory")
 
-    retail_member = read_member(retail, member)
-    code_for(retail_member, symbol)
-    contents, relocations, exports = data_signature(retail_member)
-    del contents[section]
-    relocations.pop(section, None)
-    if {entry[0] for entry in exports if entry[4] == section} != set(aliases):
-        raise ValueError("unexpected exports in the retail accessor section")
-    exports = {entry for entry in exports if entry[4] != section}
+    original_names = members(retail)
+    replacement_names = [spec.replacement for spec in specs]
+    if len(set(replacement_names)) != len(specs) or set(original_names) & set(replacement_names):
+        raise ValueError("replacement objects must have distinct archive member names")
+
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as directory:
         temporary = Path(directory)
-        replacement = temporary / replacement_name
-        compile_c(TARGET / "src" / replacement.with_suffix(".c").name, replacement)
-        with replacement.open("rb") as stream:
-            elf = ELFFile(stream)
-            code, _ = code_for(elf, symbol)
-            if accessor(elf, symbol) != (0, code):
-                raise ValueError("the replacement must occupy its independent Thumb section")
+        for spec in specs:
+            replacement = temporary / spec.replacement
+            compile_c(TARGET / "src" / spec.source, replacement)
+            with replacement.open("rb") as stream:
+                elf = ELFFile(stream)
+                code, _ = code_for(elf, spec.symbol)
+                if accessor(elf, spec.symbol) != (0, code):
+                    raise ValueError(f"{spec.replacement} must occupy its independent Thumb section")
 
-        trimmed = temporary / member
-        with trimmed.open("wb") as stream:
-            subprocess.run(["arm-none-eabi-ar", "p", retail, member], stdout=stream, check=True)
-        subprocess.run(["arm-none-eabi-objcopy", f"--remove-section={section}", trimmed], check=True)
-        with trimmed.open("rb") as stream:
-            if data_signature(ELFFile(stream)) != (contents, relocations, exports):
-                raise ValueError("removal changed allocated content outside the retail accessor")
+        for member, group in by_member.items():
+            retail_member = read_member(retail, member)
+            contents, relocations, exports = data_signature(retail_member)
+            retained_locals = {}
+            removed = {spec.section: spec for spec in group}
+            for spec in group:
+                code_for(retail_member, spec.symbol)
+                del contents[spec.section]
+                relocations.pop(spec.section, None)
+                expected_exports = set() if spec.local else set(spec.exports)
+                if {entry[0] for entry in exports if entry[4] == spec.section} != expected_exports:
+                    raise ValueError(f"unexpected exports in {member}({spec.section})")
+                exports = {entry for entry in exports if entry[4] != spec.section}
+                for global_ in spec.globals:
+                    if global_.local_section is not None:
+                        retained_locals[global_.symbol] = (global_.local_section, "STT_OBJECT", 0)
+                for call in spec.calls:
+                    if call.local:
+                        section = f".text.{call.symbol}"
+                        if section not in removed:
+                            retained_locals[call.symbol] = (section, "STT_FUNC", 1)
+
+            for name, (section, kind, value) in retained_locals.items():
+                definition, = retail_member.get_section_by_name(".symtab").get_symbol_by_name(name)
+                if (definition["st_info"]["bind"] != "STB_LOCAL" or definition["st_value"] != value
+                        or definition["st_info"]["type"] != kind
+                        or definition["st_shndx"] != retail_member.get_section_index(section)):
+                    raise ValueError(f"unexpected retained local definition for {name}")
+                exports.add((name, definition["st_size"], kind, "STB_GLOBAL", section, value))
+
+            detached = {}
+            for section, entries in relocations.items():
+                for index, (offset, kind, target, addend) in enumerate(entries):
+                    if not isinstance(target, tuple) or target[0] not in removed:
+                        continue
+                    spec = removed[target[0]]
+                    if kind not in (R_ARM_THM_CALL, R_ARM_THM_JUMP24) or target[1] != 1 or addend is not None or spec.aliases:
+                        raise ValueError(f"unsupported retained relocation from {section} to {spec.symbol}")
+                    detached[spec.symbol] = spec
+                    entries[index] = (offset, kind, spec.symbol, addend)
+
+            trimmed = temporary / member
+            with trimmed.open("wb") as stream:
+                subprocess.run(["arm-none-eabi-ar", "p", retail, member], stdout=stream, check=True)
+            promoted = [*retained_locals, *(name for name, spec in detached.items() if spec.local)]
+            if promoted:
+                subprocess.run(["arm-none-eabi-objcopy", *(f"--globalize-symbol={name}" for name in promoted),
+                                trimmed], check=True)
+            if detached:
+                detach_functions(trimmed, detached)
+            subprocess.run(["arm-none-eabi-objcopy", *(f"--remove-section={spec.section}" for spec in group),
+                            trimmed], check=True)
+            with trimmed.open("rb") as stream:
+                if data_signature(ELFFile(stream)) != (contents, relocations, exports):
+                    raise ValueError(f"removal changed other allocated content in {member}")
 
         staged = temporary / DRIVER
         shutil.copyfile(retail, staged)
-        subprocess.run(["arm-none-eabi-ar", "r", staged, trimmed, replacement], check=True)
-        if members(staged) != [*members(retail), replacement_name]:
+        inputs = [temporary / name for name in (*by_member, *replacement_names)]
+        subprocess.run(["arm-none-eabi-ar", "r", staged, *inputs], check=True)
+        if members(staged) != [*original_names, *replacement_names]:
             raise ValueError("staging changed the order of the existing archive members")
         staged.replace(destination)
     return destination
 
 
-def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbol=GET_CHANNEL):
-    retail_member, replacement, names = ACCESSORS[symbol]
-    section = f".text.{symbol}"
-    for label, image, archive in replay_images(retail, staged, output, firmware_dir, recipe):
-        member = retail_member if label == "control" else replacement
-        expected, call = code_for(read_member(archive, member), symbol)
+def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbols=GET_CHANNEL, *,
+                 config=None, config_audits=()):
+    specs = select_accessors(symbols)
+    additional = () if config is None else (config,)
+    for label, image, archive in replay_images(retail, staged, output, firmware_dir, recipe, additional=additional):
+        map_path = image.with_suffix(".map")
+        _, linked = map_path.read_text().split("Linker script and memory map", maxsplit=1)
+        members_seen = {}
         with image.with_suffix(".out").open("rb") as stream:
             elf = ELFFile(stream)
-            address, actual = accessor(elf, symbol)
-            if call is not None:
-                helper, = elf.get_section_by_name(".symtab").get_symbol_by_name(ASSERT_HELPER)
-                if (not isinstance(helper["st_shndx"], int) or helper["st_info"]["type"] != "STT_FUNC"
-                        or not helper["st_value"] & 1):
-                    raise ValueError("linked assert helper must name a Thumb function")
-                expected = bind_assert_call(expected, call, address, helper["st_value"] & ~1)
-        if actual != expected:
-            raise ValueError(f"{label} accessor does not match {member}")
+            symtab = elf.get_section_by_name(".symtab")
+            for spec in specs:
+                member = spec.member if label == "control" else spec.replacement
+                if member not in members_seen:
+                    members_seen[member] = read_member(archive, member)
+                expected, relocations = code_for(members_seen[member], spec.symbol)
+                address, actual = accessor(elf, spec.symbol, retail=label == "control", symbols=symtab)
+                targets = {}
+                for _, kind, name in relocations:
+                    definition, = symtab.get_symbol_by_name(name)
+                    if not isinstance(definition["st_shndx"], int):
+                        raise ValueError(f"expected a linked definition for {name}")
+                    value = definition["st_value"]
+                    if kind != R_ARM_ABS32:
+                        if definition["st_info"]["type"] != "STT_FUNC" or not value & 1:
+                            raise ValueError(f"linked callee {name} must name a Thumb function")
+                        value &= ~1
+                    targets[name] = value
+                expected = bind(expected, relocations, address, targets)
+                if actual != expected:
+                    raise ValueError(f"{label} accessor {spec.symbol} does not match {member}")
 
-        _, linked = image.with_suffix(".map").read_text().split("Linker script and memory map", maxsplit=1)
-        owner = re.search(rf"^\s*{re.escape(section)}\s+0x([\da-f]+)\s+0x([\da-f]+)\s+(.+)\({re.escape(member)}\)$",
-                          linked, re.MULTILINE)
-        if (not owner or (int(owner[1], 16), int(owner[2], 16)) != (address, len(actual))
-                or (firmware_dir / owner[3]).resolve() != archive.resolve()):
-            raise ValueError(f"{label} map does not attribute the accessor to {member}")
+                owner = re.search(rf"^\s*{re.escape(spec.section)}\s+0x([\da-f]+)\s+0x([\da-f]+)\s+(.+)\({re.escape(member)}\)$",
+                                  linked, re.MULTILINE)
+                section_size = members_seen[member].get_section_by_name(spec.section)["sh_size"]
+                if (not owner or (int(owner[1], 16), int(owner[2], 16)) != (address, section_size)
+                        or (firmware_dir / owner[3]).resolve() != archive.resolve()):
+                    raise ValueError(f"{label} map does not attribute {spec.symbol} to {member}")
+                print(f"{label}: {member} owns {', '.join(spec.exports)}")
+
+        for audit in config_audits:
+            audit(map_path, config[0] if label == "control" else config[1])
 
         binary = image.with_suffix(".bin")
         if label == "control" and binary.read_bytes() != reference.read_bytes():
             raise ValueError("control image disagrees with the supplied reference")
-        print(f"{label}: {member} owns {', '.join(names)}; firmware SHA-256 {digest(binary)}")
+        print(f"{label}: firmware SHA-256 {digest(binary)}")

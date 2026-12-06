@@ -28,22 +28,26 @@ def audit_map(path, archive):
         raise ValueError("a PA section still comes from an unexpected archive")
 
 
-def replay_images(retail, staged, output, firmware_dir, recipe):
+def replay_images(retail, staged, output, firmware_dir, recipe, *, additional=()):
     """Replay a private generated Makefile link command, with isolated outputs."""
     commands = [shlex.split(line) for line in recipe.read_text().splitlines()
                 if "@build/release/linker_objs " in line]
     if len(commands) != 1 or Path(commands[0][0]).name != "arm-none-eabi-gcc":
         raise ValueError("expected one verbose Simplicity SDK GCC link command")
     link = commands[0]
-    archive_index, = (i for i, arg in enumerate(link)
-                      if (firmware_dir / arg).resolve() == retail.resolve())
+    replacements = []
+    for original, replacement in ((retail, staged), *additional):
+        archive_index, = (i for i, arg in enumerate(link)
+                          if (firmware_dir / arg).resolve() == original.resolve())
+        replacements.append((archive_index, str(original.resolve()), str(replacement.resolve())))
     map_index, = (i for i, arg in enumerate(link) if arg.startswith("-Wl,-Map="))
     elf_index = link.index("-o") + 1
 
     for label, archive in (("control", retail), ("reconstructed", staged)):
         image = (output / label).resolve()
         args = link.copy()
-        args[archive_index] = str(archive.resolve())
+        for index, original, replacement in replacements:
+            args[index] = original if label == "control" else replacement
         args[map_index] = "-Wl,-Map=" + str(image.with_suffix(".map"))
         args[elf_index] = str(image.with_suffix(".out"))
         subprocess.run(args, cwd=firmware_dir, check=True)

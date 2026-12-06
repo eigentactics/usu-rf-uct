@@ -99,11 +99,14 @@ class SimplicityParity(unittest.TestCase):
                 actual = data_signature(ELFFile(stream))
         self.assertNotEqual(actual, expected)
 
-    def test_channel_fixtures_replay_their_receipts(self):
-        for path in sorted(RECEIPTS.glob("*.json")):
+    def test_accessor_fixtures_replay_their_receipts(self):
+        paths = sorted(RECEIPTS.glob("*.json"))
+        batch = json.loads(self.command("grade-accessors", *(path.stem for path in paths)))
+        self.assertEqual(set(batch), {path.stem for path in paths})
+        for path in paths:
             with self.subTest(symbol=path.stem):
                 receipt = json.loads(path.read_text())
-                report = json.loads(self.command("pilot", "--symbol", path.stem))
+                report = batch[path.stem]["report"]
                 self.assertEqual(report["cases"], receipt["fixture"]["cases"])
                 self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
                 self.assertTrue(report["empty_body_rejected"])
@@ -111,41 +114,75 @@ class SimplicityParity(unittest.TestCase):
                     self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
 
     def test_staged_accessor_replaces_retail_symbols(self):
-        from oracle.armv8m.get_channel import ACCESSORS, GET_CHANNEL, SYMBOL_RATE, TX_POWER, accessor
+        from oracle.armv8m.accessors import ACCESSORS
+        from oracle.armv8m.get_channel import accessor
         from oracle.armv8m.objects import DRIVER, read_member
 
-        for command, symbol in (("stage-channel", GET_CHANNEL), ("stage-tx-power", TX_POWER),
-                                ("stage-symbol-rate", SYMBOL_RATE)):
-            with self.subTest(symbol=symbol), tempfile.TemporaryDirectory() as temp:
-                self.command(command, temp)
+        for spec in (spec for spec in ACCESSORS.values() if spec.command):
+            with self.subTest(symbol=spec.symbol), tempfile.TemporaryDirectory() as temp:
+                self.command(f"stage-{spec.command}", temp)
                 archive = Path(temp) / DRIVER
-                member, replacement, aliases = ACCESSORS[symbol]
-                table = read_member(archive, member).get_section_by_name(".symtab")
-                for name in aliases:
+                table = read_member(archive, spec.member).get_section_by_name(".symtab")
+                for name in spec.exports:
                     self.assertIsNone(table.get_symbol_by_name(name))
-                address, body = accessor(read_member(archive, replacement), symbol)
+                address, body = accessor(read_member(archive, spec.replacement), spec.symbol)
                 self.assertEqual(address, 0)
                 self.assertTrue(body)
 
+    def test_staged_batch_replaces_multiple_sections_in_one_member(self):
+        from oracle.armv8m.accessors import (ACCESSORS, APPLY_RAC_FLAG, GET_CHANNEL, MODULE_ASSERT,
+                                            PA_SUPPLY, SAVED_RADIO_MASK, TX_POWER)
+        from oracle.armv8m.objects import DRIVER, data_signature, read_member
+
+        restore_mask = "sli_rail_3209015e469febd3aebf12c10b838c78"
+        symbols = (TX_POWER, GET_CHANNEL, APPLY_RAC_FLAG, restore_mask, PA_SUPPLY)
+        with tempfile.TemporaryDirectory() as temp:
+            self.command("stage-accessors", temp, *symbols)
+            archive = Path(temp) / DRIVER
+            for symbol in symbols:
+                with self.subTest(symbol=symbol):
+                    spec = ACCESSORS[symbol]
+                    original = read_member(archive, spec.member)
+                    self.assertIsNone(original.get_section_by_name(spec.section))
+                    replacement = read_member(archive, spec.replacement)
+                    self.assertIsNotNone(replacement.get_section_by_name(spec.section))
+            trimmed = read_member(archive, ACCESSORS[APPLY_RAC_FLAG].member)
+            table = trimmed.get_section_by_name(".symtab")
+            for name in (APPLY_RAC_FLAG, restore_mask):
+                imported, = table.get_symbol_by_name(name)
+                self.assertEqual(imported["st_shndx"], "SHN_UNDEF")
+            saved_mask, = table.get_symbol_by_name(SAVED_RADIO_MASK)
+            self.assertEqual(saved_mask["st_info"]["bind"], "STB_GLOBAL")
+            self.assertEqual(trimmed.get_section(saved_mask["st_shndx"]).name, f".data.{SAVED_RADIO_MASK}")
+            _, relocations, _ = data_signature(trimmed)
+            self.assertIn((0x12, 10, APPLY_RAC_FLAG, None),
+                          relocations[".text.sli_rail_dadf1c52f26190429dcacf7151424c68"])
+            module = read_member(archive, ACCESSORS[PA_SUPPLY].member)
+            helper, = module.get_section_by_name(".symtab").get_symbol_by_name(MODULE_ASSERT)
+            self.assertEqual(helper["st_info"]["bind"], "STB_GLOBAL")
+            self.assertEqual(module.get_section(helper["st_shndx"]).name, f".text.{MODULE_ASSERT}")
+
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
-        from oracle.armv8m.engine import CODE, execute
+        from oracle.armv8m.accessors import ACCESSORS, ASSERT_HELPER, SYMBOL_RATE, get_symbol_rate_case
+        from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
         from oracle.armv8m.objects import DRIVER, archives, read_member
-        from oracle.armv8m.pilot import (ASSERT_STUB_OFFSET, SYMBOL_RATE, TX_POWER_MEMBER, bind_assert_call,
-                                        code_for, get_symbol_rate_case)
+        from oracle.armv8m.pilot import bind, code_for
 
         pinned = archives(os.environ["SIMPLICITY_SDK_PATH"])
-        body, offset = code_for(read_member(pinned[DRIVER], TX_POWER_MEMBER), SYMBOL_RATE)
-        retail = bind_assert_call(body, offset, CODE, CODE + ASSERT_STUB_OFFSET)
+        spec = ACCESSORS[SYMBOL_RATE]
+        body, relocations = code_for(read_member(pinned[DRIVER], spec.member), SYMBOL_RATE)
+        (offset, _, _), = relocations
+        retail = bind(body, relocations, CODE, {ASSERT_HELPER: CODE + STUB_OFFSET})
         fixture = get_symbol_rate_case(None, 0, 0, 0xba)
-        original, _ = execute(retail, *fixture, stub_offset=ASSERT_STUB_OFFSET)
-        self.assertEqual(original.calls, ((1, (0, 76, 3168)),))
+        original, _ = execute(retail, *fixture, calls=spec.calls)
+        self.assertEqual(original.calls, ((1, ASSERT_HELPER, (0, 76, 3168)),))
 
         # Change the MOVS immediate for the file ID and leave the return value alone.
         bad = bytearray(retail)
         bad[offset - 4] ^= 1
-        altered, _ = execute(bytes(bad), *fixture, stub_offset=ASSERT_STUB_OFFSET)
+        altered, _ = execute(bytes(bad), *fixture, calls=spec.calls)
         self.assertEqual((altered.result, altered.accesses), (original.result, original.accesses))
-        self.assertEqual(altered.calls, ((1, (0, 77, 3168)),))
+        self.assertEqual(altered.calls, ((1, ASSERT_HELPER, (0, 77, 3168)),))
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))
