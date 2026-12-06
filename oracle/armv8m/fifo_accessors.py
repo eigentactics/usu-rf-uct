@@ -118,13 +118,21 @@ def queue_state(fill, position, queued, latch, *, rx_size=128):
     return ram
 
 
-def latch_case(position, queued, status, fill):
-    ram = queue_state(fill, position, queued, 0)
-    slot = ((position + queued - 7) & 127) & ~7
+def latch_case(position, queued, status, fill, *, rx_size=128):
+    ram = queue_state(fill, position, queued, 0, rx_size=rx_size)
+    slot = ((position + queued - 7) & (rx_size - 1)) & ~7
     ram[0x500 + slot + 2] = status
     registers = (write(BUFC + 140), write(BUFC_CLEAR + 224), write(NVIC_SET),
                  Register(RAC + 12, reads=(0x80000, 0x80000, 0)))
     return Fixture(bytes(ram), (), fill, registers)
+
+
+def latch_cases():
+    yield from sweep(latch_case, (8, 120), (8, 16), (*range(8), 0xfc))
+    # Include the reset residue and the signed boundary and wrap of the stored halfword count.
+    rows = ((256, 120, 15, 1), (512, 120, 255, 4), (512, 0, 0x7fff, 7), (512, 0, 0xffff, 4))
+    for (rx_size, position, queued, status), fill in itertools.product(rows, FILLS):
+        yield latch_case(position, queued, status, fill, rx_size=rx_size)
 
 
 def clear_case(latched, fill):
@@ -246,7 +254,7 @@ FIFO_ACCESSORS = (
              partial(sweep, service_case, (0x0000ffff, 0x00010000, 0x80010000), (0, 0xaf01f3e8)),
              local=True, result_words=0),
     Accessor("sli_rail_0906929bba6a17fd8a9605e65064a9f4", "rfhal_bufc.o", "latch-rx-fifo-packet.c", (), (0x44, 0x4c),
-             partial(sweep, latch_case, (8, 120), (8, 16), (*range(8), 0xfc)), globals=(ACTIVE, LATCH), private_frame=True),
+             latch_cases, globals=(ACTIVE, LATCH), private_frame=True),
     Accessor("sli_rail_31258cb71f8a6b9069347d576bc679f0", "rfhal_bufc.o", "clear-rx-packet-latch.c", (), (0x6, 0xa),
              partial(sweep, clear_case, (0, QUEUE, QUEUE+1)), globals=(ACTIVE, LATCH),
              calls=(Call(RELEASE, ("handle", "packet")),), result_words=0),

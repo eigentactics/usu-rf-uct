@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "latch-rx-fifo-packet",
-    "oracle_files_sha256": "42e14e96b36d932e2090d24939ff208c640c0fdc243c69a172102cca573bb801"
+    "oracle_files_sha256": "78c48d5e69fca1f6bde451303a5ea5e6d926681e164cb581c68896d7334c5e49"
   },
   "engines": {
     "used": [
@@ -29,16 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 72,
+    "cases": 80,
     "held": true,
-    "unclassified_survivors": 21
+    "unclassified_survivors": 16
   },
   "mutation_sweep": {
     "tried": 864,
-    "caught": 843,
-    "survivors": 21,
-    "unreviewed_survivors": 21,
-    "survivor_positions_sha256": "9772a1846d6f02ba4053d57aaefe23cc4cb20859f33c965c0290840dd237b4aa"
+    "caught": 848,
+    "survivors": 16,
+    "unreviewed_survivors": 16,
+    "survivor_positions_sha256": "afefa77ff588157bb02e26f6383ff8398909f1ffc5cb1ac9135df35e0301c3c0"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
