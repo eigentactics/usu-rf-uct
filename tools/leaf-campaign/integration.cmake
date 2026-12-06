@@ -5976,7 +5976,10 @@ if(C3_COVERAGE)
         # The BLE mesh reconstructions live in ble_mesh_helpers/ (C3_BLE_MESH_SRCS above), not in
         # C3_RATE_SOURCE_DIR; coverage_sources.py names their stems like any other.
         if(source MATCHES "^${C3_RATE_SOURCE_DIR}/.*\\.c$" OR source MATCHES "/ble_mesh_helpers/[^/]*\\.c$")
-            get_filename_component(stem "${source}" NAME_WE)
+            # NAME_WLE, not NAME_WE: a source like esp_mesh_clear_parent.constprop.0.isra.0.c must keep
+            # its own stem (coverage_sources.py prints Path.stem), or it takes another body's selection
+            # (the naked esp_mesh_clear_parent.constprop.0.isra.0 was instrumented and hung MNWK).
+            get_filename_component(stem "${source}" NAME_WLE)
             if((NOT C3_RATE_PROBE OR NOT stem IN_LIST C3_RATE_HELPERS) AND stem IN_LIST coverage_stems)
                 set_property(SOURCE "${source}" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY
                              COMPILE_OPTIONS -finstrument-functions)
