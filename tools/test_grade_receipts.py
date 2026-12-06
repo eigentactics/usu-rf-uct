@@ -33,6 +33,18 @@ class Receipts(unittest.TestCase):
             problems = gr.check(closure=False)
         self.assertTrue(any("does not bind the published bytes" in p for p in problems), problems[:3])
 
+    def test_rust_receipts_bind_the_cfg_specific_object_not_current_crate_bytes(self):
+        real = gr.sha
+        rust_source = gr.ROOT / "targets/esp32c3/rust/src/lib.rs"
+
+        def guarded(path):
+            if path == rust_source:
+                raise AssertionError("the whole crate is not a per-function identity")
+            return real(path)
+
+        with mock.patch.object(gr, "sha", guarded):
+            self.assertEqual(gr.check(closure=False), [])
+
     def test_rust_candidate_cannot_claim_reach(self):
         entries = {"port": {"coverage": "candidate", "reach_receipt": "claimed.json"}}
         self.assertTrue(any("candidate has a reach_receipt" in problem

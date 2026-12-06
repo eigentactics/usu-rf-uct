@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: Apache-2.0
-"""Reduce accepted Rust oracle receipts into the public ledger and receipt set."""
+"""Reduce accepted Rust oracle receipts into the public ledger and receipt set.
+
+An unchanged per-function object keeps its existing grade provenance.  The crate is compiled once
+per ``port_name``, so the object hash is the stable function identity: adding another cfg-gated
+port must not rewrite every older receipt merely because the whole-file ``lib.rs`` hash changed.
+"""
 
 import argparse
 from datetime import date
@@ -16,6 +21,14 @@ ROOT = HERE.parents[2]
 LEDGER = ROOT / "ledger/esp32c3-rust.json"
 RECEIPTS = ROOT / "ledger/receipts/esp32c3-rust"
 SOURCE = "targets/esp32c3/rust/src/lib.rs"
+GRADE_LEDGER_FIELDS = (
+    "cargo_lock_sha256",
+    "cargo_toml_sha256",
+    "rust_target",
+    "rust_toolchain_sha256",
+    "rustc_vV",
+    "source_sha256",
+)
 
 
 def sha256(path):
@@ -70,6 +83,29 @@ def reduced_receipt(name, row, raw, manifest_sha256):
     }
 
 
+def reusable_receipt(old, current):
+    """Whether ``old`` proves the same object with the same public grade result."""
+    if not isinstance(old, dict) or old.get("outcome") != "accepted":
+        return False
+    return all(old.get(field) == current.get(field) for field in (
+        "body", "branch_coverage", "evidence_strength", "fixture", "language",
+        "ledger_key", "mutation_sweep", "outcome", "schema", "target",
+    )) and all((old.get("build") or {}).get(field) == (current.get("build") or {}).get(field)
+               for field in ("object_bytes", "object_sha256", "target"))
+
+
+def retain_grade_provenance(row, old_row, old_receipt, current_receipt):
+    """Keep immutable grade inputs when the cfg-specific object and result did not change."""
+    if not reusable_receipt(old_receipt, current_receipt):
+        return current_receipt
+    for field in GRADE_LEDGER_FIELDS:
+        row[field] = old_row[field]
+    receipt = dict(old_receipt)
+    # Reach can promote an already graded object without changing its grade provenance.
+    receipt["coverage"] = row["coverage"]
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, default=ROOT / "local/c3-rust")
@@ -120,8 +156,14 @@ def main():
             row["reach_receipt"] = old[name]["reach_receipt"]
         else:
             row["candidate_class"] = "oracle-only-no-hardware-reach"
+        receipt = reduced_receipt(name, row, raw, sha256(manifest_path))
+        old_receipt_path = RECEIPTS / f"{name}.json"
+        if name in old and old_receipt_path.is_file():
+            receipt = retain_grade_provenance(
+                row, old[name], json.loads(old_receipt_path.read_text()), receipt
+            )
         entries[name] = row
-        reduced[name] = reduced_receipt(name, row, raw, sha256(manifest_path))
+        reduced[name] = receipt
 
     LEDGER.write_text(json.dumps({"entries": entries, "language": "rust", "target": "esp32c3"}, indent=2) + "\n")
     RECEIPTS.mkdir(parents=True, exist_ok=True)

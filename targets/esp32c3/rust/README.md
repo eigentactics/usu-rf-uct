@@ -33,6 +33,9 @@ targets/esp32c3/rust/grade.py rsn_cipher
 The raw receipt binds `src/lib.rs`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, exact
 `rustc -vV` output, the manifest, and the object graded. Generated objects and raw receipts stay
 under ignored `local/`; reduced privacy-safe receipts are in `ledger/receipts/esp32c3-rust/`.
+Each port is compiled under its own `port_name` cfg, so the reduced receipt keeps the per-function
+object hash as its stable identity. Adding an unrelated cfg-gated port does not churn older
+receipts; their source hash continues to name the exact whole-crate snapshot used for that grade.
 
 For cumulative firmware builds, pass the port names as `C3_RUST_HELPERS` beside the existing
 `C3_RATE_HELPERS` selection. A Rust port may be a registry body or a helper pulled in beside one;
