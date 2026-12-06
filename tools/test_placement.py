@@ -48,6 +48,13 @@ class PlacementTest(unittest.TestCase):
     def test_ppCalTxAMPDULength_is_mapped(self):
         self.assertIn("ppCalTxAMPDULength (c3_wifi_iram)", (ROOT / "targets/esp32c3/baseline/main/wifi_iram.lf").read_text())
 
+    def test_selectable_net80211_archives_have_dedicated_placement(self):
+        for mode in ("c", "rust"):
+            text = (ROOT / f"targets/esp32c3/baseline/main/net80211_{mode}_iram.lf").read_text()
+            self.assertIn(f"archive: libnet80211_{mode}.a", text)
+            self.assertIn("    ieee80211_output_process (c3_wifi_iram)", text)
+            self.assertNotIn("    ppTxPkt (c3_wifi_iram)", text)
+
     def test_override_scheme_places_explicit_coexist_sections(self):
         text = rules["render"](rom_override=True)
         self.assertIn("    coex_iram -> iram0_text", text)

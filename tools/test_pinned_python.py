@@ -37,6 +37,18 @@ class PinnedPythonTest(unittest.TestCase):
         self.assertEqual(command[0:2], [sys.executable, "-B"])
         self.assertEqual(command[-1], "receipts/rsn_cipher.receipt.json")
 
+    def test_parallel_grader_maps_compiler_suffix_without_renaming_artifacts(self):
+        path = ROOT / "targets/esp32c3/rust/grade.py"
+        spec = importlib.util.spec_from_file_location("c3_rust_grade_suffix", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        name = "scan_set_global_scan_times.constprop.0"
+        command = module.verifier_command(name, Path("objects"), Path("receipts"))
+        self.assertEqual(command[3], "scan_set_global_scan_times")
+        self.assertEqual(command[5], f"objects/{name}.o")
+        self.assertEqual(command[7], f"objects/{name}.oracle.build.json")
+        self.assertEqual(command[-1], f"receipts/{name}.receipt.json")
+
 
 if __name__ == "__main__":
     unittest.main()

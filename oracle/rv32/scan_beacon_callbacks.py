@@ -105,6 +105,7 @@ assert CFG + 16 * len(CALLBACKS) <= HEAP_NEXT
 # Direct callees per graded body. Same-member callees among them are removed from
 # the retail object so that the stub intercepts them.
 PER_TARGET = {
+    "free_bss_info": {"wifi_log"},
     "scan_add_ssid": {"free_bss_info", "scan_parse_owe_opclass_chan", "scan_add_owe_channel", "scan_add_ssid_do"},
     "scan_add_ssid_do": {"scan_check_hidden", "wifi_log", "ieee80211_regdomain_update_in_scan"},
     "scan_parse_beacon": {

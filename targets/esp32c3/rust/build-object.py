@@ -127,6 +127,71 @@ FUNCTIONS = (
     "chm_get_chan_info",
     "chm_get_channel_index",
     "chm_get_snd_chan_mode",
+    "chm_set_snd_chan",
+    "chm_end_op_timeout",
+    "chm_phy_change_channel.constprop.0",
+    "chm_change_channel",
+    "chm_is_at_home_channel",
+    "ieee80211_regdomain_max_tx_power",
+    "ieee80211_regdomain_get_country_info",
+    "esp_wifi_sta_get_prof_pmk_internal",
+    "esp_wifi_sta_disable_sae_pk_internal",
+    "ieee80211_get_sta_gtk_index",
+    "esp_wifi_is_rm_enabled_internal",
+    "esp_wifi_is_btm_enabled_internal",
+    "esp_wifi_is_mbo_enabled_internal",
+    "esp_wifi_is_ft_enabled_internal",
+    "esp_wifi_set_sigma_internal",
+    "wifi_ap_pmf_enabled",
+    "ieee80211_get_key",
+    "esp_wifi_sta_is_running_internal",
+    "ieee80211_unregister_wapi_cb",
+    "ieee80211_get_mac_addr_from_frame",
+    "esp_wifi_del_key_internal",
+    "esp_wifi_get_key_internal",
+    "esp_wifi_register_tx_cb_internal",
+    "ieee80211_register_wapi_cb",
+    "esp_wifi_enable_sae_pk_only_mode_internal",
+    "esp_wifi_deauthenticate_internal",
+    "esp_wifi_sta_notify_dpp_config_set_internal",
+    "esp_wifi_set_key_internal",
+    "esp_wifi_sta_disable_owe_trans_internal",
+    "esp_wifi_internal_supplicant_header_md5_check",
+    "esp_wifi_sta_disable_wpa2_authmode_internal",
+    "esp_wifi_sta_get_bss_channel_internal",
+    "wifi_sta_get_bss_channel_process",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_sta_wpa2_ent_enable_internal",
+    "esp_wifi_sta_wpa2_ent_disable_internal",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_op_class_supported_internal",
+    "scan_add_ssid.isra.0",
+    "scan_add_ssid_do.constprop.0",
+    "free_bss_info",
+    "clear_bss_queue",
+    "scan_set_home_chan_dwell_time",
+    "scan_set_max_offchan_duration",
+    "scan_set_pas_duration",
+    "scan_enter_oper_channel",
+    "scan_inter_channel_timeout",
+    "cannel_scan_connect_state",
+    "scan_enter_oper_channel_handler",
+    "scan_add_bssid",
+    "scan_connect_state",
+    "scan_pm_channel_op_cb",
+    "scan_owe_pref_chan",
+    "scan_parse_ht2040_coex",
+    "wifi_sta_set_scan_default_params",
+    "scan_set_default_params",
+    "scan_op_start",
+    "scan_start_handler",
+    "scan_bitmap_to_channel_list",
+    "scan_done",
+    "scan_next_channel",
+    "scan_op_end",
+    "scan_set_global_scan_times.constprop.0",
+    "scan_parse_owe_opclass_chan.constprop.0.isra.0",
     "ieee80211_sta_is_connected",
     "wifi_ant_to_ant_type",
     "wifi_init_key",
@@ -371,11 +436,19 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def crate_name(function):
+    """Make an internal Rust crate name for retail symbols with compiler suffixes."""
+    return "usu_c3_radio_" + "".join(character if character.isalnum() else "_"
+                                     for character in function)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("function", choices=FUNCTIONS)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--expect-object-sha256",
+                        help="fail unless the rebuilt object's bytes match this receipt hash")
     parser.add_argument("--trace", action="store_true",
                         help="call the firmware probe at entry (not for oracle grading)")
     args = parser.parse_args()
@@ -387,7 +460,7 @@ def main():
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
 
     command = [
-        "rustc", "--crate-name", f"usu_c3_radio_{args.function}", "--edition=2024",
+        "rustc", "--crate-name", crate_name(args.function), "--edition=2024",
         "--crate-type=lib", "--target=riscv32imc-unknown-none-elf",
         "--cfg", f'port_name="{args.function}"',
         *(["--cfg", "rust_trace"] if args.trace else []),
@@ -397,6 +470,12 @@ def main():
     ]
     subprocess.run(command, cwd=HERE, check=True)
     rustc = subprocess.check_output(["rustc", "-vV"], cwd=HERE, text=True)
+    object_sha256 = sha256(args.output)
+    if args.expect_object_sha256 and object_sha256 != args.expect_object_sha256:
+        raise SystemExit(
+            f"{args.function}: rebuilt object {object_sha256} does not match receipt "
+            f"{args.expect_object_sha256}"
+        )
     manifest = {
         "schema": "usu-c3-rust-object/1",
         "function": args.function,
@@ -404,7 +483,7 @@ def main():
         "target": "riscv32imc-unknown-none-elf",
         "rustc_vV": rustc,
         "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in INPUTS},
-        "object": {"sha256": sha256(args.output), "bytes": args.output.stat().st_size},
+        "object": {"sha256": object_sha256, "bytes": args.output.stat().st_size},
     }
     args.manifest.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"{args.output}: {manifest['object']['bytes']} bytes {manifest['object']['sha256']}")

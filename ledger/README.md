@@ -12,7 +12,7 @@ section and start offset; aliases at the same start share an entry.
 - `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. A port remains
   `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt
   under `tools/reach-receipts/esp32c3-rust/`.
-- `esp32s3.json`: 298 entries for ESP32-S3 `libphy` (262) and `libcoexist` (36), all `candidate`.
+- `esp32s3.json`: 363 entries for ESP32-S3 `libphy` (266) and `libcoexist` (97, every body of the archive), all `candidate`.
 - `efr32mg21.json`: the RAIL Arm M33 accessors, MGM210L PA data, and coherent 2.4 GHz channel config and shared metadata. Data parity is recorded separately from function grading. EFR32MG21 board reach receipts live under `tools/reach-receipts/efr32mg21/`.
 - `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,
   `receipts/efr32mg21/`: one public grading receipt per function entry (below).
@@ -65,7 +65,7 @@ fields that are deterministic, privacy-safe and free of vendor bytes:
 | `body` | archive, archive SHA-256, member, section, offset |
 | `source` | published `path`; `sha256` of the bytes graded (S3: also `closure_sha256`, `kind`); C3: `published_sha256` of this tree's file, which carries an SPDX header the graded bytes did not |
 | `build` | Rust only: target triple, exact `rustc -vV`, build-manifest and graded-object SHA-256, object size, and hashes of `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml` |
-| `oracle` | `recorded_in_commit` (the development commit that added the raw receipt), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
+| `oracle` | `recorded_in_commit` (the development commit that added the raw receipt; for S3 receipts made by `oracle/xtensa/oracle/receipt.py`, the commit of this tree the grade ran on), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
 | `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
 | `fixture` | fixture validation digest and case-set digest where recorded, case count, S3 held state and unclassified survivor count |
 | `mutation_sweep` | S3 has tried, caught, per-kind counts, survivor count and classes, and approval. EFR32 also records the SHA-256 of the sorted survivor coordinates. |
