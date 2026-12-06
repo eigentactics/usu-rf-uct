@@ -292,7 +292,7 @@ class SimplicityParity(unittest.TestCase):
         from oracle.armv8m.spec import PAGE, RAM
 
         # STRB.W r8,[r3] with its first-halfword bit 8 toggled is decoded by
-        # the generic disassembler as VST1.8 {d8[0]},[r3],r0. Cortex-M33 does
+        # the generic disassembler as VST1.8 {d8[0]},[r3],r0. This core does
         # not implement the Advanced SIMD extension.
         execute(pack("<HHH", 0xf883, 0x8000, 0x4770), bytes(PAGE), (0, 0, 0, RAM), 0x25)
         with self.assertRaisesRegex(ValueError, "UNDEFINED Advanced SIMD VST1"):

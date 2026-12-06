@@ -38,7 +38,7 @@ class Observation:
 
 
 def validate_thumb32(first, second):
-    # EFR32MG21's Cortex-M33 has no Advanced SIMD extension.  Objdump can
+    # EFR32MG21's Armv8-M core has no Advanced SIMD extension.  Objdump can
     # nevertheless decode this VST1 single-element encoding, and Unicorn's
     # M-class model otherwise accepts it instead of raising an undefined
     # instruction exception.
