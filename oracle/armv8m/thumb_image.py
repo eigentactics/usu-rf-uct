@@ -437,7 +437,7 @@ class Image:
         if (not sites or pc in self.roots or self._address_taken(pc) or self.alternate_entries(function)
                 or pc in pending or len(pending) >= 16):
             return MACHINE
-        observed = AAPCS_RETURN | {"r0", "r1"}
+        observed = AAPCS_RETURN
         for site in sites:
             parent = self.owner(site.pc)
             if parent is None:

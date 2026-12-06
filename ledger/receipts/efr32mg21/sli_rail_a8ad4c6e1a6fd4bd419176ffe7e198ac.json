@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "power-manager-yield-status",
-    "oracle_files_sha256": "ec2a8a4a8235899104ea4b06c9d864db9900023983e8d99acf32cb535e693b02"
+    "oracle_files_sha256": "6838eb83f910a0b744397687d7ad6c4dbdcd81868cacae4586112851a53d3788"
   },
   "engines": {
     "used": [
@@ -37,7 +37,8 @@
     "tried": 32,
     "caught": 30,
     "survivors": 2,
-    "unreviewed_survivors": 2
+    "unreviewed_survivors": 2,
+    "survivor_positions_sha256": "c3626bb3aa4ad63f7111af2149ac750e1592238cca2d1fc74363d15321f2c987"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

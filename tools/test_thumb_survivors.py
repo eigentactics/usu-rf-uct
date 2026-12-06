@@ -226,6 +226,33 @@ class ThumbSurvivors(unittest.TestCase):
         body[8] = instruction(8, "b", "0")
         self.assertNotIn("rule", self.decide(body, original, mutant))
 
+    def test_signed_and_unsigned_branches_need_bounded_inputs(self):
+        original = instruction(6, "b", "a", predicate="hi")
+        mutant = instruction(6, "b", "a", predicate="gt")
+        body = instructions(instruction(0, "nop"), instruction(2, "ldrb", "r2", "[r0]"),
+                            instruction(4, "cmp", "r2", "#10"), original,
+                            instruction(8, "movs", "r0", "#0"), instruction(10, "bx", "lr"))
+        result = self.decide(body, original, mutant)
+        self.assertEqual(result["rule"], "R-RANGE")
+        self.assertEqual(result["unsigned_upper_bounds"], [255, 10])
+        body[0] = instruction(0, "cbz", "r0", "4")
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+        body[0] = instruction(0, "nop")
+        body[2] = instruction(2, "ldr", "r2", "[r0]")
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+        body[2] = instruction(2, "ldrb", "r2", "[r0]")
+        body[8] = instruction(8, "bx", "r3")
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+
+    def test_increment_by_one_gives_identical_zero_and_carry_predicates(self):
+        original = instruction(2, "it", "eq")
+        mutant = instruction(2, "it", "cs")
+        body = instructions(instruction(0, "adds", "r3", "r0", "#1"), original,
+                            instruction(4, "mov", "r0", "#0", predicate="eq"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, mutant)["rule"], "R-SAMEVAL")
+        body[0] = instruction(0, "adds", "r3", "r0", "#2")
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+
     def test_final_it_slot_with_dead_flags(self):
         original = Instruction(2, 4, "mov", ("r0", "r1"), "eq", it_start=0, last_in_it=True)
         mutant = Instruction(2, 4, "movs", ("r0", "r1"), "eq", it_start=0, last_in_it=True)
@@ -302,6 +329,7 @@ class ThumbSurvivors(unittest.TestCase):
 .endm
 begin boot
   bl dead_caller
+  movs r0, #0
   bl live_caller
   bl forwarder
   bl table_caller
@@ -402,7 +430,8 @@ slot:
         self.assertTrue(image.ordinary_entry(image.function("live_leaf")))
         self.assertFalse(image.ordinary_entry(image.function("live_leaf"), dead_lr=True))
         self.assertFalse(image.ordinary_entry(image.function("exception_leaf")))
-        self.assertTrue({"r2", "C"} <= image.observed_on_return(image.function("live_leaf")))
+        self.assertNotIn("r0", image.observed_on_return(image.function("dead_leaf")))
+        self.assertTrue({"r0", "r2", "C"} <= image.observed_on_return(image.function("live_leaf")))
         forwarded = image.indirect_entries(image.function("forwarded_leaf"))
         self.assertTrue(all(not row["writable_initializer"] for row in forwarded))
         self.assertEqual({image.owner(row["transfer"]).names for row in forwarded},

@@ -18,6 +18,7 @@ mutation-sweep counts, outcome, evidence strength and date; nothing else. This c
 usage: tools/grade_receipts.py check [--no-closure]      (exit 1 on any problem)
 """
 import argparse
+from collections import Counter
 import hashlib
 import importlib.util
 import json
@@ -26,6 +27,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from oracle.armv8m.spec import survivor_positions_sha256  # noqa: E402
+
 RECEIPTS = ROOT / "ledger" / "receipts"
 SCHEMA = "usu-grade-receipt/1"
 RUST_REACH_SCHEMA = "c3-rust-reach-receipt/1"
@@ -38,8 +42,9 @@ ORACLE = {"recorded_in_commit", "oracle_files_sha256", "family"}
 ENGINES = {"used", "dual_engine", "identities"}
 FIXTURE = {"digest", "case_set_sha256", "validated", "cases", "held", "unclassified_survivors"}
 SWEEP = {"tried", "caught", "by_kind", "survivors", "unreviewed_survivors", "survivor_classes", "survivor_approval",
-         "survivors_reviewed"}
+         "survivors_reviewed", "survivor_positions_sha256"}
 EFR32_REVIEW = "docs/efr32mg21-survivor-rules.md"
+EFR32_VERDICTS = ROOT / "ledger/efr32mg21-survivor-verdicts.json"
 BUILD = {"target", "rustc_vV", "manifest_sha256", "object_sha256", "object_bytes",
          "cargo_toml_sha256", "cargo_lock_sha256", "rust_toolchain_sha256"}
 GRADE_FIELDS = {"oracle", "engines", "fixture", "mutation_sweep", "outcome", "date"}
@@ -78,7 +83,7 @@ def shape(name, receipt):
     return out
 
 
-def arm_survivor_review(name, receipt):
+def arm_survivor_review(name, receipt, upheld, reviews):
     """Bind reviewed EFR32 survivors to the measured counts and the public rules."""
     sweep = receipt.get("mutation_sweep")
     fixture = receipt.get("fixture")
@@ -95,12 +100,38 @@ def arm_survivor_review(name, receipt):
         return [f"{name}: inconsistent EFR32 mutation counts"]
 
     problems = []
+    position_digest = sweep.get("survivor_positions_sha256")
+    if not isinstance(position_digest, str) or not HEX64.fullmatch(position_digest):
+        problems.append(f"{name}: missing or invalid EFR32 survivor position digest")
+    if not survivors and position_digest != survivor_positions_sha256(()):
+        problems.append(f"{name}: empty EFR32 survivor set has the wrong digest")
+
     held = bool(unreviewed)
     strength = "fixture-held" if held else "strong"
     if fixture.get("held") is not held or receipt.get("evidence_strength") != strength:
         problems.append(f"{name}: EFR32 evidence strength disagrees with unreviewed survivors")
 
     reviewed_count = survivors - unreviewed
+    positions = {}
+    for row in upheld:
+        if not isinstance(row, list) or len(row) != 4:
+            problems.append(f"{name}: malformed EFR32 upheld survivor verdict")
+            continue
+        offset, bit, rule, review_id = row
+        if (type(offset) is not int or type(bit) is not int or
+                not 0 <= bit < 8 or not 0 <= 8 * offset + bit < tried or
+                not isinstance(rule, str) or not rule or
+                not isinstance(review_id, str) or review_id not in reviews):
+            problems.append(f"{name}: invalid EFR32 upheld survivor verdict {row!r}")
+            continue
+        if (offset, bit) in positions:
+            problems.append(f"{name}: duplicate EFR32 upheld survivor verdict at {offset}.{bit}")
+        positions[offset, bit] = rule
+    if len(positions) != reviewed_count:
+        problems.append(f"{name}: EFR32 survivor count disagrees with upheld verdicts")
+    if not held and survivor_positions_sha256(positions) != position_digest:
+        problems.append(f"{name}: EFR32 strong body requires an upheld verdict at every survivor position")
+
     review = sweep.get("survivors_reviewed")
     if not reviewed_count and review is None:
         return problems
@@ -111,13 +142,34 @@ def arm_survivor_review(name, receipt):
     rules = review["rules"]
     if (not isinstance(rules, dict) or not rules or
             any(not key or type(count) is not int or count <= 0 for key, count in rules.items()) or
-            sum(rules.values()) != reviewed_count):
+            sum(rules.values()) != reviewed_count or rules != Counter(positions.values())):
         problems.append(f"{name}: EFR32 survivor review rule counts do not match the sweep")
     if not isinstance(review["review_date"], str) or not DATE.fullmatch(review["review_date"]):
         problems.append(f"{name}: EFR32 survivor review date is missing or invalid")
     if review["evidence"] != EFR32_REVIEW or not (ROOT / EFR32_REVIEW).is_file():
         problems.append(f"{name}: EFR32 survivor review must cite its public rules")
     return problems
+
+
+def arm_survivor_verdicts(entries):
+    try:
+        data = json.loads(EFR32_VERDICTS.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return {}, {}, [f"efr32mg21: cannot read survivor verdicts: {exc}"]
+    if not isinstance(data, dict) or set(data) != {"reviews", "upheld"}:
+        return {}, {}, ["efr32mg21: malformed survivor verdict registry"]
+    reviews, upheld = data["reviews"], data["upheld"]
+    if not isinstance(reviews, dict) or not isinstance(upheld, dict):
+        return {}, {}, ["efr32mg21: malformed survivor verdict registry"]
+    problems = []
+    for key, digests in reviews.items():
+        if not key or not isinstance(digests, list) or not digests or any(
+                not isinstance(digest, str) or not HEX64.fullmatch(digest) for digest in digests):
+            problems.append(f"efr32mg21: review {key!r} has invalid evidence digests")
+    for key, rows in upheld.items():
+        if key not in entries or not isinstance(rows, list) or not rows:
+            problems.append(f"efr32mg21/{key}: invalid upheld survivor verdict list")
+    return reviews, upheld, problems
 
 
 def rust_reach(entries, root=ROOT):
@@ -210,6 +262,9 @@ def check(closure=True):
         entries = json.loads((ROOT / "ledger" / f"{target}.json").read_text())["entries"]
         if target == "esp32c3-rust":
             problems += rust_reach(entries)
+        if target == "efr32mg21":
+            reviews, upheld, verdict_problems = arm_survivor_verdicts(entries)
+            problems += verdict_problems
         folder = RECEIPTS / target
         wanted = {fname(k) for k in entries}
         for orphan in sorted({p.name for p in folder.glob("*.json")} - wanted):
@@ -223,7 +278,8 @@ def check(closure=True):
             r = json.loads(path.read_text())
             problems += shape(name, r)
             if target == "efr32mg21":
-                problems += arm_survivor_review(name, r)
+                rows = upheld.get(key, [])
+                problems += arm_survivor_review(name, r, rows if isinstance(rows, list) else [], reviews)
             if r.get("ledger_key") != key:
                 problems.append(f"{name}: ledger_key {r.get('ledger_key')!r}")
             body = r.get("body") or {}

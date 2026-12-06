@@ -81,13 +81,15 @@ python3 -B -m oracle.armv8m.survivor_check \
 The checker binds the retail code to the archive and reports proposed
 R-PAD, R-FLAGS, R-DEADREG, R-BXNS, R-BLXLR and exact R-SAMEVAL instances.
 It also checks R-MOD instances where an immediate consumer discards the
-differing bits and the wider value is dead. It follows direct
+differing bits and the wider value is dead. It checks R-RANGE when the
+linked definitions bound both inputs of a comparison. It follows direct
 branches, IT conditions, bounded inline table branches, and definite
 register and flag effects in linked callees. For a call, the checker uses
 the state that either linked definition reads and the state that both
 definitions definitely overwrite. It also follows return observations
 through known direct callers and tail branches, including post-call uses
-in the same archive member. It resolves an indirect target when a
+in the same archive member. The accessor's declared result words are live
+at its return. It resolves an indirect target when a
 single-entry instruction chain computes the tagged address from immediate
 values and immutable linked data. An opaque operation keeps
 potentially observable state live. [Arm Thumb-2 branch and call sequences](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/branch-and-call-sequences-explained).
@@ -98,8 +100,11 @@ site. It records indirect transfers traced to a literal, a forwarded
 argument, or the initial contents of a writable callback slot. Writable
 slots require separate evidence for runtime writers. A trace that depends
 on a register surviving an unresolved call identifies that call for review.
-Positions with
-unresolved targets, incomplete caller evidence or
-unmodeled instruction forms include the limit of the analysis. Reviewers
-use these results alongside fixture evidence and the scope of the linked
-firmware before clearing survivors in a grading receipt.
+Positions with unresolved targets, incomplete caller evidence or unmodeled
+instruction forms include the limit of the analysis. A survivor stays open
+until there is a proposal. It stays proposed until an independent review
+upholds it. Reviewers use the checker results alongside fixture evidence
+and the scope of the linked firmware. Every survivor of a strong body has
+an upheld verdict at the exact position, with a rule and a review ID.
+The [verdict registry](../ledger/efr32mg21-survivor-verdicts.json) binds
+those decisions to each receipt's survivor digest.

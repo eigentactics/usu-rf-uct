@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from .thumb_conditions import predicate_proof
 from .thumb_flow import (AAPCS_RETURN, ARITHMETIC, FLAG_FORMS, GENERAL, LOGICAL, OPAQUE, SAFE_DESTINATION,
                          Effect, analyze, changed_flags, immediate, opcode, parse_listing, register, registers)
 
@@ -99,7 +100,7 @@ def branch_proof(original, mutant, body):
 
 
 def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=ReturnProof(),
-                    dead_lr=ReturnProof(), immutable_thumb=None, body=None):
+                    dead_lr=ReturnProof(), immutable_thumb=None, body=None, entries=()):
     """Return a proposed classification with the concrete proof conditions."""
     site = original.pc
     if (original.op == "nop" and site not in flow.reachable and not flow.unknown_flow
@@ -108,8 +109,12 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return {"rule": "R-PAD", "classification": "unreachable", "reachable_instructions": len(flow.reachable),
                 "literal_reference": False}
     if (mutant is None or mutant.size != original.size or original.pc not in flow.reachable
-            or original.predicate != mutant.predicate or (original.it_start is not None and not original.last_in_it)):
+            or (original.it_start is not None and not original.last_in_it)):
         return {"reason": "unsupported encoding, IT slot, or an unproved entry path"}
+    if body and (same_condition := predicate_proof(flow, original, mutant, body, entries)):
+        return same_condition
+    if original.predicate != mutant.predicate:
+        return {"reason": "the branch predicate changes"}
     if body and (same_path := branch_proof(original, mutant, body)):
         return same_path
     if (not original.predicate and original.op in {"bx", "blx"}
@@ -278,7 +283,8 @@ def review_body(pinned, retail, replacement, symbol, positions, *, secure_only):
             result = mechanical_rule(
                 flow, instruction, mutant if not invalid else None, secure_only=secure_only,
                 ordinary=ReturnProof(ordinary_calls, replacement_calls, normal),
-                dead_lr=ReturnProof(dead_calls, replacement_dead_calls, normal), immutable_thumb=target, body=body)
+                dead_lr=ReturnProof(dead_calls, replacement_dead_calls, normal), immutable_thumb=target,
+                body=body, entries=other_entries)
             if invalid and pc in flow.reachable:
                 result = {"classification": "invalid_encoding", "reason": invalid}
             decoded = (None if mutant is None else

@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "radio-initialize-sequencer",
-    "oracle_files_sha256": "ec2a8a4a8235899104ea4b06c9d864db9900023983e8d99acf32cb535e693b02"
+    "oracle_files_sha256": "6838eb83f910a0b744397687d7ad6c4dbdcd81868cacae4586112851a53d3788"
   },
   "engines": {
     "used": [
@@ -37,7 +37,8 @@
     "tried": 672,
     "caught": 647,
     "survivors": 25,
-    "unreviewed_survivors": 25
+    "unreviewed_survivors": 25,
+    "survivor_positions_sha256": "4de837c0ed77bceaf1e1d512c3cb8be7c577f62e58731c6a7d4cf35ca1b409ab"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

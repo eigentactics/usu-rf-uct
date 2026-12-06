@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "get-tx-power-config",
-    "oracle_files_sha256": "ec2a8a4a8235899104ea4b06c9d864db9900023983e8d99acf32cb535e693b02"
+    "oracle_files_sha256": "6838eb83f910a0b744397687d7ad6c4dbdcd81868cacae4586112851a53d3788"
   },
   "engines": {
     "used": [
@@ -47,7 +47,8 @@
       },
       "review_date": "2026-12-06",
       "evidence": "docs/efr32mg21-survivor-rules.md"
-    }
+    },
+    "survivor_positions_sha256": "01ce9b18ca462e339b157df33ab1aede4987a2599e4333a799d8befac5f7dda6"
   },
   "outcome": "accepted",
   "evidence_strength": "strong",

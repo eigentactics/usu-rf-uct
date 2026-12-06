@@ -40,13 +40,20 @@ class Receipts(unittest.TestCase):
 
     def test_arm_review_cannot_clear_survivors_without_matching_evidence(self):
         receipt = {"evidence_strength": "strong", "fixture": {"held": False, "unclassified_survivors": 0},
-                   "mutation_sweep": {"tried": 12, "caught": 10, "survivors": 2, "unreviewed_survivors": 0}}
+                   "mutation_sweep": {"tried": 16, "caught": 14, "survivors": 2, "unreviewed_survivors": 0,
+                                      "survivor_positions_sha256": gr.survivor_positions_sha256([(0, 1), (1, 2)])}}
         review = {"count": 2, "rules": {"R-PAD": 2}, "review_date": "2026-12-06", "evidence": gr.EFR32_REVIEW}
-        self.assertTrue(any("missing or malformed" in p for p in gr.arm_survivor_review("arm", receipt)))
+        upheld = [[0, 1, "R-PAD", "review"], [1, 2, "R-PAD", "review"]]
+        reviews = {"review": ["2" * 64]}
+        self.assertTrue(any("missing or malformed" in p for p in gr.arm_survivor_review("arm", receipt, upheld, reviews)))
         receipt["mutation_sweep"]["survivors_reviewed"] = review
-        self.assertEqual(gr.arm_survivor_review("arm", receipt), [])
+        self.assertEqual(gr.arm_survivor_review("arm", receipt, upheld, reviews), [])
+        for rows in (upheld[:1], [upheld[0], [1, 2, "R-PAD", "proposal"]], [upheld[0], [1, 3, "R-PAD", "review"]]):
+            with self.subTest(rows=rows):
+                problems = gr.arm_survivor_review("arm", receipt, rows, reviews)
+                self.assertTrue(any("every survivor position" in p for p in problems), problems)
         review["rules"]["R-PAD"] = 1
-        self.assertTrue(any("rule counts" in p for p in gr.arm_survivor_review("arm", receipt)))
+        self.assertTrue(any("rule counts" in p for p in gr.arm_survivor_review("arm", receipt, upheld, reviews)))
 
     def test_rust_whole_requires_its_own_receipt(self):
         entries = {"port": {"coverage": "whole"}}

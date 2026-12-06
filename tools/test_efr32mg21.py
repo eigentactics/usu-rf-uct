@@ -117,7 +117,7 @@ class SimplicityParity(unittest.TestCase):
                 self.assertEqual(report["cases"], sum(1 for _ in ACCESSORS[path.stem].fixtures()))
                 self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
                 self.assertTrue(report["empty_body_rejected"])
-                for key in ("tried", "caught", "survivors"):
+                for key in ("tried", "caught", "survivors", "survivor_positions_sha256"):
                     self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
 
     def test_staged_accessor_replaces_retail_symbols(self):
