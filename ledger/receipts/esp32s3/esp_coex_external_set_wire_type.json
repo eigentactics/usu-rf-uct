@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
+  "member": "external_coex.o",
+  "offset": 4,
+  "section": ".text.esp_coex_external_set_wire_type"
+ },
+ "branch_coverage": "0/0",
+ "date": "2026-12-06",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "case_set_sha256": "e30feba723562d29bece085618405e1e30895323a8e88c7bc23796c2c16eb352",
+  "cases": 13,
+  "digest": "68df4dca4da956e15f6a109f94f7ae8bfbd7f392131206554e12e0b456b25e38",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
+ },
+ "historical": false,
+ "ledger_key": "esp_coex_external_set_wire_type",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 1,
+    "survivors": 0,
+    "tried": 1
+   },
+   "instruction": {
+    "caught": 3,
+    "survivors": 0,
+    "tried": 3
+   },
+   "literal": {
+    "caught": 32,
+    "survivors": 0,
+    "tried": 32
+   }
+  },
+  "caught": 36,
+  "survivor_approval": "none",
+  "survivor_classes": {
+   "equivalent": 0,
+   "outside-domain": 0
+  },
+  "survivors": 0,
+  "tried": 36,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "coexist_wrap",
+  "oracle_files_sha256": "34a822a02e6cd1219403a810e6c502d187d5c7d449082a5629ae3df2edf33628",
+  "recorded_in_commit": "43460f78878adf6a7e8c0e7ca9e360e3c9a411c3"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "3e6c14c8d718e0eeb3345f7bd8e70b89584d7abea2c9f7845e6718639e07cdde",
+  "kind": "c3-reconstruction",
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_external_set_wire_type.c",
+  "sha256": "0f4a2503b6ef85b11b363a191cd41f43ce2d7d6db45119deb45e0008b4bf3f2a"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

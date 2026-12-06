@@ -5,7 +5,9 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -17,7 +19,34 @@ checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
 
+def pinned_toolchain_missing():
+    """Why the receipt rebuild cannot run, without asking rustup to download anything."""
+    toolchain = (ROOT / "targets/esp32c3/rust/rust-toolchain.toml").read_text()
+    channel_match = re.search(r'^channel = "([^"]+)"$', toolchain, re.MULTILINE)
+    target_match = re.search(r'^targets = \["([^"]+)"\]$', toolchain, re.MULTILINE)
+    if not channel_match or not target_match:
+        return "cannot read channel and target from rust-toolchain.toml"
+    if not shutil.which("rustup"):
+        return "rustup is not installed"
+    channel, target = channel_match.group(1), target_match.group(1)
+    probe = subprocess.run(
+        ["rustup", "run", channel, "rustc", "--print", "target-libdir", "--target", target],
+        text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if probe.returncode:
+        return f"Rust {channel} with target {target} is not installed"
+    return None
+
+
 class CurrentObjectBindingTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        missing = pinned_toolchain_missing()
+        if missing:
+            raise unittest.SkipTest(
+                "tier 2 rebuilds the current C3 Rust objects; " + missing
+            )
+
     def test_editing_one_port_breaks_its_published_object_hash(self):
         port = "scan_get_apnum"
         with tempfile.TemporaryDirectory() as temporary:
