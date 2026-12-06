@@ -145,6 +145,57 @@ set(C3_RUST_FUNCTIONS
     esp_wifi_get_config
     esp_wifi_get_country
     esp_wifi_get_scan_parameters
+    get_channel_max_bandwidth
+    ieee80211_add_countryie
+    ieee80211_get_regdomain
+    ieee80211_is_40mhz_valid_bw
+    ieee80211_regdomain_ap_max_chan
+    ieee80211_regdomain_ap_min_chan
+    ieee80211_regdomain_chan_num
+    ieee80211_regdomain_get_country
+    ieee80211_regdomain_max_chan
+    ieee80211_regdomain_min_chan
+    ieee80211_regdomain_policy
+    ieee80211_regdomain_update
+    ieee80211_regdomain_update_in_connect
+    ieee80211_regdomain_update_in_scan
+    ieee80211_update_phy_country
+    chm_deinit
+    chm_end_op_timeout_process
+    chm_get_current_band
+    chm_get_current_channel
+    chm_get_home_channel
+    chm_init
+    chm_release_lock
+    chm_return_home_channel
+    chm_set_current_channel
+    chm_set_home_channel
+    chm_start_op
+    ieee80211_find_elem
+    ieee80211_find_elem_match
+    ieee80211_find_ie
+    ieee80211_freedom_deinit
+    ieee80211_freedom_init
+    ieee80211_ifattach
+    ieee80211_ifdetach
+    ieee80211_rate_ref_init
+    ieee80211_setup_pmf
+    ieee80211_user_ie_init
+    wifi_create_sta
+    wifi_destroy_sta
+    wifi_mode_set
+    cnx_get_authtype_strength
+    ieee80211_cipher_name
+    ieee80211_scan_attach
+    ieee80211_scan_deattach
+    scan_add_probe_ssid
+    scan_build_chan_list
+    scan_cancel
+    scan_enter_oper_channel_process
+    scan_flush_all_tx_buf
+    scan_get_scan_id
+    scan_get_type
+    scan_inter_channel_timeout_process
 )
 
 function(c3_rust_object symbol output)
