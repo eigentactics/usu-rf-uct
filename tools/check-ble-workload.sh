@@ -55,6 +55,10 @@ if [[ ! $ble_tx =~ ^(0|-(24|21|18|15|12|9|6|3))$ ]]; then
     exit 2
 fi
 ble_tx_option="CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N${ble_tx#-}"
+# C3_BLE_SMP=ON (opt-in, evidence/c3-reach-04): NimBLE security in the GATT variants, so the C3
+# peer's RICH check can pair (just works, no bonding) and encrypt the link. Checked like the TX level.
+ble_smp=${C3_BLE_SMP:-OFF}
+[[ $ble_smp == ON || $ble_smp == OFF ]] || { echo "C3_BLE_SMP must be ON or OFF" >&2; exit 2; }
 failed=()
 for variant in "${variants[@]}"; do
     build_dir="$out/$variant"
@@ -86,10 +90,20 @@ for variant in "${variants[@]}"; do
             defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh-prov"
             mesh=ON
             [[ $variant == *removed ]] && helpers=$selection
+            # Provision only the bench's own boards (allowlist.patch): C3_MESH_ALLOW lists their BT
+            # addresses ("aa:bb:cc:dd:ee:ff;..."), from the environment so none is committed.
+            mesh_allow=$(tr 'A-F;' 'a-f,' <<< "${C3_MESH_ALLOW:-}" | tr -d ':')
+            if [[ ! $mesh_allow =~ ^[0-9a-f]{12}(,[0-9a-f]{12})*$ ]]; then
+                echo "$variant: set C3_MESH_ALLOW to the bench boards' BT addresses (aa:bb:cc:dd:ee:ff;...)" >&2
+                exit 2
+            fi
             mesh_main="$out/mesh-prov-src/main.c"
             mkdir -p "$out/mesh-prov-src"
-            patch -s -o "$mesh_main.new" "$IDF_PATH/examples/bluetooth/esp_ble_mesh/provisioner/main/main.c" \
+            patch -s -o "$mesh_main.cycles" "$IDF_PATH/examples/bluetooth/esp_ble_mesh/provisioner/main/main.c" \
                 tools/ble-mesh-prov/cycles.patch
+            patch -s -o "$mesh_main.allow" "$mesh_main.cycles" tools/ble-mesh-prov/allowlist.patch
+            { echo "#define C3_MESH_ALLOW \"$mesh_allow\""; cat "$mesh_main.allow"; } > "$mesh_main.new"
+            rm -f "$mesh_main.cycles" "$mesh_main.allow"
             # Keep the timestamp when unchanged so a rebuild stays incremental.
             cmp -s "$mesh_main.new" "$mesh_main" && rm "$mesh_main.new" || mv "$mesh_main.new" "$mesh_main" ;;
         *) echo "unknown variant $variant" >&2; exit 2 ;;
@@ -99,6 +113,7 @@ for variant in "${variants[@]}"; do
     if [[ -n $helpers && $mesh_retail == OFF ]]; then archive_out=$archive_out_default; fi
     mkdir -p "$build_dir"
     echo "$ble_tx_option=y" > "$build_dir/sdkconfig.ble-tx"
+    [[ $ble_smp == ON ]] && echo "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" >> "$build_dir/sdkconfig.ble-tx"
     defaults+=";$build_dir/sdkconfig.ble-tx"
     # A fresh sdkconfig each time so the layered defaults always apply.
     rm -f "$build_dir/sdkconfig"
@@ -108,6 +123,11 @@ for variant in "${variants[@]}"; do
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
         -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" "${extra[@]}" build
+    if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
+        echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
+        rm -f "$build_dir/c3_diagnostic.bin"
+        exit 1
+    fi
     if ! grep -qx "$ble_tx_option=y" "$build_dir/sdkconfig"; then
         echo "$variant: $build_dir/sdkconfig does not select $ble_tx_option; refusing to continue" >&2
         rm -f "$build_dir/c3_diagnostic.bin"

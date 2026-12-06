@@ -820,9 +820,139 @@ mod ieee80211_proto;
 
 #[cfg(any(
     port_name = "dbg_hmac_statis_dump",
-    port_name = "dbg_hmac_rxtx_statis_dump"
+    port_name = "dbg_hmac_rxtx_statis_dump",
+    port_name = "wifi_log"
 ))]
 mod ieee80211_debug;
+
+#[cfg(any(
+    port_name = "ieee80211_ampdu_age_handle",
+    port_name = "ieee80211_ap_sa_query_timeout",
+    port_name = "ieee80211_ap_try_sa_query",
+    port_name = "ieee80211_chm_dwell",
+    port_name = "ieee80211_csa",
+    port_name = "ieee80211_hostap_handle",
+    port_name = "ieee80211_register_hostap_timer",
+    port_name = "ieee80211_scan_enter_op_chan",
+    port_name = "ieee80211_send_beacon",
+    port_name = "ieee80211_timer_do_process"
+))]
+mod ieee80211_timer;
+
+#[cfg(any(
+    port_name = "addba_stop_timeout",
+    port_name = "ampdu_alloc_rx_ba_index",
+    port_name = "ampdu_free_rx_ba_index",
+    port_name = "ampdu_tx_stop",
+    port_name = "ht_action_output",
+    port_name = "ieee80211_add_htcap",
+    port_name = "ieee80211_add_htcap_body",
+    port_name = "ieee80211_add_htinfo",
+    port_name = "ieee80211_add_htinfo_body",
+    port_name = "ieee80211_ampdu_age_all",
+    port_name = "ieee80211_ampdu_enable",
+    port_name = "ieee80211_ampdu_timeout",
+    port_name = "ieee80211_ht_node_cleanup",
+    port_name = "ieee80211_ht_node_init",
+    port_name = "ieee80211_ht_deattach",
+    port_name = "ieee80211_ht_updatehtcap",
+    port_name = "ieee80211_has_ht40_bss",
+    port_name = "hostap_ht_operation_update",
+    port_name = "addba_get_rap_from_private",
+    port_name = "addba_response_txcb",
+    port_name = "ampdu_dispatch",
+    port_name = "ieee80211_ampdu_reorder",
+    port_name = "ht_recv_action_ba_addba_request",
+    port_name = "ht_recv_action_ba_addba_response",
+    port_name = "ht_recv_action_ba_delba",
+    port_name = "ht_send_action_ba_addba",
+    port_name = "ieee80211_ampdu_request",
+    port_name = "ieee80211_ht_attach",
+    port_name = "ieee80211_ht_updateparams",
+    port_name = "ieee80211_parse_htcap",
+    port_name = "ieee80211_update_channel",
+))]
+mod ieee80211_ht_member;
+
+#[cfg(any(
+    port_name = "ieee80211_parse_wmeparams",
+    port_name = "ieee80211_sta_tx_disconnect_cb",
+    port_name = "ieee80211_wme_standard_ac_to_esp_ac",
+    port_name = "reset_cs_thres",
+    port_name = "sta_auth_open",
+    port_name = "sta_auth_sae",
+    port_name = "sta_bip_check",
+    port_name = "sta_eapol_txdone_cb",
+    port_name = "sta_get_owe_data",
+    port_name = "sta_is_bss_max_idle_enabled",
+    port_name = "sta_is_wifi_ent_enabled",
+    port_name = "sta_is_wpa3_enabled",
+    port_name = "sta_rx_cb",
+    port_name = "sta_rx_csa",
+    port_name = "sta_support_auto_mode_connect_passive_channel_hidden_ap",
+    port_name = "sta_update_power_off_reset_flag",
+    port_name = "wifi_sta_reg_eapol_txdone_cb",
+    port_name = "wifi_sta_reg_rxcb",
+    port_name = "wifi_station_start",
+    port_name = "wifi_station_stop",
+))]
+mod ieee80211_sta_member;
+
+#[cfg(any(
+    port_name = "ftm_get_resp_session_for_peer",
+    port_name = "ftm_initiator_cleanup",
+    port_name = "ftm_initiator_negotiate_session",
+    port_name = "ftm_initiator_on_disconnect",
+    port_name = "ftm_initiator_post_event",
+    port_name = "ftm_initiator_session_abort",
+    port_name = "ftm_initiator_session_end",
+    port_name = "ftm_is_initiator_supported",
+    port_name = "ftm_is_responder_supported",
+    port_name = "ftm_parse_data",
+    port_name = "ftm_responder_cleanup",
+    port_name = "ftm_responder_on_peer_leave",
+    port_name = "ieee80211_ftm_attach",
+    port_name = "ieee80211_ftm_detach"
+))]
+mod ieee80211_ftm;
+
+#[cfg(any(
+    port_name = "ieee80211_freedom_inside_cb",
+    port_name = "ieee80211_get_tx_info_from_eb",
+    port_name = "ieee80211_recv_sa_query_req",
+    port_name = "ieee80211_send_sa_query",
+    port_name = "ieee80211_send_sa_query_req",
+    port_name = "ieee80211_send_sa_query_resp",
+    port_name = "wifi_create_softap",
+    port_name = "wifi_destroy_softap"
+))]
+mod ieee80211_core;
+
+#[cfg(any(
+    port_name = "wifi_nvs_cfg_init",
+    port_name = "wifi_nvs_cfg_item_init",
+    port_name = "wifi_nvs_load",
+    port_name = "wifi_nvs_restore",
+    port_name = "wifi_nvs_validate_ap_chan",
+    port_name = "wifi_nvs_validate_ap_password",
+    port_name = "wifi_nvs_validate_ap_ssid",
+    port_name = "wifi_nvs_validate_country",
+    port_name = "wifi_nvs_validate_sta_password",
+    port_name = "wifi_nvs_validate_sta_sae_identifier",
+))]
+mod ieee80211_nvs_member;
+
+#[cfg(any(
+    port_name = "offchan_action_tx_req",
+    port_name = "offchan_action_tx_sess_handler",
+    port_name = "offchan_trigger_in_progress",
+    port_name = "offchan_txop_end",
+    port_name = "offchan_txop_start",
+    port_name = "roc_op_end",
+    port_name = "roc_op_start",
+    port_name = "roc_sess_handler",
+))]
+mod wl_offchan;
 
 #[cfg(any(
     port_name = "wep_encap",

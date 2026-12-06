@@ -1,0 +1,163 @@
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: Apache-2.0
+Applied by tools/check-ble-workload.sh (mesh-prov variants) to ESP-IDF v6.1.1 examples/bluetooth/esp_ble_mesh/provisioner/main/main.c.
+
+--- a/main.c
++++ b/main.c
+@@ -12,6 +12,10 @@
+ #include <inttypes.h>
+ 
+ #include "esp_log.h"
++#include "esp_timer.h"
++#include "freertos/FreeRTOS.h"
++#include "freertos/task.h"
++#include "freertos/semphr.h"
+ #include "nvs_flash.h"
+ 
+ #include "esp_ble_mesh_defs.h"
+@@ -58,6 +62,24 @@
+ static esp_ble_mesh_client_t config_client;
+ static esp_ble_mesh_client_t onoff_client;
+ 
++/* C3 Prime addition (tools/ble-mesh-prov/cycles.patch): after the stock sequence ends with
++ * its first Generic OnOff Set status, run MESH_CYCLES acknowledged Set/Get pairs against the
++ * node, one message in flight at a time, and print one MESHCYC line per message plus a summary.
++ * Until then the example behaves exactly as stock. */
++#ifndef MESH_CYCLES
++#define MESH_CYCLES 50
++#endif
++#ifndef MESH_CYCLE_GAP_MS
++#define MESH_CYCLE_GAP_MS 100
++#endif
++enum { CYC_STATUS = 1, CYC_TIMEOUT = 2, CYC_ERROR = 3 };
++static volatile bool cycling;
++static bool cycle_started;
++static SemaphoreHandle_t cycle_sem;
++static volatile int cycle_result;
++static volatile uint8_t cycle_onoff;
++static volatile uint32_t cycle_opcode;
++
+ static esp_ble_mesh_cfg_srv_t config_server = {
+     /* 3 transmissions with 20ms interval */
+     .net_transmit = ESP_BLE_MESH_TRANSMIT(2, 20),
+@@ -475,6 +497,84 @@
+     }
+ }
+ 
++/* One acknowledged message; returns the CYC_* result, the round trip in us and the status value. */
++static int cycle_send(esp_ble_mesh_node_info_t *node, uint32_t opcode, uint8_t onoff, uint8_t tid,
++                      int64_t *rtt_us, uint8_t *status)
++{
++    esp_ble_mesh_client_common_param_t common = {0};
++    int err;
++
++    example_ble_mesh_set_msg_common(&common, node, onoff_client.model, opcode);
++    xSemaphoreTake(cycle_sem, 0);
++    cycle_opcode = opcode;
++    cycle_result = 0;
++    int64_t start = esp_timer_get_time();
++    if (opcode == ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET) {
++        esp_ble_mesh_generic_client_set_state_t set_state = {0};
++        set_state.onoff_set.op_en = false;
++        set_state.onoff_set.onoff = onoff;
++        set_state.onoff_set.tid = tid;
++        err = esp_ble_mesh_generic_client_set_state(&common, &set_state);
++    } else {
++        esp_ble_mesh_generic_client_get_state_t get_state = {0};
++        err = esp_ble_mesh_generic_client_get_state(&common, &get_state);
++    }
++    if (err) {
++        ESP_LOGE(TAG, "MESHCYC send failed opcode 0x%04" PRIx32 " err %d", opcode, err);
++        return CYC_ERROR;
++    }
++    if (xSemaphoreTake(cycle_sem, pdMS_TO_TICKS(CONFIG_BLE_MESH_CLIENT_MSG_TIMEOUT + 2000)) != pdTRUE) {
++        return CYC_TIMEOUT;
++    }
++    *rtt_us = esp_timer_get_time() - start;
++    *status = cycle_onoff;
++    return cycle_result;
++}
++
++static void cycle_task(void *arg)
++{
++    esp_ble_mesh_node_info_t *node = arg;
++    static const char *const names[] = {"none", "ok", "timeout", "error"};
++    int set_ok = 0, get_ok = 0, lost = 0, errors = 0, mismatch = 0;
++    int64_t rtt_min = INT64_MAX, rtt_max = 0, rtt_sum = 0;
++    uint8_t want = node->onoff;
++
++    vTaskDelay(pdMS_TO_TICKS(500));
++    cycling = true;
++    ESP_LOGI(TAG, "MESHCYC START n=%d gap_ms=%d addr=0x%04x", MESH_CYCLES, MESH_CYCLE_GAP_MS, node->unicast);
++    for (int i = 0; i < MESH_CYCLES; i++) {
++        for (int step = 0; step < 2; step++) {
++            uint32_t opcode = step ? ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_GET : ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET;
++            int64_t rtt = 0;
++            uint8_t status = 0xff;
++            if (!step) {
++                want = !want;
++            }
++            int result = cycle_send(node, opcode, want, (uint8_t)(i + 1), &rtt, &status);
++            if (result == CYC_STATUS) {
++                bool match = status == want;
++                step ? get_ok++ : set_ok++;
++                mismatch += !match;
++                rtt_sum += rtt;
++                rtt_min = rtt < rtt_min ? rtt : rtt_min;
++                rtt_max = rtt > rtt_max ? rtt : rtt_max;
++                ESP_LOGI(TAG, "MESHCYC %d %s ok rtt_us=%" PRId64 " onoff=%u want=%u%s", i, step ? "GET" : "SET",
++                         rtt, status, want, match ? "" : " MISMATCH");
++            } else {
++                result == CYC_TIMEOUT ? lost++ : errors++;
++                ESP_LOGW(TAG, "MESHCYC %d %s %s want=%u", i, step ? "GET" : "SET", names[result], want);
++            }
++            vTaskDelay(pdMS_TO_TICKS(MESH_CYCLE_GAP_MS));
++        }
++    }
++    int ok = set_ok + get_ok;
++    ESP_LOGI(TAG, "MESHCYC DONE n=%d set_ok=%d get_ok=%d lost=%d errors=%d mismatch=%d "
++             "rtt_min_us=%" PRId64 " rtt_avg_us=%" PRId64 " rtt_max_us=%" PRId64,
++             MESH_CYCLES, set_ok, get_ok, lost, errors, mismatch, ok ? rtt_min : 0, ok ? rtt_sum / ok : 0, rtt_max);
++    cycling = false;
++    vTaskDelete(NULL);
++}
++
+ static void example_ble_mesh_generic_client_cb(esp_ble_mesh_generic_client_cb_event_t event,
+                                                esp_ble_mesh_generic_client_cb_param_t *param)
+ {
+@@ -487,6 +587,23 @@
+     opcode = param->params->opcode;
+     addr = param->params->ctx.addr;
+ 
++    if (cycling) {
++        if (event == ESP_BLE_MESH_GENERIC_CLIENT_PUBLISH_EVT || opcode != cycle_opcode) {
++            ESP_LOGW(TAG, "MESHCYC stray event 0x%02x opcode 0x%04" PRIx32, event, opcode);
++            return;
++        }
++        if (param->error_code) {
++            cycle_result = CYC_ERROR;
++        } else if (event == ESP_BLE_MESH_GENERIC_CLIENT_TIMEOUT_EVT) {
++            cycle_result = CYC_TIMEOUT;
++        } else {
++            cycle_onoff = param->status_cb.onoff_status.present_onoff;
++            cycle_result = CYC_STATUS;
++        }
++        xSemaphoreGive(cycle_sem);
++        return;
++    }
++
+     ESP_LOGI(TAG, "%s, error_code = 0x%02x, event = 0x%02x, addr: 0x%04x, opcode: 0x%04" PRIx32,
+              __func__, param->error_code, event, param->params->ctx.addr, opcode);
+ 
+@@ -529,6 +646,11 @@
+         case ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET:
+             node->onoff = param->status_cb.onoff_status.present_onoff;
+             ESP_LOGI(TAG, "ESP_BLE_MESH_MODEL_OP_GEN_ONOFF_SET onoff: 0x%02x", node->onoff);
++            if (!cycle_started && MESH_CYCLES > 0) {
++                cycle_started = true;
++                cycle_sem = xSemaphoreCreateBinary();
++                xTaskCreate(cycle_task, "meshcyc", 4096, node, 5, NULL);
++            }
+             break;
+         default:
+             break;

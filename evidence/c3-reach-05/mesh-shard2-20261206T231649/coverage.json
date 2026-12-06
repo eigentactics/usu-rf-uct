@@ -1,0 +1,38 @@
+{
+ "elf_sha256": "bc23e31714bcf7f5f310002e8c24e4aa6917eb3c4017a2e93be517d306640320",
+ "probe": {
+  "functions": 4,
+  "overflow": 0
+ },
+ "reached": 4,
+ "reached_bodies": [
+  {
+   "caller": "config_flags",
+   "coverage": "candidate",
+   "key": "bt_mesh_ext_config_get",
+   "member": "init.c.o"
+  },
+  {
+   "caller": "send_confirm",
+   "coverage": "candidate",
+   "key": "bt_mesh_prov_conf_epa",
+   "member": "crypto.c.o"
+  },
+  {
+   "caller": "bt_mesh_trans_send",
+   "coverage": "candidate",
+   "key": "bt_mesh_tag_send_segmented",
+   "member": "tag.c.o"
+  },
+  {
+   "caller": "fetch_comp_data",
+   "coverage": "candidate",
+   "key": "get_comp_data_size",
+   "member": "cm_data.c.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 4
+ },
+ "schema": "c3-reach-coverage/1"
+}

@@ -9,7 +9,107 @@
 #![deny(clippy::indexing_slicing)]
 #![deny(clippy::unwrap_used)]
 
-use core::ptr;
+use core::{arch::global_asm, ptr};
+
+// Stable Rust cannot define a C-variadic function. Keep this one ABI boundary as a small
+// RV32 assembly body; the state machine and policy remain expressed in Rust-owned source.
+#[cfg(port_name = "wifi_log")]
+global_asm!(
+    r#"
+    .section .rodata.wifi_log.strings,"a",@progbits
+    .balign 4
+.Lwifi_log_empty:
+    .asciz ""
+    .balign 4
+.Lwifi_log_prefix:
+    .asciz "%c (%d) %s:"
+    .balign 4
+.Lwifi_log_newline:
+    .asciz "\n"
+    .balign 4
+.Lwifi_log_string:
+    .asciz "%s"
+    .balign 4
+.Lwifi_log_tag:
+    .asciz "wifi"
+    .balign 4
+.Lwifi_log_letters:
+    .ascii "NEWIDV\0\0"
+
+    .section .text.wifi_log,"ax",@progbits
+    .balign 2
+    .globl wifi_log
+    .type wifi_log,@function
+wifi_log:
+    addi sp,sp,-80
+    sw s2,48(sp)
+    lui s2,%hi(g_osi_funcs_p)
+    sw a4,64(sp)
+    lw a4,%lo(g_osi_funcs_p)(s2)
+    sw ra,60(sp)
+    sw s0,56(sp)
+    sw s1,52(sp)
+    sw s3,44(sp)
+    sw s4,40(sp)
+    sw a5,68(sp)
+    sw a6,72(sp)
+    sw a7,76(sp)
+    beq a4,zero,.Lwifi_log_done
+    lw a5,336(a4)
+    beq a5,zero,.Lwifi_log_done
+    lui a5,%hi(g_log_level)
+    lw a5,%lo(g_log_level)(a5)
+    bltu a5,a2,.Lwifi_log_done
+    lui a5,%hi(.Lwifi_log_letters)
+    addi a5,a5,%lo(.Lwifi_log_letters)
+    add a5,a5,a2
+    mv s4,a3
+    lbu a3,0(a5)
+    lw a5,340(a4)
+    mv s0,a2
+    sw a3,12(sp)
+    lw s3,332(a4)
+    jalr a5
+    lui s1,%hi(.Lwifi_log_tag)
+    lw a3,12(sp)
+    addi a5,s1,%lo(.Lwifi_log_tag)
+    lui a6,%hi(.Lwifi_log_empty)
+    lui a2,%hi(.Lwifi_log_prefix)
+    mv a4,a0
+    mv a1,a5
+    addi a6,a6,%lo(.Lwifi_log_empty)
+    addi a2,a2,%lo(.Lwifi_log_prefix)
+    mv a0,s0
+    jalr s3
+    lw a5,%lo(g_osi_funcs_p)(s2)
+    addi a3,sp,64
+    mv a2,s4
+    lw a5,336(a5)
+    addi a1,s1,%lo(.Lwifi_log_tag)
+    mv a0,s0
+    sw a3,28(sp)
+    jalr a5
+    lw a5,%lo(g_osi_funcs_p)(s2)
+    lui a3,%hi(.Lwifi_log_newline)
+    lui a2,%hi(.Lwifi_log_string)
+    lw a5,332(a5)
+    addi a3,a3,%lo(.Lwifi_log_newline)
+    addi a2,a2,%lo(.Lwifi_log_string)
+    addi a1,s1,%lo(.Lwifi_log_tag)
+    mv a0,s0
+    jalr a5
+.Lwifi_log_done:
+    lw ra,60(sp)
+    lw s0,56(sp)
+    lw s1,52(sp)
+    lw s2,48(sp)
+    lw s3,44(sp)
+    lw s4,40(sp)
+    addi sp,sp,80
+    ret
+    .size wifi_log,.-wifi_log
+"#
+);
 
 unsafe extern "C" {
     static g_hmac_cnt: u8;

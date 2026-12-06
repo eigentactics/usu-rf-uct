@@ -33,7 +33,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import retail_arity  # noqa: E402
 
 ARCHIVE_DIRS = ("components/esp_wifi/lib/esp32c3", "components/esp_phy/lib/esp32c3",
-                "components/esp_coex/lib/esp32c3", "components/bt/controller/lib_esp32c3_family/esp32c3")
+                "components/esp_coex/lib/esp32c3", "components/bt/controller/lib_esp32c3_family/esp32c3",
+                "components/bt/esp_ble_mesh/lib/lib/esp32c3")
 COMMENTS = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 
 

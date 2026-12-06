@@ -1,0 +1,414 @@
+{
+ "_doc": "c3-reach-04: libespnow bodies instrumented although tools/coverage_unsafe.py (callee-arity rule, 2026-12-06) flagged them, and reached in these rounds. Accepted under the coordinator's ruling (2026-12-06): the instrumented source image matched retail on every compared step, and an uninstrumented archive-out round of the same workload must also match retail; an instrumented divergence would void these bodies.",
+ "bodies": {
+  "esp_now_add_peer": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_deinit": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_del_peer": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_get_peer_num": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_init": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_mod_peer": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_register_recv_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_register_send_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_send": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_set_pmk": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_unregister_recv_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mt_add_peer": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_clear_lmk": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "mt_del_peer": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_get_lmk": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_get_peer_num": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_init": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mt_is_peer_exist": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_mod_peer": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_recv_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_register_recv_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_register_send_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_send": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_send_cb": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mt_set_pmk": {
+   "rounds": [
+    "espnow-20261206T223903",
+    "espnow-20261206T224154"
+   ],
+   "flag": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ }
+}

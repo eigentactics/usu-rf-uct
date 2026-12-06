@@ -1,0 +1,56 @@
+{
+ "elf_sha256": "a9ba01cdf6c9d4ae626dc16467ea29033a02e57581c9fcb0adf1ee54cff7d107",
+ "probe": {
+  "functions": 8,
+  "overflow": 0
+ },
+ "reached": 7,
+ "reached_bodies": [
+  {
+   "caller": "comp_data_get",
+   "coverage": "candidate",
+   "key": "bt_mesh_comp_page_check",
+   "member": "cm_data.c.o"
+  },
+  {
+   "caller": "bt_mesh_net_send",
+   "coverage": "candidate",
+   "key": "bt_mesh_net_adv_xmit_update",
+   "member": "net.c.o"
+  },
+  {
+   "caller": "send_confirm",
+   "coverage": "candidate",
+   "key": "bt_mesh_prov_conf_salt_epa",
+   "member": "crypto.c.o"
+  },
+  {
+   "caller": "bt_mesh_valid_security_cred",
+   "coverage": "candidate",
+   "key": "bt_mesh_tag_immutable_cred",
+   "member": "tag.c.o"
+  },
+  {
+   "caller": "bt_mesh_v11_ext_init",
+   "coverage": "candidate",
+   "key": "bt_mesh_v11_init",
+   "member": "init.c.o"
+  },
+  {
+   "caller": "bt_mesh_get_comp_data",
+   "coverage": "candidate",
+   "key": "fetch_comp_data",
+   "member": "cm_data.c.o"
+  },
+  {
+   "caller": "fetch_comp_data",
+   "coverage": "candidate",
+   "key": "get_comp_data",
+   "member": "cm_data.c.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 7
+ },
+ "schema": "c3-reach-coverage/1"
+}

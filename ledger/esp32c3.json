@@ -42583,7 +42583,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_add_peer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_add_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_add_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42591,10 +42591,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_add_peer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_add_peer.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_deinit": {
       "archive": "libespnow.a",
@@ -42602,7 +42601,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_deinit",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_deinit) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_deinit.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42610,10 +42609,9 @@
       "branch_coverage": "2/8",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_deinit.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_deinit.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_del_peer": {
       "archive": "libespnow.a",
@@ -42621,7 +42619,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_del_peer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_del_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_del_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42629,10 +42627,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_del_peer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_del_peer.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_fetch_peer": {
       "archive": "libespnow.a",
@@ -42678,7 +42675,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_get_peer_num",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_get_peer_num) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_get_peer_num.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42686,10 +42683,9 @@
       "branch_coverage": "3/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_get_peer_num.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_get_peer_num.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_get_user_oui": {
       "archive": "libespnow.a",
@@ -42735,7 +42731,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_init",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42743,10 +42739,9 @@
       "branch_coverage": "5/14",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_init.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_is_peer_exist": {
       "archive": "libespnow.a",
@@ -42773,7 +42768,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_mod_peer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_mod_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_mod_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42781,10 +42776,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_mod_peer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_mod_peer.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
     },
     "esp_now_register_recv_cb": {
       "archive": "libespnow.a",
@@ -42792,7 +42786,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_register_recv_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_register_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_register_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42800,10 +42794,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_register_recv_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_register_recv_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
     },
     "esp_now_register_send_cb": {
       "archive": "libespnow.a",
@@ -42811,7 +42804,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_register_send_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_register_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_register_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42819,10 +42812,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_register_send_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_register_send_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_remain_on_channel": {
       "archive": "libespnow.a",
@@ -42849,7 +42841,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_send.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42857,10 +42849,9 @@
       "branch_coverage": "6/13",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_send.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_send.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
     },
     "esp_now_set_peer_rate_config": {
       "archive": "libespnow.a",
@@ -42887,7 +42878,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_set_pmk",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_set_pmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_pmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42895,10 +42886,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_set_pmk.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_set_pmk.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
     },
     "esp_now_set_user_oui": {
       "archive": "libespnow.a",
@@ -42963,7 +42953,7 @@
       "member": "espnow.o",
       "section": ".text.esp_now_unregister_recv_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole espnow.o(esp_now_unregister_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_unregister_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -42971,10 +42961,9 @@
       "branch_coverage": "2/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_unregister_recv_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_now_unregister_recv_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
     },
     "esp_now_unregister_send_cb": {
       "archive": "libespnow.a",
@@ -43001,7 +42990,7 @@
       "member": "manatick.o",
       "section": ".text.mt_add_peer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_add_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_add_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43009,10 +42998,9 @@
       "branch_coverage": "16/48",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_add_peer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_add_peer.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_add_peer"
     },
     "mt_clear_lmk": {
       "archive": "libespnow.a",
@@ -43020,17 +43008,16 @@
       "member": "manatick.o",
       "section": ".text.mt_clear_lmk",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_clear_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_clear_lmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_clear_lmk.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_clear_lmk.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller mt_del_peer"
     },
     "mt_copy_peer": {
       "archive": "libespnow.a",
@@ -43057,7 +43044,7 @@
       "member": "manatick.o",
       "section": ".text.mt_deinit",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_deinit) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43065,10 +43052,9 @@
       "branch_coverage": "3/17",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_deinit.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_deinit"
     },
     "mt_del_peer": {
       "archive": "libespnow.a",
@@ -43076,7 +43062,7 @@
       "member": "manatick.o",
       "section": ".text.mt_del_peer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_del_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_del_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43084,10 +43070,9 @@
       "branch_coverage": "9/11",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_del_peer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_del_peer.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_del_peer"
     },
     "mt_fetch_peer": {
       "archive": "libespnow.a",
@@ -43133,7 +43118,7 @@
       "member": "manatick.o",
       "section": ".text.mt_get_lmk",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_get_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43141,10 +43126,9 @@
       "branch_coverage": "2/5",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_get_lmk.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller get_iav_key"
     },
     "mt_get_peer": {
       "archive": "libespnow.a",
@@ -43190,7 +43174,7 @@
       "member": "manatick.o",
       "section": ".text.mt_get_peer_num",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_get_peer_num) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_num.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43198,10 +43182,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_num.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_get_peer_num.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_get_peer_num"
     },
     "mt_get_user_oui": {
       "archive": "libespnow.a",
@@ -43247,7 +43230,7 @@
       "member": "manatick.o",
       "section": ".text.mt_init",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_init.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43255,10 +43238,9 @@
       "branch_coverage": "2/6",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_init.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_init.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_init"
     },
     "mt_is_peer_exist": {
       "archive": "libespnow.a",
@@ -43266,7 +43248,7 @@
       "member": "manatick.o",
       "section": ".text.mt_is_peer_exist",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_is_peer_exist) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_is_peer_exist.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43274,10 +43256,9 @@
       "branch_coverage": "3/5",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_is_peer_exist.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_is_peer_exist.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller mt_add_peer"
     },
     "mt_mod_peer": {
       "archive": "libespnow.a",
@@ -43285,7 +43266,7 @@
       "member": "manatick.o",
       "section": ".text.mt_mod_peer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_mod_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_mod_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43293,10 +43274,9 @@
       "branch_coverage": "10/16",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_mod_peer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_mod_peer.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_mod_peer"
     },
     "mt_recv_cb": {
       "archive": "libespnow.a",
@@ -43304,7 +43284,7 @@
       "member": "manatick.o",
       "section": ".text.mt_recv_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43312,10 +43292,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_recv_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_recv_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller ieee80211_recv_action_vendor_esp_now"
     },
     "mt_register_recv_cb": {
       "archive": "libespnow.a",
@@ -43323,7 +43302,7 @@
       "member": "manatick.o",
       "section": ".text.mt_register_recv_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_register_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_register_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43331,10 +43310,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_register_recv_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_register_recv_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_register_recv_cb"
     },
     "mt_register_send_cb": {
       "archive": "libespnow.a",
@@ -43342,7 +43320,7 @@
       "member": "manatick.o",
       "section": ".text.mt_register_send_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_register_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_register_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43350,10 +43328,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_register_send_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_register_send_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_register_send_cb"
     },
     "mt_send": {
       "archive": "libespnow.a",
@@ -43361,7 +43338,7 @@
       "member": "manatick.o",
       "section": ".text.mt_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43369,10 +43346,9 @@
       "branch_coverage": "11/15",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_send.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_send"
     },
     "mt_send_cb": {
       "archive": "libespnow.a",
@@ -43380,7 +43356,7 @@
       "member": "manatick.o",
       "section": ".text.mt_send_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43388,10 +43364,9 @@
       "branch_coverage": "3/7",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_send_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller 0x40041658"
     },
     "mt_set_lmk": {
       "archive": "libespnow.a",
@@ -43437,7 +43412,7 @@
       "member": "manatick.o",
       "section": ".text.mt_set_pmk",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_set_pmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_pmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
@@ -43445,10 +43420,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_pmk.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_set_pmk.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_set_pmk"
     },
     "mt_set_user_oui": {
       "archive": "libespnow.a",
@@ -43494,17 +43468,16 @@
       "member": "manatick.o",
       "section": ".text.mt_unregister_recv_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 48: retired whole manatick.o(mt_unregister_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_unregister_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_unregister_recv_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/mt_unregister_recv_cb.json",
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_unregister_recv_cb"
     },
     "mt_unregister_send_cb": {
       "archive": "libespnow.a",
@@ -126652,7 +126625,7 @@
       "member": "access.c.o",
       "section": ".text.bt_mesh_choose_better_security_cred",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_choose_better_security_cred.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (access.c.o)",
@@ -126661,10 +126634,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "13/13",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_choose_better_security_cred.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard3-20261206T231936 (2026-12-06), caller model_send"
     },
     "ble_mesh_lc::bt_mesh_choose_better_security_cred": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -126878,7 +126850,7 @@
       "member": "cm_data.c.o",
       "section": ".text.bt_mesh_comp_page_check",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_comp_page_check.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (cm_data.c.o)",
@@ -126887,10 +126859,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "17/17",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_comp_page_check.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller comp_data_get"
     },
     "ble_mesh_lc::bt_mesh_comp_page_check": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -127446,7 +127417,7 @@
       "member": "init.c.o",
       "section": ".text.bt_mesh_ext_config_get",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_ext_config_get.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (init.c.o)",
@@ -127454,10 +127425,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_ext_config_get.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard2-20261206T231649 (2026-12-06), caller config_flags"
     },
     "ble_mesh_lc::bt_mesh_ext_config_get": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -127556,7 +127526,7 @@
       "member": "cm_data.c.o",
       "section": ".text.bt_mesh_get_comp_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_get_comp_data.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (cm_data.c.o)",
@@ -127565,10 +127535,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "13/13",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_get_comp_data.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard1-20261206T231355 (2026-12-06), caller comp_data_get"
     },
     "ble_mesh_lc::bt_mesh_get_comp_data": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -129236,7 +129205,7 @@
       "member": "crypto.c.o",
       "section": ".text.bt_mesh_prov_conf_epa",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_prov_conf_epa.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (crypto.c.o)",
@@ -129244,10 +129213,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_prov_conf_epa.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard2-20261206T231649 (2026-12-06), caller send_confirm"
     },
     "ble_mesh_lc::bt_mesh_prov_conf_epa": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -129272,7 +129240,7 @@
       "member": "crypto.c.o",
       "section": ".text.bt_mesh_prov_conf_key_epa",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_prov_conf_key_epa.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (crypto.c.o)",
@@ -129281,10 +129249,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "1/1",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_prov_conf_key_epa.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard3-20261206T231936 (2026-12-06), caller send_confirm"
     },
     "ble_mesh_lc::bt_mesh_prov_conf_key_epa": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -129310,7 +129277,7 @@
       "member": "crypto.c.o",
       "section": ".text.bt_mesh_prov_conf_salt_epa",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_prov_conf_salt_epa.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (crypto.c.o)",
@@ -129318,10 +129285,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_prov_conf_salt_epa.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller send_confirm"
     },
     "ble_mesh_lc::bt_mesh_prov_conf_salt_epa": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -129684,7 +129650,7 @@
       "member": "crypto.c.o",
       "section": ".text.bt_mesh_prov_salt_epa",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_prov_salt_epa.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (crypto.c.o)",
@@ -129692,10 +129658,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_prov_salt_epa.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard1-20261206T231355 (2026-12-06), caller prov_random"
     },
     "ble_mesh_lc::bt_mesh_prov_salt_epa": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -131994,7 +131959,7 @@
       "member": "tag.c.o",
       "section": ".text.bt_mesh_tag_friendship",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_tag_friendship.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (tag.c.o)",
@@ -132002,10 +131967,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_tag_friendship.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard3-20261206T231936 (2026-12-06), caller bt_mesh_net_adv_xmit_update"
     },
     "ble_mesh_lc::bt_mesh_tag_friendship": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -132030,7 +131994,7 @@
       "member": "tag.c.o",
       "section": ".text.bt_mesh_tag_immutable_cred",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_tag_immutable_cred.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (tag.c.o)",
@@ -132038,10 +132002,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_tag_immutable_cred.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller bt_mesh_valid_security_cred"
     },
     "ble_mesh_lc::bt_mesh_tag_immutable_cred": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -132066,7 +132029,7 @@
       "member": "tag.c.o",
       "section": ".text.bt_mesh_tag_relay",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_tag_relay.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (tag.c.o)",
@@ -132074,10 +132037,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_tag_relay.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard1-20261206T231355 (2026-12-06), caller bt_mesh_net_adv_xmit_update"
     },
     "ble_mesh_lc::bt_mesh_tag_relay": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -132102,7 +132064,7 @@
       "member": "tag.c.o",
       "section": ".text.bt_mesh_tag_send_segmented",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_tag_send_segmented.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (tag.c.o)",
@@ -132110,10 +132072,9 @@
       "notes": "Wave 60+61 (28/40 members dual-verified against both libble_mesh.a and log_compressed/libble_mesh.a); RV32 differential pass; the paired ESP32-C3 board run (capture-wz2W509F) not reproducible; linkage unknown.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_tag_send_segmented.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard2-20261206T231649 (2026-12-06), caller bt_mesh_trans_send"
     },
     "ble_mesh_lc::bt_mesh_tag_send_segmented": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -133076,7 +133037,7 @@
       "member": "init.c.o",
       "section": ".text.bt_mesh_v11_init",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_v11_init.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (init.c.o)",
@@ -133085,10 +133046,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "21/21",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_v11_init.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller bt_mesh_v11_ext_init"
     },
     "ble_mesh_lc::bt_mesh_v11_init": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -133114,7 +133074,7 @@
       "member": "access.c.o",
       "section": ".text.bt_mesh_valid_security_cred",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_valid_security_cred.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (access.c.o)",
@@ -133123,10 +133083,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "4/4",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_valid_security_cred.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard1-20261206T231355 (2026-12-06), caller model_send"
     },
     "ble_mesh_lc::bt_mesh_valid_security_cred": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -133190,7 +133149,7 @@
       "member": "cm_data.c.o",
       "section": ".text.fetch_comp_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/fetch_comp_data.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (cm_data.c.o)",
@@ -133199,10 +133158,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "5/5",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/fetch_comp_data.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller bt_mesh_get_comp_data"
     },
     "ble_mesh_lc::fetch_comp_data": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -133304,7 +133262,7 @@
       "member": "cm_data.c.o",
       "section": ".text.get_comp_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/get_comp_data.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (cm_data.c.o)",
@@ -133313,10 +133271,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "9/9",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/get_comp_data.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller fetch_comp_data"
     },
     "ble_mesh_lc::get_comp_data": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -133380,7 +133337,7 @@
       "member": "cm_data.c.o",
       "section": ".text.get_comp_data_size",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/get_comp_data_size.c",
       "evidence": "evidence/gemini-trial-01-wave60-board/link-audit.json",
       "contract": "Wave 60+61 RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (cm_data.c.o)",
@@ -133389,10 +133346,9 @@
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "1/1",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/get_comp_data_size.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard2-20261206T231649 (2026-12-06), caller fetch_comp_data"
     },
     "ble_mesh_lc::get_comp_data_size": {
       "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
@@ -140022,17 +139978,16 @@
       "section": ".text.bt_mesh_net_adv_xmit_update",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_net_adv_xmit_update.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 62+63 (Gemini Pro native subagents) RV32 differential equivalence + paired ESP32-C3 board regression for libble_mesh.a (net.c.o)",
       "notes": "Wave 62+63 (40/40 libble_mesh.a + log_compressed/libble_mesh.a members 100% retired; Gemini Pro native subagents); RV32 differential pass; the paired ESP32-C3 board run (capture-w62-wRTAKgHD) not reproducible; linkage unknown.",
       "evidence": "evidence/gemini-trial-01-wave62-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "branch_coverage": "7/7",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/bt_mesh_net_adv_xmit_update.json",
+      "promoted": "2026-12-06 c3-reach-05: candidate -> whole: coverage observation in c3-reach-05/mesh-shard4-20261206T232306 (2026-12-06), caller bt_mesh_net_send"
     },
     "ble_mesh_lc::bt_mesh_net_adv_xmit_update": {
       "archive": "log_compressed/libble_mesh.a",

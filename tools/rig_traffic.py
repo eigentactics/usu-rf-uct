@@ -25,10 +25,19 @@ def mac_bytes(text):
     return bytes.fromhex(text.replace(":", ""))
 
 
-def send(interface, peer, seconds, rate, size):
+def arp_request(own):
+    """A broadcast ARP who-has between two link-local addresses nobody on the rig network uses."""
+    return (bytes.fromhex("0001" "0800" "06" "04" "0001") + mac_bytes(own) + bytes([169, 254, 67, 1])
+            + bytes(6) + bytes([169, 254, 67, 2]))
+
+
+def send(interface, peer, seconds, rate, size, arp=False):
     sock = socket.socket(socket.AF_PACKET, socket.SOCK_RAW)
     sock.bind((interface, 0))
     own = Path(f"/sys/class/net/{interface}/address").read_text().strip()
+    if arp:
+        frame = mac_bytes(peer) + mac_bytes(own) + (0x0806).to_bytes(2, "big") + arp_request(own)
+        size = len(frame) - 14
     header = mac_bytes(peer) + mac_bytes(own) + ETHERTYPE.to_bytes(2, "big")
     sent = errors = 0
     start = time.monotonic()
@@ -36,7 +45,7 @@ def send(interface, peer, seconds, rate, size):
         if sent < elapsed * rate:
             payload = b"c3-candidates-02 " + sent.to_bytes(4, "big")
             try:
-                sock.send(header + payload.ljust(size, b"\0"))
+                sock.send(frame if arp else header + payload.ljust(size, b"\0"))
                 sent += 1
             except OSError:
                 errors += 1
@@ -59,9 +68,10 @@ def main():
     parser.add_argument("seconds", nargs="?", type=float, default=4)
     parser.add_argument("--rate", type=float, default=300, help="frames per second")
     parser.add_argument("--size", type=int, default=1000, help="payload bytes")
+    parser.add_argument("--arp", action="store_true", help="send ARP requests (EtherType 0x0806) instead")
     args = parser.parse_args()
     if args.action == "send":
-        send(args.interface, args.peer, min(args.seconds, 10), min(args.rate, 1000), min(args.size, 1400))
+        send(args.interface, args.peer, min(args.seconds, 10), min(args.rate, 1000), min(args.size, 1400), args.arp)
         return 0
     agg = station_dir(args.interface, args.peer) / "agg_status"
     if args.action == "delba":

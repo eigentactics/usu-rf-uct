@@ -1,0 +1,38 @@
+{
+ "data_verify": {
+  "retail_data": 0
+ },
+ "graded_built": {
+  "failing": 0
+ },
+ "link_owners": {
+  "linked_ledger_bodies": 1600,
+  "owner_unknown": 0,
+  "retail_owned": 0
+ },
+ "removed_sections": {
+  "archive_out_code_bytes": 0,
+  "archive_out_failures": [],
+  "archives_out": [
+   "libbtdm_app.a",
+   "libbtdm_app_flash.a",
+   "libble_mesh.a",
+   "log_compressed/libble_mesh.a",
+   "libcoexist.a",
+   "libbtbb.a",
+   "libphy.a",
+   "libcore.a",
+   "libespnow.a",
+   "libmesh.a",
+   "libnet80211.a",
+   "libpp.a"
+  ],
+  "retail_wifi_code_bytes": 0
+ },
+ "retail_image_sha256": "fd0c8da98a9b341b301bf33911626418027179b83a0a278fae1e44897c2abf9b",
+ "shadow": {
+  "c_shadows_idf": 0,
+  "idf_default_not_c": 0
+ },
+ "source_image_sha256": "db42ee34d4622675f76bbb9cc31f43133e67a29bc3fbc05f12dc90b392f42eb0"
+}

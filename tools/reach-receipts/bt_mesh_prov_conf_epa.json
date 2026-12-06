@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "bt_mesh_prov_conf_epa",
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "crypto.c.o",
+  "section": ".text.bt_mesh_prov_conf_epa",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "e49bad2302535761fd90c81310618392360d9d84ff028fe054c744b8029544bd",
+   "caller": "send_confirm",
+   "site": null,
+   "workload": "c3-reach-05/mesh-shard2-20261206T231649",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-05/mesh-shard2-20261206T231649/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

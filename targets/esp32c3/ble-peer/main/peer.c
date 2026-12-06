@@ -7,6 +7,14 @@
  * ESP-IDF NimBLE. Driven over USB serial by tools/ble_peer_check.py, one command per line:
  *
  *   CHECK <addr aa:bb:cc:dd:ee:ff> <addr type 0|1> <token c3p:xxxxxxxx>
+ *   RICH  <addr> <type> <token> <rounds> <smp 0|1>
+ *
+ * RICH (evidence/c3-reach-04) adds, between the token check and the echo check, link procedures
+ * the controller carries out: MTU exchange (247), data-length extension, 2M PHY, connection
+ * interval changes (30, 7.5, 100, 30 ms), just-works pairing and encryption without bonding when
+ * smp=1 (the board image must enable NimBLE security), <rounds> 64-byte echo write/read rounds,
+ * then the coded PHY (S2) with more rounds, and back to 1M. Every step must succeed; each prints
+ * "PEER RICH <step> ...".
  *
  * It never scans. It connects directly to <addr>, and only if <addr> is in C3_PEER_ALLOW (the bench's
  * own boards, given at build time). Then it discovers the workload service, reads the token and
@@ -50,6 +58,10 @@ static uint16_t svc_start, svc_end, token_handle, echo_handle;
 static uint8_t read_buf[64];
 static uint16_t read_len;
 static volatile bool synced;
+static SemaphoreHandle_t event_done;
+static volatile uint8_t event_want;
+static volatile int event_status;
+static volatile uint16_t mtu_value;
 
 static void finish(int rc)
 {
@@ -75,6 +87,20 @@ static int gap_event(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_DISCONNECT:
         conn_handle = BLE_HS_CONN_HANDLE_NONE;
         finish(0);
+        break;
+    case BLE_GAP_EVENT_CONN_UPDATE:
+    case BLE_GAP_EVENT_PHY_UPDATE_COMPLETE:
+    case BLE_GAP_EVENT_ENC_CHANGE:
+        if (event->type == event_want) {
+            event_status = event->type == BLE_GAP_EVENT_CONN_UPDATE ? event->conn_update.status
+                         : event->type == BLE_GAP_EVENT_ENC_CHANGE ? event->enc_change.status
+                         : event->phy_updated.status;
+            if (event->type == BLE_GAP_EVENT_PHY_UPDATE_COMPLETE) {
+                printf("PEER RICH phy tx=%u rx=%u status=%d\n", event->phy_updated.tx_phy,
+                       event->phy_updated.rx_phy, event->phy_updated.status);
+            }
+            xSemaphoreGive(event_done);
+        }
         break;
     default:
         break;
@@ -116,6 +142,14 @@ static int on_read(uint16_t conn, const struct ble_gatt_error *error, struct ble
     if (error->status == 0 && attr) {
         ble_hs_mbuf_to_flat(attr->om, read_buf, sizeof read_buf, &read_len);
     }
+    finish(error->status);
+    return 0;
+}
+
+static int on_mtu(uint16_t conn, const struct ble_gatt_error *error, uint16_t mtu, void *arg)
+{
+    (void)conn; (void)arg;
+    mtu_value = mtu;
     finish(error->status);
     return 0;
 }
@@ -167,10 +201,55 @@ static void hex(const uint8_t *data, size_t len, char *out)
     out[2 * len] = 0;
 }
 
+/* Arm before starting a procedure; wait for its GAP event. */
+static void arm(uint8_t type)
+{
+    event_want = type;
+    xSemaphoreTake(event_done, 0);
+}
+
+static bool await_event(unsigned ms)
+{
+    bool got = xSemaphoreTake(event_done, pdMS_TO_TICKS(ms)) == pdTRUE;
+    event_want = 0;
+    return got && event_status == 0;
+}
+
+/* <rounds> 64-byte echo write/read/verify rounds; returns 0 or the failing rc (-1: mismatch). */
+static int echo_rounds(unsigned rounds)
+{
+    for (unsigned i = 0; i < rounds; i++) {
+        uint8_t value[64];
+        esp_fill_random(value, sizeof value);
+        int rc = ble_gattc_write_flat(conn_handle, echo_handle, value, sizeof value, on_write, NULL);
+        if (rc || !wait(10000) || status) {
+            return rc ? rc : (status ? status : BLE_HS_ETIMEOUT);
+        }
+        rc = ble_gattc_read(conn_handle, echo_handle, on_read, NULL);
+        if (rc || !wait(10000) || status) {
+            return rc ? rc : (status ? status : BLE_HS_ETIMEOUT);
+        }
+        if (read_len != sizeof value || memcmp(read_buf, value, sizeof value) != 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
+
+static int set_phy(uint8_t mask, uint16_t options)
+{
+    arm(BLE_GAP_EVENT_PHY_UPDATE_COMPLETE);
+    int rc = ble_gap_set_prefered_le_phy(conn_handle, mask, mask, options);
+    if (rc) {
+        return rc;
+    }
+    return await_event(10000) ? 0 : BLE_HS_ETIMEOUT;
+}
+
 #define FAIL(step, rc, ...) do { printf("PEER RESULT fail step=%s rc=%d ", step, (int)(rc)); \
         printf(__VA_ARGS__); printf("\n"); goto out; } while (0)
 
-static void check(const char *addr_text, int addr_type, const char *token)
+static void check(const char *addr_text, int addr_type, const char *token, int rich_rounds, int smp)
 {
     ble_addr_t peer = {.type = (uint8_t)addr_type};
     uint8_t mac[6];
@@ -217,6 +296,61 @@ static void check(const char *addr_text, int addr_type, const char *token)
         FAIL("token", 0, "token=%s expected=%s", got, token);
     }
     puts("PEER STEP read");
+    if (rich_rounds > 0) {
+        rc = ble_gattc_exchange_mtu(conn_handle, on_mtu, NULL);
+        if (rc || !wait(10000) || status) {
+            FAIL("mtu", rc ? rc : status, "%s", "");
+        }
+        printf("PEER RICH mtu=%u\n", mtu_value);
+        rc = ble_gap_set_data_len(conn_handle, 251, 2120);
+        printf("PEER RICH data_len rc=%d\n", rc);
+        if (rc) {
+            FAIL("data_len", rc, "%s", "");
+        }
+        vTaskDelay(pdMS_TO_TICKS(300));
+        rc = set_phy(BLE_GAP_LE_PHY_2M_MASK, BLE_GAP_LE_PHY_CODED_ANY);
+        if (rc) {
+            FAIL("phy_2m", rc, "%s", "");
+        }
+        static const uint16_t intervals[] = {24, 6, 80, 24};  /* 1.25 ms units */
+        for (unsigned i = 0; i < sizeof intervals / sizeof intervals[0]; i++) {
+            struct ble_gap_upd_params params = {.itvl_min = intervals[i], .itvl_max = intervals[i], .latency = 0,
+                                                .supervision_timeout = 400, .min_ce_len = 0, .max_ce_len = 0};
+            arm(BLE_GAP_EVENT_CONN_UPDATE);
+            rc = ble_gap_update_params(conn_handle, &params);
+            if (rc || !await_event(10000)) {
+                FAIL("conn_update", rc ? rc : event_status, "interval=%u", intervals[i]);
+            }
+            printf("PEER RICH interval=%u ok\n", intervals[i]);
+        }
+        if (smp) {
+            arm(BLE_GAP_EVENT_ENC_CHANGE);
+            rc = ble_gap_security_initiate(conn_handle);
+            if (rc || !await_event(20000)) {
+                FAIL("pairing", rc ? rc : event_status, "%s", "");
+            }
+            puts("PEER RICH encrypted=1");
+        }
+        rc = echo_rounds((unsigned)rich_rounds);
+        if (rc) {
+            FAIL("traffic_2m", rc, "%s", "");
+        }
+        printf("PEER RICH traffic 2m rounds=%d ok\n", rich_rounds);
+        rc = set_phy(BLE_GAP_LE_PHY_CODED_MASK, BLE_GAP_LE_PHY_CODED_S2);
+        if (rc) {
+            FAIL("phy_coded", rc, "%s", "");
+        }
+        rc = echo_rounds((unsigned)(rich_rounds / 4 + 1));
+        if (rc) {
+            FAIL("traffic_coded", rc, "%s", "");
+        }
+        printf("PEER RICH traffic coded rounds=%d ok\n", rich_rounds / 4 + 1);
+        rc = set_phy(BLE_GAP_LE_PHY_1M_MASK, BLE_GAP_LE_PHY_CODED_ANY);
+        if (rc) {
+            FAIL("phy_1m", rc, "%s", "");
+        }
+        puts("PEER STEP rich");
+    }
     uint8_t value[16];
     esp_fill_random(value, sizeof value);
     rc = ble_gattc_write_flat(conn_handle, echo_handle, value, sizeof value, on_write, NULL);
@@ -266,12 +400,16 @@ static void host_task(void *param)
 void app_main(void)
 {
     done = xSemaphoreCreateBinary();
+    event_done = xSemaphoreCreateBinary();
     usb_serial_jtag_driver_config_t usb = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb));
     usb_serial_jtag_vfs_use_driver();
     setvbuf(stdout, NULL, _IONBF, 0);
     ESP_ERROR_CHECK(nimble_port_init());
     ble_hs_cfg.sync_cb = on_sync;
+    ble_hs_cfg.sm_io_cap = BLE_HS_IO_NO_INPUT_OUTPUT;  /* just works */
+    ble_hs_cfg.sm_bonding = 0;
+    ble_att_set_preferred_mtu(247);
     nimble_port_freertos_init(host_task);
     while (!synced) {
         vTaskDelay(pdMS_TO_TICKS(50));
@@ -297,9 +435,12 @@ void app_main(void)
         line[len] = 0;
         len = 0;
         char addr[32], token[32];
-        int type;
+        int type, rounds, smp;
         if (sscanf(line, "CHECK %31s %d %31s", addr, &type, token) == 3) {
-            check(addr, type, token);
+            check(addr, type, token, 0, 0);
+        } else if (sscanf(line, "RICH %31s %d %31s %d %d", addr, &type, token, &rounds, &smp) == 5 &&
+                   rounds > 0 && rounds <= 500 && (smp == 0 || smp == 1)) {
+            check(addr, type, token, rounds, smp);
         } else if (line[0]) {
             puts("PEER ERROR unknown command");
         }

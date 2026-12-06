@@ -1,0 +1,19 @@
+{
+ "ble_peer": "c3-mesh-provisioner",
+ "channel": null,
+ "images": {
+  "retail": "cd64bb0b9d9d213aca0da67188832e890e58be67b140e0c4f0900c29e1a7ee00",
+  "source": "15355aeb79ac41bd05dd3a9fa6442bc467cf8d0e269cf2d01dc970da35340391"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-mesh-onoff",
+  "ble-tx=0dBm",
+  "c3-provisioner",
+  "coverage=libble_mesh.a-shard-3-of-4",
+  "cycles=50",
+  "uninstrumented=naked"
+ ]
+}
