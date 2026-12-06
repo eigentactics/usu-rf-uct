@@ -31,14 +31,26 @@
   "fixture": {
     "cases": 50,
     "held": true,
-    "unclassified_survivors": 32
+    "unclassified_survivors": 3
   },
   "mutation_sweep": {
     "tried": 736,
     "caught": 704,
     "survivors": 32,
-    "unreviewed_survivors": 32,
-    "survivor_positions_sha256": "9c574086634ccb4dc0eca70523dddf37891c687e8c65d2ce694cfa9e629487b5"
+    "unreviewed_survivors": 3,
+    "survivor_positions_sha256": "9c574086634ccb4dc0eca70523dddf37891c687e8c65d2ce694cfa9e629487b5",
+    "survivors_reviewed": {
+      "count": 29,
+      "rules": {
+        "R-DEADREG": 4,
+        "R-FLAGS": 3,
+        "R-MOD": 3,
+        "R-PAD": 16,
+        "R-RANGE": 3
+      },
+      "review_date": "2026-12-06",
+      "evidence": "docs/efr32mg21-survivor-rules.md"
+    }
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
