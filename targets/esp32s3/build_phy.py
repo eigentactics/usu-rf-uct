@@ -317,7 +317,7 @@ def audit(elf, mapfile, names, objs, where, sizes, iram, overrides):
                   superseded_by_esp_phy_strong_definition=len(elsewhere), linked_from_c=len(from_c),
                   linked_from_retail=len(still_retail), ours_not_referenced_by_app=len(names - in_app))
     return dict(counts=counts, retail_functions_linked=still_retail, ours_not_referenced_by_app=sorted(names - in_app),
-                ours_defined=len(names), ours_linked_from_c=len(linked), ours_bound_to_rom=rom,
+                ours_defined=len(names), ours_linked_from_c=len(linked), ours_linked_from_c_names=sorted(linked), ours_bound_to_rom=rom,
                 replaced_not_resolving_to_ours=not_ours, superseded_by_another_library=elsewhere, misplaced=misplaced,
                 linked_in_iram=sorted(n for n in linked if in_iram(symbols[n])),
                 retail_code_sections_linked=len(linked_sections), retail_code_bytes_linked=sum(s["size"] for s in linked_sections),

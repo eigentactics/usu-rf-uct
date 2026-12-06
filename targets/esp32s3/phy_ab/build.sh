@@ -10,6 +10,8 @@
 #   ours_full       our pure-C MAC + our libcoexist + our libphy (strong)
 #   ours_full_all   ours_full with the all-accepted libphy (EXPERIMENTAL)
 #   ours_radio      our libphy (strong) + our libcoexist, retail MAC (the reach image of the S3 lane)
+#   ours_radio_all  EXPERIMENTAL: the all-accepted libphy + our libcoexist, retail MAC (anomaly attribution)
+#   ours_mac        our pure-C MAC only: retail libphy and libcoexist (anomaly attribution)
 #
 #   build.sh OUT_DIR SSID PSK_ENV_FILE [MODE ...]          MODE: none (default), adv, scan
 #
@@ -88,6 +90,13 @@ for mode in "${modes[@]}"; do
                 fi
                 flags=(--phy --phy-set "$set_" "${coex_flag[@]}" --mac-libs "$macs");;
             ours_radio) flags=(--phy --phy-set strong "${coex_flag[@]}");;
+            ours_radio_all) flags=(--phy --phy-set all-accepted "${coex_flag[@]}");;
+            ours_mac)
+                if [[ ! -f $macs/libpp.a ]]; then
+                    ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \
+                        -j "${JOBS:-16}" >"$out/build_libs.log" 2>&1 )
+                fi
+                flags=(--mac-libs "$macs");;
             *) echo "unknown image $image" >&2; exit 2;;
         esac
         python3 -B "$repo/targets/esp32s3/build_radio.py" --relink "$app/build" --target coex_station \

@@ -142,8 +142,18 @@ def report(elf, logs, workload, audit=None, mapfile=None):
             obs = dict(caller=caller_fn, site=hex(caller - 3), insn=insn, in_rom=in_rom, log=Path(log).name)
             if obs not in row["observations"]:
                 row["observations"].append(obs)
-    ours = set((audit or {}).get("ours_linked", ()))
-    linked = {names[name] for _, _, name in table if name in names and (not ours or name in ours)}
+    ours, retail = set((audit or {}).get("ours_linked", ())), set((audit or {}).get("retail_linked", ()))
+    rom_names = set((audit or {}).get("rom_bound", ()))
+    # our linked bodies: the audit's own list, or (audits before it kept one) the ledger-named symbols less the retail
+    # libphy functions the audit lists as still linked and the ROM-bound ones
+    phy_listed = bool((audit or {}).get("phy_names_listed"))
+
+    def ours_linked(name):
+        if name in ours:
+            return True
+        return (entries[names[name]]["archive"] == "libphy.a" and not phy_listed
+                and name not in retail and name not in rom_names)
+    linked = {names[name] for _, _, name in table if name in names and ours_linked(name)}
     rom_bound = sorted(set((audit or {}).get("rom_bound", [])))
     return dict(
         image_elf_sha256=hashlib.sha256(Path(elf).read_bytes()).hexdigest(), workload=workload,
@@ -168,8 +178,10 @@ def main():
         raw = json.loads(args.audit.read_text())
         audit = dict(rom_bound=[*raw.get("libphy", {}).get("ours_bound_to_rom", []),
                                 *raw.get("libcoexist", {}).get("ours_bound_to_rom", [])],
-                     ours_linked=[catalog.c_name(n) for n in [*raw.get("libphy", {}).get("ours_linked_from_c", []),
-                                                              *raw.get("libcoexist", {}).get("ours_linked_from_c_names", [])]])
+                     ours_linked=[catalog.c_name(n) for lib in ("libphy", "libcoexist")
+                                  for n in raw.get(lib, {}).get("ours_linked_from_c_names", [])],
+                     retail_linked=[catalog.c_name(n) for n in raw.get("libphy", {}).get("retail_functions_linked", [])],
+                     phy_names_listed="ours_linked_from_c_names" in raw.get("libphy", {}))
     result = report(args.elf, args.logs, args.workload, audit, args.map)
     args.output.write_text(json.dumps(result, indent=1) + "\n")
     print(f"reached {result['reached_count']} ledger bodies ({result['by_archive']}); linked from C {result['linked_from_c']}, "
