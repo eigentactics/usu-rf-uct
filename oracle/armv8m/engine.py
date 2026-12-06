@@ -44,6 +44,13 @@ def validate_thumb32(first, second):
     if first & 0xfbef == 0xf04d and second & 0x8000 == 0:
         raise ValueError("UNPREDICTABLE Thumb ORR (immediate) with SP as source")
 
+    # DDI0553B.y C2.4.9 and C2.4.252. With S set, Rd == 15 selects TST.
+    if first & 0xfbe0 == 0xf000 and second & 0x8000 == 0:
+        source = first & 15
+        destination = (second >> 8) & 15
+        if source in (13, 15) or destination == 13 or (destination == 15 and not first & 0x10):
+            raise ValueError("UNPREDICTABLE Thumb AND/TST immediate encoding")
+
     # DDI0553B.y C2.4.21–22, BFC and BFI T1. Rn == 15 selects BFC.
     if first & 0xfff0 == 0xf360 and second & 0x8020 == 0:
         source = first & 15
@@ -123,7 +130,9 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                 raise ValueError("callee write lies outside fixture RAM")
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     uc.ctl_set_cpu_model(ARM_M33_MODEL)
-    uc.mem_map(code_base, PAGE, UC_PROT_READ | UC_PROT_EXEC)
+    code_page = code_base & -PAGE
+    return_page = return_address & -PAGE
+    uc.mem_map(code_page, return_page + PAGE - code_page, UC_PROT_READ | UC_PROT_EXEC)
     uc.mem_map(RAM, PAGE, UC_PROT_READ | UC_PROT_WRITE)
     uc.mem_write(code_base, code)
     for address, data in readonly_data:

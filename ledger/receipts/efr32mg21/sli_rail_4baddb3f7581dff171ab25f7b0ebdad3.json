@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "radio-program-timing-scale",
-    "oracle_files_sha256": "b6ab2dfa204addc8c8bdafded0da8f94bc37a8b0cf599c61c60b25f2d7903325"
+    "oracle_files_sha256": "91997b178bdf88e0d99b7c61469889fe580a1ca4e0da3d3dea4c579b76648e7d"
   },
   "engines": {
     "used": [
@@ -29,16 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 30,
+    "cases": 36,
     "held": true,
-    "unclassified_survivors": 10
+    "unclassified_survivors": 8
   },
   "mutation_sweep": {
     "tried": 960,
-    "caught": 950,
-    "survivors": 10,
-    "unreviewed_survivors": 10,
-    "survivor_positions_sha256": "246fda49f2287ac9593dacac7a54a06a14806ea17290a1376ee7cb63519e9142"
+    "caught": 952,
+    "survivors": 8,
+    "unreviewed_survivors": 8,
+    "survivor_positions_sha256": "0268ea2d8eb816f7fde9913622bd86d94d2a090496e7ebfdf1d9538b71cef8aa"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

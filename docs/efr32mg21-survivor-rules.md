@@ -59,6 +59,8 @@ including nested IT blocks, BX or BLX before the final IT slot, and
 reserved register-list bits in Thumb-2 multiple-transfer instructions.
 It also applies the Armv8-M T1 register and bit-range constraints for BFI
 and BFC. [Armv8-M Architecture Reference Manual, sections C2.4.21 and C2.4.22](https://community.arm.com/cfs-file/__key/communityserver-discussions-components-files/471/DDI0553B_5F00_y_5F00_armv8m_5F00_arm.pdf#page=573).
+The immediate AND and TST encoding checks preserve the legal flag-setting
+alias and reject invalid SP and PC operand encodings. [Armv8-M Architecture Reference Manual, sections C2.4.9 and C2.4.252](https://community.arm.com/cfs-file/__key/communityserver-discussions-components-files/471/DDI0553B_5F00_y_5F00_armv8m_5F00_arm.pdf#page=547).
 
 The replay varies entry NZCV,
 exercising both carry values at each input, and uses two code and call-stub

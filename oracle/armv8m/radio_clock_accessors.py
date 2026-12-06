@@ -118,6 +118,7 @@ def rtcc_config_case(unit, channel, period, clock, fill, *, quotient=0xf98a7ab87
 def rtcc_config_cases():
     yield from sweep(rtcc_config_case, (0, 11, 12, 0xff), (0, 2, 3, 0xff),
                      (0xffffff00, 0x543), (0x97c134a1,))
+    yield from sweep(rtcc_config_case, (7,), (1,), (0xffffff01,), (0x97c134a1,))
     for quotient in (0x00800000, 0x00400000, 0x01000000, 0xffffffff):
         for fill in FILLS:
             yield rtcc_config_case(7, 1, 0x1000, 38400000, fill, quotient=quotient)
@@ -130,9 +131,10 @@ RADIO_CLOCK_ACCESSORS = (
              (0xa,), sequencer_field_cases,
              result_words=0),
     Accessor("sli_rail_d0c1b6aa0db6742c099aa9a06dbabf70", RADIO, "radio-decode-signed-offset.c", ("encoded",),
-             (6, 0x16, 0x22), partial(sweep, decode_case,
-                                     tuple(((value & 0x3ff) << 6) | 0x27
-                                           for value in (-512, -511, -312, -311, -310, -1, 0, 200, 511)))),
+             (6, 0x16, 0x22), partial(sweep, decode_case, (0,) + tuple(
+                 ((value & 0x3ff) << 6) | 0x27 for value in (-512, -511, -312, -311, -310, -1, 0, 200, 511))),
+             # Match LR at the linked RSSI caller's return to flash.
+             additional_layouts=((0x35490, 0x400),)),
     Accessor(ENABLE_CLOCKS, RADIO, "radio-enable-block-clocks.c", (), (),
              partial(sweep, block_clocks_case, (0xa598b6e2, 0xa598b6ea, 0x58c70915)), result_words=0),
     Accessor("sli_rail_83b3e2e99c8f4d3fd0b62943447c7cff", RADIO, "radio-initialize-antenna-state.c", (), (),
@@ -149,15 +151,16 @@ RADIO_CLOCK_ACCESSORS = (
              calls=(Call("memcpy", ("destination", "source", "size")), Call("sli_rail_9743c96ef075be688881e5d1e5667476", ())),
              globals=(Global(SEQUENCER_WORDS, STATE), Global(SEQUENCER_IMAGE, INPUT)), local=True, result_words=0),
     Accessor("sli_rail_1161b5fbd248b16b9006cacb961f2bf2", RADIO, "radio-apply-startup-scratch.c", ("handle", "flags"),
-             (0xe, 0x1a), partial(sweep, startup_scratch_case, (0, 0x7f, 0x80, 0xff), (0x12e42, 0x400000, 0xffbfffff, 0xffffffff), (0, 1, 0x80)),
+             (0xe, 0x1a), partial(sweep, startup_scratch_case, (0, 0x7f, 0x80, 0xff, 1 << 23),
+                                  (0x12e42, 0x400000, 0xffbfffff, 0xffffffff), (0, 1, 0x80)),
              result_words=0),
     Accessor("sli_rail_4baddb3f7581dff171ab25f7b0ebdad3", "rfhal_timings.o", "radio-program-timing-scale.c", (), (0x40,),
-             partial(sweep, timing_scale_case, (0, 1, 38400000, 0xafffffff, 0xffffffff), (0, 32768, 0x71fedfaf)),
+             partial(sweep, timing_scale_case, (0, 1, 38400000, 1 << 27, 0xafffffff, 0xffffffff), (0, 32768, 0x71fedfaf)),
              globals=(Global(TIMER_CLOCK, INPUT), Global(SCALE, STATE, f".bss.{SCALE}")),
              calls=(DIVIDE_CALL, Call(CONVERT_OFFSET, ("offset",)), Call(CONVERT_INTERVAL, ("interval",))),
              result_words=0, instruction_budget=96),
     Accessor(CHIP_SETTINGS, RADIO, "radio-apply-chip-revision.c", (), (0x28, 0x3c),
-             partial(sweep, chip_settings_case, (0, 2, 3, 4, 0xff), (0, 0xff, 0x7c43e2b9)),
+             partial(sweep, chip_settings_case, (0, 2, 3, 4, 0xff), (0, 0xff, 0x7c43e2b9, 0x1ffff)),
              calls=(Call("SYSTEM_ChipRevisionGet", ("revision",), stack_output=(0, 4)),
                     Call("sli_rail_f53ff135c009d31a1baa0dc94b6c28f0", ())),
              globals=(Global(SAVED_TRIM, STATE),), result_words=0, instruction_budget=96),
