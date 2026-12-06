@@ -26,7 +26,8 @@ coverage, contract, evidence, branch_coverage, evidence_strength, notes) plus
                          "coordinator-fix" (a worker submission the coordinator changed in named respects only, kept as
                          a separate file whose header names the original and the change; the original stays as it was),
                          or "c3-reconstruction" (the project's C3 source of the same function, graded unchanged: no
-                         renames)
+                         renames), or "c3-alias" (that C3 source with only the target's `c3_names` statics named by
+                         their S3 section alias, kept as a separate file whose header names the original)
   source_sha256          the SHA-256 of the exact bytes graded; check() verifies it against the file in the tree
   source_closure_sha256  (round 12) the SHA-256 of the source with its quoted-include closure (bundle.closure_sha256);
                          check() verifies it too, wherever an entry carries it
@@ -56,7 +57,7 @@ LEDGER = layout.REPO / "ledger" / "esp32s3.json"
 ATTEMPTS = layout.HERE / "s3-attempts.jsonl"
 C3_LEDGER = layout.REPO / "tools" / "replacements.json"
 SMOKE_PREFIX = "coordinator-smoke:"
-SOURCE_KINDS = ("worker", "coordinator-smoke", "claude-writer", "coordinator-fix", "c3-reconstruction")
+SOURCE_KINDS = ("worker", "coordinator-smoke", "claude-writer", "coordinator-fix", "c3-reconstruction", "c3-alias")
 REQUIRED = ("archive", "archive_sha256", "member", "section", "offset", "source", "source_kind", "coverage", "contract",
             "evidence", "branch_coverage", "evidence_strength", "notes", "provisional_questions", "engines", "dual_engine",
             "mutation_survivors", "survivor_approval", "strength_blockers")
@@ -396,6 +397,8 @@ def main():
     record.add_argument("--model", default="gpt-6.2-sol")
     record.add_argument("--id")
     record.add_argument("--notes", default="")
+    record.add_argument("--kind", choices=[kind for kind in SOURCE_KINDS if kind != "coordinator-smoke"],
+                        help="source_kind of a non-smoke source (default worker)")
     args = parser.parse_args()
     ledger = load()
     if args.command == "check":
@@ -417,7 +420,7 @@ def main():
         if (receipt["outcome"] == "accepted_held") != (args.name in HELD) or is_held_receipt(receipt) != (args.name in HELD):
             raise SystemExit("the receipt's held label does not match the fixture's current status: grade it again")
         ledger["entries"][args.name] = entry_from_receipt(receipt, args.source, args.evidence, lookup(args.name, args.name in HELD).contract,
-                                                          args.smoke, args.notes)
+                                                          args.smoke, args.notes, args.kind)
         save(ledger)
     print(f"{args.name}: {receipt['outcome']} recorded")
 
