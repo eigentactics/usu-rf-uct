@@ -36,21 +36,22 @@ jobs:
     name: tier 2 (ESP-IDF v6.1.1 builds and audits)
     runs-on: ubuntu-24.04
     needs: tier1
-    env:
-      # the documented layout: ESP-IDF in ~/esp/esp-idf, its tools (toolchains, esp-rom-elfs) in ~/.espressif
-      IDF_DIR: $IDF_PATH
+    # The documented layout: ESP-IDF in ~/esp/esp-idf, its tools (toolchains, esp-rom-elfs) in ~/.espressif.
+    # Paths are set from the shell (GITHUB_ENV), never written as literals: env: values are not shell-expanded.
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.11.2"
+      - name: Where ESP-IDF goes
+        run: echo "IDF_DIR=$HOME/esp/esp-idf" >> "$GITHUB_ENV"
       - name: Cache ESP-IDF and its tools (keyed on sdk/esp-idf.lock)
         id: idf-cache
         uses: actions/cache@v4
         with:
           path: |
-            $IDF_PATH
-            $HOME/.espressif
+            ~/esp/esp-idf
+            ~/.espressif
           key: esp-idf-${{ runner.os }}-${{ hashFiles('sdk/esp-idf.lock') }}-esp32c3-esp32s3-rom-elfs
       - name: Fetch ESP-IDF at the pinned commits and verify every radio archive
         run: sdk/fetch-and-verify.sh --fetch "$IDF_DIR"
