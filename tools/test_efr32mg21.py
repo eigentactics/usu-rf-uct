@@ -104,6 +104,8 @@ class SimplicityParity(unittest.TestCase):
         self.assertNotEqual(actual, expected)
 
     def test_accessor_fixtures_replay_their_receipts(self):
+        from oracle.armv8m.accessors import ACCESSORS
+
         paths = sorted(RECEIPTS.glob("*.json"))
         batch = json.loads(self.command("grade-accessors", *(path.stem for path in paths)))
         self.assertEqual(set(batch), {path.stem for path in paths})
@@ -112,6 +114,7 @@ class SimplicityParity(unittest.TestCase):
                 receipt = json.loads(path.read_text())
                 report = batch[path.stem]["report"]
                 self.assertEqual(report["cases"], receipt["fixture"]["cases"])
+                self.assertEqual(report["cases"], sum(1 for _ in ACCESSORS[path.stem].fixtures()))
                 self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
                 self.assertTrue(report["empty_body_rejected"])
                 for key in ("tried", "caught", "survivors"):
@@ -222,6 +225,23 @@ class SimplicityParity(unittest.TestCase):
                                           private_frame=True, resume_after_it_store=True)
                     self.assertEqual(observed.result, expected)
                     self.assertEqual(observed.accesses, ((True, RAM, 4, 99),) if store else ())
+
+    def test_thumb_gate_rejects_the_reviewed_unpredictable_encodings(self):
+        from struct import pack
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE
+
+        pairs = (
+            ((0xf04f, 0x32ff), (0xf04d, 0x32ff)),  # MOV versus ORR with SP as the source
+            ((0xfab3, 0xf383), (0xfab2, 0xf383)),  # CLZ with conflicting source fields
+            ((0xf1b8, 0x0f00), (0xf1b8, 0x1f00)),  # CMP with zero in a replicated encoding
+        )
+        for valid, invalid in pairs:
+            with self.subTest(instruction=invalid):
+                execute(pack("<HHH", *valid, 0x4770), bytes(PAGE), (), 0x25)
+                with self.assertRaisesRegex(ValueError, "UNPREDICTABLE Thumb"):
+                    execute(pack("<HHH", *invalid, 0x4770), bytes(PAGE), (), 0x25)
+
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))

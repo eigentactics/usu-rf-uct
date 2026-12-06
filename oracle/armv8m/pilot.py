@@ -18,6 +18,8 @@ from .objects import DRIVER, ELFFile, TARGET, compile_c, read_member
 R_ARM_ABS32 = 2
 R_ARM_THM_CALL = 10
 R_ARM_THM_JUMP24 = 30
+# Vary both the body address and the displacement of its calls.
+EXECUTION_LAYOUTS = ((CODE, STUB_OFFSET), (0x4000, 0x600))
 
 
 def code_for(elf, symbol):
@@ -94,53 +96,63 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     options = {"result_words": spec.result_words, "calls": spec.calls, "instruction_budget": spec.instruction_budget,
                "relocated_data": bool(spec.globals), "private_frame": spec.private_frame,
                "resume_after_it_store": spec.resume_after_it_store}
-    targets = {global_.symbol: global_.address for global_ in spec.globals}
-    targets.update({call.symbol: CODE + STUB_OFFSET + index * 2 for index, call in enumerate(spec.calls)})
-    retail = bind(retail, retail_relocations, CODE, targets)
-    candidate = bind(candidate, candidate_relocations, CODE, targets)
-
     comparisons = []
+    fixtures = tuple(spec.fixtures())
     successors = {site: 2 for site in spec.branch_sites} | dict(spec.jump_sites)
     branches = {site: set() for site in successors}
-    for fixture in spec.fixtures():
-        if len(fixture[1]) < len(spec.arguments):
-            raise ValueError(f"{symbol} fixture omits ABI arguments")
-        expected, trace = execute(retail, *fixture, **options)
-        actual, _ = execute(candidate, *fixture, **options)
-        if actual != expected:
-            raise ValueError(f"{symbol} differs in return, saved registers, memory traffic, or calls")
-        comparisons.append((fixture, expected))
-        for address, next_address in zip(trace, trace[1:]):
-            if address in branches:
-                branches[address].add(next_address)
-    for (_, left), (_, right) in zip(comparisons[::2], comparisons[1::2]):
-        if (left.result, left.accesses, left.calls) != (right.result, right.accesses, right.calls):
-            raise ValueError("retail return, memory traffic, or calls depend on unspecified RAM fill")
+    for code_base, stub_offset in EXECUTION_LAYOUTS:
+        layout = dict(options, code_base=code_base, stub_offset=stub_offset)
+        targets = {global_.symbol: global_.address for global_ in spec.globals}
+        targets.update({call.symbol: code_base + stub_offset + index * 2 for index, call in enumerate(spec.calls)})
+        original = bind(retail, retail_relocations, code_base, targets)
+        replacement = bind(candidate, candidate_relocations, code_base, targets)
+        observations = []
+        for fixture in fixtures:
+            if len(fixture.registers) < len(spec.arguments):
+                raise ValueError(f"{symbol} fixture omits ABI arguments")
+            expected, trace = execute(original, *fixture, **layout)
+            actual, _ = execute(replacement, *fixture, **layout)
+            if actual != expected:
+                raise ValueError(f"{symbol} differs in return, saved registers, memory traffic, or calls")
+            observations.append(expected)
+            for address, next_address in zip(trace, trace[1:]):
+                if address in branches:
+                    branches[address].add(next_address)
+        for left, right in zip(observations[::2], observations[1::2]):
+            if (left.result, left.accesses, left.calls) != (right.result, right.accesses, right.calls):
+                raise ValueError("retail return, memory traffic, or calls depend on unspecified RAM fill")
+        comparisons.append((original, layout, observations))
+
     covered = sum(len(edges) == successors[site] for site, edges in branches.items())
     if covered != len(branches):
         raise ValueError("the pilot did not exercise all outcomes at each retail branch")
 
-    def detected(variant):
-        for fixture, expected in comparisons:
+    def detected(variant, observations, layout):
+        for fixture, expected in zip(fixtures, observations):
             try:
-                if execute(variant, *fixture, **options)[0] != expected:
-                    return True
+                actual, _ = execute(variant, *fixture, **layout)
             except (UcError, ValueError):
+                return True
+            if actual != expected:
                 return True
         return False
 
-    if not detected(bytes.fromhex("7047")):  # bx lr
+    empty = bytes.fromhex("7047")  # bx lr
+    if not all(detected(empty, observations, layout) for _, layout, observations in comparisons):
         raise ValueError("empty-body negative control survived")
     tried = len(retail) * 8
     survivors = []
     for byte, bit in itertools.product(range(len(retail)), range(8)):
-        mutant = bytearray(retail)
-        mutant[byte] ^= 1 << bit
-        if not detected(bytes(mutant)):
+        killed = []
+        for original, layout, observations in comparisons:
+            mutant = bytearray(original)
+            mutant[byte] ^= 1 << bit
+            killed.append(detected(bytes(mutant), observations, layout))
+        if not any(killed):
             survivors.append({"byte_offset": byte, "bit": bit})
     if survivor_file is not None:
         survivor_file.write_text(json.dumps(survivors, indent=2) + "\n")
     return {"engine": f"Unicorn {unicorn_version} Arm M33",
-            "cases": len(comparisons), "branch_coverage": f"{covered}/{len(branches)}",
+            "cases": len(fixtures), "branch_coverage": f"{covered}/{len(branches)}",
             "empty_body_rejected": True, "mutations": {"tried": tried, "caught": tried - len(survivors),
                                                          "survivors": len(survivors)}}

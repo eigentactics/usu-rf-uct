@@ -37,7 +37,9 @@ SOURCE = {"path", "kind", "sha256", "closure_sha256", "published_sha256"}
 ORACLE = {"recorded_in_commit", "oracle_files_sha256", "family"}
 ENGINES = {"used", "dual_engine", "identities"}
 FIXTURE = {"digest", "case_set_sha256", "validated", "cases", "held", "unclassified_survivors"}
-SWEEP = {"tried", "caught", "by_kind", "survivors", "unreviewed_survivors", "survivor_classes", "survivor_approval"}
+SWEEP = {"tried", "caught", "by_kind", "survivors", "unreviewed_survivors", "survivor_classes", "survivor_approval",
+         "survivors_reviewed"}
+EFR32_REVIEW = "docs/efr32mg21-survivor-rules.md"
 BUILD = {"target", "rustc_vV", "manifest_sha256", "object_sha256", "object_bytes",
          "cargo_toml_sha256", "cargo_lock_sha256", "rust_toolchain_sha256"}
 GRADE_FIELDS = {"oracle", "engines", "fixture", "mutation_sweep", "outcome", "date"}
@@ -74,6 +76,48 @@ def shape(name, receipt):
     if receipt.get("schema") != SCHEMA:
         out.append(f"{name}: schema {receipt.get('schema')!r}")
     return out
+
+
+def arm_survivor_review(name, receipt):
+    """Bind reviewed EFR32 survivors to the measured counts and the public rules."""
+    sweep = receipt.get("mutation_sweep")
+    fixture = receipt.get("fixture")
+    if not isinstance(sweep, dict) or not isinstance(fixture, dict):
+        return [f"{name}: missing EFR32 mutation sweep or fixture"]
+
+    tried, caught, survivors, unreviewed = (sweep.get(key) for key in
+                                           ("tried", "caught", "survivors", "unreviewed_survivors"))
+    unclassified = fixture.get("unclassified_survivors")
+    counts = (tried, caught, survivors, unreviewed, unclassified)
+    if any(type(count) is not int or count < 0 for count in counts):
+        return [f"{name}: invalid EFR32 mutation counts"]
+    if tried != caught + survivors or not unclassified <= unreviewed <= survivors:
+        return [f"{name}: inconsistent EFR32 mutation counts"]
+
+    problems = []
+    held = bool(unreviewed)
+    strength = "fixture-held" if held else "strong"
+    if fixture.get("held") is not held or receipt.get("evidence_strength") != strength:
+        problems.append(f"{name}: EFR32 evidence strength disagrees with unreviewed survivors")
+
+    reviewed_count = survivors - unreviewed
+    review = sweep.get("survivors_reviewed")
+    if not reviewed_count and review is None:
+        return problems
+    if not isinstance(review, dict) or set(review) != {"count", "rules", "review_date", "evidence"}:
+        return problems + [f"{name}: missing or malformed EFR32 survivor review"]
+    if not reviewed_count or type(review["count"]) is not int or review["count"] != reviewed_count:
+        problems.append(f"{name}: reviewed EFR32 survivor count does not match the sweep")
+    rules = review["rules"]
+    if (not isinstance(rules, dict) or not rules or
+            any(not key or type(count) is not int or count <= 0 for key, count in rules.items()) or
+            sum(rules.values()) != reviewed_count):
+        problems.append(f"{name}: EFR32 survivor review rule counts do not match the sweep")
+    if not isinstance(review["review_date"], str) or not DATE.fullmatch(review["review_date"]):
+        problems.append(f"{name}: EFR32 survivor review date is missing or invalid")
+    if review["evidence"] != EFR32_REVIEW or not (ROOT / EFR32_REVIEW).is_file():
+        problems.append(f"{name}: EFR32 survivor review must cite its public rules")
+    return problems
 
 
 def rust_reach(entries, root=ROOT):
@@ -178,6 +222,8 @@ def check(closure=True):
                 continue
             r = json.loads(path.read_text())
             problems += shape(name, r)
+            if target == "efr32mg21":
+                problems += arm_survivor_review(name, r)
             if r.get("ledger_key") != key:
                 problems.append(f"{name}: ledger_key {r.get('ledger_key')!r}")
             body = r.get("body") or {}

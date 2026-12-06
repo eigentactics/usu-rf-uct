@@ -4,6 +4,7 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
+import struct
 
 from unicorn import (Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_READ,
                      UC_HOOK_MEM_WRITE, UC_MEM_WRITE, UC_MODE_MCLASS,
@@ -17,7 +18,8 @@ from .spec import PAGE, RAM
 
 ARM_M33_MODEL = 11  # Arm M33 CPU model ID in Unicorn 2.1.4.
 CODE = 0x10000
-RETURN = CODE + 0x800
+RETURN_OFFSET = 0x800
+RETURN = CODE + RETURN_OFFSET
 STUB_OFFSET = 0x400
 STACK = RAM + PAGE
 STACK_FRAME = 128
@@ -34,16 +36,34 @@ class Observation:
     calls: tuple
 
 
+def validate_thumb32(first, second):
+    # Armv8-M DDI0553, CLZ T1 and ORR (immediate) T1.
+    if first & 0xfff0 == 0xfab0 and second & 0xf0f0 == 0xf080:
+        if (first & 15) != (second & 15):
+            raise ValueError("UNPREDICTABLE Thumb CLZ source encoding")
+    if first & 0xfbef == 0xf04d and second & 0x8000 == 0:
+        raise ValueError("UNPREDICTABLE Thumb ORR (immediate) with SP as source")
+
+    # A zero byte cannot use the replicated forms of T32ExpandImm_C.
+    modified_immediate = first & 0xfa00 == 0xf000 and second & 0x8000 == 0
+    expansion = ((first >> 10) & 1) << 3 | ((second >> 12) & 7)
+    replicated_zero = 1 <= expansion <= 3 and second & 0xff == 0
+    if modified_immediate and replicated_zero:
+        raise ValueError("UNPREDICTABLE Thumb replicated zero immediate")
+
+
 def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), call_outputs=(),
-            entry_flags=None, saved_registers=(), call_writes=(), *, calls=(), result_words=1, instruction_budget=64,
-            relocated_data=False, private_frame=False, resume_after_it_store=False):
-    stubs = {STUB_OFFSET + index * 2: call for index, call in enumerate(calls)}
-    indirect_targets = {call.symbol: (CODE + offset) | 1 for offset, call in stubs.items() if call.indirect}
+            entry_flags=None, saved_registers=(), call_writes=(), readonly_data=(), *, calls=(), result_words=1,
+            instruction_budget=64, relocated_data=False, private_frame=False, resume_after_it_store=False,
+            code_base=CODE, stub_offset=STUB_OFFSET):
+    return_address = code_base + RETURN_OFFSET
+    stubs = {stub_offset + index * 2: call for index, call in enumerate(calls)}
+    indirect_targets = {call.symbol: (code_base + offset) | 1 for offset, call in stubs.items() if call.indirect}
     arguments = tuple(indirect_targets[value] if isinstance(value, str) else value for value in arguments)
     stack_arguments = arguments[len(ARGUMENT_REGISTERS):]
-    if len(code) >= RETURN - CODE or len(ram) != PAGE or len(stack_arguments) > 4:
+    if len(code) >= RETURN_OFFSET or len(ram) != PAGE or len(stack_arguments) > 4:
         raise ValueError("leaf fixture exceeds the engine's mapped code, RAM, or argument limits")
-    if stubs and (min(stubs) < len(code) or max(stubs) >= RETURN - CODE):
+    if stubs and (min(stubs) < len(code) or max(stubs) >= RETURN_OFFSET):
         raise ValueError("call stubs overlap the body or return address")
     results = dict(call_results)
     if results.keys() - {call.symbol for call in calls}:
@@ -61,9 +81,16 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                 raise ValueError("callee write lies outside fixture RAM")
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     uc.ctl_set_cpu_model(ARM_M33_MODEL)
-    uc.mem_map(CODE, PAGE, UC_PROT_READ | UC_PROT_EXEC)
+    uc.mem_map(code_base, PAGE, UC_PROT_READ | UC_PROT_EXEC)
     uc.mem_map(RAM, PAGE, UC_PROT_READ | UC_PROT_WRITE)
-    uc.mem_write(CODE, code)
+    uc.mem_write(code_base, code)
+    for address, data in readonly_data:
+        if not data:
+            raise ValueError("empty read-only fixture data")
+        start = address & -PAGE
+        end = (address + len(data) + PAGE - 1) & -PAGE
+        uc.mem_map(start, end - start, UC_PROT_READ)
+        uc.mem_write(address, data)
     uc.mem_write(RAM, ram)
     for address, name in callbacks:
         if not RAM <= address <= RAM + PAGE - 4 or address % 4:
@@ -86,7 +113,7 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
     uses_private_frame = bool(stubs or stack_arguments or private_frame)
     if uses_private_frame:
         if stubs:
-            uc.mem_write(CODE + STUB_OFFSET, bytes.fromhex("7047") * len(stubs))  # bx lr
+            uc.mem_write(code_base + stub_offset, bytes.fromhex("7047") * len(stubs))  # bx lr
         uc.mem_map(STACK, PAGE, UC_PROT_READ | UC_PROT_WRITE)
         uc.mem_write(STACK, bytes([fill]) * PAGE)
         stack = STACK + PAGE - 16
@@ -105,7 +132,7 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
     uc.reg_write(UC_ARM_REG_SP, stack)
     for register, value in zip(ARGUMENT_REGISTERS, arguments):
         uc.reg_write(register, value)
-    uc.reg_write(UC_ARM_REG_LR, RETURN | 1)
+    uc.reg_write(UC_ARM_REG_LR, return_address | 1)
     accesses, called, visited = [], [], []
     it_end = None
     pause_after_it = False
@@ -125,7 +152,7 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                 if schedule is None:
                     raise ValueError(f"unexpected additional read at {address:#x}")
                 pending_mmio[address] = next(schedule, None)
-        if (mmio or stubs or relocated_data or private_frame) and not write and CODE <= address and address + size <= CODE + len(code):
+        if (mmio or stubs or relocated_data or private_frame) and not write and code_base <= address and address + size <= code_base + len(code):
             # Internal literal and jump-table reads can differ between the two bodies.
             return
         if uses_private_frame and address < STACK + PAGE and STACK < address + size:
@@ -138,7 +165,9 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
 
     def instruction(core, address, size, _user):
         nonlocal it_end, pause_after_it, resume_at
-        offset = address - CODE
+        offset = address - code_base
+        if size == 4 and 0 <= offset <= len(code) - size:
+            validate_thumb32(*struct.unpack_from("<HH", code, offset))
         if resume_after_it_store:
             if it_end is not None and offset >= it_end:
                 it_end = None
@@ -218,13 +247,13 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
 
     uc.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, memory)
     uc.hook_add(UC_HOOK_CODE, instruction)
-    address = CODE
+    address = code_base
     while len(visited) < instruction_budget:
-        uc.emu_start(address | 1, RETURN, count=instruction_budget - len(visited))
+        uc.emu_start(address | 1, return_address, count=instruction_budget - len(visited))
         if resume_at is None:
             break
         address, resume_at = resume_at, None
-    if uc.reg_read(UC_ARM_REG_PC) != RETURN:
+    if uc.reg_read(UC_ARM_REG_PC) != return_address:
         raise ValueError("leaf did not return within its instruction budget")
     result = None
     if result_words:

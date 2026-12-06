@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "trace-radio-timer-command",
-    "oracle_files_sha256": "0ebc24328d5f0d17866cb3ab249ceeae8a44c07546401b8d4cb1eb50d2c0b264"
+    "oracle_files_sha256": "1c699b85ae47d7ae5c044ecf1b9723489e001278563fc3222fc1cff12d0c9a71"
   },
   "engines": {
     "used": [
@@ -31,13 +31,13 @@
   "fixture": {
     "cases": 2,
     "held": true,
-    "unclassified_survivors": 18
+    "unclassified_survivors": 17
   },
   "mutation_sweep": {
     "tried": 192,
-    "caught": 174,
-    "survivors": 18,
-    "unreviewed_survivors": 18
+    "caught": 175,
+    "survivors": 17,
+    "unreviewed_survivors": 17
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
