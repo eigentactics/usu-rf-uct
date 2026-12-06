@@ -133,6 +133,8 @@ def choose_phy_cases():
         struct.pack_into("<II", ram, CONFIG - RAM + 8, address, 130)
         yield Fixture(bytes(ram), (HANDLE, CONFIG), fill, readonly_data=((address, bytes(table)),),
                       call_results=((CHANNEL_CONFIG, 0), (SELECT_CHANNEL, 0x23)))
+    for fill in FILLS:
+        yield choose_phy_case((11, 26), 0, fill)
 
 
 def instance_fifo_case(parameters, outcomes, fill):
@@ -148,6 +150,8 @@ def instance_fifo_cases():
               (0x32, 0x43, 0x5d, 0, 0, 0), (0x32, 0x43, 0, CONFIG, INPUT, STATE))
     outcomes = ((0, 0, 0, 0x23), (2, 0, 0, 0), (0, 33, 0, 0), (0, 0, 33, 0))
     yield from sweep(instance_fifo_case, inputs, outcomes)
+    for fill in FILLS:
+        yield instance_fifo_case((0, 0x43, 0x5d, CONFIG, INPUT, STATE), outcomes[0], fill)
 
 
 def bufc_words_case(second, fill):
@@ -231,7 +235,9 @@ RADIO_CONFIGURATION_ACCESSORS = (
              (0xa, 0xe, 0x12, 0x1e, 0x22, 0x26, 0x32, 0x58, 0x5e), instance_fifo_cases,
              calls=(Call(CHECK_FIFO, ("configuration",)), Call(CONFIG_RX, ("configuration", "buffer", "size_out")),
                     Call(CONFIG_AUX, ("configuration", "buffer", "size_out")),
-                    Call(CONFIG_TX, ("configuration", "buffer", "size", "initial"))), instruction_budget=112),
+                    Call(CONFIG_TX, ("configuration", "buffer", "size", "initial"))), instruction_budget=112,
+             # Preserve the encoding of the linked TX tail branch.
+             additional_layouts=((0x391be, 0x6fa),)),
     Accessor("sli_rail_86983bfebc3fcf81f3ab3444e4625a88", BUFC, "radio-program-bufc-words.c",
              ("first", "second", "third"), (0x2a,),
              partial(sweep, bufc_words_case, (0, 0x12345678)), calls=CRITICAL_CALLS, result_words=0),

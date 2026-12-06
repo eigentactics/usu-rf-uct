@@ -386,7 +386,7 @@ class Image:
         predecessor = {instruction.next: instruction for instruction in body.values()}
         output = {}
         for insn in body.values():
-            if insn.op not in {"tbb", "tbh"} or insn.predicate or insn.pc % 4 or not insn.operands:
+            if insn.op not in {"tbb", "tbh"} or insn.predicate or insn.pc % 2 or not insn.operands:
                 continue
             match = re.fullmatch(r"\[pc,\s*(r\d+)(?:,\s*lsl #1)?\]", insn.operands[0])
             guard = predecessor.get(insn.pc)
@@ -404,6 +404,7 @@ class Image:
             size = (count + 1) * width
             if guard.target is None or insn.pc <= guard.target < insn.next + size:
                 continue
+            # For Rn == PC the table starts at the instruction address plus four.
             data = self.bytes_at(insn.next, size, immutable=True)
             if data is None:
                 continue
