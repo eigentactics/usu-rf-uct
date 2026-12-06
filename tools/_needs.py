@@ -154,7 +154,8 @@ def missing(kind, paths):
         sdk = os.environ.get("SIMPLICITY_SDK_PATH")
         if not sdk or not Path(sdk).is_dir():
             return "SIMPLICITY_SDK_PATH"
-        tools = (tool for tool in ("arm-none-eabi-ar", "arm-none-eabi-gcc") if not shutil.which(tool))
+        tools = (tool for tool in ("arm-none-eabi-ar", "arm-none-eabi-gcc", "arm-none-eabi-ld",
+                                   "arm-none-eabi-objcopy") if not shutil.which(tool))
         packages = (name for name in ("elftools", "unicorn") if find_spec(name) is None)
         return ", ".join((*tools, *packages)) or None
     if kind == "uv":

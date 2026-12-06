@@ -22,6 +22,7 @@ sdk/fetch-and-verify-simplicity.sh
 mkdir -p local/efr32mg21
 python3 -B -m oracle.armv8m inventory > local/efr32mg21/inventory.json
 python3 -B -m oracle.armv8m stage-pa local/efr32mg21/staged
+python3 -B -m oracle.armv8m stage-channel-config local/efr32mg21/staged-config
 python3 -B -m oracle.armv8m pilot
 python3 -B -m oracle.armv8m pilot --symbol sl_rail_get_channel
 python3 -B -m oracle.armv8m channel-config > local/efr32mg21/channel-config.json
@@ -55,6 +56,14 @@ The audit checks that the four PA sections belong to the staged replacement
 and that both relinks match the supplied binary byte for byte. Use the
 generated Makefile and toolchain from the same build. The relink runs offline.
 
+To verify the coherent 2.4 GHz descriptor, use the same configuration archive
+dry run and reference image with `relink-channel-config` and a separate output
+directory. The stage compiles the descriptor against the SDK headers and puts
+it in the original `rail_config.o` section slot. It checks that the compiled
+descriptor owns the section in the partial link, compares the full member's
+allocated section order, payloads, relocations and exports, then audits the
+member in the firmware map. Both firmware relinks must match the reference.
+
 For the channel accessor, capture the dry run with `-W` set to the pinned
 driver archive (`librail_module_efr32xg21_gcc_release.a`). Run `relink-channel`
 with the same options and a separate output directory. It stages `get-channel.o`,
@@ -87,7 +96,9 @@ replacement. The control binary must match the reference.
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,
-  exports and relocation targets.
+  exports and relocation targets. The C replacement covers the root's 24 bytes
+  and two relocations. The entry array and modem table it points to come from
+  the pinned member.
 - The leaf engine runs with explicit code and RAM mappings. Callee stubs,
   radio MMIO models, independent engine comparison and ROM attribution
   are future work. EFR32xG21 radio sequencer payloads remain separate

@@ -78,7 +78,10 @@ def main():
     pa.add_argument("output", type=Path)
     channel = subparsers.add_parser("stage-channel", help="replace the channel accessor in a private archive copy")
     channel.add_argument("output", type=Path)
-    for command, component in (("relink-pa", "PA"), ("relink-channel", "channel accessor")):
+    descriptor = subparsers.add_parser("stage-channel-config", help="replace the coherent descriptor in a private archive copy")
+    descriptor.add_argument("output", type=Path)
+    for command, component in (("relink-pa", "PA"), ("relink-channel", "channel accessor"),
+                               ("relink-channel-config", "coherent descriptor")):
         relink = subparsers.add_parser(command, help=f"audit the {component} in a private cat-server relink")
         relink.add_argument("output", type=Path)
         relink.add_argument("--firmware-dir", type=Path, required=True)
@@ -102,6 +105,9 @@ def main():
     elif args.command == "stage-channel":
         from .get_channel import stage
         print(stage(pinned, args.output))
+    elif args.command == "stage-channel-config":
+        from .coherent_descriptor import stage
+        print(stage(pinned, args.sdk, args.output))
     elif args.command == "relink-pa":
         from .relink import verify_image
         staged = args.output / "staged"
@@ -113,6 +119,12 @@ def main():
         staged = stage(pinned, args.output / "staged")
         verify_image(pinned[DRIVER], staged, args.output, args.firmware_dir,
                      args.link_recipe, args.reference)
+    elif args.command == "relink-channel-config":
+        from .coherent_descriptor import audit_image_map, stage
+        from .relink import verify_image
+        staged = stage(pinned, args.sdk, args.output / "staged")
+        verify_image(pinned[CONFIG], staged, args.output, args.firmware_dir,
+                     args.link_recipe, args.reference, audit=audit_image_map)
     else:
         from .pilot import verify
         print(json.dumps(verify(pinned, args.symbol, args.survivors), indent=2))
