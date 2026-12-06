@@ -7,14 +7,14 @@
   "section": ".iram1"
  },
  "branch_coverage": "2/2",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
-   "libunicorn.so.2": "8c7b2223f9fa243c",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
@@ -23,10 +23,16 @@
  },
  "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "076eb5299cab3aff0865428ad569ba1e4500f489ac7eadaf4348ab300b3aeb57",
+  "case_set_sha256": "3a9d5e211e1ceeae358fb1994b7df453bc1a70598b2217542e61082eb6ffc7d1",
   "cases": 25,
-  "digest": "6d8ef0cd4734609e0f4754e03b1f65b4c13bbd998cdf40fc30b9c2e0a840d4d2",
+  "digest": "b4ee9f7d752b0d2e0ba2afb052ea3d253563473268073f6a7e3018a59c05eb3a",
   "held": false,
+  "result_basis": {
+   "address_taken": false,
+   "basis": "declared-void",
+   "callers_reading_a10": 0,
+   "calls": 0
+  },
   "unclassified_survivors": 0,
   "validated": true
  },
@@ -67,8 +73,8 @@
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "de4002a91173066eadc25cf7c4a000ed43c8dce1776b75d88b4f708655db2530",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "bd962999f858cf77e8ccd710eb6e68aec7374ef5a900a20b08dd41bee18f15c5",
+  "recorded_in_commit": "032b82103d463d8365dbb874fa5f4c8ff16dd607"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
