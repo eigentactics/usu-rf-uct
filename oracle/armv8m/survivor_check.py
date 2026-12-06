@@ -15,6 +15,8 @@ from .thumb_flow import (AAPCS_RETURN, ARITHMETIC, FLAG_FORMS, GENERAL, LOGICAL,
 
 LOAD_EXTENSIONS = {("ldrb", "ldrsb"): 8, ("ldrsb", "ldrb"): 8,
                    ("ldrh", "ldrsh"): 16, ("ldrsh", "ldrh"): 16}
+VALUE_EXTENSIONS = {("uxtb", "sxtb"): 8, ("sxtb", "uxtb"): 8,
+                    ("uxth", "sxth"): 16, ("sxth", "uxth"): 16}
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,65 @@ def truncation_proof(flow, original, mutant, body):
         return {"rule": measured_effect_rule(modulus=True), "classification": "equivalent", "consumer": consumer.pc,
                 "observable_low_bits": retained, "live_after_consumer": sorted(flow.live_out[consumer.pc])}
     return {}
+
+
+def extension_truncation_proof(flow, original, mutant, body):
+    """Prove that every use discards the bits changed by a sign extension."""
+    retained = VALUE_EXTENSIONS.get((original.op, mutant.op))
+    if (retained is None or original.operands != mutant.operands or len(original.operands) != 2
+            or flow.successors[original.pc] != (original.next,)):
+        return {}
+    destination, source = map(register, original.operands)
+    if destination not in GENERAL or source not in GENERAL:
+        return {}
+
+    consumers = set()
+    pending = [(original.next, True)]
+    seen = set()
+    while pending:
+        pc, differs = pending.pop()
+        if not differs or (pc, differs) in seen:
+            continue
+        seen.add((pc, differs))
+        instruction = body.get(pc)
+        if instruction is None:
+            return {}
+        action = effect(instruction)
+        reads = destination in action.reads
+        writes = destination in action.writes
+        resolves = False
+        if reads:
+            if (instruction.op in {"strb", "strh"} and instruction.operands
+                    and register(instruction.operands[0]) == destination
+                    and destination not in registers(",".join(instruction.operands[1:]))
+                    and (8 if instruction.op == "strb" else 16) <= retained):
+                consumers.add(pc)
+            elif (instruction.op in {"uxtb", "sxtb", "uxth", "sxth"}
+                    and len(instruction.operands) == 2
+                    and register(instruction.operands[1]) == destination
+                    and (8 if instruction.op.endswith("b") else 16) <= retained):
+                consumers.add(pc)
+                resolves = register(instruction.operands[0]) == destination
+            else:
+                return {}
+        elif writes:
+            resolves = True
+
+        successors = flow.successors.get(pc, ())
+        if not successors:
+            if not resolves:
+                return {}
+            continue
+        for successor in successors:
+            pending.append((successor, not resolves))
+            # A predicated overwrite may be skipped, leaving the differing
+            # value live along the same control-flow edge.
+            if resolves and instruction.predicate:
+                pending.append((successor, True))
+    if not consumers:
+        return {}
+    return {"rule": measured_effect_rule(modulus=True), "classification": "equivalent",
+            "consumers": sorted(consumers), "observable_low_bits": retained}
 
 
 def branch_path(start, changed, body):
@@ -189,6 +250,8 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
     new_inputs = registers(",".join(mutant.operands))
     if not (old_inputs | new_inputs) <= GENERAL:
         return {"reason": "the substitution is outside the modeled register and flag forms"}
+    if body and (truncated := extension_truncation_proof(flow, original, mutant, body)):
+        return truncated
     if body and (truncated := truncation_proof(flow, original, mutant, body)):
         return truncated
     if old_op == "cmp" and new_op == "sub" and new_sets and mutant.operands:

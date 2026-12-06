@@ -312,6 +312,32 @@ class ThumbSurvivors(unittest.TestCase):
         body[4] = instruction(4, "strb", "r2", "[r2]")
         self.assertNotIn("rule", self.decide(body, original, change))
 
+    def test_every_consumer_truncates_extension_difference(self):
+        original = instruction(0, "uxth", "r3", "r3")
+        change = instruction(0, "sxth", "r3", "r3")
+        body = instructions(original, instruction(2, "strh", "r3", "[r0]"),
+                            instruction(4, "strb", "r3", "[r1]"),
+                            instruction(6, "mov", "r3", "#0"), instruction(8, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["consumers"]), ("R-MOD", [2, 4]))
+
+    def test_extension_difference_must_not_escape_a_truncating_store(self):
+        original = instruction(0, "uxth", "r3", "r3")
+        change = instruction(0, "sxth", "r3", "r3")
+        body = instructions(original, instruction(2, "strh", "r3", "[r0]"),
+                            instruction(4, "mov", "r0", "r3"), instruction(6, "bx", "lr"))
+        self.assertNotIn("rule", self.decide(body, original, change))
+        body[2] = instruction(2, "strh", "r3", "[r3]")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
+    def test_later_extension_can_discard_the_wider_difference(self):
+        original = instruction(0, "uxth", "r3", "r3")
+        change = instruction(0, "sxth", "r3", "r3")
+        body = instructions(original, instruction(2, "strh", "r3", "[r0]"),
+                            instruction(4, "uxth", "r3", "r3"),
+                            instruction(6, "mov", "r0", "r3"), instruction(8, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-MOD")
+
     def test_flag_setting_shift_observes_its_carry_bit(self):
         original = instruction(0, "orr", "r2", "r2", "#0", size=4)
         carry_change = instruction(0, "orr", "r2", "r2", "#2", size=4)
