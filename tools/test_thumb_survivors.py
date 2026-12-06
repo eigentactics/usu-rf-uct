@@ -121,6 +121,20 @@ class ThumbSurvivors(unittest.TestCase):
                 different = instruction(0, "strd", "r2", "r1", address, size=4)
                 self.assertNotIn("rule", self.decide(body, original, different))
 
+    def test_store_double_writeback_tracks_the_base_not_the_stored_values(self):
+        original = instruction(0, "strd", "r4", "r3", "[r5, #16]", size=4)
+        mutant = instruction(0, "strd", "r4", "r3", "[r5, #16]!", size=4)
+        use = instruction(4, "mov", "r0", "r5")
+        restore = instruction(6, "pop", "{r5, pc}")
+        live = self.decide(instructions(original, use, restore), original, mutant)
+        self.assertEqual(live["affected"], ["r5"])
+        self.assertNotIn("rule", live)
+
+        use_stored = replace(use, operands=("r0", "r4"))
+        dead = self.decide(instructions(original, use_stored, restore), original, mutant)
+        self.assertEqual(dead["affected"], ["r5"])
+        self.assertEqual(dead["rule"], "R-DEADREG")
+
     def test_store_address_can_use_a_proven_equal_base_register(self):
         original = instruction(4, "strh", "r2", "[r0, #62]")
         mutation = instruction(4, "strh", "r2", "[r4, #62]")
@@ -158,6 +172,35 @@ class ThumbSurvivors(unittest.TestCase):
                                callees={0x100: summary}, indirect=indirect)
                 self.assertIn("lr", flow.live_out[0])
                 self.assertEqual("lr" in flow.live_in[0], call.op == "blx")
+
+    def test_branch_to_link_register_reads_the_return_address(self):
+        for op in ("bx", "bxns"):
+            with self.subTest(op=op):
+                flow = analyze(instructions(instruction(0, op, "lr")), 0, exits=frozenset())
+                self.assertEqual(flow.live_in[0], {"lr"})
+
+    def test_private_saved_registers_survive_a_callee_but_scratch_pushes_are_reads(self):
+        for push in (instruction(0, "push", "{r0-r5, r12, lr}"),
+                     instruction(0, "stmdb", "sp!", "{r0-r5, r12, lr}", size=4)):
+            with self.subTest(push=push.op):
+                overwrite = instruction(push.next, "movs", "r4", "#0")
+                leave = instruction(overwrite.next, "pop", "{r0-r5, r12, pc}")
+                leaf = instructions(push, overwrite, leave)
+                summary = summarize(leaf, 0)
+                self.assertNotIn("r4", summary.reads | summary.writes)
+                self.assertTrue({"r0", "r1", "r2", "r3", "r12"} <= summary.reads)
+                self.assertIn("lr", summary.reads)
+                caller = instructions(instruction(0, "bl", "100", size=4),
+                                      instruction(4, "mov", "r0", "r4"), instruction(6, "pop", "{pc}"))
+                flow = analyze(caller, 0, callees={0x100: summary})
+                self.assertIn("r4", flow.live_in[0])
+                leaf[overwrite.pc] = replace(overwrite, op="mov", operands=("r0", "r4"))
+                self.assertIn("r4", summarize(leaf, 0).reads)
+                leaf[overwrite.pc] = replace(overwrite, op="ldr", operands=("r0", "[sp, #4]"))
+                self.assertIn("r4", summarize(leaf, 0).reads)
+                leaf[overwrite.pc] = overwrite
+                leaf[leave.pc] = replace(leave, operands=("{r2, r4, pc}",))
+                self.assertIn("r4", summarize(leaf, 0).reads)
 
     def test_stack_loads_to_pc_do_not_fall_through(self):
         compare = instruction(0, "cmp", "r0", "#0")
@@ -224,6 +267,12 @@ class ThumbSurvivors(unittest.TestCase):
         self.assertEqual(self.decide(body, original, change)["rule"], "R-DEADREG")
         with_use = instructions(original, branch, instruction(4, "mov", "r0", "r2"), instruction(6, "bx", "lr"))
         self.assertEqual(self.decide(with_use, original, change)["reason"], "the subtraction result is live")
+        different_destination = instruction(0, "subs", "r3", "r2", "#4")
+        result = self.decide(with_use, original, different_destination)
+        self.assertEqual((result["rule"], result["affected"]), ("R-DEADREG", ["r3"]))
+        with_use[4] = instruction(4, "mov", "r0", "r3")
+        self.assertNotIn("rule", self.decide(with_use, original, different_destination))
+        with_use[4] = instruction(4, "mov", "r0", "r2")
         zero = instruction(0, "cmp", "r2", "#0")
         identity = instruction(0, "subs", "r2", "#0")
         with_use[0] = zero
@@ -307,6 +356,27 @@ class ThumbSurvivors(unittest.TestCase):
         slot = instruction(2, "nop")
         body = instructions(instruction(0, "bx", "r3"), slot)
         self.assertNotIn("rule", self.decide(body, slot, None))
+
+    def test_table_and_indirect_call_stops_keep_live_state_until_proved(self):
+        original = instruction(0, "mov", "r2", "r1")
+        mutant = instruction(0, "movs", "r2", "r1")
+        after = instruction(4, "pop", "{pc}")
+        for transfer, facts in (
+            (instruction(2, "blx", "r3"), {}),
+            (instruction(2, "blx", "r3"), {"indirect": {2: 0x100}}),
+            (instruction(2, "tbb", "[pc, r0]"), {}),
+            (instruction(2, "tbh", "[pc, r0, lsl #1]"), {"tables": {2: TableBranch(4, 2, (0x100,))}}),
+        ):
+            with self.subTest(transfer=transfer.op, facts=facts):
+                flow = analyze(instructions(original, transfer, after), 0, **facts)
+                self.assertEqual(flow.unresolved_transfers, {2})
+                self.assertNotIn("rule", mechanical_rule(flow, original, mutant))
+        leaves_flags_unchanged = summarize(instructions(instruction(0x100, "bx", "lr")), 0x100)
+        indirect = instruction(2, "blx", "r3")
+        flow = analyze(instructions(original, indirect, after), 0,
+                       callees={0x100: leaves_flags_unchanged}, indirect={2: 0x100})
+        self.assertFalse(flow.unresolved_transfers)
+        self.assertEqual(mechanical_rule(flow, original, mutant)["rule"], "R-FLAGS")
 
     def test_bounded_table_can_reach_padding(self):
         slot = instruction(8, "nop")
@@ -410,6 +480,91 @@ class ThumbSurvivors(unittest.TestCase):
         self.assertNotIn("r2", flow.live_in[0])
 
     @unittest.skipUnless(find_spec("elftools") and shutil.which("arm-none-eabi-gcc")
+                         and shutil.which("arm-none-eabi-objdump"), "the tail regression needs Arm GNU tools and pyelftools")
+    def test_tail_returns_follow_callers_and_apply_each_linked_object_boundary(self):
+        from oracle.armv8m.thumb_image import Image
+
+        preamble = """
+.syntax unified
+.thumb
+.text
+.macro begin name
+  .global \\name
+  .type \\name, %function
+  .thumb_func
+\\name:
+.endm
+.macro end name
+  .size \\name, . - \\name
+.endm
+"""
+        caller = """
+.section .vectors,"a",%progbits
+.word 0x20001000
+.word boot
+.text
+begin boot
+  push {r4, lr}
+  bl same_outer
+  str r0, [r4]
+  str r2, [r4, #4]
+  str r3, [r4, #8]
+  str.w r12, [r4, #12]
+  bl cross_outer
+  str r0, [r4]
+  str r2, [r4, #4]
+  str r3, [r4, #8]
+  str.w r12, [r4, #12]
+  bl reset_lr
+  pop {r4, pc}
+end boot
+begin reset_lr
+  bx lr
+end reset_lr
+begin same_outer
+  b same_inner
+end same_outer
+begin same_inner
+  b same_leaf
+end same_inner
+begin same_leaf
+  bx lr
+end same_leaf
+begin cross_outer
+  b other_object
+end cross_outer
+begin cross_leaf
+  bx lr
+end cross_leaf
+"""
+        bridge = """
+begin other_object
+  b cross_leaf
+end other_object
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            main, other, executable, link_map = (Path(temp) / name for name in ("main.s", "other.s", "out", "out.map"))
+            main.write_text(preamble + caller)
+            other.write_text(preamble + bridge)
+            subprocess.run(["arm-none-eabi-gcc", "-march=armv8-m.main", "-mthumb", "-nostdlib", "-Ttext=0x10000",
+                            "-Wl,--section-start=.vectors=0", "-Wl,-e,boot", f"-Wl,-Map,{link_map}", main, other,
+                            "-o", executable], check=True)
+            precise = Image(executable, link_map=link_map)
+            conservative = Image(executable)
+
+        same = precise.function("same_leaf")
+        across = precise.function("cross_leaf")
+        self.assertEqual(precise.input_objects[across.pc], precise.input_objects[precise.function("boot").pc])
+        self.assertNotEqual(precise.input_objects[across.pc], precise.input_objects[precise.function("other_object").pc])
+        scratch = {"r2", "r3", "r12"}
+        self.assertTrue(scratch | {"r0"} <= precise.observed_on_return(same))
+        self.assertTrue(precise.ordinary_entry(same, dead_lr=True))
+        self.assertTrue(precise.ordinary_entry(across, dead_lr=True))
+        self.assertIn("r0", precise.observed_on_return(across))
+        self.assertFalse(scratch & precise.observed_on_return(across))
+        self.assertTrue(scratch <= conservative.observed_on_return(conservative.function("cross_leaf")))
+
+    @unittest.skipUnless(find_spec("elftools") and shutil.which("arm-none-eabi-gcc")
                          and shutil.which("arm-none-eabi-objdump"), "the linked regression needs Arm GNU tools and pyelftools")
     def test_linked_caller_liveness_and_pointer_sources(self):
         from oracle.armv8m.thumb_image import Image
@@ -506,6 +661,12 @@ begin bypass_caller
 1: blx r3
   pop {r4, pc}
 end bypass_caller
+begin indirect_jump
+  ldr r3, =forwarded_leaf
+  ldr.w pc, [r2]
+  blx r3
+  bx lr
+end indirect_jump
 begin forwarded_leaf
   bx lr
 end forwarded_leaf
