@@ -71,5 +71,14 @@ esptool --chip esp32s3 -p /dev/serial/by-id/<your-board> -b 460800 \
 - Hardware: two-board AP/STA traffic, scans and a multi-hop 802.11s relay ran on ESP32-S3
   boards with the reconstructed MAC. The raw logs are not published.
 - Per-function: the Xtensa differential oracle (`oracle/xtensa/`) grades S3 `libphy` and
-  `libcoexist` bodies. Every S3 ledger entry (`ledger/esp32s3.json`) is still a `candidate`;
-  see `ledger/README.md`.
+  `libcoexist` bodies (`ledger/esp32s3.json`, `ledger/README.md`).
+- Board reach (`coverage/`): `phy_ab/build.sh` with `COVERAGE=1` builds coex-station with
+  `coverage/s3_coverage.c` and our libphy/libcoexist compiled with `-finstrument-functions`
+  (`build_radio.py --coverage`). Each instrumented function prints its first caller over serial.
+  `coverage/s3_coverage_report.py` keeps an observation only when the function is a ledger body's
+  exact address and a `call8`/`callx8` ends at the return address, inside a function of the image
+  or the ROM (callers in symbol-less retail code are named by their link-map section). Then
+  `coverage/s3_reach_receipts.py` writes `tools/reach-receipts/esp32s3/` and marks those entries
+  `whole`, but only for `strong` entries whose graded source is the one the image compiled. The
+  coverage image is a reach-evidence build, not the image you ship: the same C compiled with
+  instrumentation. Linked is not reached: a body only linked stays `candidate`.

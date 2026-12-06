@@ -1,0 +1,25 @@
+{
+  "schema": "esp32s3-reach-receipt/1",
+  "ledger_key": "coex_schm_timeout_process",
+  "body": {
+    "archive": "libcoexist.a",
+    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
+    "member": "coexist_scheme.o",
+    "section": ".text.coex_schm_timeout_process",
+    "offset": 4
+  },
+  "source_sha256": "1c537c10cccc0895dbd48aba6d6075abd810ede7745f2fc9cb66737194b2c7fe",
+  "observations": [
+    {
+      "method": "coverage",
+      "image_sha256": "975c4fa435c37ad18977465f61aeb6b89b64ceac5b9c7d4754a53855715b50d8",
+      "caller": "timer_process_alarm",
+      "site": "0x42030aba",
+      "workload": "s3-reach-01/adv-ble-coex",
+      "result": "reached; call site verified (call8/callx8)",
+      "date": "2026-12-06",
+      "evidence": "evidence/s3-reach-01/reach2-adv/coverage.json"
+    }
+  ],
+  "observations_total": 1
+}
