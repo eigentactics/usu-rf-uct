@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "update-channel-tx-power",
-    "oracle_files_sha256": "0ebc24328d5f0d17866cb3ab249ceeae8a44c07546401b8d4cb1eb50d2c0b264"
+    "oracle_files_sha256": "e6906e675a6dd4b8cbf389a9d9126932292625c9631f9953faf602bf768fc591"
   },
   "engines": {
     "used": [
@@ -29,15 +29,15 @@
     }
   },
   "fixture": {
-    "cases": 56,
+    "cases": 60,
     "held": true,
-    "unclassified_survivors": 25
+    "unclassified_survivors": 24
   },
   "mutation_sweep": {
     "tried": 1312,
-    "caught": 1287,
-    "survivors": 25,
-    "unreviewed_survivors": 25
+    "caught": 1288,
+    "survivors": 24,
+    "unreviewed_survivors": 24
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

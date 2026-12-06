@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "timer-queue-remove",
-    "oracle_files_sha256": "0ebc24328d5f0d17866cb3ab249ceeae8a44c07546401b8d4cb1eb50d2c0b264"
+    "oracle_files_sha256": "e6906e675a6dd4b8cbf389a9d9126932292625c9631f9953faf602bf768fc591"
   },
   "engines": {
     "used": [
@@ -29,15 +29,15 @@
     }
   },
   "fixture": {
-    "cases": 24,
+    "cases": 26,
     "held": true,
-    "unclassified_survivors": 23
+    "unclassified_survivors": 22
   },
   "mutation_sweep": {
     "tried": 384,
-    "caught": 361,
-    "survivors": 23,
-    "unreviewed_survivors": 23
+    "caught": 362,
+    "survivors": 22,
+    "unreviewed_survivors": 22
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

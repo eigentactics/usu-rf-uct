@@ -38,6 +38,16 @@ class Receipts(unittest.TestCase):
         self.assertTrue(any("candidate has a reach_receipt" in problem
                             for problem in gr.rust_reach(entries)))
 
+    def test_arm_review_cannot_clear_survivors_without_matching_evidence(self):
+        receipt = {"evidence_strength": "strong", "fixture": {"held": False, "unclassified_survivors": 0},
+                   "mutation_sweep": {"tried": 12, "caught": 10, "survivors": 2, "unreviewed_survivors": 0}}
+        review = {"count": 2, "rules": {"R-PAD": 2}, "review_date": "2026-12-06", "evidence": gr.EFR32_REVIEW}
+        self.assertTrue(any("missing or malformed" in p for p in gr.arm_survivor_review("arm", receipt)))
+        receipt["mutation_sweep"]["survivors_reviewed"] = review
+        self.assertEqual(gr.arm_survivor_review("arm", receipt), [])
+        review["rules"]["R-PAD"] = 1
+        self.assertTrue(any("rule counts" in p for p in gr.arm_survivor_review("arm", receipt)))
+
     def test_rust_whole_requires_its_own_receipt(self):
         entries = {"port": {"coverage": "whole"}}
         self.assertTrue(any("whole entry reach_receipt" in problem

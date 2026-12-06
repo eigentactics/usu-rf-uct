@@ -104,14 +104,17 @@ class SimplicityParity(unittest.TestCase):
         self.assertNotEqual(actual, expected)
 
     def test_accessor_fixtures_replay_their_receipts(self):
+        from oracle.armv8m.accessors import ACCESSORS
+
         paths = sorted(RECEIPTS.glob("*.json"))
-        batch = json.loads(self.command("grade-accessors", *(path.stem for path in paths)))
+        batch = json.loads(self.command("grade-accessors", "--jobs", "4", *(path.stem for path in paths)))
         self.assertEqual(set(batch), {path.stem for path in paths})
         for path in paths:
             with self.subTest(symbol=path.stem):
                 receipt = json.loads(path.read_text())
                 report = batch[path.stem]["report"]
                 self.assertEqual(report["cases"], receipt["fixture"]["cases"])
+                self.assertEqual(report["cases"], sum(1 for _ in ACCESSORS[path.stem].fixtures()))
                 self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
                 self.assertTrue(report["empty_body_rejected"])
                 for key in ("tried", "caught", "survivors"):
@@ -165,6 +168,29 @@ class SimplicityParity(unittest.TestCase):
             helper, = module.get_section_by_name(".symtab").get_symbol_by_name(MODULE_ASSERT)
             self.assertEqual(helper["st_info"]["bind"], "STB_GLOBAL")
             self.assertEqual(module.get_section(helper["st_shndx"]).name, f".text.{MODULE_ASSERT}")
+
+    def test_staged_radio_defaults_and_callback_keep_retained_bindings(self):
+        from oracle.armv8m.ieee802154_accessors import INIT_FILTER
+        from oracle.armv8m.objects import DRIVER, archives, data_signature, read_member
+
+        callback = "sli_rail_a8ad4c6e1a6fd4bd419176ffe7e198ac"
+        retail = archives(os.environ["SIMPLICITY_SDK_PATH"])[DRIVER]
+        with tempfile.TemporaryDirectory() as temp:
+            self.command("stage-accessors", temp, INIT_FILTER, callback)
+            staged = Path(temp) / DRIVER
+            ieee = "rail_ieee802154.o"
+            original_data = read_member(retail, ieee).get_section_by_name(".rodata").data()
+            retained = read_member(staged, ieee)
+            anchor, = retained.get_section_by_name(".symtab").get_symbol_by_name("rail_ieee802154_default_addresses")
+            anchored_section = retained.get_section(anchor["st_shndx"])
+            self.assertEqual(anchored_section.name, ".rodata")
+            self.assertEqual(anchor["st_value"], 0)
+            self.assertEqual(anchored_section.data(), original_data)
+            power = read_member(staged, "rail_power_manager.o")
+            imported, = power.get_section_by_name(".symtab").get_symbol_by_name(callback)
+            self.assertEqual(imported["st_shndx"], "SHN_UNDEF")
+            _, relocations, _ = data_signature(power)
+            self.assertIn((0x6c, 2, callback, None), relocations[".text.sl_rail_deinit_power_manager"])
 
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
         from oracle.armv8m.accessors import ACCESSORS, ASSERT_HELPER, SYMBOL_RATE, get_symbol_rate_case
@@ -222,6 +248,23 @@ class SimplicityParity(unittest.TestCase):
                                           private_frame=True, resume_after_it_store=True)
                     self.assertEqual(observed.result, expected)
                     self.assertEqual(observed.accesses, ((True, RAM, 4, 99),) if store else ())
+
+    def test_thumb_gate_rejects_the_reviewed_unpredictable_encodings(self):
+        from struct import pack
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE
+
+        pairs = (
+            ((0xf04f, 0x32ff), (0xf04d, 0x32ff)),  # MOV versus ORR with SP as the source
+            ((0xfab3, 0xf383), (0xfab2, 0xf383)),  # CLZ with conflicting source fields
+            ((0xf1b8, 0x0f00), (0xf1b8, 0x1f00)),  # CMP with zero in a replicated encoding
+        )
+        for valid, invalid in pairs:
+            with self.subTest(instruction=invalid):
+                execute(pack("<HHH", *valid, 0x4770), bytes(PAGE), (), 0x25)
+                with self.assertRaisesRegex(ValueError, "UNPREDICTABLE Thumb"):
+                    execute(pack("<HHH", *invalid, 0x4770), bytes(PAGE), (), 0x25)
+
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))

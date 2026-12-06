@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sl_rail_ieee802154_config_2p4_ghz_radio",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rail_ieee802154.o",
+    "section": ".text.sl_rail_ieee802154_config_2p4_ghz_radio",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/ieee802154-configure-2p4-ghz.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "21caf3f239c771bf626e7e00ea6e7cd0c5a99422abd59c87fc3ec6e18eb83281",
+    "closure_sha256": "d2f8f42f7e1b558ba00c195bdd6fc7ccc44e1435130917e86f2bb9a8f4502d69"
+  },
+  "oracle": {
+    "family": "ieee802154-configure-2p4-ghz",
+    "oracle_files_sha256": "e6906e675a6dd4b8cbf389a9d9126932292625c9631f9953faf602bf768fc591"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 6,
+    "held": true,
+    "unclassified_survivors": 16
+  },
+  "mutation_sweep": {
+    "tried": 96,
+    "caught": 80,
+    "survivors": 16,
+    "unreviewed_survivors": 16
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}

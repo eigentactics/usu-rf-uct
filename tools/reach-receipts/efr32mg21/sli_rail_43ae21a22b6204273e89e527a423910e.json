@@ -1,0 +1,24 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sli_rail_43ae21a22b6204273e89e527a423910e",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_timings.o",
+    "section": ".text.sli_rail_43ae21a22b6204273e89e527a423910e",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "1871cd57afbb5e887f886bf6a009c6983e374e141499d14b93e85784675a3a0c",
+      "caller": "sli_rail_970d9248a37232567f89ad6c94dd6fe8",
+      "site": "0x364ce",
+      "workload": "styrbar-thread-http/channel-25-thread-startup",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/efr32mg21/radio-state-ab.md"
+    }
+  ],
+  "observations_total": 1
+}

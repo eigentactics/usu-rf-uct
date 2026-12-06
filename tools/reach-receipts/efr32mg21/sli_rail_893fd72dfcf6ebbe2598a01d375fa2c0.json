@@ -1,0 +1,24 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sli_rail_893fd72dfcf6ebbe2598a01d375fa2c0",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_bufc.o",
+    "section": ".text.sli_rail_893fd72dfcf6ebbe2598a01d375fa2c0",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "8b7ef8b3dc9572c4a8e8e5271e36e6289ad017d13028e501678e10e20648c874",
+      "caller": "sli_rail_f921a6fdde390c986016ab0c8bf49fae",
+      "site": "0x327d6",
+      "workload": "styrbar-thread-http/channel-25-http-request",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/efr32mg21/fifo-ab.md"
+    }
+  ],
+  "observations_total": 1
+}

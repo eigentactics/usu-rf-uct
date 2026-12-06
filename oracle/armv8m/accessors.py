@@ -6,6 +6,10 @@ from functools import partial
 import itertools
 import struct
 
+from .fifo_accessors import FIFO_ACCESSORS
+from .ieee802154_accessors import IEEE_ACCESSORS
+from .radio_state_accessors import RADIO_STATE_ACCESSORS
+from .radio_clock_accessors import RADIO_CLOCK_ACCESSORS
 from .spec import (ASSERT_HELPER, ENTER_CRITICAL, EXIT_CRITICAL, FILLS, PAGE, RAM,
                    Accessor, Call, Fixture, Global, Register, sweep)
 from .timer_accessors import TIMER_ACCESSORS
@@ -197,7 +201,7 @@ def apply_raw_tx_power_case(mode, level, defer, minimum, maximum, result, fill):
 def apply_raw_tx_power_cases():
     rows = ((12, 3, 0, 1, 10, 0), (0, 255, 1, 1, 10, 0), (0, 0, 0, 1, 10, 0xff),
             (1, 254, 1, 2, 200, 0), (2, 37, 0, 37, 37, 5), (3, 37, 0x80000000, 75, 13, 0xff),
-            (0xff, 128, 0, 0, 255, 254), (3, 1, 2, 0, 1, 0))
+            (0xff, 128, 0, 0, 255, 254), (3, 1, 2, 0, 1, 0), (1, 130, 0, 150, 200, 0))
     for row, fill in itertools.product(rows, FILLS):
         yield apply_raw_tx_power_case(*row, fill)
 
@@ -242,8 +246,12 @@ def configure_channel_cases():
         (0x8001, 0, 0, 1, 1, 0x400, 0x8001, 0x8002),
         (0x8000, 0, 0, 1, 1, 0x400, 0x8001, 0x8002),
     )
-    handle = 0x100
-    for row, critical, fill in itertools.product(rows, (0, 0x12345678), FILLS):
+    cases = tuple((row, 0x100) for row in rows) + (
+        ((0, 0, 0, 1, 0, 0x400, 5, 6), 0x100),
+        ((1, 0, 0, 1, 1, 0, 5, 6), 0x100),
+        ((25, 0, 0, 1, 1, 0, 25, 26), 0x134),
+    )
+    for (row, handle), critical, fill in itertools.product(cases, (0, 0x12345678), FILLS):
         channel, sel, apply, condition, flags, radio_flags, first, second = row
         ram = bytearray([fill] * PAGE)
         ram[handle + 37] = flags
@@ -271,6 +279,7 @@ def channel_power_cases():
         (13, 1, 7, 8, None, 0, 0, 3, 0, 0),
         (2, 1, 0x90, 0xc0, None, 0, 0, 3, 0, 0),
         (2, 1, 0xf0, 0xc0, None, 0, 0, 3, 7, 17),
+        (2, 1, 150, 200, -10, 100, 0, 3, 0, 0),
     )
     handle = 0x100
     custom = 0x380
@@ -340,6 +349,7 @@ def mode_cases():
 
 def select_channel_cases():
     rows = (
+        (0, 0, False, True, True, 3, False),
         (25, 25, True, True, True, 5, False),
         (25, 0, False, False, True, 5, False),
         (25, 0, False, True, False, 5, False),
@@ -382,6 +392,44 @@ def select_channel_cases():
         raw = (channel ^ 0x7f) & 0xff if count == 65 else channel & 0xff
         yield Fixture(bytes(ram), (RAM + handle, channel), fill, call_results=((DBM_TO_RAW, raw),),
                       callbacks=((RAM + handle + 240, "channel_callback"),) if callback else ())
+
+    for fill in FILLS:
+        yield select_channel_table_case(25, 3, RAM + 0x500, fill, first_channel=25,
+                                        saved_registers=((7, 0x1234ffff),))
+
+    # Include flash-sized tables so wide indices and lower code addresses can be distinguished.
+    cases = (
+        (129, 130, 0x20000),
+        (256, 257, 0x20000),
+        (200, 600, 0x20000),
+        (510, 600, 0x20000),
+        (0x134, 309, 0x134),
+        (0x42d7, 26000, 0x11000),
+        (0x506f, 26000, 0x11000),
+        (25999, 26000, 0x11000),
+    )
+    for (channel, count, entries), fill in itertools.product(cases, FILLS):
+        yield select_channel_table_case(channel, count, entries, fill)
+
+
+def select_channel_table_case(channel, count, entries, fill, *, first_channel=0, saved_registers=()):
+    handle, config, stride = 0x100, 0x300, 36
+    ram = bytearray([fill] * PAGE)
+    ram[handle + 304] = 2
+    struct.pack_into("<III", ram, handle + 220, RAM + config, 0, 0)
+    struct.pack_into("<I", ram, handle + 240, 0)
+    struct.pack_into("<II", ram, config + 8, entries, count)
+    ranges = bytearray(stride * count)
+    for index in range(count):
+        channel_number = first_channel + index
+        struct.pack_into("<HHh", ranges, stride * index + 14, channel_number, channel_number, -10)
+    if entries == RAM + 0x500:
+        ram[0x500:0x500 + len(ranges)] = ranges
+        readonly = ()
+    else:
+        readonly = ((entries, bytes(ranges)),)
+    return Fixture(bytes(ram), (RAM + handle, channel), fill, call_results=((DBM_TO_RAW, 7),),
+                   saved_registers=saved_registers, readonly_data=readonly)
 
 
 def pending_mode_case(first, second, fill):
@@ -502,13 +550,17 @@ ACCESSORS = {body.symbol: body for body in (
              (0xc, 0x12, 0x1a, 0x20, 0x26, 0x2e, 0x3a, 0x40, 0x5c, 0x64, 0x98), select_channel_cases,
              calls = (Call(DBM_TO_RAW, ("handle", "mode", "power")),
                     Call("channel_callback", ("handle", "event", "entry", "context"), indirect=True)),
-             instruction_budget = 180),
+             instruction_budget = 520),
     Accessor(MODE_RESTORE, "generic_phy.o", "radio-mode-restore-pending.c", (), (), PENDING_MODE_CASES,
              globals = PENDING_MODE_GLOBAL),
     Accessor(MODE_PENDING, "generic_phy.o", "radio-mode-secondary-pending.c", (), (), PENDING_MODE_CASES,
              globals = PENDING_MODE_GLOBAL),
     *TIMER_ACCESSORS,
     *TIMER_DRIVER_ACCESSORS,
+    *FIFO_ACCESSORS,
+    *IEEE_ACCESSORS,
+    *RADIO_STATE_ACCESSORS,
+    *RADIO_CLOCK_ACCESSORS,
 )}
 
 

@@ -36,6 +36,7 @@ class Fixture(NamedTuple):
     entry_flags: int | None = None
     saved_registers: tuple[tuple[int, int], ...] = ()
     call_writes: tuple[tuple[str, tuple[tuple[int, bytes], ...]], ...] = ()
+    readonly_data: tuple[tuple[int, bytes], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,8 @@ class Call:
     indirect: bool = False
     stack_output: tuple[int, int] | None = None
     ram_output: tuple[int, int] | None = None
+    stack_input: tuple[int, int] | None = None
+    stack_input_allows_ram: bool = False
     preserves: tuple[int, ...] = ()
     local: bool = False
     result_words: int = 1
@@ -56,6 +59,7 @@ class Global:
     symbol: str
     address: int
     local_section: str | None = None
+    section_anchor: bool = False
 
 
 @dataclass(frozen=True)

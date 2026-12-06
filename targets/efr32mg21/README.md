@@ -110,7 +110,7 @@ C replacements now reference.
 ```sh
 power=sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369
 rate=sli_rail_abc7196ead04976a18289a1791500047
-python3 -B -m oracle.armv8m grade-accessors sl_rail_get_channel "$power" "$rate"
+python3 -B -m oracle.armv8m grade-accessors --jobs 4 sl_rail_get_channel "$power" "$rate"
 python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
   sl_rail_get_channel "$power" "$rate" --with-channel-config --with-pa \
   --firmware-dir "$FIRMWARE_DIR" --link-recipe local/efr32mg21/driver-link-recipe.txt \
