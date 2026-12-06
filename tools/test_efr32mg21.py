@@ -107,7 +107,7 @@ class SimplicityParity(unittest.TestCase):
         from oracle.armv8m.accessors import ACCESSORS
 
         paths = sorted(RECEIPTS.glob("*.json"))
-        batch = json.loads(self.command("grade-accessors", *(path.stem for path in paths)))
+        batch = json.loads(self.command("grade-accessors", "--jobs", "4", *(path.stem for path in paths)))
         self.assertEqual(set(batch), {path.stem for path in paths})
         for path in paths:
             with self.subTest(symbol=path.stem):
@@ -168,6 +168,29 @@ class SimplicityParity(unittest.TestCase):
             helper, = module.get_section_by_name(".symtab").get_symbol_by_name(MODULE_ASSERT)
             self.assertEqual(helper["st_info"]["bind"], "STB_GLOBAL")
             self.assertEqual(module.get_section(helper["st_shndx"]).name, f".text.{MODULE_ASSERT}")
+
+    def test_staged_radio_defaults_and_callback_keep_retained_bindings(self):
+        from oracle.armv8m.ieee802154_accessors import INIT_FILTER
+        from oracle.armv8m.objects import DRIVER, archives, data_signature, read_member
+
+        callback = "sli_rail_a8ad4c6e1a6fd4bd419176ffe7e198ac"
+        retail = archives(os.environ["SIMPLICITY_SDK_PATH"])[DRIVER]
+        with tempfile.TemporaryDirectory() as temp:
+            self.command("stage-accessors", temp, INIT_FILTER, callback)
+            staged = Path(temp) / DRIVER
+            ieee = "rail_ieee802154.o"
+            original_data = read_member(retail, ieee).get_section_by_name(".rodata").data()
+            retained = read_member(staged, ieee)
+            anchor, = retained.get_section_by_name(".symtab").get_symbol_by_name("rail_ieee802154_default_addresses")
+            anchored_section = retained.get_section(anchor["st_shndx"])
+            self.assertEqual(anchored_section.name, ".rodata")
+            self.assertEqual(anchor["st_value"], 0)
+            self.assertEqual(anchored_section.data(), original_data)
+            power = read_member(staged, "rail_power_manager.o")
+            imported, = power.get_section_by_name(".symtab").get_symbol_by_name(callback)
+            self.assertEqual(imported["st_shndx"], "SHN_UNDEF")
+            _, relocations, _ = data_signature(power)
+            self.assertIn((0x6c, 2, callback, None), relocations[".text.sl_rail_deinit_power_manager"])
 
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
         from oracle.armv8m.accessors import ACCESSORS, ASSERT_HELPER, SYMBOL_RATE, get_symbol_rate_case

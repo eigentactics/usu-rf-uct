@@ -8,6 +8,7 @@ import struct
 
 from .fifo_accessors import FIFO_ACCESSORS
 from .ieee802154_accessors import IEEE_ACCESSORS
+from .radio_state_accessors import RADIO_STATE_ACCESSORS
 from .spec import (ASSERT_HELPER, ENTER_CRITICAL, EXIT_CRITICAL, FILLS, PAGE, RAM,
                    Accessor, Call, Fixture, Global, Register, sweep)
 from .timer_accessors import TIMER_ACCESSORS
@@ -557,6 +558,7 @@ ACCESSORS = {body.symbol: body for body in (
     *TIMER_DRIVER_ACCESSORS,
     *FIFO_ACCESSORS,
     *IEEE_ACCESSORS,
+    *RADIO_STATE_ACCESSORS,
 )}
 
 

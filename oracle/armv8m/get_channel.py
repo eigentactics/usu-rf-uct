@@ -91,6 +91,7 @@ def stage(pinned, output, symbols=GET_CHANNEL):
             retail_member = read_member(retail, member)
             contents, relocations, exports = data_signature(retail_member)
             retained_locals = {}
+            anchors = {}
             removed = {spec.section: spec for spec in group}
             for spec in group:
                 code_for(retail_member, spec.symbol)
@@ -101,7 +102,16 @@ def stage(pinned, output, symbols=GET_CHANNEL):
                     raise ValueError(f"unexpected exports in {member}({spec.section})")
                 exports = {entry for entry in exports if entry[4] != spec.section}
                 for global_ in spec.globals:
-                    if global_.local_section is not None:
+                    if global_.section_anchor:
+                        section = global_.local_section
+                        info = contents.get(section)
+                        if (not info or info[0] != 2 or info[3] != "SHT_PROGBITS"
+                                or section in relocations
+                                or retail_member.get_section_by_name(".symtab").get_symbol_by_name(global_.symbol)):
+                            raise ValueError(f"invalid read-only section anchor {global_.symbol}")
+                        anchors[global_.symbol] = section
+                        exports.add((global_.symbol, 0, "STT_OBJECT", "STB_GLOBAL", section, 0))
+                    elif global_.local_section is not None:
                         retained_locals[global_.symbol] = (global_.local_section, "STT_OBJECT", 0)
                 for call in spec.calls:
                     if call.local:
@@ -123,7 +133,11 @@ def stage(pinned, output, symbols=GET_CHANNEL):
                     if not isinstance(target, tuple) or target[0] not in removed:
                         continue
                     spec = removed[target[0]]
-                    if kind not in (R_ARM_THM_CALL, R_ARM_THM_JUMP24) or target[1] != 1 or addend is not None or spec.aliases:
+                    data = contents[section][4]
+                    direct = kind in (R_ARM_THM_CALL, R_ARM_THM_JUMP24)
+                    pointer = (kind == R_ARM_ABS32 and offset % 4 == 0 and data is not None
+                               and data[offset:offset + 4] == bytes(4))
+                    if not (direct or pointer) or target[1] != 1 or addend is not None or spec.aliases:
                         raise ValueError(f"unsupported retained relocation from {section} to {spec.symbol}")
                     detached[spec.symbol] = spec
                     entries[index] = (offset, kind, spec.symbol, addend)
@@ -138,6 +152,7 @@ def stage(pinned, output, symbols=GET_CHANNEL):
             if detached:
                 detach_functions(trimmed, detached)
             subprocess.run(["arm-none-eabi-objcopy", *(f"--remove-section={spec.section}" for spec in group),
+                            *(f"--add-symbol={name}={section}:0,global,object" for name, section in anchors.items()),
                             trimmed], check=True)
             with trimmed.open("rb") as stream:
                 if data_signature(ELFFile(stream)) != (contents, relocations, exports):
@@ -151,6 +166,29 @@ def stage(pinned, output, symbols=GET_CHANNEL):
             raise ValueError("staging changed the order of the existing archive members")
         staged.replace(destination)
     return destination
+
+
+def section_anchor_address(elf, symtab, linked, archive, firmware_dir, spec, anchor, data, control):
+    owners = re.findall(rf"^\s*{re.escape(anchor.local_section)}\s+0x([\da-f]+)\s+0x([\da-f]+)\s+(.+)\({re.escape(spec.member)}\)$",
+                        linked, re.MULTILINE)
+    contributions = [(int(address, 16), int(size, 16)) for address, size, path in owners
+                     if (firmware_dir / path).resolve() == archive.resolve()]
+    if len(contributions) != 1 or contributions[0][1] != len(data):
+        raise ValueError(f"expected one retained contribution for {anchor.symbol}")
+    address = contributions[0][0]
+    if not control:
+        definition, = symtab.get_symbol_by_name(anchor.symbol)
+        if (definition["st_value"] != address or definition["st_size"] != 0
+                or definition["st_info"]["type"] != "STT_OBJECT"
+                or definition["st_info"]["bind"] != "STB_GLOBAL"):
+            raise ValueError(f"linked symbol {anchor.symbol} does not anchor its section")
+    for section in elf.iter_sections():
+        offset = address - section["sh_addr"]
+        if section["sh_flags"] & 2 and 0 <= offset <= section["sh_size"] - len(data):
+            if not section["sh_flags"] & 1 and section.data()[offset:offset + len(data)] == data:
+                return address
+            break
+    raise ValueError(f"retained read-only bytes differ for {anchor.symbol}")
 
 
 def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbols=GET_CHANNEL, *,
@@ -171,7 +209,14 @@ def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbol
                 expected, relocations = code_for(members_seen[member], spec.symbol)
                 address, actual = accessor(elf, spec.symbol, retail=label == "control", symbols=symtab)
                 targets = {}
+                anchors = {global_.symbol: global_ for global_ in spec.globals if global_.section_anchor}
                 for _, kind, name in relocations:
+                    if name in anchors:
+                        anchor = anchors[name]
+                        data = read_member(retail, spec.member).get_section_by_name(anchor.local_section).data()
+                        targets[name] = section_anchor_address(elf, symtab, linked, archive, firmware_dir,
+                                                               spec, anchor, data, label == "control")
+                        continue
                     definition, = symtab.get_symbol_by_name(name)
                     if not isinstance(definition["st_shndx"], int):
                         raise ValueError(f"expected a linked definition for {name}")

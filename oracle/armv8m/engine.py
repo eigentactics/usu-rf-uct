@@ -212,9 +212,10 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
             if call.stack_input is not None:
                 index, size = call.stack_input
                 pointer = values[index]
-                if not sp + stack_words * 4 <= pointer <= stack - size:
-                    raise ValueError("callee input lies outside the private stack frame")
-                values[index] = bytes(core.mem_read(pointer, size))
+                if sp + stack_words * 4 <= pointer <= stack - size:
+                    values[index] = bytes(core.mem_read(pointer, size))
+                elif not (call.stack_input_allows_ram and RAM <= pointer <= RAM + PAGE - size):
+                    raise ValueError("callee input lies outside the allowed fixture buffers")
             output_buffer = call.stack_output or call.ram_output
             if output_buffer is not None:
                 index, size = output_buffer

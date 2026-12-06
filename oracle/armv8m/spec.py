@@ -47,6 +47,7 @@ class Call:
     stack_output: tuple[int, int] | None = None
     ram_output: tuple[int, int] | None = None
     stack_input: tuple[int, int] | None = None
+    stack_input_allows_ram: bool = False
     preserves: tuple[int, ...] = ()
     local: bool = False
     result_words: int = 1
@@ -58,6 +59,7 @@ class Global:
     symbol: str
     address: int
     local_section: str | None = None
+    section_anchor: bool = False
 
 
 @dataclass(frozen=True)

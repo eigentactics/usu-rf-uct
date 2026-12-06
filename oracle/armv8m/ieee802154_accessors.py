@@ -94,6 +94,18 @@ def extract_initial_options_case(status, fill):
     return Fixture(bytes(ram), (HANDLE, CONFIG), fill, call_results=((INITIAL_RADIO_OPTIONS, status),))
 
 
+def set_addresses_cases():
+    defaults = (0xffff,) * 6 + (0,) * 24
+    supplied = (0x1324, 0x1325, 0x1326, 0x3750, 0x3751, 0x3752, *range(0x90, 0xa8))
+    outcomes = ((0, 0, 0), (33, 0, 0), (0, 2, 0), (0, 0, 14), ((0, 0, 5), 0, 0))
+    for config, statuses, fill in itertools.product((0, CONFIG), outcomes, FILLS):
+        ram = bytearray([fill] * PAGE)
+        struct.pack_into("<6H24B", ram, 0x700, *defaults)
+        struct.pack_into("<6H24B", ram, CONFIG - RAM, *supplied)
+        yield Fixture(bytes(ram), (HANDLE, config), fill,
+                      call_results=tuple(zip((PAN, SHORT, LONG), statuses)))
+
+
 def initial_radio_case(diversity, fallback, arguments, fill):
     ram = bytearray([fill] * PAGE)
     struct.pack_into("<II", ram, 0x300, PHY if fallback is not None else 0, PHY + 0x100 if diversity is not None else 0)
@@ -198,6 +210,12 @@ IEEE_ACCESSORS = (
              partial(sweep, response, (READ_PHY_OPTIONS,), ((HANDLE,),), (0, 1, 0x80ff)),
              calls=(Call(READ_PHY_OPTIONS, ("handle",)), Call(SET_PHY_OPTIONS, ("handle", "options"))),
              result_words=0),
+    Accessor(INIT_FILTER, API, "ieee802154-configure-addresses.c", ("handle", "addresses"),
+             (0x22, 0x26, 0x38, 0x48, 0x54, 0x6c), set_addresses_cases,
+             calls=(Call(PAN, ("handle", "address", "index")), Call(SHORT, ("handle", "address", "index")),
+                    Call(LONG, ("handle", "address", "index"), stack_input=(1, 8), stack_input_allows_ram=True)),
+             globals=(Global("rail_ieee802154_default_addresses", RAM + 0x700, ".rodata", section_anchor=True),),
+             local=True, instruction_budget=160),
     Accessor(CLEAR_ADDRESSES, HAL, "ieee802154-clear-addresses.c", ("handle",), (0xe, 0x1c),
              clear_addresses_cases, calls=tuple(Call(symbol, ("handle", "address", "index")) for symbol in (PAN, SHORT, LONG)),
              globals=(Global(DEFAULT_LONG, RAM + 0x500, f".rodata.{DEFAULT_LONG}"),)),

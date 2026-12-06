@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import struct
 import tempfile
+import time
 
 from elftools.elf.relocation import RelocationSection
 from unicorn import UcError, __version__ as unicorn_version
@@ -156,3 +157,9 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
             "cases": len(fixtures), "branch_coverage": f"{covered}/{len(branches)}",
             "empty_body_rejected": True, "mutations": {"tried": tried, "caught": tried - len(survivors),
                                                          "survivors": len(survivors)}}
+
+
+def timed_report(pinned, symbol, survivor_file):
+    started = time.perf_counter()
+    report = verify(pinned, symbol, survivor_file)
+    return {"report": report, "oracle_seconds": round(time.perf_counter() - started, 3)}

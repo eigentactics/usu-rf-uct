@@ -3,13 +3,14 @@
 """Inventory the pinned RAIL archives or stage a verified module archive."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-import time
 
 from .accessors import ACCESSORS, FIRST_CHANNEL, select_accessors
 from .objects import (CONFIG, DRIVER, TARGET, ELFFile, allocated, archives, compile_c,
@@ -75,6 +76,21 @@ def relink_options(parser):
     parser.add_argument("--reference", type=Path, required=True)
 
 
+def grade_accessors(pinned, symbols, survivors_dir, jobs):
+    from .pilot import timed_report
+
+    if survivors_dir is not None:
+        survivors_dir.mkdir(parents=True, exist_ok=True)
+    paths = [None if survivors_dir is None else survivors_dir / f"{symbol}.json" for symbol in symbols]
+    workers = min(jobs, len(symbols))
+    if workers == 1:
+        reports = (timed_report(pinned, symbol, path) for symbol, path in zip(symbols, paths))
+        return dict(zip(symbols, reports))
+    with ProcessPoolExecutor(max_workers=workers) as executor:
+        reports = executor.map(timed_report, repeat(pinned), symbols, paths)
+        return dict(zip(symbols, reports))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk", default=os.environ.get("SIMPLICITY_SDK_PATH"),
@@ -115,9 +131,12 @@ def main():
     grade = subparsers.add_parser("grade-accessors", help="run differential fixtures for a batch of driver accessors")
     grade.add_argument("symbols", nargs="+", choices=tuple(ACCESSORS), metavar="SYMBOL")
     grade.add_argument("--survivors-dir", type=Path, help="write private mutation locations per symbol")
+    grade.add_argument("--jobs", type=int, default=1, help="maximum number of body grades to run concurrently")
     args = parser.parse_args()
     if not args.sdk:
         parser.error("provide --sdk or set SIMPLICITY_SDK_PATH")
+    if args.command == "grade-accessors" and args.jobs < 1:
+        parser.error("--jobs must be positive")
     if hasattr(args, "symbols"):
         try:
             select_accessors(args.symbols)
@@ -170,15 +189,7 @@ def main():
         from .pilot import verify
         print(json.dumps(verify(pinned, args.symbol, args.survivors), indent=2))
     elif args.command == "grade-accessors":
-        from .pilot import verify
-        reports = {}
-        if args.survivors_dir is not None:
-            args.survivors_dir.mkdir(parents=True, exist_ok=True)
-        for symbol in args.symbols:
-            path = None if args.survivors_dir is None else args.survivors_dir / f"{symbol}.json"
-            started = time.perf_counter()
-            report = verify(pinned, symbol, path)
-            reports[symbol] = {"report": report, "oracle_seconds": round(time.perf_counter() - started, 3)}
+        reports = grade_accessors(pinned, args.symbols, args.survivors_dir, args.jobs)
         print(json.dumps(reports, indent=2))
 
 
