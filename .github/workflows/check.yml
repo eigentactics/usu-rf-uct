@@ -64,6 +64,12 @@ jobs:
         run: |
           . "$IDF_DIR/export.sh"
           test -f "$ESP_ROM_ELF_DIR/esp32c3_rev3_rom.elf"
+      - name: Install the pinned C3 Rust toolchain and target
+        working-directory: targets/esp32c3/rust
+        run: |
+          rustup show active-toolchain
+          rustc --version --verbose
+          rustup target list --installed | grep -Fx riscv32imc-unknown-none-elf
       - name: tools/check.sh 2
         run: |
           . "$IDF_DIR/export.sh"
