@@ -53,9 +53,9 @@ def replay_images(retail, staged, output, firmware_dir, recipe):
         yield label, image, archive
 
 
-def verify_image(retail, staged, output, firmware_dir, recipe, reference):
+def verify_image(retail, staged, output, firmware_dir, recipe, reference, *, audit=audit_map):
     for label, image, archive in replay_images(retail, staged, output, firmware_dir, recipe):
-        audit_map(image.with_suffix(".map"), archive)
+        audit(image.with_suffix(".map"), archive)
         binary = image.with_suffix(".bin")
         if binary.read_bytes() != reference.read_bytes():
             raise ValueError(f"{label} image disagrees with the supplied reference")

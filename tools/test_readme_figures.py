@@ -128,7 +128,7 @@ class EFR32MG21Figures(unittest.TestCase):
         self.assertIn(f"{coverage['candidate']} `candidate`", row)
         self.assertIn(f"{strengths['fixture-held']} `fixture-held`", row)
         self.assertIn(f"{coverage['whole']} `whole`", row)
-        self.assertIn(f"{len(ledger['data_entries'])} PA data sections", row)
+        self.assertIn(f"{len(ledger['data_entries'])} data sections", row)
 
 
 if __name__ == "__main__":

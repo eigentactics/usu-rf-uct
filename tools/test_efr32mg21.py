@@ -124,5 +124,33 @@ class SimplicityParity(unittest.TestCase):
             for edge in node["relocations"]:
                 self.assertIn(edge["target"], nodes)
 
+    def test_staged_coherent_descriptor_matches_member(self):
+        from oracle.armv8m.coherent_descriptor import MEMBER
+        from oracle.armv8m.objects import CONFIG, archives, data_signature, read_member
+
+        retail = archives(os.environ["SIMPLICITY_SDK_PATH"])[CONFIG]
+        with tempfile.TemporaryDirectory() as temp:
+            self.assertIn("24 matching descriptor bytes, 2 matching relocations",
+                          self.command("stage-channel-config", temp))
+            expected = data_signature(read_member(retail, MEMBER))
+            actual = data_signature(read_member(Path(temp) / CONFIG, MEMBER))
+            self.assertEqual(list(actual[0]), list(expected[0]))
+            self.assertEqual(actual, expected)
+
+    def test_coherent_descriptor_rejects_wrong_pointer_target(self):
+        from oracle.armv8m.coherent_descriptor import SOURCE, stage
+        from oracle.armv8m.objects import CONFIG, archives
+
+        sdk = os.environ["SIMPLICITY_SDK_PATH"]
+        pinned = archives(sdk)
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            source = output / SOURCE.name
+            source.write_text(SOURCE.read_text().replace("ieee802154_2p4_coherent_channels",
+                                                         "ieee802154_2p4_antdiv_channels"))
+            with self.assertRaisesRegex(ValueError, "relocations"):
+                stage(pinned, sdk, output, source=source)
+            self.assertFalse((output / CONFIG).exists())
+
 
 _needs.apply(globals())

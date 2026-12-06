@@ -92,6 +92,19 @@
       "size": 68,
       "coverage": "pending",
       "evidence": "Object section, ABI symbols and relocations match. Separate full-image relink matches the original firmware byte for byte."
+    },
+    "ieee802154_2p4_coherent_channelConfig": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_config.o",
+      "section": ".rodata.ieee802154_2p4_coherent_channelConfig",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-coherent-channel-config.c",
+      "source_sha256": "703c161d19b89c261e27207ee2560f48fa00ebb9256665e121bd1cbf1ca0f621",
+      "source_closure_sha256": "dc24dce0b13880412bea523768d8ab00060ee5fa064f05d7091ac50dccaddfbd",
+      "size": 24,
+      "coverage": "pending",
+      "evidence": "Compiled SDK descriptor owns the original section in the partial link. Both pointer relocations and the full member allocation, ABI exports and section order match. The example firmware relink is byte-identical."
     }
   }
 }
