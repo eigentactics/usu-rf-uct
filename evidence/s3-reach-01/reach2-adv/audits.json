@@ -1,0 +1,23 @@
+{
+ "ours_radio": {
+  "audit": "clean",
+  "coverage_build": true,
+  "includes_non_strong_code": false,
+  "libcoexist": {
+   "bound_to_rom": 14,
+   "linked_from_c": 39,
+   "ours_defined": 97,
+   "retail_code_sections": 0
+  },
+  "libphy": {
+   "bound_to_rom_by_stock_script": 22,
+   "in_app": 212,
+   "libphy_functions": 289,
+   "linked_from_c": 109,
+   "linked_from_retail": 75,
+   "ours_not_referenced_by_app": 59,
+   "superseded_by_esp_phy_strong_definition": 6
+  },
+  "sha256": "975c4fa435c37ad18977465f61aeb6b89b64ceac5b9c7d4754a53855715b50d8"
+ }
+}
