@@ -12,7 +12,7 @@ Run it where the case pools are present (the fixture digest and the case-set has
 after `ledger.py record` has made the entry: strength and branch coverage are the ledger's.
 
   oracle.fixture.digest            validations.fixture_digest(spec, cases): the fixture as graded
-  oracle.fixture.case_set_sha256   SHA-256 of json.dumps(cases, sort_keys=True), bytes written as hex.
+  oracle.fixture.case_set_sha256   SHA-256 of the compact JSON of canonical(cases) (below).
                                    (Receipts recorded before this tool used an unrecorded encoding; the
                                    value is an identity of the case set, compared only with itself.)
   oracle.oracle_files_sha256       SHA-256 of the lines "PATH SHA256\\n" of the receipt's oracle_files, sorted
@@ -41,14 +41,22 @@ SCHEMA = "usu-grade-receipt/1"
 OUT = layout.REPO / "ledger" / "receipts" / "esp32s3"
 
 
-def _hex(value):
+def canonical(value):
+    """A JSON-ready form of a case: bytes as hex, tuples as lists, each dict as a list of [repr(key), value]
+    pairs sorted by repr(key) (case dicts mix integer and string keys)."""
     if isinstance(value, (bytes, bytearray)):
         return value.hex()
+    if isinstance(value, dict):
+        return sorted([repr(key), canonical(item)] for key, item in value.items())
+    if isinstance(value, (list, tuple)):
+        return [canonical(item) for item in value]
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
     raise TypeError(f"case value of type {type(value).__name__}")
 
 
 def case_set_sha256(cases):
-    return hashlib.sha256(json.dumps(cases, sort_keys=True, default=_hex).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(canonical(cases), separators=(",", ":")).encode()).hexdigest()
 
 
 def oracle_files_sha256(files):
