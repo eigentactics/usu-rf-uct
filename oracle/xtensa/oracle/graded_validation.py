@@ -6,7 +6,8 @@
 Where no C3 source and no coordinator smoke source can validate a fixture, the graded source itself
 can, provided the fixture also rejects mechanical wrong-C mutants of it:
   base     the exact hash-bound graded source: the ledger entry's `source` whose bytes still hash to its
-           `source_sha256` (or, for a body not yet recorded, --source FILE).  It must be accepted.
+           `source_sha256`, or --source FILE (a body not yet recorded, or a new source replacing a revoked one; the
+           record names that file and its hash).  It must be accepted.
   mutants  every single edit the operators below make inside the target function's body (comments, string
            literals and preprocessor lines left alone), each graded as a candidate.  Every one must be
            rejected: behavior_failure, or a compile or link failure.
@@ -190,13 +191,14 @@ def validate(name, source=None, engine_names=None):
     """Grade the base and its mutants.  {"function", "source", "source_sha256", "base", "mutants": {mutated_sha256: {label, outcome}},
     "holes": [labels accepted], "passed": bool, "receipt": the base receipt (accepted) or None}."""
     entry = ledger.load()["entries"].get(name)
+    explicit = source is not None
     if source is None:
         if not entry:
             raise ValueError(f"{name}: no ledger entry; name the graded source with --source")
         source = layout.REPO / ledger.source_path(entry)
     source = Path(source).resolve()
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if entry and entry["source_sha256"] != digest:
+    if entry and not explicit and entry["source_sha256"] != digest:
         raise ValueError(f"{name}: {source} no longer has the graded bytes (ledger source_sha256 {entry['source_sha256'][:12]})")
     code, base = verify.run(name, source, engine_names)
     shown = str(source.relative_to(layout.REPO)) if layout.REPO in source.parents else str(source)
