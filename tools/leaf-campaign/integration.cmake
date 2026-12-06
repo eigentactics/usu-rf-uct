@@ -276,6 +276,10 @@ set(C3_RUST_FUNCTIONS
     ieee80211_ccmp_decrypt
     offchan_roc_req
     scan_prefer_chan
+    ieee80211_parse_rsn
+    ieee80211_parse_beacon
+    scan_profile_check
+    scan_parse_beacon
 )
 
 function(c3_rust_object symbol output)

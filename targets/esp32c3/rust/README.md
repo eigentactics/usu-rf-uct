@@ -5,8 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # ESP32-C3 Rust radio pilot
 
-This `no_std` crate contains ABI-compatible Rust ports of 266 functions from the reconstructed
-ESP32-C3 Wi-Fi stack: the original ten-function pilot and 256 selected supplicant and net80211
+This `no_std` crate contains ABI-compatible Rust ports of 270 functions from the reconstructed
+ESP32-C3 Wi-Fi stack: the original ten-function pilot and 260 selected supplicant and net80211
 bodies. Each function is compiled into its own RV32IMC relocatable object because an oracle fixture
 may define the other functions as callbacks. The public Rust ledger keeps a port at `candidate`
 until the Rust body is linked into firmware and reached by a real caller on a board.
@@ -45,10 +45,10 @@ retail-section-removal and caller checks as registry bodies.
 Selecting `ftm_burst_dur_to_usec` requires an FTM-enabled firmware configuration; the cumulative
 workload check supplies that with `C3_FTM=ON` and rejects the selection otherwise.
 
-The latest cumulative archive-out integration audits 217 of the 266 Rust ports together, including
+The latest cumulative archive-out integration audits 221 of the 270 Rust ports together, including
 an FTM-enabled build for `ftm_burst_dur_to_usec`. The leaf audit proves each included Rust object
 owns the final symbol, its original retail section is absent, and a linked non-probe path reaches
 it. Forty-nine dependency or API helpers are deliberately omitted because this image has no such
-linked path. Passing paired board runs have reached 155 ports from attributable callers; their
-Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 111 ports remain
+linked path. Passing paired board runs have reached 158 ports from attributable callers; their
+Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 112 ports remain
 candidates until a board workload actually reaches each one.

@@ -281,6 +281,10 @@ FUNCTIONS = (
     "ieee80211_ccmp_decrypt",
     "offchan_roc_req",
     "scan_prefer_chan",
+    "ieee80211_parse_rsn",
+    "ieee80211_parse_beacon",
+    "scan_profile_check",
+    "scan_parse_beacon",
 )
 
 
