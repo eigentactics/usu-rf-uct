@@ -48,6 +48,14 @@ class HostActionsTest(unittest.TestCase):
         self.assertEqual(host.failures, ["traffic: exit 2"])
         self.assertIn("FAILED traffic: exit 2", self.log.read_text())
 
+    def test_bcast_sends_to_broadcast_and_fails_loudly(self):
+        host, run = self.run_line(f"CANDHOST bcast peer={PEER} seconds=2")
+        argv = run.call_args[0][0]
+        self.assertIn("ff:ff:ff:ff:ff:ff", argv)
+        self.assertEqual(argv[argv.index("--rate") + 1], "10")
+        self.assertEqual(host.failures, [])
+        self.assertEqual(self.run_line(f"CANDHOST bcast peer={PEER}", returncode=1)[0].failures, ["bcast: exit 1"])
+
     def test_successful_helper_is_not(self):
         host, _ = self.run_line(f"CANDHOST traffic peer={PEER} seconds=3")
         self.assertEqual(host.failures, [])

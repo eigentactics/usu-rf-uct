@@ -407,6 +407,7 @@ class HostActions:
     Every action stays on the rig's own AP and is addressed to the board (or, for bcast-deauth,
     to the rig BSS's own broadcast group, whose only member is the board):
       traffic       AP-to-board Ethernet frames for the A-MPDU step (rig_traffic.py, sudo)
+      bcast         AP-to-broadcast frames, 10/s (the C3 reach modem-sleep broadcast probe)
       delba         tear down the AP's TX block-ack session to the board (mac80211 debugfs)
       sa-query      hostapd SA Query request (PMF profiles)
       bss-tm        hostapd BSS Transition Management request (an action frame the board receives)
@@ -444,7 +445,17 @@ class HostActions:
             return
         helper = [sys.executable, "-I", str(Path(__file__).with_name("rig_traffic.py"))]
         try:
-            if action == "traffic":
+            if action == "bcast":
+                # AP-to-broadcast frames (the C3 reach modem-sleep broadcast probe): the AP holds them
+                # for the DTIM beacon while the board sleeps, as it would an ARP request.
+                seconds = str(min(float(options.get("seconds", 2)), 5))
+                result = subprocess.run(["sudo", "-n", *helper, "send", self.interface, "ff:ff:ff:ff:ff:ff", seconds,
+                                         "--rate", "10", "--size", "60"],
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=30)
+                self._note(f"bcast: exit {result.returncode} {result.stdout.strip()}")
+                if result.returncode:
+                    self._fail(f"bcast: exit {result.returncode}")
+            elif action == "traffic":
                 seconds = str(min(float(options.get("seconds", 4)), 10))
                 result = subprocess.run(["sudo", "-n", *helper, "send", self.interface, peer, seconds],
                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=30)
