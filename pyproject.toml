@@ -10,6 +10,7 @@ version = "0.0.0"
 description = "Oracles, build and audit tooling for the usu-rf-uct radio-stack reimplementations"
 requires-python = ">=3.10,<3.15"
 dependencies = [
+    "esptool==5.6.0",
     "pyelftools==0.33",
     "pyserial==3.5",
     "unicorn==2.1.4",

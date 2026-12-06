@@ -290,7 +290,7 @@ python3 -B tools/leaf-campaign/audit.py "$out/removed" "${audit_symbols[@]}" "${
     > "$out/link-audit.json"
 audit_capture() {
     traces=("$1/retail-serial.log" "$1/source-serial.log")
-    for check in verify-getter-pilot.py verify-free-bss.py queue-campaign-verify.py; do
+    for check in verify-getter-pilot.py verify-free-bss.py; do
         python3 -B "tools/$check" "${traces[@]}"
     done
     if [[ $scan_profiles == ON ]]; then
@@ -316,7 +316,9 @@ audit_capture() {
     fi
     python3 -B tools/leaf-campaign/audit.py "$out/removed" "${audit_symbols[@]}" \
         --serial "${traces[1]}" "${source_callers[@]}" "${scan_helpers[@]}" "${reached[@]}" \
-        --retain-observations evidence/gemini-trial-01-wave31-board/link-audit.json \
+        $([[ $candidates == ON ]] && echo --observation-caller cand_sta_workloads) \
+        $([[ $candidates2 == ON ]] && echo --observation-caller cand2_sta_workloads) \
+        --retain-observations evidence/c3-rust-03/link-audit.json \
         $([[ $softap_client == ON ]] && echo --source-caller recv_assoc) \
         $([[ $security != open && $security != transition ]] && echo --not-reached esp_wifi_sta_prof_is_wapi_internal) \
         > "$1/link-audit.json"

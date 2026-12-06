@@ -1,5 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["esptool==5.6.0", "pyserial==3.5"]
+# ///
 """Capture paired ESP32-C3 or ESP32-S3 diagnostics with one isolated NetworkManager test AP."""
 
 import argparse
@@ -18,6 +22,11 @@ import subprocess
 import sys
 import threading
 import time
+
+from pinned_python import reexec_uv_script
+
+if __name__ == "__main__":
+    reexec_uv_script(__file__)
 
 import serial
 
