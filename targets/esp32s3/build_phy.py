@@ -5,7 +5,7 @@
 
 Sources, one per libphy.a body, compiled exactly as the S3 oracle graded them (oracle/layout.CFLAGS, the same
 source text and #define renames, the source directory's header folders beside it):
-  - the source of the body's strong entry in oracle/s3-replacements.json (preferred);
+  - the source of the body's strong entry in ledger/esp32s3.json (preferred);
   - else, with --trial, the C3 source of a c3trial.py row with outcome "accepted", unchanged except the
     renames that row lists: phy-map pairs (C3 name -> S3 name, targets/esp32s3/phy-map/) and static aliases.
 Anything not strong and not accepted stays retail.
@@ -41,10 +41,13 @@ from pathlib import Path
 PORT = Path(__file__).resolve().parent
 REPO = PORT.parent.parent
 sys.path.insert(0, str(PORT))
+sys.path.insert(0, str(PORT.parent.parent / "oracle" / "xtensa"))      # the oracle package (oracle/xtensa/oracle)
 from oracle import catalog, layout  # noqa: E402
 import linkcmd  # noqa: E402
 
 PFX = "xtensa-esp32s3-elf-"
+# build_radio.py --coverage sets ["-finstrument-functions"]: a coverage image, never a replacement image
+EXTRA_CFLAGS = []
 GCC, OBJCOPY, NM, AR, OBJDUMP = (PFX + t for t in ("gcc", "objcopy", "nm", "ar", "objdump"))
 ARCHIVE = "libphy.a"
 RETAIL = Path(os.environ.get("IDF_PATH", Path.home() / "esp/esp-idf")) / "components/esp_phy/lib/esp32s3/libphy.a"
@@ -62,10 +65,16 @@ ALL_ACCEPTED = ("strong", "survivors-pending", "provisional", "partial", "single
 # the ledger holds comes from an accepted (or, held, accepted_held) grade of its source; revoked ones are excluded
 
 
+
+def c3_path(source):
+    """A c3trial row names the C3 source as the development tree did (baseline/...); here it is targets/esp32c3/baseline/."""
+    return "targets/esp32c3/" + source if source.startswith("baseline/") else source
+
+
 def sources(trial=None, strengths=STRONG):
     """[(function, path, {old: new}, origin)] with origin "s3" (a ledger entry of one of `strengths`; by default strong
     only) or "c3" (accepted C3 source)."""
-    ledger = json.loads((PORT / "oracle/s3-replacements.json").read_text())["entries"]
+    ledger = json.loads((PORT.parent.parent / "ledger/esp32s3.json").read_text())["entries"]
     out = {}
     for name, entry in sorted(ledger.items()):
         if entry["archive"] == ARCHIVE and entry.get("evidence_strength") in strengths and "revoked" not in entry:
@@ -77,7 +86,7 @@ def sources(trial=None, strengths=STRONG):
         for item in row.get("substitutions") or []:
             old, rest = item.split(" -> ", 1)
             renames[old] = rest.split(" (", 1)[0]
-        out[row["function"]] = (row["function"], REPO / row["c3_source"], renames, "c3")
+        out[row["function"]] = (row["function"], REPO / c3_path(row["c3_source"]), renames, "c3")
     return list(out.values())
 
 
@@ -99,7 +108,7 @@ def compile_all(rows, out):
                 if item.is_dir():
                     shutil.copytree(item, work / item.name)
             src = work / "candidate.c"
-        done = subprocess.run([GCC, *layout.CFLAGS, "-c", str(src), "-o", str(obj)], capture_output=True, text=True)
+        done = subprocess.run([GCC, *layout.CFLAGS, *EXTRA_CFLAGS, "-c", str(src), "-o", str(obj)], capture_output=True, text=True)
         if done.returncode:
             failed[name] = done.stderr.strip().splitlines()[-1][-200:] if done.stderr.strip() else "gcc failed"
         else:
