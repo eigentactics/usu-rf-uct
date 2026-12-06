@@ -774,6 +774,32 @@
     }
    ]
   },
+  "bt_track_pll_cap": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "0/0",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/w8b/bt_track_pll_cap.json",
+   "evidence_strength": "strong",
+   "member": "phy_track.o",
+   "mutation_survivors": [],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 1/1 caught; 0 survivor(s) classified (none), review none.",
+   "offset": 4,
+   "provisional_questions": [],
+   "section": ".text.bt_track_pll_cap",
+   "source": "oracle/xtensa/oracle/candidates/phy/bt_track_pll_cap.c",
+   "source_closure_sha256": "ac2cebf1a1147e7be7c88f70166553309f4e45ece1eabff1b0c65d2afcb4b1b7",
+   "source_kind": "claude-writer",
+   "source_sha256": "650d525081d3a7ab35817b36db44fa535dadfe533c0a9ca7bfd55d02e48c2517",
+   "strength_blockers": [],
+   "survivor_approval": "none"
+  },
   "bt_tx_gain_init": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
@@ -8552,6 +8578,32 @@
    "source_closure_sha256": "a84171f5b6a1b375f41f814818250378ea6d50b2bf6c26889f45d403c5b66e06",
    "source_kind": "coordinator-smoke",
    "source_sha256": "24a3f02b5e6c8cd90799ffd128b620af165382f0a351e2b7b29280877f585438",
+   "strength_blockers": [],
+   "survivor_approval": "none"
+  },
+  "phy_get_tsens_value": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "0/0",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/w8b/phy_get_tsens_value.json",
+   "evidence_strength": "strong",
+   "member": "phy_tsens.o",
+   "mutation_survivors": [],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 2/2 caught; 0 survivor(s) classified (none), review none.",
+   "offset": 4,
+   "provisional_questions": [],
+   "section": ".text.phy_get_tsens_value",
+   "source": "oracle/xtensa/oracle/candidates/phy/phy_get_tsens_value.c",
+   "source_closure_sha256": "49b66ce9583c7795d4623a8061b218575691cd6250b8cd66a05c465e9f268dcb",
+   "source_kind": "claude-writer",
+   "source_sha256": "6365098678cfa1ea9ef1dc626b3651fd2d3d27c5f5411b96333a0e3c0ae8ea21",
    "strength_blockers": [],
    "survivor_approval": "none"
   },
@@ -22344,6 +22396,32 @@
    "source_closure_sha256": "9861f43efb75afbc11eb9fd4e6821b3e45b96026046f19e23ec2c265cbdfd37f",
    "source_kind": "coordinator-smoke",
    "source_sha256": "6c516080a14aea81812c3a456f6584fc4baebff60a7389655a167398ba31aee1",
+   "strength_blockers": [],
+   "survivor_approval": "none"
+  },
+  "ram_tsens_temp_read": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "0/0",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/w8b/ram_tsens_temp_read.json",
+   "evidence_strength": "strong",
+   "member": "phy_tsens.o",
+   "mutation_survivors": [],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 39/39 caught; 0 survivor(s) classified (none), review none.",
+   "offset": 8,
+   "provisional_questions": [],
+   "section": ".text.ram_tsens_temp_read",
+   "source": "oracle/xtensa/oracle/candidates/phy/ram_tsens_temp_read.c",
+   "source_closure_sha256": "5d5b0168ccb7ad6f7423a350453045bd9a34d92f234783e87aa3142afb78cda7",
+   "source_kind": "claude-writer",
+   "source_sha256": "81090b891dd5ce128a201a636c44d6c280235c96f6108b4bbcc086728a140af9",
    "strength_blockers": [],
    "survivor_approval": "none"
   },
@@ -38833,6 +38911,47 @@
      "was": "phy_tsens_attribute+0x1c: 0x14"
     }
    ]
+  },
+  "tsens_dac_to_index": {
+   "archive": "libphy.a",
+   "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+   "branch_coverage": "8/8",
+   "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
+   "coverage": "candidate",
+   "dual_engine": "agree",
+   "engines": [
+    "xtemu",
+    "unicorn"
+   ],
+   "evidence": "local/s3-lane/w8b/tsens_dac_to_index.json",
+   "evidence_strength": "survivors-pending",
+   "member": "phy_tsens.o",
+   "mutation_survivors": [
+    {
+     "approval": "pending",
+     "class": "outside-domain",
+     "offset": "0x3",
+     "replacement": "208064"
+    },
+    {
+     "approval": "pending",
+     "class": "outside-domain",
+     "offset": "0x3",
+     "replacement": "208084"
+    }
+   ],
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 44/46 caught; 2 survivor(s) classified (2 outside-domain), review pending.",
+   "offset": 0,
+   "provisional_questions": [],
+   "section": ".text.tsens_dac_to_index",
+   "source": "oracle/xtensa/oracle/candidates/phy/tsens_dac_to_index.c",
+   "source_closure_sha256": "054bb3b81711ed643ceef4dc5d24148ff502256b02ef12558176ef7604e6d053",
+   "source_kind": "claude-writer",
+   "source_sha256": "ce57eec09097d6cda8211ec40685cb01f4d65d65eea66548b9f3a96f96840d3b",
+   "strength_blockers": [
+    "survivor-review-pending"
+   ],
+   "survivor_approval": "pending"
   },
   "tsens_read_init_new": {
    "archive": "libphy.a",
