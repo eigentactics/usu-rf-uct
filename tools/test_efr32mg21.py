@@ -184,6 +184,27 @@ class SimplicityParity(unittest.TestCase):
         self.assertEqual((altered.result, altered.accesses), (original.result, original.accesses))
         self.assertEqual(altered.calls, ((1, ASSERT_HELPER, (0, 77, 3168)),))
 
+    def test_timer_counter_returns_the_second_read_and_extends_the_rollover(self):
+        from oracle.armv8m.accessors import ACCESSORS, FILLS
+        from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
+        from oracle.armv8m.objects import DRIVER, archives, read_member
+        from oracle.armv8m.pilot import bind, code_for
+        from oracle.armv8m.timer_accessors import COUNTER, counter_case
+
+        pinned = archives(os.environ["SIMPLICITY_SDK_PATH"])
+        spec = ACCESSORS[COUNTER]
+        body, relocations = code_for(read_member(pinned[DRIVER], spec.member), COUNTER)
+        targets = {data.symbol: data.address for data in spec.globals}
+        targets.update({call.symbol: CODE + STUB_OFFSET + index * 2 for index, call in enumerate(spec.calls)})
+        retail = bind(body, relocations, CODE, targets)
+        for fill in FILLS:
+            with self.subTest(fill=fill):
+                observed, _ = execute(retail, *counter_case(2, 4, fill), calls=spec.calls, result_words=2)
+                self.assertEqual(observed.result, 0x300000014)
+                counter_reads = [value for write, address, width, value in observed.accesses
+                                 if not write and address == 0xb801c020 and width == 4]
+                self.assertEqual(counter_reads, [0xfffffff0, 0x14])
+
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))
         nodes = report["nodes"]

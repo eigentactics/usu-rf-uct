@@ -91,8 +91,8 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
         compile_c(TARGET / "src" / spec.source, candidate_path)
         with candidate_path.open("rb") as stream:
             candidate, candidate_relocations = code_for(ELFFile(stream), symbol)
-    options = {"observe_result": spec.returns, "calls": spec.calls, "instruction_budget": spec.instruction_budget,
-               "relocated_data": bool(spec.globals)}
+    options = {"result_words": spec.result_words, "calls": spec.calls, "instruction_budget": spec.instruction_budget,
+               "relocated_data": bool(spec.globals), "private_frame": spec.private_frame}
     targets = {global_.symbol: global_.address for global_ in spec.globals}
     targets.update({call.symbol: CODE + STUB_OFFSET + index * 2 for index, call in enumerate(spec.calls)})
     retail = bind(retail, retail_relocations, CODE, targets)
@@ -103,7 +103,7 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     branches = {site: set() for site in successors}
     for fixture in spec.fixtures():
         if len(fixture[1]) < len(spec.arguments):
-            raise ValueError(f"{symbol} fixture omits ABI register arguments")
+            raise ValueError(f"{symbol} fixture omits ABI arguments")
         expected, trace = execute(retail, *fixture, **options)
         actual, _ = execute(candidate, *fixture, **options)
         if actual != expected:

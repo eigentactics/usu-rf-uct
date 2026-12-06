@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_d5b550977201abcbb2803777a2b507a5",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_protimer.o",
+    "section": ".text.sli_rail_d5b550977201abcbb2803777a2b507a5",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/reset-timer-wakeup.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "4a3be64736b20efbc723d6bc6266b947877c1b7d08bafb9cc68f0cd4b4ded6e6",
+    "closure_sha256": "8dbce8f695355c09fcbe8af584658d54a8aa8d45f735fbb6851c3e0ee5d43396"
+  },
+  "oracle": {
+    "family": "reset-timer-wakeup",
+    "oracle_files_sha256": "0d79fedccc57e322204e118fe9add7660ec10fe453abd6563b74891683371561"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 12,
+    "held": true,
+    "unclassified_survivors": 63
+  },
+  "mutation_sweep": {
+    "tried": 1312,
+    "caught": 1249,
+    "survivors": 63,
+    "unreviewed_survivors": 63
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "6/6",
+  "coverage": "whole",
+  "date": "2026-12-05"
+}

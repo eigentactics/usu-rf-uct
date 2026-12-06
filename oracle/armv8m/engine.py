@@ -13,7 +13,7 @@ from unicorn.arm_const import (UC_ARM_REG_APSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC
                                UC_ARM_REG_R3, UC_ARM_REG_R4,
                                UC_ARM_REG_R11, UC_ARM_REG_R12)
 
-from .accessors import PAGE, RAM
+from .spec import PAGE, RAM
 
 ARM_M33_MODEL = 11  # Arm M33 CPU model ID in Unicorn 2.1.4.
 CODE = 0x10000
@@ -34,9 +34,11 @@ class Observation:
     calls: tuple
 
 
-def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), call_outputs=(), *,
-            calls=(), observe_result=True, instruction_budget=64, relocated_data=False):
-    if len(code) >= RETURN - CODE or len(ram) != PAGE or len(arguments) > len(ARGUMENT_REGISTERS):
+def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), call_outputs=(),
+            entry_flags=None, saved_registers=(), *, calls=(), result_words=1, instruction_budget=64,
+            relocated_data=False, private_frame=False):
+    stack_arguments = arguments[len(ARGUMENT_REGISTERS):]
+    if len(code) >= RETURN - CODE or len(ram) != PAGE or len(stack_arguments) > 4:
         raise ValueError("leaf fixture exceeds the engine's mapped code, RAM, or argument limits")
     stubs = {STUB_OFFSET + index * 2: call for index, call in enumerate(calls)}
     if stubs and (min(stubs) < len(code) or max(stubs) >= RETURN - CODE):
@@ -60,6 +62,8 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
             raise ValueError("callback pointer lies outside the aligned fixture RAM")
         uc.mem_write(address, indirect_targets[name].to_bytes(4, "little"))
     mmio_registers = {register.address: register for register in mmio}
+    mmio_reads = {register.address: iter(register.reads) for register in mmio if register.reads}
+    pending_mmio = {}
     if len(mmio_registers) != len(mmio):
         raise ValueError("duplicate MMIO fixture address")
     mmio_pages = {register.address & -PAGE for register in mmio}
@@ -68,16 +72,28 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
     for register in mmio:
         if register.width not in (1, 2, 4) or register.address % register.width:
             raise ValueError("unsupported MMIO fixture alignment or width")
-        uc.mem_write(register.address, register.value.to_bytes(register.width, "little"))
+        initial = next(mmio_reads[register.address]) if register.reads else register.value
+        uc.mem_write(register.address, initial.to_bytes(register.width, "little"))
     stack = RAM + PAGE - 16
-    if stubs:
-        uc.mem_write(CODE + STUB_OFFSET, bytes.fromhex("7047") * len(stubs))  # bx lr
+    uses_private_frame = bool(stubs or stack_arguments or private_frame)
+    if uses_private_frame:
+        if stubs:
+            uc.mem_write(CODE + STUB_OFFSET, bytes.fromhex("7047") * len(stubs))  # bx lr
         uc.mem_map(STACK, PAGE, UC_PROT_READ | UC_PROT_WRITE)
         uc.mem_write(STACK, bytes([fill]) * PAGE)
         stack = STACK + PAGE - 16
         uc.reg_write(UC_ARM_REG_APSR, (fill & 0xf) << 28)
+    if entry_flags is not None:
+        uc.reg_write(UC_ARM_REG_APSR, entry_flags)
+    for index, value in enumerate(stack_arguments):
+        uc.mem_write(stack + index * 4, value.to_bytes(4, "little"))
+    stack_limit = stack + len(stack_arguments) * 4
     for register in (*SAVED[:-1], *ARGUMENT_REGISTERS, UC_ARM_REG_R12):
         uc.reg_write(register, fill * 0x01010101 ^ register)
+    for index, value in saved_registers:
+        if not 4 <= index <= 11:
+            raise ValueError("fixture can override only R4–R11 here")
+        uc.reg_write(SAVED[index - 4], value)
     uc.reg_write(UC_ARM_REG_SP, stack)
     for register, value in zip(ARGUMENT_REGISTERS, arguments):
         uc.reg_write(register, value)
@@ -90,11 +106,16 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
             register = mmio_registers.get(address)
             if register is None or size != register.width or not (register.writable if write else register.readable):
                 raise ValueError(f"unexpected MMIO access at {address:#x} (width {size})")
-        if (mmio or stubs or relocated_data) and not write and CODE <= address and address + size <= CODE + len(code):
+            if not write and address in mmio_reads:
+                schedule = mmio_reads[address]
+                if schedule is None:
+                    raise ValueError(f"unexpected additional read at {address:#x}")
+                pending_mmio[address] = next(schedule, None)
+        if (mmio or stubs or relocated_data or private_frame) and not write and CODE <= address and address + size <= CODE + len(code):
             # Internal literal and jump-table reads can differ between the two bodies.
             return
-        if stubs and address < STACK + PAGE and STACK < address + size:
-            if not (stack - STACK_FRAME <= address and address + size <= stack):
+        if uses_private_frame and address < STACK + PAGE and STACK < address + size:
+            if not (stack - STACK_FRAME <= address and address + size <= stack_limit):
                 raise ValueError("access outside the fixture's private stack frame")
             return
         if not write:
@@ -102,6 +123,14 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         accesses.append((write, address, size, value & ((1 << (size * 8)) - 1)))
 
     def instruction(core, address, size, _user):
+        # Update the device state only after the preceding CPU read has completed.
+        for register_address, value in pending_mmio.items():
+            if value is None:
+                mmio_reads[register_address] = None
+            else:
+                width = mmio_registers[register_address].width
+                core.mem_write(register_address, value.to_bytes(width, "little"))
+        pending_mmio.clear()
         offset = address - CODE
         visited.append(offset)
         if offset in stubs:
@@ -112,7 +141,7 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
             values = [core.reg_read(reg) for reg in ARGUMENT_REGISTERS[:len(call.arguments)]]
             stack_words = max(0, len(call.arguments) - len(ARGUMENT_REGISTERS))
             if stack_words:
-                if sp + stack_words * 4 > stack:
+                if sp + stack_words * 4 > stack_limit:
                     raise ValueError("callee arguments lie outside the private stack")
                 values.extend(int.from_bytes(core.mem_read(sp + index * 4, 4), "little")
                               for index in range(stack_words))
@@ -139,8 +168,10 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                         raise ValueError(f"unexpected additional call to {call.symbol}")
                     result = result[index]
                     call_counts[call.symbol] += 1
-                core.reg_write(UC_ARM_REG_R0, result)
-            core.reg_write(UC_ARM_REG_APSR, (~fill & 0xf) << 28)
+                for index, register in enumerate(ARGUMENT_REGISTERS[:call.result_words]):
+                    core.reg_write(register, (result >> (32 * index)) & 0xffffffff)
+            if not call.preserves_flags:
+                core.reg_write(UC_ARM_REG_APSR, (~fill & 0xf) << 28)
         elif stubs and not 0 <= offset < offset + size <= len(code):
             raise ValueError("execution escaped the body and the call stub")
 
@@ -149,6 +180,9 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
     uc.emu_start(CODE | 1, RETURN, count=instruction_budget)
     if uc.reg_read(UC_ARM_REG_PC) != RETURN:
         raise ValueError("leaf did not return within its instruction budget")
-    result = uc.reg_read(UC_ARM_REG_R0) if observe_result else None
+    result = None
+    if result_words:
+        result = sum(uc.reg_read(register) << (32 * index)
+                     for index, register in enumerate(ARGUMENT_REGISTERS[:result_words]))
     return (Observation(result, tuple(uc.reg_read(r) for r in SAVED),
                         tuple(accesses), bytes(uc.mem_read(RAM, PAGE)), tuple(called)), visited)

@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "read-and-clear-rac-flag",
-    "oracle_files_sha256": "be8b5b3e8c03769a87024823c5af8b6e1cdd42f0a7ee16d0dbb7c7d027bec565"
+    "oracle_files_sha256": "0d79fedccc57e322204e118fe9add7660ec10fe453abd6563b74891683371561"
   },
   "engines": {
     "used": [
@@ -31,13 +31,13 @@
   "fixture": {
     "cases": 8,
     "held": true,
-    "unclassified_survivors": 5
+    "unclassified_survivors": 4
   },
   "mutation_sweep": {
     "tried": 192,
-    "caught": 187,
-    "survivors": 5,
-    "unreviewed_survivors": 5
+    "caught": 188,
+    "survivors": 4,
+    "unreviewed_survivors": 4
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
