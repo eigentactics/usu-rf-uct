@@ -39,15 +39,17 @@ def empty_case(fill):
     return Fixture(bytes([fill]) * PAGE, (), fill)
 
 
-def sequencer_field_case(match, field, fill, *, current=0xfedcba98):
+def sequencer_field_case(match, field, fill, *, current=0xfedcba98, mode=4):
     return Fixture(bytes([fill]) * PAGE, (match, field), fill,
-                   (Register(0xb802000c, 0xd43abc92), Register(0xb0001f3c, current, writable=True)))
+                   (Register(0xb802000c, 0xd03abc92 | (mode << 24)), Register(0xb0001f3c, current, writable=True)))
 
 
 def sequencer_field_cases():
     yield from sweep(sequencer_field_case, (0, 3, 4, 15, 0x100c), (0, 1, 0x2ed))
     for fill in FILLS:
         yield sequencer_field_case(4, 0, fill, current=0xfedcba9a)
+    for fill in FILLS:
+        yield sequencer_field_case(12, 0, fill, current=0xfedcba65, mode=12)
 
 
 def decode_case(encoded, fill):
