@@ -18,8 +18,10 @@ Operators (the wrong-C operators of smoke validation, made mechanical):
   compare      == <-> !=,  < <-> <=,  > <-> >=
   arith        binary + <-> -,  binary & <-> |,  ^ -> |
   delete       an expression statement that calls or assigns (not a declaration) -> `;`
-The record in fixture-validations.json is bound to the fixture digest like any other, and says how many
-mutants were tried and rejected.
+A mutant whose object compiles to exactly the base's (objdump -dr -s equal: same code, data and relocations; for
+example a slot offset +1 that the source divides by 4) is not a mutant of the machine code: it is listed as
+identical_object, neither graded nor counted.  The record in fixture-validations.json is bound to the fixture
+digest like any other, and says how many mutants were tried and rejected.
 
 Usage: graded_validation.py NAME [NAME ...] [--source FILE] [--jobs N] [--json FILE] [--record]
 """
@@ -148,6 +150,18 @@ def operators(text, name):
     return out
 
 
+def object_listing(path, work):
+    """The disassembly with relocations of `path` compiled exactly as a candidate is (layout.CFLAGS), without the
+    file-name line: equal listings mean equal machine code, data and relocations.  None if it does not compile."""
+    import subprocess
+    out = Path(work) / "listing.o"
+    done = subprocess.run([str(layout.tool("gcc")), *layout.CFLAGS, "-c", str(path), "-o", str(out)], capture_output=True, text=True)
+    if done.returncode:
+        return None
+    listing = subprocess.run([str(layout.tool("objdump")), "-dr", "-s", str(out)], capture_output=True, text=True, check=True).stdout
+    return "\n".join(line for line in listing.splitlines() if "file format" not in line)
+
+
 def validate(name, source=None, engine_names=None):
     """Grade the base and its mutants.  {"function", "source", "source_sha256", "base", "mutants": {label: outcome},
     "holes": [labels accepted], "passed": bool, "receipt": the base receipt (accepted) or None}."""
@@ -168,10 +182,16 @@ def validate(name, source=None, engine_names=None):
         result["detail"] = mutants.describe(base)
         return result
     text = source.read_text()
+    result["identical_object"] = []
     with tempfile.TemporaryDirectory() as work:
+        path = Path(work) / source.name
+        path.write_text(mutants.absolute_includes(text, source.parent))
+        base_listing = object_listing(path, work)
         for label, mutated in operators(text, name):
-            path = Path(work) / source.name
             path.write_text(mutants.absolute_includes(mutated, source.parent))
+            if base_listing is not None and object_listing(path, work) == base_listing:
+                result["identical_object"].append(label)      # the same machine code: not a mutant at all
+                continue
             _, receipt = verify.run(name, path, engine_names)
             result["mutants"][label] = receipt["outcome"]
             if receipt["outcome"] not in REJECTED:
@@ -188,7 +208,8 @@ def record(book, result):
     from .targets import TARGETS
     spec = TARGETS[result["function"]]
     validations.record(book, spec, list(spec.cases()), KIND, result["source"], result["receipt"],
-                       wrong_c=dict(tried=len(result["mutants"]), rejected=len(result["mutants"]) - len(result["holes"])))
+                       wrong_c=dict(tried=len(result["mutants"]), rejected=len(result["mutants"]) - len(result["holes"]),
+                                    identical_object=len(result.get("identical_object", ()))))
 
 
 def _job(args):
@@ -216,7 +237,7 @@ def main():
     for result in results:
         rejected = len(result["mutants"]) - len(result["holes"])
         print(f"{result['function']:28s} base {result['base']:18s} wrong C {rejected}/{len(result['mutants'])} rejected"
-              f"{'  PASSED' if result['passed'] else ''}")
+              f" ({len(result.get('identical_object', ()))} identical object){'  PASSED' if result['passed'] else ''}")
         for label in result["holes"]:
             print(f"    hole: {label}")
         if result.get("detail") and result["base"] != "accepted":

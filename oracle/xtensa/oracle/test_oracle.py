@@ -607,7 +607,7 @@ class GradedSourceValidation(unittest.TestCase):
               "    return d < 9 ? 2 : 0;\n"
               "}\n")
 
-    def _run(self, accept):
+    def _run(self, accept, listing=lambda path, work: None):
         from oracle import graded_validation
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "pick.c"
@@ -617,6 +617,7 @@ class GradedSourceValidation(unittest.TestCase):
                 ok = text == self.SOURCE or accept(text)
                 return (0 if ok else 22), dict(outcome="accepted" if ok else "behavior_failure", source_sha256="x")
             with unittest.mock.patch.object(graded_validation.verify, "run", fake), \
+                 unittest.mock.patch.object(graded_validation, "object_listing", listing), \
                  unittest.mock.patch.object(graded_validation.ledger, "load", lambda: dict(entries={})):
                 return graded_validation.validate("pick", path)
 
@@ -635,6 +636,14 @@ class GradedSourceValidation(unittest.TestCase):
         self.assertEqual(result["holes"], [])
         self.assertGreater(len(result["mutants"]), 10)
         self.assertTrue(all(outcome == "behavior_failure" for outcome in result["mutants"].values()))
+
+    def test_a_mutant_that_compiles_to_the_same_object_is_not_graded(self):
+        # the constant 0xff -> 0x100 compiles (say) to the base's object: listed, not graded, not a hole even if accepted
+        same = lambda path, work: "base" if Path(path).read_text() in (self.SOURCE, self.SOURCE.replace("0xff", "0x100")) else Path(path).read_text()
+        result = self._run(lambda text: "0x100" in text, same)
+        self.assertTrue(result["passed"])
+        self.assertEqual([label.split()[0] for label in result["identical_object"]], ["constant"])
+        self.assertFalse(any("0x100" in label for label in result["mutants"]))
 
     def test_a_fixture_with_a_known_hole_fails_and_is_not_recorded(self):
         from oracle import graded_validation, validations
