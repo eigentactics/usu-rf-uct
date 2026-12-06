@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Wi-Fi peer board for the candidates-03 steps of tools/check-wifi-workloads.sh (C3_PEER_STA_MAC,
+# C3_PEER_AP_MAC, C3_PEER_MESH): stock ESP-IDF on a second C3, not a test subject.
+#   default:       ESP-NOW answering peer and hidden FTM-responder SoftAP;
+#   C3_PEER_MESH:  an ESP-WIFI-MESH node that joins the board's fixed-root mesh.
+# Every identity (MACs, SSIDs, the one board it answers) comes from the build environment, so none
+# is committed. The rig channel defaults to 1; channel 11 is refused; TX power is capped at 10 dBm.
+cmake_minimum_required(VERSION 3.22)
+set(C3_PEER_CHANNEL "$ENV{C3_PEER_CHANNEL}" CACHE STRING "Rig channel the peer's SoftAP (and so ESP-NOW) runs on")
+if(C3_PEER_CHANNEL STREQUAL "")
+    set(C3_PEER_CHANNEL 1)
+endif()
+if(NOT C3_PEER_CHANNEL MATCHES "^([1-9]|1[0-3])$" OR C3_PEER_CHANNEL EQUAL 11)
+    message(FATAL_ERROR "C3_PEER_CHANNEL must be 1-13 and never 11")
+endif()
+foreach(name IN ITEMS AP_MAC STA_MAC BOARD_MAC SSID)
+    set(C3_PEER_${name} "$ENV{C3_PEER_${name}}" CACHE STRING "from the environment")
+    if(C3_PEER_${name} STREQUAL "")
+        message(FATAL_ERROR "set C3_PEER_${name} in the environment (no identity is committed)")
+    endif()
+endforeach()
+foreach(name IN ITEMS AP_MAC STA_MAC)
+    if(NOT C3_PEER_${name} MATCHES "^[0-9a-fA-F][26aAeE](:[0-9a-fA-F][0-9a-fA-F]){5}$")
+        message(FATAL_ERROR "C3_PEER_${name} must be a locally administered unicast MAC")
+    endif()
+endforeach()
+set(C3_PEER_TX_DBM "$ENV{C3_PEER_TX_DBM}" CACHE STRING "Max TX power in dBm (2-10)")
+if(C3_PEER_TX_DBM STREQUAL "")
+    set(C3_PEER_TX_DBM 10)
+endif()
+if(NOT C3_PEER_TX_DBM MATCHES "^([2-9]|10)$")
+    message(FATAL_ERROR "C3_PEER_TX_DBM must be 2-10")
+endif()
+option(C3_PEER_MESH "Build the mesh node peer instead of the ESP-NOW/FTM peer" OFF)
+set(C3_PEER_ROUTER_SSID "$ENV{C3_PEER_ROUTER_SSID}" CACHE STRING "The rig AP the mesh root uses as its router")
+set(C3_PEER_ROUTER_PSK "$ENV{C3_PEER_ROUTER_PSK}" CACHE STRING "The rig AP's PSK")
+if(C3_PEER_MESH AND C3_PEER_ROUTER_SSID STREQUAL "")
+    message(FATAL_ERROR "C3_PEER_MESH needs C3_PEER_ROUTER_SSID in the environment")
+endif()
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(c3_wifi_peer)
