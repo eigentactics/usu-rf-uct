@@ -45,6 +45,11 @@ GEN_DATA = ["targets/esp32c3/gen/data/*.c"]
 # module -> [(selector, kind, [paths or globs relative to the repository root])]
 # selector: "*" (whole module), "Class" or "Class.test_method".
 NEEDS = {
+    # The libnet80211 plan lists the SDK-regenerated libnet80211 data sources (tools/c3_net80211.py).
+    "test_c3_net80211": [(test, "sdkgen", ["targets/esp32c3/gen/data/libnet80211_*.c"]) for test in (
+        "Net80211PlanTest.test_real_plan_partitions_all_bodies",
+        "Net80211PlanTest.test_c_mode_is_a_complete_c_bridge",
+        "Net80211PlanTest.test_cmake_records_hash_bearing_rust_objects")],
     "test_efr32mg21": [("SimplicityParity", "simplicity", [])],
     "test_ble_flash_altfill": [("FocusedEvidence", "private", ["evidence/blemesh-flash-altfill-01/focused.json"]),
                                ("Exemptions", "romelf", [])],

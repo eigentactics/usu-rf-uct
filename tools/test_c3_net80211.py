@@ -2,6 +2,9 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
+import _needs  # noqa: E402  (public tree: tier skips, tools/_needs.py)
+_needs.guard_module(__name__)
+
 import json
 from pathlib import Path
 import runpy
@@ -55,6 +58,9 @@ class Net80211PlanTest(unittest.TestCase):
             }}}))
             with self.assertRaisesRegex(ValueError, "non-libnet80211"):
                 module["make_plan"]("rust", rust_ledger=path)
+
+
+_needs.apply(globals())
 
 
 if __name__ == "__main__":
