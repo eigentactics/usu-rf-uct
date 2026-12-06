@@ -328,9 +328,38 @@ def _preflight(built, spec, cases, engine, receipt):
     limits = spec.limits_for(reached)
     if limits:
         receipt["domain_limits"] = limits
-    unaligned = any(seen.get("unaligned") for mode in layout.MODES for seen in expected[mode] if seen)
+    unaligned = unaligned_evidence(expected)
 
     return expected, table, executed, unaligned, body
+
+
+def unaligned_evidence(expected):
+    """Whether retail's unaligned accesses still make the grade provisional (ruling of 2026-12-06).
+
+    Silicon settled what an unaligned DRAM access does (xtemu.SILICON_ANSWERS["unaligned"]), but a region the
+    fixture chose is no proof of where real callers point: through an IRAM pointer retail would fault.  The question
+    is dropped only for accesses whose region the code fixes.  This proves one such region, the stack: in every
+    case, each unaligned access of the clean pass reappears in the deep and the forced pass moved by exactly the
+    caller's stack-pointer difference (SPD - SP0), and all of them lie inside the stack.  Any other access (an
+    arena or table address, a DRAM global, a caller-supplied pointer) keeps the question open.
+    Returns (provisional, evidence): evidence is None, or a dict for the receipt."""
+    shift = layout.SPD - layout.SP0
+    accesses = 0
+    for index, clean in enumerate(expected["clean"]):
+        base = sorted((clean or {}).get("unaligned") or ())
+        if not all(layout.STACK_LO <= address and address + size <= layout.STACK_HI for address, size in base):
+            return True, None
+        for mode in layout.MODES:
+            if mode == "clean":
+                continue
+            seen = expected[mode][index] or {}
+            if sorted(seen.get("unaligned") or ()) != sorted((address + shift, size) for address, size in base):
+                return True, None
+        accesses += len(base)
+    if not accesses:
+        return False, None
+    return False, {"region": "stack", "basis": f"each access moves with the caller's stack pointer ({shift:+#x}) "
+                   f"in the deep and forced passes", "accesses": accesses}
 
 
 def grade(built, spec, cases, engine, receipt):
@@ -350,8 +379,11 @@ def grade(built, spec, cases, engine, receipt):
     if fp and "unicorn" not in receipt["engines"]:
         raise ValueError(f"FP instructions executed ({', '.join(fp)}); integrator rule: FP bodies wait for dual-engine grading")
     questions = set(insn.caveats(executed)) | set(insn.caveats({i.name for i in body if i.name}))
-    if unaligned:
+    provisional, evidence = unaligned
+    if provisional:
         questions.add("unaligned")
+    elif evidence:
+        receipt["unaligned_basis"] = evidence
     receipt["provisional_questions"] = sorted(questions)
     table["verdict"] = str(code)
     return code, table

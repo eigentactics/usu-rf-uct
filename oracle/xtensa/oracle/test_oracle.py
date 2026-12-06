@@ -536,6 +536,30 @@ class MachineHelpers(unittest.TestCase):
         self.assertEqual(machine.difference(want, {"fault": "x"})[0], "fault")
         self.assertEqual(machine.difference(want, dict(want, extra=1))[0], "extra")
 
+    def test_unaligned_stack_access_with_evidence_clears_the_question(self):
+        shift = layout.SPD - layout.SP0
+        stack = layout.SP0 - 0x21
+        expected = dict(clean=[dict(unaligned=((stack, 2),)), dict(unaligned=())],
+                        deep=[dict(unaligned=((stack + shift, 2),)), dict(unaligned=())],
+                        forced=[dict(unaligned=((stack + shift, 2),)), dict(unaligned=())])
+        provisional, evidence = verify.unaligned_evidence(expected)
+        self.assertFalse(provisional)
+        self.assertEqual((evidence["region"], evidence["accesses"]), ("stack", 1))
+        self.assertEqual(verify.unaligned_evidence(dict(clean=[{}], deep=[{}], forced=[{}])), (False, None))
+
+    def test_unaligned_access_whose_region_the_fixture_chose_stays_provisional(self):
+        arena = layout.ARENA + 0x101          # an arena pointer from the case: the same address in every pass
+        expected = {mode: [dict(unaligned=((arena, 2),))] for mode in layout.MODES}
+        self.assertEqual(verify.unaligned_evidence(expected), (True, None))
+        # a stack address that does not move with the stack pointer was not put there by the frame
+        stack = layout.SP0 - 0x21
+        expected = {mode: [dict(unaligned=((stack, 2),))] for mode in layout.MODES}
+        self.assertEqual(verify.unaligned_evidence(expected), (True, None))
+        # an access only the deep pass makes is not proven either
+        shift = layout.SPD - layout.SP0
+        expected = dict(clean=[dict(unaligned=())], deep=[dict(unaligned=((stack + shift, 2),))], forced=[dict(unaligned=())])
+        self.assertEqual(verify.unaligned_evidence(expected), (True, None))
+
     def test_preempt_points(self):
         self.assertEqual(verify.preempt_points(5), [0, 1, 2, 3, 4])
         points = verify.preempt_points(1000)
