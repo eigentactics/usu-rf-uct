@@ -238,6 +238,7 @@ def audit(elf, mapfile, names, objs, iram):
     in_iram = lambda a: 0x40370000 <= a < 0x403E0000
     misplaced = sorted(n for n in linked if in_iram(symbols[n]) != (n in iram))
     return dict(retail_code_sections=retail_code, ours_defined=len(names), ours_linked_from_c=len(linked),
+                ours_linked_from_c_names=sorted(linked),
                 ours_bound_to_rom=rom, objects_referenced_in_map=ours_in_map,
                 linked_in_iram=sorted(n for n in linked if in_iram(symbols[n])), misplaced=misplaced,
                 retail_mac_archives_in_map=retail_mac)

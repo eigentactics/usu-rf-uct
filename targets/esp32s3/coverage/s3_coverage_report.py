@@ -86,12 +86,35 @@ def ledger_names():
     return {catalog.c_name(key): key for key, entry in entries.items() if entry["archive"] in ARCHIVES}, entries
 
 
-def report(elf, logs, workload, audit=None):
+def map_sections(mapfile):
+    """[(start, end, 'archive(member):section')] of the input sections in a GNU ld map, for callers in code that has
+    no function symbol (a stripped local function of a retail archive)."""
+    out, pending = [], None
+    for line in Path(mapfile).read_text(errors="replace").splitlines():
+        found = re.match(r"^ (\.\S+)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+)", line)
+        if pending and not found:
+            found = re.match(r"^\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+)", line)
+            if found:
+                out.append((int(found.group(1), 16), int(found.group(1), 16) + int(found.group(2), 16),
+                            f"{Path(found.group(3)).name}:{pending}"))
+            pending = None
+            continue
+        if found:
+            out.append((int(found.group(2), 16), int(found.group(2), 16) + int(found.group(3), 16), f"{Path(found.group(4)).name}:{found.group(1)}"))
+            pending = None
+        else:
+            alone = re.match(r"^ (\.\S+)$", line)
+            pending = alone.group(1) if alone else None
+    return sorted(row for row in out if row[1] > row[0])
+
+
+def report(elf, logs, workload, audit=None, mapfile=None):
     names, entries = ledger_names()
     table = functions(elf)
     by_address = {start: name for start, _, name in table}
     rom = rom_elf()
     rom_table = functions(rom) if rom else []
+    sections = map_sections(mapfile) if mapfile else []
     seen, rejected, done = {}, [], []
     for log in logs:
         data = Path(log).read_bytes()
@@ -108,6 +131,8 @@ def report(elf, logs, workload, audit=None):
             in_rom = ROM_LO <= caller < ROM_HI
             where = (rom if in_rom else elf)
             caller_fn = containing(rom_table if in_rom else table, caller)
+            if not caller_fn and not in_rom:              # code without a function symbol: name its input section
+                caller_fn = next((name for start, end, name in sections if start <= caller < end), None)
             insn = call_before(where, caller) if where else None
             if not caller_fn or not insn:
                 rejected.append(dict(fn=hex(fn), caller=hex(caller), key=key,
@@ -117,7 +142,8 @@ def report(elf, logs, workload, audit=None):
             obs = dict(caller=caller_fn, site=hex(caller - 3), insn=insn, in_rom=in_rom, log=Path(log).name)
             if obs not in row["observations"]:
                 row["observations"].append(obs)
-    linked = {names[name] for _, _, name in table if name in names}
+    ours = set((audit or {}).get("ours_linked", ()))
+    linked = {names[name] for _, _, name in table if name in names and (not ours or name in ours)}
     rom_bound = sorted(set((audit or {}).get("rom_bound", [])))
     return dict(
         image_elf_sha256=hashlib.sha256(Path(elf).read_bytes()).hexdigest(), workload=workload,
@@ -134,14 +160,17 @@ def main():
     parser.add_argument("logs", nargs="+", type=Path)
     parser.add_argument("--workload", required=True)
     parser.add_argument("--audit", type=Path, help="build_radio.py's audit JSON (for the ROM-bound names)")
+    parser.add_argument("--map", type=Path, help="the image's link map: names callers in code without a function symbol")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     audit = None
     if args.audit:
         raw = json.loads(args.audit.read_text())
         audit = dict(rom_bound=[*raw.get("libphy", {}).get("ours_bound_to_rom", []),
-                                *raw.get("libcoexist", {}).get("ours_bound_to_rom", [])])
-    result = report(args.elf, args.logs, args.workload, audit)
+                                *raw.get("libcoexist", {}).get("ours_bound_to_rom", [])],
+                     ours_linked=[catalog.c_name(n) for n in [*raw.get("libphy", {}).get("ours_linked_from_c", []),
+                                                              *raw.get("libcoexist", {}).get("ours_linked_from_c_names", [])]])
+    result = report(args.elf, args.logs, args.workload, audit, args.map)
     args.output.write_text(json.dumps(result, indent=1) + "\n")
     print(f"reached {result['reached_count']} ledger bodies ({result['by_archive']}); linked from C {result['linked_from_c']}, "
           f"linked not reached {len(result['linked_not_reached'])}; rejected COVER lines {len(result['rejected'])}; done {result['cover_done']}")
