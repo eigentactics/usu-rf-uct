@@ -31,6 +31,10 @@ class CoverageSourcesTest(unittest.TestCase):
         victim = sorted(whole)[0]
         self.assertEqual(stems("libphy.a", "!" + victim), whole - {victim})
 
+    def test_naked_sources_are_never_instrumented(self):
+        self.assertNotIn("pm_disconnected_wake", stems("libpp.a"))
+        self.assertNotIn("pm_disconnected_wake", stems("all"))
+
     def test_bad_shard_fails(self):
         result = subprocess.run([sys.executable, "-B", str(HERE / "coverage_sources.py"), "libpp.a@4/3"],
                                 capture_output=True, text=True)

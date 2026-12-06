@@ -26,6 +26,10 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def naked(path):
+    return path.is_file() and "naked" in path.read_text(errors="replace")
+
+
 def main():
     wanted = set(sys.argv[1:]) or {"libnet80211.a"}
     shard = None
@@ -55,6 +59,12 @@ def main():
     for name, entry in entries.items():
         archive = Path(entry.get("archive", "libnet80211.a")).name
         if "all" in wanted or archive in wanted:
+            # A naked body has no prologue for the hook call -finstrument-functions inserts: the
+            # call clobbers ra and the body never returns (pm_disconnected_wake hung the wifi task
+            # in the C3 reach lane's first libpp/libphy coverage build). Such bodies stay
+            # uninstrumented, like the ROM-override shims below; their reach needs the trace method.
+            if entry.get("source") and naked(ROOT / entry["source"]):
+                continue
             group = by_archive.setdefault(archive, set())
             group.add(name)
             if entry.get("source"):
