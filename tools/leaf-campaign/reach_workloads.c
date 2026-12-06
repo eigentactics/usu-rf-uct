@@ -21,8 +21,10 @@
  * C3_PS_BCAST_PROBE (opt-in; then only this probe runs): the S3 lane's modem-sleep broadcast
  * defect (our MAC on S3 missed DTIM-buffered broadcast ARP after ~10 s idle in modem sleep, about
  * 45 s of no route; retail never did). Six rounds: 10 s idle in the default minimum-modem sleep,
- * then the host sends broadcast frames (10/s for 2 s, as ARP retries would) and the board records
- * the time to the first one it receives (5 s window); then a unicast burst as a control.
+ * then the host sends broadcast ARP requests (10/s for 2 s, as ARP retries would; who-has between
+ * two unused link-local addresses) and the board records
+ * the time to the first one it receives (5 s window); then a unicast burst as a control. A seventh
+ * round with power save off checks that the board receives these broadcasts at all.
  * Reported as "CANDINFO reach psbcast ..." lines: a miss is counted, not a workload failure.
  *
  * "CAND reach ..." lines carry results both stacks must agree on (verify-candidate-workloads.py
@@ -246,7 +248,7 @@ static volatile unsigned bcast_frames, ucast_frames;
 static esp_err_t reach_bcast_rxcb(void *buffer, uint16_t len, void *eb)
 {
     const uint8_t *frame = buffer;
-    if (len >= 14 && frame[12] == 0x88 && frame[13] == 0xb5) {
+    if (len >= 14 && ((frame[12] == 0x88 && frame[13] == 0xb5) || (frame[12] == 0x08 && frame[13] == 0x06))) {
         bool bcast = frame[0] == 0xff && frame[1] == 0xff && frame[2] == 0xff &&
                      frame[3] == 0xff && frame[4] == 0xff && frame[5] == 0xff;
         TickType_t now = xTaskGetTickCount();
@@ -267,7 +269,12 @@ static esp_err_t reach_ps_bcast(const uint8_t mac[6])
     REACH_CHECK(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "psbcast ps min-modem");
     REACH_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, reach_bcast_rxcb), "psbcast rxcb");
     unsigned missed = 0;
-    for (unsigned round = 1; round <= 6; round++) {
+    /* Rounds 1-6 in minimum-modem sleep; round 7 with power save off, as a control that the board
+     * receives these broadcasts at all. */
+    for (unsigned round = 1; round <= 7; round++) {
+        if (round == 7) {
+            REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "psbcast control ps none");
+        }
         vTaskDelay(pdMS_TO_TICKS(10000));
         bcast_frames = ucast_frames = 0;
         TickType_t asked = xTaskGetTickCount();
@@ -276,7 +283,7 @@ static esp_err_t reach_ps_bcast(const uint8_t mac[6])
             vTaskDelay(pdMS_TO_TICKS(100));
         }
         int bcast_ms = bcast_frames ? (int)pdTICKS_TO_MS(bcast_first - asked) : -1;
-        missed += !bcast_frames;
+        missed += round <= 6 && !bcast_frames;
         vTaskDelay(pdMS_TO_TICKS(2500));  /* let the broadcast burst finish */
         unsigned bcast_total = bcast_frames;
         asked = xTaskGetTickCount();
@@ -286,8 +293,8 @@ static esp_err_t reach_ps_bcast(const uint8_t mac[6])
         }
         int ucast_ms = ucast_frames ? (int)pdTICKS_TO_MS(ucast_first - asked) : -1;
         vTaskDelay(pdMS_TO_TICKS(1500));
-        printf("CANDINFO reach psbcast round=%u bcast_first_ms=%d bcast_frames=%u ucast_first_ms=%d ucast_frames=%u\n",
-               round, bcast_ms, bcast_total, ucast_ms, ucast_frames);
+        printf("CANDINFO reach psbcast round=%u%s bcast_first_ms=%d bcast_frames=%u ucast_first_ms=%d ucast_frames=%u\n",
+               round, round == 7 ? " control-ps-none" : "", bcast_ms, bcast_total, ucast_ms, ucast_frames);
     }
     printf("CANDINFO reach psbcast missed=%u of 6\n", missed);
     REACH_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, NULL), "psbcast rxcb off");

@@ -53,6 +53,7 @@ class HostActionsTest(unittest.TestCase):
         argv = run.call_args[0][0]
         self.assertIn("ff:ff:ff:ff:ff:ff", argv)
         self.assertEqual(argv[argv.index("--rate") + 1], "10")
+        self.assertIn("--arp", argv)
         self.assertEqual(host.failures, [])
         self.assertEqual(self.run_line(f"CANDHOST bcast peer={PEER}", returncode=1)[0].failures, ["bcast: exit 1"])
 
