@@ -237,6 +237,18 @@ def writes(*addresses):
     return tuple(Register(address, readable=False, writable=True) for address in addresses)
 
 
+def wake_config_case(delay, enabled, lead, clock, rate, ticks, fill, *, control=None):
+    ram = bytearray([fill] * PAGE)
+    struct.pack_into("<I", ram, 0x108, lead)
+    channel, flags, source, divisor = (3, 7, 0x85, 0x10) if delay < 0xfffe else (6, 1, 3, 0x7f)
+    args = (RAM + 0x100, delay, channel, flags, enabled, source, divisor)
+    if control is None:
+        control = 0x89a54321 if delay >= 0xfffe else 0xffffffff
+    registers = (Register(0xb801c008, control, writable=True), Register(0xb800c088, clock),
+                 *writes(0xb801c040, 0xb801c044, 0xb801c054))
+    return Fixture(bytes(ram), args, fill, registers, ((CLOCK_RATE, rate), (TO_TICKS, ticks)))
+
+
 def wake_config_cases():
     rows = (
         (120, 0, 5, 0, 0, 0),
@@ -249,15 +261,11 @@ def wake_config_cases():
         (0xfffe, 2, 91, 0x20, 0, 0xffffffff),
     )
     for row, fill in itertools.product(rows, FILLS):
-        delay, enabled, lead, clock, rate, ticks = row
-        ram = bytearray([fill] * PAGE)
-        struct.pack_into("<I", ram, 0x108, lead)
-        channel, flags, source, divisor = (3, 7, 0x85, 0x10) if delay < 0xfffe else (6, 1, 3, 0x7f)
-        args = (RAM + 0x100, delay, channel, flags, enabled, source, divisor)
-        control = 0x89a54321 if delay >= 0xfffe else 0xffffffff
-        registers = (Register(0xb801c008, control, writable=True), Register(0xb800c088, clock),
-                     *writes(0xb801c040, 0xb801c044, 0xb801c054))
-        yield Fixture(bytes(ram), args, fill, registers, ((CLOCK_RATE, rate), (TO_TICKS, ticks)))
+        yield wake_config_case(*row, fill)
+    # Clear the non-field control bits and divide the lead-time constant by
+    # one, exposing both extra ORR bits and every changed bit of that literal.
+    for fill in FILLS:
+        yield wake_config_case(120, 1, 100, 0x40, 1, 0, fill, control=0)
 
 
 def wake_reset_cases():
