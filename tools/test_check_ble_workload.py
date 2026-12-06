@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""check-ble-workload.sh: C3_BLE_TX_DBM accepts only the controller's levels from -24 to 0 dBm.
+
+The BLE images default to +9 dBm (CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_P9); the bench caps BLE at 0 dBm.
+A bad value must stop the script before anything is built."""
+import os
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "tools/check-ble-workload.sh"
+
+
+class BleTxPowerTest(unittest.TestCase):
+    def run_with(self, value):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("C3_")}
+        env["C3_BLE_TX_DBM"] = value
+        return subprocess.run(["bash", str(SCRIPT), "no-such-variant"], env=env, cwd=ROOT,
+                              capture_output=True, text=True, timeout=120)
+
+    def test_positive_or_odd_levels_are_refused(self):
+        for value in ("3", "9", "+0", "-1", "-27", "zero"):
+            with self.subTest(value=value):
+                run = self.run_with(value)
+                self.assertEqual(run.returncode, 2, run.stderr)
+                self.assertIn("C3_BLE_TX_DBM must be one of", run.stderr)
+
+    def test_the_selected_level_is_checked_in_the_built_sdkconfig(self):
+        script = SCRIPT.read_text()
+        self.assertIn('CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N${ble_tx#-}', script)
+        self.assertIn('grep -qx "$ble_tx_option=y" "$build_dir/sdkconfig"', script)
+
+
+if __name__ == "__main__":
+    unittest.main()
