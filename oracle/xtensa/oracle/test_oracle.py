@@ -178,6 +178,20 @@ class Ledger(unittest.TestCase):
             self.assertTrue((layout.REPO / row["evidence"]).is_file(), name)
 
 
+class Revocation(unittest.TestCase):
+    def test_a_claude_writer_entry_is_revoked_with_its_evidence_and_a_smoke_entry_is_not(self):
+        entry = dict(source_kind="claude-writer", evidence_strength="strong", strength_blockers=[], notes="n.")
+        ledger.revoke(entry, "s3-lane/result-policy-01/x", "behavior_failure", "retail 255, candidate 0")
+        self.assertEqual((entry["evidence_strength"], entry["revoked"]["was"], entry["revoked"]["diagnostic"]),
+                         ("revoked", "strong", "retail 255, candidate 0"))
+        self.assertIn(ledger.REVOKED, entry["strength_blockers"])
+        with self.assertRaises(ValueError):
+            ledger.revoke(dict(source_kind="coordinator-smoke", evidence_strength="strong", strength_blockers=[], notes=""),
+                          "r", "behavior_failure")
+        with self.assertRaises(ValueError):
+            ledger.revoke(dict(source_kind="claude-writer", evidence_strength="strong", strength_blockers=[], notes=""), "r", "accepted")
+
+
 class SurvivorGate(unittest.TestCase):
     """Integrator rule: a surviving retail mutation is (a) equivalent or (b) outside the documented
     domain, with its argument, and a reviewer other than its author approves the class."""
@@ -2463,6 +2477,21 @@ ESCAPE
         finally:
             void.void, void.result_evidence = saved
 
+    def test_a_computed_result_written_for_the_return_is_compared_and_a_leftover_is_not(self):
+        """Review 03 (fail closed): a2 is compared when its last write on some return path reaches the return unread,
+        whatever that write is (rfpll_cap_init_cal's `or a2, a4, a2` before `retw`); void needs an ESP-IDF void
+        declaration or callers that discard a10 and an a2 the body only ever reads (a leftover) or passes through."""
+        body = catalog.find("rfpll_cap_init_cal", "libphy.a")
+        self.assertIsNone(packet.constant_returns(body))                       # not a movi: the old rule missed it
+        self.assertIn(body["offset"] + 0xC1, packet.result_sources(body)["deliberate"])
+        fields = phy_prepare.derive("rfpll_cap_init_cal")
+        self.assertEqual((fields["ret"], fields["ret_evidence"]["basis"]), ("uint32_t", "compared"))
+        sar = catalog.find("get_sar_sig_ref", "libphy.a")
+        sources = packet.result_sources(sar)
+        self.assertEqual(sources["deliberate"], [])
+        self.assertTrue(sources["leftover"])
+        self.assertEqual(phy_prepare.derive("get_sar_sig_ref")["ret"], "void")
+
     def test_a_constant_set_before_every_return_keeps_the_result_compared(self):
         """2a, round 8: callers that discard a10 make a result void only where a2 is not deliberately written.
         `movi a2, K` as the last write of a2 on every path to every return is an int return: compared, "returns K"."""
@@ -2472,8 +2501,9 @@ ESCAPE
             fields = phy_prepare.derive(name)
             self.assertEqual((fields["ret"], fields["ret_evidence"]["basis"], fields["ret_evidence"]["callers_reading_a10"],
                               fields["ret_evidence"]["returns_constants"]), ("uint32_t", "compared", 0, [0]), name)
-            self.assertIn("compared: the body returns 0 (movi a2 before every return, on every path), although every pinned caller discards a10",
-                          fields["ret_basis"])
+            self.assertIn("compared: a2 is written for the return", fields["ret_basis"])
+            self.assertIn("although every pinned caller discards a10", fields["ret_basis"])
+            self.assertIn("returns 0", fields["ret_basis"])
         spec = TARGETS["phy_change_channel"]
         self.assertFalse(spec.void)
         self.assertIn("a2 at return: returns 0 (set by movi before every return, on every path). The result is compared.", packet.render(spec))
@@ -2993,6 +3023,26 @@ uint32_t phy_version_print(void)
                     got, dropped = phy_hand.classification(name, mutation, broken, entry, indirect, fields)
                     self.assertIsNone(got, (name, hex(one["at"])))
                     self.assertTrue(dropped and all(reason.startswith(f"{name} {one['at']:#x}") for reason in dropped), dropped)
+        # review 03: a call of another width (call4/call12/callx0 rotate differently) drops every entry of the body
+        widths = 0
+        for name, entries in sorted(phy_hand.ENTRIES.items()):
+            if name == "rfcal_rxiq":
+                continue
+            body = catalog.find(name, "libphy.a")
+            code, entry, indirect = catalog.instructions(body), body["offset"], catalog.branch_targets(body)
+            call = next((one for one in code if one.name == "callx8"), None)
+            if call is None:
+                continue
+            fields = json.loads((libphy / f"{name}.json").read_text())["spec"]
+            broken = [types.SimpleNamespace(name="callx4" if one is call else one.name, ops=tuple(one.ops), pc=one.pc, size=one.size,
+                                            raw=one.raw) for one in code]
+            one = entries[0]
+            got, dropped = phy_hand.classification(name, dict(at=one["at"], key=one["mutant"], was=one["was"], now=one["now"]),
+                                                   broken, entry, indirect, fields)
+            self.assertIsNone(got, name)
+            self.assertTrue(any("call8 or callx8" in reason for reason in dropped), dropped)
+            widths += 1
+        self.assertGreater(widths, 0)
         body = catalog.find("rxiq_get_mis", "libphy.a")
         fields = json.loads((libphy / "rxiq_get_mis.json").read_text())["spec"]
         for one in phy_hand.ENTRIES["rxiq_get_mis"]:

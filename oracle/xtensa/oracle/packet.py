@@ -164,6 +164,59 @@ def a2_at_returns(body):
     return returns
 
 
+def result_sources(body):
+    """How a2 reaches the body's returns (result policy, coordinator ruling after review 03, fail closed).  Each write
+    of a2 that can reach a return is
+      deliberate  some path from it to a return reads a2 nowhere before the return: the value was computed for the
+                  return (a `movi a2, K`, or a computed `or a2, a4, a2` before `retw`)
+      leftover    every path from it to a return reads a2 first: a working value the body used, still in a2
+    and "entry" (no write on some path) is a pass-through of the incoming a2.  A path through an instruction the
+    decoder does not know, or through `jx`, counts as deliberate.  Returns dict(deliberate=[pc], leftover=[pc],
+    passthrough=bool)."""
+    code = catalog.instructions(body)
+    by_pc = {one.pc: one for one in code}
+    indirect = catalog.branch_targets(body)
+    loop_back = {one.ops[-1]: one.pc + one.size for one in code if one.name in insn.LOOPS}
+
+    def successors(one):
+        fall = one.pc + one.size
+        out = ([one.ops[-1]] if one.name == "j" else list(indirect) if one.name == "jx" else
+               [fall, one.ops[-1]] if one.name in insn.BRANCHES or one.name in insn.LOOPS else [fall])
+        if fall in loop_back and one.name != "j":
+            out.append(loop_back[fall])
+        return out
+
+    def reaches_return_unread(start):
+        seen, work = set(), list(start)
+        while work:
+            pc = work.pop()
+            if pc in seen:
+                continue
+            seen.add(pc)
+            one = by_pc.get(pc)
+            if one is None or one.name is None:
+                return True                                   # unknown code: fail closed
+            if one.name in insn.RETURNS:
+                return True
+            reads, writes = insn.roles(one.name, one.ops)
+            if 2 in reads:
+                continue                                      # this path reads the value first
+            if 2 in writes and one.name not in insn.CALLS:
+                continue                                      # overwritten: that write is judged on its own
+            work.extend(successors(one))
+        return False
+
+    deliberate, leftover, passthrough = set(), set(), False
+    for definitions in a2_at_returns(body).values():
+        for definition in definitions:
+            if definition == "entry":
+                passthrough = True
+                continue
+            one = by_pc[definition]
+            (deliberate if reaches_return_unread(successors(one)) else leftover).add(definition)
+    return dict(deliberate=sorted(deliberate), leftover=sorted(leftover - deliberate), passthrough=passthrough)
+
+
 def constant_returns(body):
     """The constants the body returns, if a2 is deliberately set before every return: on every path to every
     return the last write of a2 is `movi a2, K` or `movi.n a2, K`.  Sorted [K, ...]; None where any path reaches a

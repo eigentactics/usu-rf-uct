@@ -142,6 +142,9 @@ def _check(code, entry, indirect, fields, *, skeleton, pinned=(), uses=None, sar
         readers = tuple(offset for offset in sorted(listing) if listing[offset][0] in _SAR_READS)
         if (writers, readers) != (tuple(sar[0]), tuple(sar[1])):
             failed.append("SAR: written only at " + ", ".join(f"+{o:#x}" for o in sar[0]) + "; read only at " + ", ".join(f"+{o:#x}" for o in sar[1]))
+    # every argument here reads a call as call8/callx8 (a8..a15 are the callee's a0..a7); any other width fails (review 03)
+    if any(one.name in insn.CALLS and one.name not in ("call8", "callx8") for one in code):
+        failed.append("every call is call8 or callx8 (the window rotation the argument assumes)")
     if calls is not None and tuple(offset for offset in sorted(listing) if listing[offset][0] in insn.CALLS) != tuple(calls):
         failed.append("the calls: exactly at " + (", ".join(f"+{o:#x}" for o in calls) or "none"))
     if frame is not None or escapes is not None or frame_access is not None:
