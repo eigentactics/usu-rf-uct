@@ -88,6 +88,7 @@ class Accessor:
     instruction_budget: int = 64
     private_frame: bool = False
     resume_after_it_store: bool = False
+    additional_layouts: tuple[tuple[int, int], ...] = ()
 
     @property
     def section(self):

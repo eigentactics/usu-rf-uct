@@ -7,6 +7,7 @@ import re
 
 GENERAL = frozenset(f"r{i}" for i in range(13))
 SAVED = frozenset(f"r{i}" for i in range(4, 12)) | {"sp"}
+IPA_SCRATCH = frozenset(("r2", "r3", "r12"))
 NZCV = frozenset(("N", "Z", "C", "V"))
 APSR = NZCV | {"Q", "GE"}
 MACHINE = GENERAL | {"sp", "lr", "pc"} | APSR
@@ -249,10 +250,36 @@ def is_return(insn):
         return True
     if insn.op == "pop" and "pc" in registers(",".join(insn.operands)):
         return True
-    if insn.op == "ldr" and insn.operands == ("pc", "[sp]", "#4"):
-        return True
+    if insn.op == "ldr" and len(insn.operands) == 3 and insn.operands[:2] == ("pc", "[sp]"):
+        # A post-indexed return loads the saved address before releasing the stack words.
+        increment = immediate(insn.operands[2])
+        return increment is not None and 0 < increment <= 0xff and increment % 4 == 0
     return (insn.op in {"ldm", "ldmia"} and insn.operands and insn.operands[0] == "sp!"
             and "pc" in registers(insn.operands[-1]))
+
+
+def private_leaf_saves(instructions, entry):
+    """Recognize a balanced frame whose slots no instruction can inspect."""
+    push = instructions.get(entry)
+    if (push is None or push.predicate or not push.operands
+            or not (push.op == "push" or (push.op == "stmdb" and push.operands[0] == "sp!"))):
+        return frozenset()
+    stored = registers(push.operands[-1])
+    restored = (stored - {"lr"}) | {"pc"}
+    if "lr" not in stored:
+        return frozenset()
+    pc = push.next
+    while (insn := instructions.get(pc)) is not None:
+        if insn.predicate:
+            break
+        if (insn.op in {"pop", "ldm", "ldmia"} and is_return(insn)
+                and registers(insn.operands[-1]) == restored):
+            return stored & (SAVED - {"sp"})
+        if (opcode(insn)[0] not in PURE | {"cmp", "cmn", "tst", "teq", "nop"}
+                or registers(",".join(insn.operands)) & {"sp", "pc"}):
+            break
+        pc = insn.next
+    return frozenset()
 
 
 @dataclass(frozen=True)
@@ -264,6 +291,7 @@ class Flow:
     unknown_flow: bool
     unknown_entry: bool
     touched_data: frozenset[int]
+    unresolved_transfers: frozenset[int]
 
 
 @dataclass(frozen=True)
@@ -274,7 +302,7 @@ class TableBranch:
 
 
 def analyze(instructions, entry, *, exits=AAPCS_RETURN, callees=None, entries=(), indirect=None,
-            tables=None, unknown_entry=False):
+            tables=None, unknown_entry=False, private_saves=frozenset()):
     """Compute reachability and liveness, treating unresolved transfers as opaque."""
     callees = callees or {}
     indirect = indirect or {}
@@ -283,6 +311,7 @@ def analyze(instructions, entry, *, exits=AAPCS_RETURN, callees=None, entries=()
     effects = {}
     returns = {}
     open_flow = set()
+    unresolved = set()
     data = frozenset(address for instruction in instructions.values()
                      if instruction.literal is not None for address in range(instruction.literal, instruction.literal + 8))
     data |= frozenset(address for table in tables.values() for address in range(table.start, table.start + table.size))
@@ -290,6 +319,8 @@ def analyze(instructions, entry, *, exits=AAPCS_RETURN, callees=None, entries=()
         follow = not insn.op.startswith(".")
         target = insn.target
         effects[pc] = effect(insn)
+        if pc == entry and private_saves:
+            effects[pc] = Effect(effects[pc].reads - private_saves, effects[pc].writes)
         returns[pc] = frozenset()
         edges = []
         if is_return(insn):
@@ -302,32 +333,42 @@ def analyze(instructions, entry, *, exits=AAPCS_RETURN, callees=None, entries=()
             pointer = registers(",".join(insn.operands)) if insn.target is None else frozenset()
             effects[pc] = Effect((subroutine.reads - {"lr"}) | pointer | frozenset(CONDITIONS.get(insn.predicate, "")),
                                  subroutine.writes | {"lr"})
-            if target is None:
-                open_flow.add(pc)
+            if target is None or (insn.target is None and target not in instructions and subroutine == OPAQUE):
+                unresolved.add(pc)
             elif target in instructions:
                 edges.append(target)
         elif insn.op in {"b", "cbz", "cbnz"}:
             if target in instructions and not instructions[target].op.startswith("."):
                 edges.append(target)
             elif target is not None and target not in instructions:
-                effects[pc] = Effect(effects[pc].reads | callees.get(target, OPAQUE).reads)
+                tail = callees.get(target, OPAQUE)
+                effects[pc] = Effect(effects[pc].reads | tail.reads,
+                                     tail.writes if insn.op == "b" else frozenset())
                 returns[pc] = exits
             else:
-                open_flow.add(pc)
+                unresolved.add(pc)
             follow = insn.op != "b"
         elif insn.op in {"tbb", "tbh"} and pc in tables:
-            edges.extend(tables[pc].targets)
+            targets = tables[pc].targets
+            if targets and all(target in instructions and not instructions[target].op.startswith(".")
+                               for target in targets):
+                edges.extend(targets)
+            else:
+                unresolved.add(pc)
             follow = False
         elif insn.op in {"bx", "bxns"} and indirect.get(pc) is not None:
             target = indirect[pc]
             if target in instructions:
                 edges.append(target)
-            else:
-                effects[pc] = Effect(effects[pc].reads | callees.get(target, OPAQUE).reads)
+            elif target in callees:
+                tail = callees[target]
+                effects[pc] = Effect(effects[pc].reads | tail.reads, tail.writes)
                 returns[pc] = exits
+            else:
+                unresolved.add(pc)
             follow = False
         elif insn.op in {"bx", "bxns", "tbb", "tbh"} or "pc" in effects[pc].writes:
-            open_flow.add(pc)
+            unresolved.add(pc)
             follow = False
         elif insn.op.startswith(".") or effects[pc] is OPAQUE:
             open_flow.add(pc)
@@ -338,6 +379,7 @@ def analyze(instructions, entry, *, exits=AAPCS_RETURN, callees=None, entries=()
                 open_flow.add(pc)
         successors[pc] = tuple(dict.fromkeys(edges))
 
+    open_flow.update(unresolved)
     reachable = set()
     stack = [entry, *entries]
     while stack:
@@ -363,12 +405,17 @@ def analyze(instructions, entry, *, exits=AAPCS_RETURN, callees=None, entries=()
                 live_in[pc], live_out[pc] = incoming, outgoing
                 changed = True
     return Flow(live_in, live_out, successors, frozenset(reachable), bool(open_flow & reachable),
-                unknown_entry or any(pc not in instructions for pc in (entry, *entries)), data)
+                unknown_entry or any(pc not in instructions for pc in (entry, *entries)), data,
+                frozenset(unresolved & reachable))
 
 
 def summarize(instructions, entry, *, callees=None, indirect=None, tables=None):
-    observed = analyze(instructions, entry, exits=frozenset(), callees=callees, indirect=indirect, tables=tables)
-    returned = analyze(instructions, entry, exits=MACHINE, callees=callees, indirect=indirect, tables=tables)
+    saved = private_leaf_saves(instructions, entry)
+    observed = analyze(instructions, entry, exits=frozenset(), callees=callees, indirect=indirect,
+                       tables=tables, private_saves=saved)
+    returned = analyze(instructions, entry, exits=MACHINE, callees=callees, indirect=indirect,
+                       tables=tables, private_saves=saved)
     if entry not in observed.live_in:
         return OPAQUE
-    return Effect(observed.live_in[entry], MACHINE - returned.live_in[entry])
+    # The restored register remains live for its caller, even if a local write killed it.
+    return Effect(observed.live_in[entry], MACHINE - (returned.live_in[entry] | saved))

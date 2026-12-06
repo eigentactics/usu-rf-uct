@@ -26,9 +26,19 @@
       "342eab991f2202371ccd43b713401d851e4a9b83321e4915c38d1334b3302d13",
       "3e5838657304a4be55c7f30cf1910db22292c250ec5aae086d9fb53bf36ff1b5",
       "606b78daf4ca75658479b86dbb5c720784ffed1b91db25831ad0007ffffaab36"
+    ],
+    "2026-12-06-review-hal-34227233": [
+      "a5b17b1e38e3a6d15cae15b50fec70e51baf90659bbf05118a3af350a5cb0ea6",
+      "09260158fb54db3db843c05bf9dda57d0161511f194544401d276d5c2baf7b9a",
+      "31a1a25d4d4fd0c6d2575d3378101cd3c9fb7f5fadb617491d51238d92496d36"
     ]
   },
   "upheld": {
+    "PTI_AuxdataOutput": [
+      [5, 4, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [14, 2, "R-BXNS", "2026-12-06-review-hal-34227233"],
+      [14, 7, "R-BLXLR", "2026-12-06-review-hal-34227233"]
+    ],
     "RAIL_GetTxPowerDbm": [
       [21, 1, "R-RANGE", "2026-12-06-review-0220"]
     ],
@@ -236,6 +246,22 @@
       [18, 2, "R-BXNS", "2026-12-06-adversarial"],
       [18, 7, "R-BLXLR", "2026-12-06-adversarial"]
     ],
+    "sli_rail_232a85da35fb8aa0cd28c39542df9730": [
+      [12, 5, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [20, 5, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [30, 5, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [38, 1, "R-DEADREG", "2026-12-06-review-hal-34227233"],
+      [41, 1, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [53, 1, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [64, 5, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [76, 5, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [88, 5, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [114, 0, "R-RANGE", "2026-12-06-review-hal-34227233"],
+      [164, 4, "R-FLAGS", "2026-12-06-review-hal-34227233"],
+      [164, 6, "R-RANGE", "2026-12-06-review-hal-34227233"],
+      [176, 4, "R-FLAGS", "2026-12-06-review-hal-34227233"],
+      [176, 6, "R-RANGE", "2026-12-06-review-hal-34227233"]
+    ],
     "sli_rail_2867cf1f7327fd002fccf5d8ded311be": [
       [16, 2, "R-BXNS", "2026-12-06-applicability"],
       [16, 7, "R-BLXLR", "2026-12-06-applicability"],
@@ -399,6 +425,26 @@
       [7, 6, "R-PAD", "2026-12-06-review-init-6f69d665"],
       [7, 7, "R-PAD", "2026-12-06-review-init-6f69d665"]
     ],
+    "sli_rail_436bf61abb715dbe168d75ac0bccdfdf": [
+      [8, 2, "R-BXNS", "2026-12-06-review-hal-34227233"],
+      [8, 7, "R-BLXLR", "2026-12-06-review-hal-34227233"],
+      [10, 0, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 1, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 2, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 3, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 4, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 5, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 6, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [10, 7, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 0, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 1, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 2, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 3, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 4, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 5, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 6, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [11, 7, "R-PAD", "2026-12-06-review-hal-34227233"]
+    ],
     "sli_rail_43ae21a22b6204273e89e527a423910e": [
       [4, 2, "R-SAMEVAL", "2026-12-06-follow-up"],
       [16, 4, "R-FLAGS", "2026-12-06-applicability"]
@@ -561,6 +607,24 @@
       [25, 1, "R-SAMEVAL", "2026-12-06-review-init-6f69d665"],
       [35, 4, "R-SAMEVAL", "2026-12-06-review-init-6f69d665"]
     ],
+    "sli_rail_7c201d3a9ca88f5ac3f4c5533bfc9411": [
+      [13, 0, "R-RANGE", "2026-12-06-review-hal-34227233"],
+      [21, 4, "R-DEADREG", "2026-12-06-review-hal-34227233"],
+      [31, 0, "R-DEADREG", "2026-12-06-review-hal-34227233"],
+      [33, 2, "R-RANGE", "2026-12-06-review-hal-34227233"]
+    ],
+    "sli_rail_7c4474e9c252fd93501bbf7d6298f3d3": [
+      [30, 4, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [30, 5, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [30, 6, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [30, 7, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [31, 0, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [31, 1, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [31, 2, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [31, 3, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [31, 4, "R-SCRATCH", "2026-12-06-review-init-6f69d665"],
+      [31, 6, "R-SCRATCH", "2026-12-06-review-init-6f69d665"]
+    ],
     "sli_rail_7eef505a2ab2bf9ba8257b9a73e538f4": [
       [4, 4, "R-FLAGS", "2026-12-06-follow-up"],
       [26, 0, "R-PAD", "2026-12-06-applicability"],
@@ -689,6 +753,9 @@
       [75, 5, "R-PAD", "2026-12-06-applicability"],
       [75, 6, "R-PAD", "2026-12-06-applicability"],
       [75, 7, "R-PAD", "2026-12-06-applicability"]
+    ],
+    "sli_rail_8e616e8a6f516b4e161bcfdd2d0c1453": [
+      [4, 4, "R-FLAGS", "2026-12-06-review-init-6f69d665"]
     ],
     "sli_rail_91df45e96a2874f76867d6f26ae534a0": [
       [2, 4, "R-FLAGS", "2026-12-06-applicability"],
@@ -829,6 +896,9 @@
       [23, 6, "R-PAD", "2026-12-06-applicability"],
       [23, 7, "R-PAD", "2026-12-06-applicability"]
     ],
+    "sli_rail_a9bb67b608f5883ed6b475e254b2ae21": [
+      [4, 4, "R-FLAGS", "2026-12-06-review-init-6f69d665"]
+    ],
     "sli_rail_abc7196ead04976a18289a1791500047": [
       [11, 4, "R-DEADREG", "2026-12-06-adversarial"],
       [28, 4, "R-FLAGS", "2026-12-06-adversarial"],
@@ -921,6 +991,10 @@
       [18, 7, "R-BLXLR", "2026-12-06-applicability"],
       [22, 2, "R-BXNS", "2026-12-06-applicability"],
       [22, 7, "R-BLXLR", "2026-12-06-applicability"]
+    ],
+    "sli_rail_cd2294a9b77625e0ea5276bdf2a90514": [
+      [24, 4, "R-FLAGS", "2026-12-06-review-hal-34227233"],
+      [30, 0, "R-DEADREG", "2026-12-06-review-hal-34227233"]
     ],
     "sli_rail_cdbd2ef4368f95ff8e91482f629bd134": [
       [16, 2, "R-BXNS", "2026-12-06-applicability"],
@@ -1059,6 +1133,10 @@
     "sli_rail_dadf1c52f26190429dcacf7151424c68": [
       [36, 4, "R-FLAGS", "2026-12-06-adversarial"],
       [56, 2, "R-BXNS", "2026-12-06-adversarial"]
+    ],
+    "sli_rail_df21cd846fe2c2c767ed33585799c7e8": [
+      [18, 2, "R-RANGE", "2026-12-06-review-hal-34227233"],
+      [24, 5, "R-RANGE", "2026-12-06-review-hal-34227233"]
     ],
     "sli_rail_e5d70455f7278c7165877ad98724511c": [
       [6, 2, "R-RANGE", "2026-12-06-review-init-6f69d665"],

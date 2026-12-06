@@ -55,10 +55,13 @@ ABI scratch register may still hold a live input across an internal call.
 [Procedure Call Standard for the Arm Architecture](https://github.com/ARM-software/abi-aa/blob/2025Q1/aapcs32/aapcs32.rst).
 
 The grading replay rejects the reviewed unpredictable Thumb encodings,
-including BX or BLX before the final IT slot. It uses two code and call-stub
-placements and varies entry NZCV, exercising both carry values at each
-input. Every surviving substitution needs a review that covers the current
-body, configuration and caller domain.
+including nested IT blocks, BX or BLX before the final IT slot, and
+reserved register-list bits in Thumb-2 multiple-transfer instructions. It varies entry NZCV,
+exercising both carry values at each input, and uses two code and call-stub
+placements by default. The RX classifier adds a placement with LR bit 12
+set, as seen at its linked radio caller. Every surviving substitution needs
+a review that covers the current body, configuration and caller domain.
+[Armv8-M Architecture Reference Manual, C1.2.3, IT and STM](https://community.arm.com/cfs-file/__key/communityserver-discussions-components-files/471/DDI0553B_5F00_y_5F00_armv8m_5F00_arm.pdf#page=455).
 
 ## Mechanical review
 
@@ -89,11 +92,16 @@ including when the walk starts inside an IT block. For a call, the checker uses
 the state that either linked definition reads and the state that both
 definitions definitely overwrite. A BL installs a new LR before the callee
 runs. An indirect BLX can read the old LR as its target. The checker follows
-return observations
-through known direct callers and tail branches, including post-call uses
-in the same archive member. The accessor's declared result words are live
-at its return. It resolves an indirect target when a
-single-entry instruction chain computes the tagged address from immediate
+return observations through known direct callers and every edge in a tail
+chain. Supply the exact GNU linker maps with `--retail-map` and
+`--replacement-map` to apply the same-object restriction for `r2`, `r3` and
+`r12` at each positively identified object boundary. Unknown ownership
+keeps those registers live wherever they may be read. The JSON binds the map
+hashes to the ELF hashes. The accessor's declared result words are live at
+its return. A balanced leaf frame can save and restore callee-saved words
+without observing them when no instruction can inspect the frame. A scratch
+register pushed to the stack remains a read. The checker resolves an indirect
+target when a single-entry instruction chain computes the tagged address from immediate
 values and immutable linked data. An opaque operation keeps
 potentially observable state live. [Arm Thumb-2 branch and call sequences](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/branch-and-call-sequences-explained).
 

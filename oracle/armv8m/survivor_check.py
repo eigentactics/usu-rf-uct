@@ -11,7 +11,7 @@ import tempfile
 
 from .thumb_conditions import equal_store_address, predicate_proof
 from .thumb_flow import (AAPCS_RETURN, ARITHMETIC, FLAG_FORMS, GENERAL, LOGICAL, OPAQUE, SAFE_DESTINATION,
-                         Effect, analyze, changed_flags, immediate, opcode, parse_listing, register, registers)
+                         Effect, analyze, changed_flags, effect, immediate, opcode, parse_listing, register, registers)
 
 LOAD_EXTENSIONS = {("ldrb", "ldrsb"): 8, ("ldrsb", "ldrb"): 8,
                    ("ldrh", "ldrsh"): 16, ("ldrsh", "ldrh"): 16}
@@ -99,6 +99,19 @@ def branch_proof(original, mutant, body):
     return {}
 
 
+def store_writeback(original, mutant):
+    """Find the changed destination of a STRD with the same memory effect."""
+    if (original.op == mutant.op == "strd" and len(original.operands) == len(mutant.operands) == 3
+            and original.operands[:2] == mutant.operands[:2]):
+        plain, writeback = sorted((original.operands[2], mutant.operands[2]), key=len)
+        if plain.endswith("]") and writeback == plain + "!":
+            changed = effect(original).writes ^ effect(mutant).writes
+            stored = registers(",".join(original.operands[:2]))
+            if len(changed) == 1 and changed <= GENERAL and not changed & stored:
+                return changed
+    return frozenset()
+
+
 def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=ReturnProof(),
                     dead_lr=ReturnProof(), immutable_thumb=None, body=None, entries=()):
     """Return a proposed classification with the concrete proof conditions."""
@@ -143,6 +156,14 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
                     "retail_call_sites": dead_lr.retail_calls, "replacement_call_sites": dead_lr.replacement_calls}
         return {"reason": "ordinary LR or dead LR at every linked caller is unproved"}
 
+    live = flow.live_out[site]
+    measured = {"successors": flow.successors[site], "live_after": sorted(live)}
+    if changed := store_writeback(original, mutant):
+        measured["affected"] = sorted(changed)
+        if changed & live:
+            return {**measured, "reason": "the store writeback register is live"}
+        return {**measured, "rule": "R-DEADREG", "classification": "equivalent"}
+
     old_op, old_sets = opcode(original)
     new_op, new_sets = opcode(mutant)
     old_inputs = registers(",".join(original.operands))
@@ -151,12 +172,11 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return {"reason": "the substitution is outside the modeled register and flag forms"}
     if body and (truncated := truncation_proof(flow, original, mutant, body)):
         return truncated
-    live = flow.live_out[site]
-    measured = {"successors": flow.successors[site], "live_after": sorted(live)}
     if old_op == "cmp" and new_op == "sub" and new_sets and mutant.operands:
-        destination = register(mutant.operands[0])
+        destinations = effect(mutant).writes & GENERAL
         subtraction = mutant.operands[1:] if len(mutant.operands) > 2 else mutant.operands
-        if original.operands == subtraction and destination in GENERAL:
+        if original.operands == subtraction and len(destinations) == 1:
+            destination, = destinations
             if subtraction == (destination, "#0"):
                 return {**measured, "rule": "R-SAMEVAL", "classification": "equivalent", "affected": []}
             measured["affected"] = [destination]
@@ -173,16 +193,16 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return {**measured, "reason": "a changed flag is live"}
 
     if old_op in SAFE_DESTINATION and old_sets == new_sets and original.operands and mutant.operands:
-        old_destination = register(original.operands[0])
-        new_destination = register(mutant.operands[0])
+        old_destinations = effect(original).writes & GENERAL
+        new_destinations = effect(mutant).writes & GENERAL
         same_sources = original.operands[1:] == mutant.operands[1:]
-        if old_sets and (not same_sources or old_destination == new_destination):
+        if old_sets and (not same_sources or old_destinations == new_destinations):
             return {**measured, "reason": "the changed operands can change live flags"}
-        if old_destination in GENERAL and new_destination in GENERAL:
+        if len(old_destinations) == len(new_destinations) == 1:
             # Flag-setting two-operand ALU forms can use the destination as an input.
             if old_sets and len(original.operands) == 2 and old_op not in {"mov", "mvn"}:
                 return {**measured, "reason": "the changed destination can change a live data operand or flags"}
-            affected = {old_destination, new_destination}
+            affected = old_destinations | new_destinations
             measured["affected"] = sorted(affected)
             if not affected & live:
                 return {**measured, "rule": "R-DEADREG", "classification": "equivalent"}
@@ -305,6 +325,7 @@ def review_body(pinned, retail, replacement, symbol, positions, *, secure_only):
                          "mutation": decoded, **result})
     return {"body": symbol, "retail_start": start, "replacement_start": other.pc,
             "alternate_entries": other_entries, "unknown_control_flow": flow.unknown_flow,
+            "unresolved_transfers": sorted(pc - start for pc in flow.unresolved_transfers),
             "retail_indirect_entries": retail.indirect_entries(function),
             "replacement_indirect_entries": replacement.indirect_entries(other),
             "observed_on_return": sorted(exits), "positions": rows}
@@ -319,12 +340,15 @@ def main():
     parser.add_argument("--sdk", required=True, type=Path)
     parser.add_argument("--retail", required=True, type=Path)
     parser.add_argument("--replacement", required=True, type=Path)
+    parser.add_argument("--retail-map", type=Path, help="linker map from the retail ELF's exact link")
+    parser.add_argument("--replacement-map", type=Path, help="linker map from the replacement ELF's exact link")
     parser.add_argument("--survivors-dir", required=True, type=Path)
     parser.add_argument("--secure-only", action="store_true", help="use the reviewed Secure-only configuration")
     parser.add_argument("symbols", nargs="*")
     args = parser.parse_args()
     pinned = archives(args.sdk)
-    retail, replacement = Image(args.retail), Image(args.replacement)
+    retail = Image(args.retail, link_map=args.retail_map)
+    replacement = Image(args.replacement, link_map=args.replacement_map)
     symbols = args.symbols or sorted(path.stem for path in args.survivors_dir.glob("*.json"))
     if not symbols:
         parser.error("no survivor lists were selected")
@@ -336,6 +360,7 @@ def main():
         positions = json.loads((args.survivors_dir / f"{symbol}.json").read_text())
         reports[symbol] = review_body(pinned, retail, replacement, symbol, positions, secure_only=args.secure_only)
     print(json.dumps({"retail_sha256": retail.sha256, "replacement_sha256": replacement.sha256,
+                      "retail_map_sha256": retail.link_map_sha256, "replacement_map_sha256": replacement.link_map_sha256,
                       "secure_only": args.secure_only, "subjects": reports}, indent=2))
 
 

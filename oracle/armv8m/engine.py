@@ -44,6 +44,14 @@ def validate_thumb32(first, second):
     if first & 0xfbef == 0xf04d and second & 0x8000 == 0:
         raise ValueError("UNPREDICTABLE Thumb ORR (immediate) with SP as source")
 
+    # DDI0553B.y C1.2.3. The multiple-transfer encodings require a clear
+    # SP list bit, and the store forms require a clear PC list bit as well.
+    multiple_transfer = first & 0xffd0
+    if multiple_transfer in (0xe880, 0xe890, 0xe900, 0xe910):
+        reserved = 0x2000 if first & 0x10 else 0xa000
+        if second & reserved:
+            raise ValueError("CONSTRAINED UNPREDICTABLE Thumb multiple-transfer register list")
+
     # A zero byte cannot use the replicated forms of T32ExpandImm_C.
     modified_immediate = first & 0xfa00 == 0xf000 and second & 0x8000 == 0
     expansion = ((first >> 10) & 1) << 3 | ((second >> 12) & 7)
@@ -65,6 +73,8 @@ def thumb_it_end(code, offset, slots):
         if address + 2 > len(code):
             raise ValueError("Thumb IT block extends beyond the body")
         instruction, = struct.unpack_from("<H", code, address)
+        if thumb_it_slots(instruction):
+            raise ValueError("UNPREDICTABLE nested Thumb IT block")
         if slot + 1 < slots and instruction & 0xff00 == 0x4700:
             raise ValueError("UNPREDICTABLE Thumb BX or BLX before the last IT slot")
         address += 4 if instruction >= 0xe800 else 2

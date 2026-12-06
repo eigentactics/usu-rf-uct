@@ -11,8 +11,8 @@ import struct
 import subprocess
 
 from .objects import ELFFile, allocated, digest
-from .thumb_flow import (AAPCS_RETURN, GENERAL, MACHINE, OPAQUE, SAVED, TableBranch, analyze, effect, immediate, is_return,
-                         parse_listing, register, summarize)
+from .thumb_flow import (AAPCS_RETURN, GENERAL, IPA_SCRATCH, MACHINE, OPAQUE, SAVED, TableBranch, analyze, effect,
+                         immediate, is_return, parse_listing, register, summarize)
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,7 @@ def register_offset(operand):
 
 
 class Image:
-    def __init__(self, path):
+    def __init__(self, path, *, link_map=None):
         self.path = Path(path)
         self.sha256 = digest(self.path)
         names = defaultdict(list)
@@ -90,6 +90,25 @@ class Image:
         self.instructions = parse_listing(listing)
         self.functions = {pc: Function(pc, sizes[pc], tuple(names[pc])) for pc in sizes}
         self.starts = sorted(self.functions)
+        self.input_objects = {}
+        self.link_map_sha256 = None
+        if link_map is not None:
+            from tools.link_owners import map_ranges, owner
+
+            link_map = Path(link_map)
+            map_text = link_map.read_text()
+            ranges = map_ranges(map_text)
+            starts = [first for first, _, _ in ranges]
+            map_symbols = defaultdict(set)
+            for address, name in re.findall(r"^[ \t]+0x([0-9a-f]+)[ \t]+(\S+)[ \t]*$", map_text, re.M):
+                if name in self.symbols:
+                    map_symbols[name].add(int(address, 16))
+            for pc, function in self.functions.items():
+                source = owner(ranges, starts, pc)
+                if (source is not None and owner(ranges, starts, pc + function.size - 1) == source
+                        and any(map_symbols[name] == {pc} for name in function.names)):
+                    self.input_objects[pc] = source
+            self.link_map_sha256 = digest(link_map)
         self.inbound = defaultdict(list)
         self.materialized = set()
         self.previous = {}
@@ -265,9 +284,11 @@ class Image:
                 if incoming.kind in {"b", "cbz", "cbnz"} and self.owner(incoming.pc) == function:
                     yield from trace(incoming.pc, register_name)
             previous = self.previous.get(before)
-            if previous is None or previous.pc < function.pc or previous.op.startswith(".") or is_return(previous):
+            if previous is None or previous.pc < function.pc or previous.op.startswith("."):
                 return
-            if not previous.predicate and previous.op in {"b", "bx", "bxns", "tbb", "tbh"}:
+            action = effect(previous)
+            if (not previous.predicate and (is_return(previous) or "pc" in action.writes
+                                            or previous.op in {"b", "bx", "bxns", "tbb", "tbh"})):
                 return
             if previous.op in {"bl", "blx", "blxns"}:
                 if self.preserves_register(previous.target, register_name):
@@ -278,7 +299,6 @@ class Image:
                     for source in trace(previous.pc, register_name):
                         yield replace(source, assumed_preserved_at=(*source.assumed_preserved_at, previous.pc))
                 return
-            action = effect(previous)
             if action is OPAQUE:
                 return
             if previous.predicate or register_name not in action.writes:
@@ -443,13 +463,18 @@ class Image:
             if parent is None:
                 return MACHINE
             returned = self.observed_on_return(parent, (*pending, pc))
-            if site.kind == "bl":
-                flow = self.flow(parent, exits=returned)
-                if site.pc not in flow.reachable:
-                    return MACHINE
-                observed |= flow.live_out[site.pc]
-            else:
-                observed |= returned
+            flow = self.flow(parent, exits=returned)
+            if site.pc not in flow.reachable:
+                return MACHINE
+            if site.kind in {"bl", "blx"}:
+                returned = flow.live_out[site.pc]
+            elif site.kind not in {"b", "cbz", "cbnz"}:
+                return MACHINE
+            caller_object, callee_object = self.input_objects.get(parent.pc), self.input_objects.get(pc)
+            if caller_object and callee_object and caller_object != callee_object:
+                # Apply the ABI boundary at every edge, including intervening tail transfers.
+                returned -= IPA_SCRATCH
+            observed |= returned
         self._return_observations[pc] = observed
         return observed
 

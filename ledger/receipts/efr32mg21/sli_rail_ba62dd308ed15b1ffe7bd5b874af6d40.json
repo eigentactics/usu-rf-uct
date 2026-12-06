@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "radio-clamp-transition-timing",
-    "oracle_files_sha256": "e4f2058a28cba2cb7f92fad08b8d86d822d47d18fe94c87a7c1d9379523d4009"
+    "oracle_files_sha256": "de536a61453edc00e79a90d183dcd270461152d19851d5f77d603dff1f1420fc"
   },
   "engines": {
     "used": [
@@ -31,14 +31,14 @@
   "fixture": {
     "cases": 20,
     "held": true,
-    "unclassified_survivors": 24
+    "unclassified_survivors": 22
   },
   "mutation_sweep": {
     "tried": 224,
-    "caught": 200,
-    "survivors": 24,
-    "unreviewed_survivors": 24,
-    "survivor_positions_sha256": "8962a44be91a590eb5fc2073147600dfcb14dd44ec41edb122684cc0ddbea78c"
+    "caught": 202,
+    "survivors": 22,
+    "unreviewed_survivors": 22,
+    "survivor_positions_sha256": "b6a78795063b566709e0541630d75b9a9110c86d6b5294ebd49360b545b2de16"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
