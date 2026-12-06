@@ -2468,7 +2468,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Validate the FIFO start offset and pass the initial length to the FIFO helper.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sl_rail_set_tx_fifo.json",
-      "notes": "10 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "8 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_2867cf1f7327fd002fccf5d8ded311be": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

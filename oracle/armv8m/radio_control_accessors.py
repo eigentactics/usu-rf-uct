@@ -71,6 +71,13 @@ def configure_fifo_case(initial, offset, status, fill):
                    call_results=((CONFIG_FIFO, status),))
 
 
+def configure_fifo_cases():
+    yield from sweep(configure_fifo_case, (0, 7, 0xffe1), (0, 0x23), (0, 33))
+    for offset, status in ((0x100, 0), (0, 14)):
+        for fill in FILLS:
+            yield configure_fifo_case(7, offset, status, fill)
+
+
 def registers_case(arguments, addresses, fill):
     return Fixture(bytes([fill]) * PAGE, arguments, fill, write_registers(*addresses))
 
@@ -171,7 +178,7 @@ RADIO_CONTROL_ACCESSORS = (
             RSSI_OFFSET, aliases=("RAIL_SetRssiOffset",), branch_sites=(2,)),
     Accessor("sl_rail_set_tx_fifo", "rail_data.o", "configure-tx-fifo.c",
              ("handle", "buffer", "size", "initial", "offset"), (8, 0xa, 0x18, 0x1a),
-             partial(sweep, configure_fifo_case, (0, 7, 0xffe1), (0, 0x23), (0, 33)),
+             configure_fifo_cases,
              calls=(Call(CONFIG_FIFO, ("handle", "buffer", "size", "initial")),
                     Call(SET_FIFO_OFFSET, ("handle", "offset")))),
     Accessor("sli_rail_2867cf1f7327fd002fccf5d8ded311be", "rfhal_protimer.o", "radio-enable-protimer-irq.c", (), (),
