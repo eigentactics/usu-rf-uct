@@ -32,8 +32,9 @@ the order the summary prints them:
              so stubs are not narrowed by family) select every verify.py body; verify_btdm_flash.py
              reaches 59 files and verify_ble_mesh.py 6. Other files (case tables, *_live_args.json,
              .S stubs) count by directory: VERIFIER_ROOTS, closed over ROOT_DEPS (rv32-capacity
-             also loads leaf-campaign/support.S, rom-survey, remove-getter-bodies.py; parallel-*,
-             channel-policy and rate-negotiation load leaf-campaign). Markdown and test_*.py
+             also loads leaf-campaign/support.S, rom-survey, remove-getter-bodies.py; leaf-campaign
+             also loads the public reach receipts; parallel-*, channel-policy and rate-negotiation
+             load leaf-campaign). Markdown and test_*.py
              select nothing. btdm_app_fixtures/<NAME>.py selects body NAME like a case file.
   global     sdk/c3-radio-archives.sha256 changed: every body.
 
@@ -61,7 +62,7 @@ VERIFIER_ROOTS = {
     "oracle/rv32": ["oracle/rv32/", "tools/rom-survey/", "tools/remove-getter-bodies.py",
                                "tools/leaf-campaign/support.S"],
     "tools/leaf-campaign": ["tools/leaf-campaign/", "tools/build-wifi-archive.py",
-                               "tools/audit-getter-link.py"],
+                               "tools/audit-getter-link.py", "tools/reach-receipts/"],
     "tools/parallel-rate": ["tools/parallel-rate/", "tools/leaf-campaign/"],
     "tools/parallel-channel": ["tools/parallel-channel/", "tools/leaf-campaign/"],
     "bench/channel-policy": ["bench/channel-policy/", "tools/leaf-campaign/", "tools/remove-getter-bodies.py"],

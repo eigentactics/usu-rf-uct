@@ -1,0 +1,24 @@
+{
+  "schema": "c3-rust-reach-receipt/1",
+  "ledger_key": "cnx_rc_search",
+  "body": {
+    "archive": "libnet80211.a",
+    "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+    "member": "wl_cnx.o",
+    "section": ".text.cnx_rc_search",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "67163537bded12d6cc9f8590d72086607928b67509b8236624c0fffc12d29367",
+      "caller": "scan_parse_beacon",
+      "site": "0x4201de84",
+      "workload": "c3-rust-12/paired-open-candidates-10dbm",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/c3-rust-12/link-audit.json"
+    }
+  ],
+  "observations_total": 1
+}
