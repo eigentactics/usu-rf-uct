@@ -90,7 +90,7 @@ def stage(pinned, output, symbols=GET_CHANNEL):
         for member, group in by_member.items():
             retail_member = read_member(retail, member)
             contents, relocations, exports = data_signature(retail_member)
-            local_globals = {}
+            retained_locals = {}
             removed = {spec.section: spec for spec in group}
             for spec in group:
                 code_for(retail_member, spec.symbol)
@@ -102,15 +102,20 @@ def stage(pinned, output, symbols=GET_CHANNEL):
                 exports = {entry for entry in exports if entry[4] != spec.section}
                 for global_ in spec.globals:
                     if global_.local_section is not None:
-                        local_globals[global_.symbol] = global_.local_section
+                        retained_locals[global_.symbol] = (global_.local_section, "STT_OBJECT", 0)
+                for call in spec.calls:
+                    if call.local:
+                        section = f".text.{call.symbol}"
+                        if section not in removed:
+                            retained_locals[call.symbol] = (section, "STT_FUNC", 1)
 
-            for name, section in local_globals.items():
+            for name, (section, kind, value) in retained_locals.items():
                 definition, = retail_member.get_section_by_name(".symtab").get_symbol_by_name(name)
-                if (definition["st_info"]["bind"] != "STB_LOCAL" or definition["st_value"] != 0
-                        or definition["st_info"]["type"] != "STT_OBJECT"
+                if (definition["st_info"]["bind"] != "STB_LOCAL" or definition["st_value"] != value
+                        or definition["st_info"]["type"] != kind
                         or definition["st_shndx"] != retail_member.get_section_index(section)):
-                    raise ValueError(f"unexpected local object definition for {name}")
-                exports.add((name, definition["st_size"], "STT_OBJECT", "STB_GLOBAL", section, 0))
+                    raise ValueError(f"unexpected retained local definition for {name}")
+                exports.add((name, definition["st_size"], kind, "STB_GLOBAL", section, value))
 
             detached = {}
             for section, entries in relocations.items():
@@ -126,7 +131,7 @@ def stage(pinned, output, symbols=GET_CHANNEL):
             trimmed = temporary / member
             with trimmed.open("wb") as stream:
                 subprocess.run(["arm-none-eabi-ar", "p", retail, member], stdout=stream, check=True)
-            promoted = [*local_globals, *(name for name, spec in detached.items() if spec.local)]
+            promoted = [*retained_locals, *(name for name, spec in detached.items() if spec.local)]
             if promoted:
                 subprocess.run(["arm-none-eabi-objcopy", *(f"--globalize-symbol={name}" for name in promoted),
                                 trimmed], check=True)
@@ -182,7 +187,8 @@ def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbol
 
                 owner = re.search(rf"^\s*{re.escape(spec.section)}\s+0x([\da-f]+)\s+0x([\da-f]+)\s+(.+)\({re.escape(member)}\)$",
                                   linked, re.MULTILINE)
-                if (not owner or (int(owner[1], 16), int(owner[2], 16)) != (address, len(actual))
+                section_size = members_seen[member].get_section_by_name(spec.section)["sh_size"]
+                if (not owner or (int(owner[1], 16), int(owner[2], 16)) != (address, section_size)
                         or (firmware_dir / owner[3]).resolve() != archive.resolve()):
                     raise ValueError(f"{label} map does not attribute {spec.symbol} to {member}")
                 print(f"{label}: {member} owns {', '.join(spec.exports)}")

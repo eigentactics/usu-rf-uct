@@ -90,9 +90,10 @@ linked image.
 Add driver body definitions to `oracle/armv8m/accessors.py`. A definition
 names its ELF symbol and member, source, register arguments, fixture sweep,
 and branch sites. The fixture can declare readable and writable MMIO
-registers, relocated globals, and direct or indirect call stubs with register
-arguments and return values. The grade command reports elapsed oracle time
-per body.
+registers, relocated globals, and direct or indirect call stubs. The stubs
+record register and stack arguments, can fill a caller-owned stack buffer,
+and can return a sequence of values for repeated calls. The grade command
+reports elapsed oracle time per body.
 Keep any `--survivors-dir` output in ignored local storage.
 
 Use the driver-archive link recipe to stage and audit a batch in one control
@@ -101,8 +102,8 @@ include their data replacements in the same replacement image. The individual
 staging and relink commands remain available for replaying existing receipts.
 The driver audit preserves the bytes and relocations of retained sections.
 It redirects calls within an archive member to the staged definitions and
-checks the original address and size of retained data symbols that the C
-replacements now reference.
+preserves the section-relative address and size of retained symbols that the
+C replacements now reference.
 
 ```sh
 power=sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369
@@ -152,6 +153,12 @@ python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
   state and setup, and event dispatch. The [batch A/B](../../evidence/efr32mg21/radio-hal-batch-ab.md)
   traced all ten replacements from channel-25 scans in one firmware image.
   Nine also ran during Thread HTTP requests. Their grades remain `fixture-held`.
+- The eleven-body PA and radio-control batch replaces callers and helpers
+  from the radio HAL trace. It covers PA supply and power dispatch, channel
+  selection and configuration, and radio-mode changes. All eleven ran during
+  channel-25 scans in a cumulative image. The transmit-power configuration
+  wrapper caught every single-bit mutation. The other ten fixtures have
+  survivors awaiting review. [PA and radio control A/B](../../evidence/efr32mg21/pa-radio-control-ab.md)
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,

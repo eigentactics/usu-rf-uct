@@ -25,9 +25,12 @@ def code_for(elf, symbol):
     index = elf.get_section_index(spec.section)
     section = elf.get_section(index)
     entry, = elf.get_section_by_name(".symtab").get_symbol_by_name(symbol)
-    if entry["st_shndx"] != index or entry["st_value"] != 1 or entry["st_size"] != section["sh_size"]:
+    size = entry["st_size"]
+    code = section.data()[:size]
+    padding = section.data()[size:]
+    if (entry["st_shndx"] != index or entry["st_value"] != 1 or not 0 < size <= section["sh_size"]
+            or padding not in (b"", bytes.fromhex("00bf"), bytes(2))):
         raise ValueError("expected an independent Thumb entry at section offset zero")
-    code = section.data()
     calls = {call.symbol for call in spec.calls if not call.indirect}
     globals_by_section = {global_.local_section: global_.symbol for global_ in spec.globals
                           if global_.local_section is not None}
@@ -88,7 +91,8 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
         compile_c(TARGET / "src" / spec.source, candidate_path)
         with candidate_path.open("rb") as stream:
             candidate, candidate_relocations = code_for(ELFFile(stream), symbol)
-    options = {"observe_result": spec.returns, "calls": spec.calls}
+    options = {"observe_result": spec.returns, "calls": spec.calls, "instruction_budget": spec.instruction_budget,
+               "relocated_data": bool(spec.globals)}
     targets = {global_.symbol: global_.address for global_ in spec.globals}
     targets.update({call.symbol: CODE + STUB_OFFSET + index * 2 for index, call in enumerate(spec.calls)})
     retail = bind(retail, retail_relocations, CODE, targets)

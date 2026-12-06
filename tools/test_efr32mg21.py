@@ -130,11 +130,12 @@ class SimplicityParity(unittest.TestCase):
                 self.assertTrue(body)
 
     def test_staged_batch_replaces_multiple_sections_in_one_member(self):
-        from oracle.armv8m.accessors import ACCESSORS, APPLY_RAC_FLAG, GET_CHANNEL, SAVED_RADIO_MASK, TX_POWER
+        from oracle.armv8m.accessors import (ACCESSORS, APPLY_RAC_FLAG, GET_CHANNEL, MODULE_ASSERT,
+                                            PA_SUPPLY, SAVED_RADIO_MASK, TX_POWER)
         from oracle.armv8m.objects import DRIVER, data_signature, read_member
 
         restore_mask = "sli_rail_3209015e469febd3aebf12c10b838c78"
-        symbols = (TX_POWER, GET_CHANNEL, APPLY_RAC_FLAG, restore_mask)
+        symbols = (TX_POWER, GET_CHANNEL, APPLY_RAC_FLAG, restore_mask, PA_SUPPLY)
         with tempfile.TemporaryDirectory() as temp:
             self.command("stage-accessors", temp, *symbols)
             archive = Path(temp) / DRIVER
@@ -156,6 +157,10 @@ class SimplicityParity(unittest.TestCase):
             _, relocations, _ = data_signature(trimmed)
             self.assertIn((0x12, 10, APPLY_RAC_FLAG, None),
                           relocations[".text.sli_rail_dadf1c52f26190429dcacf7151424c68"])
+            module = read_member(archive, ACCESSORS[PA_SUPPLY].member)
+            helper, = module.get_section_by_name(".symtab").get_symbol_by_name(MODULE_ASSERT)
+            self.assertEqual(helper["st_info"]["bind"], "STB_GLOBAL")
+            self.assertEqual(module.get_section(helper["st_shndx"]).name, f".text.{MODULE_ASSERT}")
 
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
         from oracle.armv8m.accessors import ACCESSORS, ASSERT_HELPER, SYMBOL_RATE, get_symbol_rate_case
