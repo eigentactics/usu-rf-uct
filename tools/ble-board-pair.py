@@ -59,14 +59,22 @@ class HostCheck:
         match = READY.match(line)
         if match and self.thread is None:
             self.ready = {"name": match[1].decode(), "addr": match[2].decode(), "token": match[3].decode()}
+            addr_type = re.search(rb" type=(\d+) ", line)
+            self.ready["addr_type"] = addr_type[1].decode() if addr_type else "0"
             self.thread = threading.Thread(target=self._run, daemon=True)
             self.thread.start()
 
     def _run(self):
         out = self.directory / f"{self.name}-host.json"
-        command = [self.args.checker_python, "-B", str(ANALYSIS / "ble_host_check.py"),
-                   "--name", self.ready["name"], "--token", self.ready["token"],
-                   "--adapter", self.args.adapter, "--json", str(out)]
+        if self.args.peer_port:
+            # A C3 central peer (targets/esp32c3/ble-peer) instead of the host adapter.
+            command = [sys.executable, "-B", str(ANALYSIS / "ble_peer_check.py"), "--port", str(self.args.peer_port),
+                       "--name", self.ready["name"], "--addr", self.ready["addr"],
+                       "--addr-type", self.ready["addr_type"], "--token", self.ready["token"], "--json", str(out)]
+        else:
+            command = [self.args.checker_python, "-B", str(ANALYSIS / "ble_host_check.py"),
+                       "--name", self.ready["name"], "--token", self.ready["token"],
+                       "--adapter", self.args.adapter, "--json", str(out)]
         with (self.directory / f"{self.name}-host.log").open("w") as log:
             code = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=120).returncode
         try:
@@ -161,6 +169,8 @@ def main():
     parser.add_argument("--no-restore", action="store_true")
     parser.add_argument("--output", required=True, type=Path, help="new output directory under ignored local/")
     parser.add_argument("--adapter", default="hci0")
+    parser.add_argument("--peer-port", type=Path,
+                        help="a C3 running targets/esp32c3/ble-peer as the BLE central, instead of --adapter")
     parser.add_argument("--checker-python", default=str(Path.home() / ".local/share/c3-ble/venv/bin/python"),
                         help="Python with bleak for ble_host_check.py")
     parser.add_argument("--serial-timeout", type=int, default=120)
@@ -187,16 +197,20 @@ def main():
         with ExitStack() as stack:
             cpp.lock(stack, f"c3-{args.port.name}.lock", args.lock_timeout)
             update = stack.enter_context(cpp.activity("board", args.port.name, args.task, "Preparing"))
-            cpp.lock(stack, f"c3-bt-{args.adapter}.lock", args.lock_timeout)
-            adapter = subprocess.run(["bluetoothctl", "show"], capture_output=True, text=True).stdout
-            (args.output / "adapter.txt").write_text(adapter)
-            if "Powered: yes" not in adapter:
-                raise cpp.RigError(f"host adapter {args.adapter} is not powered")
+            if args.peer_port:
+                cpp.lock(stack, f"c3-{args.peer_port.name}.lock", args.lock_timeout)
+                (args.output / "adapter.txt").write_text("c3-peer\n")
+            else:
+                cpp.lock(stack, f"c3-bt-{args.adapter}.lock", args.lock_timeout)
+                adapter = subprocess.run(["bluetoothctl", "show"], capture_output=True, text=True).stdout
+                (args.output / "adapter.txt").write_text(adapter)
+                if "Powered: yes" not in adapter:
+                    raise cpp.RigError(f"host adapter {args.adapter} is not powered")
             all_images = dict(images)
             if args.restore:
                 all_images["restore"] = args.restore
             (args.output / "run.json").write_text(json.dumps({
-                "port": str(args.port), "adapter": args.adapter,
+                "port": str(args.port), "adapter": "c3-peer" if args.peer_port else args.adapter,
                 "images": {n: hashlib.sha256(p.read_bytes()).hexdigest() for n, p in all_images.items()},
             }, indent=2) + "\n")
             update("Checking the board's partition table")
