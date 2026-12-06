@@ -2757,7 +2757,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Compute PROTIMER conversion factors and program the clocks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_a2bb09bbf0f5a66273c06b6551b0acd9.json",
-      "notes": "49 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "One arithmetic-residue case kills the observable rounding-bias survivor. Of the 48 remaining single-bit survivors, 23 were upheld in review-init-6f69d665 and 25 await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "RAIL_GetTxPowerDbm": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
