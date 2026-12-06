@@ -41,9 +41,11 @@ EXTRA_CFLAGS = []
 # Retail statics (stripped names) that the verified sources reference: member -> (symbol, section, kind).
 # The sections are the ones the oracle binds the same names to (families/coexist*.py).
 STATICS = {
-    "coexist_core.o": [("coex_enabled_ref", ".bss.coex_enabled_ref", "object")],
+    "coexist_core.o": [("coex_enabled_ref", ".bss.coex_enabled_ref", "object"),
+                       ("rodata_CSWTCH_26", ".rodata.CSWTCH$26", "object")],          # coex_core_timer_idx_get's table
     "coexist_param.o": [("bss_s_coex_rom_data_init", ".bss.s_coex_rom_data_init", "object")],
-    "coexist_api.o": [("s_set_lpclk_source_cb", ".bss.s_set_lpclk_source_cb", "object")],
+    "coexist_api.o": [("s_set_lpclk_source_cb", ".bss.s_set_lpclk_source_cb", "object"),       # the C3 sources' name
+                      ("bss_s_set_lpclk_source_cb", ".bss.s_set_lpclk_source_cb", "object")],  # the S3 sources' name
     "coexist_dbg.o": [("dram1_2", ".dram1.2", "object")],          # s_coex_gpio_debug_cb (4 bytes)
 }
 RETAIL = Path(os.environ.get("IDF_PATH", Path.home() / "esp/esp-idf")) / "components/esp_coex/lib/esp32s3/libcoexist.a"
