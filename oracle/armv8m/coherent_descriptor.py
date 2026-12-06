@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""Replace the coherent descriptor and entries in the module config layout."""
+"""Replace the coherent channel config in the module config layout."""
 
 from pathlib import Path
 import re
@@ -14,9 +14,12 @@ from .objects import CONFIG, ELFFile, TARGET, compile_c, data_signature, members
 MEMBER = "rail_config.o"
 SOURCE = TARGET / "src/mgm210l-coherent-channel-config.c"
 ENTRIES_SOURCE = TARGET / "src/mgm210l-coherent-channel-entries.c"
+METADATA_SOURCE = TARGET / "src/mgm210l-channel-metadata.c"
 SECTION = f".rodata.{ROOT}"
 ENTRIES_SECTION = ".rodata.ieee802154_2p4_coherent_channels"
-SECTION_SIZES = {SECTION: 24, ENTRIES_SECTION: 72}
+ATTR_SECTION = ".data.channelConfigEntryAttr_1"
+STACK_SECTION = ".rodata.stackInfo_1"
+SECTION_SIZES = {SECTION: 24, ENTRIES_SECTION: 72, ATTR_SECTION: 8, STACK_SECTION: 2}
 LOCAL_DEPENDENCIES = ("channelConfigEntryAttr_1", "stackInfo_1")
 
 
@@ -26,7 +29,8 @@ def audit_origins(map_path, origins):
         matches = re.findall(rf"^[ \t]+{re.escape(section)}[ \t]*\n"
                              r"[ \t]+0x[\da-f]+[ \t]+0x([\da-f]+)[ \t]+(.+?)[ \t]*$",
                              linked, re.MULTILINE)
-        if len(matches) != 1 or (int(matches[0][0], 16), matches[0][1]) != (SECTION_SIZES[section], origin):
+        payloads = [(int(size, 16), owner) for size, owner in matches if int(size, 16)]
+        if payloads != [(SECTION_SIZES[section], origin)]:
             raise ValueError(f"the map does not attribute the complete {section} to {origin}")
 
 
@@ -45,7 +49,7 @@ def local_dependencies(elf):
     return dependencies
 
 
-def stage(pinned, sdk, output, *, source=SOURCE, entries_source=ENTRIES_SOURCE):
+def stage(pinned, sdk, output, *, source=SOURCE, entries_source=ENTRIES_SOURCE, metadata_source=METADATA_SOURCE):
     retail = pinned[CONFIG]
     output = output.resolve()
     destination = output / CONFIG
@@ -66,28 +70,33 @@ def stage(pinned, sdk, output, *, source=SOURCE, entries_source=ENTRIES_SOURCE):
         original, remainder = work / "retail.o", work / "remainder.o"
         with original.open("wb") as stream:
             subprocess.run(["arm-none-eabi-ar", "p", retail, MEMBER], stdout=stream, check=True)
-        # Remove stale DWARF and expose the two local dependencies to the partial linker.
+        # Leave empty sections for relocations from retained channel arrays to target.
+        empty = work / "empty.bin"
+        empty.touch()
         subprocess.run(["arm-none-eabi-objcopy", "--strip-debug",
-                        *(f"--remove-section={section}" for section in SECTION_SIZES),
+                        f"--remove-section={SECTION}", f"--remove-section={ENTRIES_SECTION}",
+                        f"--update-section={ATTR_SECTION}={empty}", f"--update-section={STACK_SECTION}={empty}",
                         *(f"--globalize-symbol={name}" for name in LOCAL_DEPENDENCIES),
                         original, remainder], check=True)
 
-        replacements = {SECTION: (source, work / "coherent-descriptor.o"),
-                        ENTRIES_SECTION: (entries_source, work / "coherent-entries.o")}
-        for source_path, object_path in replacements.values():
+        descriptor, entries, metadata = (work / name for name in ("descriptor.o", "entries.o", "metadata.o"))
+        replacements = ((source, descriptor), (entries_source, entries), (metadata_source, metadata))
+        for source_path, object_path in replacements:
             compile_c(source_path, object_path, "-DEFR32MG21A010F1024IM32", *(f"-I{path}" for path in includes))
         script = work / "sections.ld"
-        # Keep both replacements in their original slots within the member's input section order.
+        # Keep all replacements in their original slots within the member's input section order.
         rules = "".join(f"  {name} : {{ *({name}) }}\n" for name in sections)
         script.write_text("SECTIONS\n{\n" + rules + "}\n")
         partial, member_map = work / "partial.o", work / "member.map"
         subprocess.run(["arm-none-eabi-ld", "-r", "-T", script, "-Map", member_map, "-o", partial,
-                        remainder, *(obj for _, obj in replacements.values())], check=True)
-        audit_origins(member_map, {section: str(obj) for section, (_, obj) in replacements.items()})
+                        remainder, descriptor, entries, metadata], check=True)
+        audit_origins(member_map, {SECTION: str(descriptor), ENTRIES_SECTION: str(entries),
+                                   ATTR_SECTION: str(metadata), STACK_SECTION: str(metadata)})
 
         combined = work / MEMBER
         subprocess.run(["arm-none-eabi-objcopy",
                         *(f"--localize-symbol={name}" for name in LOCAL_DEPENDENCIES),
+                        "--strip-symbol=reconstructed_channel_attributes", "--strip-symbol=reconstructed_stack_info",
                         partial, combined], check=True)
 
         with combined.open("rb") as stream:
@@ -107,4 +116,5 @@ def stage(pinned, sdk, output, *, source=SOURCE, entries_source=ENTRIES_SOURCE):
 
     print(f"{sections[SECTION][2]} matching descriptor bytes, {len(relocations[SECTION])} matching relocations")
     print(f"{sections[ENTRIES_SECTION][2]} matching entry bytes, {len(relocations[ENTRIES_SECTION])} matching relocations")
+    print(f"{sections[ATTR_SECTION][2] + sections[STACK_SECTION][2]} matching shared metadata bytes")
     return destination

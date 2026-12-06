@@ -118,6 +118,32 @@
       "size": 72,
       "coverage": "pending",
       "evidence": "Compiled typed entry array owns the original section in the partial link. All six relocations and their local and global bindings match. The relink with the descriptor is byte-identical."
+    },
+    "channelConfigEntryAttr_1": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_config.o",
+      "section": ".data.channelConfigEntryAttr_1",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-channel-metadata.c",
+      "source_sha256": "89eaad384cf15768463a07ab7b7e8fab2c802617f7454ab3fcf5f0b33b4c5f9c",
+      "source_closure_sha256": "a41428c5a930e89f491da74db4f4b4b1fdaef612ee23ab0adb26068c87ca2d41",
+      "size": 8,
+      "coverage": "pending",
+      "evidence": "Compiled SDK metadata provides all section bytes in the partial link. The local object symbol and all incoming relocations match. The relink with the coherent descriptor and entries is byte-identical."
+    },
+    "stackInfo_1": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_config.o",
+      "section": ".rodata.stackInfo_1",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-channel-metadata.c",
+      "source_sha256": "89eaad384cf15768463a07ab7b7e8fab2c802617f7454ab3fcf5f0b33b4c5f9c",
+      "source_closure_sha256": "a41428c5a930e89f491da74db4f4b4b1fdaef612ee23ab0adb26068c87ca2d41",
+      "size": 2,
+      "coverage": "pending",
+      "evidence": "Compiled SDK metadata provides all section bytes in the partial link. The local object symbol and all incoming relocations match. The relink with the coherent descriptor and entries is byte-identical."
     }
   }
 }
