@@ -28,6 +28,19 @@ class ReturnProof:
         return bool(self.retail_calls and self.replacement_calls and self.retail_lr_ordinary)
 
 
+def measured_effect_rule(*, value_equal=False, dead_registers=(), dead_flags=(), modulus=False):
+    """Name a review rule from the effect that the proof actually measured."""
+    if modulus:
+        return "R-MOD"
+    if dead_registers:
+        return "R-DEADREG"
+    if dead_flags:
+        return "R-FLAGS"
+    if value_equal:
+        return "R-SAMEVAL"
+    raise ValueError("the measured effect does not establish an equivalence rule")
+
+
 def truncation_proof(flow, original, mutant, body):
     if not original.operands or not mutant.operands or flow.successors[original.pc] != (original.next,):
         return {}
@@ -63,7 +76,7 @@ def truncation_proof(flow, original, mutant, body):
             old, new = immediate(original.operands[-1]), immediate(mutant.operands[-1])
             equivalent = old is not None and new is not None and ((old ^ new) & ((1 << retained) - 1)) == 0
     if equivalent:
-        return {"rule": "R-MOD", "classification": "equivalent", "consumer": consumer.pc,
+        return {"rule": measured_effect_rule(modulus=True), "classification": "equivalent", "consumer": consumer.pc,
                 "observable_low_bits": retained, "live_after_consumer": sorted(flow.live_out[consumer.pc])}
     return {}
 
@@ -94,7 +107,7 @@ def branch_proof(original, mutant, body):
     before = branch_path(original.target, original.pc, body)
     after = branch_path(mutant.target, original.pc, body)
     if before and after and before[-1] == after[-1]:
-        return {"rule": "R-SAMEVAL", "classification": "equivalent",
+        return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
                 "retail_branch_path": before, "mutation_branch_path": after}
     return {}
 
@@ -134,7 +147,7 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         old_address, new_address = original.operands[2], mutant.operands[2]
         address, subtract_zero = sorted((old_address, new_address), key=len)
         if address.endswith("]") and subtract_zero == address[:-1] + ", #-0]":
-            return {"rule": "R-SAMEVAL", "classification": "equivalent",
+            return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
                     "reason": "both encodings address the same base with no writeback"}
     if body and (same_address := equal_store_address(flow, original, mutant, body, entries)):
         return same_address
@@ -162,7 +175,7 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         measured["affected"] = sorted(changed)
         if changed & live:
             return {**measured, "reason": "the store writeback register is live"}
-        return {**measured, "rule": "R-DEADREG", "classification": "equivalent"}
+        return {**measured, "rule": measured_effect_rule(dead_registers=changed), "classification": "equivalent"}
 
     old_op, old_sets = opcode(original)
     new_op, new_sets = opcode(mutant)
@@ -178,10 +191,12 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         if original.operands == subtraction and len(destinations) == 1:
             destination, = destinations
             if subtraction == (destination, "#0"):
-                return {**measured, "rule": "R-SAMEVAL", "classification": "equivalent", "affected": []}
+                return {**measured, "rule": measured_effect_rule(value_equal=True),
+                        "classification": "equivalent", "affected": []}
             measured["affected"] = [destination]
             if destination not in live:
-                return {**measured, "rule": "R-DEADREG", "classification": "equivalent"}
+                return {**measured, "rule": measured_effect_rule(dead_registers=destinations),
+                        "classification": "equivalent"}
             return {**measured, "reason": "the subtraction result is live"}
     if old_op != new_op or old_op not in FLAG_FORMS | SAFE_DESTINATION:
         return {"reason": "the substitution is outside the modeled register and flag forms"}
@@ -189,7 +204,7 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         affected = changed_flags(original) | changed_flags(mutant)
         measured["affected"] = sorted(affected)
         if not affected & live:
-            return {**measured, "rule": "R-FLAGS", "classification": "equivalent"}
+            return {**measured, "rule": measured_effect_rule(dead_flags=affected), "classification": "equivalent"}
         return {**measured, "reason": "a changed flag is live"}
 
     if old_op in SAFE_DESTINATION and old_sets == new_sets and original.operands and mutant.operands:
@@ -205,7 +220,8 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
             affected = old_destinations | new_destinations
             measured["affected"] = sorted(affected)
             if not affected & live:
-                return {**measured, "rule": "R-DEADREG", "classification": "equivalent"}
+                return {**measured, "rule": measured_effect_rule(dead_registers=affected),
+                        "classification": "equivalent"}
             return {**measured, "reason": "a changed register is live"}
     return {**measured, "reason": "the modeled flag and destination proofs do not apply"}
 

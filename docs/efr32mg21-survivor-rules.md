@@ -94,7 +94,11 @@ differing bits and the wider value is dead. It checks R-RANGE when the
 linked definitions bound both inputs of a comparison. The walk starts
 from the archive-backed retail instructions. It follows direct branches,
 bounded inline table branches and the predicates on individual IT slots,
-including when the walk starts inside an IT block. For a call, the checker uses
+including when the walk starts inside an IT block. For PC-relative `TBB`
+and `TBH`, the table starts four bytes after the instruction at either
+Thumb halfword alignment. [Arm Instruction Set Reference Guide, TBB and TBH](https://documentation-service.arm.com/static/6245c734b059dc5ff9a8bdab#page=386).
+
+For a call, the checker uses
 the state that either linked definition reads and the state that both
 definitions definitely overwrite. A BL installs a new LR before the callee
 runs. An indirect BLX can read the old LR as its target. The checker follows
