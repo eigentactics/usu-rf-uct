@@ -321,12 +321,12 @@
       "source_sha256": "e36d06ce7e8c898faf41266747800bda943efb3cf7564dedbefc45cc23612c17",
       "source_closure_sha256": "641cbbc27025f989123d251c79219caf563fcfeefb3e184ab872bb78f8df98cd",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "6/6",
       "source_kind": "oracle-author-pilot",
       "contract": "Select and apply the channel in a critical section. On successful application, update the channel flag when the radio condition is active.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_f6dbb0a8d6338735e61b94958eb4964b.json",
-      "notes": "29 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 29 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_63a89db964f651a01db7d72312883c55": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1630,12 +1630,12 @@
       "source_sha256": "4d46adfbfeaf22567c1b58ebf98f747e621473cb0d7b5c24ebb0aa861a2840be",
       "source_closure_sha256": "01215139ee302431f87fea45b1f86cde53b8a749b9cf9cb77d732ae329831c4d",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "2/2",
       "source_kind": "oracle-author-pilot",
       "contract": "Apply the requested PHY and normalize the relevant options before updating the radio.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_66d345e90816f39971179025c7079256.json",
-      "notes": "20 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 20 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build. The linked d2508 wrapper is address-taken; approval uses its all-entry invariant that r2 is set to zero, not exclusivity of a tail entry."
     },
     "sli_rail_f3943c2e36906a503d93e1ea68d18ac2": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1800,12 +1800,12 @@
       "source_sha256": "e92d29b4c2fc068b730ba47bc7408f75870c9f8737ec9ed6be4818ae78aa330e",
       "source_closure_sha256": "c60d3f6cddcc96cd156f404ee430f1b3bf86b0f513f2516902a1bd64300d6738",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "0/0",
       "source_kind": "oracle-author-pilot",
       "contract": "Return the idle yield callback status.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_a8ad4c6e1a6fd4bd419176ffe7e198ac.json",
-      "notes": "2 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 2 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_f9e5228e0d9c01913b590cb22fe86427": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2242,12 +2242,12 @@
       "source_sha256": "7433e05c3be3ce5530078cb4a5b65ec44180d36704d8b67575b1b92715de7f76",
       "source_closure_sha256": "92aa7ccabc8fcf3e1fea10484c03fc88f65f54a77d44678324e122baf1e30b5f",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "3/3",
       "source_kind": "oracle-author-pilot",
       "contract": "Clamp an enabled state transition delay to the supported range.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_ba62dd308ed15b1ffe7bd5b874af6d40.json",
-      "notes": "22 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 22 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sl_rail_set_state_timing": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2565,12 +2565,12 @@
       "source_sha256": "13bd90d657683d4daa41a7613b1425e2889b09c3c90cccd593221a556d21ae44",
       "source_closure_sha256": "4e542f1066d7228e39573c797059f062064f4348fbf28f596d837afd82668cbd",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "4/4",
       "source_kind": "oracle-author-pilot",
       "contract": "Read the RAC state and follow the transmit-side wait or return path.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_4bcf13a8aca9daa76feae0225ecd6008.json",
-      "notes": "31 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 31 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sl_rail_get_symbol_rate": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2667,12 +2667,12 @@
       "source_sha256": "0da3c1752d4bb6ef78293e6e44ffd370caca033f66fdff0944a5330b97bb8dfe",
       "source_closure_sha256": "16e11d1782dd660e733839929192cb411a1fc0625dfc2bc5cf58397ffecfa50a",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "9/9",
       "source_kind": "oracle-author-pilot",
       "contract": "Configure requested FIFO buffers and clear settings on the corresponding failure paths.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_7e61d0565567ab0020244c3cf3f002a7.json",
-      "notes": "17 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 17 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_f0f851116f368bc625e2a9fc0cccaa69": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2684,12 +2684,12 @@
       "source_sha256": "556e018e14f1d8ec27954b0328377b58066e5867e54f49a13809dea9c8a58d84",
       "source_closure_sha256": "9b06b7c8c352b7b33d6de26b535fe948c5c3357ec14fbb5311e958e505190af4",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "4/4",
       "source_kind": "oracle-author-pilot",
       "contract": "Apply the PHY configuration and select the lowest listed channel.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_f0f851116f368bc625e2a9fc0cccaa69.json",
-      "notes": "10 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 10 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_86983bfebc3fcf81f3ab3444e4625a88": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2820,12 +2820,12 @@
       "source_sha256": "54c1697f7d372c4a02a6c1209f40e0fa1a078ab8408607584d9e2aa601add377",
       "source_closure_sha256": "cb9fc21c4ffbde83f571e8e3e715ccd2e48ecf8ab548dd7e6b303e85077f60ba",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "1/1",
       "source_kind": "oracle-author-pilot",
       "contract": "Return whether every requested radio option bit is enabled.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_10ac1cf98a783c6bdb18657a1d32c8ed.json",
-      "notes": "2 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 2 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_788b3657c509a8fc304f09cc58d808a3": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -3058,12 +3058,12 @@
       "source_sha256": "c7cd9c9c5c6122b4d2e09000cbf554d1bf6b2a1eb2118be1d1a877fc2a91a9d2",
       "source_closure_sha256": "baaf80ca93b45468719223aff0dc383238e2934f5532dc6376d69ab2d800612b",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "4/4",
       "source_kind": "oracle-author-pilot",
       "contract": "Validate the RX buffer limit and apply it in the permitted RAC modes.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_2fd87bc1616c65bab5aaf8241d078d01.json",
-      "notes": "24 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 24 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_9743c96ef075be688881e5d1e5667476": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

@@ -28,18 +28,22 @@ class ReturnProof:
         return bool(self.retail_calls and self.replacement_calls and self.retail_lr_ordinary)
 
 
-def measured_effect_rule(*, value_equal=False, range_equal=False, dead_registers=(), dead_flags=(), modulus=False):
-    """Name a review rule from the effect that the proof actually measured."""
+def measured_effect_rule(*, value_equal=False, range_bound=False, dead_registers=(), dead_flags=(), modulus=False):
+    """Name a rule from the measured effect and any assumption used to prove it.
+
+    ``value_equal`` without an assumption is R-SAMEVAL.  The same equality is
+    R-RANGE when it needs a reachable-operand bound.
+    """
+    if range_bound and not value_equal:
+        raise ValueError("a range bound must support a measured value equality")
     if modulus:
         return "R-MOD"
     if dead_registers:
         return "R-DEADREG"
     if dead_flags:
         return "R-FLAGS"
-    if range_equal:
-        return "R-RANGE"
     if value_equal:
-        return "R-SAMEVAL"
+        return "R-RANGE" if range_bound else "R-SAMEVAL"
     raise ValueError("the measured effect does not establish an equivalence rule")
 
 
