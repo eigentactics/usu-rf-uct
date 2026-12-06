@@ -32,7 +32,7 @@ searches (`--no-tables` skips them):
 |---|---|
 | `oracle/rv32/calleeargs_live.json`, `calleeargs_slots.json` | `python3 -B oracle/rv32/calleeargs_live.py --osi-elf local/cumulative-check/removed/c3_diagnostic.elf` (after tier 2's build) |
 | `oracle/rv32/calleeargs_btdm.json` | `python3 -B oracle/rv32/btdm_live_args.py --calleeargs` |
-| `oracle/rv32/calleeargs_links.json` | `python3 -B oracle/rv32/table_links.py` |
+| `oracle/rv32/calleeargs_links.json` | `python3 -B oracle/rv32/table_links.py` (reads the shipped `calleeargs_label_sites.json`: every call-site label of the arity sweep, as function names, call-site offsets and call counts) |
 | `tools/rom-survey/rom_tables.json` | `python3 -B tools/rom-survey/generate_rom_tables.py` |
 | `tools/rom-survey/rom_functions.json` | `python3 -B tools/rom-survey/generate_rom_functions.py` (after rom_tables.json) |
 | `tools/rom-survey/rom_exec.json` | `python3 -B tools/rom-survey/classify_rom_exec.py` (after rom_functions.json) |

@@ -33,9 +33,32 @@ A test whose data is not in this tree is **skipped with its tier and the missing
 for the Xtensa suite). Nothing converts a failure into a skip: when the data is present, the
 test runs and its result counts. Count the skips per tier in the release notes.
 
-Tier 3 data: `oracle/regenerate-cases.py` (searched pools; a full run takes hours and has not
-yet been repeated from a clean checkout), and the generated tables listed in
-`oracle/README.md`.
+Tier 3 data: `oracle/regenerate-cases.py` (the generated tables listed in `oracle/README.md`,
+then the searched pools), starting from the authored inputs the tree ships (the hand-written
+case files and `oracle/rv32/calleeargs_label_sites.json`).
+
+### Tier 3 and the case pools
+
+**Tier 3 cannot yet reproduce the graded pools from this tree.** The searches are seeded but
+stop on wall-clock time budgets, so a regenerated pool is not the pool a grade was made with.
+The grades rest on the development pools, which embed retail observations and are not
+published. A full regeneration from a clean checkout (2026-12-06, 8 parallel jobs on a 24-core
+host, nice 19) measured, against the development pools:
+
+| Generator | Case files | Regenerated | Same size | Smaller | Cases regenerated / graded |
+|---|---:|---:|---:|---:|---:|
+| RV32 `case_search.py` | 1,083 | 1,036 | 894 | 105 | 3,463 / 3,917 (88%) |
+| RV32 `btdm_flash_search.py` | 610 | 545 | 455 | 76 | 1,535 / 1,833 (84%) |
+| RV32 `mesh_cases.py` | 443 | 430 | 162 | 75 | 2,705 / 2,726 (99%) |
+| RV32 `ble_mesh_search.py` | 262 | 230 | 91 | 126 | 701 / 1,787 (39%) |
+| S3 `phy_prepare` | 286 | 286 | 2 | 280 | 17,444 / 34,743 (50%) |
+
+The 97 S3 libcoexist sets (`augment.py`) were all regenerated (337 cases added, 0 left
+unclassified). On those pools, with the shipped hand-written cases, tier 3 fails 4 Xtensa tests
+(all from the smaller `phy_prepare` sets) and 2 RV32 tests (`test_ble_mesh_generic_labels`;
+`test_wave58_layout`, whose `wave58_cases.json` has no generator in the plan yet). Until the searches are made
+deterministic (iteration budgets instead of time), treat tier 3 here as a check of the
+machinery, not as a reproduction of the grades.
 
 ### Known failures
 

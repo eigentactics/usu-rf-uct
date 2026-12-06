@@ -180,6 +180,10 @@ tools/check.sh 3          # generated oracle data: Xtensa suite, pool-dependent 
 Tier 1 and 2 run in CI. A test that needs data this repository does not ship (generated case
 pools and tables, or the private evidence archive) is skipped with its tier and the missing
 file; `oracle/regenerate-cases.py --dry-run` shows what the case-pool rebuild would run.
+**Tier 3 cannot yet reproduce the graded case pools:** the searches stop on time budgets, and a
+clean-checkout regeneration produced from 39% to 99% of the graded cases per generator
+(`docs/RELEASE.md`, "Tier 3 and the case pools"). The grades rest on the development pools,
+which embed retail observations and are not published.
 
 **Runtime dependency, installed separately: Unicorn.** The RV32 oracle and the Xtensa
 cross-check import the `unicorn` Python module at run time. Unicorn is GPL-2.0 and is not

@@ -6,18 +6,20 @@
 The development tree kept about 30 MB of searched cases next to the oracles: inputs found
 by running the retail bodies under emulation, plus what retail did with them. They are
 derived from Espressif's archives, so this repository ships only case-manifest.json (which
-function, which generator, which seed) and this script.
+function, which generator, which seed), this script, and the authored inputs the searches
+start from: the hand-written case files (generator "hand", shipped as they are and not
+searched) and oracle/rv32/calleeargs_label_sites.json.
 
 usage: oracle/regenerate-cases.py [--target rv32|xtensa] [--only SUBSTRING] [--dry-run] [--no-tables] [--osi-elf ELF]
 
 Every search needs the pinned archives (run sdk/fetch-and-verify.sh first) and Unicorn
-for the RV32 side; expect hours, not minutes, for the full set. Searches are seeded, but
-several stop on a time budget, so a regenerated pool can differ in size from the one the
-published grades used; the oracle re-grades against whatever pool is present.
-Cases marked "hand" were written by people, not searched; they are not regenerated.
-Status: the command lines below follow each generator's own usage text, and the dry-run
-plan is tested (oracle/test_regenerate_cases.py). The full run has NOT yet been repeated
-from a clean checkout, so treat a regenerated pool as unverified until it has been.
+for the RV32 side; expect hours, not minutes, for the full set.
+LIMITATION: the searches are seeded but stop on wall-clock time budgets, so a regenerated pool
+is not the pool the published grades used, and tier 3 on it does not reproduce them. A full
+run from a clean checkout (2026-12-06, docs/RELEASE.md "Tier 3 and the case pools") produced
+markedly smaller pools for some generators. The grades rest on the development pools, which
+embed retail observations and are not published. Deterministic (iteration-budgeted) searches
+are planned.
 """
 import argparse
 import collections
@@ -84,7 +86,7 @@ def rv32_commands(entries):
                              f"integer seed, not {seed!r}")
         groups[(e["generator"], str(Path(e["file"]).parent), seed)].append(e["function"])
     if hand:
-        yield ["#", f"{len(hand)} hand-written RV32 case file(s) are not regenerable"]
+        yield ["#", f"{len(hand)} hand-written RV32 case file(s) are shipped in the tree (not searched)"]
     for (gen, directory, seed), names in sorted(groups.items()):
         out = RV / directory
         py = [sys.executable, "-B"]
@@ -120,8 +122,11 @@ def xtensa_commands(entries):
         yield [sys.executable, "-B", "-m", "oracle.phy_prepare", *by["phy_prepare"]]
     for n in by.get("case_search", []):
         yield [sys.executable, "-B", "-m", "oracle.case_search", n]
+    if by.get("augment"):
+        # the libcoexist sets extend hand-written fixtures (augment.py), they are not searched from a pool
+        yield [sys.executable, "-B", "-m", "oracle.augment", "--jobs", "4", *by["augment"]]
     if by.get("hand"):
-        yield ["#", f"{len(by['hand'])} hand-written S3 case file(s) are not regenerable"]
+        yield ["#", f"{len(by['hand'])} hand-written S3 case file(s) are shipped in the tree (not searched)"]
 
 
 def main():

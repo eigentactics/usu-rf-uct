@@ -1,0 +1,85 @@
+{
+ "function": "bt_mesh_addr_in_uar",
+ "member": "uar.c.o",
+ "generator": "handcrafted",
+ "handcrafted_note": "a0 = &entry->uar (forwarding-table entry + 4 in df.c.o callers: addi a0,s0,4), a1 = u16 address (mv a1,s1). Case 0-3: length-present UAR start 0x0100, length 5 (bytes 01 02 05 40: byte1/byte3 differ from the length byte); case 4-6: single-address UAR start 0x0100 with a non-1 byte 2. Addresses at start-1, start, start+len-1, start+len.",
+ "cases": [
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    256
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "01020540"
+   }
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    260
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "01020540"
+   }
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    261
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "01020540"
+   }
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    255
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "01020540"
+   }
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    256
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "00020540"
+   }
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    257
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "00020540"
+   }
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    255
+   ],
+   "z41": false,
+   "patches": {
+    "0x2800": "00020540"
+   }
+  }
+ ]
+}

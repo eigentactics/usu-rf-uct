@@ -1,0 +1,28 @@
+{
+ "function": "mesh_nwk_task_deinit",
+ "seed": null,
+ "generator": "hand (lane D seqdiff-mesh)",
+ "note": "Case 1, second deinit: mesh_nwk_task already NULL (the first deinit cleared it) while esp_mesh_free_mbox reports an error for the already-freed mailbox (ret slot 0xab0 = 1). Retail returns the NULL it loaded from mesh_nwk_task (lw a0,0(s0); beqz a0 at +0x64), not the free_mbox result. Found by seqdiff mesh_parent: esp_mesh_nwk_task_deinit twice (D-?, mesh_nwk_task_deinit). Case 2, first deinit of a live network task: mesh_nwk_mbox (0x22ac) holds what esp_mesh_create_mbox stored (queue handle, mutex handle, flags byte 1 = with mutex) and mesh_nwk_task is set (base 1); retail clears all three words (+0x50..+0x58).",
+ "cases": [
+  {
+   "base": 0,
+   "args": [],
+   "diff": [
+    [
+     2736,
+     "01000000"
+    ]
+   ]
+  },
+  {
+   "base": 1,
+   "args": [],
+   "diff": [
+    [
+     8876,
+     "802f4000802f400001000000"
+    ]
+   ]
+  }
+ ]
+}

@@ -50,7 +50,8 @@ NEEDS = {
                                ("Exemptions", "romelf", [])],
     "test_btdm_flash_auto_seeds": [("Pass2Choices.test_discovery_refinds_the_hand_seeds", "romelf", [])],
     "test_w59_osi_arity": [("OsiArity", "romelf", [])],
-    "test_mesh_streams": [("MeshStreams", "pools", ["oracle/rv32/ble_mesh_cases/timeout_handler.json"])],
+    # tests evidence/search-btapp/mesh_streams.py, which is not published (its case file now is)
+    "test_mesh_streams": [("MeshStreams", "private", ["evidence/search-btapp/mesh_streams.py"])],
     "test_btdm_world": [("*", "sdk", []), ("*", "romelf", [])],
     "test_rom_real": [("*", "pools", ROM_EXEC)],
     "test_archive_out": [("ArchiveTable.test_rows", "private", ["evidence/archive-out-*"])],

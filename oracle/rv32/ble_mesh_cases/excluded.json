@@ -1,0 +1,530 @@
+{
+ "opcodes_aggregator_status": [
+  {
+   "case": {
+    "base": 12,
+    "args": [
+     4204544,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b04": "3d"
+    },
+    "env_patches": {},
+    "ret_seq": [
+     0,
+     4478976,
+     255,
+     4478976,
+     0,
+     4478976,
+     30,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0
+    ]
+   },
+   "index": "s0",
+   "replaced_by": "s0 (in place)",
+   "reason": "buf->data is 0x03020100, the base case's pattern bytes, not a pointer. Retail callers (the access layer's opcode dispatch, bt_mesh_model_recv) pass a net_buf_simple whose data points at the received PDU, so only bt_hex/compressed_buf_out ever read it and the emulator recorded an unmapped read. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 16,
+    "args": [
+     4204544,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     2
+    ],
+    "z41": false,
+    "patches": {},
+    "env_patches": {},
+    "ret_seq": [
+     4478976,
+     0,
+     4294967295,
+     4478976,
+     0,
+     0,
+     4478976,
+     0,
+     0,
+     4478976,
+     0,
+     0,
+     4478976,
+     0
+    ]
+   },
+   "index": "s1",
+   "replaced_by": "s1 (in place)",
+   "reason": "buf->data is 0x03020100, the base case's pattern bytes, not a pointer. Retail callers (the access layer's opcode dispatch, bt_mesh_model_recv) pass a net_buf_simple whose data points at the received PDU, so only bt_hex/compressed_buf_out ever read it and the emulator recorded an unmapped read. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 12,
+    "args": [
+     4204544,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b04": "3d"
+    },
+    "env_patches": {},
+    "ret_seq": [
+     0,
+     4478976,
+     255,
+     4478976,
+     0,
+     4478976,
+     30,
+     4478976,
+     32883,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0,
+     4478976,
+     0
+    ]
+   },
+   "index": "s2",
+   "replaced_by": "s2 (in place)",
+   "reason": "buf->data is 0x03020100, the base case's pattern bytes, not a pointer. Retail callers (the access layer's opcode dispatch, bt_mesh_model_recv) pass a net_buf_simple whose data points at the received PDU, so only bt_hex/compressed_buf_out ever read it and the emulator recorded an unmapped read. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": "generic cases 0, 2, 6, 12, 14, 16, 18",
+   "index": "c0,c2,c6,c12,c14,c16,c18",
+   "replaced_by": null,
+   "reason": "Beyond domain, not excluded: the shared generic cases fill every buffer argument with pattern bytes, so buf->data is 0x03020100 or 0x01000302 and the error log's bt_hex reads an unmapped pointer. verify_ble_mesh.py has no per-body generic-case exclusion, so these still run; they compare the pointer and length passed (\"unmapped\", address, length), not buffer contents, and are not evidence for the logged bytes."
+  }
+ ],
+ "solic_pdu_rpl_items_status": [
+  {
+   "case": {
+    "base": 20,
+    "args": [
+     4478976,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b04": "0100"
+    },
+    "env_patches": {},
+    "ret_seq": [
+     1,
+     0,
+     4478976,
+     0,
+     1,
+     4478976
+    ]
+   },
+   "index": "s1",
+   "replaced_by": "s1 (in place)",
+   "reason": "buf->data is 0x03020100, the base case's pattern bytes, not a pointer. Retail callers (the access layer's opcode dispatch) pass a net_buf_simple whose data points at the received PDU. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  }
+ ],
+ "rpr_scan_start": [
+  {
+   "case": {
+    "base": 18,
+    "args": [
+     2,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b05": "00"
+    },
+    "env_patches": {
+     "0x44580c": "31"
+    },
+    "ret_seq": [
+     4478976,
+     1,
+     4478976,
+     2,
+     2,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976
+    ]
+   },
+   "index": "s2",
+   "replaced_by": "s2 (in place)",
+   "reason": "buf->data is 0x01000302 (pattern bytes) or 0x10 (s7), not a pointer. Retail callers (the access layer's opcode dispatch) pass a net_buf_simple whose data points at the received Remote Provisioning Scan Start PDU. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 18,
+    "args": [
+     2,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b05": "00"
+    },
+    "env_patches": {
+     "0x44580c": "31",
+     "0x44580e": "02",
+     "0x445810": "10"
+    },
+    "ret_seq": [
+     4478976,
+     1,
+     4478976,
+     2,
+     2,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976
+    ]
+   },
+   "index": "s3",
+   "replaced_by": "s3 (in place)",
+   "reason": "buf->data is 0x01000302 (pattern bytes) or 0x10 (s7), not a pointer. Retail callers (the access layer's opcode dispatch) pass a net_buf_simple whose data points at the received Remote Provisioning Scan Start PDU. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 18,
+    "args": [
+     2,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b05": "00"
+    },
+    "env_patches": {
+     "0x44580c": "31",
+     "0x44580e": "02",
+     "0x445810": "10"
+    },
+    "ret_seq": [
+     4478976,
+     1,
+     4478976,
+     2,
+     2,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4204928,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "index": "s4",
+   "replaced_by": "s4 (in place)",
+   "reason": "buf->data is 0x01000302 (pattern bytes) or 0x10 (s7), not a pointer. Retail callers (the access layer's opcode dispatch) pass a net_buf_simple whose data points at the received Remote Provisioning Scan Start PDU. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 18,
+    "args": [
+     255,
+     4204928,
+     4205312,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b00": "100000000200"
+    },
+    "env_patches": {
+     "0x44580c": "31"
+    },
+    "ret_seq": [
+     4478976,
+     0,
+     4478976,
+     2,
+     2,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     0,
+     0,
+     0
+    ]
+   },
+   "index": "s7",
+   "replaced_by": "s7 (in place)",
+   "reason": "buf->data is 0x01000302 (pattern bytes) or 0x10 (s7), not a pointer. Retail callers (the access layer's opcode dispatch) pass a net_buf_simple whose data points at the received Remote Provisioning Scan Start PDU. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes; the retail branch outcomes and log calls are the same, and the logged buffer is now its bytes (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  }
+ ],
+ "forwarding_table_entries_status": [
+  {
+   "case": {
+    "base": 1,
+    "args": [
+     4204544,
+     4204928,
+     4205311,
+     7,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2b04": "802f00"
+    },
+    "env_patches": {},
+    "ret_seq": [
+     4204928,
+     3954680709,
+     4478976,
+     4478976,
+     4478976,
+     63,
+     4478976,
+     4478976,
+     4478976,
+     6,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976
+    ]
+   },
+   "index": "s18",
+   "replaced_by": "s18 (in place)",
+   "reason": "buf is ARENA+0x27ff or +0x2aff (misaligned) with a data pointer of pattern bytes and, for s25/s27, a calloc result (ARENA+0x2800) that overlaps the buffer, so the entry writes shortened buf->len. Retail callers (the access layer's opcode dispatch) pass an aligned net_buf_simple over the received PDU, and bt_mesh_calloc returns fresh memory. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes (buf_model: a real Forwarding Table Entries Status PDU that ends at the same check); it reaches the same log call with the PDU's remaining bytes, by a different branch path (a real PDU instead of aliased memory; searched-case branch coverage is unchanged) (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 1,
+    "args": [
+     4204544,
+     32,
+     4205311,
+     7,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x2afc": "02",
+     "0x2b04": "802f00"
+    },
+    "env_patches": {
+     "0x445800": "802f"
+    },
+    "ret_seq": [
+     4204928,
+     3954680709,
+     4478976,
+     4478976,
+     4478976,
+     63,
+     4478976,
+     4478976,
+     4478976,
+     6,
+     4478976,
+     4478976,
+     4478976,
+     86,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976,
+     4478976
+    ]
+   },
+   "index": "s19",
+   "replaced_by": "s19 (in place)",
+   "reason": "buf is ARENA+0x27ff or +0x2aff (misaligned) with a data pointer of pattern bytes and, for s25/s27, a calloc result (ARENA+0x2800) that overlaps the buffer, so the entry writes shortened buf->len. Retail callers (the access layer's opcode dispatch) pass an aligned net_buf_simple over the received PDU, and bt_mesh_calloc returns fresh memory. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes (buf_model: a real Forwarding Table Entries Status PDU that ends at the same check); it reaches the same log call with the PDU's remaining bytes, by a different branch path (a real PDU instead of aliased memory; searched-case branch coverage is unchanged) (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 14,
+    "args": [
+     4204544,
+     4204928,
+     4204543,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x27ff": "410000",
+     "0x2868": "0000",
+     "0x2882": "fc00",
+     "0x2b00": "820000001f000000"
+    },
+    "env_patches": {},
+    "ret_seq": [
+     100,
+     10240,
+     0,
+     4204544,
+     5,
+     0,
+     22528,
+     0,
+     0,
+     0,
+     170,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "index": "s25",
+   "replaced_by": "s25 (in place)",
+   "reason": "buf is ARENA+0x27ff or +0x2aff (misaligned) with a data pointer of pattern bytes and, for s25/s27, a calloc result (ARENA+0x2800) that overlaps the buffer, so the entry writes shortened buf->len. Retail callers (the access layer's opcode dispatch) pass an aligned net_buf_simple over the received PDU, and bt_mesh_calloc returns fresh memory. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes (buf_model: a real Forwarding Table Entries Status PDU that ends at the same check); it reaches the same log call with the PDU's remaining bytes, by a different branch path (a real PDU instead of aliased memory; searched-case branch coverage is unchanged) (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": {
+    "base": 14,
+    "args": [
+     4204544,
+     2,
+     4204543,
+     4205696,
+     4206080,
+     4206464
+    ],
+    "z41": false,
+    "patches": {
+     "0x27ff": "800100",
+     "0x2868": "0000",
+     "0x2882": "fc00",
+     "0x2b00": "820000001f000000"
+    },
+    "env_patches": {},
+    "ret_seq": [
+     100,
+     10240,
+     0,
+     4204544,
+     3,
+     0,
+     22528,
+     144,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "index": "s27",
+   "replaced_by": "s27 (in place)",
+   "reason": "buf is ARENA+0x27ff or +0x2aff (misaligned) with a data pointer of pattern bytes and, for s25/s27, a calloc result (ARENA+0x2800) that overlaps the buffer, so the entry writes shortened buf->len. Retail callers (the access layer's opcode dispatch) pass an aligned net_buf_simple over the received PDU, and bt_mesh_calloc returns fresh memory. The replacement keeps the case's arguments and returns and points buf->data at mapped bytes (buf_model: a real Forwarding Table Entries Status PDU that ends at the same check); it reaches the same log call with the PDU's remaining bytes, by a different branch path (a real PDU instead of aliased memory; searched-case branch coverage is unchanged) (tools/lanes/small-radio-log.md, blemesh-lc-model)."
+  },
+  {
+   "case": "generic case 12",
+   "index": "c12",
+   "replaced_by": null,
+   "reason": "Beyond domain, not excluded: generic buffer of pattern bytes (buf->data 0x03020100) reaches the Invalid Path Origin UAR log; it still runs and compares only the pointer and length."
+  }
+ ]
+}

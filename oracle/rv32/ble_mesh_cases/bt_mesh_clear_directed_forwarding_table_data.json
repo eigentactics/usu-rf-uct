@@ -1,0 +1,70 @@
+{
+  "function": "bt_mesh_clear_directed_forwarding_table_data",
+  "seed": 42,
+  "generator": "handcrafted",
+  "cases": [
+    {
+      "base": 0,
+      "args": [
+        1
+      ],
+      "z41": true,
+      "patches": {},
+      "env_patches": {},
+      "ret_seq": [],
+      "ext_ret": {
+        "79": 0
+      }
+    },
+    {
+      "base": 0,
+      "args": [
+        1
+      ],
+      "z41": true,
+      "patches": {},
+      "env_patches": {},
+      "ret_seq": [],
+      "ext_ret": {
+        "79": 4204544,
+        "80": 0
+      }
+    },
+    {
+      "base": 0,
+      "args": [
+        1
+      ],
+      "z41": true,
+      "patches": {},
+      "env_patches": {},
+      "ret_seq": [
+        0
+      ],
+      "ext_ret": {
+        "79": 4204544,
+        "80": 1,
+        "84": 0,
+        "82": 0
+      }
+    },
+    {
+      "base": 0,
+      "args": [
+        1
+      ],
+      "z41": true,
+      "patches": {},
+      "env_patches": {},
+      "ret_seq": [
+        0
+      ],
+      "ext_ret": {
+        "79": 4204544,
+        "80": 1,
+        "84": 0,
+        "82": -1
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "function": "lld_adv_aux_offset_set",
+ "ledger_key": "btdm_flash::lld_adv_aux_offset_set",
+ "domain": "uint32_t auxiliary advertising offset from the vendor HCI command",
+ "cases": [
+  {
+   "base": 0,
+   "args": [
+    0
+   ],
+   "seed": 0
+  },
+  {
+   "base": 0,
+   "args": [
+    1
+   ],
+   "seed": 0
+  },
+  {
+   "base": 0,
+   "args": [
+    299
+   ],
+   "seed": 0
+  },
+  {
+   "base": 0,
+   "args": [
+    300
+   ],
+   "seed": 0
+  },
+  {
+   "base": 0,
+   "args": [
+    4080
+   ],
+   "seed": 0
+  },
+  {
+   "base": 0,
+   "args": [
+    4081
+   ],
+   "seed": 0
+  },
+  {
+   "base": 0,
+   "args": [
+    4294967295
+   ],
+   "seed": 0
+  }
+ ]
+}

@@ -35,7 +35,7 @@ class PublicDryRunTest(unittest.TestCase):
         self.assertTrue(m, last)
         manifest = json.loads((HERE / "case-manifest.json").read_text())
         hand = sum(e["generator"] == "hand" for e in manifest["rv32"])
-        self.assertIn(f"# {hand} hand-written RV32 case file(s) are not regenerable", r.stdout)
+        self.assertIn(f"# {hand} hand-written RV32 case file(s) are shipped in the tree (not searched)", r.stdout)
         self.assertGreater(int(m.group(1)), 1000)
 
     def test_hand_case_with_null_seed_is_set_aside(self):
@@ -44,7 +44,7 @@ class PublicDryRunTest(unittest.TestCase):
                 {"file": "mesh_cases/b.json", "function": "b", "generator": "case_search.py", "seed": 3},
                 {"file": "mesh_cases/c.json", "function": "c", "generator": "case_search.py", "seed": 1}]
         cmds = list(mod.rv32_commands(rows))
-        self.assertEqual(cmds[0], ["#", "1 hand-written RV32 case file(s) are not regenerable"])
+        self.assertEqual(cmds[0], ["#", "1 hand-written RV32 case file(s) are shipped in the tree (not searched)"])
         seeds = [c[c.index("--seed") + 1] for c in cmds[1:]]
         self.assertEqual(seeds, ["1", "3"])
 

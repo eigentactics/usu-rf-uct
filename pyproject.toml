@@ -22,3 +22,8 @@ bench = [
     'numpy==2.2.6 ; python_version < "3.11"',
     'numpy==2.3.5 ; python_version >= "3.11"',
 ]
+
+[tool.uv]
+# Not a project uv should manage: "uv run --with ..." in the tests must not resolve or lock it
+# (that wrote uv.lock into a checkout, 2f93a713). The pins live in requirements*.txt.
+managed = false

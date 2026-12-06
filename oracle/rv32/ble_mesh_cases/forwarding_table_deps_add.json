@@ -1,0 +1,2230 @@
+{
+ "function": "forwarding_table_deps_add",
+ "seed": 42,
+ "generator": "handcrafted",
+ "cases": [
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    4096
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    65531
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    65534
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    49152,
+    4204704,
+    0,
+    1
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    4204736,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    1,
+    4204736,
+    1,
+    4204736,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    4204736,
+    4204736,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    4204736,
+    1,
+    4204736,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000020040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000030040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204768,
+    0,
+    1,
+    0,
+    0,
+    4,
+    4204800,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204768,
+    0,
+    1,
+    0,
+    0,
+    4,
+    4204800,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    2,
+    2,
+    4204736,
+    1,
+    4204736,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    4204768,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204800,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    2,
+    1,
+    4204832,
+    16,
+    1,
+    4204864,
+    1,
+    17,
+    1,
+    0,
+    1,
+    32,
+    1,
+    4204864,
+    2,
+    33,
+    1,
+    0,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    2,
+    0,
+    4204736,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204800,
+    4204832,
+    32,
+    1,
+    4204864,
+    2,
+    33,
+    1,
+    4204864,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000020040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    49152,
+    4204704,
+    1,
+    0,
+    4204736,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204768,
+    4204832,
+    16,
+    1,
+    4204864,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000020040006028400000000000",
+    "0x2860": "00000000000000000000000000000000",
+    "0x28e0": "00000000000000000000000000000000",
+    "0x2900": "00000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204800,
+    0,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    0
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "802c4000020040006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    1,
+    0,
+    4294967292,
+    0,
+    1,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4207616,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    161,
+    4204705,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4478976,
+    0,
+    0,
+    4478976,
+    4478976
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2841": "100000040040006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    2,
+    0,
+    4204736,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204800
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000020040006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    4091,
+    4204704,
+    1,
+    0,
+    4204736,
+    1,
+    0,
+    1,
+    0,
+    4206464,
+    2,
+    4204768
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2841": "100000ff2740006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    1,
+    0,
+    0,
+    4204736,
+    1,
+    0,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "60284000040040006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    5,
+    4204704,
+    0,
+    2,
+    22530,
+    4204736,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    2,
+    4204800,
+    4204832,
+    32,
+    1,
+    4204864,
+    2,
+    33,
+    1,
+    4204864,
+    2,
+    0,
+    0,
+    4478976,
+    4478976
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    5,
+    4204576,
+    4204608
+   ],
+   "z41": true,
+   "patches": {
+    "0x2840": "c1284000ff2740006028400000000000",
+    "0x2861": "000000000000000000000000000000",
+    "0x28e1": "000000000000000000000000000000",
+    "0x2901": "000000000000000000000000000000"
+   },
+   "env_patches": {},
+   "ret_seq": [
+    1,
+    2,
+    46125,
+    4204704,
+    1,
+    0,
+    0,
+    4204736,
+    1,
+    0,
+    1,
+    2,
+    4204704,
+    4478976
+   ]
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940001000800000394000",
+    "0x3900": "01001000200002016100038000a10002"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    4209920,
+    4209920,
+    4209920,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "0100100000c001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    4209920,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000d00800000394000",
+    "0x3900": "0100100020000002a000c10004"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    4209920,
+    4209920,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000c00800000394000",
+    "0x3900": "02001000200001016000a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    4209920,
+    0,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000c00800000394000",
+    "0x3900": "02001000200001016000a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    4209920,
+    1,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000c00800000394000",
+    "0x3900": "02001000200001016000a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    4209920,
+    1,
+    4209920,
+    1,
+    4209920,
+    4209920,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "03001000200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "00101000200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01000080200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01000000200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000000001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000fbff01006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000feff01006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000ffff01006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000100001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "0100100000c00001a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000800800000394000",
+    "0x3900": "0100100020000000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000200001000000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "01001000200001001d0003"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000200001004000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "0100100020000200610002"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "0100100020000100600000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "0100100020000101600000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "01001000200000011f0002"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000200000012000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "0100100020000001e1ff20"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000b00800000394000",
+    "0x3900": "0100100020000001a00001"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000d00800000394000",
+    "0x3900": "01001000200001016100046400"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940001200800000394000",
+    "0x3900": "01001000200002026000c10002810002c200"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "01001000200001006000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "call_writes": {
+    "find_and_add_dependent_node": [
+     [
+      4,
+      "01"
+     ]
+    ]
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000a00800000394000",
+    "0x3900": "0100100020000001a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "call_writes": {
+    "find_and_add_dependent_node": [
+     [
+      4,
+      "01"
+     ]
+    ]
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000c00800000394000",
+    "0x3900": "01001000200001016000a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    4209920,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "call_writes": {
+    "find_and_add_dependent_node": [
+     [
+      4,
+      "01"
+     ]
+    ]
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  },
+  {
+   "base": 0,
+   "args": [
+    4204544,
+    4204928,
+    4208640
+   ],
+   "z41": false,
+   "patches": {
+    "0x3800": "003940000c00800000394000",
+    "0x3900": "01001000200001016000a000"
+   },
+   "env_patches": {},
+   "buf_model": true,
+   "ret_seq": [
+    4209664,
+    0,
+    0,
+    4209920,
+    4209920,
+    0,
+    0,
+    0
+   ],
+   "call_args": {
+    "send_forwarding_table_dep_status": 6,
+    "find_and_add_dependent_node": 4,
+    "find_path_entry": 2,
+    "bt_mesh_ext_elem_find": 1,
+    "is_supporting_node": 1,
+    "update_forwarding_table_update_id": 1
+   },
+   "call_writes": {
+    "find_and_add_dependent_node": [
+     [
+      4,
+      "01"
+     ]
+    ]
+   },
+   "note": "dfrpr: buf_model Forwarding Table Dependents Add PDUs (origin/target UAR lists, local origin/dst with and without supporting node, unknown NetKey, no fixed path, every prohibited field, overlaps), find_and_add_dependent_node failing with *failed set; status arguments recorded"
+  }
+ ],
+ "searched": [
+  {
+   "generator": "ble_mesh_search.py",
+   "seed": 3,
+   "strict_domain": true,
+   "first_case": 29
+  }
+ ]
+}
