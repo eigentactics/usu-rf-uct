@@ -12,14 +12,14 @@ from unicorn.arm_const import (UC_ARM_REG_APSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC
                                UC_ARM_REG_R3, UC_ARM_REG_R4,
                                UC_ARM_REG_R11, UC_ARM_REG_R12)
 
+from .accessors import PAGE, RAM
+
 ARM_M33_MODEL = 11  # Arm M33 CPU model ID in Unicorn 2.1.4.
 CODE = 0x10000
 RETURN = CODE + 0x800
-RAM = 0x20000000
-PAGE = 4096
 STACK = RAM + PAGE
 STACK_FRAME = 128
-CALL_ARGS = (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2)
+ARGUMENT_REGISTERS = (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3)
 SAVED = (*range(UC_ARM_REG_R4, UC_ARM_REG_R11 + 1), UC_ARM_REG_SP)
 SCRATCH = (UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_R12)
 
@@ -33,11 +33,13 @@ class Observation:
     calls: tuple
 
 
-def execute(code, ram, arguments, fill, *, stub_offset=None):
-    if len(code) >= RETURN - CODE or len(ram) != PAGE or len(arguments) != 2:
+def execute(code, ram, arguments, fill, *, stub_offset=None, stub_argument_count=3):
+    if len(code) >= RETURN - CODE or len(ram) != PAGE or len(arguments) > len(ARGUMENT_REGISTERS):
         raise ValueError("leaf fixture exceeds the engine's mapped code, RAM, or argument limits")
     if stub_offset is not None and (stub_offset & 1 or not len(code) <= stub_offset <= RETURN - CODE - 2):
         raise ValueError("stub is unaligned or overlaps the body or return address")
+    if not 0 <= stub_argument_count <= len(ARGUMENT_REGISTERS):
+        raise ValueError("stub arguments exceed the core register limit")
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     uc.ctl_set_cpu_model(ARM_M33_MODEL)
     uc.mem_map(CODE, PAGE, UC_PROT_READ | UC_PROT_EXEC)
@@ -51,11 +53,11 @@ def execute(code, ram, arguments, fill, *, stub_offset=None):
         uc.mem_write(STACK, bytes([fill]) * PAGE)
         stack = STACK + PAGE - 16
         uc.reg_write(UC_ARM_REG_APSR, (fill & 0xf) << 28)
-    for register in (*SAVED[:-1], *SCRATCH):
+    for register in (*SAVED[:-1], *ARGUMENT_REGISTERS, UC_ARM_REG_R12):
         uc.reg_write(register, fill * 0x01010101 ^ register)
     uc.reg_write(UC_ARM_REG_SP, stack)
-    uc.reg_write(UC_ARM_REG_R0, arguments[0])
-    uc.reg_write(UC_ARM_REG_R1, arguments[1])
+    for register, value in zip(ARGUMENT_REGISTERS, arguments):
+        uc.reg_write(register, value)
     uc.reg_write(UC_ARM_REG_LR, RETURN | 1)
     accesses, calls, visited = [], [], []
 
@@ -78,7 +80,8 @@ def execute(code, ram, arguments, fill, *, stub_offset=None):
             sp = core.reg_read(UC_ARM_REG_SP)
             if sp % 8 or not stack - STACK_FRAME <= sp <= stack:
                 raise ValueError("callee reached with an invalid stack pointer")
-            calls.append((len(accesses), tuple(core.reg_read(reg) for reg in CALL_ARGS)))
+            registers = ARGUMENT_REGISTERS[:stub_argument_count]
+            calls.append((len(accesses), tuple(core.reg_read(reg) for reg in registers)))
             for reg in (UC_ARM_REG_R0, UC_ARM_REG_R1, *SCRATCH):
                 core.reg_write(reg, fill * 0x01010101 ^ reg)
             core.reg_write(UC_ARM_REG_APSR, (~fill & 0xf) << 28)

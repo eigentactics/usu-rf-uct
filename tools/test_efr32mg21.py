@@ -99,11 +99,14 @@ class SimplicityParity(unittest.TestCase):
                 actual = data_signature(ELFFile(stream))
         self.assertNotEqual(actual, expected)
 
-    def test_channel_fixtures_replay_their_receipts(self):
-        for path in sorted(RECEIPTS.glob("*.json")):
+    def test_accessor_fixtures_replay_their_receipts(self):
+        paths = sorted(RECEIPTS.glob("*.json"))
+        batch = json.loads(self.command("grade-accessors", *(path.stem for path in paths)))
+        self.assertEqual(set(batch), {path.stem for path in paths})
+        for path in paths:
             with self.subTest(symbol=path.stem):
                 receipt = json.loads(path.read_text())
-                report = json.loads(self.command("pilot", "--symbol", path.stem))
+                report = batch[path.stem]["report"]
                 self.assertEqual(report["cases"], receipt["fixture"]["cases"])
                 self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
                 self.assertTrue(report["empty_body_rejected"])
@@ -111,30 +114,45 @@ class SimplicityParity(unittest.TestCase):
                     self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
 
     def test_staged_accessor_replaces_retail_symbols(self):
-        from oracle.armv8m.get_channel import ACCESSORS, GET_CHANNEL, SYMBOL_RATE, TX_POWER, accessor
+        from oracle.armv8m.accessors import ACCESSORS
+        from oracle.armv8m.get_channel import accessor
         from oracle.armv8m.objects import DRIVER, read_member
 
-        for command, symbol in (("stage-channel", GET_CHANNEL), ("stage-tx-power", TX_POWER),
-                                ("stage-symbol-rate", SYMBOL_RATE)):
-            with self.subTest(symbol=symbol), tempfile.TemporaryDirectory() as temp:
-                self.command(command, temp)
+        for spec in (spec for spec in ACCESSORS.values() if spec.command):
+            with self.subTest(symbol=spec.symbol), tempfile.TemporaryDirectory() as temp:
+                self.command(f"stage-{spec.command}", temp)
                 archive = Path(temp) / DRIVER
-                member, replacement, aliases = ACCESSORS[symbol]
-                table = read_member(archive, member).get_section_by_name(".symtab")
-                for name in aliases:
+                table = read_member(archive, spec.member).get_section_by_name(".symtab")
+                for name in spec.exports:
                     self.assertIsNone(table.get_symbol_by_name(name))
-                address, body = accessor(read_member(archive, replacement), symbol)
+                address, body = accessor(read_member(archive, spec.replacement), spec.symbol)
                 self.assertEqual(address, 0)
                 self.assertTrue(body)
 
+    def test_staged_batch_replaces_multiple_sections_in_one_member(self):
+        from oracle.armv8m.accessors import ACCESSORS, GET_CHANNEL, SYMBOL_RATE, TX_POWER
+        from oracle.armv8m.objects import DRIVER, read_member
+
+        symbols = (TX_POWER, GET_CHANNEL, SYMBOL_RATE)
+        with tempfile.TemporaryDirectory() as temp:
+            self.command("stage-accessors", temp, *symbols)
+            archive = Path(temp) / DRIVER
+            for symbol in symbols:
+                with self.subTest(symbol=symbol):
+                    spec = ACCESSORS[symbol]
+                    original = read_member(archive, spec.member)
+                    self.assertIsNone(original.get_section_by_name(spec.section))
+                    replacement = read_member(archive, spec.replacement)
+                    self.assertIsNotNone(replacement.get_section_by_name(spec.section))
+
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
+        from oracle.armv8m.accessors import ACCESSORS, SYMBOL_RATE, get_symbol_rate_case
         from oracle.armv8m.engine import CODE, execute
         from oracle.armv8m.objects import DRIVER, archives, read_member
-        from oracle.armv8m.pilot import (ASSERT_STUB_OFFSET, SYMBOL_RATE, TX_POWER_MEMBER, bind_assert_call,
-                                        code_for, get_symbol_rate_case)
+        from oracle.armv8m.pilot import ASSERT_STUB_OFFSET, bind_assert_call, code_for
 
         pinned = archives(os.environ["SIMPLICITY_SDK_PATH"])
-        body, offset = code_for(read_member(pinned[DRIVER], TX_POWER_MEMBER), SYMBOL_RATE)
+        body, offset = code_for(read_member(pinned[DRIVER], ACCESSORS[SYMBOL_RATE].member), SYMBOL_RATE)
         retail = bind_assert_call(body, offset, CODE, CODE + ASSERT_STUB_OFFSET)
         fixture = get_symbol_rate_case(None, 0, 0, 0xba)
         original, _ = execute(retail, *fixture, stub_offset=ASSERT_STUB_OFFSET)

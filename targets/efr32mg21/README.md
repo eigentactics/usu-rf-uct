@@ -85,6 +85,29 @@ symbol-rate callee. The audit resolves the C object's assert relocation
 against the final firmware and compares the resulting body bytes with the
 linked image.
 
+## Batch grading and relinking
+
+Add driver body definitions to `oracle/armv8m/accessors.py`. A definition
+names its ELF symbol and member, source, register arguments, fixture sweep,
+and branch sites. Record aliases and a stubbed call's register arguments when
+the ABI needs them. The grade command reports elapsed oracle time per body.
+Keep any `--survivors-dir` output in ignored local storage.
+
+Use the driver-archive link recipe to stage and audit a batch in one control
+link and one replacement link. `--with-channel-config` and `--with-pa`
+include their data replacements in the same replacement image. The individual
+staging and relink commands remain available for replaying existing receipts.
+
+```sh
+power=sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369
+rate=sli_rail_abc7196ead04976a18289a1791500047
+python3 -B -m oracle.armv8m grade-accessors sl_rail_get_channel "$power" "$rate"
+python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
+  sl_rail_get_channel "$power" "$rate" --with-channel-config --with-pa \
+  --firmware-dir "$FIRMWARE_DIR" --link-recipe local/efr32mg21/driver-link-recipe.txt \
+  --reference "$FIRMWARE_DIR/build/release/ot-cli-mtd.bin"
+```
+
 ## Evidence and scope
 
 - The driver archive has 79 members and 1,234 ELF function starts, with
