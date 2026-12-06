@@ -159,7 +159,7 @@ RADIO_CLOCK_ACCESSORS = (
              calls=(DIVIDE_CALL, Call(CONVERT_OFFSET, ("offset",)), Call(CONVERT_INTERVAL, ("interval",))),
              result_words=0, instruction_budget=96),
     Accessor(CHIP_SETTINGS, RADIO, "radio-apply-chip-revision.c", (), (0x28, 0x3c),
-             partial(sweep, chip_settings_case, (0, 2, 3, 4, 0xff), (0, 0xff, 0x7c43e2b9)),
+             partial(sweep, chip_settings_case, (0, 2, 3, 4, 0xff), (0, 0xff, 0x7c43e2b9, 0x1ffff)),
              calls=(Call("SYSTEM_ChipRevisionGet", ("revision",), stack_output=(0, 4)),
                     Call("sli_rail_f53ff135c009d31a1baa0dc94b6c28f0", ())),
              globals=(Global(SAVED_TRIM, STATE),), result_words=0, instruction_budget=96),
