@@ -147,7 +147,9 @@ RULES = {
            "The two results can differ in a known set of bits (as in R1, but not empty; or two different destination registers, "
            "each then differing in every bit).  Those bits are followed forward along every path (join by OR) through moves, "
            "constant shifts, extui and and/or/xor bit by bit, through sums, differences and products as 'the lowest differing "
-           "bit and every bit above it' (carries only move up), and through other arithmetic as 'every bit'.  The proof holds only if no "
+           "bit and every bit above it' (carries only move up), and through other arithmetic as 'every bit'.  A sext at sign "
+           "bit b reads only bits 0..b of its source: where the source differs only above bit b, the result does not differ "
+           "(any other differing source makes every bit of the result differ).  The proof holds only if no "
            "differing bit reaches a branch condition, a load or store address, a stored value (within the store's width), a call "
            "target or a10..a15 at a call, a2 at a return (unless the function is void), an indirect jump, the mutated "
            "instruction again, or any instruction not in the followed set, before it is shifted out, masked or overwritten.  "
@@ -158,13 +160,20 @@ RULES = {
            "Where an argument's documented domain is its low N bits (arg_basis), the possible ones of that register at entry "
            "are those N bits, and the survivor is class (b) under that limit instead of class (a); likewise the possible "
            "ones of a10 after a call whose callee has a documented result domain (the callee is the one whose address the "
-           "call register holds: a literal, or a slot of the function table)."),
+           "call register holds: a literal, or a slot of the function table).  At a return only a2 is observed (no S3 target "
+           "has a 64-bit result; one would need a3 checked too): a3..a7 may still differ there, because under the windowed call8 ABI they are the caller's "
+           "a11..a15, which the caller does not keep across the call.  That holds for callers using call8/callx8: the only "
+           "call forms in the pinned libphy and libcoexist (oracle-proto/MEMO.md survey: no call4, call12 or call0) and the "
+           "only ones GCC emits under the windowed ABI; inside a "
+           "body the walk refuses any other call form."),
     # Round 11.  Rules R6 to R9 are tried only where R1 to R5 give no argument, neither in every domain nor under any
     # domain limit the preparers try (equiv.prove), so no classification R1 to R5 give changes.
     "R6": ("differing-bits-die-2",
            "Tried only where R1 to R5 give no argument, in every domain and under every domain limit the preparers try "
            "(sweep.prover_context lists them).  A differing a0 or a1 anywhere ends the proof (a wild return address, or "
-           "a stack pointer an interrupt or a window underflow would use), as it now does for R3 and R5 too.  R3 with "
+           "a stack pointer an interrupt or a window underflow would use), as it now does for R3 and R5 too.  As in R3, only "
+           "a2 is observed at a return and a callee is taken to read only the argument registers its own code reads (the "
+           "call8 ABI view: a10..a15 it does not read are dead to it).  R3 with "
            "the clauses below; the argument names the clauses it used.  "
            "Facts: the possible and certain ones of every register before every instruction come from R7's dataflow "
            "(below), not from R1's.  Start, for two register computations that write one register: (known-bits) a bit "

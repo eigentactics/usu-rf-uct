@@ -17,6 +17,8 @@ after `ledger.py record` has made the entry: strength and branch coverage are th
                                    value is an identity of the case set, compared only with itself.)
   oracle.oracle_files_sha256       SHA-256 of the lines "PATH SHA256\\n" of the receipt's oracle_files, sorted
   oracle.recorded_in_commit        the commit of this tree the grade ran on (--commit)
+  fixture.result_basis             for a void body, what the void decision rests on: "callers-discard" with the
+                                   caller-scan counts, or "declared-void"
 
 Usage: receipt.py NAME --raw RAW.json --commit SHA [--date YYYY-MM-DD] [--out DIR]
 """
@@ -63,6 +65,12 @@ def oracle_files_sha256(files):
     return hashlib.sha256("".join(f"{path} {digest}\n" for path, digest in sorted(files.items())).encode()).hexdigest()
 
 
+def result_basis(evidence):
+    """The void decision's evidence, reduced to its counts (no caller names or addresses)."""
+    keep = ("basis", "calls", "callers_reading_a10", "address_taken")
+    return {key: evidence[key] for key in keep if key in evidence}
+
+
 def identities(emulator):
     """'xtemu sha256:X; ucxt sha256:Y; libunicorn.so.2 sha256:Z; BUILD_INFO sha256:W (commit C, cc V)' -> dict."""
     out = {}
@@ -85,7 +93,8 @@ def reduce(name, raw, entry, spec, cases, commit, date):
         "evidence_strength": entry["evidence_strength"],
         "fixture": {"case_set_sha256": case_set_sha256(cases), "cases": raw["cases"],
                     "digest": validations.fixture_digest(spec, cases), "held": held,
-                    "unclassified_survivors": unclassified, "validated": bool(raw.get("fixture_validated"))},
+                    "unclassified_survivors": unclassified, "validated": bool(raw.get("fixture_validated")),
+                    **({"result_basis": result_basis(raw["result_evidence"])} if raw.get("result_evidence") else {})},
         "historical": False,
         "ledger_key": name,
         "mutation_sweep": {"by_kind": sweep["by_kind"], "caught": sweep["caught"],
