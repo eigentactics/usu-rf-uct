@@ -677,6 +677,32 @@ class GradedSourceValidation(unittest.TestCase):
                                dict(outcome="accepted", source_sha256="x", engines=[], dual_engine="agree"))
 
 
+class CalleeKinds(unittest.TestCase):
+    """Callee argument kinds follow the code real callers reach (s3-lane finding, 2026-12-06)."""
+
+    @unittest.skipUnless(layout.have_toolchain() and catalog.CATALOG.is_file(), "tier 3: toolchain and s3-catalog.json")
+    def test_a_callee_esp_idf_overrides_gets_its_esp_idf_kinds(self):
+        from oracle import rom
+        kinds = rom.callee_kinds("libphy.a")
+        self.assertEqual(kinds["phy_exit_critical"], "i")          # librftest.a's stub reads nothing; ESP-IDF's reads level
+        self.assertEqual(kinds["phy_set_pwdet_power"], "i")        # libphy.a's weak stub reads nothing; ESP-IDF's reads en
+        self.assertEqual(kinds["phy_enter_critical"], "")
+        self.assertEqual(kinds["esp_phy_efuse_get_mac"], "p6")
+        self.assertIn("coex_pti_print", kinds)                       # libbtbb.a, which the application links
+
+    @unittest.skipUnless(layout.have_toolchain() and catalog.CATALOG.is_file(), "tier 3: toolchain and s3-catalog.json")
+    def test_a_callee_only_an_rf_test_archive_defines_gets_no_kinds_and_fails_closed(self):
+        from oracle import rom
+        try:
+            with unittest.mock.patch.dict(rom.IDF_OVERRIDES, clear=True):
+                rom.callee_kinds.cache_clear()
+                kinds = rom.callee_kinds("libphy.a")
+            self.assertNotIn("phy_exit_critical", kinds)             # not borrowed from librftest.a
+            self.assertIn("coex_pti_print", kinds)                   # a linked archive still counts
+        finally:
+            rom.callee_kinds.cache_clear()
+
+
 class Proxy:
     """An engine object that exposes engines.INTERFACE and nothing else."""
     ALLOWED = set(engines.INTERFACE["methods"]) | set(engines.INTERFACE["attributes"]) | {"br", "fcr", "fsr", "scompare1",
