@@ -34,6 +34,13 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Bethany Long <bethanylong.x90@gmail.com>"
 SPDX-License-Identifier = "LicenseRef-Palladium-Rule-1.0"
 
+# Cargo regenerates its lock file without preserving package comments.
+[[annotations]]
+path = ["targets/esp32c3/rust/Cargo.lock"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Bethany Long <bethanylong.x90@gmail.com>"
+SPDX-License-Identifier = "Apache-2.0"
+
 # Deliberately invalid placeholder certificate for the bench apps (no key material).
 [[annotations]]
 path = ["bench/app-ab/apps/iot-common/components/app_common/no-ca/ca.pem"]

@@ -9,9 +9,12 @@ section and start offset; aliases at the same start share an entry.
 
 - `esp32c3.json`: 8,321 function entries (`entries`; 1,200 `whole`, 7,121 `candidate`) and
   697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
+- `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. These entries remain
+  `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt.
 - `esp32s3.json`: 298 entries for ESP32-S3 `libphy` (262) and `libcoexist` (36), all `candidate`.
 - `efr32mg21.json`: the RAIL Arm M33 pilot and MGM210L PA data rows. Data parity is recorded separately from function grading.
-- `receipts/esp32c3/`, `receipts/esp32s3/`, `receipts/efr32mg21/`: one public grading receipt per function entry (below).
+- `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,
+  `receipts/efr32mg21/`: one public grading receipt per function entry (below).
 - `graded-verbatim.txt`: the S3-graded sources and their include closures, published byte for byte.
 
 These are the development ledgers with paths rewritten to this tree. They are not slimmed:
@@ -55,6 +58,7 @@ fields that are deterministic, privacy-safe and free of vendor bytes:
 |---|---|
 | `body` | archive, archive SHA-256, member, section, offset |
 | `source` | published `path`; `sha256` of the bytes graded (S3: also `closure_sha256`, `kind`); C3: `published_sha256` of this tree's file, which carries an SPDX header the graded bytes did not |
+| `build` | Rust only: target triple, exact `rustc -vV`, build-manifest and graded-object SHA-256, object size, and hashes of `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml` |
 | `oracle` | `recorded_in_commit` (the development commit that added the raw receipt), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
 | `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
 | `fixture` | fixture validation digest and case-set digest where recorded, case count, S3 held state and unclassified survivor count |

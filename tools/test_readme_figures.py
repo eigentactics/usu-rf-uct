@@ -106,6 +106,18 @@ class S3Figures(unittest.TestCase):
         self.assertIn(f"{sum(r['fixture-held'] for r in rows.values())} `fixture-held`", status)
 
 
+class C3RustFigures(unittest.TestCase):
+    def test_status_row_matches_ledger(self):
+        ledger = json.loads((REPO / "ledger/esp32c3-rust.json").read_text())
+        coverage = collections.Counter(e["coverage"] for e in ledger["entries"].values())
+        strengths = collections.Counter(e["evidence_strength"] for e in ledger["entries"].values())
+        row = next(line for line in (REPO / "README.md").read_text().splitlines()
+                   if line.startswith("| ESP32-C3 Rust pilot |"))
+        self.assertIn(f"{coverage['candidate']} `candidate`", row)
+        self.assertIn(f"{strengths['strong']} `strong`", row)
+        self.assertIn(f"{coverage['whole']} `whole`", row)
+
+
 class EFR32MG21Figures(unittest.TestCase):
     def test_status_row_matches_ledger(self):
         ledger = json.loads((REPO / "ledger/efr32mg21.json").read_text())
