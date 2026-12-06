@@ -12,8 +12,9 @@
  *                read-back is compared with retail;
  *   fixed rates  uplink bursts at fixed legacy, 11b and HT rates (rate tables and rate control);
  *   channels     receive-only: per-channel passive scans of channels 2-6 while associated, and
- *                RX-only channel changes while disconnected. Every transmission stays on the
- *                rig's channel; channel 11 is never visited;
+ *                RX-only channel changes while disconnected, only in STA mode (checked before and
+ *                after every change; APSTA would move the SoftAP's beacons). Every transmission
+ *                stays on the rig's channel; channel 11 is never visited;
  *   restart      esp_wifi_stop / esp_wifi_start (PHY disable and enable, partial calibration),
  *                then reconnect.
  *
@@ -172,8 +173,20 @@ static esp_err_t reach_fixed_rates(const uint8_t ap[6], const uint8_t mac[6])
     return ESP_OK;
 }
 
+/* Channel changes are only safe as a station: in APSTA the SoftAP follows the station's channel
+ * and would beacon off the rig channel. Fail the phase unless the mode is STA. */
+static esp_err_t reach_require_sta(const char *when)
+{
+    wifi_mode_t mode = WIFI_MODE_NULL;
+    REACH_CHECK(esp_wifi_get_mode(&mode), "get mode");
+    printf("CAND reach mode %s=%d\n", when, mode);
+    ESP_RETURN_ON_FALSE(mode == WIFI_MODE_STA, ESP_FAIL, "reach", "mode %d is not STA %s", mode, when);
+    return ESP_OK;
+}
+
 static esp_err_t reach_channels(void)
 {
+    ESP_RETURN_ON_ERROR(reach_require_sta("before channels"), "reach", "mode");
     /* Passive, per-channel scans while associated: off-channel receive and return home. */
     unsigned seen = 0;
     for (uint8_t ch = 2; ch <= 6; ch++) {
@@ -204,6 +217,7 @@ static esp_err_t reach_channels(void)
         wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
         esp_wifi_get_channel(&primary, &second);
         printf("CAND reach channel %u now=%u\n", channels[i], primary);
+        ESP_RETURN_ON_ERROR(reach_require_sta("during channels"), "reach", "mode");
     }
     return reach_reconnect("reconnect after channels");
 }
