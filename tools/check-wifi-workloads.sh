@@ -288,6 +288,8 @@ scan_helpers=(--helper scan_add_ssid=scan_add_ssid.isra.0 --helper scan_add_ssid
               --helper scan_parse_owe_opclass_chan=scan_parse_owe_opclass_chan.constprop.0.isra.0)
 python3 -B tools/leaf-campaign/audit.py "$out/removed" "${audit_symbols[@]}" "${source_callers[@]}" "${scan_helpers[@]}" \
     > "$out/link-audit.json"
+# The retained observations (evidence/c3-rust-03) are bodies a Rust-port image reached: they bind
+# only images that select Rust ports (C3_RUST_HELPERS). A C image need not reach them.
 audit_capture() {
     traces=("$1/retail-serial.log" "$1/source-serial.log")
     for check in verify-getter-pilot.py verify-free-bss.py; do
@@ -319,7 +321,7 @@ audit_capture() {
         $([[ $candidates == ON ]] && echo --observation-caller cand_sta_workloads) \
         $([[ $candidates2 == ON ]] && echo --observation-caller cand2_sta_workloads) \
         $([[ $extra == ON ]] && echo --observation-caller sta_extra_workloads) \
-        --retain-observations evidence/c3-rust-03/link-audit.json \
+        $([[ -n $rust_helpers ]] && echo --retain-observations evidence/c3-rust-03/link-audit.json) \
         $([[ $softap_client == ON ]] && echo --source-caller recv_assoc) \
         $([[ $security != open && $security != transition ]] && echo --not-reached esp_wifi_sta_prof_is_wapi_internal) \
         > "$1/link-audit.json"
