@@ -1,0 +1,32 @@
+{
+  "schema": "c3-rust-link-audit/1",
+  "application_sha256": "70e299b18332789295b445ee72f29aa11e10b36269782a6d3d4063f08fe635da",
+  "elf_sha256": "22321f55af8cf4e922b76d739cff49c9f1a36e774eedab9f2aacc10c517982f0",
+  "workload": "c3-rust-01/paired-open-10dbm",
+  "outcomes": {
+    "retail": "pass",
+    "source": "pass"
+  },
+  "functions": {
+    "chm_get_band_from_chan": {
+      "member": "wl_chm.o",
+      "source_object": "esp-idf/main/libmain.a(chm_get_band_from_chan.o)",
+      "source_address": "0x4200fc3a",
+      "observed_caller": "ieee80211_hostap_send_beacon_process",
+      "call_address": "0x4201acf2",
+      "observed_return_address": "0x4201acf6"
+    },
+    "ieee80211_get_cipher_mic_len": {
+      "member": "ieee80211_crypto.o",
+      "source_object": "esp-idf/main/libmain.a(ieee80211_get_cipher_mic_len.o)",
+      "source_address": "0x4200fc58",
+      "observed_caller": null
+    },
+    "ieee80211_parse_action": {
+      "member": "ieee80211_input.o",
+      "source_object": "esp-idf/main/libmain.a(ieee80211_parse_action.o)",
+      "source_address": "0x4200fc90",
+      "observed_caller": null
+    }
+  }
+}

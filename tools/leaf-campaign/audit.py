@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""Verify the combined diagnostic's C ownership and original callers for rate helpers."""
+"""Verify the combined diagnostic's replacement ownership and original callers."""
 
 import argparse
 import hashlib
@@ -22,10 +22,24 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def rust_helpers(build):
+    cache = (build / "CMakeCache.txt").read_text()
+    match = re.search(r"^C3_RUST_HELPERS:\w+=(.*)$", cache, re.M)
+    return {name for name in (match[1].split(";") if match else ()) if name}
+
+
+def replacement_owner(owner, name, rust, extra_source_callers=()):
+    if name in rust:
+        return owner.endswith(f"/libmain.a({name}.o)")
+    return (owner.endswith(f"/libmain.a({name}.c.obj)") or
+            (name in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)")))
+
+
 def audit(build, names, log=None, extra_source_callers=(), helpers=None):
     """helpers maps a traced C helper (no registry member of its own) to the retail local
     symbol it replaces, e.g. scan_add_ssid -> scan_add_ssid.isra.0."""
     helpers = dict(helpers or {})
+    rust = rust_helpers(build)
     elf = build / "c3_diagnostic.elf"
     source_map = (build / "c3_diagnostic.map").read_text().split(
         "Linker script and memory map\n", 1)[1].split("Cross Reference Table\n", 1)[0]
@@ -80,10 +94,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
             if callee in callers and int(match[4], 16) == addresses[callee]:
                 owner = linked_owner(source_map, ".text." + caller, addresses[caller])
                 retail = owner.endswith((".o)", ".obj)")) and any(lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(", "libesp_wifi.a("))
-                replacement = (
-                    owner.endswith("/libmain.a(" + caller + ".c.obj)")
-                    or (caller in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)"))
-                )
+                replacement = replacement_owner(owner, caller, rust, extra_source_callers)
                 if retail or replacement:
                     callers[callee][pc] = (caller, pc + len(match[2]) // 2 if match[3] in ("jal", "jalr") else None)
     application_sha256 = digest(build / "c3_diagnostic.bin")
@@ -135,7 +146,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
             retail = owner.endswith((".o)", ".obj)")) and any(
                 lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(",
                                          "libesp_wifi.a(", "libmesh.a("))
-            replacement = up_parent in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)")
+            replacement = replacement_owner(owner, up_parent, rust, extra_source_callers)
             if retail or replacement:
                 return dict(observed_caller=up_parent, call_address=hex(up_pc), indirect=True)
         raise ValueError(f"{name}: cannot attribute observed return address {ret:#x}")
@@ -156,7 +167,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
                 raise ValueError(f"{member} did not lose {section}")
         address = addresses[name]
         owner = linked_owner(source_map, section, address)
-        if not owner.endswith("/libmain.a(" + name + ".c.obj)") or name + "_retail" in addresses:
+        if not replacement_owner(owner, name, rust) or name + "_retail" in addresses:
             raise ValueError(f"unexpected final owner or surviving retail alias for {name}")
         origins = {origin for origin, _ in callers[name].values()}
         # The composed setup_rates replaces the only immediate retail caller

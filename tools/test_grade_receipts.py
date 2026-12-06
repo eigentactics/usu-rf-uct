@@ -33,6 +33,16 @@ class Receipts(unittest.TestCase):
             problems = gr.check(closure=False)
         self.assertTrue(any("does not bind the published bytes" in p for p in problems), problems[:3])
 
+    def test_rust_candidate_cannot_claim_reach(self):
+        entries = {"port": {"coverage": "candidate", "reach_receipt": "claimed.json"}}
+        self.assertTrue(any("candidate has a reach_receipt" in problem
+                            for problem in gr.rust_reach(entries)))
+
+    def test_rust_whole_requires_its_own_receipt(self):
+        entries = {"port": {"coverage": "whole"}}
+        self.assertTrue(any("whole entry reach_receipt" in problem
+                            for problem in gr.rust_reach(entries)))
+
 
 if __name__ == "__main__":
     unittest.main()

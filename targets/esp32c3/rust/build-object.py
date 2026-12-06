@@ -37,6 +37,8 @@ def main():
     parser.add_argument("function", choices=FUNCTIONS)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--trace", action="store_true",
+                        help="call the firmware probe at entry (not for oracle grading)")
     args = parser.parse_args()
     if args.output is None:
         args.output = ROOT / f"local/c3-rust/{args.function}.o"
@@ -46,9 +48,10 @@ def main():
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
 
     command = [
-        "rustc", "--crate-name", "usu_c3_radio", "--edition=2024",
+        "rustc", "--crate-name", f"usu_c3_radio_{args.function}", "--edition=2024",
         "--crate-type=lib", "--target=riscv32imc-unknown-none-elf",
         "--cfg", f'port_name="{args.function}"',
+        *(["--cfg", "rust_trace"] if args.trace else []),
         "-C", "opt-level=s", "-C", "panic=abort", "-C", "codegen-units=1",
         "-C", "overflow-checks=on", "--emit", f"obj={args.output.resolve()}",
         str((HERE / "src/lib.rs").resolve()),
@@ -58,6 +61,7 @@ def main():
     manifest = {
         "schema": "usu-c3-rust-object/1",
         "function": args.function,
+        "trace": args.trace,
         "target": "riscv32imc-unknown-none-elf",
         "rustc_vV": rustc,
         "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in INPUTS},

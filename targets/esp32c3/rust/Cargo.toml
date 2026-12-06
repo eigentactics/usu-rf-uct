@@ -20,6 +20,7 @@ strip = false
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = [
+    'cfg(rust_trace)',
     '''cfg(port_name, values(
         "cipher_map_net80211_to_public_cipher",
         "cipher_type_map_public_to_internal",

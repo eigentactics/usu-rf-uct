@@ -60,6 +60,8 @@ def validate_rust_manifest(manifest_path, object_path, repo, expected_function=N
         raise ValueError("candidate manifest must name its function")
     if expected_function is not None and manifest["function"] != expected_function:
         raise ValueError("candidate manifest function does not match the graded body")
+    if manifest.get("trace") is not False:
+        raise ValueError("candidate manifest must describe an untraced oracle object")
     if manifest.get("target") != RUST_TARGET:
         raise ValueError(f"candidate manifest target must be {RUST_TARGET}")
     rustc = manifest.get("rustc_vV")

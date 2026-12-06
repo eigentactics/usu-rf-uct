@@ -9,8 +9,9 @@ section and start offset; aliases at the same start share an entry.
 
 - `esp32c3.json`: 8,321 function entries (`entries`; 1,200 `whole`, 7,121 `candidate`) and
   697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
-- `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. These entries remain
-  `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt.
+- `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. A port remains
+  `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt
+  under `tools/reach-receipts/esp32c3-rust/`.
 - `esp32s3.json`: 298 entries for ESP32-S3 `libphy` (262) and `libcoexist` (36), all `candidate`.
 - `efr32mg21.json`: the RAIL Arm M33 channel and power accessors, MGM210L PA data, and coherent 2.4 GHz channel config and shared metadata. Data parity is recorded separately from function grading. EFR32MG21 board reach receipts live under `tools/reach-receipts/efr32mg21/`.
 - `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,

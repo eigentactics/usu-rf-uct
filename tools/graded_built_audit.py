@@ -70,6 +70,7 @@ from rom_table_slots import SLOT_BASELINE, SLOT_FAILING, audit_slots, baseline_d
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "ledger/esp32c3.json"
+RUST_LEDGER = ROOT / "ledger/esp32c3-rust.json"
 CMAKE = ROOT / "tools/leaf-campaign/integration.cmake"
 FAILING = ("mismatch", "not_built", "two_candidates", "data_mismatch", "data_not_built", "runs_from") + SLOT_FAILING
 ROM = "<rom>"  # an absolute symbol from the ROM linker scripts (esp32c3.rom*.ld PROVIDEs)
@@ -367,7 +368,7 @@ def staged_origins(build, root, sources):
     return out, build_rel
 
 
-def map_fallback(build, compiled):
+def map_fallback(build, compiled, rust_objects=None):
     """address -> source for code without DWARF (top-level asm entry stubs): the linker map's
     libmain.a(NAME.c.obj) input section, resolved to the one compiled file named NAME.c
     ("ambiguous:NAME.c" if two are)."""
@@ -377,17 +378,47 @@ def map_fallback(build, compiled):
     ranges = link_owners.map_ranges(path.read_text())
     starts = [r[0] for r in ranges]
     by_name = collections.defaultdict(set)
+    rust_objects = dict(rust_objects or {})
     for source in compiled:
         by_name[Path(source).name].add(source)
 
     def lookup(address):
         obj = link_owners.owner(ranges, starts, address)
+        rust = re.search(r"/libmain\.a\(([^/()]+\.o)\)$", obj or "")
+        if rust and rust[1] in rust_objects:
+            return rust_objects[rust[1]]
         m = link_owners.C_MEMBER.search(obj or "")
         if not m:
             return None
         hits = by_name.get(m[1], set())
         return next(iter(hits)) if len(hits) == 1 else f"ambiguous:{m[1]}"
     return lookup
+
+
+def cache_list(build, name):
+    """Return one semicolon-separated CMake cache list."""
+    cache = (Path(build) / "CMakeCache.txt").read_text()
+    match = re.search(rf"^{re.escape(name)}:\w+=(.*)$", cache, re.M)
+    return [item for item in (match[1].split(";") if match else []) if item]
+
+
+def rust_sources(entries, selected, ledger=RUST_LEDGER):
+    """Replace selected C ledger sources with their independently graded Rust source."""
+    selected = set(selected)
+    if not selected:
+        return list(entries), {}, set()
+    rust = json.loads(Path(ledger).read_text())["entries"]
+    missing = selected - rust.keys()
+    if missing:
+        raise ValueError("C3_RUST_HELPERS missing from Rust ledger: " + ", ".join(sorted(missing)))
+    replaced, objects, sources = [], {}, set()
+    for key, symbol, family, source in entries:
+        if key in selected:
+            source = rust[key]["source"]
+            objects[f"{symbol}.o"] = source
+            sources.add(source)
+        replaced.append((key, symbol, family, source))
+    return replaced, objects, sources
 
 
 def elf_owners(elf, root, symbols, staged=None, fallback=None):
@@ -453,9 +484,10 @@ def audit_build(build, entries, ledger=LEDGER):
     variant["ble_workload"] = bool(re.search(r"^C3_BLE_WORKLOAD:\w+=(ON|1|TRUE|YES)$",
                                              (build / "CMakeCache.txt").read_text(), re.M | re.I))
     staged, _ = staged_origins(build, root, {e[3] for e in entries})
-    compiled = {staged.get(p, p) for p in compiled_sources(build, root)}
+    entries, rust_objects, rust_compiled = rust_sources(entries, cache_list(build, "C3_RUST_HELPERS"))
+    compiled = {staged.get(p, p) for p in compiled_sources(build, root)} | rust_compiled
     owners = elf_owners(build / "c3_diagnostic.elf", root, {e[1] for e in entries}, staged,
-                        map_fallback(build, compiled))
+                        map_fallback(build, compiled, rust_objects))
     found, applicable = compare(entries, variant, compiled, owners)
     for kind, items in compare_data(data_rows(), variant, compiled, data_locator(build, compiled)).items():
         found[kind] = items

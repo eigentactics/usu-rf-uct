@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """graded_built_audit: the source the ledger grades must be the source the firmware compiles."""
 from unittest import mock
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import graded_built_audit as audit
@@ -104,6 +107,16 @@ class BuildModeTest(unittest.TestCase):
         self.assertTrue(audit.applies("wifi", WIFI))
         self.assertEqual(audit.sdkconfig_variant("CONFIG_BT_ENABLED=y\nCONFIG_BT_CTRL_RUN_IN_FLASH_ONLY=y\n"),
                          FLASH)
+
+    def test_selected_rust_source_replaces_only_its_c_ledger_source(self):
+        entries = [("r", "r", "wifi", f"{RH}/r.c"), ("c", "c", "wifi", f"{RH}/c.c")]
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "rust.json"
+            ledger.write_text(json.dumps({"entries": {"r": {"source": "targets/esp32c3/rust/src/lib.rs"}}}))
+            got, objects, sources = audit.rust_sources(entries, ["r"], ledger)
+        self.assertEqual(got, [("r", "r", "wifi", "targets/esp32c3/rust/src/lib.rs"), entries[1]])
+        self.assertEqual(objects, {"r.o": "targets/esp32c3/rust/src/lib.rs"})
+        self.assertEqual(sources, {"targets/esp32c3/rust/src/lib.rs"})
 
 
 READELF_INFO = """\

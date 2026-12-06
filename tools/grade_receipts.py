@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RECEIPTS = ROOT / "ledger" / "receipts"
 SCHEMA = "usu-grade-receipt/1"
+RUST_REACH_SCHEMA = "c3-rust-reach-receipt/1"
 TARGETS = ("esp32c3", "esp32c3-rust", "esp32s3", "efr32mg21")
 BODY = {"archive", "archive_sha256", "member", "section", "offset"}
 TOP = {"schema", "target", "ledger_key", "body", "source", "oracle", "engines", "fixture", "mutation_sweep", "outcome",
@@ -41,6 +42,8 @@ BUILD = {"target", "rustc_vV", "manifest_sha256", "object_sha256", "object_bytes
          "cargo_toml_sha256", "cargo_lock_sha256", "rust_toolchain_sha256"}
 GRADE_FIELDS = {"oracle", "engines", "fixture", "mutation_sweep", "outcome", "date"}
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
+HEX_ADDRESS = re.compile(r"0x[0-9a-f]+\Z")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 
 
 def sha(path):
@@ -73,6 +76,82 @@ def shape(name, receipt):
     return out
 
 
+def rust_reach(entries, root=ROOT):
+    """Validate Rust-only board reach without conflating it with the C body's receipt."""
+    problems = []
+    folder = root / "tools" / "reach-receipts" / "esp32c3-rust"
+    wanted = set()
+    for key, row in entries.items():
+        receipt_rel = row.get("reach_receipt")
+        if row.get("coverage") != "whole":
+            if receipt_rel:
+                problems.append(f"esp32c3-rust/{key}: candidate has a reach_receipt")
+            continue
+        expected_rel = f"tools/reach-receipts/esp32c3-rust/{fname(key)}"
+        if receipt_rel != expected_rel:
+            problems.append(f"esp32c3-rust/{key}: whole entry reach_receipt is not {expected_rel}")
+            continue
+        wanted.add(fname(key))
+        path = root / receipt_rel
+        if not path.is_file():
+            problems.append(f"esp32c3-rust/{key}: reach receipt is missing")
+            continue
+        try:
+            receipt = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError) as exc:
+            problems.append(f"esp32c3-rust/{key}: invalid reach receipt: {exc}")
+            continue
+        if set(receipt) != {"schema", "ledger_key", "body", "observations", "observations_total"}:
+            problems.append(f"esp32c3-rust/{key}: unexpected reach receipt fields")
+        if receipt.get("schema") != RUST_REACH_SCHEMA or receipt.get("ledger_key") != key:
+            problems.append(f"esp32c3-rust/{key}: reach receipt identity is wrong")
+        body = receipt.get("body") or {}
+        expected_body = {field: row.get(field) for field in BODY}
+        if body != expected_body:
+            problems.append(f"esp32c3-rust/{key}: reach receipt body differs from the ledger")
+        observations = receipt.get("observations") or []
+        if not observations or receipt.get("observations_total") != len(observations):
+            problems.append(f"esp32c3-rust/{key}: reach receipt has no complete observation count")
+        for index, observation in enumerate(observations):
+            label = f"esp32c3-rust/{key}: observation {index}"
+            expected_fields = {"method", "image_sha256", "caller", "site", "workload", "result", "date", "evidence"}
+            if not isinstance(observation, dict) or set(observation) != expected_fields:
+                problems.append(f"{label} has unexpected fields")
+                continue
+            if observation["method"] != "trace" or observation["result"] != "pass":
+                problems.append(f"{label} is not a passing caller trace")
+            if not HEX64.match(observation["image_sha256"] or "") or not HEX_ADDRESS.match(observation["site"] or ""):
+                problems.append(f"{label} has an invalid image hash or call site")
+            if not observation["caller"] or not observation["workload"] or not DATE.match(observation["date"] or ""):
+                problems.append(f"{label} lacks caller, workload or date")
+            evidence_rel = observation["evidence"]
+            evidence_path = root / evidence_rel
+            if not evidence_rel.startswith("evidence/") or not evidence_path.is_file():
+                problems.append(f"{label} evidence is missing or outside evidence/")
+                continue
+            try:
+                evidence = json.loads(evidence_path.read_text())
+            except (OSError, json.JSONDecodeError) as exc:
+                problems.append(f"{label} has invalid evidence: {exc}")
+                continue
+            function = (evidence.get("functions") or {}).get(key) or {}
+            if evidence.get("schema") != "c3-rust-link-audit/1" or \
+                    evidence.get("application_sha256") != observation["image_sha256"] or \
+                    evidence.get("workload") != observation["workload"] or \
+                    any((evidence.get("outcomes") or {}).get(role) != "pass" for role in ("retail", "source")):
+                problems.append(f"{label} does not match its passing link audit")
+            if function.get("member") != row.get("member") or \
+                    function.get("source_object") != f"esp-idf/main/libmain.a({key}.o)" or \
+                    not HEX_ADDRESS.match(function.get("source_address") or "") or \
+                    function.get("observed_caller") != observation["caller"] or \
+                    function.get("call_address") != observation["site"]:
+                problems.append(f"{label} does not bind the Rust object and observed caller")
+    if folder.is_dir():
+        for orphan in sorted({path.name for path in folder.glob("*.json")} - wanted):
+            problems.append(f"esp32c3-rust/{orphan}: reach receipt has no whole ledger entry")
+    return problems
+
+
 def load_bundle():
     spec = importlib.util.spec_from_file_location("oracle_bundle", ROOT / "oracle/xtensa/oracle/bundle.py")
     mod = importlib.util.module_from_spec(spec)
@@ -85,6 +164,8 @@ def check(closure=True):
     bundle = load_bundle() if closure else None
     for target in TARGETS:
         entries = json.loads((ROOT / "ledger" / f"{target}.json").read_text())["entries"]
+        if target == "esp32c3-rust":
+            problems += rust_reach(entries)
         folder = RECEIPTS / target
         wanted = {fname(k) for k in entries}
         for orphan in sorted({p.name for p in folder.glob("*.json")} - wanted):
@@ -146,8 +227,8 @@ def check(closure=True):
                             problems.append(f"{name}: build {field} missing")
                     if r.get("language") != "rust" or row.get("language") != "rust":
                         problems.append(f"{name}: language is not rust")
-                    if r.get("coverage") != "candidate" or r.get("outcome") != "accepted":
-                        problems.append(f"{name}: Rust port must remain candidate until hardware reach")
+                    if r.get("coverage") != row.get("coverage") or r.get("outcome") != "accepted":
+                        problems.append(f"{name}: Rust coverage differs from the ledger or grade is not accepted")
             else:
                 if src.get("published_sha256") != sha(published):
                     problems.append(f"{name}: published_sha256 does not match {src['path']}")

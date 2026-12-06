@@ -78,6 +78,7 @@ class ObjectCandidate(unittest.TestCase):
             content = {
                 "schema": candidate_input.RUST_SCHEMA,
                 "function": "example",
+                "trace": False,
                 "target": candidate_input.RUST_TARGET,
                 "rustc_vV": "rustc 1.100.1 (example 2026-01-01)\ncommit-hash: example\n",
                 "inputs": {name: hashlib.sha256(data).hexdigest() for name, data in files.items()},
@@ -91,6 +92,12 @@ class ObjectCandidate(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "input hash mismatch"):
                 candidate_input.validate_rust_manifest(manifest, obj, root)
 
+            (root / "port/src/lib.rs").write_bytes(files["port/src/lib.rs"])
+            content["trace"] = True
+            manifest.write_text(json.dumps(content))
+            with self.assertRaisesRegex(ValueError, "untraced oracle object"):
+                candidate_input.validate_rust_manifest(manifest, obj, root)
+
     def test_rust_manifest_rejects_an_unbound_object(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -100,6 +107,7 @@ class ObjectCandidate(unittest.TestCase):
             manifest.write_text(json.dumps({
                 "schema": candidate_input.RUST_SCHEMA,
                 "function": "example",
+                "trace": False,
                 "target": candidate_input.RUST_TARGET,
                 "rustc_vV": "rustc 1.100.1\ncommit-hash: example\n",
                 "inputs": {},

@@ -6,6 +6,8 @@
 #![no_std]
 #![deny(unsafe_op_in_unsafe_fn)]
 
+#[cfg(rust_trace)]
+use core::arch::asm;
 #[cfg(any(
     port_name = "cipher_map_net80211_to_public_cipher",
     port_name = "chm_get_band_from_chan",
@@ -25,6 +27,30 @@ use core::ffi::c_void;
 ))]
 use core::ptr;
 
+#[cfg(rust_trace)]
+unsafe extern "C" {
+    fn __cyg_profile_func_enter(function: *const (), caller: *const ());
+}
+
+#[cfg(rust_trace)]
+#[inline(always)]
+unsafe fn trace_entry(function: *const ()) {
+    let caller: usize;
+    unsafe {
+        asm!("mv {caller}, ra", caller = out(reg) caller, options(nomem, nostack));
+        __cyg_profile_func_enter(function, caller as *const ());
+    }
+}
+
+macro_rules! trace_entry {
+    ($function:ident) => {
+        #[cfg(rust_trace)]
+        unsafe {
+            trace_entry($function as *const ());
+        }
+    };
+}
+
 #[cfg(port_name = "rsn_cipher")]
 unsafe extern "C" {
     static g_wifi_menuconfig: u8;
@@ -38,6 +64,7 @@ unsafe extern "C" {
 #[cfg(port_name = "cipher_map_net80211_to_public_cipher")]
 #[unsafe(no_mangle)]
 pub extern "C" fn cipher_map_net80211_to_public_cipher(cipher: u32) -> c_int {
+    trace_entry!(cipher_map_net80211_to_public_cipher);
     match cipher {
         0 => 0,
         1 => 3,
@@ -55,6 +82,7 @@ pub extern "C" fn cipher_map_net80211_to_public_cipher(cipher: u32) -> c_int {
 #[cfg(port_name = "cipher_type_map_public_to_internal")]
 #[unsafe(no_mangle)]
 pub extern "C" fn cipher_type_map_public_to_internal(cipher: u32) -> u8 {
+    trace_entry!(cipher_type_map_public_to_internal);
     match cipher {
         0 => 0,
         1 => 7,
@@ -75,6 +103,7 @@ pub extern "C" fn cipher_type_map_public_to_internal(cipher: u32) -> u8 {
 #[cfg(port_name = "ieee80211_get_cipher_mic_len")]
 #[unsafe(no_mangle)]
 pub extern "C" fn ieee80211_get_cipher_mic_len(cipher: u8) -> u8 {
+    trace_entry!(ieee80211_get_cipher_mic_len);
     match cipher {
         3 | 4 => 8,
         7..=9 => 16,
@@ -85,12 +114,14 @@ pub extern "C" fn ieee80211_get_cipher_mic_len(cipher: u8) -> u8 {
 #[cfg(port_name = "chm_get_band_from_chan")]
 #[unsafe(no_mangle)]
 pub extern "C" fn chm_get_band_from_chan(_channel: u8) -> c_int {
+    trace_entry!(chm_get_band_from_chan);
     1
 }
 
 #[cfg(port_name = "wifi_ant_to_ant_type")]
 #[unsafe(no_mangle)]
 pub extern "C" fn wifi_ant_to_ant_type(antenna: c_int) -> c_int {
+    trace_entry!(wifi_ant_to_ant_type);
     match antenna {
         0 => 0,
         1 => 1,
@@ -101,6 +132,7 @@ pub extern "C" fn wifi_ant_to_ant_type(antenna: c_int) -> c_int {
 #[cfg(port_name = "ftm_burst_dur_to_usec")]
 #[unsafe(no_mangle)]
 pub extern "C" fn ftm_burst_dur_to_usec(duration: u8) -> u32 {
+    trace_entry!(ftm_burst_dur_to_usec);
     if (2..=11).contains(&duration) {
         125u32 << (duration - 1)
     } else {
@@ -111,6 +143,7 @@ pub extern "C" fn ftm_burst_dur_to_usec(duration: u8) -> u32 {
 #[cfg(port_name = "is_non_esp_oui")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn is_non_esp_oui(element: *const u8) -> c_int {
+    trace_entry!(is_non_esp_oui);
     if unsafe { ptr::read(element.add(1)) } <= 3 {
         return 0;
     }
@@ -123,6 +156,7 @@ pub unsafe extern "C" fn is_non_esp_oui(element: *const u8) -> c_int {
 #[cfg(port_name = "is_esp_manufacturer_oui")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn is_esp_manufacturer_oui(element: *const u8) -> c_int {
+    trace_entry!(is_esp_manufacturer_oui);
     if unsafe { ptr::read(element.add(1)) } <= 3 {
         return 0;
     }
@@ -141,6 +175,7 @@ pub unsafe extern "C" fn ieee80211_parse_action(
     body: *const u8,
     end: *const u8,
 ) -> c_int {
+    trace_entry!(ieee80211_parse_action);
     let len = (end as usize).wrapping_sub(body as usize) as u32;
     if len <= 1 {
         return -1;
@@ -177,6 +212,7 @@ unsafe fn rsn_config_word() -> u32 {
 #[cfg(port_name = "rsn_cipher")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rsn_cipher(selector: *const u8, output: *mut u8) -> u32 {
+    trace_entry!(rsn_cipher);
     let suite = u32::from(unsafe { ptr::read(selector) })
         | (u32::from(unsafe { ptr::read(selector.add(1)) }) << 8)
         | (u32::from(unsafe { ptr::read(selector.add(2)) }) << 16)
