@@ -1,0 +1,6 @@
+{"cases": [
+ {"args": [1610612736], "seed": 1, "mmio": 16909060, "returns": {"ram_wifi_tx_dig_gain_reg": [0]}}
+],
+ "notes": {
+  "0": "0x8 movi.n a9,14 -> 30 (and -> 15): the address argument points at the MMIO window (0x60000000), so each byte the first loop reads is an observed MMIO load; retail makes 14 byte loads (0x60000000..0x6000000d), the mutant 30 (or 15)"
+ }}
