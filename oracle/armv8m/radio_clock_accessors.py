@@ -118,6 +118,7 @@ def rtcc_config_case(unit, channel, period, clock, fill, *, quotient=0xf98a7ab87
 def rtcc_config_cases():
     yield from sweep(rtcc_config_case, (0, 11, 12, 0xff), (0, 2, 3, 0xff),
                      (0xffffff00, 0x543), (0x97c134a1,))
+    yield from sweep(rtcc_config_case, (7,), (1,), (0xffffff01,), (0x97c134a1,))
     for quotient in (0x00800000, 0x00400000, 0x01000000, 0xffffffff):
         for fill in FILLS:
             yield rtcc_config_case(7, 1, 0x1000, 38400000, fill, quotient=quotient)
