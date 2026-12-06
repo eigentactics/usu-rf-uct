@@ -1244,7 +1244,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Write up to four bytes through the FIFO register and copy the remainder into the TX ring, wrapping at its capacity.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d098fb7ee08dc8d454a1df118de69bc4.json",
-      "notes": "32 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "22 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_893fd72dfcf6ebbe2598a01d375fa2c0": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

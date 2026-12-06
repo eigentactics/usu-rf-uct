@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "write-tx-ring",
-    "oracle_files_sha256": "591435f71b22bc6e033cd2f98a07d1f231c466c412d52057729fa3c01997cb71"
+    "oracle_files_sha256": "d01093de3d29d9bf5cf84db5d9add6c66ea3fc338eff0e8eadba5da1f3941cd4"
   },
   "engines": {
     "used": [
@@ -29,16 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 76,
+    "cases": 88,
     "held": true,
-    "unclassified_survivors": 32
+    "unclassified_survivors": 22
   },
   "mutation_sweep": {
     "tried": 1376,
-    "caught": 1344,
-    "survivors": 32,
-    "unreviewed_survivors": 32,
-    "survivor_positions_sha256": "beb7f2393e9cde64353da9c6e40172d9d5835706a867e7ebc3b4c30f556169ae"
+    "caught": 1354,
+    "survivors": 22,
+    "unreviewed_survivors": 22,
+    "survivor_positions_sha256": "f90c1ceaff49f420b6402d6a1f65fc2c6bf830fc0e9328dd6f511ab4d51fc15c"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
