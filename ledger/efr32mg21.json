@@ -1,0 +1,80 @@
+{
+  "target": "efr32mg21",
+  "archives": {
+    "librail_module_efr32xg21_gcc_release.a": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "librail_config_mgm210l022jnf_gcc.a": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a"
+  },
+  "entries": {
+    "sl_rail_get_first_channel": {
+      "archive": "librail_module_efr32xg21_gcc_release.a",
+      "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+      "member": "rail_rf.o",
+      "section": ".text.sl_rail_get_first_channel",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/first-channel.c",
+      "source_sha256": "738ef0b578eeceeec3345dd4e4392e1b135359534229725847e4dd044f9330f3",
+      "source_closure_sha256": "b3c9cf3fa094cb244b3fc2cd549336b16a80762bdf24c1b0aebb0db4c5a1ab6b",
+      "coverage": "candidate",
+      "candidate_class": "oracle-only",
+      "evidence_strength": "fixture-held",
+      "branch_coverage": "3/3",
+      "source_kind": "oracle-author-pilot",
+      "contract": "Aligned EFR32xG21 RAIL ABI objects. Use the explicit channel configuration or the handle's active configuration. A null active configuration or zero entry count returns UINT16_MAX. Otherwise read the first entry's starting channel.",
+      "notes": "Coordinator smoke source written from the pinned body and SDK declarations. Five mutation survivors are unclassified. No hardware reach for the replacement."
+    }
+  },
+  "data_entries": {
+    "RAIL_TxPowerCurvesVbat": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_pa_curves.o",
+      "section": ".rodata.RAIL_TxPowerCurvesVbat",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-pa-curves.c",
+      "source_sha256": "848606294c25a2c21b4c52ea5576d220fead0c5656158a5b1c83f6a3e8ce34e9",
+      "source_closure_sha256": "e02c1535b65c66f5f45997372c77883b1bccd18d0ad808c28b73ed6c862cfdcf",
+      "size": 32,
+      "coverage": "pending",
+      "evidence": "Object section, ABI symbols and relocations match. Separate full-image relink matches the original firmware byte for byte."
+    },
+    "RAIL_PiecewiseData0Vbat": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_pa_curves.o",
+      "section": ".rodata.RAIL_PiecewiseData0Vbat",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-pa-curves.c",
+      "source_sha256": "848606294c25a2c21b4c52ea5576d220fead0c5656158a5b1c83f6a3e8ce34e9",
+      "source_closure_sha256": "e02c1535b65c66f5f45997372c77883b1bccd18d0ad808c28b73ed6c862cfdcf",
+      "size": 68,
+      "coverage": "pending",
+      "evidence": "Object section, ABI symbols and relocations match. Separate full-image relink matches the original firmware byte for byte."
+    },
+    "RAIL_PiecewiseData1Vbat": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_pa_curves.o",
+      "section": ".rodata.RAIL_PiecewiseData1Vbat",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-pa-curves.c",
+      "source_sha256": "848606294c25a2c21b4c52ea5576d220fead0c5656158a5b1c83f6a3e8ce34e9",
+      "source_closure_sha256": "e02c1535b65c66f5f45997372c77883b1bccd18d0ad808c28b73ed6c862cfdcf",
+      "size": 68,
+      "coverage": "pending",
+      "evidence": "Object section, ABI symbols and relocations match. Separate full-image relink matches the original firmware byte for byte."
+    },
+    "RAIL_PiecewiseData2Vbat": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_pa_curves.o",
+      "section": ".rodata.RAIL_PiecewiseData2Vbat",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-pa-curves.c",
+      "source_sha256": "848606294c25a2c21b4c52ea5576d220fead0c5656158a5b1c83f6a3e8ce34e9",
+      "source_closure_sha256": "e02c1535b65c66f5f45997372c77883b1bccd18d0ad808c28b73ed6c862cfdcf",
+      "size": 68,
+      "coverage": "pending",
+      "evidence": "Object section, ABI symbols and relocations match. Separate full-image relink matches the original firmware byte for byte."
+    }
+  }
+}

@@ -16,6 +16,7 @@ Each listed test module calls guard_module(__name__) at the top and apply(global
 tools/test_needs_table.py checks that every entry names a real module, class and test.
 """
 import glob
+from importlib.util import find_spec
 import os
 import shutil
 import unittest
@@ -24,6 +25,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 KINDS = {
+    "simplicity": (2, "pinned Simplicity SDK (SIMPLICITY_SDK_PATH), Arm GNU tools, pyelftools and Unicorn"),
     "sdk": (2, "ESP-IDF v6.1.1 (IDF_PATH) with riscv32-esp-elf-gcc on PATH"),
     "uv": (2, "uv on PATH (runs a PEP 723 script with pinned pyelftools/unicorn)"),
     "romelf": (2, "the ESP32-C3 ROM ELF from esp-rom-elfs (ESP-IDF's install.sh installs it; ESP_ROM_ELF_DIR)"),
@@ -43,6 +45,7 @@ GEN_DATA = ["targets/esp32c3/gen/data/*.c"]
 # module -> [(selector, kind, [paths or globs relative to the repository root])]
 # selector: "*" (whole module), "Class" or "Class.test_method".
 NEEDS = {
+    "test_efr32mg21": [("SimplicityParity", "simplicity", [])],
     "test_ble_flash_altfill": [("FocusedEvidence", "private", ["evidence/blemesh-flash-altfill-01/focused.json"]),
                                ("Exemptions", "romelf", [])],
     "test_btdm_flash_auto_seeds": [("Pass2Choices.test_discovery_refinds_the_hand_seeds", "romelf", [])],
@@ -147,6 +150,13 @@ def missing(kind, paths):
         if not shutil.which("riscv32-esp-elf-gcc"):
             return "riscv32-esp-elf-gcc"
         return None
+    if kind == "simplicity":
+        sdk = os.environ.get("SIMPLICITY_SDK_PATH")
+        if not sdk or not Path(sdk).is_dir():
+            return "SIMPLICITY_SDK_PATH"
+        tools = (tool for tool in ("arm-none-eabi-ar", "arm-none-eabi-gcc") if not shutil.which(tool))
+        packages = (name for name in ("elftools", "unicorn") if find_spec(name) is None)
+        return ", ".join((*tools, *packages)) or None
     if kind == "uv":
         return None if shutil.which("uv") else "uv"
     if kind == "romelf":

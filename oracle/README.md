@@ -15,6 +15,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
   `xtensa/oracle/` is the grading package (catalog, packets, case search, mutants, survivor
   classes, ledger). Run its tests from `oracle/xtensa/`:
   `python3 -B oracle/catalog.py --rebuild && python3 -B -m unittest oracle.test_oracle`.
+- `armv8m/`: the EFR32MG21 RAIL leaf pilot, with a Arm M33 Unicorn runner, memory-access trace,
+  mutation sweep, archive inventory and PA relink audit. See [the STYRBAR target](../targets/efr32mg21/).
 - `regenerate-cases.py` and `case-manifest.json`: rebuild the searched case pools from your
   SDK (they are not shipped). `oracle/regenerate-cases.py --dry-run` prints the plan (tested in
   tier 1); the full run has not yet been repeated from a clean checkout.

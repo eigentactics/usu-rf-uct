@@ -23,6 +23,11 @@ tools/check.sh 1                                # anywhere
 tools/check.sh 3                                # after regenerating pools (below)
 ```
 
+The EFR32MG21 ledger checks run in tier 1. Its SDK-backed checks also replay there
+when `SIMPLICITY_SDK_PATH` and the Arm GNU tools are available. To run only this
+target's tests, use `python3 -B -m unittest discover -s tools -p test_efr32mg21.py`.
+The ESP-IDF tier 2 remains independent of the Simplicity SDK.
+
 A test whose data is not in this tree is **skipped with its tier and the missing path**
 (`tools/_needs.py` for `tools/`, the table at the end of `oracle/xtensa/oracle/test_oracle.py`
 for the Xtensa suite). Nothing converts a failure into a skip: when the data is present, the
