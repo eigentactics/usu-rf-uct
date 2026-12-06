@@ -16,6 +16,10 @@ This writes, under evidence/FIXTURE/ROUND/:
 
 ROUND must carry the run's UTC timestamp (YYYYMMDDTHHMMSS) so receipts get the run date.
 
+BLE rounds (tools/ble-board-pair.py) name the reconstructed image "removed" and have no channel or
+test AP; --ble records them under the same keys ("source", security "ble", channel null) with the
+peer kind, so reach_receipts.py collect reads both alike.
+
     python3 -B tools/reach_reduce.py CAPTURE_DIR ELF evidence/c3-reach-01/open-20261206T104500 \\
         --flag extra --flag cand --flag cand2 --flag coverage=libpp.a,libphy.a,libcoexist.a,libcore.a
 """
@@ -35,7 +39,7 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def reduce(capture, elf, out, flags):
+def reduce(capture, elf, out, flags, ble=False):
     capture, out = Path(capture), Path(out)
     if not STAMP.search(out.name):
         raise SystemExit(f"{out.name}: the round name must carry a YYYYMMDDTHHMMSS timestamp")
@@ -47,6 +51,12 @@ def reduce(capture, elf, out, flags):
     run = json.loads((capture / "run.json").read_text())
     outcome = json.loads((capture / "outcome.json").read_text())
     coverage = json.loads((capture / "coverage.json").read_text())
+    if ble:
+        rename = {"removed": "source"}
+        run = {"images": {rename.get(k, k): v for k, v in run["images"].items()}, "channel": None,
+               "security": "ble", "softap_client": False, "ble_peer": run.get("adapter")}
+        outcome = dict(outcome, order=[rename.get(k, k) for k in outcome["order"]],
+                       scenarios={rename.get(k, k): v for k, v in outcome["scenarios"].items()})
     power = run.get("ap_tx_power") or {}
     reduced_run = {
         "schema": "c3-reach-run/1",
@@ -57,6 +67,9 @@ def reduce(capture, elf, out, flags):
         "ap_tx_power_dbm": {"set": power.get("set_dbm"), "read_back": power.get("reported_dbm")},
         "workload_flags": sorted(flags),
     }
+    if ble:
+        reduced_run["ble_peer"] = "c3-central" if run.get("ble_peer") == "c3-peer" else "host-adapter"
+        del reduced_run["ap_tx_power_dbm"]
     reduced_outcome = {
         "order": outcome["order"],
         "scenarios": {k: {"outcome": v["outcome"]} for k, v in outcome["scenarios"].items()},
@@ -86,8 +99,9 @@ def main(argv=None):
     ap.add_argument("elf", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--flag", action="append", default=[])
+    ap.add_argument("--ble", action="store_true", help="a tools/ble-board-pair.py round")
     args = ap.parse_args(argv)
-    run, outcome, coverage = reduce(args.capture, args.elf, args.out, args.flag)
+    run, outcome, coverage = reduce(args.capture, args.elf, args.out, args.flag, ble=args.ble)
     print(f"{args.out}: {outcome['scenarios']}, {len(coverage['reached_bodies'])} reached bodies")
     return 0
 

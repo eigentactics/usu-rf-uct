@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "bt_rf_coex_hook_register",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_coexist_hook.o",
+  "section": ".text.bt_rf_coex_hook_register",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "bc254a034e14d2ea4e6e14d189b9e4f4e4890fd434a1d6419a1512adedf6fba8",
+   "caller": "r_rw_rf_init",
+   "site": null,
+   "workload": "c3-reach-03/ble-gatt-shard4-20261206T202945",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-03/ble-gatt-shard4-20261206T202945/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
