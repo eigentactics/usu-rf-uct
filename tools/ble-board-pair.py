@@ -117,6 +117,15 @@ def capture_scenario(args, name, image, update):
                         break
                 if line == DONE:
                     firmware = "passed"
+                    if args.linger:
+                        # C3_COVERAGE images (rom-override/app_coverage.c) dump new first-caller
+                        # records every 2 s; keep reading until a dump after the completion line.
+                        until = time.monotonic() + args.linger
+                        for extra in lines:
+                            stream.write(extra + b"\n")
+                            stream.flush()
+                            if extra.startswith(b"COVER done") or time.monotonic() > until:
+                                break
                     break
                 if line == FAILED:
                     firmware = "failed"
@@ -174,6 +183,9 @@ def main():
     parser.add_argument("--checker-python", default=str(Path.home() / ".local/share/c3-ble/venv/bin/python"),
                         help="Python with bleak for ble_host_check.py")
     parser.add_argument("--serial-timeout", type=int, default=120)
+    parser.add_argument("--linger", type=float, default=0,
+                        help="after the completion line, read up to this many seconds more, until a "
+                             "COVER done line (coverage images)")
     parser.add_argument("--lock-timeout", type=int, default=900)
     parser.add_argument("--task", default="BLE GATT workload")
     args = parser.parse_args()
