@@ -1,0 +1,77 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# EFR32MG21 (IKEA STYRBAR)
+
+This target covers Silicon Labs RAIL 2.19.1 for the Arm M33 in the
+MGM210L022JNF module. The two archives selected by the Thread build are
+pinned to Simplicity SDK 2025.6.1. The external STYRBAR OpenThread HTTP
+firmware is the example workload. Its board setup, app sources, network
+credentials and build products stay in the hardware project.
+
+## Run the offline checks
+
+From the repository root, install the pinned Python packages in
+`requirements.txt` and put the Arm GNU tools on `PATH`. To verify an
+existing SDK checkout, set `SIMPLICITY_SDK_PATH`. The optional fetch
+command needs Git LFS and downloads the two pinned archives.
+
+```sh
+sdk/fetch-and-verify-simplicity.sh
+mkdir -p local/efr32mg21
+python3 -B -m oracle.armv8m inventory > local/efr32mg21/inventory.json
+python3 -B -m oracle.armv8m stage-pa local/efr32mg21/staged
+python3 -B -m oracle.armv8m pilot
+python3 -B -m unittest discover -s tools -p test_efr32mg21.py
+```
+
+Use `sdk/fetch-and-verify-simplicity.sh --fetch NEW_DIR` to create a
+pinned checkout. The staged archive includes unchanged vendor members
+for which we still need replacements. Keep generated archives, object
+inventories, link recipes and firmware images in ignored local storage.
+
+## Replay the example firmware link
+
+Build the STYRBAR HTTP app in its existing hardware project. Keep its
+original binary as a reference and capture a verbose Makefile dry run
+that forces the archive dependency out of date. Run the following from
+this repository, with the paths set for your build.
+
+```sh
+archive="$SIMPLICITY_SDK_PATH/platform/radio/rail_lib/autogen/librail_release/librail_config_mgm210l022jnf_gcc.a"
+make -C "$FIRMWARE_DIR" -n -W "$archive" -f ot-cli-mtd.Makefile release \
+  ARM_GCC_DIR="$ARM_GCC_DIR" SDK_PATH="$SIMPLICITY_SDK_PATH" VERBOSE=true \
+  > local/efr32mg21/link-recipe.txt
+
+python3 -B -m oracle.armv8m relink-pa local/efr32mg21/relink \
+  --firmware-dir "$FIRMWARE_DIR" --link-recipe local/efr32mg21/link-recipe.txt \
+  --reference "$FIRMWARE_DIR/build/release/ot-cli-mtd.bin"
+```
+
+The audit checks that the four PA sections belong to the staged replacement
+and that both relinks match the supplied binary byte for byte. Use the
+generated Makefile and toolchain from the same build. The relink runs offline.
+
+## Evidence and scope
+
+- The driver archive has 79 members and 1,234 ELF function starts, with
+  aliases at the same section offset counted once. The three-member
+  module configuration archive has zero functions. These are archive
+  counts. The example firmware retained 391 driver function starts.
+- The PA replacement matches four allocated sections totaling 236 bytes,
+  the public ABI symbol and all three pointer relocations. The original
+  cat-server link matched all 312,712 firmware bytes after replacement.
+- The Arm M33 pilot compares `sl_rail_get_first_channel` with the
+  pinned driver across explicit, active and missing configurations. It
+  compares the return value, saved registers, memory and ordered accesses,
+  including access widths. The 82 executions cover both outcomes at all
+  three retail branches. The empty-body control was rejected. The
+  single-bit sweep caught 187 of 192 mutations, leaving the grade
+  `fixture-held`. The source was written by the oracle author and has
+  no hardware reach receipt.
+- The leaf engine runs with explicit code and RAM mappings. Callee stubs,
+  radio MMIO models, independent engine comparison and ROM attribution
+  are future work. EFR32xG21 radio sequencer payloads remain separate
+  data inputs. The example link retains 7,084 bytes from its sequencer
+  object.

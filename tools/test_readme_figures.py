@@ -98,5 +98,18 @@ class S3Figures(unittest.TestCase):
         self.assertIn(f"{sum(r['fixture-held'] for r in rows.values())} `fixture-held`", status)
 
 
+class EFR32MG21Figures(unittest.TestCase):
+    def test_status_row_matches_ledger(self):
+        ledger = json.loads((REPO / "ledger/efr32mg21.json").read_text())
+        coverage = collections.Counter(e["coverage"] for e in ledger["entries"].values())
+        strengths = collections.Counter(e["evidence_strength"] for e in ledger["entries"].values())
+        row = next(line for line in (REPO / "README.md").read_text().splitlines()
+                   if line.startswith("| EFR32MG21 ("))
+        self.assertIn(f"{coverage['candidate']} `candidate`", row)
+        self.assertIn(f"{strengths['fixture-held']} `fixture-held`", row)
+        self.assertIn(f"{coverage['whole']} `whole`", row)
+        self.assertIn(f"{len(ledger['data_entries'])} PA data sections", row)
+
+
 if __name__ == "__main__":
     unittest.main()

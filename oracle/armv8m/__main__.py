@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Inventory the pinned RAIL archives or stage a verified module archive."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from .objects import (CONFIG, TARGET, ELFFile, allocated, archives, compile_c,
+                      data_signature, digest, functions, members, read_member)
+
+MEMBER = "rail_pa_curves.o"
+SOURCE = TARGET / "src/mgm210l-pa-curves.c"
+
+
+def inventory(pinned):
+    for name, archive in pinned.items():
+        records = []
+        for member in members(archive):
+            elf = read_member(archive, member)
+            sections = allocated(elf)
+            bodies = [{"section": elf.get_section(i).name, "offset": offset,
+                       "symbols": sorted({s.name for s in aliases})}
+                      for (i, offset), aliases in sorted(functions(elf).items())]
+            records.append({
+                "member": member,
+                "bodies": bodies,
+                "flash_payload_bytes": sum(s["sh_size"] for s in sections.values()
+                                           if s["sh_type"] != "SHT_NOBITS"),
+                "arm_code_bytes": sum(s["sh_size"] for s in sections.values() if s["sh_flags"] & 4),
+                "zero_fill_bytes": sum(s["sh_size"] for s in sections.values()
+                                       if s["sh_type"] == "SHT_NOBITS"),
+                "has_dwarf": elf.has_dwarf_info(strict=True),
+            })
+        yield {"archive": name, "archive_sha256": digest(archive), "members": records}
+
+
+def stage_pa(pinned, output):
+    output = output.resolve()
+    retail = pinned[CONFIG]
+    destination = output / CONFIG
+    if destination.resolve() == retail.resolve():
+        raise SystemExit("choose an output directory outside the vendor archive directory")
+    with tempfile.TemporaryDirectory() as directory:
+        temporary = Path(directory)
+        compiled = temporary / MEMBER
+        patched = temporary / CONFIG
+        compile_c(SOURCE, compiled)
+        expected = data_signature(read_member(retail, MEMBER))
+        with compiled.open("rb") as stream:
+            actual = data_signature(ELFFile(stream))
+        if actual != expected:
+            raise SystemExit("PA object differs in allocated bytes, relocations, or exports")
+        shutil.copyfile(retail, patched)
+        subprocess.run(["arm-none-eabi-ar", "r", patched, compiled], check=True)
+        if members(patched) != members(retail):
+            raise SystemExit("PA replacement changed archive membership or order")
+        output.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(patched, destination)
+    contents, relocations, _ = actual
+    size = sum(len(s[-1]) for s in contents.values() if s[-1] is not None)
+    print(f"{size} matching data bytes, {sum(map(len, relocations.values()))} matching relocations")
+    print(output / CONFIG)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sdk", default=os.environ.get("SIMPLICITY_SDK_PATH"),
+                        help="pinned Simplicity SDK checkout (or SIMPLICITY_SDK_PATH)")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("inventory", help="emit the archive and body inventory as JSON")
+    pa = subparsers.add_parser("stage-pa", help="replace the PA object in a private archive copy")
+    pa.add_argument("output", type=Path)
+    relink = subparsers.add_parser("relink-pa", help="audit a private cat-server relink")
+    relink.add_argument("output", type=Path)
+    relink.add_argument("--firmware-dir", type=Path, required=True)
+    relink.add_argument("--link-recipe", type=Path, required=True)
+    relink.add_argument("--reference", type=Path, required=True)
+    subparsers.add_parser("pilot", help="run the Armv8-M differential pilot")
+    args = parser.parse_args()
+    if not args.sdk:
+        parser.error("provide --sdk or set SIMPLICITY_SDK_PATH")
+    pinned = archives(args.sdk)
+    if args.command == "inventory":
+        print(json.dumps(list(inventory(pinned)), indent=2))
+    elif args.command == "stage-pa":
+        stage_pa(pinned, args.output)
+    elif args.command == "relink-pa":
+        from .relink import verify_image
+        staged = args.output / "staged"
+        stage_pa(pinned, staged)
+        verify_image(pinned[CONFIG], staged / CONFIG, args.output, args.firmware_dir,
+                     args.link_recipe, args.reference)
+    else:
+        from .pilot import verify
+        print(json.dumps(verify(pinned), indent=2))
+
+
+if __name__ == "__main__":
+    main()

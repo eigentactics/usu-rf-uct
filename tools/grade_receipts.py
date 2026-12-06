@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""Tier-1 check of the public grading receipts in ledger/receipts/{esp32c3,esp32s3}/.
+"""Tier-1 check of the public grading receipts in ledger/receipts/.
 
 Each ledger entry has exactly one reduced receipt (schema usu-grade-receipt/1; see ledger/README.md):
 body identity, source hashes, oracle and engine identities, fixture digest, case count,
@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RECEIPTS = ROOT / "ledger" / "receipts"
 SCHEMA = "usu-grade-receipt/1"
+TARGETS = ("esp32c3", "esp32s3", "efr32mg21")
 BODY = {"archive", "archive_sha256", "member", "section", "offset"}
 TOP = {"schema", "target", "ledger_key", "body", "source", "oracle", "engines", "fixture", "mutation_sweep", "outcome",
        "evidence_strength", "branch_coverage", "coverage", "date", "historical", "receipt_unavailable"}
@@ -79,8 +80,8 @@ def load_bundle():
 def check(closure=True):
     problems = []
     bundle = load_bundle() if closure else None
-    for target, ledger_file in (("esp32c3", "esp32c3.json"), ("esp32s3", "esp32s3.json")):
-        entries = json.loads((ROOT / "ledger" / ledger_file).read_text())["entries"]
+    for target in TARGETS:
+        entries = json.loads((ROOT / "ledger" / f"{target}.json").read_text())["entries"]
         folder = RECEIPTS / target
         wanted = {fname(k) for k in entries}
         for orphan in sorted({p.name for p in folder.glob("*.json")} - wanted):
@@ -109,14 +110,14 @@ def check(closure=True):
             ledger_src = row["source"].split(":", 1)[-1] if row["source"].startswith("coordinator-smoke:") else row["source"]
             if ledger_src != src["path"]:
                 problems.append(f"{name}: source path {src['path']} != ledger {ledger_src}")
-            if target == "esp32s3":
+            if target != "esp32c3":
                 if not (src.get("sha256") == row.get("source_sha256") == sha(published)):
                     problems.append(f"{name}: source_sha256 does not bind the published bytes")
                 if closure and row.get("source_closure_sha256") and not (
                         src.get("closure_sha256") == row["source_closure_sha256"] == bundle.closure_sha256(published)):
                     problems.append(f"{name}: source_closure_sha256 does not bind the published closure")
                 if r.get("historical") or not r.get("outcome"):
-                    problems.append(f"{name}: an S3 receipt must come from its raw receipt")
+                    problems.append(f"{name}: a {target} receipt must come from its raw receipt")
             else:
                 if src.get("published_sha256") != sha(published):
                     problems.append(f"{name}: published_sha256 does not match {src['path']}")
@@ -141,11 +142,11 @@ def main(argv=None):
     for p in problems[:60]:
         print(p)
     counts = {}
-    for target in ("esp32c3", "esp32s3"):
+    for target in TARGETS:
         rs = [json.loads(p.read_text()) for p in (RECEIPTS / target).glob("*.json")]
         counts[target] = (len(rs), sum(bool(r.get("historical")) for r in rs))
     print(f"grade receipts: C3 {counts['esp32c3'][0]} ({counts['esp32c3'][0] - counts['esp32c3'][1]} from a raw receipt, "
-          f"{counts['esp32c3'][1]} historical), S3 {counts['esp32s3'][0]}; {len(problems)} problem(s)")
+          f"{counts['esp32c3'][1]} historical), S3 {counts['esp32s3'][0]}, EFR32MG21 {counts['efr32mg21'][0]}; {len(problems)} problem(s)")
     return 1 if problems else 0
 
 

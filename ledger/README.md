@@ -10,7 +10,8 @@ section and start offset; aliases at the same start share an entry.
 - `esp32c3.json`: 8,321 function entries (`entries`; 1,200 `whole`, 7,121 `candidate`) and
   697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
 - `esp32s3.json`: 298 entries for ESP32-S3 `libphy` (262) and `libcoexist` (36), all `candidate`.
-- `receipts/esp32c3/`, `receipts/esp32s3/`: one public grading receipt per entry (below).
+- `efr32mg21.json`: the RAIL Arm M33 pilot and MGM210L PA data rows. Data parity is recorded separately from function grading.
+- `receipts/esp32c3/`, `receipts/esp32s3/`, `receipts/efr32mg21/`: one public grading receipt per function entry (below).
 - `graded-verbatim.txt`: the S3-graded sources and their include closures, published byte for byte.
 
 These are the development ledgers with paths rewritten to this tree. They are not slimmed:

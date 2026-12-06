@@ -13,9 +13,9 @@ class Receipts(unittest.TestCase):
     def test_repository_receipts_pass(self):
         self.assertEqual(gr.check(), [])
 
-    def test_counts_cover_both_ledgers(self):
-        for target, ledger in (("esp32c3", "esp32c3.json"), ("esp32s3", "esp32s3.json")):
-            entries = json.loads((gr.ROOT / "ledger" / ledger).read_text())["entries"]
+    def test_counts_cover_all_ledgers(self):
+        for target in gr.TARGETS:
+            entries = json.loads((gr.ROOT / "ledger" / f"{target}.json").read_text())["entries"]
             self.assertEqual(len(list((gr.RECEIPTS / target).glob("*.json"))), len(entries))
 
     def test_raw_fields_are_refused(self):

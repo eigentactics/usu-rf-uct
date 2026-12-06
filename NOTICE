@@ -1,7 +1,7 @@
 usu-rf-uct
 Copyright (C) 2026 Bethany Long <bethanylong.x90@gmail.com>
 
-This repository is distributed under two licences, chosen per area. Each source file
+This repository is distributed under three licences, chosen per area. Each source file
 states its licence in an SPDX-License-Identifier header; JSON and other files that
 cannot carry a comment follow the area they sit in, as listed below, and are declared
 machine-readably in REUSE.toml.
@@ -25,6 +25,12 @@ machine-readably in REUSE.toml.
    - Firmware apps, ESP-IDF project files (CMakeLists.txt, sdkconfig defaults, Kconfig,
      linker fragments, partition tables) and other C sources outside targets/, many of which
      began from ESP-IDF examples or mix origins.
+
+3. Zlib (LICENSES/Zlib.txt; SPDX: Zlib)
+   - RAIL-derived C under targets/efr32mg21/src/, including the reconstructed
+     MGM210L PA tables. The original RAIL library and module configuration
+     values are attributed to Silicon Laboratories Inc. The original vendor
+     archives are obtained from the user's SDK checkout.
 
 Espressif notices
 -----------------

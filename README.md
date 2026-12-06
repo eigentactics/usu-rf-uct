@@ -15,9 +15,9 @@ The first targets are Espressif's prebuilt radio libraries for the **ESP32-C3** 
 rebuilt as C at the retail ABI, graded against the retail object code, and recorded in a
 ledger with the strength of its evidence.
 
-**Bring your own SDK.** This repository contains no Espressif binaries. Anything that must
+**Bring your own SDK.** This repository contains no vendor binaries. Anything that must
 come from the vendor (retail data objects, case pools, catalogs) is regenerated from your
-own ESP-IDF checkout, whose archives are checked against pinned SHA-256s first.
+own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinned SHA-256s first.
 
 ## Status
 
@@ -25,6 +25,7 @@ own ESP-IDF checkout, whose archives are checked against pinned SHA-256s first.
 |---|---|---|
 | ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 83 have committed raw per-body grading receipts, while 8,238 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 1,200 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 7,121 are `candidate` (board reach not yet shown). See below. |
 | ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: all 298 S3 ledger entries are `candidate` (208 `strong`, 73 `fixture-held`). See below. |
+| EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) inventories two pinned Simplicity SDK archives and relinks the example HTTP firmware with a C replacement for the module PA tables. | 1 `candidate`, 1 `fixture-held`, 0 `whole`. 4 PA data sections match the pinned object and the full firmware relink. |
 
 The chips' mask ROMs stay in place. Some ledger bodies (982 on the C3) have copies in ROM
 that a normal link uses instead of the C; that C runs only in the opt-in `C3_ROM_OVERRIDE`
