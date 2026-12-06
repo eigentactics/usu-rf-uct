@@ -39,6 +39,7 @@ CALLBACKS = (
     "chm_end_op_timeout",
     "chm_cancel_op",
     "ieee80211_regdomain_max_chan",
+    "chm_get_snd_chan_mode",
 )
 
 INDEX = {name: i for i, name in enumerate(CALLBACKS)}
@@ -74,6 +75,10 @@ def stub_asm(selected):
             lines.append(f"    lui a0, %hi({MAXCH_SLOT:#x})")
             lines.append(f"    lw a0, %lo({MAXCH_SLOT:#x})(a0)")
             lines.append("    ret")
+        elif name == "chm_get_snd_chan_mode":
+            lines.append(f"    lui a0, %hi({RET_SLOT:#x})")
+            lines.append(f"    lw a0, %lo({RET_SLOT:#x})(a0)")
+            lines.append("    ret")
         elif name == "chm_mhz2num":
             # Deterministic non-zero function of freq so loop populates distinct channel numbers
             lines.append("    srli a0, a0, 2")
@@ -93,6 +98,7 @@ def observe(machine, name, arena, cpu, rv):
     if name in ("osi_4", "pm_wake_up", "ic_mac_deinit", "ic_mac_init", "pm_wake_done", "chm_change_channel"):
         machine.band_calls.append((name,))
     elif name in ("osi_84", "osi_88", "osi_228", "osi_232", "chm_end_op", "chm_get_chan_info",
+                  "chm_get_snd_chan_mode",
                   "ieee80211_regdomain_min_chan", "ieee80211_regdomain_max_chan"):
         machine.band_calls.append((name, a0))
     elif name == "chm_cancel_op":

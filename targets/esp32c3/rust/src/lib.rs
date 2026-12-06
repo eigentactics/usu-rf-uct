@@ -106,6 +106,7 @@ unsafe extern "C" {
     static mut g_cnxMgr: u8;
     static mut ap_no_lr: u8;
     static mut s_csa_timer_bss: *mut c_void;
+    static g_wifi_supplicant_funcs_md5: *const u8;
 
     #[link_name = "cipher_type_map_public_to_internal"]
     fn cipher_type_map_public_to_internal_external(cipher: u32) -> u32;
@@ -167,6 +168,9 @@ unsafe extern "C" {
     fn ieee80211_better_rsn_pairwise_cipher(cipher: u32) -> c_int;
     #[link_name = "chm_get_snd_chan_mode"]
     fn chm_get_snd_chan_mode_external(channel: u8) -> u32;
+    #[link_name = "ieee80211_get_regdomain"]
+    fn ieee80211_get_regdomain_external(country: *const u8) -> *const u8;
+    fn phy_change_channel(frequency: u16, fixed: c_int, zero: c_int, mode: c_int);
     #[link_name = "current_task_is_wifi_task"]
     fn current_task_is_wifi_task_external() -> c_int;
     fn ic_disable_rx();
@@ -337,6 +341,8 @@ unsafe extern "C" {
     fn chm_cancel_op_external();
     #[link_name = "chm_end_op"]
     fn chm_end_op_external(status: u32);
+    #[link_name = "chm_end_op_timeout"]
+    fn chm_end_op_timeout_external(argument: *mut c_void);
     #[link_name = "chm_change_channel"]
     fn chm_change_channel_external();
     #[link_name = "chm_get_chan_info"]
@@ -353,7 +359,6 @@ unsafe extern "C" {
     fn ieee80211_update_phy_country_external() -> c_int;
     #[link_name = "chm_get_current_band"]
     fn chm_get_current_band_external() -> c_int;
-    fn chm_end_op_timeout(argument: *mut c_void);
     fn ic_set_current_channel(channel: *const u8);
     fn chm_phy_change_channel(frequency: u16, bandwidth: c_int);
     #[link_name = "wifi_event_post"]
@@ -555,7 +560,8 @@ unsafe extern "C" {
     #[link_name = "chm_get_home_channel"]
     fn chm_get_home_channel_beacon() -> *mut u8;
     fn hal_get_tsf_time(interface: u32) -> i64;
-    fn chm_is_at_home_channel() -> c_int;
+    #[link_name = "chm_is_at_home_channel"]
+    fn chm_is_at_home_channel_external() -> c_int;
     fn wifi_gpio_debug(kind: u32, value: u32);
     fn ic_get_next_tbtt() -> u32;
     fn __divdi3(left: i64, right: i64) -> i64;
@@ -648,6 +654,43 @@ unsafe extern "C" {
     fn wDev_enable_low_rate();
     fn wDev_disable_low_rate();
     fn ieee80211_sta_new_state(ic: *mut u8, state: u32, argument: u32);
+    #[link_name = "ieee80211_unregister_wapi_cb"]
+    fn ieee80211_unregister_wapi_cb_external() -> c_int;
+    #[link_name = "ic_del_key"]
+    fn ic_del_key_three(index: u32, address: *mut u8, flags: u32) -> c_int;
+    #[link_name = "ic_get_key"]
+    fn ic_get_key_seven(
+        out0: *mut u8,
+        out1: *mut u32,
+        out2: *mut u32,
+        bytes: *mut u8,
+        key_type: u32,
+        key_index: u32,
+        key_flags: u32,
+    ) -> c_int;
+    #[link_name = "ic_set_key"]
+    fn ic_set_key_nine(
+        arg0: u32,
+        arg1: u32,
+        arg2: u32,
+        arg3: *mut u8,
+        arg4: u32,
+        arg5: u32,
+        arg6: u32,
+        no_pmf: u32,
+        spp: u32,
+    ) -> c_int;
+    fn net80211_printf(format: *const u8, ...) -> c_int;
+    #[link_name = "wifi_sta_get_bss_channel_process"]
+    fn wifi_sta_get_bss_channel_process_external(argument: *mut c_void) -> c_int;
+    fn wifi_ap_remove_sta_node_process(argument: *mut c_void) -> c_int;
+    fn wifi_wpa2_ent_enable_process(argument: *mut c_void) -> c_int;
+    fn wifi_wpa2_ent_disable_process(argument: *mut c_void) -> c_int;
+    fn wifi_roc_process(argument: *mut c_void) -> c_int;
+    fn wifi_action_tx_process(argument: *mut c_void) -> c_int;
+    fn esp_mesh_map_deauth(address: *mut u8, reason: u32) -> c_int;
+    fn esp_wifi_get_country_code(country: *mut u8) -> c_int;
+    fn esp_wifi_get_band_mode(mode: *mut u32) -> c_int;
     fn ieee80211_tx_mgt_cb();
     fn ic_set_ac_param(ac: u8, aifs: u8, cw_min: u8, cw_max: u8, txop: u16);
     fn pp_post(event: u32, message: *mut c_void) -> c_int;
@@ -851,6 +894,14 @@ unsafe fn osi_timer(offset: usize, timer: *mut c_void) {
     let function: unsafe extern "C" fn(*mut c_void) =
         unsafe { mem::transmute(osi_function(offset)) };
     unsafe { function(timer) };
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn osi_timer_arm(timer: *mut c_void, timeout: u32, repeat: bool) {
+    let function: unsafe extern "C" fn(*mut c_void, u32, bool) =
+        unsafe { mem::transmute(osi_function(0xe0)) };
+    unsafe { function(timer, timeout, repeat) };
 }
 
 #[inline(always)]
@@ -2492,6 +2543,620 @@ pub extern "C" fn esp_wifi_sta_is_ap_notify_completed_rsne_internal() -> c_int {
     i32::from(unsafe { ic_u8(0x203) } != 0)
 }
 
+#[cfg(port_name = "esp_wifi_sta_get_prof_pmk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_prof_pmk_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_sta_get_prof_pmk_internal);
+    unsafe { nvs_ptr(112) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_disable_sae_pk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_disable_sae_pk_internal() {
+    trace_entry!(esp_wifi_sta_disable_sae_pk_internal);
+    unsafe { ic_write_u8(0x291, 0) };
+}
+
+#[cfg(port_name = "ieee80211_get_sta_gtk_index")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_get_sta_gtk_index() -> u8 {
+    trace_entry!(ieee80211_get_sta_gtk_index);
+    let sta = unsafe { ic_pointer(0x10).cast::<u8>() };
+    let bss = unsafe { ptr::read_unaligned(sta.add(0xe4).cast::<*const u8>()) };
+    unsafe { ptr::read(bss.add(0x135)) }
+}
+
+macro_rules! nvs_flag_port {
+    ($name:ident, $port:literal, $offset:expr) => {
+        #[cfg(port_name = $port)]
+        #[unsafe(no_mangle)]
+        pub extern "C" fn $name() -> c_int {
+            trace_entry!($name);
+            i32::from(unsafe { nvs_u8($offset) } != 0)
+        }
+    };
+}
+
+nvs_flag_port!(
+    esp_wifi_is_rm_enabled_internal,
+    "esp_wifi_is_rm_enabled_internal",
+    866
+);
+nvs_flag_port!(
+    esp_wifi_is_btm_enabled_internal,
+    "esp_wifi_is_btm_enabled_internal",
+    867
+);
+nvs_flag_port!(
+    esp_wifi_is_mbo_enabled_internal,
+    "esp_wifi_is_mbo_enabled_internal",
+    868
+);
+nvs_flag_port!(
+    esp_wifi_is_ft_enabled_internal,
+    "esp_wifi_is_ft_enabled_internal",
+    1044
+);
+
+#[cfg(port_name = "esp_wifi_set_sigma_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_set_sigma_internal(sigma: u8) {
+    trace_entry!(esp_wifi_set_sigma_internal);
+    unsafe { ic_write_u8(0x2a0, sigma) };
+}
+
+#[cfg(port_name = "wifi_ap_pmf_enabled")]
+#[unsafe(no_mangle)]
+pub extern "C" fn wifi_ap_pmf_enabled() -> c_int {
+    trace_entry!(wifi_ap_pmf_enabled);
+    let ap = unsafe { ic_pointer(0x14).cast::<u8>() };
+    if ap.is_null() || (unsafe { nvs_u8(1021) } == 0 && unsafe { nvs_u8(1348) } == 0) {
+        return 0;
+    }
+    let count = unsafe { nvs_u8(1014) };
+    for index in 1..=count {
+        let slot = if index <= 10 {
+            236 + usize::from(index) * 4
+        } else {
+            516 + usize::from(index) * 4
+        };
+        let node = unsafe { ptr::read_unaligned(ap.add(slot).cast::<*const u8>()) };
+        if !node.is_null() {
+            let value = unsafe { ptr::read_volatile(node.add(763)) };
+            if value != 0 {
+                return i32::from(value);
+            }
+        }
+    }
+    0
+}
+
+#[cfg(port_name = "ieee80211_get_key")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_get_key(index: u32) -> *mut c_void {
+    trace_entry!(ieee80211_get_key);
+    if index > 24 {
+        ptr::null_mut()
+    } else {
+        unsafe { ic_pointer(0x140 + index as usize * 4) }
+    }
+}
+
+#[cfg(port_name = "esp_wifi_sta_is_running_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_is_running_internal() -> c_int {
+    trace_entry!(esp_wifi_sta_is_running_internal);
+    let sta = unsafe { ic_pointer(0x10).cast::<u8>() };
+    i32::from(!sta.is_null() && unsafe { ptr::read_unaligned(sta.add(0x98).cast::<u32>()) } == 5)
+}
+
+#[cfg(port_name = "ieee80211_unregister_wapi_cb")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_unregister_wapi_cb() -> c_int {
+    trace_entry!(ieee80211_unregister_wapi_cb);
+    let callback = unsafe { ic_pointer(0x274) };
+    if !callback.is_null() {
+        unsafe { osi_free(callback) };
+    }
+    unsafe { ic_write_pointer(0x274, ptr::null_mut()) };
+    0
+}
+
+#[cfg(port_name = "ieee80211_get_mac_addr_from_frame")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_get_mac_addr_from_frame(packet: *mut u8) -> *mut u8 {
+    trace_entry!(ieee80211_get_mac_addr_from_frame);
+    if packet.is_null() {
+        return ptr::null_mut();
+    }
+    let txdesc = unsafe { ptr::read_unaligned(packet.add(44).cast::<*const u8>()) };
+    let flags = unsafe { ptr::read_unaligned(txdesc.cast::<u32>()) };
+    let desc = unsafe { ptr::read_unaligned(packet.add(4).cast::<*const u8>()) };
+    let frame = unsafe { ptr::read_unaligned(desc.add(4).cast::<*mut u8>()) };
+    unsafe { frame.add(if flags & 0x40000 != 0 { 12 } else { 4 }) }
+}
+
+#[cfg(port_name = "esp_wifi_del_key_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_del_key_internal(arg0: u32, arg1: *mut u8, arg2: u32) -> c_int {
+    trace_entry!(esp_wifi_del_key_internal);
+    unsafe { ic_del_key_three(arg0, arg1, arg2) }
+}
+
+#[cfg(port_name = "esp_wifi_get_key_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_key_internal(
+    out0: *mut u8,
+    out1: *mut u32,
+    out2: *mut u32,
+    out_bytes: *mut u8,
+    key_type: u32,
+    key_index: u32,
+    key_flags: u32,
+) -> c_int {
+    trace_entry!(esp_wifi_get_key_internal);
+    unsafe { ic_get_key_seven(out0, out1, out2, out_bytes, key_type, key_index, key_flags) }
+}
+
+#[cfg(port_name = "esp_wifi_register_tx_cb_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_register_tx_cb_internal(callback: *const (), kind: u8) -> c_int {
+    trace_entry!(esp_wifi_register_tx_cb_internal);
+    unsafe { ic_register_tx_cb(callback, u32::from(kind), 1) };
+    0
+}
+
+#[cfg(port_name = "ieee80211_register_wapi_cb")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_register_wapi_cb(callback: *mut c_void) -> c_int {
+    trace_entry!(ieee80211_register_wapi_cb);
+    unsafe { ieee80211_unregister_wapi_cb_external() };
+    unsafe { ic_write_pointer(0x274, callback) };
+    1
+}
+
+#[cfg(port_name = "esp_wifi_enable_sae_pk_only_mode_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_enable_sae_pk_only_mode_internal() {
+    trace_entry!(esp_wifi_enable_sae_pk_only_mode_internal);
+    if unsafe { nvs_u8(1046) } != 0 {
+        unsafe {
+            ic_write_u8(0x292, 1);
+            ic_write_u8(0x293, 1);
+        }
+    } else {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"Ignore transition_disable received".as_ptr().cast(),
+            )
+        };
+    }
+}
+
+#[cfg(port_name = "esp_wifi_deauthenticate_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_deauthenticate_internal(reason: u8) {
+    trace_entry!(esp_wifi_deauthenticate_internal);
+    let sta = unsafe { ic_pointer(0x10).cast::<u8>() };
+    if unsafe { ptr::read_unaligned(sta.add(0x98).cast::<u32>()) } == 0 {
+        return;
+    }
+    let status = unsafe { ptr::read(sta.add(0x140)) };
+    if matches!(status, 1 | 2 | 5) {
+        unsafe { ieee80211_sta_new_state((&raw mut g_ic).cast(), 0, u32::from(reason) << 8) };
+    }
+}
+
+#[cfg(port_name = "esp_wifi_sta_notify_dpp_config_set_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_notify_dpp_config_set_internal(configured: u8) {
+    trace_entry!(esp_wifi_sta_notify_dpp_config_set_internal);
+    unsafe { ic_write_u8(0x2f4, configured) };
+    let text = if configured != 0 {
+        c"configured"
+    } else {
+        c"cleared"
+    };
+    unsafe {
+        wifi_log(
+            1,
+            4,
+            4,
+            c"DPP credentials %s".as_ptr().cast(),
+            text.as_ptr(),
+        )
+    };
+}
+
+#[cfg(port_name = "esp_wifi_set_key_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_set_key_internal(
+    arg0: u32,
+    arg1: u32,
+    arg2: u32,
+    arg3: *mut u8,
+    arg4: u32,
+    arg5: u32,
+    arg6: u32,
+) -> c_int {
+    trace_entry!(esp_wifi_set_key_internal);
+    let no_pmf = u32::from(unsafe { ic_u16(0x204) } == 0);
+    let spp = u32::from(unsafe { ieee80211_get_spp_external(arg0, arg3) } != 0);
+    unsafe { ic_set_key_nine(arg0, arg1, arg2, arg3, arg4, arg5, arg6, no_pmf, spp) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_disable_owe_trans_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_disable_owe_trans_internal() {
+    trace_entry!(esp_wifi_sta_disable_owe_trans_internal);
+    if unsafe { nvs_u8(1046) } != 0 {
+        unsafe {
+            ic_write_u8(0x299, 1);
+            wifi_log(
+                1,
+                4,
+                4,
+                c"OWE transition mode disabled based on AP notification for ssid:%s"
+                    .as_ptr()
+                    .cast(),
+                nvs_ptr(8),
+            );
+        }
+    } else {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"Ignore transition disable received".as_ptr().cast(),
+            )
+        };
+    }
+}
+
+#[cfg(port_name = "esp_wifi_internal_supplicant_header_md5_check")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_internal_supplicant_header_md5_check(idf_md5: *const u8) -> c_int {
+    trace_entry!(esp_wifi_internal_supplicant_header_md5_check);
+    if idf_md5.is_null() {
+        return 0;
+    }
+    let internal = unsafe { ptr::read(&raw const g_wifi_supplicant_funcs_md5) };
+    let length = unsafe { strlen(internal) };
+    if unsafe { strncmp(internal, idf_md5, length) } == 0 {
+        return 0;
+    }
+    unsafe {
+        net80211_printf(
+            c"Invalid supplicant md5, internal: %s, idf: %s\n"
+                .as_ptr()
+                .cast(),
+            internal,
+            idf_md5,
+        )
+    };
+    0x102
+}
+
+#[cfg(port_name = "esp_wifi_sta_disable_wpa2_authmode_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_disable_wpa2_authmode_internal() {
+    trace_entry!(esp_wifi_sta_disable_wpa2_authmode_internal);
+    if unsafe { nvs_u8(1046) } == 1 {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"WPA3-Personal transition mode disabled based on AP notification for ssid:%s"
+                    .as_ptr()
+                    .cast(),
+                nvs_ptr(8),
+            );
+            ic_write_u8(0x293, 1);
+        }
+    } else {
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"Ignore transition_disable received".as_ptr().cast(),
+            )
+        };
+    }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_bss_channel_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_bss_channel_internal(argument: *mut u8) -> u8 {
+    trace_entry!(esp_wifi_sta_get_bss_channel_internal);
+    let mut storage = [0u8; 8];
+    let result = unsafe { storage.as_mut_ptr().add(7) };
+    core::hint::black_box(storage.as_mut_ptr());
+    if unsafe { ic_pointer(0x10) }.is_null() || argument.is_null() {
+        return 0;
+    }
+    let request = unsafe { osi_wifi_zalloc(24) };
+    if request.is_null() {
+        return unsafe { ptr::read(result) };
+    }
+    unsafe {
+        ptr::write(request, 116);
+        request_set_handler(
+            request,
+            wifi_sta_get_bss_channel_process_external as *const (),
+        );
+        ptr::write_unaligned(request.add(8).cast::<u16>(), 0);
+        ptr::write(request.add(10), 0);
+        ptr::write_unaligned(request.add(12).cast::<*mut u8>(), result);
+        ptr::write_unaligned(request.add(20).cast::<*mut u8>(), argument);
+        ieee80211_ioctl(request.cast());
+    }
+    unsafe { ptr::read(result) }
+}
+
+#[cfg(port_name = "wifi_sta_get_bss_channel_process")]
+#[unsafe(no_mangle)]
+pub extern "C" fn wifi_sta_get_bss_channel_process(request: *const u8) -> c_int {
+    trace_entry!(wifi_sta_get_bss_channel_process);
+    let output = unsafe { ptr::read_unaligned(request.add(12).cast::<*mut u8>()) };
+    if output.is_null() {
+        return 0x102;
+    }
+    let bssid = unsafe { ptr::read_unaligned(request.add(20).cast::<*mut u8>()) };
+    if bssid.is_null() {
+        return 0x102;
+    }
+    if unsafe { ic_pointer(0x10) }.is_null() {
+        unsafe { ptr::write(output, 0) };
+        return 0;
+    }
+    let entry = unsafe { cnx_rc_search(bssid) };
+    let channel = if entry.is_null() {
+        unsafe { wifi_log(1, 64, 4, c"AP bss not found in rc list".as_ptr().cast()) };
+        0
+    } else {
+        unsafe { ptr::read(entry.add(0xab)) }
+    };
+    unsafe { ptr::write(output, channel) };
+    0
+}
+
+#[cfg(port_name = "esp_wifi_ap_deauth_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_deauth_internal(address: *mut u8, reason: u32) -> c_int {
+    trace_entry!(esp_wifi_ap_deauth_internal);
+    if unsafe { ic_u32(0x74) } != 0 {
+        return unsafe { esp_mesh_map_deauth(address, reason) };
+    }
+    if address.is_null() {
+        return 0x102;
+    }
+    let request = unsafe { osi_wifi_zalloc(24) };
+    if request.is_null() {
+        return 0;
+    }
+    unsafe {
+        ptr::write(request, 94);
+        request_set_handler(request, wifi_ap_remove_sta_node_process as *const ());
+        ptr::write_unaligned(request.add(8).cast::<u16>(), 0);
+        ptr::write(request.add(10), reason as u8);
+        ptr::write_unaligned(request.add(12).cast::<*mut u8>(), address);
+        ieee80211_ioctl(request.cast());
+    }
+    0
+}
+
+#[inline(always)]
+unsafe fn wpa2_ent_request(argument: *mut c_void, command: u8, handler: *const ()) -> c_int {
+    if argument.is_null() {
+        return 0x102;
+    }
+    if unsafe { wifi_init_completed_external() } == 0 {
+        return 0x3001;
+    }
+    let request = unsafe { osi_wifi_zalloc(24) };
+    if request.is_null() {
+        return 0x101;
+    }
+    unsafe {
+        ptr::write_volatile(request, command);
+        ptr::write_volatile(request.add(8).cast::<u16>(), 0);
+        ptr::write_volatile(request.add(10), 0);
+        ptr::write_volatile(request.add(12).cast::<*mut c_void>(), argument);
+        ptr::write_volatile(request.add(4).cast::<*const ()>(), handler);
+        ptr::write_volatile(request.add(20).cast::<u32>(), 0);
+        ieee80211_ioctl(request.cast())
+    }
+}
+
+#[cfg(port_name = "esp_wifi_sta_wpa2_ent_enable_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_wpa2_ent_enable_internal(argument: *mut c_void) -> c_int {
+    trace_entry!(esp_wifi_sta_wpa2_ent_enable_internal);
+    unsafe { wpa2_ent_request(argument, 41, wifi_wpa2_ent_enable_process as *const ()) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_wpa2_ent_disable_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_wpa2_ent_disable_internal(argument: *mut c_void) -> c_int {
+    trace_entry!(esp_wifi_sta_wpa2_ent_disable_internal);
+    unsafe { wpa2_ent_request(argument, 42, wifi_wpa2_ent_disable_process as *const ()) }
+}
+
+#[inline(always)]
+fn interface_available(interface: u32, mode: u32) -> bool {
+    !((interface == 0 && mode & 253 != 1) || (interface == 1 && interface < mode.wrapping_sub(2)))
+}
+
+#[cfg(port_name = "esp_wifi_remain_on_channel")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_remain_on_channel(params: *mut u32) -> c_int {
+    trace_entry!(esp_wifi_remain_on_channel);
+    if unsafe { wifi_init_completed_external() } == 0 {
+        return 0x3001;
+    }
+    if params.is_null() {
+        return 0x102;
+    }
+    let interface = unsafe { ptr::read(params) };
+    if interface >= 3 {
+        return 0x3004;
+    }
+    let mode = u32::from(unsafe { nvs_u8(0) });
+    if !interface_available(interface, mode) {
+        unsafe {
+            wifi_log(
+                1,
+                2,
+                1,
+                c"%s: Interface %d not available in mode %d".as_ptr().cast(),
+                c"esp_wifi_remain_on_channel".as_ptr(),
+                interface,
+                mode,
+            )
+        };
+        return 0x3005;
+    }
+    let request = unsafe { osi_wifi_zalloc(24) };
+    if request.is_null() {
+        return 0x101;
+    }
+    unsafe {
+        ptr::write(request, 86);
+        ptr::write_unaligned(request.add(8).cast::<u16>(), 0);
+        ptr::write(request.add(10), 0);
+        ptr::write_unaligned(request.add(20).cast::<*mut u32>(), params);
+        request_set_handler(request, wifi_roc_process as *const ());
+        ptr::write_unaligned(request.add(12).cast::<u32>(), 0);
+        ieee80211_ioctl(request.cast())
+    }
+}
+
+#[cfg(port_name = "esp_wifi_action_tx_req")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_action_tx_req(request_data: *mut u8) -> c_int {
+    trace_entry!(esp_wifi_action_tx_req);
+    if unsafe { wifi_init_completed_external() } == 0 {
+        return 0x3001;
+    }
+    if request_data.is_null() {
+        return 0x102;
+    }
+    let interface = unsafe { ptr::read_unaligned(request_data.cast::<u32>()) };
+    if interface >= 3 {
+        return 0x3004;
+    }
+    let mode = u32::from(unsafe { nvs_u8(0) });
+    if !interface_available(interface, mode) {
+        unsafe {
+            wifi_log(
+                1,
+                2,
+                1,
+                c"%s: Interface %d not available in mode %d".as_ptr().cast(),
+                c"esp_wifi_action_tx_req".as_ptr(),
+                interface,
+                mode,
+            )
+        };
+        return 0x3005;
+    }
+    let zero = [0u8; 6];
+    if unsafe { memcmp(request_data.add(4).cast(), zero.as_ptr().cast(), 6) } == 0 {
+        unsafe {
+            wifi_log(
+                1,
+                2,
+                1,
+                c"%s: Destination MAC address cannot be all zeros"
+                    .as_ptr()
+                    .cast(),
+                c"esp_wifi_action_tx_req".as_ptr(),
+            )
+        };
+        return 0x102;
+    }
+    let request = unsafe { osi_wifi_zalloc(24) };
+    if request.is_null() {
+        return 0x101;
+    }
+    unsafe {
+        ptr::write_volatile(request, 85);
+        ptr::write_volatile(request.add(8).cast::<u16>(), 0);
+        ptr::write_volatile(request.add(10), 0);
+        ptr::write_volatile(request.add(20).cast::<*mut u8>(), request_data);
+        ptr::write_volatile(
+            request.add(4).cast::<*const ()>(),
+            wifi_action_tx_process as *const (),
+        );
+        ptr::write_volatile(request.add(12).cast::<u32>(), 0);
+        ieee80211_ioctl(request.cast())
+    }
+}
+
+#[inline(always)]
+fn op_class_channel_bit(channel: u8) -> u32 {
+    match channel {
+        1..=14 => u32::from(channel),
+        36..=64 if channel & 3 == 0 => 1 + u32::from(channel - 36) / 4,
+        100..=144 if channel & 3 == 0 => 9 + u32::from(channel - 100) / 4,
+        149..=177 if channel & 3 == 1 => 21 + u32::from(channel - 149) / 4,
+        _ => 0,
+    }
+}
+
+#[cfg(port_name = "esp_wifi_op_class_supported_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_op_class_supported_internal(
+    op_class: u8,
+    first_channel: u8,
+    last_channel: u8,
+    channel_step: u8,
+    bandwidth: u8,
+    channel_flags: *mut u16,
+) -> c_int {
+    trace_entry!(esp_wifi_op_class_supported_internal);
+    let mut country = [0u8; 3];
+    let mut band_mode = 0u32;
+    unsafe { esp_wifi_get_country_code(country.as_mut_ptr()) };
+    let regdomain = unsafe { ieee80211_get_regdomain_external(country.as_ptr()) };
+    unsafe { esp_wifi_get_band_mode(&raw mut band_mode) };
+    if (115..=130).contains(&op_class) || ((81..=84).contains(&op_class) && band_mode & !2 != 1) {
+        return 0;
+    }
+    let mut supported = 0;
+    let mut channel = first_channel;
+    while channel <= last_channel {
+        if unsafe { ieee80211_regdomain_chan_in_range_external(u32::from(channel)) } == 0 {
+            if unsafe { chm_get_band_external(first_channel) } == 1 {
+                let old = unsafe { ptr::read_volatile(channel_flags) };
+                let bit = 1u32.wrapping_shl(op_class_channel_bit(channel)) as u16;
+                unsafe { ptr::write_volatile(channel_flags, old | bit) };
+            }
+        } else if bandwidth == 0 {
+            supported = 1;
+        } else if bandwidth <= 3
+            && unsafe { get_channel_max_bandwidth_external(channel, regdomain) } > 1
+        {
+            let mask: u32 = match bandwidth {
+                1 => 0x0aaa_aaaa,
+                2 => 0x1555_5554,
+                _ => 0,
+            };
+            if mask.wrapping_shr(op_class_channel_bit(channel)) & 1 != 0 {
+                supported = 1;
+            }
+        }
+        channel = channel.wrapping_add(channel_step);
+    }
+    supported
+}
+
 #[cfg(port_name = "esp_wifi_sta_pmf_enabled")]
 #[unsafe(no_mangle)]
 pub extern "C" fn esp_wifi_sta_pmf_enabled() -> u16 {
@@ -2589,6 +3254,173 @@ pub extern "C" fn chm_get_band_from_chan(_channel: u8) -> c_int {
 pub extern "C" fn chm_get_current_band() -> c_int {
     trace_entry!(chm_get_current_band);
     1
+}
+
+#[cfg(port_name = "chm_set_snd_chan")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn chm_set_snd_chan(channel: *mut u8) {
+    trace_entry!(chm_set_snd_chan);
+    let mode = unsafe { chm_get_snd_chan_mode_external(ptr::read(channel)) };
+    unsafe {
+        ptr::write(
+            channel.add(1),
+            if mode & 2 != 0 { 2 } else { (mode & 1) as u8 },
+        )
+    };
+}
+
+#[cfg(port_name = "chm_end_op_timeout")]
+#[unsafe(no_mangle)]
+pub extern "C" fn chm_end_op_timeout(argument: *mut c_void) {
+    trace_entry!(chm_end_op_timeout);
+    unsafe { ieee80211_timer_process_external(7, 8, argument as usize as u32) };
+}
+
+#[cfg(port_name = "chm_phy_change_channel.constprop.0")]
+core::arch::global_asm!(
+    ".globl chm_phy_change_channel",
+    ".set chm_phy_change_channel, chm_phy_change_channel.constprop.0",
+);
+
+#[cfg(port_name = "chm_phy_change_channel.constprop.0")]
+#[unsafe(export_name = "chm_phy_change_channel.constprop.0")]
+pub extern "C" fn chm_phy_change_channel_constprop_0(frequency: u16, mode: c_int) {
+    trace_entry!(chm_phy_change_channel_constprop_0);
+    unsafe {
+        pm_wake_up();
+        ic_mac_deinit();
+        phy_change_channel(frequency, 1, 0, mode);
+        ic_mac_init();
+        pm_wake_done();
+    }
+}
+
+#[cfg(port_name = "chm_is_at_home_channel")]
+#[unsafe(no_mangle)]
+pub extern "C" fn chm_is_at_home_channel() -> c_int {
+    trace_entry!(chm_is_at_home_channel);
+    let chm = unsafe { chm_base() };
+    i32::from(unsafe { ptr::read(chm.add(0x50)) == ptr::read(chm.add(0x52)) })
+}
+
+#[cfg(port_name = "chm_change_channel")]
+#[unsafe(no_mangle)]
+pub extern "C" fn chm_change_channel() {
+    trace_entry!(chm_change_channel);
+    let state = unsafe { chm_base() };
+    let channel = unsafe { state.add(4) };
+    let min_duration = unsafe { ptr::read_unaligned(state.add(8).cast::<u32>()) };
+    let max_duration = unsafe { ptr::read_unaligned(state.add(12).cast::<u32>()) };
+    let argument = unsafe { ptr::read_unaligned(state.add(16).cast::<*mut c_void>()) };
+    let start_raw = unsafe { ptr::read_unaligned(state.add(20).cast::<*const ()>()) };
+    unsafe {
+        wifi_log(
+            1,
+            8,
+            5,
+            c"change: chan<%d,%d>, dur<%d,%d>".as_ptr().cast(),
+            u32::from(ptr::read(state.add(4))),
+            u32::from(ptr::read(state.add(5))),
+            min_duration,
+            max_duration,
+        );
+    }
+    let is_chip: unsafe extern "C" fn() -> c_int = unsafe { mem::transmute(osi_function(4)) };
+    if unsafe { is_chip() } == 0 || unsafe { ptr::read(state.add(0x52)) != ptr::read(state.add(4)) }
+    {
+        unsafe { chm_set_current_channel_external(channel) };
+    }
+    if !start_raw.is_null() {
+        unsafe {
+            wifi_log(1, 8, 5, c"enter start op, arg=%p".as_ptr().cast(), argument);
+            let start: unsafe extern "C" fn(*mut c_void, c_int) = mem::transmute(start_raw);
+            start(argument, 0);
+        }
+    }
+    if min_duration == 0 && max_duration == 0 {
+        unsafe {
+            memset(state.add(4).cast(), 0, 24);
+            ptr::write(state.add(4), u8::MAX);
+        }
+        return;
+    }
+    if min_duration != 0 && min_duration < max_duration {
+        unsafe {
+            wifi_log(1, 8, 5, c"start min timer".as_ptr().cast());
+            osi_timer(0xe4, state.add(36).cast());
+            osi_timer_arm(state.add(36).cast(), min_duration, false);
+        }
+    }
+    unsafe {
+        wifi_log(1, 8, 5, c"start max timer".as_ptr().cast());
+        osi_timer(0xe4, state.add(56).cast());
+        osi_timer_arm(state.add(56).cast(), max_duration, false);
+    }
+}
+
+#[cfg(port_name = "ieee80211_regdomain_max_tx_power")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_regdomain_max_tx_power() -> i8 {
+    trace_entry!(ieee80211_regdomain_max_tx_power);
+    const MAP: [(i8, i8); 12] = [
+        (-4, -1),
+        (8, 2),
+        (20, 5),
+        (28, 7),
+        (34, 8),
+        (44, 11),
+        (52, 13),
+        (56, 14),
+        (60, 15),
+        (66, 16),
+        (72, 18),
+        (80, 20),
+    ];
+    let power = unsafe { phy_get_most_tpw() };
+    for &(threshold, result) in &MAP {
+        if power <= threshold {
+            return result;
+        }
+    }
+    20
+}
+
+#[cfg(port_name = "ieee80211_regdomain_get_country_info")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_regdomain_get_country_info(
+    country: *const u8,
+    info: *mut u8,
+    last_channel: *mut u8,
+) -> c_int {
+    trace_entry!(ieee80211_regdomain_get_country_info);
+    let domain = unsafe { ieee80211_get_regdomain_external(country) };
+    if domain.is_null() {
+        return -1;
+    }
+    unsafe { memcpy(info.cast(), country.cast(), 3) };
+    let count = unsafe { ptr::read(domain) };
+    for index in 0..count {
+        let entry = unsafe { domain.add(usize::from(index) * 4) };
+        let first = unsafe { ptr::read(entry.add(2)) };
+        let last = unsafe { ptr::read(entry.add(3)) };
+        if unsafe { chm_get_band_external(last) } != 1 {
+            continue;
+        }
+        if unsafe { ptr::read(info.add(3)) } == 0 {
+            unsafe { ptr::write(info.add(3), first) };
+        }
+        let channels = unsafe { ptr::read(info.add(4)) }
+            .wrapping_add(1u8.wrapping_add(last).wrapping_sub(first));
+        unsafe {
+            ptr::write(info.add(4), channels);
+            ptr::write(last_channel, last);
+        }
+        let field = u16::from_le_bytes([unsafe { ptr::read(entry.add(4)) }, unsafe {
+            ptr::read(entry.add(5))
+        }]);
+        unsafe { ptr::write(info.add(5), ((field >> 3) & 0x3f) as u8) };
+    }
+    0
 }
 
 #[cfg(port_name = "chm_get_current_channel")]
@@ -3387,12 +4219,12 @@ pub unsafe extern "C" fn chm_init(argument: *mut c_void) {
     unsafe {
         setfn(
             state.add(0x24).cast(),
-            chm_end_op_timeout as *const (),
+            chm_end_op_timeout_external as *const (),
             ptr::null_mut(),
         );
         setfn(
             state.add(0x38).cast(),
-            chm_end_op_timeout as *const (),
+            chm_end_op_timeout_external as *const (),
             1usize as *mut c_void,
         );
     }
@@ -5029,7 +5861,7 @@ pub unsafe extern "C" fn ieee80211_hostap_send_beacon_process() {
         ptr::write_unaligned(frame.add(24).cast::<u32>(), stamp);
         ptr::write_unaligned(frame.add(28).cast::<u32>(), 0);
     }
-    if unsafe { chm_is_at_home_channel() } == 0 {
+    if unsafe { chm_is_at_home_channel_external() } == 0 {
         unsafe { beacon_rearm() };
         return;
     }
@@ -5358,7 +6190,7 @@ pub unsafe extern "C" fn pwrsave_flushq(node: *mut u8, mode: u32) {
                 }
             }
             if mode == 0 {
-                if unsafe { chm_is_at_home_channel() } != 0 {
+                if unsafe { chm_is_at_home_channel_external() } != 0 {
                     unsafe { ic_tx_pkt(packet) };
                 } else {
                     let tail_slot = unsafe { ic_pointer(0x1a8).cast::<u8>() };

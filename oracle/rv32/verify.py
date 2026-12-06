@@ -4976,7 +4976,9 @@ def build(directory, name, candidate, candidate_object=None):
             "chm_deinit": set(),
             "chm_end_op_timeout_process": {"chm_end_op"},
             "chm_end_op_timeout": {"ieee80211_timer_process"},
+            "chm_set_snd_chan": {"chm_get_snd_chan_mode"},
             "chm_phy_change_channel": {"pm_wake_up", "ic_mac_deinit", "phy_change_channel", "ic_mac_init", "pm_wake_done"},
+            "chm_phy_change_channel.constprop.0": {"pm_wake_up", "ic_mac_deinit", "phy_change_channel", "ic_mac_init", "pm_wake_done"},
             "chm_return_home_channel": {"chm_set_current_channel"},
             "chm_set_home_channel": {"wifi_event_post"},
             "chm_start_op": {"chm_change_channel"},
@@ -4993,7 +4995,9 @@ def build(directory, name, candidate, candidate_object=None):
         }
         pre_opts = []
         for lsym, esym in local_to_ext.items():
-            if esym in selected or name == esym:
+            if name == lsym:
+                pre_opts.append("--globalize-symbol=" + lsym)
+            elif esym in selected or name == esym:
                 if lsym != esym:
                     pre_opts.extend(["--redefine-sym", f"{lsym}={esym}"])
                 pre_opts.append("--globalize-symbol=" + esym)
@@ -5001,7 +5005,8 @@ def build(directory, name, candidate, candidate_object=None):
             subprocess.run([tool("objcopy"), *pre_opts, directory / "retail.o"], check=True)
         strip_syms = {sym for sym in ("chm_cancel_op", "chm_end_op", "chm_set_current_channel", "chm_set_home_channel",
                                       "chm_get_chan_info", "chm_mhz2num", "chm_change_channel",
-                                      "chm_end_op_timeout", "chm_phy_change_channel") if sym in selected}
+                                      "chm_end_op_timeout", "chm_get_snd_chan_mode",
+                                      "chm_phy_change_channel") if sym in selected}
         if strip_syms:
             obj_path = directory / "retail.o"
             image = bytearray(obj_path.read_bytes())
