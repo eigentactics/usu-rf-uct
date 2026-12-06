@@ -272,6 +272,7 @@ def wake_config_cases():
     # do not reach, while keeping every argument within its declared ABI type.
     extras = (
         (120, 0, 5, 0, 0, 0, {"control": 0, "fields": (3, 0, 0x85, 0x10)}),
+        (120, 0, 5, 0, 0, 0, {"fields": (3, 0, 0x85, 0x80)}),
         (0x10001, 0, 5, 0, 0, 0, {}),
         (0x80010000, 0, 5, 0, 0, 0, {}),
         (120, 1, 0x80000000, 0, 0, 0, {}),
