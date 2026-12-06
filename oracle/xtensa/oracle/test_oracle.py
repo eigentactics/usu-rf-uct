@@ -2956,10 +2956,51 @@ uint32_t phy_version_print(void)
         swept = stored["stats"]["sweep"]
         self.assertEqual((swept["instruction"]["hand_written"], swept["immediate"]["unclassified"], swept["literal"]["unclassified"]), (0, 0, 0))
         self.assertTrue(swept["immediate"]["tried"] and swept["literal"]["tried"])
-        # nobody's hand entry is used anywhere else: every other stored libphy fixture has none
+        # a hand entry is used only by the body it names: every other stored libphy fixture has at most as many hand-written
+        # survivors as phy_hand lists for it (none for a body it does not list)
         for path in sorted((layout.HERE / "families" / "searched" / "libphy").glob("*.json")):
             if path.stem != name:
-                self.assertFalse((json.loads(path.read_text()).get("stats") or {}).get("hand_written_survivors"), path.name)
+                used = (json.loads(path.read_text()).get("stats") or {}).get("hand_written_survivors") or 0
+                self.assertLessEqual(used, len(phy_hand.ENTRIES.get(path.stem, ())), path.name)
+
+    def test_the_tier_1_hand_entries_hold_on_their_pinned_bodies_and_on_nothing_else(self):
+        """Tier 1 (s3 hand lane): every hand-written class (a) entry other than rfcal_rxiq's re-derives its facts from its
+        pinned body and stored fixture, carries no prover rule, names one mutant only, and is dropped (with a reason) once
+        the mutated instruction or the control flow it states differs, or (rxiq_get_mis) once the void basis goes."""
+        from oracle.families import phy_hand
+        libphy = layout.HERE / "families" / "searched" / "libphy"
+        for name, entries in sorted(phy_hand.ENTRIES.items()):
+            if name == "rfcal_rxiq":
+                continue
+            body = catalog.find(name, "libphy.a")
+            code, entry, indirect = catalog.instructions(body), body["offset"], catalog.branch_targets(body)
+            fields = json.loads((libphy / f"{name}.json").read_text())["spec"]
+
+            def patched(offset, code=code, entry=entry, **changes):
+                def copy(one):
+                    twin = types.SimpleNamespace(name=one.name, ops=tuple(one.ops), pc=one.pc, size=one.size, raw=one.raw)
+                    if one.pc - entry == offset:
+                        twin.__dict__.update(changes)
+                    return twin
+                return [copy(one) for one in code]
+            for one in entries:
+                mutation = dict(at=one["at"], key=one["mutant"], was=one["was"], now=one["now"])
+                got, dropped = phy_hand.classification(name, mutation, code, entry, indirect, fields)
+                self.assertEqual((got and got["cls"], dropped), ("equivalent", []), (name, hex(one["at"])))
+                self.assertIsNone(equiv.rule_of(got["argument"]))
+                self.assertEqual(phy_hand.classification(name, dict(mutation, key="000000"), code, entry, indirect, fields), (None, []))
+                for broken in (patched(one["at"], name="nop.n", ops=()), patched(one["at"], name="j", ops=(entry,))):
+                    got, dropped = phy_hand.classification(name, mutation, broken, entry, indirect, fields)
+                    self.assertIsNone(got, (name, hex(one["at"])))
+                    self.assertTrue(dropped and all(reason.startswith(f"{name} {one['at']:#x}") for reason in dropped), dropped)
+        body = catalog.find("rxiq_get_mis", "libphy.a")
+        fields = json.loads((libphy / "rxiq_get_mis.json").read_text())["spec"]
+        for one in phy_hand.ENTRIES["rxiq_get_mis"]:
+            mutation = dict(at=one["at"], key=one["mutant"], was=one["was"], now=one["now"])
+            got, dropped = phy_hand.classification("rxiq_get_mis", mutation, catalog.instructions(body), body["offset"],
+                                                   catalog.branch_targets(body), dict(fields, ret="uint32_t"))
+            self.assertIsNone(got)
+            self.assertTrue(any("the void basis" in reason for reason in dropped), dropped)
 
     @need_tools
     def test_a_flip_revokes_the_ledger_entry_and_counts_it_nowhere(self):
