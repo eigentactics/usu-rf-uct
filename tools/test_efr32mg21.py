@@ -295,6 +295,10 @@ class SimplicityParity(unittest.TestCase):
             ((0xf04f, 0x32ff), (0xf04d, 0x32ff)),  # MOV versus ORR with SP as the source
             ((0xfab3, 0xf383), (0xfab2, 0xf383)),  # CLZ with conflicting source fields
             ((0xf1b8, 0x0f00), (0xf1b8, 0x1f00)),  # CMP with zero in a replicated encoding
+            ((0xf365, 0x0341), (0xf36d, 0x0341)),  # BFI with SP as the source
+            ((0xf365, 0x0341), (0xf365, 0x0f41)),  # BFI with PC as the destination
+            ((0xf36f, 0x0341), (0xf36f, 0x0d41)),  # BFC with SP as the destination
+            ((0xf36f, 0x0341), (0xf36f, 0x0340)),  # BFC with an inverted bit interval
         )
         for valid, invalid in pairs:
             with self.subTest(instruction=invalid):

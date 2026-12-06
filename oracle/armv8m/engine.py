@@ -44,6 +44,15 @@ def validate_thumb32(first, second):
     if first & 0xfbef == 0xf04d and second & 0x8000 == 0:
         raise ValueError("UNPREDICTABLE Thumb ORR (immediate) with SP as source")
 
+    # DDI0553B.y C2.4.21–22, BFC and BFI T1. Rn == 15 selects BFC.
+    if first & 0xfff0 == 0xf360 and second & 0x8020 == 0:
+        source = first & 15
+        destination = (second >> 8) & 15
+        low_bit = (((second >> 12) & 7) << 2) | ((second >> 6) & 3)
+        high_bit = second & 31
+        if source == 13 or destination in (13, 15) or high_bit < low_bit:
+            raise ValueError("UNPREDICTABLE Thumb BFI/BFC encoding")
+
     # DDI0553B.y C1.2.3. The multiple-transfer encodings require a clear
     # SP list bit, and the store forms require a clear PC list bit as well.
     multiple_transfer = first & 0xffd0

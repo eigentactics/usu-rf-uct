@@ -56,7 +56,11 @@ ABI scratch register may still hold a live input across an internal call.
 
 The grading replay rejects the reviewed unpredictable Thumb encodings,
 including nested IT blocks, BX or BLX before the final IT slot, and
-reserved register-list bits in Thumb-2 multiple-transfer instructions. It varies entry NZCV,
+reserved register-list bits in Thumb-2 multiple-transfer instructions.
+It also applies the Armv8-M T1 register and bit-range constraints for BFI
+and BFC. [Armv8-M Architecture Reference Manual, sections C2.4.21 and C2.4.22](https://community.arm.com/cfs-file/__key/communityserver-discussions-components-files/471/DDI0553B_5F00_y_5F00_armv8m_5F00_arm.pdf#page=573).
+
+The replay varies entry NZCV,
 exercising both carry values at each input, and uses two code and call-stub
 placements by default. The RX classifier adds a placement with LR bit 12
 set, as seen at its linked radio caller. Every surviving substitution needs
