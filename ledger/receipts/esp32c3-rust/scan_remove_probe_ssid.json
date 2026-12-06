@@ -1,0 +1,57 @@
+{
+  "body": {
+    "archive": "libnet80211.a",
+    "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+    "member": "ieee80211_scan.o",
+    "offset": 0,
+    "section": ".text.scan_remove_probe_ssid"
+  },
+  "branch_coverage": "1/1",
+  "build": {
+    "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
+    "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
+    "manifest_sha256": "38a0e9fdd22a9bc189eb3b29e9ea315f773478cba8ae258add1510fe4d6a7f16",
+    "object_bytes": 896,
+    "object_sha256": "f524c69bff44c9cd31859580a8f71a7d0f96c608dc54fb3d90c623f76649a3df",
+    "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
+    "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "target": "riscv32imc-unknown-none-elf"
+  },
+  "coverage": "whole",
+  "date": "2026-12-06",
+  "engines": {
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "2.1.4"
+    },
+    "used": [
+      "unicorn"
+    ]
+  },
+  "evidence_strength": "strong",
+  "fixture": {
+    "cases": 5,
+    "digest": null
+  },
+  "historical": false,
+  "language": "rust",
+  "ledger_key": "scan_remove_probe_ssid",
+  "mutation_sweep": {
+    "caught": 1,
+    "survivors": 0,
+    "tried": 1
+  },
+  "oracle": {
+    "family": "rv32",
+    "oracle_files_sha256": "88b86697d57607c39fa0659d1c3d2c1faf8a3c3fa3e216c91ee187b781930346",
+    "recorded_in_commit": null
+  },
+  "outcome": "accepted",
+  "schema": "usu-grade-receipt/1",
+  "source": {
+    "kind": "rust-port",
+    "path": "targets/esp32c3/rust/src/lib.rs",
+    "sha256": "1d75af662e2cd6179ba1b05c6e4f46b61fbf0d1f8e21d44a874446d355281466"
+  },
+  "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
+}
