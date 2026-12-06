@@ -312,6 +312,70 @@ class ThumbSurvivors(unittest.TestCase):
         body[4] = instruction(4, "strb", "r2", "[r2]")
         self.assertNotIn("rule", self.decide(body, original, change))
 
+    def test_every_consumer_truncates_extension_difference(self):
+        original = instruction(0, "uxth", "r3", "r3")
+        change = instruction(0, "sxth", "r3", "r3")
+        body = instructions(original, instruction(2, "strh", "r3", "[r0]"),
+                            instruction(4, "strb", "r3", "[r1]"),
+                            instruction(6, "mov", "r3", "#0"), instruction(8, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["consumers"]), ("R-MOD", [2, 4]))
+
+    def test_extension_difference_must_not_escape_a_truncating_store(self):
+        original = instruction(0, "uxth", "r3", "r3")
+        change = instruction(0, "sxth", "r3", "r3")
+        body = instructions(original, instruction(2, "strh", "r3", "[r0]"),
+                            instruction(4, "mov", "r0", "r3"), instruction(6, "bx", "lr"))
+        self.assertNotIn("rule", self.decide(body, original, change))
+        body[2] = instruction(2, "strh", "r3", "[r3]")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
+    def test_later_extension_can_discard_the_wider_difference(self):
+        original = instruction(0, "uxth", "r3", "r3")
+        change = instruction(0, "sxth", "r3", "r3")
+        body = instructions(original, instruction(2, "strh", "r3", "[r0]"),
+                            instruction(4, "uxth", "r3", "r3"),
+                            instruction(6, "mov", "r0", "r3"), instruction(8, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-MOD")
+
+    def test_register_shift_uses_only_the_low_count_byte(self):
+        original = instruction(0, "and", "r1", "r1", "#15", size=4)
+        change = instruction(0, "and", "r1", "r1", "#983055", size=4)
+        body = instructions(original, instruction(4, "lsls", "r3", "r1"), instruction(6, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["observable_low_bits"]), ("R-MOD", 8))
+        body[6] = instruction(6, "mov", "r0", "r1")
+        body[8] = instruction(8, "bx", "lr")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
+    def test_orr_with_all_ones_is_the_same_constant(self):
+        original = instruction(0, "mov", "r3", "#4294967295", size=4)
+        change = instruction(0, "orr", "r3", "r7", "#4294967295", size=4)
+        body = instructions(original, instruction(4, "mov", "r0", "r3"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-SAMEVAL")
+        setting = instruction(0, "orrs", "r3", "r7", "#4294967295", size=4)
+        self.assertNotIn("rule", self.decide(body, original, setting))
+
+    def test_cbnz_fallthrough_makes_old_add_destination_zero(self):
+        original = instruction(2, "mov", "r0", "r4")
+        change = instruction(2, "add", "r0", "r4")
+        body = instructions(instruction(0, "cbnz", "r0", "8"), original,
+                            instruction(4, "bx", "lr"), instruction(8, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["path_fact"]), ("R-SAMEVAL", "r0=0"))
+
+    def test_cbnz_fallthrough_zero_copy_may_be_preserved(self):
+        original = instruction(8, "mov", "r4", "r0")
+        change = instruction(8, "add", "r4", "r0")
+        body = instructions(instruction(0, "mov", "r4", "r0"),
+                            instruction(2, "cbnz", "r0", "12"), instruction(4, "nop"),
+                            instruction(6, "nop"), original, instruction(10, "bx", "lr"),
+                            instruction(12, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["preserved_zero_copy"]), ("R-SAMEVAL", 0))
+        body[6] = instruction(6, "mov", "r4", "r1")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
     def test_flag_setting_shift_observes_its_carry_bit(self):
         original = instruction(0, "orr", "r2", "r2", "#0", size=4)
         carry_change = instruction(0, "orr", "r2", "r2", "#2", size=4)
