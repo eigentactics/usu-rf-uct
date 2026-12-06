@@ -44,6 +44,7 @@ class Fixture(NamedTuple):
     saved_registers: tuple[tuple[int, int], ...] = ()
     call_writes: tuple[tuple[str, tuple[tuple[int, bytes], ...]], ...] = ()
     readonly_data: tuple[tuple[int, bytes], ...] = ()
+    call_registers: tuple[tuple[str, tuple[tuple[int, int], ...]], ...] = ()
 
 
 @dataclass(frozen=True)

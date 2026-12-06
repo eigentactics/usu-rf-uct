@@ -199,6 +199,22 @@ def branch_implied_zero_proof(flow, original, mutant, body, entries):
             predecessors[successor] = site if successor not in predecessors else None
 
     boundaries = {min(body), *entries}
+    if original.predicate == "eq":
+        current = original.pc
+        for _ in range(8):
+            prior = predecessors.get(current)
+            if current in boundaries or prior is None:
+                break
+            instruction = body[prior]
+            if (instruction.op == "cmp" and instruction.predicate == ""
+                    and instruction.operands == (destination, "#0")):
+                return {"rule": measured_effect_rule(value_equal=True),
+                        "classification": "equivalent", "path_fact": f"{destination}=0",
+                        "guard": instruction.pc}
+            if destination in effect(instruction).writes:
+                break
+            current = prior
+
     current = original.pc
     guard = None
     tested = None
@@ -234,6 +250,68 @@ def branch_implied_zero_proof(flow, original, mutant, body, entries):
             break
         current = prior
     return {}
+
+
+def zero_before_site(flow, site, target, body, entries):
+    """Find a zero value on the unique path into ``site``."""
+    predecessors = {}
+    for source, successors in flow.successors.items():
+        if source not in flow.reachable:
+            continue
+        for successor in successors:
+            predecessors[successor] = source if successor not in predecessors else None
+
+    boundaries = {min(body), *entries}
+    current = site
+    for _ in range(32):
+        prior = predecessors.get(current)
+        if current in boundaries or prior is None:
+            return {}
+        instruction = body[prior]
+        tested = register(instruction.operands[0]) if instruction.operands else None
+        if ((instruction.op == "cbz" and instruction.target == current)
+                or (instruction.op == "cbnz" and instruction.next == current)):
+            if tested == target:
+                return {"path_fact": f"{target}=0", "guard": instruction.pc}
+        if target in effect(instruction).writes:
+            if (instruction.op in {"mov", "movs"} and len(instruction.operands) == 2
+                    and register(instruction.operands[0]) == target
+                    and immediate(instruction.operands[1]) == 0):
+                return {"path_fact": f"{target}=0", "zero_assignment": instruction.pc}
+            return {}
+        current = prior
+    return {}
+
+
+def zero_input_flag_proof(flow, original, mutant, body, entries):
+    """Prove equal data with only dead flag differences from a zero input."""
+    affected = frozenset()
+    target = None
+    if (original.op == "movs" and mutant.op == "adds"
+            and len(original.operands) == len(mutant.operands) == 2
+            and original.operands == mutant.operands
+            and immediate(original.operands[1]) is not None):
+        target = register(original.operands[0])
+        # Equal results imply equal N/Z. ADD may still change C/V relative to MOV.
+        affected = frozenset(("C", "V"))
+    elif (original.op == "mov" and mutant.op == "lsls"
+            and len(original.operands) == 2 and len(mutant.operands) == 3
+            and original.operands == mutant.operands[:2]
+            and immediate(mutant.operands[2]) is not None):
+        target = register(original.operands[1])
+        affected = changed_flags(mutant)
+    if target not in GENERAL or not affected:
+        return {}
+    zero = zero_before_site(flow, original.pc, target, body, entries)
+    if not zero:
+        return {}
+    live = flow.live_out[original.pc]
+    result = {**zero, "affected": sorted(affected), "live_after": sorted(live),
+              "successors": flow.successors[original.pc]}
+    if affected & live:
+        return {**result, "reason": "a changed flag is live"}
+    return {**result, "rule": measured_effect_rule(dead_flags=affected),
+            "classification": "equivalent"}
 
 
 def branch_path(start, changed, body):
@@ -297,6 +375,8 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
     if original.predicate != mutant.predicate:
         return {"reason": "the branch predicate changes"}
     if body and (same_value := branch_implied_zero_proof(flow, original, mutant, body, entries)):
+        return same_value
+    if body and (same_value := zero_input_flag_proof(flow, original, mutant, body, entries)):
         return same_value
     if same_value := absorbing_constant_proof(original, mutant):
         return same_value

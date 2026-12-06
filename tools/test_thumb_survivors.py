@@ -376,6 +376,42 @@ class ThumbSurvivors(unittest.TestCase):
         body[6] = instruction(6, "mov", "r4", "r1")
         self.assertNotIn("rule", self.decide(body, original, change))
 
+    def test_equal_it_slot_makes_old_add_destination_zero(self):
+        body = parse_listing(
+            "   0: 2b00\tcmp r3, #0\n"
+            "   2: bf08\tit eq\n"
+            "   4: 463b\tmoveq r3, r7\n"
+            "   6: 4618\tmov r0, r3\n"
+            "   8: 4770\tbx lr\n"
+        )
+        original = body[4]
+        change = replace(original, op="add")
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["path_fact"]), ("R-SAMEVAL", "r3=0"))
+        body[0] = instruction(0, "cmp", "r2", "#0")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
+    def test_cbz_implied_zero_makes_movs_adds_only_differ_in_dead_flags(self):
+        original = instruction(4, "movs", "r0", "#2")
+        change = instruction(4, "adds", "r0", "#2")
+        body = instructions(instruction(0, "cbz", "r0", "4"), instruction(2, "bx", "lr"),
+                            original, instruction(6, "cmp", "r1", "#0"),
+                            instruction(8, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["path_fact"]), ("R-FLAGS", "r0=0"))
+        body[6] = instruction(6, "b", "8", predicate="cs")
+        self.assertEqual(self.decide(body, original, change)["reason"], "a changed flag is live")
+
+    def test_zero_assignment_makes_mov_and_shift_data_equal(self):
+        original = instruction(2, "mov", "r1", "r2")
+        change = instruction(2, "lsls", "r1", "r2", "#24")
+        body = instructions(instruction(0, "movs", "r2", "#0"), original,
+                            instruction(4, "cmp", "r0", "#0"), instruction(6, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["zero_assignment"]), ("R-FLAGS", 0))
+        body[0] = instruction(0, "movs", "r2", "#1")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
     def test_flag_setting_shift_observes_its_carry_bit(self):
         original = instruction(0, "orr", "r2", "r2", "#0", size=4)
         carry_change = instruction(0, "orr", "r2", "r2", "#2", size=4)
@@ -878,6 +914,24 @@ slot:
                               call_outputs=(("update_word", after.to_bytes(4, "little")),))
         self.assertEqual(observed.result, after)
         self.assertEqual(observed.calls, ((0, "update_word", (before.to_bytes(4, "little"),)),))
+
+    @unittest.skipUnless(find_spec("unicorn"), "the callee-residue test needs Unicorn")
+    def test_call_fixture_can_model_linked_scratch_register_residue(self):
+        from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
+        from oracle.armv8m.pilot import thumb_branch
+        from oracle.armv8m.spec import Call, PAGE
+
+        # Save LR while preserving the public 8-byte stack alignment, call the
+        # stub, and return its modeled r3 residue through r0.
+        body = bytes.fromhex("10b5") + thumb_branch(CODE + 2, CODE + STUB_OFFSET, link=True)
+        body += bytes.fromhex("184610bd")
+        call = Call("linked_callee", ())
+        observed, _ = execute(body, bytes(PAGE), (), 0x25, calls=(call,),
+                              call_registers=(("linked_callee", ((3, 1),)),))
+        self.assertEqual(observed.result, 1)
+        with self.assertRaisesRegex(ValueError, "outside caller-scratch"):
+            execute(body, bytes(PAGE), (), 0x25, calls=(call,),
+                    call_registers=(("linked_callee", ((5, 1),)),))
 
     @unittest.skipUnless(find_spec("unicorn"), "the encoding execution regression needs Unicorn")
     def test_thumb_gate_rejects_bx_before_final_it_slot(self):
