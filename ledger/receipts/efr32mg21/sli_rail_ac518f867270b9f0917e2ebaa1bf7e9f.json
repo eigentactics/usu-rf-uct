@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "schedule-radio-hal-timer",
-    "oracle_files_sha256": "19aa07b694f4510f4438966fc5e941e6b1f50a8442a6ad047eb65afe349d83a1"
+    "oracle_files_sha256": "b76f2108b4b39a83278e395e0b09f6c7a1f336445fe3dfe532e80e6775197ed2"
   },
   "engines": {
     "used": [
@@ -31,14 +31,14 @@
   "fixture": {
     "cases": 54,
     "held": true,
-    "unclassified_survivors": 30
+    "unclassified_survivors": 29
   },
   "mutation_sweep": {
     "tried": 1376,
-    "caught": 1346,
-    "survivors": 30,
-    "survivor_positions_sha256": "dac3a2eee4494c351d599c1e4194688856b9100b6d872f88e5c6df02042f7490",
-    "unreviewed_survivors": 30
+    "caught": 1347,
+    "survivors": 29,
+    "survivor_positions_sha256": "a7347b017c333810c92810dea417880126cc15ab4522eed86808eac8fcb9c073",
+    "unreviewed_survivors": 29
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

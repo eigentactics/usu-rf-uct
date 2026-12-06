@@ -286,6 +286,18 @@ class SimplicityParity(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "UNPREDICTABLE Thumb multiple-transfer"):
                     validate_thumb32(first, second)
 
+    def test_thumb_gate_rejects_advanced_simd_on_m33(self):
+        from struct import pack
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE, RAM
+
+        # STRB.W r8,[r3] with its first-halfword bit 8 toggled is decoded by
+        # the generic disassembler as VST1.8 {d8[0]},[r3],r0. Cortex-M33 does
+        # not implement the Advanced SIMD extension.
+        execute(pack("<HHH", 0xf883, 0x8000, 0x4770), bytes(PAGE), (0, 0, 0, RAM), 0x25)
+        with self.assertRaisesRegex(ValueError, "UNDEFINED Advanced SIMD VST1"):
+            execute(pack("<HHH", 0xf983, 0x8000, 0x4770), bytes(PAGE), (0, 0, 0, RAM), 0x25)
+
     def test_thumb_gate_rejects_the_reviewed_unpredictable_encodings(self):
         from struct import pack
         from oracle.armv8m.engine import execute
