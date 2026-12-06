@@ -1,0 +1,2565 @@
+{
+ "elf_sha256": "fa1a58396b18c211bcd63464c7177389fbd61524a273dc8d955d7d08f1f18afd",
+ "probe": {
+  "functions": 647,
+  "overflow": 0
+ },
+ "reached": 425,
+ "reached_bodies": [
+  {
+   "caller": "wifi_start_process",
+   "coverage": "whole",
+   "key": "_do_wifi_start",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_stop_process",
+   "coverage": "whole",
+   "key": "_do_wifi_stop",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "ieee80211_mgmt_output",
+   "coverage": "whole",
+   "key": "add_mic_ie_bip",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "mesh_nwk_process_disconnected",
+   "coverage": "candidate",
+   "key": "candidate_monitor_timer_stop",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "queue_scan_result",
+   "coverage": "whole",
+   "key": "check_bss_queue",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "wifi_hw_stop",
+   "coverage": "whole",
+   "key": "chip_disable",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "chip_enable",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "scan_start",
+   "coverage": "whole",
+   "key": "chm_acquire_lock",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "offchan_roc_req",
+   "coverage": "whole",
+   "key": "chm_cancel_op",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_check_ap_channel",
+   "coverage": "whole",
+   "key": "chm_check_channel_is_valid",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "wifi_hw_stop",
+   "coverage": "whole",
+   "key": "chm_deinit",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "chm_end_op_timeout_process",
+   "coverage": "whole",
+   "key": "chm_end_op",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "ieee80211_chm_dwell",
+   "coverage": "whole",
+   "key": "chm_end_op_timeout_process",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_check_ap_channel",
+   "coverage": "whole",
+   "key": "chm_get_band_from_chan",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "chm_set_current_channel",
+   "coverage": "whole",
+   "key": "chm_get_chan_info",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "scan_start_handler",
+   "coverage": "whole",
+   "key": "chm_get_channel_index",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "wifi_create_sta",
+   "coverage": "whole",
+   "key": "chm_get_current_band",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "whole",
+   "key": "chm_get_current_channel",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "ieee80211_ht_updateparams",
+   "coverage": "whole",
+   "key": "chm_get_home_channel",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "ieee80211_adjust_2nd_chan",
+   "coverage": "whole",
+   "key": "chm_get_snd_chan_mode",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "chm_init",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "chm_init",
+   "coverage": "whole",
+   "key": "chm_mhz2num",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "scan_done",
+   "coverage": "whole",
+   "key": "chm_release_lock",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "scan_done",
+   "coverage": "whole",
+   "key": "chm_return_home_channel",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "chm_init",
+   "coverage": "whole",
+   "key": "chm_set_current_channel",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "chm_init",
+   "coverage": "whole",
+   "key": "chm_set_home_channel",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "scan_next_channel",
+   "coverage": "whole",
+   "key": "chm_start_op",
+   "member": "wl_chm.o"
+  },
+  {
+   "caller": "esp_wifi_ap_set_group_mgmt_cipher_internal",
+   "coverage": "whole",
+   "key": "cipher_type_map_public_to_internal",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "whole",
+   "key": "clear_ic_key",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "cnx_start_obss_scan",
+   "coverage": "whole",
+   "key": "cnx_can_do_obss_scan",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "scan_profile_check",
+   "coverage": "whole",
+   "key": "cnx_check_bssid_in_blacklist",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "ieee80211_sta_disconnect",
+   "coverage": "whole",
+   "key": "cnx_csa_cancel_pending_connect",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "scan_profile_check",
+   "coverage": "whole",
+   "key": "cnx_get_authtype_strength",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "cnx_rc_search",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "cnx_rc_update_age",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "cnx_rc_update_rssi",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "cnx_rc_update_state_metric",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "cnx_update_bss",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "pp_create_task",
+   "coverage": "whole",
+   "key": "config_get_wifi_task_stack_size",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_api_lock",
+   "coverage": "whole",
+   "key": "current_task_is_wifi_task",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "discnx_reason_id2str",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "esp_mesh_conn_init",
+   "coverage": "candidate",
+   "key": "esp_mesh_ap_list_clear",
+   "member": "mesh_common.o"
+  },
+  {
+   "caller": "esp_mesh_send_xon",
+   "coverage": "candidate",
+   "key": "esp_mesh_available_txupQ_num",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_tx_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_best_effort_tx",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_refresh_routing_table",
+   "coverage": "candidate",
+   "key": "esp_mesh_check_multi_redundant_ack",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_insert_child",
+   "coverage": "candidate",
+   "key": "esp_mesh_check_nonassociated_children",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "esp_mesh_check_vnd_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_deinit",
+   "coverage": "candidate",
+   "key": "esp_mesh_clear_parent.part.0",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_deinit",
+   "coverage": "candidate",
+   "key": "esp_mesh_conn_deinit",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_init",
+   "coverage": "candidate",
+   "key": "esp_mesh_conn_init",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_process_mgmt_announce",
+   "coverage": "candidate",
+   "key": "esp_mesh_copy_mgmt_announce",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_wifi_recv_cb",
+   "coverage": "candidate",
+   "key": "esp_mesh_create_context",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "esp_mesh_check_vnd_ie",
+   "coverage": "candidate",
+   "key": "esp_mesh_decrypt_vnd_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_deinit",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_remove_child",
+   "coverage": "candidate",
+   "key": "esp_mesh_delete_sub_children",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_forward_packet",
+   "coverage": "candidate",
+   "key": "esp_mesh_delivery_toSelf",
+   "member": "mesh_main.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_disable_ps",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_tx_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_discard_context",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "ieee80211_add_mesh_assoc_ie",
+   "coverage": "candidate",
+   "key": "esp_mesh_encrypt_vnd_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_fix_root",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_flush_upstream_packets",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_rx_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_forward_packet",
+   "member": "mesh_main.o"
+  },
+  {
+   "caller": "mesh_rx_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_free_context",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "mesh_send_block_deinit",
+   "coverage": "candidate",
+   "key": "esp_mesh_free_mbox",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "esp_mesh_init",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_beacon_interval",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_rxseqno_impl",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_child_idx",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_process_child_event",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_child_num",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_layer",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_routing_table_size",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_init",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_rssi_threshold",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_process_parent_organized",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_self_organized",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_ie_update_capacity",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_total_children_num",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "ieee80211_beacon_alloc",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_vnd_roots_len",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_beacon_alloc",
+   "coverage": "candidate",
+   "key": "esp_mesh_get_vnd_ssid_len",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "esp_mesh_ie_init",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_ie_monitor_timeout_process",
+   "coverage": "candidate",
+   "key": "esp_mesh_ie_monitor",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_ie_monitor",
+   "coverage": "candidate",
+   "key": "esp_mesh_ie_update_capacity",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_set_ie.constprop.0.isra.0",
+   "coverage": "candidate",
+   "key": "esp_mesh_ie_update_rssi",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_init",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_insert_child",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_set_type",
+   "coverage": "candidate",
+   "key": "esp_mesh_is_nwk_inited",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_print_rxQ_waiting",
+   "coverage": "candidate",
+   "key": "esp_mesh_is_root",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "refresh_request",
+   "coverage": "candidate",
+   "key": "esp_mesh_is_rt_change_debug",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_parse_beacon",
+   "coverage": "candidate",
+   "key": "esp_mesh_is_same_router",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_check_nonassociated_children",
+   "coverage": "candidate",
+   "key": "esp_mesh_lookup_route",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_lookup_route",
+   "coverage": "candidate",
+   "key": "esp_mesh_lookup_sub_route",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "hostap_recv_mgmt",
+   "coverage": "candidate",
+   "key": "esp_mesh_map_reject_connection",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_hostap_send_beacon_process",
+   "coverage": "candidate",
+   "key": "esp_mesh_map_stop_beacon",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_wifi_recv_cb",
+   "coverage": "candidate",
+   "key": "esp_mesh_match_self",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "candidate",
+   "key": "esp_mesh_monitor_parent_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_parse_beacon",
+   "coverage": "candidate",
+   "key": "esp_mesh_monitor_vote_candidate_rssi",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "mesh_set_type",
+   "coverage": "candidate",
+   "key": "esp_mesh_nvs_set_assoc",
+   "member": "mesh_config.o"
+  },
+  {
+   "caller": "mesh_set_type",
+   "coverage": "candidate",
+   "key": "esp_mesh_nvs_set_layer",
+   "member": "mesh_config.o"
+  },
+  {
+   "caller": "esp_mesh_stop",
+   "coverage": "candidate",
+   "key": "esp_mesh_nwk_task_deinit",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "esp_mesh_nwk_task_init",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "sta_recv_mgmt",
+   "coverage": "candidate",
+   "key": "esp_mesh_parse_beacon",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "candidate",
+   "key": "esp_mesh_parse_ext_assoc_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "candidate",
+   "key": "esp_mesh_parse_ps_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_tx_tid_flush",
+   "coverage": "candidate",
+   "key": "esp_mesh_print_rxQ_waiting",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_tx_tid_flush",
+   "coverage": "candidate",
+   "key": "esp_mesh_print_txQ_waiting",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_process_ps_type",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_push_to_tx_queue",
+   "coverage": "candidate",
+   "key": "esp_mesh_process_txupQ_pending",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_forward_packet",
+   "coverage": "candidate",
+   "key": "esp_mesh_process_ucast",
+   "member": "mesh_main.o"
+  },
+  {
+   "caller": "mesh_tx_cb",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_ack_state_queue",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_delivery_toSelf",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_myself_queue",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_init",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_nwk_queue",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_tx_task_deinit_impl",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_ps_tx_queue",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_wifi_recv_cb",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_rx_queue",
+   "member": "mesh_wifi.o"
+  },
+  {
+   "caller": "esp_mesh_send_xon",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_tx_queue",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_discard_context",
+   "coverage": "candidate",
+   "key": "esp_mesh_push_to_xmit_state_queue",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_deinit_cb",
+   "coverage": "candidate",
+   "key": "esp_mesh_quick_funcs_deinit",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "cand3_mesh_expect",
+   "coverage": "candidate",
+   "key": "esp_mesh_recv",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_rx_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_recv_xon",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_refresh_routing_table",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_remove_children",
+   "coverage": "candidate",
+   "key": "esp_mesh_remove_child",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_deinit",
+   "coverage": "candidate",
+   "key": "esp_mesh_remove_children",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "esp_mesh_route_init",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "esp_mesh_rx_task_init",
+   "member": "mesh_wifi.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_send",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "esp_mesh_send_block_init",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_recv_xon",
+   "coverage": "candidate",
+   "key": "esp_mesh_send_xon",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_ap_authmode",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_set_config",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_ap_connections",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_init",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_beacon_interval",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_config",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_clear_parent.part.0",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_ie.constprop.0.isra.0",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_max_layer",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_set_config",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_non_mesh_connections",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_set_config",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_router",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_set_default_rssi_threshold",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_rssi_threshold",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_set_type",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_connect_to_router",
+   "coverage": "candidate",
+   "key": "esp_mesh_sta_connect",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "sta_input",
+   "coverage": "candidate",
+   "key": "esp_mesh_sta_monitor_rssi",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_start",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "cand3_mesh_body",
+   "coverage": "candidate",
+   "key": "esp_mesh_stop",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "cnx_update_bss_more",
+   "coverage": "candidate",
+   "key": "esp_mesh_sync_interface_tsf",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "esp_mesh_tx_task_init",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "xon_task_main",
+   "coverage": "candidate",
+   "key": "esp_mesh_tx_tid_flush",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_insert_child",
+   "coverage": "candidate",
+   "key": "esp_mesh_txupQ_pending_get_cidx",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "hostap_deliver_data",
+   "coverage": "candidate",
+   "key": "esp_mesh_wifi_recv_cb",
+   "member": "mesh_wifi.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_gtk_rekeying_config_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_max_sta_conn",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_new_assoc_sta",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_owe_config_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_prof_ap_ssid_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_prof_authmode_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_prof_pairwise_cipher_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_prof_password_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostapd_derive_psk",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_prof_pmk_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_sae_ext_config_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_get_transition_disable_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_auth_sta_deinit",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_is_sta_sae_reauth_node",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_ap_set_group_mgmt_cipher_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_get_config_sae_pwe_h2e_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_ap_get_wpa_ie",
+   "coverage": "whole",
+   "key": "esp_wifi_get_hostap_private_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_get_macaddr_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_get_pmf_config_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_sm_init",
+   "coverage": "whole",
+   "key": "esp_wifi_get_spp_attrubute_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wifi_deinit_internal",
+   "coverage": "whole",
+   "key": "esp_wifi_get_user_init_flag_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_init",
+   "coverage": "whole",
+   "key": "esp_wifi_is_wpa3_compatible_mode_enabled",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_attach",
+   "coverage": "whole",
+   "key": "esp_wifi_register_eapol_txdonecb_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "esp_supplicant_common_init",
+   "coverage": "whole",
+   "key": "esp_wifi_register_mgmt_frame_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "esp_supplicant_init",
+   "coverage": "whole",
+   "key": "esp_wifi_register_wpa_cb_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "esp_send_assoc_resp",
+   "coverage": "whole",
+   "key": "esp_wifi_send_mgmt_frm_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_auth_set_key",
+   "coverage": "whole",
+   "key": "esp_wifi_set_ap_key_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "esp_set_assoc_ie",
+   "coverage": "whole",
+   "key": "esp_wifi_set_appie_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_auth_set_key",
+   "coverage": "whole",
+   "key": "esp_wifi_set_igtk_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_sta_connect",
+   "coverage": "whole",
+   "key": "esp_wifi_sta_connect_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_sta_connect",
+   "coverage": "whole",
+   "key": "esp_wifi_sta_get_prof_authmode_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_config_profile",
+   "coverage": "whole",
+   "key": "esp_wifi_sta_prof_is_rsn_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_config_profile",
+   "coverage": "whole",
+   "key": "esp_wifi_sta_prof_is_wapi_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wpa_config_profile",
+   "coverage": "whole",
+   "key": "esp_wifi_sta_prof_is_wpa_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "esp_wifi_register_wpa_cb_internal",
+   "coverage": "whole",
+   "key": "esp_wifi_unregister_wpa_cb_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_deinit",
+   "coverage": "whole",
+   "key": "esp_wifi_unset_appie_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "sm_WPA_PTK_PTKINITDONE_Enter",
+   "coverage": "whole",
+   "key": "esp_wifi_wpa_ptk_init_done_internal",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "ieee80211_is_40mhz_valid_bw",
+   "coverage": "whole",
+   "key": "get_channel_max_bandwidth",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "hostap_auth_open",
+   "coverage": "whole",
+   "key": "hostap_add_in_mac_list",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "ieee80211_tx_mgt_cb",
+   "coverage": "whole",
+   "key": "hostap_del_mac_info_from_list",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "ieee80211_tx_mgt_cb",
+   "coverage": "whole",
+   "key": "hostap_query_mac_in_list",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_action_vendor_spec_attach",
+   "member": "ieee80211_action_vendor.o"
+  },
+  {
+   "caller": "ieee80211_beacon_construct",
+   "coverage": "whole",
+   "key": "ieee80211_add_countryie",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "whole",
+   "key": "ieee80211_add_dsparams",
+   "member": "ieee80211_output.o"
+  },
+  {
+   "caller": "ieee80211_init_mesh_assoc_ie",
+   "coverage": "candidate",
+   "key": "ieee80211_add_ie_esp_mesh_head",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "candidate",
+   "key": "ieee80211_add_mesh_assoc_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_beacon_construct",
+   "coverage": "candidate",
+   "key": "ieee80211_add_mesh_ext_assoc_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_beacon_construct",
+   "coverage": "candidate",
+   "key": "ieee80211_add_mesh_roots_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_beacon_construct",
+   "coverage": "candidate",
+   "key": "ieee80211_add_mesh_ssid_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "whole",
+   "key": "ieee80211_add_rates",
+   "member": "ieee80211_output.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "whole",
+   "key": "ieee80211_add_xrates",
+   "member": "ieee80211_output.o"
+  },
+  {
+   "caller": "wifi_nvs_load",
+   "coverage": "whole",
+   "key": "ieee80211_adjust_2nd_chan",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "ieee80211_amsdu_negotiate",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "hostap_recv_mgmt",
+   "coverage": "whole",
+   "key": "ieee80211_ccmp_decrypt",
+   "member": "ieee80211_crypto_ccmp.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "whole",
+   "key": "ieee80211_cipher_name",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "wifi_hmac_init",
+   "coverage": "whole",
+   "key": "ieee80211_cnx_attach",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_crypto_attach",
+   "member": "ieee80211_crypto.o"
+  },
+  {
+   "caller": "add_mic_ie_bip",
+   "coverage": "whole",
+   "key": "ieee80211_crypto_bip_encrypt",
+   "member": "ieee80211_crypto.o"
+  },
+  {
+   "caller": "hostap_input",
+   "coverage": "whole",
+   "key": "ieee80211_crypto_decap",
+   "member": "ieee80211_crypto.o"
+  },
+  {
+   "caller": "hostap_input",
+   "coverage": "whole",
+   "key": "ieee80211_decap",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "esp_now_init",
+   "coverage": "whole",
+   "key": "ieee80211_espnow_get_init_flag",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "ieee80211_find_ie",
+   "coverage": "whole",
+   "key": "ieee80211_find_elem",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "ieee80211_find_elem",
+   "coverage": "whole",
+   "key": "ieee80211_find_elem_match",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "hostap_recv_mgmt",
+   "coverage": "whole",
+   "key": "ieee80211_find_ie",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "wifi_destroy_softap",
+   "coverage": "whole",
+   "key": "ieee80211_free_beacon_eb",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "ieee80211_ifdetach",
+   "coverage": "whole",
+   "key": "ieee80211_freedom_deinit",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_freedom_init",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "ieee80211_get_robustmgtframe",
+   "coverage": "whole",
+   "key": "ieee80211_get_cipher_mic_len",
+   "member": "ieee80211_crypto.o"
+  },
+  {
+   "caller": "esp_wifi_set_ap_key_internal",
+   "coverage": "whole",
+   "key": "ieee80211_get_ptk",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "ieee80211_is_40mhz_valid_bw",
+   "coverage": "whole",
+   "key": "ieee80211_get_regdomain",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "esp_wifi_set_ap_key_internal",
+   "coverage": "whole",
+   "key": "ieee80211_get_spp",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "ieee80211_beacon_alloc",
+   "coverage": "whole",
+   "key": "ieee80211_getbcnframe",
+   "member": "ieee80211_ets.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "whole",
+   "key": "ieee80211_getmgtframe",
+   "member": "ieee80211_ets.o"
+  },
+  {
+   "caller": "ieee80211_hostap_attach",
+   "coverage": "whole",
+   "key": "ieee80211_gpsq_init",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "ieee80211_send_beacon",
+   "coverage": "whole",
+   "key": "ieee80211_hostap_send_beacon_process",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "wifi_hmac_init",
+   "coverage": "whole",
+   "key": "ieee80211_ifattach",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "wifi_deinit",
+   "coverage": "whole",
+   "key": "ieee80211_ifdetach",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "ieee80211_mesh_quick_init",
+   "coverage": "candidate",
+   "key": "ieee80211_init_mesh_assoc_ie",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_wifi_init_internal",
+   "coverage": "whole",
+   "key": "ieee80211_ioctl",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_deinit_in_caller_task",
+   "coverage": "whole",
+   "key": "ieee80211_ioctl_deinit",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_init_in_caller_task",
+   "coverage": "whole",
+   "key": "ieee80211_ioctl_init",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "0x4004094c",
+   "coverage": "whole",
+   "key": "ieee80211_ioctl_process",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "ieee80211_ht_attach",
+   "coverage": "whole",
+   "key": "ieee80211_is_40mhz_valid_bw",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_mgmt_output",
+   "coverage": "whole",
+   "key": "ieee80211_is_bufferable_mmpdu",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "cnx_update_bss_more",
+   "coverage": "whole",
+   "key": "ieee80211_is_ht_cipher",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "ieee80211_setup_phy_mode",
+   "coverage": "whole",
+   "key": "ieee80211_is_lr_only",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "ieee80211_setup_rates",
+   "coverage": "whole",
+   "key": "ieee80211_is_support_rate",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "esp_mesh_map_stop_beacon",
+   "coverage": "candidate",
+   "key": "ieee80211_mesh_quick_get",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_sta_monitor_rssi",
+   "coverage": "candidate",
+   "key": "ieee80211_mesh_quick_set",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "whole",
+   "key": "ieee80211_mlme_connect_bss",
+   "member": "ieee80211_proto.o"
+  },
+  {
+   "caller": "sta_recv_mgmt",
+   "coverage": "whole",
+   "key": "ieee80211_parse_beacon",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "ieee80211_ifdetach",
+   "coverage": "whole",
+   "key": "ieee80211_phy_deinit",
+   "member": "ieee80211_phy.o"
+  },
+  {
+   "caller": "wifi_create_sta",
+   "coverage": "whole",
+   "key": "ieee80211_phy_init",
+   "member": "ieee80211_phy.o"
+  },
+  {
+   "caller": "cnx_auth_done",
+   "coverage": "whole",
+   "key": "ieee80211_phy_mode_show",
+   "member": "ieee80211_phy.o"
+  },
+  {
+   "caller": "ic_set_sta",
+   "coverage": "whole",
+   "key": "ieee80211_phy_type_get",
+   "member": "ieee80211_phy.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_proto_attach",
+   "member": "ieee80211_proto.o"
+  },
+  {
+   "caller": "hostap_auth_open",
+   "coverage": "whole",
+   "key": "ieee80211_psq_init",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "cnx_node_remove",
+   "coverage": "whole",
+   "key": "ieee80211_pwrsave_node_cleanup",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "ieee80211_hostapd_ps_txcb",
+   "coverage": "whole",
+   "key": "ieee80211_pwrsave_txcb",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_rate_ref_init",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "hostap_recv_mgmt",
+   "coverage": "whole",
+   "key": "ieee80211_recv_action",
+   "member": "ieee80211_action.o"
+  },
+  {
+   "caller": "ieee80211_action_vendor_spec_attach",
+   "coverage": "whole",
+   "key": "ieee80211_recv_action_register",
+   "member": "ieee80211_action.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_check_ap_channel",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_ap_max_chan",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_check_ap_channel",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_ap_min_chan",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_check_channel",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_chan_in_range",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "get_total_scan_time",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_chan_num",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "wifi_nvs_validate_ap_chan",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_check_ap_channel",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "wifi_check_chan_param",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_check_channel",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_ap_max_chan",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_get_country",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "scan_next_channel",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_is_active_scan",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "chm_get_snd_chan_mode",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_max_chan",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "chm_get_snd_chan_mode",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_min_chan",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "get_total_scan_time",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_policy",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_regdomain_update_in_scan",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_update",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "cnx_update_bss_more",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_update_in_connect",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "scan_add_ssid_do",
+   "coverage": "whole",
+   "key": "ieee80211_regdomain_update_in_scan",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_rfid_locp_recv_reset",
+   "member": "ieee80211_rfid.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_scan_attach",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "ieee80211_ifdetach",
+   "coverage": "whole",
+   "key": "ieee80211_scan_deattach",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "ieee80211_ampdu_request",
+   "coverage": "whole",
+   "key": "ieee80211_send_action",
+   "member": "ieee80211_action.o"
+  },
+  {
+   "caller": "ieee80211_ht_attach",
+   "coverage": "whole",
+   "key": "ieee80211_send_action_register",
+   "member": "ieee80211_action.o"
+  },
+  {
+   "caller": "esp_wifi_set_ap_key_internal",
+   "coverage": "whole",
+   "key": "ieee80211_set_gtk",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "esp_wifi_set_ap_key_internal",
+   "coverage": "whole",
+   "key": "ieee80211_set_key",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "cnx_update_bss_more",
+   "coverage": "whole",
+   "key": "ieee80211_set_max_rate",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "cnx_node_remove",
+   "coverage": "whole",
+   "key": "ieee80211_set_phy_bw",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "whole",
+   "key": "ieee80211_set_shortslottime",
+   "member": "ieee80211_proto.o"
+  },
+  {
+   "caller": "ieee80211_pwrsave_txcb",
+   "coverage": "whole",
+   "key": "ieee80211_set_tim",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "whole",
+   "key": "ieee80211_setup_basic_htrates",
+   "member": "ieee80211_ht.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "whole",
+   "key": "ieee80211_setup_htrates",
+   "member": "ieee80211_ht.o"
+  },
+  {
+   "caller": "cnx_update_bss_more",
+   "coverage": "whole",
+   "key": "ieee80211_setup_phy_mode",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "wifi_create_sta",
+   "coverage": "whole",
+   "key": "ieee80211_setup_pmf",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "cnx_update_bss_more",
+   "coverage": "whole",
+   "key": "ieee80211_setup_rates",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "cnx_update_bss",
+   "coverage": "whole",
+   "key": "ieee80211_setup_rateset",
+   "member": "ieee80211_input.o"
+  },
+  {
+   "caller": "ieee80211_phy_init",
+   "coverage": "whole",
+   "key": "ieee80211_setup_ratetable",
+   "member": "ieee80211_phy.o"
+  },
+  {
+   "caller": "wifi_connect_process",
+   "coverage": "whole",
+   "key": "ieee80211_sta_connect",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "_do_wifi_disconnect",
+   "coverage": "whole",
+   "key": "ieee80211_sta_disconnect",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "sta_recv_mgmt",
+   "coverage": "whole",
+   "key": "ieee80211_sta_is_connected",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wifi_scan_start_process",
+   "coverage": "whole",
+   "key": "ieee80211_sta_scan",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "chm_end_op_timeout",
+   "coverage": "whole",
+   "key": "ieee80211_timer_process",
+   "member": "ieee80211_timer.o"
+  },
+  {
+   "caller": "wifi_start_process",
+   "coverage": "whole",
+   "key": "ieee80211_update_phy_country",
+   "member": "ieee80211_regdomain.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ieee80211_user_ie_init",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "wifi_mesh_ie_get_progress",
+   "coverage": "candidate",
+   "key": "ieee80211_vnd_mesh_quick_get",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "wifi_mesh_ie_set_progress",
+   "coverage": "candidate",
+   "key": "ieee80211_vnd_mesh_quick_set",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "whole",
+   "key": "ieee80211_wme_updateparams",
+   "member": "ieee80211_proto.o"
+  },
+  {
+   "caller": "add_mic_ie_bip",
+   "coverage": "whole",
+   "key": "ieee80211w_get_active_igtk_key_id",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "ieee80211_crypto_bip_encrypt",
+   "coverage": "whole",
+   "key": "ieee80211w_get_igtk_from_keyidx",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "whole",
+   "key": "is_esp_mesh_assoc",
+   "member": "ieee80211_mesh_quick.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "is_esp_mesh_ext_assoc",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "is_esp_mesh_roots_announce",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "is_esp_mesh_roots_fixed",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "is_esp_mesh_roots_gone",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "is_esp_mesh_roots_yield",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "parse_vendor",
+   "coverage": "candidate",
+   "key": "is_esp_mesh_ssid",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_ie_init",
+   "coverage": "candidate",
+   "key": "is_my_ie_encrypted",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_is_same_router",
+   "coverage": "candidate",
+   "key": "is_zero_addr",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "wifi_set_config_process",
+   "coverage": "whole",
+   "key": "map_wifi_config_sae_pwe_to_supp",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "esp_mesh_set_beacon_interval",
+   "coverage": "candidate",
+   "key": "mesh_adjust_passive_scan_time",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_bcn_change_timer_start",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_push_to_tx_queue",
+   "coverage": "candidate",
+   "key": "mesh_check_tid_mbox_full",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_child_clr_ps_duty",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_child_set_ps_duty",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "wifi_mesh_parent_candidate_clear_progress",
+   "coverage": "candidate",
+   "key": "mesh_clear_parent_candidate",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_encrypt_vnd_ie",
+   "coverage": "candidate",
+   "key": "mesh_coding_ie_key",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_connect_to_router",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_sta_connect",
+   "coverage": "candidate",
+   "key": "mesh_csa_set_bssid",
+   "member": "mesh_io.o"
+  },
+  {
+   "caller": "ieee80211_mesh_quick_deinit",
+   "coverage": "candidate",
+   "key": "mesh_deinit_cb",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_set_config",
+   "coverage": "candidate",
+   "key": "mesh_encrypt_ie_plain_key",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_set_config",
+   "coverage": "candidate",
+   "key": "mesh_free",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "wifi_mesh_rssi_threshold_get_progress",
+   "coverage": "candidate",
+   "key": "mesh_get_rssi_threshold",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_tx_tid_flush",
+   "coverage": "candidate",
+   "key": "mesh_get_tx_pending",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_map_stop_beacon",
+   "coverage": "candidate",
+   "key": "mesh_get_vnd_roots_len",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_ie_monitor_timeout_process",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "ieee80211_mesh_quick_init",
+   "coverage": "candidate",
+   "key": "mesh_init_cb",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_set_config",
+   "coverage": "candidate",
+   "key": "mesh_malloc",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "esp_mesh_conn_init",
+   "coverage": "candidate",
+   "key": "mesh_mutex_lock",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "esp_mesh_conn_init",
+   "coverage": "candidate",
+   "key": "mesh_mutex_unlock",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_nwk_check_layer",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_nwk_delete_timers",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_process_child_macconnected",
+   "coverage": "candidate",
+   "key": "mesh_nwk_process_child_event",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_nwk_process_disconnected",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_nwk_process_yield_roots_announce",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_nwk_process_yield_roots_monitor",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_deinit",
+   "coverage": "candidate",
+   "key": "mesh_nwk_task_deinit",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "vPortTaskWrapper",
+   "coverage": "candidate",
+   "key": "mesh_nwk_task_main",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_print_txQ_waiting",
+   "coverage": "candidate",
+   "key": "mesh_print_txQ_waiting",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_process_child_macconnected",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_forward_packet",
+   "coverage": "candidate",
+   "key": "mesh_process_mgmt_announce",
+   "member": "mesh_main.o"
+  },
+  {
+   "caller": "esp_mesh_nwk_task_init",
+   "coverage": "candidate",
+   "key": "mesh_process_parent_organized",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "tx_task_main",
+   "coverage": "candidate",
+   "key": "mesh_ps_tx",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_recv",
+   "coverage": "candidate",
+   "key": "mesh_recv",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_recv",
+   "coverage": "candidate",
+   "key": "mesh_recv_add_option",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_recv",
+   "coverage": "candidate",
+   "key": "mesh_recv_process_flag",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "mesh_root_process_connect",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_ie_update_capacity",
+   "coverage": "candidate",
+   "key": "mesh_rt_change_timer_start",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "mesh_rx_task_main",
+   "coverage": "candidate",
+   "key": "mesh_rx_task_deinit",
+   "member": "mesh_wifi.o"
+  },
+  {
+   "caller": "vPortTaskWrapper",
+   "coverage": "candidate",
+   "key": "mesh_rx_task_main",
+   "member": "mesh_wifi.o"
+  },
+  {
+   "caller": "mesh_send_block_main",
+   "coverage": "candidate",
+   "key": "mesh_send_block_deinit",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "vPortTaskWrapper",
+   "coverage": "candidate",
+   "key": "mesh_send_block_main",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_send_xon",
+   "coverage": "candidate",
+   "key": "mesh_send_process_topo",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_init",
+   "coverage": "candidate",
+   "key": "mesh_set_default_rssi_threshold",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "wifi_mesh_ie_crypto_key_set_progress",
+   "coverage": "candidate",
+   "key": "mesh_set_ie_crypto_config",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "wifi_mesh_parent_monitor_set_progress",
+   "coverage": "candidate",
+   "key": "mesh_set_parent_monitor_config",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "esp_mesh_set_router",
+   "coverage": "candidate",
+   "key": "mesh_set_router",
+   "member": "mesh_io.o"
+  },
+  {
+   "caller": "wifi_mesh_rssi_threshold_set_progress",
+   "coverage": "candidate",
+   "key": "mesh_set_rssi_threshold",
+   "member": "mesh_quick.o"
+  },
+  {
+   "caller": "mesh_set_type",
+   "coverage": "candidate",
+   "key": "mesh_set_self_organized",
+   "member": "mesh_io.o"
+  },
+  {
+   "caller": "esp_mesh_set_type",
+   "coverage": "candidate",
+   "key": "mesh_set_type",
+   "member": "mesh_io.o"
+  },
+  {
+   "caller": "esp_mesh_stop",
+   "coverage": "candidate",
+   "key": "mesh_stop_recv",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_wifi_recv_cb",
+   "coverage": "candidate",
+   "key": "mesh_topo_get_ttl",
+   "member": "mesh_wifi.o"
+  },
+  {
+   "caller": "0x40041658",
+   "coverage": "candidate",
+   "key": "mesh_tx_cb",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_tx_task_deinit_impl",
+   "coverage": "candidate",
+   "key": "mesh_tx_task_deinit",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "vPortTaskWrapper",
+   "coverage": "candidate",
+   "key": "mesh_tx_task_main",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "mesh_tx_task_main",
+   "coverage": "candidate",
+   "key": "mesh_tx_tid_stop",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "esp_mesh_delete_sub_children",
+   "coverage": "candidate",
+   "key": "mesh_update_route_table",
+   "member": "mesh_route.o"
+  },
+  {
+   "caller": "handler_execute",
+   "coverage": "candidate",
+   "key": "mesh_wifi_event_cb",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "esp_mesh_stop",
+   "coverage": "candidate",
+   "key": "mesh_wifi_event_deinit",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "esp_mesh_start",
+   "coverage": "candidate",
+   "key": "mesh_wifi_event_init",
+   "member": "mesh.o"
+  },
+  {
+   "caller": "xon_task_main",
+   "coverage": "candidate",
+   "key": "mesh_xon_flush_packets",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "vPortTaskWrapper",
+   "coverage": "candidate",
+   "key": "mesh_xon_task_main",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "ieee80211_tx_mgt_cb",
+   "coverage": "whole",
+   "key": "offchan_in_progress",
+   "member": "wl_offchan.o"
+  },
+  {
+   "caller": "ieee80211_tx_mgt_cb",
+   "coverage": "candidate",
+   "key": "offchan_in_progress@lmac.o",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "wifi_roc_process",
+   "coverage": "whole",
+   "key": "offchan_roc_req",
+   "member": "wl_offchan.o"
+  },
+  {
+   "caller": "ieee80211_tx_mgt_cb",
+   "coverage": "whole",
+   "key": "offchan_send_action_tx_status",
+   "member": "wl_offchan.o"
+  },
+  {
+   "caller": "hostap_auth_open",
+   "coverage": "whole",
+   "key": "pwrsave_flushq",
+   "member": "ieee80211_power.o"
+  },
+  {
+   "caller": "mesh_set_self_organized",
+   "coverage": "candidate",
+   "key": "reconnect_type2str",
+   "member": "mesh_utilities.o"
+  },
+  {
+   "caller": "mesh_nwk_task_main",
+   "coverage": "candidate",
+   "key": "route_announce_timer_stop",
+   "member": "mesh_parent.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_add_probe_ssid",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "queue_scan_result",
+   "coverage": "whole",
+   "key": "scan_add_ssid.isra.0",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_add_ssid",
+   "coverage": "whole",
+   "key": "scan_add_ssid_do.constprop.0",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_done",
+   "coverage": "whole",
+   "key": "scan_build_chan_list",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_cancel",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "scan_check_hidden",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "ieee80211_scan_enter_op_chan",
+   "coverage": "whole",
+   "key": "scan_enter_oper_channel_process",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_done",
+   "coverage": "whole",
+   "key": "scan_flush_all_tx_buf",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "esp_wifi_scan_get_ap_num",
+   "coverage": "whole",
+   "key": "scan_get_apnum",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "esp_wifi_scan_start",
+   "coverage": "whole",
+   "key": "scan_get_scan_id",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "whole",
+   "key": "scan_get_type",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_start_handler",
+   "coverage": "whole",
+   "key": "scan_inter_channel_timeout_process",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "sta_recv_mgmt",
+   "coverage": "whole",
+   "key": "scan_parse_beacon",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_start",
+   "coverage": "whole",
+   "key": "scan_pm_offchan",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_cmd_build_default_list",
+   "coverage": "whole",
+   "key": "scan_prefer_chan",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "scan_profile_check",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_remove_bssid",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_remove_probe_ssid",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_profile_check",
+   "coverage": "whole",
+   "key": "scan_reset_cipher_and_akm",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "ieee80211_scan_attach",
+   "coverage": "whole",
+   "key": "scan_reset_default_app_params",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "ieee80211_sta_scan",
+   "coverage": "whole",
+   "key": "scan_reset_offchan_duration",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "scan_op_start",
+   "coverage": "whole",
+   "key": "scan_send_probe",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_connect_cmd",
+   "coverage": "whole",
+   "key": "scan_set_act_duration",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_set_current_scan_times",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_set_desChan",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "esp_wifi_scan_start",
+   "coverage": "whole",
+   "key": "scan_set_scan_id",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "cnx_sta_scan_cmd",
+   "coverage": "whole",
+   "key": "scan_start",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "queue_scan_result",
+   "coverage": "whole",
+   "key": "scan_update_scan_history",
+   "member": "ieee80211_scan.o"
+  },
+  {
+   "caller": "mesh_tx_task_main",
+   "coverage": "candidate",
+   "key": "tx_task_main",
+   "member": "mesh_schedule.o"
+  },
+  {
+   "caller": "wifi_set_rxcb_process",
+   "coverage": "whole",
+   "key": "wifi_ap_reg_rxcb",
+   "member": "ieee80211_hostap.o"
+  },
+  {
+   "caller": "wifi_mode_set",
+   "coverage": "whole",
+   "key": "wifi_create_sta",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "wifi_init_process",
+   "coverage": "whole",
+   "key": "wifi_crypto_init",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_deinit_process",
+   "coverage": "whole",
+   "key": "wifi_deinit",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_stop_process",
+   "coverage": "whole",
+   "key": "wifi_destroy_sta",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_process",
+   "coverage": "whole",
+   "key": "wifi_disconnect_process",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_init_process",
+   "coverage": "whole",
+   "key": "wifi_hmac_init",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_start_process",
+   "coverage": "whole",
+   "key": "wifi_hw_start",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_set_promis_process",
+   "coverage": "whole",
+   "key": "wifi_hw_stop",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "esp_wifi_set_ap_key_internal",
+   "coverage": "whole",
+   "key": "wifi_init_key",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "wifi_init_process",
+   "coverage": "whole",
+   "key": "wifi_lmac_init",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_init_in_caller_task",
+   "coverage": "whole",
+   "key": "wifi_menuconfig_init",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_start_process",
+   "coverage": "whole",
+   "key": "wifi_mode_set",
+   "member": "ieee80211.o"
+  },
+  {
+   "caller": "wifi_set_mode_process",
+   "coverage": "whole",
+   "key": "wifi_nvs_commit",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "sta_update_power_off_reset_flag",
+   "coverage": "whole",
+   "key": "wifi_nvs_compare_cfg_diff",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "wifi_deinit",
+   "coverage": "whole",
+   "key": "wifi_nvs_deinit",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "_do_wifi_start",
+   "coverage": "whole",
+   "key": "wifi_nvs_get",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "wifi_init_process",
+   "coverage": "whole",
+   "key": "wifi_nvs_init",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "ieee80211_adjust_2nd_chan",
+   "coverage": "whole",
+   "key": "wifi_nvs_set",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "wifi_nvs_load",
+   "coverage": "whole",
+   "key": "wifi_nvs_validate_ap_num",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "wifi_nvs_load",
+   "coverage": "whole",
+   "key": "wifi_nvs_validate_lr_info",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "wifi_nvs_load",
+   "coverage": "whole",
+   "key": "wifi_nvs_validate_sta_listen_interval",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "wifi_reset_mac",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "scan_done",
+   "coverage": "whole",
+   "key": "wifi_scan_restore_random_mac",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_nvs_validate_ap_ssid",
+   "coverage": "whole",
+   "key": "wifi_set_default_ssid",
+   "member": "ieee80211_nvs.o"
+  },
+  {
+   "caller": "chip_enable",
+   "coverage": "whole",
+   "key": "wifi_set_rx_policy",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "hostap_delete_ptk",
+   "coverage": "whole",
+   "key": "wifi_softap_max_support_num",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "scan_parse_beacon",
+   "coverage": "whole",
+   "key": "wifi_sta_get_prof_password",
+   "member": "ieee80211_supplicant.o"
+  },
+  {
+   "caller": "cnx_auth_done",
+   "coverage": "whole",
+   "key": "wifi_station_save_ap_channel",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_hw_stop",
+   "coverage": "whole",
+   "key": "wifi_stop_sw_txq",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "wifi_stop_process",
+   "coverage": "whole",
+   "key": "wifi_txq_empty",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "ieee80211_sta_new_state",
+   "coverage": "whole",
+   "key": "wl_clear_ap_no_lr",
+   "member": "wl_cnx.o"
+  },
+  {
+   "caller": "wifi_crypto_init",
+   "coverage": "whole",
+   "key": "wpa_crypto_funcs_init",
+   "member": "ieee80211_ioctl.o"
+  },
+  {
+   "caller": "mesh_xon_task_main",
+   "coverage": "candidate",
+   "key": "xon_task_main",
+   "member": "mesh_schedule.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 186,
+  "whole": 239
+ },
+ "schema": "c3-reach-coverage/1"
+}
