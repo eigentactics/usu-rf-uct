@@ -80,9 +80,16 @@ class CurrentObjectBindingTest(unittest.TestCase):
             self.assertEqual(checker.check(rust, ledger, receipts, [port]), [])
             source = rust / "src/lib.rs"
             text = source.read_text()
-            old = "unsafe { ptr::read_volatile(&raw const scannum) }"
+            old = """pub unsafe extern "C" fn scan_get_apnum() -> u16 {
+    trace_entry!(scan_get_apnum);
+    unsafe { ptr::read_volatile(&raw const scannum) }
+}"""
             self.assertIn(old, text)
-            source.write_text(text.replace(old, f"({old}).wrapping_add(1)", 1))
+            changed = old.replace(
+                "unsafe { ptr::read_volatile(&raw const scannum) }",
+                "(unsafe { ptr::read_volatile(&raw const scannum) }).wrapping_add(1)",
+            )
+            source.write_text(text.replace(old, changed, 1))
 
             problems = checker.check(rust, ledger, receipts, [port])
             self.assertEqual(len(problems), 1)

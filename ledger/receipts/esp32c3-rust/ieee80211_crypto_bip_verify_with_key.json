@@ -1,0 +1,58 @@
+{
+  "body": {
+    "archive": "libnet80211.a",
+    "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+    "member": "ieee80211_crypto.o",
+    "offset": 0,
+    "section": ".text.ieee80211_crypto_bip_verify_with_key"
+  },
+  "branch_coverage": "14/14",
+  "build": {
+    "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
+    "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
+    "manifest_sha256": "82a9a7099c19df27ca4052b795d8e64e52c1786dcfc6627cec140d5d3f6ba9d5",
+    "object_bytes": 2448,
+    "object_sha256": "b46eb46780e56415821b9ef7193ea1f1d4b102638720df42c973269f67e93ba2",
+    "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
+    "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
+    "target": "riscv32imc-unknown-none-elf"
+  },
+  "coverage": "candidate",
+  "date": "2026-12-06",
+  "engines": {
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "2.1.4"
+    },
+    "used": [
+      "unicorn"
+    ]
+  },
+  "evidence_strength": "strong",
+  "fixture": {
+    "cases": 18,
+    "digest": null
+  },
+  "historical": false,
+  "language": "rust",
+  "ledger_key": "ieee80211_crypto_bip_verify_with_key",
+  "mutation_sweep": {
+    "caught": 1,
+    "survivors": 0,
+    "tried": 1
+  },
+  "oracle": {
+    "family": "rv32",
+    "oracle_files_sha256": "18cfb105a10e43a96d2096a145dc199ab9788fd3271b101db84745f6c7c504e6",
+    "recorded_in_commit": null
+  },
+  "outcome": "accepted",
+  "schema": "usu-grade-receipt/1",
+  "source": {
+    "kind": "rust-port",
+    "path": "targets/esp32c3/rust/src/lib.rs",
+    "sha256": "8733f794ffab0d851a8072a8e2b5521420ca5f5c2f9c7a44170f0c55aabf1af2"
+  },
+  "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
+}

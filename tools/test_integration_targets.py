@@ -17,6 +17,10 @@ module = runpy.run_path(
 
 
 class IntegrationTargetsTest(unittest.TestCase):
+    def test_selected_channel_callers_keep_set_snd_chan_linked(self):
+        self.assertIn("ieee80211_set_phy_bw", module["DEFAULT_MEMBERS"])
+        self.assertIn("chm_set_snd_chan", module["DEFAULT_MEMBERS"])
+
     def test_indirect_tsf_handler_requires_explicit_selection(self):
         symbol = "wifi_get_tsf_time_process"
         self.assertIn(symbol, module["MEMBERS"])
