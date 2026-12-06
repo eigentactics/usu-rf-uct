@@ -1,0 +1,88 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_track.o",
+  "offset": 16,
+  "section": ".text.ram_tx_pwctrl_background"
+ },
+ "branch_coverage": "4/4",
+ "date": "2026-12-06",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "survivors-pending",
+ "fixture": {
+  "case_set_sha256": "099d3cbb29f2a6f7788ecf957d4a6bc6e5d66a14e519834a306bd3587b4f1df0",
+  "cases": 107,
+  "digest": "87915fc7bc75e4a379529b22d816862ca7622a408f05b325362d44439de25993",
+  "held": false,
+  "result_basis": {
+   "address_taken": false,
+   "basis": "callers-discard",
+   "callers_reading_a10": 0,
+   "calls": 1
+  },
+  "unclassified_survivors": 0,
+  "validated": true
+ },
+ "historical": false,
+ "ledger_key": "ram_tx_pwctrl_background",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 22,
+    "survivors": 2,
+    "tried": 24
+   },
+   "instruction": {
+    "caught": 36,
+    "survivors": 2,
+    "tried": 38
+   },
+   "literal": {
+    "caught": 97,
+    "survivors": 0,
+    "tried": 97
+   }
+  },
+  "caught": 155,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 2,
+   "outside-domain": 2
+  },
+  "survivors": 4,
+  "tried": 159,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "8b93cd0d304415c5d08b7f4c7344db626be9c4d13c6c144545483cfd5c6c2ab4",
+  "recorded_in_commit": "47df72e1b490121a8f2996f0bbb0ccc51b730899"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "397e4c2d063bfc4636eb3eca04c31c1dfb58f1a7ad73cc2e1f9b06b667100137",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/ram_tx_pwctrl_background.c",
+  "sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}
