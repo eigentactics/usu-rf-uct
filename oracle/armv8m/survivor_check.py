@@ -180,6 +180,62 @@ def absorbing_constant_proof(original, mutant):
     return {}
 
 
+def branch_implied_zero_proof(flow, original, mutant, body, entries):
+    """Prove MOV->ADD when a unique CBNZ fall-through makes old Rd zero."""
+    if (flow.unknown_flow or flow.unknown_entry or original.op != "mov" or mutant.op != "add"
+            or len(original.operands) != 2 or len(mutant.operands) != 2
+            or original.operands != mutant.operands or opcode(mutant)[1]):
+        return {}
+    destination = register(original.operands[0])
+    source = register(original.operands[1])
+    if destination not in GENERAL or source not in GENERAL:
+        return {}
+
+    predecessors = {}
+    for site, successors in flow.successors.items():
+        if site not in flow.reachable:
+            continue
+        for successor in successors:
+            predecessors[successor] = site if successor not in predecessors else None
+
+    boundaries = {min(body), *entries}
+    current = original.pc
+    guard = None
+    tested = None
+    for _ in range(24):
+        prior = predecessors.get(current)
+        if current in boundaries or prior is None:
+            return {}
+        instruction = body[prior]
+        if instruction.op == "cbnz" and instruction.next == current and instruction.operands:
+            guard, tested = instruction, register(instruction.operands[0])
+            break
+        if destination in effect(instruction).writes:
+            return {}
+        current = prior
+    if guard is None or tested not in GENERAL:
+        return {}
+    if tested == destination:
+        return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
+                "path_fact": f"{destination}=0", "guard": guard.pc}
+
+    current = guard.pc
+    for _ in range(24):
+        prior = predecessors.get(current)
+        if current in boundaries or prior is None:
+            break
+        instruction = body[prior]
+        if (instruction.op == "mov" and instruction.operands
+                and tuple(map(register, instruction.operands)) == (destination, tested)):
+            return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
+                    "path_fact": f"{tested}=0", "guard": guard.pc,
+                    "preserved_zero_copy": instruction.pc}
+        if effect(instruction).writes & {destination, tested}:
+            break
+        current = prior
+    return {}
+
+
 def branch_path(start, changed, body):
     """Follow plain branches and nops up to the first observable instruction."""
     path = []
@@ -240,6 +296,8 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return same_condition
     if original.predicate != mutant.predicate:
         return {"reason": "the branch predicate changes"}
+    if body and (same_value := branch_implied_zero_proof(flow, original, mutant, body, entries)):
+        return same_value
     if same_value := absorbing_constant_proof(original, mutant):
         return same_value
     # The sign of an immediate zero does not change the transfer address.

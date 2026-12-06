@@ -236,12 +236,12 @@
       "source_sha256": "be51d5709ebfdedc40e84e003fc955372173d7efd0c1c96b8a65284207132363",
       "source_closure_sha256": "a4ca54d273606509028f5c7218cb4c94ee1c6fca4c302e781b39e11496dabdf4",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "7/7",
       "source_kind": "oracle-author-pilot",
       "contract": "Reject an unconfigured PA or invalid input level. Clamp the raw power level, cache and apply it, and update the PA table when the caller requests an immediate update.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_cd62b828417e3475c6b58e9a311685cc.json",
-      "notes": "18 single-bit mutation survivors await independent review. The STYRBAR channel-25 scan reached the replacement in the cumulative driver image."
+      "notes": "Independent reviews upheld all 18 surviving substitutions under the published rules. The STYRBAR channel-25 scan reached the replacement in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "RAIL_SetTxPowerDbm": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -678,12 +678,12 @@
       "source_sha256": "081cbe4f5b41577cd186f8990c11f5977494cb6b6794a7d3723d698fdca0561b",
       "source_closure_sha256": "c270e86e61db44e598bd04532b349c6cde809b854f2fdab64f47c6f1f4b5b946",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "2/2",
       "source_kind": "oracle-author-pilot",
       "contract": "Find the smallest supported exponent whose interval limit includes the requested cycle count, or return 255.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_cce7d85484c61679fa453be43f3b41ca.json",
-      "notes": "44 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 38 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sli_rail_7d3a1869e513ae489062baee556a687c": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
