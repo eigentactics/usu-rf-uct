@@ -1,0 +1,57 @@
+{
+  "body": {
+    "archive": "libnet80211.a",
+    "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+    "member": "ieee80211_supplicant.o",
+    "offset": 0,
+    "section": ".text.esp_wifi_sta_disable_owe_trans_internal"
+  },
+  "branch_coverage": "1/1",
+  "build": {
+    "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
+    "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
+    "manifest_sha256": "c10adf2f6328b2987fceaa783cee54695ff146be5180dd1d659cc2514cc3724a",
+    "object_bytes": 1396,
+    "object_sha256": "823b17c11e4f80e1cb039e08e7603ffea19d3e74bb67327d989885fe5d40691a",
+    "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
+    "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "target": "riscv32imc-unknown-none-elf"
+  },
+  "coverage": "candidate",
+  "date": "2026-12-06",
+  "engines": {
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "2.1.4"
+    },
+    "used": [
+      "unicorn"
+    ]
+  },
+  "evidence_strength": "strong",
+  "fixture": {
+    "cases": 2,
+    "digest": null
+  },
+  "historical": false,
+  "language": "rust",
+  "ledger_key": "esp_wifi_sta_disable_owe_trans_internal",
+  "mutation_sweep": {
+    "caught": 1,
+    "survivors": 0,
+    "tried": 1
+  },
+  "oracle": {
+    "family": "rv32",
+    "oracle_files_sha256": "4a72b0e5e2d148c0ec75648e9d4e45a8f0b8f449aff74ab0f3194e73d08dcc49",
+    "recorded_in_commit": null
+  },
+  "outcome": "accepted",
+  "schema": "usu-grade-receipt/1",
+  "source": {
+    "kind": "rust-port",
+    "path": "targets/esp32c3/rust/src/lib.rs",
+    "sha256": "ebeab741de309ebad66fd53e9a416fc24a90511585676315cde9de3b8e59c009"
+  },
+  "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
+}

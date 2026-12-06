@@ -88,7 +88,9 @@ TARGETS = {
     "chm_deinit": ("wl_chm.o", "void", "void", "chm_cb", (0x34, 0x03850513, 0x03c50513, 4)),
     "chm_end_op_timeout_process": ("wl_chm.o", "void", "uint32_t", "chm_cb", (0x1a, 0x03850513, 0x03c50513, 4)),
     "chm_end_op_timeout": ("wl_chm.o", "void", "void *", "chm_cb", (4, 0x451d, 0x4519, 2)),
+    "chm_set_snd_chan": ("wl_chm.o", "void", "uint8_t *", "chm_cb", (0x14, 0x00257713, 0x00157713, 4)),
     "chm_phy_change_channel": ("wl_chm.o", "void", "uint16_t, int", "chm_cb", (0x1e, 0x4585, 0x4581, 2)),
+    "chm_phy_change_channel.constprop.0": ("wl_chm.o", "void", "uint16_t, int", "chm_cb", (0x1e, 0x4585, 0x4581, 2)),
     "chm_return_home_channel": ("wl_chm.o", "void", "void", "chm_cb", (0x3e, 0x05040493, 0x05240493, 4)),
     "chm_set_home_channel": ("wl_chm.o", "void", "const uint8_t *", "chm_cb", (0x96, 0x02b00513, 0x02c00513, 4)),
     "chm_start_op": ("wl_chm.o", "int", "const uint8_t *, uint32_t, uint32_t, void *, void *, void *", "chm_cb", (0x4c, 0x450d, 0x4509, 2)),
@@ -473,6 +475,8 @@ TARGETS = {
     "hostap_input": ("ieee80211_hostap.o", "int", "uint8_t *, uint8_t *, int, uint32_t, uint8_t *", "wave21", (0x752, 0x0ff00493, 0x0fe00493, 4)),
     "hostap_recv_mgmt": ("ieee80211_hostap.o", "void", "uint8_t *, uint8_t *, uint32_t, int, uint32_t", "wave21", (0xa6, 0x08000793, 0x08100793, 4)),
     # Wave 22a: 26 smaller functions in ieee80211_scan.o
+    "free_bss_info": ("ieee80211_scan.o", "void", "void *", "scan_beacon", (0xa, 0x4611, 0x4615, 2)),
+    "clear_bss_queue": ("ieee80211_scan.o", "void", "void", "wave22", (0xa, 0x4611, 0x4615, 2)),
     "scan_enter_oper_channel": ("ieee80211_scan.o", "void", "void *", "wave22", (0x2, 0x4589, 0x4585, 2)),
     "scan_inter_channel_timeout": ("ieee80211_scan.o", "void", "void *", "wave22", (0x2, 0x4585, 0x4589, 2)),
     "scan_remove_bssid": ("ieee80211_scan.o", "void", "void", "wave22", (0x8, 0x0a078123, 0x00000013, 4)),
