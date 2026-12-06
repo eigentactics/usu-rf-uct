@@ -3507,6 +3507,19 @@
     "dual_engine": "agree"
    }
   ],
+  "tsens_dac_to_index": [
+   {
+    "kind": "c3-unchanged",
+    "source": "baseline/main/rate_helpers/tsens_dac_to_index.c",
+    "source_sha256": "6ac01e65e5b554d73e763c30727bd613702307c9b84a5278d56451bdf300981f",
+    "fixture": "4ee4048d629944b5d3d7d97db805e122168321a7ce1dd26452519745d4ed0577",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
   "tsens_read_init_new": [
    {
     "kind": "coordinator-smoke",
