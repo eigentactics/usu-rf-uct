@@ -6,6 +6,7 @@ from functools import partial
 import itertools
 import struct
 
+from .fifo_accessors import FIFO_ACCESSORS
 from .spec import (ASSERT_HELPER, ENTER_CRITICAL, EXIT_CRITICAL, FILLS, PAGE, RAM,
                    Accessor, Call, Fixture, Global, Register, sweep)
 from .timer_accessors import TIMER_ACCESSORS
@@ -553,6 +554,7 @@ ACCESSORS = {body.symbol: body for body in (
              globals = PENDING_MODE_GLOBAL),
     *TIMER_ACCESSORS,
     *TIMER_DRIVER_ACCESSORS,
+    *FIFO_ACCESSORS,
 )}
 
 
