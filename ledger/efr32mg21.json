@@ -1460,12 +1460,12 @@
       "source_sha256": "92e62a09631feb13ab2a54e920dae4c9e872199fbb22d1bd4026d08ee4f84ed9",
       "source_closure_sha256": "01c5512c9f5158fc39078f4810566e1ad9f093d6de51d5e085877d83c050acc9",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "0/0",
       "source_kind": "oracle-author-pilot",
       "contract": "Update the early frame-pending option.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_8e616e8a6f516b4e161bcfdd2d0c1453.json",
-      "notes": "6 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent review upheld all 1 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sl_rail_ieee802154_enable_early_frame_pending": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1494,12 +1494,12 @@
       "source_sha256": "17ac6fd3551f4193cb41aba95babc8e3a157bbd1d266ee1555557d9596204eb9",
       "source_closure_sha256": "a29c03b75a32f4fd1afcc0aa2c04b4bc3f04b53791d87187ff09d4bb3cb6391b",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "0/0",
       "source_kind": "oracle-author-pilot",
       "contract": "Update the data frame-pending option.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_a9bb67b608f5883ed6b475e254b2ae21.json",
-      "notes": "6 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent review upheld all 1 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build."
     },
     "sl_rail_ieee802154_enable_data_frame_pending": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2094,7 +2094,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Wait for the RAC idle state and invoke the registered sequencer loader.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_0a958662e0f9b48ba3742030a3e4e70c.json",
-      "notes": "25 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "23 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_ff78d9bb4bfe772063473783474f9dc5": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2553,7 +2553,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Read the RAC state and follow the receive-side wait or return path.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_18d623885a7822cbda696ea8d328c784.json",
-      "notes": "10 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "9 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_4bcf13a8aca9daa76feae0225ecd6008": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

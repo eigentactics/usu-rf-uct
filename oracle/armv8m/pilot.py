@@ -117,7 +117,7 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     execution_cases = (*fixtures, *varied_entry_flags(fixtures, bool(spec.calls or spec.private_frame)))
     successors = {site: 2 for site in spec.branch_sites} | dict(spec.jump_sites)
     branches = {site: set() for site in successors}
-    for code_base, stub_offset in EXECUTION_LAYOUTS:
+    for code_base, stub_offset in (*EXECUTION_LAYOUTS, *spec.additional_layouts):
         layout = dict(options, code_base=code_base, stub_offset=stub_offset)
         targets = {global_.symbol: global_.address for global_ in spec.globals}
         targets.update({call.symbol: code_base + stub_offset + index * 2 for index, call in enumerate(spec.calls)})

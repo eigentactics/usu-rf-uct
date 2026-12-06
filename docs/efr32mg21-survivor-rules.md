@@ -56,10 +56,11 @@ ABI scratch register may still hold a live input across an internal call.
 
 The grading replay rejects the reviewed unpredictable Thumb encodings,
 including BX or BLX before the final IT slot and reserved register-list
-bits in the Thumb-2 multiple-transfer instructions. It uses two code and
-call-stub placements and varies entry NZCV, exercising both carry values
-at each input. Every surviving substitution needs a review that covers the
-current body, configuration and caller domain.
+bits in the Thumb-2 multiple-transfer instructions. It varies entry NZCV,
+exercising both carry values at each input, and uses two code and call-stub
+placements by default. The RX classifier adds a placement with LR bit 12
+set, as seen at its linked radio caller. Every surviving substitution needs
+a review that covers the current body, configuration and caller domain.
 [Armv8-M Architecture Reference Manual, C1.2.3 and C2.4.222](https://community.arm.com/cfs-file/__key/communityserver-discussions-components-files/471/DDI0553B_5F00_y_5F00_armv8m_5F00_arm.pdf#page=455).
 
 ## Mechanical review

@@ -154,11 +154,11 @@ def apply_address(stem, symbol, stack):
                                 stack_input=(6, 2) if stack else None),))
 
 
-def pending_option(stem, callee, legacy):
+def pending_option(stem, callee, legacy, mask):
     subject = f"sl_rail_ieee802154_enable_{stem}_frame_pending"
     return (
         Accessor(callee, HAL, f"ieee802154-apply-{stem}-pending.c", ("handle", "enable"), (),
-                 partial(sweep, response, (CHANGE_OPTIONS,), ((HANDLE, 0), (HANDLE, 1), (HANDLE, 255)), (0,)),
+                 partial(sweep, response, (CHANGE_OPTIONS,), ((HANDLE, 0), (HANDLE, 1), (HANDLE, 255)), (0, mask)),
                  calls=(APPLY_OPTIONS,)),
         Accessor(subject, API, f"ieee802154-enable-{stem}-pending.c", ("handle", "enable"), (0xa,),
                  partial(sweep, checked_options_case, (callee,), ((HANDLE, 0), (HANDLE, 1)), (0, 1), (0, 33)),
@@ -174,8 +174,8 @@ IEEE_ACCESSORS = (
     public_address("pan-id", PAN, "SetPanId"),
     public_address("short-address", SHORT, "SetShortAddress"),
     public_address("long-address", LONG, "SetLongAddress"),
-    *pending_option("early", EARLY, "Early"),
-    *pending_option("data", DATA, "Data"),
+    *pending_option("early", EARLY, "Early", 1 << 20),
+    *pending_option("data", DATA, "Data", 1 << 19),
     Accessor(ACTIVE, HAL, "ieee802154-enabled.c", ("handle",), (),
              partial(sweep, response, (QUERY_OPTIONS,), ((HANDLE,),), (0, 1, 255)),
              calls=(Call(QUERY_OPTIONS, ("handle", "mask")),)),
