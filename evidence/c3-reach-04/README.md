@@ -41,6 +41,18 @@ that the instrumented image behaves exactly like retail across every compared st
 the ESP-NOW ones. It did, in both rounds. A reach record claims only that a real caller entered the
 body.
 
+### Conditions added afterwards (coordinator ruling, 2026-12-06)
+
+- `instrumented-despite-flag.json` lists the 25 reached libespnow bodies that `coverage_unsafe.py`
+  had flagged, with the rounds that reached them.
+- `parity-uninstrumented.json` records one more paired round of the same workload, on the
+  archive-out source image built *without* `C3_COVERAGE` from main f7d19b0e. Retail and source
+  both passed, and all 82 `CAND` lines matched (23 of them ESP-NOW steps). The audits were clean:
+  1,600 linked bodies, 0 retail-owned, 0 bytes of retail Wi-Fi code, `libespnow.a` out.
+
+So the reconstructed libespnow behaves like retail with and without instrumentation. An
+instrumented divergence would void the flagged bodies.
+
 ## Images and audits
 
 Both rounds flashed the same images. The source image was built by

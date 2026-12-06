@@ -1,0 +1,22 @@
+{
+ "_doc": "Uninstrumented parity round for c3-reach-04 (coordinator ruling, 2026-12-06): the same workload (extra, candidates-01, candidates-03 with the ESP-NOW peer) on the archive-out source image built without C3_COVERAGE, from main f7d19b0e.",
+ "audits": {
+  "libespnow_out": true,
+  "linked_ledger_bodies": 1600,
+  "retail_owned": 0,
+  "retail_wifi_code_bytes": 0
+ },
+ "cand_lines": 82,
+ "cand_lines_match": true,
+ "images": {
+  "retail": "fb0aa99cfe903be7d12acb1d1a0434738382a7b669977b4fc425a6219269b3c2",
+  "source": "3bc2a69a6709cae911c39f1c03d15b75ac022749260a8122aaf0856948b21a23"
+ },
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ },
+ "problems": [],
+ "seconds": 60.0,
+ "source_image_matches_build": true
+}
