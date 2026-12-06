@@ -28,7 +28,7 @@ class ReturnProof:
         return bool(self.retail_calls and self.replacement_calls and self.retail_lr_ordinary)
 
 
-def measured_effect_rule(*, value_equal=False, dead_registers=(), dead_flags=(), modulus=False):
+def measured_effect_rule(*, value_equal=False, range_equal=False, dead_registers=(), dead_flags=(), modulus=False):
     """Name a review rule from the effect that the proof actually measured."""
     if modulus:
         return "R-MOD"
@@ -36,6 +36,8 @@ def measured_effect_rule(*, value_equal=False, dead_registers=(), dead_flags=(),
         return "R-DEADREG"
     if dead_flags:
         return "R-FLAGS"
+    if range_equal:
+        return "R-RANGE"
     if value_equal:
         return "R-SAMEVAL"
     raise ValueError("the measured effect does not establish an equivalence rule")
