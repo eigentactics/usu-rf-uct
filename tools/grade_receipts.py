@@ -48,7 +48,7 @@ SWEEP = {"tried", "caught", "by_kind", "survivors", "unreviewed_survivors", "sur
 EFR32_REVIEW = "docs/efr32mg21-survivor-rules.md"
 EFR32_VERDICTS = ROOT / "ledger/efr32mg21-survivor-verdicts.json"
 BUILD = {"target", "rustc_vV", "manifest_sha256", "object_sha256", "object_bytes",
-         "cargo_toml_sha256", "cargo_lock_sha256", "rust_toolchain_sha256"}
+         "cargo_toml_sha256", "cargo_lock_sha256", "rust_toolchain_sha256", "source_inputs_sha256"}
 GRADE_FIELDS = {"oracle", "engines", "fixture", "mutation_sweep", "outcome", "date"}
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 HEX_ADDRESS = re.compile(r"0x[0-9a-f]+\Z")
@@ -320,6 +320,7 @@ def check(closure=True):
                         "cargo_toml_sha256": row.get("cargo_toml_sha256"),
                         "cargo_lock_sha256": row.get("cargo_lock_sha256"),
                         "rust_toolchain_sha256": row.get("rust_toolchain_sha256"),
+                        "source_inputs_sha256": row.get("source_inputs_sha256"),
                     }
                     for field, value in expected.items():
                         if build.get(field) != value:
@@ -333,6 +334,9 @@ def check(closure=True):
                                   "cargo_lock_sha256", "rust_toolchain_sha256"):
                         if not HEX64.match(build.get(field) or ""):
                             problems.append(f"{name}: build {field} missing")
+                    if build.get("source_inputs_sha256") is not None and not HEX64.match(
+                            build["source_inputs_sha256"]):
+                        problems.append(f"{name}: build source_inputs_sha256 is invalid")
                     if r.get("language") != "rust" or row.get("language") != "rust":
                         problems.append(f"{name}: language is not rust")
                     if r.get("coverage") != row.get("coverage") or r.get("outcome") != "accepted":

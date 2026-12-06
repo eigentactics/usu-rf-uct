@@ -31,6 +31,17 @@ class BoardqDryRunTest(unittest.TestCase):
         self.assertIn("[[ $extra == ON ]] && echo --observation-caller sta_extra_workloads", script)
         self.assertNotIn("$extra_workloads", script)
 
+    def test_rust_observations_bind_only_rust_images(self):
+        script = SCRIPT.read_text()
+        line = "$([[ -n $rust_helpers ]] && echo --retain-observations evidence/c3-rust-03/link-audit.json)"
+        self.assertIn(line, script)
+        self.assertEqual(script.count("--retain-observations"), 1)
+        for helpers, want in (("", ""), ("foo;bar", "--retain-observations evidence/c3-rust-03/link-audit.json")):
+            run = subprocess.run(["bash", "-c", f'set -euo pipefail; rust_helpers="{helpers}"; echo "[{line}]"'],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout.strip(), f"[{want}]")
+
     def test_every_combination_queues(self):
         flags = ["C3_SOFTAP_CLIENT", "C3_EXTRA_WORKLOADS", "C3_COVERAGE", "C3_API_LINK_SMOKE"]
         labels = ["+softap", "+extra", "+coverage", "+api"]

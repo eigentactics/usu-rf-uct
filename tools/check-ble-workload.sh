@@ -45,6 +45,16 @@ selection=$(IFS=';'; echo "${symbols[*]}")
 # Archive-out (tools/archive-out/archives.py): every archive marked 'out', plus C3_ARCHIVE_OUT,
 # minus C3_ARCHIVE_IN (debugging only), is left out of the reconstructed variants' link.
 archive_out_default=$(python3 -B tools/archive-out/archives.py out-list)
+# C3_BLE_TX_DBM (opt-in): the controller's default TX power level for every variant, one of the
+# Kconfig levels -24..0 dBm (never above 0). Selected by a last layered defaults fragment and
+# checked in the built sdkconfig; a mismatch stops the script before any image can be flashed.
+ble_tx=${C3_BLE_TX_DBM:-}
+if [[ -n $ble_tx && ! $ble_tx =~ ^(0|-(24|21|18|15|12|9|6|3))$ ]]; then
+    echo "C3_BLE_TX_DBM must be one of -24 -21 -18 -15 -12 -9 -6 -3 0" >&2
+    exit 2
+fi
+ble_tx_option=
+[[ -n $ble_tx ]] && ble_tx_option="CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N${ble_tx#-}"
 failed=()
 for variant in "${variants[@]}"; do
     build_dir="$out/$variant"
@@ -87,6 +97,11 @@ for variant in "${variants[@]}"; do
     # Archive-out (tools/archive-out/archive_out.cmake): reconstructed variants only.
     archive_out=
     if [[ -n $helpers && $mesh_retail == OFF ]]; then archive_out=$archive_out_default; fi
+    if [[ -n $ble_tx_option ]]; then
+        mkdir -p "$build_dir"
+        echo "$ble_tx_option=y" > "$build_dir/sdkconfig.ble-tx"
+        defaults+=";$build_dir/sdkconfig.ble-tx"
+    fi
     # A fresh sdkconfig each time so the layered defaults always apply.
     rm -f "$build_dir/sdkconfig"
     idf.py -C targets/esp32c3/baseline -B "$build_dir" -D "SDKCONFIG=$build_dir/sdkconfig" \
@@ -95,6 +110,11 @@ for variant in "${variants[@]}"; do
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
         -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" "${extra[@]}" build
+    if [[ -n $ble_tx_option ]] && ! grep -qx "$ble_tx_option=y" "$build_dir/sdkconfig"; then
+        echo "$variant: $build_dir/sdkconfig does not select $ble_tx_option; refusing to continue" >&2
+        rm -f "$build_dir/c3_diagnostic.bin"
+        exit 1
+    fi
     # The layered defaults must have taken (Kconfig drops an option whose dependency is off).
     if [[ $variant == mesh* ]] && ! grep -q '^CONFIG_BLE_MESH_V11_SUPPORT=y$' "$build_dir/sdkconfig"; then
         failed+=("$variant: CONFIG_BLE_MESH_V11_SUPPORT not set, so libble_mesh.a is not linked")

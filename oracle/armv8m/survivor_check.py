@@ -15,6 +15,8 @@ from .thumb_flow import (AAPCS_RETURN, ARITHMETIC, FLAG_FORMS, GENERAL, LOGICAL,
 
 LOAD_EXTENSIONS = {("ldrb", "ldrsb"): 8, ("ldrsb", "ldrb"): 8,
                    ("ldrh", "ldrsh"): 16, ("ldrsh", "ldrh"): 16}
+VALUE_EXTENSIONS = {("uxtb", "sxtb"): 8, ("sxtb", "uxtb"): 8,
+                    ("uxth", "sxth"): 16, ("sxth", "uxth"): 16}
 
 
 @dataclass(frozen=True)
@@ -87,6 +89,153 @@ def truncation_proof(flow, original, mutant, body):
     return {}
 
 
+def extension_truncation_proof(flow, original, mutant, body):
+    """Prove that every use discards the bits changed by a sign extension."""
+    retained = VALUE_EXTENSIONS.get((original.op, mutant.op))
+    if (retained is None or original.operands != mutant.operands or len(original.operands) != 2
+            or flow.successors[original.pc] != (original.next,)):
+        return {}
+    destination, source = map(register, original.operands)
+    if destination not in GENERAL or source not in GENERAL:
+        return {}
+
+    consumers = set()
+    pending = [(original.next, True)]
+    seen = set()
+    while pending:
+        pc, differs = pending.pop()
+        if not differs or (pc, differs) in seen:
+            continue
+        seen.add((pc, differs))
+        instruction = body.get(pc)
+        if instruction is None:
+            return {}
+        action = effect(instruction)
+        reads = destination in action.reads
+        writes = destination in action.writes
+        resolves = False
+        if reads:
+            if (instruction.op in {"strb", "strh"} and instruction.operands
+                    and register(instruction.operands[0]) == destination
+                    and destination not in registers(",".join(instruction.operands[1:]))
+                    and (8 if instruction.op == "strb" else 16) <= retained):
+                consumers.add(pc)
+            elif (instruction.op in {"uxtb", "sxtb", "uxth", "sxth"}
+                    and len(instruction.operands) == 2
+                    and register(instruction.operands[1]) == destination
+                    and (8 if instruction.op.endswith("b") else 16) <= retained):
+                consumers.add(pc)
+                resolves = register(instruction.operands[0]) == destination
+            else:
+                return {}
+        elif writes:
+            resolves = True
+
+        successors = flow.successors.get(pc, ())
+        if not successors:
+            if not resolves:
+                return {}
+            continue
+        for successor in successors:
+            pending.append((successor, not resolves))
+            # A predicated overwrite may be skipped, leaving the differing
+            # value live along the same control-flow edge.
+            if resolves and instruction.predicate:
+                pending.append((successor, True))
+    if not consumers:
+        return {}
+    return {"rule": measured_effect_rule(modulus=True), "classification": "equivalent",
+            "consumers": sorted(consumers), "observable_low_bits": retained}
+
+
+def shift_count_truncation_proof(flow, original, mutant, body):
+    """Prove that a register shift discards changed high count bits."""
+    if (original.op != mutant.op or original.op not in {"and", "ands"}
+            or len(original.operands) != 3 or len(mutant.operands) != 3
+            or original.operands[:2] != mutant.operands[:2]
+            or flow.successors[original.pc] != (original.next,)):
+        return {}
+    destination = register(original.operands[0])
+    old, new = immediate(original.operands[2]), immediate(mutant.operands[2])
+    consumer = body.get(original.next)
+    if (destination not in GENERAL or old is None or new is None or consumer is None
+            or (old ^ new) & 0xff or opcode(consumer)[0] not in {"lsl", "lsr", "asr", "ror"}
+            or len(consumer.operands) != 2 or register(consumer.operands[1]) != destination
+            or destination in flow.live_out[consumer.pc]):
+        return {}
+    return {"rule": measured_effect_rule(modulus=True), "classification": "equivalent",
+            "consumer": consumer.pc, "observable_low_bits": 8}
+
+
+def absorbing_constant_proof(original, mutant):
+    """Recognize OR with all ones as the same value as MOV all ones."""
+    for move, combine in ((original, mutant), (mutant, original)):
+        if (move.op == "mov" and combine.op == "orr"
+                and len(move.operands) == 2 and len(combine.operands) == 3
+                and register(move.operands[0]) == register(combine.operands[0])
+                and immediate(move.operands[1]) == immediate(combine.operands[2]) == 0xffffffff
+                and not opcode(move)[1] and not opcode(combine)[1]):
+            return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
+                    "absorbing_constant": 0xffffffff}
+    return {}
+
+
+def branch_implied_zero_proof(flow, original, mutant, body, entries):
+    """Prove MOV->ADD when a unique CBNZ fall-through makes old Rd zero."""
+    if (flow.unknown_flow or flow.unknown_entry or original.op != "mov" or mutant.op != "add"
+            or len(original.operands) != 2 or len(mutant.operands) != 2
+            or original.operands != mutant.operands or opcode(mutant)[1]):
+        return {}
+    destination = register(original.operands[0])
+    source = register(original.operands[1])
+    if destination not in GENERAL or source not in GENERAL:
+        return {}
+
+    predecessors = {}
+    for site, successors in flow.successors.items():
+        if site not in flow.reachable:
+            continue
+        for successor in successors:
+            predecessors[successor] = site if successor not in predecessors else None
+
+    boundaries = {min(body), *entries}
+    current = original.pc
+    guard = None
+    tested = None
+    for _ in range(24):
+        prior = predecessors.get(current)
+        if current in boundaries or prior is None:
+            return {}
+        instruction = body[prior]
+        if instruction.op == "cbnz" and instruction.next == current and instruction.operands:
+            guard, tested = instruction, register(instruction.operands[0])
+            break
+        if destination in effect(instruction).writes:
+            return {}
+        current = prior
+    if guard is None or tested not in GENERAL:
+        return {}
+    if tested == destination:
+        return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
+                "path_fact": f"{destination}=0", "guard": guard.pc}
+
+    current = guard.pc
+    for _ in range(24):
+        prior = predecessors.get(current)
+        if current in boundaries or prior is None:
+            break
+        instruction = body[prior]
+        if (instruction.op == "mov" and instruction.operands
+                and tuple(map(register, instruction.operands)) == (destination, tested)):
+            return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
+                    "path_fact": f"{tested}=0", "guard": guard.pc,
+                    "preserved_zero_copy": instruction.pc}
+        if effect(instruction).writes & {destination, tested}:
+            break
+        current = prior
+    return {}
+
+
 def branch_path(start, changed, body):
     """Follow plain branches and nops up to the first observable instruction."""
     path = []
@@ -147,6 +296,10 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return same_condition
     if original.predicate != mutant.predicate:
         return {"reason": "the branch predicate changes"}
+    if body and (same_value := branch_implied_zero_proof(flow, original, mutant, body, entries)):
+        return same_value
+    if same_value := absorbing_constant_proof(original, mutant):
+        return same_value
     # The sign of an immediate zero does not change the transfer address.
     if (original.op == mutant.op == "strd" and len(original.operands) == len(mutant.operands) == 3
             and original.operands[:2] == mutant.operands[:2]):
@@ -189,6 +342,10 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
     new_inputs = registers(",".join(mutant.operands))
     if not (old_inputs | new_inputs) <= GENERAL:
         return {"reason": "the substitution is outside the modeled register and flag forms"}
+    if body and (truncated := extension_truncation_proof(flow, original, mutant, body)):
+        return truncated
+    if body and (truncated := shift_count_truncation_proof(flow, original, mutant, body)):
+        return truncated
     if body and (truncated := truncation_proof(flow, original, mutant, body)):
         return truncated
     if old_op == "cmp" and new_op == "sub" and new_sets and mutant.operands:

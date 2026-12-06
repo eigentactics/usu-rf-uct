@@ -42,6 +42,11 @@ def compare(retail, source):
         for name, cand in (("retail", r_cand), ("source", s_cand)):
             if "CAND cand3 sta workloads passed" not in cand:
                 problems.append(f"{name}: candidate-03 STA block did not finish")
+    # Likewise the C3 reach block (C3_REACH_WORKLOADS).
+    if any(line.startswith("CAND reach ") for line in r_cand + s_cand):
+        for name, cand in (("retail", r_cand), ("source", s_cand)):
+            if "CAND reach sta workloads passed" not in cand:
+                problems.append(f"{name}: reach STA block did not finish")
     if r_cand != s_cand:
         for i, (a, b) in enumerate(zip(r_cand, s_cand)):
             if a != b:

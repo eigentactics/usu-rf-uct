@@ -56,3 +56,14 @@ The final leaf-campaign caller audit of both rounds stopped on two observations 
 `evidence/c3-rust-03` (`cipher_map_net80211_to_public_cipher`, `wifi_ant_to_ant_type`). Those
 are libnet80211 bodies that the Rust image reached, and this C image did not. That doesn't affect
 these receipts, which come from coverage records, not from that audit.
+
+## Correction (2026-12-06): no AP-to-board traffic in this run
+
+`tools/rig_traffic.py`, the host side of the candidates-02 `traffic`, `agg` and `delba` steps, was
+missing from this tree until commit 4519ee57. In both rounds, and in both images of each, the two
+`traffic` steps and the `agg` and `delba` steps exited with an error that the capture tool did not
+then report (the four hostapd steps were skipped by design on the default AP). So no AP-to-board data was sent: the A-MPDU
+downlink, the AP's block-ack session towards the board, and the DELBA teardown did not happen.
+The board's own uplink, its TX block-ack session and the action-frame steps did run. The reach
+records are unaffected, because they list only bodies observed reached. Since 4519ee57 the helper is
+back, and a failed host step now makes the scenario inconclusive.
