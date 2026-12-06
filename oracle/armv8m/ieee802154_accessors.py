@@ -138,6 +138,16 @@ def e_options_case(mask, options, active, fill):
                    call_results=((QUERY_OPTIONS, active),))
 
 
+def e_options_cases():
+    yield from sweep(e_options_case, (0, 1, 2, 3, 4, 7), (0, 1, 2, 3, 4, 7, 0xff), (0, 1))
+    # Bits outside the three supported mask positions must not act like bits
+    # zero or one in surviving widened-AND and redirected-CBZ mutations.
+    yield from sweep(e_options_case, (8, 16, 32, 64, 128, 0x10000),
+                     (0, 1, 2, 3, 4, 7, 0xff), (0, 1))
+    # Exercise option bits admitted by widened selected/required masks.
+    yield from sweep(e_options_case, (2, 3, 7), (0x100, 0x10000, 0x20000, 0xffffffff), (0, 1))
+
+
 def public_address(stem, callee, alias):
     subject = f"sl_rail_ieee802154_set_{stem.replace('-', '_')}"
     return Accessor(subject, API, f"ieee802154-set-{stem}.c", ("handle", "address", "index"), (2,),
@@ -221,7 +231,7 @@ IEEE_ACCESSORS = (
              globals=(Global(DEFAULT_LONG, RAM + 0x500, f".rodata.{DEFAULT_LONG}"),)),
     Accessor(E_OPTIONS, HAL, "ieee802154-apply-e-options.c", ("handle", "mask", "options"),
              (0xe, 0x10, 0x26, 0x32, 0x46, 0x4a),
-             partial(sweep, e_options_case, (0, 1, 2, 3, 4, 7), (0, 1, 2, 3, 4, 7, 0xff), (0, 1)),
+             e_options_cases,
              calls=(Call(QUERY_OPTIONS, ("handle", "mask")), APPLY_OPTIONS)),
     Accessor("sl_rail_ieee802154_config_e_options", API, "ieee802154-configure-e-options.c", ("handle", "mask", "options"),
              (0xc,), partial(sweep, checked_options_case, (E_OPTIONS,), ((HANDLE, 0x91, 0x83),), (0, 1), (0, 33)),
