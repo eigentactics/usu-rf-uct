@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "wait-radio-time",
-    "oracle_files_sha256": "a0c6a71d71167fd94e2faf78a3f96b275b810d3a61f3e07d700e1becfd4a4f1d"
+    "oracle_files_sha256": "782f2a3afee1994e8de21c953fcee81d2f81179699d43f174270632efd1842f8"
   },
   "engines": {
     "used": [
@@ -29,18 +29,18 @@
     }
   },
   "fixture": {
-    "cases": 10,
-    "held": true,
-    "unclassified_survivors": 1
+    "cases": 12,
+    "held": false,
+    "unclassified_survivors": 0
   },
   "mutation_sweep": {
     "tried": 176,
-    "caught": 175,
-    "survivors": 1,
-    "unreviewed_survivors": 1
+    "caught": 176,
+    "survivors": 0,
+    "unreviewed_survivors": 0
   },
   "outcome": "accepted",
-  "evidence_strength": "fixture-held",
+  "evidence_strength": "strong",
   "branch_coverage": "1/1",
   "coverage": "whole",
   "date": "2026-12-05"

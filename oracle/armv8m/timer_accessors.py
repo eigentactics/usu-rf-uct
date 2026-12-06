@@ -22,7 +22,8 @@ def time_case(status, fill):
 
 
 def delay_cases():
-    rows = ((0, (0, 0)), (10, (0, 10)), (10, (0, 0, 5, 10)), (5, (0xfffffffe, 0xffffffff, 1, 3)),
+    rows = ((0, (0, 0)), (10, (0, 10)), (10, (0, 0, 5, 10)), (10, (3, 15)),
+            (5, (0xfffffffe, 0xffffffff, 1, 3)),
             (0xffffffff, (100, 100, 50, 99)))
     yield from sweep(delay_case, rows)
 
@@ -112,9 +113,17 @@ def convert_case(captured, ticks, status, fill):
                    call_results=((entry, ticks), (CONVERT, status)))
 
 
-def extend_case(low, past, high, fill):
-    current = ((high << 32) | 0x80000000)
+def extend_case(low, past, high, fill, *, current_low=0x80000000):
+    current = (high << 32) | current_low
     return Fixture(bytes([fill]) * PAGE, (low, past), fill, call_results=((COUNTER, current),))
+
+
+def extend_cases():
+    yield from sweep(extend_case, (0, 0x80000000, 0xffffffff), (0, 1, 0x80), (0, 3))
+    rows = ((1, 0, 1, 0xfffffffe), (0xfffffffe, 1, 2, 1), (1, 1, 0, 0),
+            (1, 0, 3, 1), (0xfffffffe, 0, 2, 0xffffffff), (0x7fffffff, 1, 1, 0x80000000))
+    for (low, past, high, current_low), fill in itertools.product(rows, FILLS):
+        yield extend_case(low, past, high, fill, current_low=current_low)
 
 
 def compare_clear_case(channel, bitmap, fill):
@@ -127,6 +136,12 @@ def compare_clear_case(channel, bitmap, fill):
 
 def exponent_case(ticks, fill):
     return Fixture(bytes([fill]) * PAGE, (ticks & 0xffffffff, ticks >> 32), fill)
+
+
+def exponent_cases():
+    limits = (2_000_000 << shift for shift in range(15))
+    boundaries = (limit + delta for limit in limits for delta in (-1, 0, 1))
+    yield from sweep(exponent_case, (0, 1, *boundaries, 0xffffffffffffffff))
 
 
 def cycles_case(interval, state, fill):
@@ -157,14 +172,14 @@ TIMER_CONTROL = (
                     Call(SCHEDULE_DRIVER, ("timer", "expiration", "mode", "options", "callback", "reserved", "context")),
                     Call(EXIT_ATOMIC, ("state",)))),
     Accessor(COUNTER, "rfhal_protimer.o", "read-radio-counter.c", (), (0x14,),
-             partial(sweep, counter_case, (0, 2, 3, 0xff), (0, 4, 0xfffffffb, 0xffffffff)),
+             partial(sweep, counter_case, (0, 1, 2, 3, 0x7f, 0x80, 0xff), (0, 4, 0xfffffffb, 0xffffffff)),
              calls=(Call(ENTER_ATOMIC, ()), Call(EXIT_ATOMIC, ("state",), preserves_flags=True)),
              globals=(Global(COUNTER_HIGH, RAM + 0x300),), result_words=2),
     Accessor(GET_RADIO_TIME, "rfhal_protimer.o", "convert-radio-time.c", (), (),
              partial(sweep, convert_case, (False,), (0, 0x1abcdef80, 0x3ffffffff), (0, 0x80000000, 0xffffffff)),
              calls=(Call(COUNTER, (), result_words=2), Call(CONVERT, ("low", "high")))),
     Accessor(EXTEND, "rfhal_protimer.o", "radio-counter-extend.c", ("low", "past"), (0xa, 0xe, 0x1c),
-             partial(sweep, extend_case, (0, 0x80000000, 0xffffffff), (0, 1, 0x80), (0, 3)),
+             extend_cases,
              calls=(Call(COUNTER, (), result_words=2),), result_words=2),
     Accessor("sli_rail_34bce41ab8660dd545debb2103a67a60", "rfhal_protimer.o", "radio-capture-to-time.c",
              ("captured",), (), partial(sweep, convert_case, (True,), (0, 0x182345678, 0x3ffffffff), (0, 0xffffffff)),
@@ -174,17 +189,18 @@ TIMER_CONTROL = (
              calls=(Call(ENTER_CRITICAL, ()), Call(EXIT_CRITICAL, ("state",))), result_words=0,
              globals=(Global(COMPARE_BITMAP, RAM + 0x300, f".bss.{COMPARE_BITMAP}"),)),
     Accessor(EXPONENT, "rfhal_protimer.o", "select-timer-exponent.c", ("low", "high"), (0x22, 0x28),
-             partial(sweep, exponent_case, (0, 1, 2_000_000, 2_000_001, 4_000_000,
-                                            1_000_000 << 15, (1_000_000 << 15) + 1, 0xffffffffffffffff)),
+             exponent_cases,
              instruction_budget=280, private_frame=True),
     Accessor(INTERVAL_TO_CYCLES, "rfhal_protimer.o", "timer-interval-to-cycles.c", ("interval",), (0xa, 0x26, 0x3e),
-             partial(sweep, cycles_case, (0, 1, 0xffffffff), (None, 0, 1 << 26, (7 << 26) | (2 << 21) | (3 << 16))),
+             partial(sweep, cycles_case, (0, 1, 0x81000001, 0xffffffff),
+                     (None, 0, 1 << 26, (7 << 26) | (2 << 21) | (3 << 16),
+                      (63 << 26) | (31 << 21) | (30 << 16), (17 << 21) | (11 << 16))),
              calls=(Call(CLOCK_RATE, ()), Call(CLOCK_RATIO, ()), Call(ASSERT_HELPER, ("condition", "file", "line")),
                     Call("__aeabi_uldivmod", ("dividend_low", "dividend_high", "divisor_low", "divisor_high"), result_words=2)),
              result_words=2),
     Accessor("sli_rail_eb6f34a2268d3b32720b4d89954f3a69", "rfhal_protimer.o", "configure-timer-interval.c",
              ("interval", "parameter"), (0x1a, 0x3a),
-             partial(sweep, wake_case, (0, 0x123456789abcdef0, 0xffffffffffffffff), (1, 15, 0xff), (0x80, 0x181), (0, 0xffffffff)),
+             partial(sweep, wake_case, (0, 0x123456789abcdef0, 0xffffffffffffffff), (1, 2, 14, 15, 0xff), (0x80, 0x81, 0x180, 0x181), (0, 0xffffffff)),
              calls=(Call(INTERVAL_TO_CYCLES, ("interval",), result_words=2), Call(EXPONENT, ("low", "high")),
                     Call(CLOCK_ENABLE, ("parameter",)))),
 )
@@ -205,13 +221,17 @@ def wake_config_cases():
         (120, 2, 100, 0x40, 0, 119),
         (120, 3, 90, 0x40, 2000000, 120),
         (120, 0xff, 1000, 0x40, 4000000, 0x1ffffffff),
+        (0xffff, 1, 89, 0x48, 32768, 0),
+        (0xfffe, 2, 91, 0x20, 0, 0xffffffff),
     )
     for row, fill in itertools.product(rows, FILLS):
         delay, enabled, lead, clock, rate, ticks = row
         ram = bytearray([fill] * PAGE)
         struct.pack_into("<I", ram, 0x108, lead)
-        args = (RAM + 0x100, delay, 3, 7, enabled, 0x85, 0x10)
-        registers = (Register(0xb801c008, 0xffffffff, writable=True), Register(0xb800c088, clock),
+        channel, flags, source, divisor = (3, 7, 0x85, 0x10) if delay < 0xfffe else (6, 1, 3, 0x7f)
+        args = (RAM + 0x100, delay, channel, flags, enabled, source, divisor)
+        control = 0x89a54321 if delay >= 0xfffe else 0xffffffff
+        registers = (Register(0xb801c008, control, writable=True), Register(0xb800c088, clock),
                      *writes(0xb801c040, 0xb801c044, 0xb801c054))
         yield Fixture(bytes(ram), args, fill, registers, ((CLOCK_RATE, rate), (TO_TICKS, ticks)))
 
@@ -224,6 +244,10 @@ def wake_reset_cases():
         (1, 0x3, (0x80000000,), 3, 1),
         (1, 0x03, (0x1000000,), 3, 0),
         (1, 0x08, (0x1000000, 0x2000000), 3, 1),
+        (1, 0x8000, (0, 0x02000000), 15, 1),
+        (1, 0x4000, (0,), 15, 1),
+        (0xffffffff, 0xffffffff, (0, 0x01000000, 0x0f000000), 0, 0),
+        (0, 0x12345678, (0xfe010203,), 0xc4, 1),
     )
     for row, fill in itertools.product(rows, FILLS):
         threshold, flags, status, shift, context = row

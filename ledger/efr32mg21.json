@@ -457,12 +457,12 @@
       "source_sha256": "02a64eeb848cb9f6ef5e12ee4bdf3f4ee90a4bce4dc001888fc9d04d8cd8a785",
       "source_closure_sha256": "37c2b7f6fed2c7c75a7b42073f79a48a66b90e5116945cb7d480c585b023a043",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "1/1",
       "source_kind": "oracle-author-pilot",
       "contract": "Poll the radio clock until unsigned elapsed time meets the requested delay, including wraparound.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_880ea347ba5a380aeb65b9c33560ef79.json",
-      "notes": "1 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "The single-bit sweep caught every mutation. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_bda0c15173302986042c4866e7e8cb7e": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -632,7 +632,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Extend a captured low count to the adjacent past or future epoch by comparing it to the current count.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d719a3d2ca6e46eb867c00e49830ab76.json",
-      "notes": "16 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "14 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_34bce41ab8660dd545debb2103a67a60": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -700,7 +700,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Convert a timer interval using the selected clock source and its encoded ratio. Invoke the retained assert helper on a zero denominator or divisor.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_7d3a1869e513ae489062baee556a687c.json",
-      "notes": "34 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "31 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_eb6f34a2268d3b32720b4d89954f3a69": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -717,7 +717,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Choose and program a supported wake interval, propagate a busy clock state, and call the retained clock helper.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_eb6f34a2268d3b32720b4d89954f3a69.json",
-      "notes": "31 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "24 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_c56d74b2e97779a8ba6abf73cb41be06": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -734,7 +734,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Configure the wake control and optional lead time from the timer parameters, with the original assertion and MMIO order.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_c56d74b2e97779a8ba6abf73cb41be06.json",
-      "notes": "67 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "54 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_d5b550977201abcbb2803777a2b507a5": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -751,7 +751,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Clear wake state, restore the applicable radio context, and reset the timer wake registers.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d5b550977201abcbb2803777a2b507a5.json",
-      "notes": "62 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "36 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_03a02e949ccb07bdf2c116a95bc1063d": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -780,12 +780,12 @@
       "source_sha256": "bb127360fb1b9a57fc686bfbad79e422cfd498ed9ed82ff167d46de676b0449e",
       "source_closure_sha256": "d29dcffe1ebbd6f52e3be1aea5b673264b58ec3c23cafca78372746bb1b96c61",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "2/2",
       "source_kind": "oracle-author-pilot",
       "contract": "Clear an active timer and service the queue immediately when it was the head.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_1df40cba4c05737196028c0eb242c896.json",
-      "notes": "1 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "The single-bit sweep caught every mutation. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_2af208258cadf4bd85c12ebb02c90137": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -802,7 +802,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Update expired timers, deliver pending callbacks in priority order, and arm the next deadline while handling reentry.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_2af208258cadf4bd85c12ebb02c90137.json",
-      "notes": "168 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "96 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_c9f5f82992a5491cdc5f474e9fb4397f": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -887,7 +887,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Unlink a timer descriptor if present and decrement the queue count.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d1008e2751086b8b90f09902908ed2a4.json",
-      "notes": "23 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "22 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_e2212ef4ea18c99688470892edcd760e": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -921,7 +921,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Convert the low protocol counter and epoch to radio time using the integer and rounded fractional coefficients.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_3d752c35229134eb0acd91db488d7c4c.json",
-      "notes": "12 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "5 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_abc89e51fb0f0b165674472bafe45d14": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -989,7 +989,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Convert radio time to protocol ticks and carry into the next epoch when above the comparator limit.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_91df45e96a2874f76867d6f26ae534a0.json",
-      "notes": "28 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "15 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_5f12b34062831b04c973e29e5af1c3e1": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1023,7 +1023,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Program the clock offset using the signed setting, its special sentinel and the upper saturation threshold.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d0624f6fcee08e0118682e206e15dbd7.json",
-      "notes": "31 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "28 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_30b95b9e98ec0997b2a8f05421916f4a": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1040,7 +1040,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Program the selected comparator, account for counter rollover, and process an already-pending hardware event.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_30b95b9e98ec0997b2a8f05421916f4a.json",
-      "notes": "160 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "113 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sl_rail_config_rx_options": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

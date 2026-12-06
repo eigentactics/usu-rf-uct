@@ -60,9 +60,15 @@ def queue(fill, nodes, *, busy=0):
     return ram, tuple(callbacks)
 
 
-def list_case(length, target, fill):
-    ram, _ = queue(fill, tuple((node, 0, 0, False, 0, 0, 0, 0) for node in (FIRST, SECOND)[:length]))
+def list_case(length, target, fill, *, order=(FIRST, SECOND)):
+    ram, _ = queue(fill, tuple((node, 0, 0, False, 0, 0, 0, 0) for node in order[:length]))
     return Fixture(bytes(ram), (target,), fill)
+
+
+def remove_cases():
+    yield from sweep(list_case, (0, 1, 2), (FIRST, SECOND, THIRD, 0))
+    for fill in FILLS:
+        yield list_case(2, FIRST, fill, order=(SECOND, FIRST))
 
 
 def register_case(row, fill):
@@ -71,12 +77,18 @@ def register_case(row, fill):
     return Fixture(bytes(ram), (target,), fill, call_results=((REGISTERED, status), (ENTER_ATOMIC, 0x89234567)))
 
 
-def deactivate_case(active, first, now, fill):
-    timer = (FIRST, 0, 0, False, 0, 0, active, 0)
-    other = (SECOND, 0, 0, False, 0, 0, 0, 0)
+def deactivate_case(active, first, now, fill, *, address=FIRST):
+    timer = (address, 0, 0, False, 0, 0, active, 0)
+    other = (SECOND if address == FIRST else FIRST, 0, 0, False, 0, 0, 0, 0)
     ram, _ = queue(fill, (timer,) if first else (other, timer))
-    return Fixture(bytes(ram), (FIRST,), fill, call_results=((REGISTERED, 1), (ENTER_ATOMIC, 0x89234567),
+    return Fixture(bytes(ram), (address,), fill, call_results=((REGISTERED, 1), (ENTER_ATOMIC, 0x89234567),
                                                             (QUEUE_CLOCK, now)))
+
+
+def deactivate_cases():
+    yield from sweep(deactivate_case, (0, 1, 0xff), (False, True), (100, 0x9a123456))
+    for fill in FILLS:
+        yield deactivate_case(1, False, 100, fill, address=SECOND)
 
 
 def schedule_cases():
@@ -110,6 +122,9 @@ def service_cases():
     pending = (FIRST, 100, 0, True, RAM + 0x309, 12, 0, 1)
     catch_up = (FIRST, 98, 2, False, CONTEXT, 0, 1, 0)
     late = (FIRST, 94, 2, False, CONTEXT, 0, 1, 0)
+    last_future = (FIRST, 100 + 0xbffffffc, 0, False, CONTEXT, 0, 1, 0)
+    first_past = (SECOND, 100 + 0xbffffffd, 9, True, CONTEXT, 0xff, 1, 0)
+    next_priority = (THIRD, 99, 8, True, CONTEXT, 0, 1, 0)
     rows = (
         # Queue, active dispatcher, hardware wakeup, remove status, arm status.
         ((), 1, 0, 0, 0),
@@ -123,6 +138,7 @@ def service_cases():
         ((pending,), 0, 0, 0, 0),
         ((catch_up,), 0, 0, 0, 0),
         ((late,), 0, 0, 0, 0),
+        ((last_future, first_past, next_priority), 0, 0, 0, 0),
     )
     for (nodes, busy, wakeup, removed, armed), fill in itertools.product(rows, FILLS):
         ram, callbacks = queue(fill, nodes, busy=busy)
@@ -162,6 +178,13 @@ def to_ticks_case(time, coefficients, limit, fill):
     return Fixture(bytes(ram), (time,), fill, (Register(0xb801c038, limit),))
 
 
+def to_ticks_cases():
+    times = (0, 1, 0x3fffffff, 0x40000000, 0x40000001, 0x80000001, 0xc0000001, 0xffffffff)
+    coefficients = ((0, 0), (0x8abc2345, 1), (0, 4), (0xffffffff, 0xffffffff))
+    yield from sweep(to_ticks_case, times, coefficients, (0, 0x3fffffff, 0xffffffff))
+    yield from sweep(to_ticks_case, (1,), ((0x7fffffff, 0), (0x80000000, 0)), (0xffffffff,))
+
+
 def clock_case(mode, rate, fill):
     ram = bytearray([fill] * PAGE)
     struct.pack_into("<I", ram, 0x300, FIRST)
@@ -191,6 +214,10 @@ def program_compare_cases():
         (0, 0, 3, 41, 38, 100, False, 0, 0x100000029, 110, 0x800),
         (0, 0, 3, 41, 38, 100, False, 0, 0x100000029, 110, 0),
         (1, 0, 7, 0x80000000, 38, 35, False, 0, 41, 42, 0x8000),
+        (0, 0, 2, 100, 0x40000063, 35, False, 0, 41, 42, 0),
+        (0, 0, 4, 100, 0x40000064, 35, False, 0, 41, 41, 0),
+        *((1, action, 5, 2, 38, 35, False, 0, 41, 42, 0) for action in (1, 2, 4, 8)),
+        *((0, action, 6, 41, 38, 35, False, 0, 0x100000029, 42, 0) for action in (1, 2, 4, 8)),
     )
     for row, fill in itertools.product(rows, FILLS):
         mode, actions, channel, deadline, now, start, overflow, high, ticks, later, pending = row
@@ -215,7 +242,7 @@ TIMER_DRIVER_ACCESSORS = (
              calls=(*ATOMIC, LOOKUP, Call("memset", ("buffer", "value", "length"), ram_output=(0, 24))),
              globals=QUEUE_GLOBALS[:2]),
     Accessor(DEACTIVATE, "tmrdrv.o", "deactivate-timer-queue-entry.c", ("timer",), (0x16, 0x2c),
-             partial(sweep, deactivate_case, (0, 1, 0xff), (False, True), (100, 0x9a123456)),
+             deactivate_cases,
              calls=(*ATOMIC, LOOKUP, GET_CLOCK, RUN_QUEUE), globals=QUEUE_GLOBALS[:1]),
     Accessor(SERVICE, "tmrdrv.o", "service-timer-queue.c", ("now",),
              (0x1e, 0x3c, 0x46, 0x56, 0x62, 0x68, 0x6e, 0x7a, 0x80, 0x8e, 0x94, 0x9e, 0xa2,
@@ -236,15 +263,14 @@ TIMER_DRIVER_ACCESSORS = (
              instruction_budget=96),
     Accessor(QUEUE_CLOCK, "tmrdrv_config.o", "timer-queue-clock.c", (), (),
              partial(adapter_cases, GET_RADIO_TIME), calls=(Call(GET_RADIO_TIME, ()),)),
-    Accessor(REMOVE, "tmrdrv.o", "timer-queue-remove.c", ("timer",), (0x4, 0xc),
-             partial(sweep, list_case, (0, 1, 2), (FIRST, SECOND, THIRD, 0)),
+    Accessor(REMOVE, "tmrdrv.o", "timer-queue-remove.c", ("timer",), (0x4, 0xc), remove_cases,
              globals=QUEUE_GLOBALS[:2], local=True),
     Accessor(SERVICE_ATOMIC, "tmrdrv.o", "timer-queue-service-atomic.c", (), (),
              partial(sweep, atomic_case, (0, 1, 0x80fedcba, 0xffffffff)),
              calls=(*ATOMIC, GET_CLOCK, RUN_QUEUE), result_words=0),
     Accessor(FROM_TICKS, "rfhal_protimer_shared.o", "protocol-ticks-to-time.c", ("low", "high"), (),
              partial(sweep, from_ticks_case, (0, 1, 0x80000000, 0x1deadbeef, 0x3ffffffff),
-                     ((0, 0), (1, 0x80000000), (0x1234, 0xdeadcafe), (0xffffffff, 0xffffffff))),
+                     ((0, 0), (1, 0x80000000), (0x1234, 0xdeadcafe), (0, 0x7fffffff), (0, 0x80000000), (0xffffffff, 0xffffffff))),
              globals=(Global(TK_FROM_INTEGER, RAM + 0x300), Global(TK_FROM_FRACTION, RAM + 0x304)), private_frame=True),
     Accessor(HAS_WAKEUP, "tmrdrv_config.o", "timer-queue-has-wakeup.c", (), (),
              partial(adapter_cases, HAS_COMPARE), calls=(Call(HAS_COMPARE, ()),)),
@@ -255,15 +281,14 @@ TIMER_DRIVER_ACCESSORS = (
     Accessor(CANCEL_WAKEUP, "tmrdrv_config.o", "timer-queue-cancel-wakeup.c", (), (),
              partial(adapter_cases, CANCEL_COMPARE), calls=(Call(CANCEL_COMPARE, ()),)),
     Accessor(TO_TICKS, "rfhal_protimer_shared.o", "time-to-protocol-ticks.c", ("time",), (0x26,),
-             partial(sweep, to_ticks_case, (0, 1, 0x3fffffff, 0x40000000, 0xc0000001, 0xffffffff),
-                     ((0, 0), (0x8abc2345, 1), (0, 4), (0xffffffff, 0xffffffff)), (0, 0x3fffffff, 0xffffffff)),
+             to_ticks_cases,
              globals=(Global(TK_TO_FRACTION, RAM + 0x300), Global(TK_TO_INTEGER, RAM + 0x304)),
              result_words=2, private_frame=True),
     Accessor("sli_rail_5f12b34062831b04c973e29e5af1c3e1", "rfhal_radio.o", "radio-clock-rate.c", (),
              (0x8, 0xe), partial(sweep, clock_case, (None, 0, 10, 11, 120), (0, 0x81feca89)),
              calls=(Call(CHECK_CLOCK, ()),), globals=(Global("RAIL_ActiveHandle", RAM + 0x300),)),
     Accessor("sli_rail_d0624f6fcee08e0118682e206e15dbd7", "rfhal_radio.o", "set-radio-clock-offset.c", ("offset",),
-             (0x4, 0x8), partial(sweep, offset_case, (-128, -127, -50, -1, 0, 77, 78, 127))),
+             (0x4, 0x8), partial(sweep, offset_case, (-128, -127, -100, -51, -50, -49, -1, 0, 14, 70, 74, 76, 77, 78, 126, 127))),
     Accessor("sli_rail_30b95b9e98ec0997b2a8f05421916f4a", "rfhal_protimer.o", "program-radio-compare.c",
              ("channel", "target", "mode", "actions"),
              (0x12, 0x2c, 0x4c, 0x56, 0x60, 0x6c, 0x74, 0x7e, 0x8a, 0x8e, 0x9a, 0xa4,
