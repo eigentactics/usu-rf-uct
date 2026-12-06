@@ -43,6 +43,20 @@ class BleTxPowerTest(unittest.TestCase):
         self.assertIn('CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N${ble_tx#-}', script)
         self.assertIn('grep -qx "$ble_tx_option=y" "$build_dir/sdkconfig"', script)
 
+    def test_provisioner_needs_the_bench_allowlist(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("C3_")}
+        env["IDF_PATH"] = env.get("IDF_PATH", "/nonexistent")
+        for value in ("", "zz:zz", "02:00:00:00:00"):
+            env["C3_MESH_ALLOW"] = value
+            run = subprocess.run(["bash", str(SCRIPT), "mesh-prov-retail"], env=env, cwd=ROOT,
+                                 capture_output=True, text=True, timeout=120)
+            if "No such file" in run.stderr and "provisioner" in run.stderr:
+                self.skipTest("needs the pinned ESP-IDF provisioner example (tier 2)")
+            self.assertEqual(run.returncode, 2, (value, run.stderr))
+            self.assertIn("C3_MESH_ALLOW", run.stderr)
+        for name in ("cycles.patch", "allowlist.patch"):
+            self.assertTrue((ROOT / "tools/ble-mesh-prov" / name).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
