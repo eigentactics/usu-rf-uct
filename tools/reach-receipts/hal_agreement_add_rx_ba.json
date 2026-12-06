@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "hal_agreement_add_rx_ba",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_ampdu.o",
+  "section": ".text.hal_agreement_add_rx_ba",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "aade061a50e5cc70141d56e82c0ee353b3ea255a9d6b760ff608f43afe2ae73f",
+   "caller": "ic_add_rx_ba",
+   "site": null,
+   "workload": "c3-reach-02/open-reach-20261206T201331",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-02/open-reach-20261206T201331/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
