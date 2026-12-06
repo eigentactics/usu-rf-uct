@@ -376,6 +376,27 @@ class ThumbSurvivors(unittest.TestCase):
         body[6] = instruction(6, "mov", "r4", "r1")
         self.assertNotIn("rule", self.decide(body, original, change))
 
+    def test_cbz_implied_zero_makes_movs_adds_only_differ_in_dead_flags(self):
+        original = instruction(4, "movs", "r0", "#2")
+        change = instruction(4, "adds", "r0", "#2")
+        body = instructions(instruction(0, "cbz", "r0", "4"), instruction(2, "bx", "lr"),
+                            original, instruction(6, "cmp", "r1", "#0"),
+                            instruction(8, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["path_fact"]), ("R-FLAGS", "r0=0"))
+        body[6] = instruction(6, "b", "8", predicate="cs")
+        self.assertEqual(self.decide(body, original, change)["reason"], "a changed flag is live")
+
+    def test_zero_assignment_makes_mov_and_shift_data_equal(self):
+        original = instruction(2, "mov", "r1", "r2")
+        change = instruction(2, "lsls", "r1", "r2", "#24")
+        body = instructions(instruction(0, "movs", "r2", "#0"), original,
+                            instruction(4, "cmp", "r0", "#0"), instruction(6, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["zero_assignment"]), ("R-FLAGS", 0))
+        body[0] = instruction(0, "movs", "r2", "#1")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
     def test_flag_setting_shift_observes_its_carry_bit(self):
         original = instruction(0, "orr", "r2", "r2", "#0", size=4)
         carry_change = instruction(0, "orr", "r2", "r2", "#2", size=4)
