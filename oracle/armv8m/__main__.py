@@ -80,10 +80,13 @@ def main():
     channel.add_argument("output", type=Path)
     power = subparsers.add_parser("stage-tx-power", help="replace the raw power accessor in a private archive copy")
     power.add_argument("output", type=Path)
+    rate = subparsers.add_parser("stage-symbol-rate", help="replace the symbol-rate accessor in a private archive copy")
+    rate.add_argument("output", type=Path)
     descriptor = subparsers.add_parser("stage-channel-config", help="replace the coherent channel config in a private archive copy")
     descriptor.add_argument("output", type=Path)
     for command, component in (("relink-pa", "PA"), ("relink-channel", "channel accessor"),
                                ("relink-tx-power", "raw power accessor"),
+                               ("relink-symbol-rate", "symbol-rate accessor"),
                                ("relink-channel-config", "coherent channel config")):
         relink = subparsers.add_parser(command, help=f"audit the {component} in a private cat-server relink")
         relink.add_argument("output", type=Path)
@@ -104,9 +107,9 @@ def main():
         print(json.dumps(graph(pinned), indent=2))
     elif args.command == "stage-pa":
         stage_pa(pinned, args.output)
-    elif args.command in ("stage-channel", "stage-tx-power"):
-        from .get_channel import GET_CHANNEL, TX_POWER, stage
-        symbol = TX_POWER if args.command == "stage-tx-power" else GET_CHANNEL
+    elif args.command in ("stage-channel", "stage-tx-power", "stage-symbol-rate"):
+        from .get_channel import GET_CHANNEL, SYMBOL_RATE, TX_POWER, stage
+        symbol = {"stage-channel": GET_CHANNEL, "stage-tx-power": TX_POWER, "stage-symbol-rate": SYMBOL_RATE}[args.command]
         print(stage(pinned, args.output, symbol))
     elif args.command == "stage-channel-config":
         from .coherent_descriptor import stage
@@ -117,9 +120,10 @@ def main():
         stage_pa(pinned, staged)
         verify_image(pinned[CONFIG], staged / CONFIG, args.output, args.firmware_dir,
                      args.link_recipe, args.reference)
-    elif args.command in ("relink-channel", "relink-tx-power"):
-        from .get_channel import GET_CHANNEL, TX_POWER, stage, verify_image
-        symbol = TX_POWER if args.command == "relink-tx-power" else GET_CHANNEL
+    elif args.command in ("relink-channel", "relink-tx-power", "relink-symbol-rate"):
+        from .get_channel import GET_CHANNEL, SYMBOL_RATE, TX_POWER, stage, verify_image
+        symbol = {"relink-channel": GET_CHANNEL, "relink-tx-power": TX_POWER,
+                  "relink-symbol-rate": SYMBOL_RATE}[args.command]
         staged = stage(pinned, args.output / "staged", symbol)
         verify_image(pinned[DRIVER], staged, args.output, args.firmware_dir,
                      args.link_recipe, args.reference, symbol)

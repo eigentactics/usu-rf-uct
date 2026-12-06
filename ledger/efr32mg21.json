@@ -55,6 +55,23 @@
       "contract": "Return the cached raw transmit-power level from a valid EFR32xG21 RAIL handle. With the PA unconfigured, return UINT8_MAX without loading the level. The public RAIL_GetTxPower wrapper tail-calls this leaf.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369.json",
       "notes": "Four single-bit mutation survivors await independent review. OpenThread radio configuration reached the replacement on the STYRBAR."
+    },
+    "sli_rail_abc7196ead04976a18289a1791500047": {
+      "archive": "librail_module_efr32xg21_gcc_release.a",
+      "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+      "member": "rail_rf_hal.o",
+      "section": ".text.sli_rail_abc7196ead04976a18289a1791500047",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/get-symbol-rate.c",
+      "source_sha256": "d11e1d085aeb3b377a776010f7c70ba3dcda6607f9385763b7ceaf1a421d7d96",
+      "source_closure_sha256": "3e4f55c504e0894baa2ace1424ee3c36bfb067079f8c9d5ef2133a00d4d337c3",
+      "coverage": "whole",
+      "evidence_strength": "fixture-held",
+      "branch_coverage": "3/3",
+      "source_kind": "oracle-author-pilot",
+      "contract": "Given a valid EFR32xG21 RAIL handle, divide the cached PHY rate numerator by its nonzero divisor for a supported config. Return zero for a zero divisor. For a missing config or a header at most two, call the assert helper with the original arguments and return zero if it returns.",
+      "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_abc7196ead04976a18289a1791500047.json",
+      "notes": "Differential grading records a returning assert stub and the order of caller-visible memory accesses. Three mutation survivors await independent review. OpenThread reached the C symbol-rate callee during a channel-25 energy scan."
     }
   },
   "data_entries": {
