@@ -101,10 +101,10 @@ MAC/coexistence side, not the PHY. Of the two anomalies found:
 - **Explained:** with strong libphy alone, a few stored calibration bytes (202, 370-378) were 1
   below retail's on one board. They are an analog RC-calibration reading taken about 100 µs after
   start; code placement shifts that moment by a few tens of µs, which moves the value by 1 LSB. It
-  is not a defect in the C: the oracle has no notion of time, and all 208 entries `strong` at the time also
-  pass its new stack-fill and arena-seed re-grading (a run recorded in the unpublished
-  investigation evidence, not yet in `ledger/receipts/`; grades made since run those variants
-  themselves). The A/B report now compares those bytes
+  is not a defect in the C: the oracle has no notion of time, and every `strong` entry passes its
+  stack-fill and arena-seed re-grading: all 287 at once on 2026-12-06, on both engines (17,434
+  stack-fill and 17,142 arena-seed runs), published in reduced form in
+  `ledger/esp32s3-fill-variants.json`. Every grade since runs those variants itself. The A/B report now compares those bytes
   as timing readings within ±1 of retail's pooled envelope.
 - **Open, under investigation:** the experimental all-accepted libphy with our MAC and libcoexist
   lost host reachability for 40-60 s in 2 of 4 runs on one board, one of them after a 10 s idle.
