@@ -301,6 +301,8 @@ def collect(entries, root=ROOT, dates=None):
         sys.path.pop(0)
     keys = {(symbol, family): key for key, symbol, family, _ in graded_built_audit.ledger_entries(Path(root) / "ledger/esp32c3.json")}
     for path, family in rom_override.REACHED.items():
+        if not (Path(root) / path).is_file():
+            continue  # the public tree does not carry the private evidence archive
         report = json.loads((Path(root) / path).read_text())
         if path in BEHAVIOURAL:
             image, workload, result = BEHAVIOURAL[path]
@@ -449,6 +451,51 @@ def demote(entry, candidate_class, reason, today=None, evidence=CLASSIFICATION_R
     entry.pop("reach_receipt", None)
 
 
+# Archives whose entries promote() never changes: libnet80211 belongs to the Rust lane's fence.
+PROMOTE_FENCED = {"libnet80211.a"}
+
+
+def promote(ledger, found, fixture, archives, today, label, receipts=RECEIPTS):
+    """candidate -> whole for entries of ARCHIVES that an observation under evidence/FIXTURE reached.
+
+    Only coverage changes from 'candidate' to 'whole', with the receipt (every observation collect()
+    found for the entry, the new fixture's among them) and a dated 'promoted' note; the candidate_*
+    fields that explained the candidacy are dropped and 'demoted' is kept as history. Grades,
+    sources, strength and evidence are never touched. A stale "reach not shown" in notes is
+    date-qualified (check() refuses a whole entry whose notes still say it). Returns promoted keys."""
+    fenced = set(archives) & PROMOTE_FENCED
+    if fenced:
+        raise SystemExit(f"promote: {sorted(fenced)} is outside this lane's fence")
+    prefix = f"evidence/{fixture.strip('/')}/"
+    receipts = Path(receipts)
+    promoted = []
+    for key, entry in ledger["entries"].items():
+        if entry["coverage"] != "candidate" or archive_of(entry)[0] not in archives:
+            continue
+        observations = [o for o in found.get(key, ()) if o["result"] == "pass"]
+        mine = [o for o in observations if o["evidence"].startswith(prefix)]
+        if not mine:
+            continue
+        name = receipt_name(key)
+        receipt = make_receipt(key, entry, observations)
+        if not any(o["evidence"].startswith(prefix) for o in receipt["observations"]):
+            receipt["observations"] = (mine[:1] + receipt["observations"])[:MAX_OBSERVATIONS]
+        (receipts / name).write_text(json.dumps(receipt, indent=1) + "\n")
+        first = mine[0]
+        entry["coverage"] = "whole"
+        entry["reach_receipt"] = f"tools/reach-receipts/{name}"
+        for field in ("candidate_class", "candidate_reason", "candidate_evidence"):
+            entry.pop(field, None)
+        entry["promoted"] = (f"{today} {label}: candidate -> whole: {first['method']} observation in "
+                             f"{first['workload']} ({first['date']}), caller {first['caller']}")
+        notes = entry.get("notes") or ""
+        if STALE_REACH_NOTE.search(notes):
+            entry["notes"] = STALE_REACH_NOTE.sub(f"board reach was not yet shown before {today}", notes) + \
+                f" {today} {label}: reached on a board; see reach_receipt."
+        promoted.append(key)
+    return promoted
+
+
 def privacy_findings(text):
     found = [name for name, pattern in PRIVATE if pattern.search(text)]
     import importlib.util  # public tree: lab host names are checked by digest (tools/privacy_rules.py)
@@ -540,11 +587,30 @@ def check(ledger, root=ROOT, evidence_files=True, *, target="esp32c3"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("classify", "apply", "check", "notes"))
+    parser.add_argument("command", choices=("classify", "apply", "check", "notes", "promote"))
     parser.add_argument("--without-evidence", action="store_true",
                         help="check: the evidence archive is absent; check evidence paths by form only")
+    parser.add_argument("--fixture", help="promote: the evidence/ fixture whose rounds show the reach")
+    parser.add_argument("--archive", action="append", default=[], help="promote: an archive to promote in")
+    parser.add_argument("--date", help="promote: the date for the promoted note (YYYY-MM-DD)")
+    parser.add_argument("--label", help="promote: the lane label for the promoted note")
+    parser.add_argument("--dry-run", action="store_true", help="promote: count, write nothing")
     args = parser.parse_args(argv)
     ledger = json.loads(LEDGER.read_text())
+    if args.command == "promote":
+        if not (args.fixture and args.archive and args.date and DATE.match(args.date) and args.label):
+            parser.error("promote needs --fixture, --archive, --date YYYY-MM-DD and --label")
+        found = collect(ledger["entries"])
+        if args.dry_run:
+            import tempfile
+            with tempfile.TemporaryDirectory() as scratch:
+                keys = promote(ledger, found, args.fixture, set(args.archive), args.date, args.label, scratch)
+        else:
+            keys = promote(ledger, found, args.fixture, set(args.archive), args.date, args.label)
+            LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        by_archive = collections.Counter(archive_of(ledger["entries"][k])[0] for k in keys)
+        print(f"promoted{' (dry run)' if args.dry_run else ''}: {len(keys)}", dict(sorted(by_archive.items())))
+        return 0
     if args.command == "check":
         violations = check(ledger, evidence_files=not args.without_evidence)
         rail = json.loads((ROOT / "ledger/efr32mg21.json").read_text())

@@ -19,9 +19,12 @@ module = runpy.run_path(str(ROOT / "tools/c3_net80211.py"), run_name="test_c3_ne
 class Net80211PlanTest(unittest.TestCase):
     def test_real_plan_partitions_all_bodies(self):
         plan = module["make_plan"]("rust")
+        rust_entries = json.loads(
+            (ROOT / "ledger/esp32c3-rust.json").read_text()
+        )["entries"]
         self.assertEqual(plan["total_bodies"], 1222)
-        self.assertEqual(plan["rust_bodies"], 349)
-        self.assertEqual(plan["bridged_bodies"], 873)
+        self.assertEqual(plan["rust_bodies"], len(rust_entries))
+        self.assertEqual(plan["bridged_bodies"], plan["total_bodies"] - len(rust_entries))
         self.assertEqual(set(plan["rust"]) & set(plan["bridge"]), set())
         self.assertEqual(len(plan["rust"]) + len(plan["bridge"]), 1222)
         self.assertEqual(len(plan["data_sources"]), 29)
@@ -47,7 +50,9 @@ class Net80211PlanTest(unittest.TestCase):
         text = module["render_cmake"](plan)
         name, row = next(iter(plan["rust"].items()))
         self.assertIn(f'"{name}|{row["object_sha256"]}"', text)
-        self.assertIn("set(C3_NET80211_BRIDGED_BODIES 873)", text)
+        self.assertIn(
+            f"set(C3_NET80211_BRIDGED_BODIES {plan['bridged_bodies']})", text
+        )
         self.assertIn('    "wifi_assert"', text)
 
     def test_foreign_rust_body_is_rejected(self):

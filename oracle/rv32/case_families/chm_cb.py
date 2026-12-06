@@ -86,7 +86,13 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         for arg in (0, 1, 0x1234):
             yield case((arg,), osi_writes)
         return
-    if name == "chm_phy_change_channel":
+    if name == "chm_set_snd_chan":
+        channel = arena + 0x2000
+        for number, mode in product((1, 6, 11, 14, 255), (0, 1, 2, 3, 0xffffffff)):
+            yield case((channel,), [*osi_writes, (arena + 0x850, pack("<I", mode)),
+                                    (channel, bytes([number, 0xa5]))])
+        return
+    if name in ("chm_phy_change_channel", "chm_phy_change_channel.constprop.0"):
         for freq, bw in product((2412, 2437, 2472), (0, 1, 2, 3)):
             yield case((freq, bw), osi_writes)
         return
