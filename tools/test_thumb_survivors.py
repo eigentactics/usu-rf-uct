@@ -921,9 +921,10 @@ slot:
         from oracle.armv8m.pilot import thumb_branch
         from oracle.armv8m.spec import Call, PAGE
 
-        # Save LR, call the stub, return its modeled r3 residue through r0.
-        body = bytes.fromhex("00b5") + thumb_branch(CODE + 2, CODE + STUB_OFFSET, link=True)
-        body += bytes.fromhex("184600bd")
+        # Save LR while preserving the public 8-byte stack alignment, call the
+        # stub, and return its modeled r3 residue through r0.
+        body = bytes.fromhex("10b5") + thumb_branch(CODE + 2, CODE + STUB_OFFSET, link=True)
+        body += bytes.fromhex("184610bd")
         call = Call("linked_callee", ())
         observed, _ = execute(body, bytes(PAGE), (), 0x25, calls=(call,),
                               call_registers=(("linked_callee", ((3, 1),)),))
