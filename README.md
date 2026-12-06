@@ -15,6 +15,11 @@ The first targets are Espressif's prebuilt radio libraries for the **ESP32-C3** 
 rebuilt as C at the retail ABI, graded against the retail object code, and recorded in a
 ledger with the strength of its evidence.
 
+A third target has started: Silicon Labs' **RAIL** radio library on the **EFR32MG21**
+(Arm M33), the chip in IKEA's STYRBAR remote, from Simplicity SDK 2025.6.1. It is an early
+slice: a few functions and data tables, graded and relinked the same way (see the Status table
+and `targets/efr32mg21/`).
+
 **Bring your own SDK.** This repository contains no vendor binaries. Anything that must
 come from the vendor (retail data objects, case pools, catalogs) is regenerated from your
 own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinned SHA-256s first.
@@ -212,7 +217,7 @@ short-range setups for experiments.
 
 ## Licences
 
-Two licences, by area. Every file states its licence: source files and documents in an SPDX
+Three licences, by area. Every file states its licence: source files and documents in an SPDX
 header, and files that cannot carry one (JSON, the licence texts, pinned hash lists, generated
 lists, a placeholder certificate) in `REUSE.toml`. `tools/spdx_check.py` checks this in tier 1,
 and the tree passes `reuse lint` (REUSE 3.3); the licence texts are also in `LICENSES/`.
@@ -224,5 +229,8 @@ and the tree passes `reuse lint` (REUSE 3.3); the licence texts are also in `LIC
   firmware apps, and everything derived from ESP-IDF. Files that transcribe retail code or
   data also carry Espressif's copyright line; they are listed in
   `NOTICE.d/espressif-derived.txt`.
+- **Zlib** (`LICENSE-ZLIB`): the C reconstructed from Silicon Labs' RAIL library and MGM210L
+  module data, under `targets/efr32mg21/src/`. RAIL is Zlib-licensed by Silicon Laboratories
+  Inc.; each of these files carries Silicon Labs' copyright line and is marked as reconstructed.
 
 See `NOTICE` for the details and the reasoning.

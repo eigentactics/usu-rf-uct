@@ -26,7 +26,7 @@ machine-readably in REUSE.toml.
      linker fragments, partition tables) and other C sources outside targets/, many of which
      began from ESP-IDF examples or mix origins.
 
-3. Zlib (LICENSES/Zlib.txt; SPDX: Zlib)
+3. Zlib (LICENSE-ZLIB, also LICENSES/Zlib.txt; SPDX: Zlib)
    - RAIL-derived C under targets/efr32mg21/src/, including the reconstructed
      MGM210L PA tables. The original RAIL library and module configuration
      values are attributed to Silicon Laboratories Inc. The original vendor
@@ -52,6 +52,18 @@ This repository does not redistribute those libraries. It contains derivative wo
 Retail data objects, case pools and catalogs that would copy Espressif bytes are not
 included: targets/esp32c3/gen/regen-data.py and oracle/regenerate-cases.py produce them
 from the user's own ESP-IDF checkout.
+
+Silicon Labs notices
+--------------------
+Silicon Labs' RAIL library and the MGM210L module configuration in Simplicity SDK 2025.6.1
+(platform/radio/rail_lib) are Copyright (C) Silicon Laboratories Inc. www.silabs.com and are
+licensed under the Zlib license (SPDX-License-Identifier: Zlib in rail_lib's sources and headers).
+
+This repository does not redistribute those libraries; sdk/ pins them by commit and SHA-256 and
+the user fetches them. The files under targets/efr32mg21/src/ are altered, reconstructed
+versions derived from them: each carries "SPDX-FileCopyrightText: Silicon Laboratories Inc.",
+states that it is a reconstruction, and is distributed under the Zlib license (LICENSE-ZLIB),
+whose notice they keep. They are not the original software.
 
 Third-party runtime dependency (not included)
 ---------------------------------------------
