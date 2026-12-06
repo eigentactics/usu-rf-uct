@@ -46,6 +46,7 @@ class Call:
     indirect: bool = False
     stack_output: tuple[int, int] | None = None
     ram_output: tuple[int, int] | None = None
+    stack_input: tuple[int, int] | None = None
     preserves: tuple[int, ...] = ()
     local: bool = False
     result_words: int = 1

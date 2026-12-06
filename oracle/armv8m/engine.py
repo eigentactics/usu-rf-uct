@@ -209,6 +209,12 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                     raise ValueError("callee arguments lie outside the private stack")
                 values.extend(int.from_bytes(core.mem_read(sp + index * 4, 4), "little")
                               for index in range(stack_words))
+            if call.stack_input is not None:
+                index, size = call.stack_input
+                pointer = values[index]
+                if not sp + stack_words * 4 <= pointer <= stack - size:
+                    raise ValueError("callee input lies outside the private stack frame")
+                values[index] = bytes(core.mem_read(pointer, size))
             output_buffer = call.stack_output or call.ram_output
             if output_buffer is not None:
                 index, size = output_buffer
