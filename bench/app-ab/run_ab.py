@@ -402,6 +402,10 @@ def idle_probes(host, args, events):
     probes = []
     for cycle in range(args.idle_cycles):
         time.sleep(args.idle_cycle_s)
+        if getattr(args, "idle_arp_flush", False):
+            # forget the board's address, so this probe needs an ARP request: a broadcast, which the AP holds for the
+            # DTIM beacon while the board is in power save (the board must wake for DTIM and receive it)
+            subprocess.run(["sudo", "-n", "ip", "neigh", "del", host, "dev", args.interface], capture_output=True)
         wall, start, attempts, ok, errors = time.time(), time.monotonic(), 0, False, []
         while time.monotonic() - start < args.idle_probe_max_s:
             attempts += 1
@@ -1271,6 +1275,9 @@ def main():
     parser.add_argument("--idle-cycles", type=int, default=0,
                         help="after the load: idle/wake probe cycles (time to reach the board after idling)")
     parser.add_argument("--idle-cycle-s", type=float, default=20)
+    parser.add_argument("--idle-arp-flush", action="store_true",
+                        help="before each idle probe, delete the host's neighbour entry for the board, so the probe "
+                             "needs a broadcast ARP request (held by the AP for DTIM while the board dozes)")
     parser.add_argument("--idle-probe-max-s", type=float, default=90)
     parser.add_argument("--sniffer", metavar="IFACE",
                         help="a monitor interface on the rig channel: tcpdump every frame to or from the BSSID "
