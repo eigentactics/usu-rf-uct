@@ -7,7 +7,8 @@ Each ledger entry has exactly one reduced receipt (schema usu-grade-receipt/1; s
 body identity, source hashes, oracle and engine identities, fixture digest, case count,
 mutation-sweep counts, outcome, evidence strength and date; nothing else. This checks that
 
-  * every C3 and S3 ledger entry has a receipt with its key and body identity, and no receipt is orphaned;
+  * every C3, C3 Rust, S3 and EFR32 ledger entry has a receipt with its key and body identity,
+    and no receipt is orphaned;
   * S3: the receipt's source_sha256 is the ledger's and the published file's bytes, and its
     closure hash is the ledger's and the published closure's (oracle/xtensa/oracle/bundle.py);
   * C3: the receipt's published_sha256 is the published source's bytes; a receipt without a raw
@@ -27,15 +28,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RECEIPTS = ROOT / "ledger" / "receipts"
 SCHEMA = "usu-grade-receipt/1"
-TARGETS = ("esp32c3", "esp32s3", "efr32mg21")
+TARGETS = ("esp32c3", "esp32c3-rust", "esp32s3", "efr32mg21")
 BODY = {"archive", "archive_sha256", "member", "section", "offset"}
 TOP = {"schema", "target", "ledger_key", "body", "source", "oracle", "engines", "fixture", "mutation_sweep", "outcome",
-       "evidence_strength", "branch_coverage", "coverage", "date", "historical", "receipt_unavailable"}
+       "evidence_strength", "branch_coverage", "coverage", "date", "historical", "receipt_unavailable", "language", "build"}
 SOURCE = {"path", "kind", "sha256", "closure_sha256", "published_sha256"}
 ORACLE = {"recorded_in_commit", "oracle_files_sha256", "family"}
 ENGINES = {"used", "dual_engine", "identities"}
 FIXTURE = {"digest", "case_set_sha256", "validated", "cases", "held", "unclassified_survivors"}
 SWEEP = {"tried", "caught", "by_kind", "survivors", "unreviewed_survivors", "survivor_classes", "survivor_approval"}
+BUILD = {"target", "rustc_vV", "manifest_sha256", "object_sha256", "object_bytes",
+         "cargo_toml_sha256", "cargo_lock_sha256", "rust_toolchain_sha256"}
 GRADE_FIELDS = {"oracle", "engines", "fixture", "mutation_sweep", "outcome", "date"}
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -52,7 +55,7 @@ def shape(name, receipt):
     """Problems with the receipt's fields (only the allowed ones, of the allowed kinds)."""
     out = []
     for field, allowed in ((None, TOP), ("body", BODY), ("source", SOURCE), ("oracle", ORACLE), ("engines", ENGINES),
-                           ("fixture", FIXTURE), ("mutation_sweep", SWEEP)):
+                           ("fixture", FIXTURE), ("mutation_sweep", SWEEP), ("build", BUILD)):
         obj = receipt if field is None else receipt.get(field)
         if obj is None:
             continue
@@ -118,6 +121,33 @@ def check(closure=True):
                     problems.append(f"{name}: source_closure_sha256 does not bind the published closure")
                 if r.get("historical") or not r.get("outcome"):
                     problems.append(f"{name}: a {target} receipt must come from its raw receipt")
+                if target == "esp32c3-rust":
+                    build = r.get("build") or {}
+                    expected = {
+                        "target": row.get("rust_target"),
+                        "rustc_vV": row.get("rustc_vV"),
+                        "object_sha256": row.get("object_sha256"),
+                        "object_bytes": row.get("object_bytes"),
+                        "cargo_toml_sha256": row.get("cargo_toml_sha256"),
+                        "cargo_lock_sha256": row.get("cargo_lock_sha256"),
+                        "rust_toolchain_sha256": row.get("rust_toolchain_sha256"),
+                    }
+                    for field, value in expected.items():
+                        if build.get(field) != value:
+                            problems.append(f"{name}: build {field} differs from the ledger")
+                    for field, rel in (("cargo_toml_sha256", "targets/esp32c3/rust/Cargo.toml"),
+                                       ("cargo_lock_sha256", "targets/esp32c3/rust/Cargo.lock"),
+                                       ("rust_toolchain_sha256", "targets/esp32c3/rust/rust-toolchain.toml")):
+                        if build.get(field) != sha(ROOT / rel):
+                            problems.append(f"{name}: build {field} does not bind {rel}")
+                    for field in ("manifest_sha256", "object_sha256", "cargo_toml_sha256",
+                                  "cargo_lock_sha256", "rust_toolchain_sha256"):
+                        if not HEX64.match(build.get(field) or ""):
+                            problems.append(f"{name}: build {field} missing")
+                    if r.get("language") != "rust" or row.get("language") != "rust":
+                        problems.append(f"{name}: language is not rust")
+                    if r.get("coverage") != "candidate" or r.get("outcome") != "accepted":
+                        problems.append(f"{name}: Rust port must remain candidate until hardware reach")
             else:
                 if src.get("published_sha256") != sha(published):
                     problems.append(f"{name}: published_sha256 does not match {src['path']}")
@@ -146,7 +176,8 @@ def main(argv=None):
         rs = [json.loads(p.read_text()) for p in (RECEIPTS / target).glob("*.json")]
         counts[target] = (len(rs), sum(bool(r.get("historical")) for r in rs))
     print(f"grade receipts: C3 {counts['esp32c3'][0]} ({counts['esp32c3'][0] - counts['esp32c3'][1]} from a raw receipt, "
-          f"{counts['esp32c3'][1]} historical), S3 {counts['esp32s3'][0]}, EFR32MG21 {counts['efr32mg21'][0]}; {len(problems)} problem(s)")
+          f"{counts['esp32c3'][1]} historical), C3 Rust {counts['esp32c3-rust'][0]}, "
+          f"S3 {counts['esp32s3'][0]}, EFR32MG21 {counts['efr32mg21'][0]}; {len(problems)} problem(s)")
     return 1 if problems else 0
 
 

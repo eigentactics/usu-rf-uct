@@ -18,6 +18,7 @@ import sys
 import tempfile
 
 import chm_callbacks
+import candidate_input
 import image_addrs
 import member_callbacks
 import scan_lock
@@ -1402,7 +1403,7 @@ class Machine(shared.Machine):
         return None if self.void else value, arena, calls
 
 
-def build(directory, name, candidate):
+def build(directory, name, candidate, candidate_object=None):
     member = TARGETS[name][0]
     _, arch_rel, _ = archive_for(member, TARGETS[name][3])
     arch_path = shared.sdk_archive().parents[4] / arch_rel
@@ -5046,12 +5047,16 @@ def build(directory, name, candidate):
     ld = [tool("ld"), "-melf32lriscv", "--no-relax", "--gc-sections", "--require-defined", name,
           "-e", name, "-T", "layout.ld"]
     subprocess.run([*ld, "retail.o", *support, "-o", "retail.elf"], cwd=directory, check=True)
-    if candidate is None:
+    if candidate is None and candidate_object is None:
         return 0, ""
-    cc = [tool("gcc"), "-march=rv32imc", "-mabi=ilp32", "-Os", "-msmall-data-limit=0",
-          "-ffreestanding", "-fno-common", "-ffunction-sections", "-fdata-sections",
-          *(["-g"] if os.environ.get("C3_STRICT_LOGS") == "1" else []),  # -g never changes code
-          "-c", candidate.resolve(), "-o", "candidate.o"]
+    cc = None
+    if candidate_object is not None:
+        candidate_input.install_relocatable(candidate_object, directory / "candidate.o")
+    else:
+        # Keep this command identical to the historical C-only verifier. The tier-1
+        # candidate_input test pins every argument and its order.
+        cc = candidate_input.c_compile_command(
+            tool, candidate, strict_logs=os.environ.get("C3_STRICT_LOGS") == "1")
     dependencies = []
     if (family == "country" and name != COUNTRY) or name in ("ieee80211_regdomain_get_country_info", "ieee80211_update_phy_country", "wep_encap", "tkip_encap", "ccmp_encap", "gcmp_encap", "sms4_encap"):
         if name in ("gcmp_encap", "sms4_encap"):
@@ -5082,14 +5087,17 @@ def build(directory, name, candidate):
     cand_support = [*support, *candidate_only]
     if "libc.o" not in cand_support:
         cand_support.append("libc.o")
-    for command, code in ((cc, 20), ([*ld, "candidate.o", *dependencies, *cand_support, "-o", "candidate.elf"], 21)):
+    commands = [] if cc is None else [(cc, 20)]
+    commands.append(([*ld, "candidate.o", *dependencies, *cand_support, "-o", "candidate.elf"], 21))
+    for command, code in commands:
         result = subprocess.run(command, cwd=directory, capture_output=True, text=True)
         if result.returncode:
             return code, result.stderr.strip()
     # spmem's extents come from a -g build of the same source (spmem_twin), made only for a body
     # that passes a stack pointer.
-    SPMEM_TWIN[str(directory)] = ([*(arg for arg in cc[:-2] if arg != "-g"), "-g", "-o", "candidate-g.o"],
-                                  [*ld, "candidate-g.o", *dependencies, *cand_support, "-o", "candidate-g.elf"])
+    SPMEM_TWIN[str(directory)] = None if cc is None else (
+        [*(arg for arg in cc[:-2] if arg != "-g"), "-g", "-o", "candidate-g.o"],
+        [*ld, "candidate-g.o", *dependencies, *cand_support, "-o", "candidate-g.elf"])
     return 0, ""
 
 
@@ -5100,7 +5108,10 @@ def spmem_twin(directory, name, machines):
     """Build the candidate's -g twin, check that its code equals the graded build's byte for
     byte, and give its DWARF extents to MACHINES' spmem trackers. None, or why it failed: the
     body then fails closed as an infrastructure failure."""
-    for command in SPMEM_TWIN[str(directory)]:
+    commands = SPMEM_TWIN[str(directory)]
+    if commands is None:
+        return "spmem -g build: unavailable for a prebuilt object candidate"
+    for command in commands:
         result = subprocess.run(command, cwd=directory, capture_output=True, text=True)
         if result.returncode:
             return "spmem -g build: " + result.stderr.strip()
@@ -5631,8 +5642,8 @@ def gret_case(directory, retail, replacement, machines, args, memory, index, rec
     return 0
 
 
-def evaluate(directory, name, candidate, receipt):
-    code, error = build(directory, name, candidate)
+def evaluate(directory, name, candidate, receipt, candidate_object=None):
+    code, error = build(directory, name, candidate, candidate_object)
     if code:
         receipt["diagnostic"] = error
         return code
@@ -5640,17 +5651,18 @@ def evaluate(directory, name, candidate, receipt):
     retail_elf = directory / "retail.elf"
     retail = Machine(retail_elf, name, track=True)
     mutant = Machine(retail_elf, name, mutate=True)
-    replacement = Machine(directory / "candidate.elf", name) if candidate else None
+    has_candidate = candidate is not None or candidate_object is not None
+    replacement = Machine(directory / "candidate.elf", name) if has_candidate else None
     # Opt-in second pass with real mask-ROM callees (rom_real.py); it only adds comparisons.
     rom_spec = rom_real.spec(name, TARGETS[name][3])
     retail_rom = replacement_rom = None
     if rom_spec is not None:
         retail_rom = Machine(retail_elf, name, track=True, rom_real=rom_spec)
-        if candidate:
+        if has_candidate:
             replacement_rom = Machine(directory / "candidate.elf", name, rom_real=rom_spec)
         receipt["rom_real"] = {"callees": list(rom_spec.callees), "binds": rom_spec.binds, "cases": 0}
     retail_alt = replacement_alt = None
-    if candidate:
+    if has_candidate:
         exempt = altfill_exempt(name)
         if exempt is None:
             retail_alt = Machine(retail_elf, name, altfill=True)
@@ -5659,7 +5671,7 @@ def evaluate(directory, name, candidate, receipt):
         else:
             receipt["altfill"] = {"exempt": exempt}
     retail_hi = replacement_hi = None
-    if candidate and (retail.hiword is not None or (replacement is not None and replacement.hiword is not None)):
+    if has_candidate and (retail.hiword is not None or (replacement is not None and replacement.hiword is not None)):
         exempt = hiword_exempt(name)
         if exempt is None:
             retail_hi = True  # built by hiword_machines() on the first case that calls a pair stub
@@ -5671,9 +5683,9 @@ def evaluate(directory, name, candidate, receipt):
             receipt["hiword"] = {"exempt": exempt}
     hiword_pair = []
     retail_g = None
-    if candidate and retail.gret is not None and not gret_enabled():
+    if has_candidate and retail.gret is not None and not gret_enabled():
         receipt["gret"] = {"off": "gret runs under C3_STRICT_LOGS=1 only (cost; section-g.md)"}
-    elif candidate and retail.gret is not None:
+    elif has_candidate and retail.gret is not None:
         exempt = gret_exempt(name)
         if exempt is None:
             retail_g = True  # built by gret_machines() on the first case that reaches a fallback
@@ -5702,7 +5714,7 @@ def evaluate(directory, name, candidate, receipt):
     twin = {"state": None}
 
     def spmem_ready(retail_side):
-        if twin["state"] is not None or not candidate or not spmem_needs_twin(retail_side):
+        if twin["state"] is not None or not has_candidate or not spmem_needs_twin(retail_side):
             return None
         error = spmem_twin(directory, name, (replacement, replacement_rom, replacement_alt, *hiword_pair[1:],
                                              *gret_pair[1:]))
@@ -7062,10 +7074,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=TARGETS)
     parser.add_argument("candidate", type=Path, nargs="?")
+    parser.add_argument("--candidate-object", type=Path,
+                        help="prebuilt 32-bit little-endian RISC-V ET_REL object")
+    parser.add_argument("--candidate-manifest", type=Path,
+                        help="hash-binding manifest for a Rust object candidate")
     parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
+    if args.candidate is not None and args.candidate_object is not None:
+        parser.error("candidate source and --candidate-object are mutually exclusive")
+    if (args.candidate_object is None) != (args.candidate_manifest is None):
+        parser.error("--candidate-object and --candidate-manifest must be supplied together")
     repo = HERE.parent.parent
-    tools = [HERE / path for path in ("verify.py", "targets.py", "catalog.py", "scan_storage.py", "scan_lock.py", "domain_label.py", "member_callbacks.py", "chm_callbacks.py", "wave5_callbacks.py", "wave6_callbacks.py", "support.S")]
+    tools = [HERE / path for path in ("verify.py", "candidate_input.py", "targets.py", "catalog.py", "scan_storage.py", "scan_lock.py", "domain_label.py", "member_callbacks.py", "chm_callbacks.py", "wave5_callbacks.py", "wave6_callbacks.py", "support.S")]
     tools.append(REMOVE)
     tools.append(HERE / "altfill.py")
     tools.append(HERE / "hiword.py")
@@ -7104,13 +7124,21 @@ def main():
             receipt["oracle_files"][str(path.relative_to(repo))] = hashlib.sha256(path.read_bytes()).hexdigest()
     if args.candidate:
         receipt["source_sha256"] = hashlib.sha256(args.candidate.read_bytes()).hexdigest()
-    with tempfile.TemporaryDirectory() as work:
-        try:
-            code = evaluate(Path(work), args.name, args.candidate, receipt)
-        except (ValueError, OSError, subprocess.SubprocessError, shared.uc.UcError) as exc:
-            receipt["diagnostic"] = str(exc)
-            code = 1
-    receipt["outcome"] = "preflight_pass" if code == 0 and args.candidate is None else OUTCOMES[code]
+    try:
+        if args.candidate_object:
+            receipt["candidate_build"] = candidate_input.validate_rust_manifest(
+                args.candidate_manifest, args.candidate_object, repo, args.name)
+            receipt["candidate_build_manifest_sha256"] = hashlib.sha256(
+                args.candidate_manifest.read_bytes()).hexdigest()
+            receipt["candidate_object_sha256"] = hashlib.sha256(
+                args.candidate_object.read_bytes()).hexdigest()
+        with tempfile.TemporaryDirectory() as work:
+            code = evaluate(Path(work), args.name, args.candidate, receipt, args.candidate_object)
+    except (ValueError, OSError, json.JSONDecodeError, subprocess.SubprocessError, shared.uc.UcError) as exc:
+        receipt["diagnostic"] = str(exc)
+        code = 1
+    no_candidate = args.candidate is None and args.candidate_object is None
+    receipt["outcome"] = "preflight_pass" if code == 0 and no_candidate else OUTCOMES[code]
     content = json.dumps(receipt, indent=2, default=_receipt_json) + "\n"
     if args.receipt:
         args.receipt.write_text(content)
