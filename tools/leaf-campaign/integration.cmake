@@ -6,9 +6,69 @@ set(rate_dir "${CMAKE_CURRENT_LIST_DIR}")
 # bench/app-ab/build.sh points it at targets/esp32c3/baseline/main because its own main is the app.
 set(C3_SUPPORT_DIR "${PROJECT_DIR}/main" CACHE PATH "Directory of the reconstruction's support sources")
 set(C3_RATE_SOURCE_DIR "${C3_SUPPORT_DIR}/rate_helpers" CACHE PATH "Directory of candidate function.c files")
-set(C3_RUST_HELPERS "" CACHE STRING "Selected C3_RATE_HELPERS to build from the Rust pilot")
+set(C3_RUST_HELPERS "" CACHE STRING "Selected registry or dependency helpers to build from the Rust pilot")
 set(C3_RUST_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/esp32c3/rust" CACHE PATH
     "Directory of the ESP32-C3 Rust pilot crate")
+set(C3_RUST_FUNCTIONS
+    cipher_map_net80211_to_public_cipher
+    cipher_type_map_public_to_internal
+    ieee80211_get_cipher_mic_len
+    chm_get_band_from_chan
+    wifi_ant_to_ant_type
+    ftm_burst_dur_to_usec
+    ieee80211_parse_action
+    rsn_cipher
+    is_non_esp_oui
+    is_esp_manufacturer_oui)
+
+function(c3_rust_object symbol output)
+    set(rust_object_dir "${CMAKE_CURRENT_BINARY_DIR}/rust-objects")
+    set(rust_object "${rust_object_dir}/${symbol}.o")
+    set(rust_manifest "${rust_object_dir}/${symbol}.json")
+    set(rust_trace_arg "")
+    if(C3_RATE_PROBE)
+        set(rust_trace_arg --trace)
+    endif()
+    add_custom_command(
+        OUTPUT "${rust_object}" "${rust_manifest}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${rust_object_dir}"
+        COMMAND "${C3_RUST_DIR}/build-object.py" "${symbol}"
+                --output "${rust_object}" --manifest "${rust_manifest}" ${rust_trace_arg}
+        DEPENDS
+            "${C3_RUST_DIR}/build-object.py"
+            "${C3_RUST_DIR}/src/lib.rs"
+            "${C3_RUST_DIR}/Cargo.toml"
+            "${C3_RUST_DIR}/Cargo.lock"
+            "${C3_RUST_DIR}/rust-toolchain.toml"
+        VERBATIM)
+    add_custom_target(c3_rust_${symbol} DEPENDS "${rust_object}" "${rust_manifest}")
+    add_dependencies(${main_lib} c3_rust_${symbol})
+    set_source_files_properties("${rust_object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+    set(${output} "${rust_object}" PARENT_SCOPE)
+endfunction()
+
+# Select Rust by the source's basename. This is also used for helpers compiled beside a selected
+# registry body: those helpers have no C3_RATE_HELPERS entry of their own, but their section is
+# removed from the registry body's retail member and ownership is audited in the final ELF.
+function(c3_select_helper_source input output)
+    get_filename_component(symbol "${input}" NAME_WE)
+    if(symbol IN_LIST C3_RUST_HELPERS)
+        c3_rust_object("${symbol}" selected)
+        set_property(GLOBAL APPEND PROPERTY C3_RUST_ACTIVE_HELPERS "${symbol}")
+    else()
+        set(selected "${input}")
+    endif()
+    set(${output} "${selected}" PARENT_SCOPE)
+endfunction()
+
+function(c3_add_helper_sources)
+    set(selected_sources "")
+    foreach(input IN LISTS ARGN)
+        c3_select_helper_source("${input}" selected)
+        list(APPEND selected_sources "${selected}")
+    endforeach()
+    target_sources(${main_lib} PRIVATE ${selected_sources})
+endfunction()
 if(CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY)
     set(C3_BTDM_SRC_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/esp32c3/baseline/main/btdm_flash_helpers")
 else()
@@ -82,43 +142,24 @@ endif()
 set(trace_symbols "")
 set(watch_symbols "")
 foreach(symbol IN LISTS C3_RUST_HELPERS)
-    if(NOT symbol IN_LIST C3_RATE_HELPERS)
-        message(FATAL_ERROR "C3_RUST_HELPERS entry ${symbol} is not selected by C3_RATE_HELPERS")
+    if(NOT symbol IN_LIST C3_RUST_FUNCTIONS)
+        message(FATAL_ERROR "C3_RUST_HELPERS entry ${symbol} is not an ESP32-C3 Rust pilot function")
     endif()
 endforeach()
+if("ftm_burst_dur_to_usec" IN_LIST C3_RUST_HELPERS AND NOT CONFIG_ESP_WIFI_FTM_ENABLE)
+    message(FATAL_ERROR
+        "Rust ftm_burst_dur_to_usec requires CONFIG_ESP_WIFI_FTM_ENABLE (C3_FTM=ON in the workload check)")
+endif()
 foreach(symbol IN LISTS C3_RATE_HELPERS)
     if(NOT symbol MATCHES "^[a-zA-Z_][a-zA-Z0-9_]*$")
         message(FATAL_ERROR "Invalid rate helper name ${symbol}")
     endif()
-    if(symbol IN_LIST C3_RUST_HELPERS)
-        set(rust_object_dir "${CMAKE_CURRENT_BINARY_DIR}/rust-objects")
-        set(rust_object "${rust_object_dir}/${symbol}.o")
-        set(rust_manifest "${rust_object_dir}/${symbol}.json")
-        set(rust_trace_arg "")
-        if(C3_RATE_PROBE)
-            set(rust_trace_arg --trace)
-        endif()
-        add_custom_command(
-            OUTPUT "${rust_object}" "${rust_manifest}"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${rust_object_dir}"
-            COMMAND "${C3_RUST_DIR}/build-object.py" "${symbol}"
-                    --output "${rust_object}" --manifest "${rust_manifest}" ${rust_trace_arg}
-            DEPENDS
-                "${C3_RUST_DIR}/build-object.py"
-                "${C3_RUST_DIR}/src/lib.rs"
-                "${C3_RUST_DIR}/Cargo.toml"
-                "${C3_RUST_DIR}/Cargo.lock"
-                "${C3_RUST_DIR}/rust-toolchain.toml"
-            VERBATIM)
-        add_custom_target(c3_rust_${symbol} DEPENDS "${rust_object}" "${rust_manifest}")
-        add_dependencies(${main_lib} c3_rust_${symbol})
-        set_source_files_properties("${rust_object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
-        set(source "${rust_object}")
-    elseif(symbol STREQUAL "scan_check_hidden" OR symbol STREQUAL "check_bss_queue")
+    if(symbol STREQUAL "scan_check_hidden" OR symbol STREQUAL "check_bss_queue")
         set(source "${C3_SUPPORT_DIR}/${symbol}.c")
     else()
         set(source "${C3_RATE_SOURCE_DIR}/${symbol}.c")
     endif()
+    c3_select_helper_source("${source}" source)
     target_sources(${main_lib} PRIVATE "${source}")
     if(C3_RATE_PROBE AND NOT symbol IN_LIST C3_RUST_HELPERS)
         set_property(SOURCE "${source}" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY COMPILE_OPTIONS -finstrument-functions)
@@ -305,7 +346,7 @@ if("offchan_roc_req" IN_LIST C3_RATE_HELPERS)
         "${C3_RATE_SOURCE_DIR}/offchan_action_tx_req.c")
 endif()
 if("ieee80211_parse_beacon" IN_LIST C3_RATE_HELPERS)
-    target_sources(${main_lib} PRIVATE
+    c3_add_helper_sources(
         "${C3_RATE_SOURCE_DIR}/is_rsne_override_oui.c"
         "${C3_RATE_SOURCE_DIR}/wpa_cipher.c"
         "${C3_RATE_SOURCE_DIR}/rsn_cipher.c"
@@ -332,7 +373,7 @@ if("wifi_nvs_init" IN_LIST C3_RATE_HELPERS)
         "${C3_RATE_SOURCE_DIR}/wifi_nvs_restore.c")
 endif()
 if("wifi_ap_reg_rxcb" IN_LIST C3_RATE_HELPERS)
-    target_sources(${main_lib} PRIVATE
+    c3_add_helper_sources(
         "${C3_RATE_SOURCE_DIR}/ieee80211_hostap_data.c"
         "${C3_RATE_SOURCE_DIR}/is_non_esp_oui.c"
         "${C3_RATE_SOURCE_DIR}/is_esp_manufacturer_oui.c"
@@ -361,7 +402,7 @@ if("wifi_ap_reg_rxcb" IN_LIST C3_RATE_HELPERS)
         "${C3_RATE_SOURCE_DIR}/hostap_input.c")
 endif()
 if("scan_start" IN_LIST C3_RATE_HELPERS)
-    target_sources(${main_lib} PRIVATE
+    c3_add_helper_sources(
         "${C3_RATE_SOURCE_DIR}/ieee80211_scan_data.c"
         "${C3_RATE_SOURCE_DIR}/scan_enter_oper_channel.c"
         "${C3_RATE_SOURCE_DIR}/scan_inter_channel_timeout.c"
@@ -2687,6 +2728,21 @@ if("chm_init" IN_LIST C3_RATE_HELPERS)
         "${C3_RATE_SOURCE_DIR}/set_delay_restart_flag.c"
         "${C3_RATE_SOURCE_DIR}/smartconfig_get_status.c")
 endif()
+
+get_property(c3_rust_active GLOBAL PROPERTY C3_RUST_ACTIVE_HELPERS)
+if(c3_rust_active)
+    list(REMOVE_DUPLICATES c3_rust_active)
+endif()
+foreach(symbol IN LISTS C3_RUST_HELPERS)
+    if(NOT symbol IN_LIST c3_rust_active)
+        message(FATAL_ERROR
+            "C3_RUST_HELPERS entry ${symbol} is not active in the selected C3_RATE_HELPERS")
+    endif()
+    if(C3_RATE_PROBE AND NOT symbol IN_LIST C3_RATE_HELPERS)
+        string(APPEND trace_symbols "TRACE_SYMBOL(${symbol})\n")
+    endif()
+endforeach()
+
 if(C3_RATE_PROBE AND "scan_parse_beacon" IN_LIST C3_RATE_HELPERS AND "scan_start" IN_LIST C3_RATE_HELPERS)
     # The six scan bodies retail scan_parse_beacon called as file-local clones are compiled
     # in the scan_start block as plain C helpers. Trace them like registry bodies so the board audit sees who

@@ -37,12 +37,20 @@ The raw receipt binds `src/lib.rs`, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.
 under ignored `local/`; reduced privacy-safe receipts are in `ledger/receipts/esp32c3-rust/`.
 
 For cumulative firmware builds, pass the port names as `C3_RUST_HELPERS` beside the existing
-`C3_RATE_HELPERS` selection. CMake builds the selected Rust objects into its build directory. When
-`C3_RATE_PROBE=ON`, those firmware-only objects call the existing entry probe and report their
-real callers; oracle objects never enable that instrumentation.
+`C3_RATE_HELPERS` selection. A Rust port may be a registry body or a helper pulled in beside one;
+CMake selects the Rust object by source basename and fails configuration if the surrounding
+`C3_RATE_HELPERS` selection does not activate it. When `C3_RATE_PROBE=ON`, those firmware-only
+objects call the existing entry probe and report their real callers; oracle objects never enable
+that instrumentation. The leaf audit includes Rust-only dependency helpers in the same ownership,
+retail-section-removal and caller checks as registry bodies.
 
-The cumulative integration currently selects `chm_get_band_from_chan`,
-`ieee80211_get_cipher_mic_len` and `ieee80211_parse_action`. A passing paired board run reached the
-first from `ieee80211_hostap_send_beacon_process`; its Rust-specific receipt is under
-`tools/reach-receipts/esp32c3-rust/`. The other two remain candidates because that workload did not
-reach them.
+Selecting `ftm_burst_dur_to_usec` requires an FTM-enabled firmware configuration; the cumulative
+workload check supplies that with `C3_FTM=ON` and rejects the selection otherwise.
+
+The cumulative archive-out integration has been audited with all ten Rust ports, including an
+FTM-enabled build for `ftm_burst_dur_to_usec`. The leaf audit proves each Rust object owns the final
+symbol, its original retail section is absent, and a linked caller reaches it. An earlier passing
+paired board run reached `chm_get_band_from_chan` from
+`ieee80211_hostap_send_beacon_process`; its Rust-specific receipt is under
+`tools/reach-receipts/esp32c3-rust/`. The other nine remain candidates until a board workload
+actually reaches each one.
