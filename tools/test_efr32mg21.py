@@ -110,19 +110,21 @@ class SimplicityParity(unittest.TestCase):
                 for key in ("tried", "caught", "survivors"):
                     self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
 
-    def test_staged_channel_replaces_both_names(self):
-        from oracle.armv8m.get_channel import ALIAS, GET_CHANNEL, MEMBER, REPLACEMENT, accessor
+    def test_staged_accessor_replaces_retail_symbols(self):
+        from oracle.armv8m.get_channel import ACCESSORS, GET_CHANNEL, TX_POWER, accessor
         from oracle.armv8m.objects import DRIVER, read_member
 
-        with tempfile.TemporaryDirectory() as temp:
-            self.command("stage-channel", temp)
-            archive = Path(temp) / DRIVER
-            table = read_member(archive, MEMBER).get_section_by_name(".symtab")
-            for symbol in (GET_CHANNEL, ALIAS):
-                self.assertIsNone(table.get_symbol_by_name(symbol))
-            address, body = accessor(read_member(archive, REPLACEMENT))
-            self.assertEqual(address, 0)
-            self.assertTrue(body)
+        for command, symbol in (("stage-channel", GET_CHANNEL), ("stage-tx-power", TX_POWER)):
+            with self.subTest(symbol=symbol), tempfile.TemporaryDirectory() as temp:
+                self.command(command, temp)
+                archive = Path(temp) / DRIVER
+                member, replacement, aliases = ACCESSORS[symbol]
+                table = read_member(archive, member).get_section_by_name(".symtab")
+                for name in aliases:
+                    self.assertIsNone(table.get_symbol_by_name(name))
+                address, body = accessor(read_member(archive, replacement), symbol)
+                self.assertEqual(address, 0)
+                self.assertTrue(body)
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""Differential fixtures for the RAIL channel accessors."""
+"""Differential fixtures for the RAIL channel and power accessors."""
 
 import itertools
 import json
@@ -17,6 +17,9 @@ from .objects import DRIVER, ELFFile, TARGET, compile_c, read_member
 MEMBER = "rail_rf.o"
 FIRST_CHANNEL = "sl_rail_get_first_channel"
 GET_CHANNEL = "sl_rail_get_channel"
+TX_POWER = "sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369"
+TX_POWER_MEMBER = "rail_rf_hal.o"
+ACCESSOR_NAMES = (FIRST_CHANNEL, GET_CHANNEL, TX_POWER)
 FILLS = (0x25, 0xba)
 
 
@@ -54,7 +57,16 @@ def get_channel_case(state, channel, fill):
     return bytes(ram), (RAM + handle, RAM + output), fill
 
 
+def get_tx_power_case(mode, level, fill):
+    ram = bytearray([fill] * PAGE)
+    handle = 0x100
+    ram[handle + 304] = mode
+    ram[handle + 43] = level
+    return bytes(ram), (RAM + handle, RAM + 0x502), fill
+
+
 def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
+    member = MEMBER
     if symbol == FIRST_CHANNEL:
         source, branch_sites = "first-channel.c", (0, 6, 10)
         fixtures = [first_channel_case("missing", 0, 0, fill) for fill in FILLS]
@@ -64,10 +76,17 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
         source, branch_sites = "get-channel.c", (4, 20)
         fixtures = [get_channel_case(*args) for args in itertools.product(
             (0, 1, 0x100, 0x10000, 0x80000000), (0, 25, 26, 0x80ff, 0xfffe, 0xffff), FILLS)]
+    elif symbol == TX_POWER:
+        member, source = TX_POWER_MEMBER, "get-tx-power.c"
+        # The IT instruction has two successors, depending on the preceding comparison.
+        branch_sites = (6,)
+        modes_and_levels = itertools.chain(((mode, mode ^ 0x97) for mode in range(256)),
+                                           itertools.product((0, 12), (0, 1, 127, 128, 254, 255)))
+        fixtures = [get_tx_power_case(mode, level, fill) for mode, level in modes_and_levels for fill in FILLS]
     else:
         raise ValueError(f"unsupported channel accessor: {symbol}")
 
-    retail = code_for(read_member(pinned[DRIVER], MEMBER), symbol)
+    retail = code_for(read_member(pinned[DRIVER], member), symbol)
     with tempfile.TemporaryDirectory() as directory:
         candidate_path = Path(directory) / "candidate.o"
         compile_c(TARGET / "src" / source, candidate_path)

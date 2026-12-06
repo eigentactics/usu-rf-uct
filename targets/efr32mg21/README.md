@@ -25,6 +25,7 @@ python3 -B -m oracle.armv8m stage-pa local/efr32mg21/staged
 python3 -B -m oracle.armv8m stage-channel-config local/efr32mg21/staged-config
 python3 -B -m oracle.armv8m pilot
 python3 -B -m oracle.armv8m pilot --symbol sl_rail_get_channel
+python3 -B -m oracle.armv8m pilot --symbol sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369
 python3 -B -m oracle.armv8m channel-config > local/efr32mg21/channel-config.json
 python3 -B -m unittest discover -s tools -p test_efr32mg21.py
 ```
@@ -73,6 +74,11 @@ removes the original accessor from `rail_rf.o`, and confirms that the two export
 names point to the same body and that the link map attributes it to the staged
 replacement. The control binary must match the reference.
 
+Use the same driver-archive dry run with `relink-tx-power` and a separate
+output directory to audit the raw transmit-power callee. Its replacement
+comes from `get-tx-power.o` and the existing `RAIL_GetTxPower` entry point
+tail-calls it.
+
 ## Evidence and scope
 
 - The driver archive has 79 members and 1,234 ELF function starts, with
@@ -95,6 +101,12 @@ replacement. The control binary must match the reference.
   mutations, leaving the grade `fixture-held`. The [live A/B](../../evidence/efr32mg21/channel-ab.md)
   traced the reconstructed body from the transmit-power caller and verified
   Thread attachment and the HTTP response on both images.
+- The raw transmit-power callee matches 536 cases, including both outcomes
+  of its conditional Thumb instruction block. It skips the power-level read
+  when the PA is unconfigured. The empty-body control failed and 124 of 128
+  single-bit changes were detected. Its fixture remains `fixture-held`.
+  The [live A/B](../../evidence/efr32mg21/tx-power-ab.md) traced both images
+  from OpenThread radio setup and checked Thread attachment and HTTP responses.
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,
