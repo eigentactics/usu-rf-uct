@@ -73,6 +73,8 @@ def thumb_it_end(code, offset, slots):
         if address + 2 > len(code):
             raise ValueError("Thumb IT block extends beyond the body")
         instruction, = struct.unpack_from("<H", code, address)
+        if thumb_it_slots(instruction):
+            raise ValueError("UNPREDICTABLE nested Thumb IT block")
         if slot + 1 < slots and instruction & 0xff00 == 0x4700:
             raise ValueError("UNPREDICTABLE Thumb BX or BLX before the last IT slot")
         address += 4 if instruction >= 0xe800 else 2

@@ -267,6 +267,15 @@ class SimplicityParity(unittest.TestCase):
                     self.assertEqual(observed.result, expected)
                     self.assertEqual(observed.accesses, ((True, RAM, 4, 99),) if store else ())
 
+    def test_thumb_gate_rejects_nested_it_including_the_final_slot(self):
+        from oracle.armv8m.engine import thumb_it_end
+
+        self.assertEqual(thumb_it_end(bytes.fromhex("08bf0120"), 0, 1), 4)
+        for code, slots in (("08bf18bf0120", 1), ("0cbf012018bf0120", 2)):
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(ValueError, "UNPREDICTABLE nested Thumb IT"):
+                    thumb_it_end(bytes.fromhex(code), 0, slots)
+
     def test_thumb_gate_rejects_reserved_multiple_transfer_registers(self):
         from oracle.armv8m.engine import validate_thumb32
 

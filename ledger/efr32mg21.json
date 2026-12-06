@@ -1040,7 +1040,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Program the selected comparator, account for counter rollover, and process an already-pending hardware event.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_30b95b9e98ec0997b2a8f05421916f4a.json",
-      "notes": "112 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "110 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sl_rail_config_rx_options": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1754,7 +1754,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Prepare the PHY profile variants and apply the initial IEEE 802.15.4 option masks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_98bbf79a9d5372aef3bfc63b8029e5b5.json",
-      "notes": "12 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "11 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_a77723a7d20772fe7f5c5bac377eb770": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2247,7 +2247,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Clamp an enabled state transition delay to the supported range.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_ba62dd308ed15b1ffe7bd5b874af6d40.json",
-      "notes": "24 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "22 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sl_rail_set_state_timing": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

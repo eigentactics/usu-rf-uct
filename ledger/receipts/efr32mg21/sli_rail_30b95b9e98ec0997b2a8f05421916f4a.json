@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "program-radio-compare",
-    "oracle_files_sha256": "9a34b3632ecf03489098f77fbcf04bd8b231c215c673843b6964e492765ec853"
+    "oracle_files_sha256": "4a09118643fe499618477233dc37b06d650c9c3fcc5ac197f249a9a06eea1c36"
   },
   "engines": {
     "used": [
@@ -31,14 +31,14 @@
   "fixture": {
     "cases": 44,
     "held": true,
-    "unclassified_survivors": 112
+    "unclassified_survivors": 110
   },
   "mutation_sweep": {
     "tried": 3424,
-    "caught": 3312,
-    "survivors": 112,
-    "unreviewed_survivors": 112,
-    "survivor_positions_sha256": "ab68a5a88d14b4c1a479b14a7b61614d7ad64a2398e7892592307780725a08c6"
+    "caught": 3314,
+    "survivors": 110,
+    "unreviewed_survivors": 110,
+    "survivor_positions_sha256": "8f6bba5c0ab6d178009eb8f6df9523680011fb1c4e40ab9d2ce8f849838ba4cd"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

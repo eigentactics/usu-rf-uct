@@ -158,14 +158,31 @@ class ThumbSurvivors(unittest.TestCase):
                 self.assertIn("lr", flow.live_out[0])
                 self.assertEqual("lr" in flow.live_in[0], call.op == "blx")
 
-    def test_postindexed_stack_load_to_pc_is_a_return(self):
+    def test_stack_loads_to_pc_do_not_fall_through(self):
         compare = instruction(0, "cmp", "r0", "#0")
-        stack_return = instruction(2, "ldr", "pc", "[sp]", "#4", size=4)
-        body = instructions(compare, stack_return)
-        self.assertFalse(analyze(body, 0).unknown_flow)
-        self.assertIn("C", summarize(body, 0).writes)
-        indirect = instruction(2, "ldr", "pc", "[r0]", size=4)
-        self.assertTrue(analyze(instructions(compare, indirect), 0).unknown_flow)
+        for stack_return in (
+            instruction(2, "ldr", "pc", "[sp]", "#4", size=4),
+            instruction(2, "ldr", "pc", "[sp]", "#8", size=4),
+            instruction(2, "pop", "{r4, pc}"),
+            instruction(2, "ldmia", "sp!", "{r4, pc}", size=4),
+        ):
+            with self.subTest(stack_return=stack_return):
+                following_body = instruction(stack_return.next, "adc", "r0", "r0", "#0", size=4)
+                body = instructions(compare, stack_return, following_body)
+                flow = analyze(body, 0)
+                self.assertFalse(flow.unknown_flow)
+                self.assertNotIn(following_body.pc, flow.reachable)
+                self.assertIn("C", summarize(body, 0).writes)
+        for indirect in (
+            instruction(2, "ldr", "pc", "[r0]", size=4),
+            instruction(2, "ldr", "pc", "[sp, #8]", size=4),
+            instruction(2, "ldmia", "r0!", "{r4, pc}", size=4),
+        ):
+            with self.subTest(indirect=indirect):
+                self.assertTrue(analyze(instructions(compare, indirect), 0).unknown_flow)
+        nonreturn = instruction(2, "pop", "{r4}")
+        following = instruction(nonreturn.next, "adc", "r0", "r0", "#0", size=4)
+        self.assertIn(following.pc, analyze(instructions(compare, nonreturn, following), 0).reachable)
 
     def test_two_dead_registers(self):
         original = instruction(0, "mov", "r2", "r1")

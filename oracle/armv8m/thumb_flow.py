@@ -249,7 +249,9 @@ def is_return(insn):
         return True
     if insn.op == "pop" and "pc" in registers(",".join(insn.operands)):
         return True
-    if insn.op == "ldr" and insn.operands == ("pc", "[sp]", "#4"):
+    if (insn.op == "ldr" and len(insn.operands) == 3 and insn.operands[:2] == ("pc", "[sp]")
+            and insn.operands[2] in ("#4", "#8")):
+        # One saved word, or a saved LR with one word of stack alignment.
         return True
     return (insn.op in {"ldm", "ldmia"} and insn.operands and insn.operands[0] == "sp!"
             and "pc" in registers(insn.operands[-1]))
