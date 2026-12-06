@@ -415,11 +415,17 @@ class HostActions:
                     (security_ap.csa_channel; candidates-03, wpa2-hostapd profile)
       wps-pbc, wps-cancel  hostapd's internal WPS registrar: push button, then cancel
     hostapd actions are skipped (and logged) on the default NetworkManager AP.
+
+    Any other action that does not complete (a helper exiting non-zero, a missing helper, a bad
+    request) is recorded in `failures`; capture_scenario then makes the scenario inconclusive, so a
+    step the workload depends on can never fail silently (tools/rig_traffic.py was missing from the
+    public tree and every traffic step exited 2 unnoticed).
     """
 
     def __init__(self, interface, hostapd, log):
         self.interface, self.hostapd, self.log = interface, hostapd, log
         self.threads = []
+        self.failures = []
 
     def __call__(self, line):
         if not line.startswith(b"CANDHOST "):
@@ -434,7 +440,7 @@ class HostActions:
     def _run(self, action, options):
         peer = options.get("peer", "")
         if not re.fullmatch(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}", peer):
-            self._note(f"{action}: bad peer {peer!r}")
+            self._fail(f"{action}: bad peer {peer!r}")
             return
         helper = [sys.executable, "-I", str(Path(__file__).with_name("rig_traffic.py"))]
         try:
@@ -443,10 +449,14 @@ class HostActions:
                 result = subprocess.run(["sudo", "-n", *helper, "send", self.interface, peer, seconds],
                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=30)
                 self._note(f"traffic {peer}: exit {result.returncode} {result.stdout.strip()}")
+                if result.returncode:
+                    self._fail(f"traffic: exit {result.returncode}")
             elif action in {"delba", "agg"}:
                 result = subprocess.run(["sudo", "-n", *helper, action, self.interface, peer],
                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=30)
                 self._note(f"{action} {peer}: exit {result.returncode}\n{result.stdout.strip()}")
+                if result.returncode:
+                    self._fail(f"{action}: exit {result.returncode}")
             elif action in {"sa-query", "bss-tm", "bcast-deauth", "csa", "csa-back", "wps-pbc", "wps-cancel"}:
                 if not self.hostapd:
                     self._note(f"{action}: skipped, no hostapd profile")
@@ -459,10 +469,16 @@ class HostActions:
                            "wps-pbc": ["wps_pbc"], "wps-cancel": ["wps_cancel"]}[action]
                 status, text = self.hostapd.cli(*command)
                 self._note(f"{action} {peer}: exit {status} {text}")
+                if status:
+                    self._fail(f"{action}: hostapd_cli exit {status}")
             else:
-                self._note(f"unknown action {action}")
+                self._fail(f"unknown action {action}")
         except (subprocess.SubprocessError, OSError, ValueError) as exc:
-            self._note(f"{action}: {exc}")
+            self._fail(f"{action}: {exc}")
+
+    def _fail(self, text):
+        self._note("FAILED " + text)
+        self.failures.append(text)
 
     def _note(self, text):
         with self.log.open("a") as stream:
@@ -565,6 +581,9 @@ def capture_scenario(name, image, args, ap, sta_profile, update, hostapd=None):
             result = ("failed", str(exc))
         finally:
             host.finish()
+            if host.failures and result and result[0] == "passed":
+                # The rig did not do what the workload asked: the run says nothing either way.
+                result = ("inconclusive", "host action failed: " + "; ".join(host.failures))
             if joiner:
                 try:
                     joiner.finish()
