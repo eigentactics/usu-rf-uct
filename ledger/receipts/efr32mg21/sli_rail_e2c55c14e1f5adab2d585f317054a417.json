@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "schedule-timer-descriptor",
-    "oracle_files_sha256": "479c4e70b2bb138fe9fde25291cd295f499f4a7af2f5d3cfd85ed3984be77d00"
+    "oracle_files_sha256": "91997b178bdf88e0d99b7c61469889fe580a1ca4e0da3d3dea4c579b76648e7d"
   },
   "engines": {
     "used": [
@@ -29,16 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 18,
+    "cases": 22,
     "held": true,
-    "unclassified_survivors": 28
+    "unclassified_survivors": 26
   },
   "mutation_sweep": {
     "tried": 1248,
-    "caught": 1220,
-    "survivors": 28,
-    "unreviewed_survivors": 28,
-    "survivor_positions_sha256": "1c6a7a70f7da17cf90c3c95fe8bb46f7756296456c328ebc1df86d1984a36934"
+    "caught": 1222,
+    "survivors": 26,
+    "unreviewed_survivors": 26,
+    "survivor_positions_sha256": "6c5e8ad4f616c1de603ef6b01a6d0e0e061cabcd21a45314550eb88a9ddf42ad"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

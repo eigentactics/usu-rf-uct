@@ -101,6 +101,8 @@ def schedule_cases():
         (100, 0xbffffffc, 1, 0, False, 0),
         (100, 0xbffffffd, 1, 0, True, 1),
         (0xfffffff0, 0x10, 1, 17, True, 1),
+        (0xfffffff0, 0, 1, 1, False, 0),
+        (0xfffffff0, 0, 0, 0, False, 0),
         (100, 102, 0, 17, True, 0),
         (100, 99, 0, 0, False, 0),
     )
