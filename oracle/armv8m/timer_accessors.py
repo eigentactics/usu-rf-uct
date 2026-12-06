@@ -143,6 +143,27 @@ def exponent_cases():
     boundaries = (limit + delta for limit in limits for delta in (-1, 0, 1))
     yield from sweep(exponent_case, (0, 1, *boundaries, 0xffffffffffffffff))
 
+    # Deterministic mutation witnesses for operand substitutions in the
+    # split 64-bit shift and for bypassing the loop's high-word update.
+    # The saved-register values make the r7/r8/r11 substitutions independent
+    # of the engine's default register fill.
+    witnesses = (
+        (0x12FA1C2BA4C61B82, 0xFF, 9, ()),
+        (0x22E2058E41CB202A, 0xFF, 7, ()),
+        (0x091B3B603E445BA5, 0xFF, 5, ((8, 0x01F6BF37),)),
+        (0xBB923A7630081E5A, 0x00, 8, ((7, 0xF3B1AB0E),)),
+        (0x307595C9586B9ADD, 0x00, 13, ((11, 0x3BAFF10E),)),
+        (0x7677E9E81713C68F, 0xFF, 1, ()),
+    )
+    for ticks, fill, flags, saved_registers in witnesses:
+        yield Fixture(
+            bytes([fill]) * PAGE,
+            (ticks & 0xFFFF_FFFF, ticks >> 32),
+            fill,
+            entry_flags=flags << 28,
+            saved_registers=saved_registers,
+        )
+
 
 def cycles_case(interval, state, fill):
     reads = (0x8000, state) if state is not None else (0,)
@@ -194,7 +215,10 @@ TIMER_CONTROL = (
     Accessor(INTERVAL_TO_CYCLES, "rfhal_protimer.o", "timer-interval-to-cycles.c", ("interval",), (0xa, 0x26, 0x3e),
              partial(sweep, cycles_case, (0, 1, 0x81000001, 0xffffffff),
                      (None, 0, 1 << 26, (7 << 26) | (2 << 21) | (3 << 16),
-                      (63 << 26) | (31 << 21) | (30 << 16), (17 << 21) | (11 << 16))),
+                      (63 << 26) | (31 << 21) | (30 << 16), (17 << 21) | (11 << 16),
+                      (16 << 26) | (31 << 16),
+                      (1 << 21) | (1 << 16), (4 << 21) | (1 << 16),
+                      (8 << 21) | (1 << 16), (16 << 21) | (1 << 16))),
              calls=(Call(CLOCK_RATE, ()), Call(CLOCK_RATIO, ()), Call(ASSERT_HELPER, ("condition", "file", "line")),
                     Call("__aeabi_uldivmod", ("dividend_low", "dividend_high", "divisor_low", "divisor_high"), result_words=2)),
              result_words=2),
@@ -248,6 +272,17 @@ def wake_reset_cases():
         (1, 0x4000, (0,), 15, 1),
         (0xffffffff, 0xffffffff, (0, 0x01000000, 0x0f000000), 0, 0),
         (0, 0x12345678, (0xfe010203,), 0xc4, 1),
+        # Exercise every bit discarded by the four-bit shift-field mask.
+        (1, 1, (0, 0x02000000), 0x10, 0),
+        (1, 1, (0, 0x02000000), 0x20, 0),
+        (1, 1, (0, 0x02000000), 0x40, 0),
+        (1, 1, (0, 0x02000000), 0x80, 0),
+        # Keep the retail RAC-state mask at the loop boundary while exposing
+        # added, removed, or unmasked state bits in a one-bit mutant.
+        (0, 0, (0x01f00000, 0x02000000), 0, 0),
+        (0, 0, (0x05000000, 0x02000000), 0, 0),
+        (0, 0, (0x09000000, 0x02000000), 0, 0),
+        (0, 0, (0x01000001, 0x02000000), 0, 0),
     )
     for row, fill in itertools.product(rows, FILLS):
         threshold, flags, status, shift, context = row
