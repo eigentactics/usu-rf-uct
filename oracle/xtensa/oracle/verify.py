@@ -385,6 +385,8 @@ def grade(built, spec, cases, engine, receipt):
     elif evidence:
         receipt["unaligned_basis"] = evidence
     receipt["provisional_questions"] = sorted(questions)
+    if spec.void:               # what the void decision rests on (review 01): the caller scan, or the declaration alone
+        receipt["result_evidence"] = spec.result_evidence or {"basis": "declared-void"}
     table["verdict"] = str(code)
     return code, table
 

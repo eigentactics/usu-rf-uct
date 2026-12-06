@@ -560,6 +560,14 @@ class MachineHelpers(unittest.TestCase):
         expected = dict(clean=[dict(unaligned=())], deep=[dict(unaligned=((stack + shift, 2),))], forced=[dict(unaligned=())])
         self.assertEqual(verify.unaligned_evidence(expected), (True, None))
 
+    def test_receipt_result_basis_keeps_only_the_caller_scan_counts(self):
+        from oracle import receipt
+        evidence = {"basis": "callers-discard", "calls": 3, "callers_reading_a10": 0, "address_taken": False,
+                    "declared": ["C3 reconstruction: uint32_t"], "callers": ["pocket_sar_power"]}
+        self.assertEqual(receipt.result_basis(evidence),
+                         {"basis": "callers-discard", "calls": 3, "callers_reading_a10": 0, "address_taken": False})
+        self.assertEqual(receipt.result_basis({"basis": "declared-void"}), {"basis": "declared-void"})
+
     def test_preempt_points(self):
         self.assertEqual(verify.preempt_points(5), [0, 1, 2, 3, 4])
         points = verify.preempt_points(1000)
@@ -581,6 +589,92 @@ class MachineHelpers(unittest.TestCase):
         self.assertEqual(engines.compare_digests(same)["observation"], "retail/clean/0")
         same["b"] = {"verdict": "0"}
         self.assertEqual(engines.compare_digests(same)["reason"], "different observation sets")
+
+
+class GradedSourceValidation(unittest.TestCase):
+    """The graded-source validation kind (ruling 2026-12-06): base accepted and every wrong-C mutant rejected."""
+    SOURCE = ("#include <stdint.h>\n"
+              "extern uint8_t table[];\n"
+              "extern void note(uint32_t);\n"
+              "/* a comment with 7 < 8 that the operators leave alone */\n"
+              "uint32_t pick(uint32_t a)\n"
+              "{\n"
+              "    uint32_t d = a & 0xff;\n"
+              "    note(d);\n"
+              "    if (d == 5)\n"
+              "        return 1;\n"
+              "    table[2] = (uint8_t)(d + 3);\n"
+              "    return d < 9 ? 2 : 0;\n"
+              "}\n")
+
+    def _run(self, accept, listing=lambda path, work: None):
+        from oracle import graded_validation
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "pick.c"
+            path.write_text(self.SOURCE)
+            def fake(name, candidate, engine_names=None):
+                text = Path(candidate).read_text()
+                ok = text == self.SOURCE or accept(text)
+                return (0 if ok else 22), dict(outcome="accepted" if ok else "behavior_failure", source_sha256="x")
+            with unittest.mock.patch.object(graded_validation.verify, "run", fake), \
+                 unittest.mock.patch.object(graded_validation, "object_listing", listing), \
+                 unittest.mock.patch.object(graded_validation.ledger, "load", lambda: dict(entries={})):
+                return graded_validation.validate("pick", path)
+
+    def test_operators_edit_only_the_function_body(self):
+        from oracle import graded_validation
+        labels = [label for label, _ in graded_validation.operators(self.SOURCE, "pick")]
+        kinds = {label.split()[0] for label in labels}
+        self.assertEqual(kinds, {"return-0", "constant", "compare", "arith", "delete"})
+        self.assertFalse(any("@L4" in label or "@L1:" in label for label in labels))     # comment, include
+        self.assertTrue(any("`note(d);` -> `;`" in label for label in labels))
+        self.assertFalse(any("uint32_t d" in label and label.startswith("delete") for label in labels))   # a declaration
+
+    def test_a_passing_base_with_every_mutant_rejected_validates(self):
+        result = self._run(lambda text: False)
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["holes"], [])
+        self.assertGreater(len(result["mutants"]), 10)
+        self.assertTrue(all(outcome == "behavior_failure" for outcome in result["mutants"].values()))
+
+    def test_a_mutant_that_compiles_to_the_same_object_is_not_graded(self):
+        # the constant 0xff -> 0x100 compiles (say) to the base's object: listed, not graded, not a hole even if accepted
+        same = lambda path, work: "base" if Path(path).read_text() in (self.SOURCE, self.SOURCE.replace("0xff", "0x100")) else Path(path).read_text()
+        result = self._run(lambda text: "0x100" in text, same)
+        self.assertTrue(result["passed"])
+        self.assertEqual([label.split()[0] for label in result["identical_object"]], ["constant"])
+        self.assertFalse(any("0x100" in label for label in result["mutants"]))
+
+    def test_a_reviewed_equivalent_mutant_is_not_a_hole_but_a_self_approved_one_is(self):
+        from oracle import graded_validation
+        hole = lambda text: "    ;\n    if (d == 5)" in text          # deleting note(d) is accepted
+        mutated = self.SOURCE.replace("    note(d);\n", "    ;\n")
+        argument = "note() is never observed in this test fixture, so deleting its call changes nothing observed (test)."
+        row = dict(function="pick", source_sha256=hashlib.sha256(self.SOURCE.encode()).hexdigest(),
+                   mutated_sha256=graded_validation.mutated_sha256(mutated), argument=argument,
+                   argument_sha256=hashlib.sha256(argument.encode()).hexdigest(), author=graded_validation.AUTHOR)
+        for approved_by, passes in ((graded_validation.AUTHOR, False), ("independent reviewer", True)):
+            with tempfile.TemporaryDirectory() as work, unittest.mock.patch.object(graded_validation, "EQUIVALENTS", Path(work) / "eq.json"):
+                (Path(work) / "eq.json").write_text(json.dumps(dict(equivalents=[dict(row, approved_by=approved_by)])))
+                result = self._run(hole)
+            self.assertEqual(result["passed"], passes, approved_by)
+            self.assertEqual(len(result["reviewed_equivalent"]), 1 if passes else 0)
+        with tempfile.TemporaryDirectory() as work, unittest.mock.patch.object(graded_validation, "EQUIVALENTS", Path(work) / "eq.json"):
+            (Path(work) / "eq.json").write_text(json.dumps(dict(equivalents=[dict(row, approved_by="reviewer", argument=argument + " edited")])))
+            self.assertFalse(self._run(hole)["passed"])           # an edited argument voids the approval
+
+    def test_a_fixture_with_a_known_hole_fails_and_is_not_recorded(self):
+        from oracle import graded_validation, validations
+        # the fixture never looks at what note() receives: deleting the call is accepted (a hole)
+        result = self._run(lambda text: "    ;\n    if (d == 5)" in text)
+        self.assertFalse(result["passed"])
+        self.assertEqual(len(result["holes"]), 1)
+        self.assertIn("note(d);", result["holes"][0])
+        with self.assertRaises(ValueError):
+            graded_validation.record(validations.load(), result)
+        with self.assertRaises(ValueError):          # the record itself refuses a graded-source row without its mutants
+            validations.record(dict(validations={}), types.SimpleNamespace(name="pick"), [], "graded-source", "pick.c",
+                               dict(outcome="accepted", source_sha256="x", engines=[], dual_engine="agree"))
 
 
 class Proxy:
