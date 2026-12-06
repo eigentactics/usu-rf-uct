@@ -1205,6 +1205,10 @@ static esp_err_t sta_extra_workloads(const wifi_config_t *station)
 #ifdef C3_CANDIDATE3_WORKLOADS
     ESP_RETURN_ON_ERROR(cand3_sta_workloads(station), "extra", "candidate-03 STA workloads");
 #endif
+#ifdef C3_REACH_WORKLOADS
+    extern esp_err_t reach_sta_workloads(const wifi_config_t *station);  // reach_workloads.c
+    ESP_RETURN_ON_ERROR(reach_sta_workloads(station), "extra", "reach STA workloads");
+#endif
     return ESP_OK;
 }
 #endif
