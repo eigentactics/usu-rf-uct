@@ -12,11 +12,12 @@ from elftools.elf.relocation import RelocationSection
 from unicorn import UcError, __version__ as unicorn_version
 
 from .accessors import ACCESSORS, FIRST_CHANNEL
-from .engine import CODE, execute
+from .engine import CODE, STUB_OFFSET, execute
 from .objects import DRIVER, ELFFile, TARGET, compile_c, read_member
 
-ASSERT_STUB_OFFSET = 0x400
+R_ARM_ABS32 = 2
 R_ARM_THM_CALL = 10
+R_ARM_THM_JUMP24 = 30
 
 
 def code_for(elf, symbol):
@@ -26,56 +27,76 @@ def code_for(elf, symbol):
     entry, = elf.get_section_by_name(".symtab").get_symbol_by_name(symbol)
     if entry["st_shndx"] != index or entry["st_value"] != 1 or entry["st_size"] != section["sh_size"]:
         raise ValueError("expected an independent Thumb entry at section offset zero")
+    code = section.data()
+    calls = {call.symbol for call in spec.calls if not call.indirect}
+    globals_by_section = {global_.local_section: global_.symbol for global_ in spec.globals
+                          if global_.local_section is not None}
+    globals_by_name = {global_.symbol for global_ in spec.globals}
     relocations = []
     for rels in elf.iter_sections():
         if isinstance(rels, RelocationSection) and rels["sh_info"] == index:
             symbols = elf.get_section(rels["sh_link"])
             for rel in rels.iter_relocations():
-                target = symbols.get_symbol(rel["r_info_sym"]).name
-                relocations.append((rel["r_offset"], rel["r_info_type"], target, rel.entry.get("r_addend")))
-    code = section.data()
-    if spec.call is not None:
-        (offset, kind, target, addend), = relocations
-        if (kind, target, addend) != (R_ARM_THM_CALL, spec.call.symbol, None) or code[offset:offset + 4] != thumb_bl(0, 0):
-            raise ValueError(f"expected a Thumb call to {spec.call.symbol} with the default addend")
-        return code, offset
-    if relocations:
-        raise ValueError("leaf fixture requires relocation-free code")
-    return code, None
+                target = symbols.get_symbol(rel["r_info_sym"])
+                name = target.name
+                offset, kind = rel["r_offset"], rel["r_info_type"]
+                if target["st_info"]["type"] == "STT_SECTION":
+                    section_name = elf.get_section(target["st_shndx"]).name
+                    name = globals_by_section.get(section_name, section_name)
+                if kind == R_ARM_ABS32 and name in globals_by_name:
+                    placeholder = bytes(4)
+                elif kind in (R_ARM_THM_CALL, R_ARM_THM_JUMP24) and name in calls:
+                    placeholder = thumb_branch(0, 0, link=kind == R_ARM_THM_CALL)
+                else:
+                    raise ValueError(f"unexpected relocation in {symbol} to {name}")
+                if rel.is_RELA() or code[offset:offset + 4] != placeholder:
+                    raise ValueError(f"unexpected relocation addend in {symbol} to {name}")
+                relocations.append((offset, kind, name))
+    if {name for _, _, name in relocations} != calls | globals_by_name:
+        raise ValueError(f"unexpected relocation targets in {symbol}")
+    return code, relocations
 
 
-def thumb_bl(address, target):
+def thumb_branch(address, target, *, link):
     displacement = target - (address + 4)
     if displacement & 1 or not -(1 << 24) <= displacement < (1 << 24):
-        raise ValueError("Thumb BL target is unaligned or out of range")
+        raise ValueError("Thumb branch target is unaligned or out of range")
     s = (displacement >> 24) & 1
     j1 = 1 ^ s ^ ((displacement >> 23) & 1)
     j2 = 1 ^ s ^ ((displacement >> 22) & 1)
     upper = 0xf000 | (s << 10) | ((displacement >> 12) & 0x3ff)
-    lower = 0xd000 | (j1 << 13) | (j2 << 11) | ((displacement >> 1) & 0x7ff)
+    lower = (0xd000 if link else 0x9000) | (j1 << 13) | (j2 << 11) | ((displacement >> 1) & 0x7ff)
     return struct.pack("<HH", upper, lower)
 
 
-def bind_assert_call(code, offset, address, target):
-    return code[:offset] + thumb_bl(address + offset, target) + code[offset + 4:]
+def bind(code, relocations, address, targets):
+    result = bytearray(code)
+    for offset, kind, name in relocations:
+        target = targets[name]
+        if kind == R_ARM_ABS32:
+            struct.pack_into("<I", result, offset, target)
+        else:
+            result[offset:offset + 4] = thumb_branch(address + offset, target, link=kind == R_ARM_THM_CALL)
+    return bytes(result)
 
 
 def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     spec = ACCESSORS[symbol]
-    retail, retail_call = code_for(read_member(pinned[DRIVER], spec.member), symbol)
+    retail, retail_relocations = code_for(read_member(pinned[DRIVER], spec.member), symbol)
     with tempfile.TemporaryDirectory() as directory:
         candidate_path = Path(directory) / "candidate.o"
         compile_c(TARGET / "src" / spec.source, candidate_path)
         with candidate_path.open("rb") as stream:
-            candidate, candidate_call = code_for(ELFFile(stream), symbol)
-    options = {}
-    if spec.call is not None:
-        retail = bind_assert_call(retail, retail_call, CODE, CODE + ASSERT_STUB_OFFSET)
-        candidate = bind_assert_call(candidate, candidate_call, CODE, CODE + ASSERT_STUB_OFFSET)
-        options = {"stub_offset": ASSERT_STUB_OFFSET, "stub_argument_count": len(spec.call.arguments)}
+            candidate, candidate_relocations = code_for(ELFFile(stream), symbol)
+    options = {"observe_result": spec.returns, "calls": spec.calls}
+    targets = {global_.symbol: global_.address for global_ in spec.globals}
+    targets.update({call.symbol: CODE + STUB_OFFSET + index * 2 for index, call in enumerate(spec.calls)})
+    retail = bind(retail, retail_relocations, CODE, targets)
+    candidate = bind(candidate, candidate_relocations, CODE, targets)
 
     comparisons = []
-    branches = {site: set() for site in spec.branch_sites}
+    successors = {site: 2 for site in spec.branch_sites} | dict(spec.jump_sites)
+    branches = {site: set() for site in successors}
     for fixture in spec.fixtures():
         if len(fixture[1]) < len(spec.arguments):
             raise ValueError(f"{symbol} fixture omits ABI register arguments")
@@ -90,9 +111,9 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     for (_, left), (_, right) in zip(comparisons[::2], comparisons[1::2]):
         if (left.result, left.accesses, left.calls) != (right.result, right.accesses, right.calls):
             raise ValueError("retail return, memory traffic, or calls depend on unspecified RAM fill")
-    both_ways = sum(len(edges) == 2 for edges in branches.values())
-    if both_ways != len(branches):
-        raise ValueError("the pilot did not exercise both outcomes at each retail branch")
+    covered = sum(len(edges) == successors[site] for site, edges in branches.items())
+    if covered != len(branches):
+        raise ValueError("the pilot did not exercise all outcomes at each retail branch")
 
     def detected(variant):
         for fixture, expected in comparisons:
@@ -115,6 +136,6 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
     if survivor_file is not None:
         survivor_file.write_text(json.dumps(survivors, indent=2) + "\n")
     return {"engine": f"Unicorn {unicorn_version} Arm M33",
-            "cases": len(comparisons), "branch_coverage": f"{both_ways}/{len(branches)}",
+            "cases": len(comparisons), "branch_coverage": f"{covered}/{len(branches)}",
             "empty_body_rejected": True, "mutations": {"tried": tried, "caught": tried - len(survivors),
                                                          "survivors": len(survivors)}}

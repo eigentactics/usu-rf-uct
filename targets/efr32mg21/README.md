@@ -89,14 +89,20 @@ linked image.
 
 Add driver body definitions to `oracle/armv8m/accessors.py`. A definition
 names its ELF symbol and member, source, register arguments, fixture sweep,
-and branch sites. Record aliases and a stubbed call's register arguments when
-the ABI needs them. The grade command reports elapsed oracle time per body.
+and branch sites. The fixture can declare readable and writable MMIO
+registers, relocated globals, and direct or indirect call stubs with register
+arguments and return values. The grade command reports elapsed oracle time
+per body.
 Keep any `--survivors-dir` output in ignored local storage.
 
 Use the driver-archive link recipe to stage and audit a batch in one control
 link and one replacement link. `--with-channel-config` and `--with-pa`
 include their data replacements in the same replacement image. The individual
 staging and relink commands remain available for replaying existing receipts.
+The driver audit preserves the bytes and relocations of retained sections.
+It redirects calls within an archive member to the staged definitions and
+checks the original address and size of retained data symbols that the C
+replacements now reference.
 
 ```sh
 power=sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369
@@ -142,6 +148,10 @@ python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
   single-bit changes were detected. Its fixture remains `fixture-held`.
   The [live scan A/B](../../evidence/efr32mg21/symbol-rate-ab.md) reached the
   callee during a channel-25 energy scan.
+- The ten-body radio HAL batch covers transmit-power configuration, radio
+  state and setup, and event dispatch. The [batch A/B](../../evidence/efr32mg21/radio-hal-batch-ab.md)
+  traced all ten replacements from channel-25 scans in one firmware image.
+  Nine also ran during Thread HTTP requests. Their grades remain `fixture-held`.
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,
@@ -149,8 +159,8 @@ python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
   24 bytes and two relocations, the entry array's 72 bytes and six relocations,
   and 10 bytes of shared channel attributes and stack information. The modem
   tables they reference come from the pinned member.
-- The oracle runs with explicit code and RAM mappings and supports a returning
-  assert stub on a bounded private stack. Radio MMIO models, independent engine
-  comparison and ROM attribution are future work. EFR32xG21 radio sequencer
-  payloads remain separate data inputs. The example link retains 7,084 bytes
-  from its sequencer object.
+- The oracle runs with explicit code and RAM mappings, exact MMIO access
+  checks, and returning call stubs on a bounded private stack. Peripheral
+  state transitions, independent engine comparison and ROM attribution are
+  future work. EFR32xG21 radio sequencer payloads remain separate data inputs.
+  The example link retains 7,084 bytes from its sequencer object.

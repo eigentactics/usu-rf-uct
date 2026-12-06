@@ -130,10 +130,11 @@ class SimplicityParity(unittest.TestCase):
                 self.assertTrue(body)
 
     def test_staged_batch_replaces_multiple_sections_in_one_member(self):
-        from oracle.armv8m.accessors import ACCESSORS, GET_CHANNEL, SYMBOL_RATE, TX_POWER
-        from oracle.armv8m.objects import DRIVER, read_member
+        from oracle.armv8m.accessors import ACCESSORS, APPLY_RAC_FLAG, GET_CHANNEL, SAVED_RADIO_MASK, TX_POWER
+        from oracle.armv8m.objects import DRIVER, data_signature, read_member
 
-        symbols = (TX_POWER, GET_CHANNEL, SYMBOL_RATE)
+        restore_mask = "sli_rail_3209015e469febd3aebf12c10b838c78"
+        symbols = (TX_POWER, GET_CHANNEL, APPLY_RAC_FLAG, restore_mask)
         with tempfile.TemporaryDirectory() as temp:
             self.command("stage-accessors", temp, *symbols)
             archive = Path(temp) / DRIVER
@@ -144,26 +145,39 @@ class SimplicityParity(unittest.TestCase):
                     self.assertIsNone(original.get_section_by_name(spec.section))
                     replacement = read_member(archive, spec.replacement)
                     self.assertIsNotNone(replacement.get_section_by_name(spec.section))
+            trimmed = read_member(archive, ACCESSORS[APPLY_RAC_FLAG].member)
+            table = trimmed.get_section_by_name(".symtab")
+            for name in (APPLY_RAC_FLAG, restore_mask):
+                imported, = table.get_symbol_by_name(name)
+                self.assertEqual(imported["st_shndx"], "SHN_UNDEF")
+            saved_mask, = table.get_symbol_by_name(SAVED_RADIO_MASK)
+            self.assertEqual(saved_mask["st_info"]["bind"], "STB_GLOBAL")
+            self.assertEqual(trimmed.get_section(saved_mask["st_shndx"]).name, f".data.{SAVED_RADIO_MASK}")
+            _, relocations, _ = data_signature(trimmed)
+            self.assertIn((0x12, 10, APPLY_RAC_FLAG, None),
+                          relocations[".text.sli_rail_dadf1c52f26190429dcacf7151424c68"])
 
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
-        from oracle.armv8m.accessors import ACCESSORS, SYMBOL_RATE, get_symbol_rate_case
-        from oracle.armv8m.engine import CODE, execute
+        from oracle.armv8m.accessors import ACCESSORS, ASSERT_HELPER, SYMBOL_RATE, get_symbol_rate_case
+        from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
         from oracle.armv8m.objects import DRIVER, archives, read_member
-        from oracle.armv8m.pilot import ASSERT_STUB_OFFSET, bind_assert_call, code_for
+        from oracle.armv8m.pilot import bind, code_for
 
         pinned = archives(os.environ["SIMPLICITY_SDK_PATH"])
-        body, offset = code_for(read_member(pinned[DRIVER], ACCESSORS[SYMBOL_RATE].member), SYMBOL_RATE)
-        retail = bind_assert_call(body, offset, CODE, CODE + ASSERT_STUB_OFFSET)
+        spec = ACCESSORS[SYMBOL_RATE]
+        body, relocations = code_for(read_member(pinned[DRIVER], spec.member), SYMBOL_RATE)
+        (offset, _, _), = relocations
+        retail = bind(body, relocations, CODE, {ASSERT_HELPER: CODE + STUB_OFFSET})
         fixture = get_symbol_rate_case(None, 0, 0, 0xba)
-        original, _ = execute(retail, *fixture, stub_offset=ASSERT_STUB_OFFSET)
-        self.assertEqual(original.calls, ((1, (0, 76, 3168)),))
+        original, _ = execute(retail, *fixture, calls=spec.calls)
+        self.assertEqual(original.calls, ((1, ASSERT_HELPER, (0, 76, 3168)),))
 
         # Change the MOVS immediate for the file ID and leave the return value alone.
         bad = bytearray(retail)
         bad[offset - 4] ^= 1
-        altered, _ = execute(bytes(bad), *fixture, stub_offset=ASSERT_STUB_OFFSET)
+        altered, _ = execute(bytes(bad), *fixture, calls=spec.calls)
         self.assertEqual((altered.result, altered.accesses), (original.result, original.accesses))
-        self.assertEqual(altered.calls, ((1, (0, 77, 3168)),))
+        self.assertEqual(altered.calls, ((1, ASSERT_HELPER, (0, 77, 3168)),))
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))

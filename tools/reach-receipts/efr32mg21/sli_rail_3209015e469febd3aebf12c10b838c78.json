@@ -1,0 +1,34 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sli_rail_3209015e469febd3aebf12c10b838c78",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rail_rf_hal.o",
+    "section": ".text.sli_rail_3209015e469febd3aebf12c10b838c78",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "cd8d8db906d6961189a1368ee23b4612fc3def7232548cb08bc120be89f990ce",
+      "caller": "sli_rail_415699d4fedc812ab5645a39d53b6366",
+      "site": "0x378c8",
+      "workload": "styrbar-thread-http/channel-25-energy-scan",
+      "result": "pass",
+      "date": "2026-12-05",
+      "evidence": "evidence/efr32mg21/radio-hal-batch-ab.md"
+    },
+    {
+      "method": "trace",
+      "image_sha256": "cd8d8db906d6961189a1368ee23b4612fc3def7232548cb08bc120be89f990ce",
+      "caller": "sli_rail_3d0930b0b28334e352a161a5b4a4cb94",
+      "site": "0x3397c",
+      "workload": "styrbar-thread-http/channel-25-http-request",
+      "result": "pass",
+      "date": "2026-12-05",
+      "evidence": "evidence/efr32mg21/radio-hal-batch-ab.md"
+    }
+  ],
+  "observations_total": 2
+}

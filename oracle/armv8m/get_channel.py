@@ -6,25 +6,28 @@ from collections import defaultdict
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 
 from .accessors import ACCESSORS, GET_CHANNEL, select_accessors
 from .objects import DRIVER, ELFFile, TARGET, compile_c, data_signature, digest, members, read_member
-from .pilot import bind_assert_call, code_for
+from .pilot import R_ARM_ABS32, R_ARM_THM_CALL, R_ARM_THM_JUMP24, bind, code_for
 from .relink import replay_images
 
 
-def accessor(elf, symbol=GET_CHANNEL):
-    symbols = elf.get_section_by_name(".symtab")
+def accessor(elf, symbol=GET_CHANNEL, *, retail=False, symbols=None):
+    if symbols is None:
+        symbols = elf.get_section_by_name(".symtab")
     exports = []
+    binding = "STB_LOCAL" if retail and ACCESSORS[symbol].local else "STB_GLOBAL"
     for name in ACCESSORS[symbol].exports:
         matches = symbols.get_symbol_by_name(name)
         if not matches or len(matches) != 1:
             raise ValueError(f"expected one definition of {name}")
         definition, = matches
-        if definition["st_info"]["bind"] != "STB_GLOBAL" or definition["st_info"]["type"] != "STT_FUNC":
-            raise ValueError(f"{name} must be a global function")
+        if definition["st_info"]["bind"] != binding or definition["st_info"]["type"] != "STT_FUNC":
+            raise ValueError(f"{name} must be a {binding} function")
         exports.append((definition["st_shndx"], definition["st_value"], definition["st_size"]))
     if len(set(exports)) != 1:
         raise ValueError("the accessor symbols must name the same body")
@@ -37,6 +40,23 @@ def accessor(elf, symbol=GET_CHANNEL):
     if offset < 0 or offset + size > section["sh_size"]:
         raise ValueError("the accessor falls outside its section")
     return address, section.data()[offset:offset + size]
+
+
+def detach_functions(path, names):
+    """Make retained intra-member calls resolve to the separate replacement objects."""
+    with path.open("r+b") as stream:
+        elf = ELFFile(stream)
+        symbols = elf.get_section_by_name(".symtab")
+        if not elf.little_endian or elf.elfclass != 32 or symbols["sh_entsize"] != 16:
+            raise ValueError("expected an ELF32 little-endian symbol table")
+        for index, symbol in enumerate(symbols.iter_symbols()):
+            if symbol.name in names:
+                if (not isinstance(symbol["st_shndx"], int) or symbol["st_info"]["bind"] != "STB_GLOBAL"
+                        or symbol["st_info"]["type"] != "STT_FUNC"):
+                    raise ValueError(f"expected a defined global function for {symbol.name}")
+                stream.seek(symbols["sh_offset"] + 16 * index + 4)
+                # Keep st_name and set the remaining fields to an undefined global function.
+                stream.write(struct.pack("<IIBBH", 0, 0, 0x12, 0, 0))
 
 
 def stage(pinned, output, symbols=GET_CHANNEL):
@@ -70,17 +90,48 @@ def stage(pinned, output, symbols=GET_CHANNEL):
         for member, group in by_member.items():
             retail_member = read_member(retail, member)
             contents, relocations, exports = data_signature(retail_member)
+            local_globals = {}
+            removed = {spec.section: spec for spec in group}
             for spec in group:
                 code_for(retail_member, spec.symbol)
                 del contents[spec.section]
                 relocations.pop(spec.section, None)
-                if {entry[0] for entry in exports if entry[4] == spec.section} != set(spec.exports):
+                expected_exports = set() if spec.local else set(spec.exports)
+                if {entry[0] for entry in exports if entry[4] == spec.section} != expected_exports:
                     raise ValueError(f"unexpected exports in {member}({spec.section})")
                 exports = {entry for entry in exports if entry[4] != spec.section}
+                for global_ in spec.globals:
+                    if global_.local_section is not None:
+                        local_globals[global_.symbol] = global_.local_section
+
+            for name, section in local_globals.items():
+                definition, = retail_member.get_section_by_name(".symtab").get_symbol_by_name(name)
+                if (definition["st_info"]["bind"] != "STB_LOCAL" or definition["st_value"] != 0
+                        or definition["st_info"]["type"] != "STT_OBJECT"
+                        or definition["st_shndx"] != retail_member.get_section_index(section)):
+                    raise ValueError(f"unexpected local object definition for {name}")
+                exports.add((name, definition["st_size"], "STT_OBJECT", "STB_GLOBAL", section, 0))
+
+            detached = {}
+            for section, entries in relocations.items():
+                for index, (offset, kind, target, addend) in enumerate(entries):
+                    if not isinstance(target, tuple) or target[0] not in removed:
+                        continue
+                    spec = removed[target[0]]
+                    if kind not in (R_ARM_THM_CALL, R_ARM_THM_JUMP24) or target[1] != 1 or addend is not None or spec.aliases:
+                        raise ValueError(f"unsupported retained relocation from {section} to {spec.symbol}")
+                    detached[spec.symbol] = spec
+                    entries[index] = (offset, kind, spec.symbol, addend)
 
             trimmed = temporary / member
             with trimmed.open("wb") as stream:
                 subprocess.run(["arm-none-eabi-ar", "p", retail, member], stdout=stream, check=True)
+            promoted = [*local_globals, *(name for name, spec in detached.items() if spec.local)]
+            if promoted:
+                subprocess.run(["arm-none-eabi-objcopy", *(f"--globalize-symbol={name}" for name in promoted),
+                                trimmed], check=True)
+            if detached:
+                detach_functions(trimmed, detached)
             subprocess.run(["arm-none-eabi-objcopy", *(f"--remove-section={spec.section}" for spec in group),
                             trimmed], check=True)
             with trimmed.open("rb") as stream:
@@ -107,18 +158,25 @@ def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbol
         members_seen = {}
         with image.with_suffix(".out").open("rb") as stream:
             elf = ELFFile(stream)
+            symtab = elf.get_section_by_name(".symtab")
             for spec in specs:
                 member = spec.member if label == "control" else spec.replacement
                 if member not in members_seen:
                     members_seen[member] = read_member(archive, member)
-                expected, call = code_for(members_seen[member], spec.symbol)
-                address, actual = accessor(elf, spec.symbol)
-                if call is not None:
-                    helper, = elf.get_section_by_name(".symtab").get_symbol_by_name(spec.call.symbol)
-                    if (not isinstance(helper["st_shndx"], int) or helper["st_info"]["type"] != "STT_FUNC"
-                            or not helper["st_value"] & 1):
-                        raise ValueError(f"linked callee {spec.call.symbol} must name a Thumb function")
-                    expected = bind_assert_call(expected, call, address, helper["st_value"] & ~1)
+                expected, relocations = code_for(members_seen[member], spec.symbol)
+                address, actual = accessor(elf, spec.symbol, retail=label == "control", symbols=symtab)
+                targets = {}
+                for _, kind, name in relocations:
+                    definition, = symtab.get_symbol_by_name(name)
+                    if not isinstance(definition["st_shndx"], int):
+                        raise ValueError(f"expected a linked definition for {name}")
+                    value = definition["st_value"]
+                    if kind != R_ARM_ABS32:
+                        if definition["st_info"]["type"] != "STT_FUNC" or not value & 1:
+                            raise ValueError(f"linked callee {name} must name a Thumb function")
+                        value &= ~1
+                    targets[name] = value
+                expected = bind(expected, relocations, address, targets)
                 if actual != expected:
                     raise ValueError(f"{label} accessor {spec.symbol} does not match {member}")
 
