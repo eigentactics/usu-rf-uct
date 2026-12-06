@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sl_rail_cancel_multi_timer",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rail_singleprotocol.o",
+    "section": ".text.sl_rail_cancel_multi_timer",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/cancel-multitimer.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "c67917a4e6414694bbdadb0619894f321aac61f4c4c746b41f1c2312636a18d3",
+    "closure_sha256": "68e14f3a443029c82699e663323e72f858dbd08ce7bfef65ae722011c5a6e5b5"
+  },
+  "oracle": {
+    "family": "cancel-multitimer",
+    "oracle_files_sha256": "0ebc24328d5f0d17866cb3ab249ceeae8a44c07546401b8d4cb1eb50d2c0b264"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 6,
+    "held": true,
+    "unclassified_survivors": 1
+  },
+  "mutation_sweep": {
+    "tried": 128,
+    "caught": 127,
+    "survivors": 1,
+    "unreviewed_survivors": 1
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-05"
+}

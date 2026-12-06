@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_47ca1afb9bdf7beb1cf53c552f662e9e",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "tmrdrv_config.o",
+    "section": ".text.sli_rail_47ca1afb9bdf7beb1cf53c552f662e9e",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/timer-queue-clock.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "c4b74a341c5eedea8a2d88859dac0d2ebfbef753510cea06afef703c24818adb",
+    "closure_sha256": "ed23acb523bc3878f8260533ff11432a8e36da01533657dcba608ae03a7a9c2d"
+  },
+  "oracle": {
+    "family": "timer-queue-clock",
+    "oracle_files_sha256": "0ebc24328d5f0d17866cb3ab249ceeae8a44c07546401b8d4cb1eb50d2c0b264"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 6,
+    "held": false,
+    "unclassified_survivors": 0
+  },
+  "mutation_sweep": {
+    "tried": 32,
+    "caught": 32,
+    "survivors": 0,
+    "unreviewed_survivors": 0
+  },
+  "outcome": "accepted",
+  "evidence_strength": "strong",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-05"
+}
