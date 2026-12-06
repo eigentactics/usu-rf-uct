@@ -46,7 +46,8 @@ class Pins(unittest.TestCase):
         core = {r.split("==")[0]: r.split("==")[1] for r in requirement_lines("requirements.txt")}
         # Seven older scripts still pin pyelftools 0.32; their bytes are part of verifier
         # fingerprints, so they are left as graded. Any other pin must match requirements.txt.
-        allowed = {"pyelftools": {core["pyelftools"], "0.32"}, "unicorn": {core["unicorn"]}}
+        allowed = {package: {version} for package, version in core.items()}
+        allowed["pyelftools"].add("0.32")
         seen = 0
         for path in list(REPO.glob("tools/**/*.py")) + list(REPO.glob("oracle/**/*.py")) + list(REPO.glob("bench/**/*.py")):
             if path.is_symlink() or any(p.is_symlink() for p in path.parents if REPO in p.parents):
