@@ -10546,6 +10546,126 @@
    "argument_sha256": "376e4c1576526d438fbbb57e0267369dc11280a18dbfe1248d0bbff919e05b88",
    "approved_by": "claude-subagent-reviewer (s3-review-01)",
    "at": "2026-12-06T19:16:27.563739+00:00"
+  },
+  {
+   "function": "ram_bt_track_pll_cap",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_track.o",
+    ".text.ram_bt_track_pll_cap",
+    16
+   ],
+   "offset": "0x17",
+   "replacement": "5d0a",
+   "class": "equivalent",
+   "argument_sha256": "42d1cd91f2631b3eaa58c88c943e6f84fa58be516360f4a9ed918192fad43585",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.681992+00:00"
+  },
+  {
+   "function": "ram_bt_track_pll_cap",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_track.o",
+    ".text.ram_bt_track_pll_cap",
+    16
+   ],
+   "offset": "0x46",
+   "replacement": "bd04",
+   "class": "equivalent",
+   "argument_sha256": "f2a2d90c2fbf61b24642aa5888d793e884d55aab13ab4a19abd83c62d49d7f02",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682007+00:00"
+  },
+  {
+   "function": "ram_tx_pwctrl_background",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_track.o",
+    ".text.ram_tx_pwctrl_background",
+    16
+   ],
+   "offset": "0x1d",
+   "replacement": "7d0a",
+   "class": "equivalent",
+   "argument_sha256": "6376c8b8f72442bf3a52d3105b761800653c7d03549520e9042e5f7d275d1e33",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682015+00:00"
+  },
+  {
+   "function": "ram_tx_pwctrl_background",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_track.o",
+    ".text.ram_tx_pwctrl_background",
+    16
+   ],
+   "offset": "0x48",
+   "replacement": "bd06",
+   "class": "equivalent",
+   "argument_sha256": "af596905d99786d7fcf09d3556f93baa475fae3627f8c269ea869423a658234b",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682020+00:00"
+  },
+  {
+   "function": "ram_tx_pwctrl_background",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_track.o",
+    ".text.ram_tx_pwctrl_background",
+    16
+   ],
+   "offset": "0x6",
+   "replacement": "202084",
+   "class": "outside-domain",
+   "argument_sha256": "6c44a431b9137e9d56eb27aa4e986b1b976f854a153c1b26c7125c707cffece4",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682025+00:00"
+  },
+  {
+   "function": "ram_tx_pwctrl_background",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_track.o",
+    ".text.ram_tx_pwctrl_background",
+    16
+   ],
+   "offset": "0xb",
+   "replacement": "303084",
+   "class": "outside-domain",
+   "argument_sha256": "e394ecc2050031717d8155b88f304ecb2e8b1dbf9c529014592d47144c52151c",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682029+00:00"
+  },
+  {
+   "function": "tsens_dac_to_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tsens.o",
+    ".text.tsens_dac_to_index",
+    0
+   ],
+   "offset": "0x3",
+   "replacement": "208064",
+   "class": "outside-domain",
+   "argument_sha256": "cdf9a95127bbc2301e1dd0a7402abbd490f4b33c21617ab013a4d45fefc894a2",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682034+00:00"
+  },
+  {
+   "function": "tsens_dac_to_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tsens.o",
+    ".text.tsens_dac_to_index",
+    0
+   ],
+   "offset": "0x3",
+   "replacement": "208084",
+   "class": "outside-domain",
+   "argument_sha256": "f12ce6b9cf4d50763c6fb04e5870b1d7ef20e0f5971f58a07768f38543234550",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T20:00:30.682037+00:00"
   }
  ]
 }

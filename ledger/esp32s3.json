@@ -1138,7 +1138,7 @@
      "replacement": "303084"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 285/290 caught; 5 survivor(s) classified (4 equivalent, 1 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x160, 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit result:phyfun_slot_0x160: phyfun_slot_0x160 returns only values within 0x0: the possible ones of a2 at every return of its own pinned or ROM body (rom.result_mask). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 285/290 caught; 5 survivor(s) classified (4 equivalent, 1 outside-domain), review approved.",
    "offset": 40,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan",
@@ -1249,7 +1249,7 @@
      "replacement": "bd05"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 154/157 caught; 3 survivor(s) classified (3 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 154/157 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan_offset",
@@ -5390,36 +5390,36 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/get_sar_sig_ref.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/get_sar_sig_ref.json",
+   "evidence_strength": "strong",
    "member": "phy_pwdet.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x14",
      "replacement": "972205"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1a",
      "replacement": "90a223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x23",
      "replacement": "972805"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x29",
      "replacement": "902823"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 70/74 caught; 4 survivor(s) classified (4 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 70/74 caught; 4 survivor(s) classified (4 equivalent), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.get_sar_sig_ref",
@@ -5427,10 +5427,8 @@
    "source_closure_sha256": "8826bbec842d58925d0afe6621a1bd67e211db7402f9c0e075fee9f124932407",
    "source_kind": "claude-writer",
    "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "get_temp_init": {
    "archive": "libphy.a",
@@ -8195,7 +8193,7 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/promo2/phy_get_mac_addr.json",
+   "evidence": "local/s3-lane/promo3/phy_get_mac_addr.json",
    "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
@@ -10819,7 +10817,7 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_coordinator-smoke/phy_xpd_tsens.json",
+   "evidence": "local/s3-lane/promo3/phy_xpd_tsens.json",
    "evidence_strength": "strong",
    "member": "phy_api.o",
    "mutation_survivors": [],
@@ -11667,24 +11665,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/promo2/ram_bt_track_pll_cap.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/ram_bt_track_pll_cap.json",
+   "evidence_strength": "strong",
    "member": "phy_track.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x17",
      "replacement": "5d0a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x46",
      "replacement": "bd04"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 158/160 caught; 2 survivor(s) classified (2 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x160, 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 158/160 caught; 2 survivor(s) classified (2 equivalent), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.ram_bt_track_pll_cap",
@@ -11692,10 +11690,8 @@
    "source_closure_sha256": "70bd8131519b6f925e787f8e56c3bf1c4cf9c501a3def3ce666c9bdcc53db892",
    "source_kind": "claude-writer",
    "source_sha256": "59eaf397f317e4efb68e149dca178672421eaa57f35b576a82eaf786db23c0de",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_bt_track_tx_power": {
    "archive": "libphy.a",
@@ -11891,7 +11887,7 @@
      "replacement": "bd05"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 87/88 caught; 1 survivor(s) classified (1 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164, 0x168 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 87/88 caught; 1 survivor(s) classified (1 equivalent), review approved.",
    "offset": 796,
    "provisional_questions": [],
    "section": ".iram1",
@@ -11960,7 +11956,7 @@
      "replacement": "00380098"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 188/195 caught; 7 survivor(s) classified (7 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 188/195 caught; 7 survivor(s) classified (7 equivalent), review approved.",
    "offset": 908,
    "provisional_questions": [],
    "section": ".iram1",
@@ -23981,36 +23977,36 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/promo2/ram_tx_pwctrl_background.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/ram_tx_pwctrl_background.json",
+   "evidence_strength": "strong",
    "member": "phy_track.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x1d",
      "replacement": "7d0a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "bd06"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0x6",
      "replacement": "202084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0xb",
      "replacement": "303084"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164, 0x28c keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit arg0: argument 0 (a2) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a2 (1 call(s): extui 8 x1); address never taken. Class (b) domain limit arg1: argument 1 (a3) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a3 (1 call(s): extui 8 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.ram_tx_pwctrl_background",
@@ -24018,10 +24014,8 @@
    "source_closure_sha256": "397e4c2d063bfc4636eb3eca04c31c1dfb58f1a7ad73cc2e1f9b06b667100137",
    "source_kind": "claude-writer",
    "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_wifi_get_tx_gain": {
    "archive": "libphy.a",
@@ -27506,7 +27500,7 @@
      "replacement": "b80b0080"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 111/113 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Class (b) domain limit arg1: argument 1 (a3) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a3 (2 call(s): extui 8 x1, l8ui 8 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 111/113 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.rfpll_set_freq",
@@ -32906,30 +32900,30 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/rom_phy_reg_init.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/rom_phy_reg_init.json",
+   "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "1c1a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "0c0a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "0c2a"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 165/168 caught; 3 survivor(s) classified (3 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x70, 0xb4, 0x134, 0x13c, 0x238, 0x284 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 165/168 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 164,
    "provisional_questions": [],
    "section": ".iram1",
@@ -32937,10 +32931,8 @@
    "source_closure_sha256": "e596f840a6fb844d381c4ffe8dddc2a6349e903e1fa8a55accf38f466a5ae204",
    "source_kind": "claude-writer",
    "source_sha256": "f5d263461ee6d242c53874b867290c1944d065eb856a4b71be9be1fb3b58bcae",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "rom_phy_xpd_rf": {
    "archive": "libphy.a",
@@ -33030,7 +33022,7 @@
      "replacement": "0040ffff"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 305/317 caught; 12 survivor(s) classified (11 equivalent, 1 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x160, 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit result:phyfun_slot_0x160: phyfun_slot_0x160 returns only values within 0x0: the possible ones of a2 at every return of its own pinned or ROM body (rom.result_mask). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 305/317 caught; 12 survivor(s) classified (11 equivalent, 1 outside-domain), review approved.",
    "offset": 28,
    "provisional_questions": [],
    "section": ".iram1",
@@ -39075,24 +39067,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/w8b/tsens_dac_to_index.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/tsens_dac_to_index.json",
+   "evidence_strength": "strong",
    "member": "phy_tsens.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0x3",
      "replacement": "208064"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0x3",
      "replacement": "208084"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 44/46 caught; 2 survivor(s) classified (2 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Class (b) domain limit arg0: argument 0 (a2) is below 2^4; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a2 (1 call(s): extui 4 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 44/46 caught; 2 survivor(s) classified (2 outside-domain), review approved.",
    "offset": 0,
    "provisional_questions": [],
    "section": ".text.tsens_dac_to_index",
@@ -39100,10 +39092,8 @@
    "source_closure_sha256": "054bb3b81711ed643ceef4dc5d24148ff502256b02ef12558176ef7604e6d053",
    "source_kind": "claude-writer",
    "source_sha256": "ce57eec09097d6cda8211ec40685cb01f4d65d65eea66548b9f3a96f96840d3b",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "tsens_read_init_new": {
    "archive": "libphy.a",
@@ -39116,7 +39106,7 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_coordinator-smoke/tsens_read_init_new.json",
+   "evidence": "local/s3-lane/promo3/tsens_read_init_new.json",
    "evidence_strength": "strong",
    "member": "phy_tsens.o",
    "mutation_survivors": [],
@@ -40361,84 +40351,84 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/txiq_cal_init.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/txiq_cal_init.json",
+   "evidence_strength": "strong",
    "member": "phy_tx_cal.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "902223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "802233"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x26",
      "replacement": "40f430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x2c",
      "replacement": "40a430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x38",
      "replacement": "90ee23"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x38",
      "replacement": "80ee33"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "90ee23"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "80ee33"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x4b",
      "replacement": "40a430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "702223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x38",
      "replacement": "70ee23"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "70ee23"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/simple/txiq_cal_init.c (claude-writer, 24 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 213/225 caught; 12 survivor(s) classified (12 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/simple/txiq_cal_init.c (claude-writer, 24 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 213/225 caught; 12 survivor(s) classified (12 equivalent), review approved.",
    "offset": 28,
    "provisional_questions": [],
    "section": ".text.txiq_cal_init",
@@ -40446,10 +40436,8 @@
    "source_closure_sha256": "9e127c5bb53ea4bc857d79991d01ee2b8bd1133cbbb77ebb721767445ea849c0",
    "source_kind": "claude-writer",
    "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "txiq_cover": {
    "archive": "libphy.a",

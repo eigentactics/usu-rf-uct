@@ -7,28 +7,34 @@
   "section": ".text.get_sar_sig_ref"
  },
  "branch_coverage": "4/4",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
-   "libunicorn.so.2": "283a71686ddca50f",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "survivors-pending",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "33f58c8868e985ee55b9d51a04e15c38a4b19709e1ee5c5c42b62c9885b5e7af",
+  "case_set_sha256": "9ff2c5fe24efbb8f911b9aca6ee3e9fe9f7781d3b74d13175ed09e60abb173de",
   "cases": 53,
-  "digest": null,
+  "digest": "a868cba55ff3875221499b77b806b195f91fa0f90dc7ca1d3eaedd081492cfa8",
   "held": false,
+  "result_basis": {
+   "address_taken": false,
+   "basis": "callers-discard",
+   "callers_reading_a10": 0,
+   "calls": 3
+  },
   "unclassified_survivors": 0,
-  "validated": false
+  "validated": true
  },
  "historical": false,
  "ledger_key": "get_sar_sig_ref",
@@ -56,7 +62,7 @@
    }
   },
   "caught": 70,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
    "equivalent": 4,
    "outside-domain": 0
@@ -67,8 +73,8 @@
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "e01be36cbd56bf42c4094dae8f4c4652f770b5cf402fbf97f7dfc7647b26b59b",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "c1a33f124e348c6de2ff8b2b8856e7c77aae4aa5598feba0b4aa266874b52e98",
+  "recorded_in_commit": "032b82103d463d8365dbb874fa5f4c8ff16dd607"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

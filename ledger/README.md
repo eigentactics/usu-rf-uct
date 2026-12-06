@@ -17,6 +17,7 @@ section and start offset; aliases at the same start share an entry.
 - `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,
   `receipts/efr32mg21/`: one public grading receipt per function entry (below).
 - `graded-verbatim.txt`: the S3-graded sources and their include closures, published byte for byte.
+- `esp32s3-fill-variants.json`: the S3 stack-fill and arena-seed re-grading of every `strong` entry (reduced: per entry the source hash, outcome, case count and variant run counts; no observations). `tools/test_s3_fill_variants.py` binds it to the ledger.
 
 These are the development ledgers with paths rewritten to this tree. They are not slimmed:
 the build and audit tools read most fields, including `notes`.

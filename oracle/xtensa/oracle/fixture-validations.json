@@ -6,7 +6,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/RFChannelSel.c",
     "source_sha256": "d68cf056b9c280bd1633fe1ca58ae5a86f42b9743538770def6934fef4341035",
-    "fixture": "d1c4ad9b6778d375d3c58aaaf348bfa0ee65994845a3299cb09573d6107a993e",
+    "fixture": "535c6012a4b64a9ec7679d967e8e6cdd7e93780e139a4e2b39541012bb128b92",
     "engines": [
      "xtemu",
      "unicorn"
@@ -19,7 +19,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/ant_btrx_cfg.c",
     "source_sha256": "92744c52f731737a9412ff5bf55b4cf0c0cfdeb63159feb0c1c203d1e7e0a7b0",
-    "fixture": "44a0b8a80c58cb5c5a79a05a31fcc8635255606ba8fc0754519c9f08181cc72e",
+    "fixture": "8c8e714913f82e7b04d1d25054d0113904bc31fef079adef607ea4dbc771e251",
     "engines": [
      "xtemu",
      "unicorn"
@@ -31,8 +31,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/ant_bttx_cfg.c",
-    "source_sha256": "1dafe86663cbd093b39aa41815034cd841f2ada7a6be95ef00ad755f8595a9b8",
-    "fixture": "91f61c73fa8aac4d13dc4972b5ac161bdc052118eb767175eb626f9a5bb84c17",
+    "source_sha256": "5ac72306935da5701e035c7aadc82d6a26ceb4ded2659583c0ab2325d3f89054",
+    "fixture": "3b54792b163ffad972f3fb72ad69c33f5efc22e0e96d5f0366fa483784fc43c7",
     "engines": [
      "xtemu",
      "unicorn"
@@ -43,7 +43,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ant_bttx_cfg.c",
     "source_sha256": "2da3a0aa761573b09a6ab6bd6b7b91162717fd71af8d0e1bcbf17f44e9321321",
-    "fixture": "91f61c73fa8aac4d13dc4972b5ac161bdc052118eb767175eb626f9a5bb84c17",
+    "fixture": "3b54792b163ffad972f3fb72ad69c33f5efc22e0e96d5f0366fa483784fc43c7",
     "engines": [
      "xtemu",
      "unicorn"
@@ -55,8 +55,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/ant_dft_cfg.c",
-    "source_sha256": "8abbd5919b7c40c1eb0daeb7b9b7c6e256396e061e3a829c994803bbb5929022",
-    "fixture": "de367460237d81ed1a38fd5a9537bbd128be849f7b7ba18bd68fa4ce20fae180",
+    "source_sha256": "431d87a46f1f14688fe9c2656840c511786a5a1ec9cdfb9631c83a53aa083815",
+    "fixture": "3049799902b2fb5f109a2b829217461530940eb0dff4b77482312375dc9a55cb",
     "engines": [
      "xtemu",
      "unicorn"
@@ -69,7 +69,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ant_rx_cfg.c",
     "source_sha256": "6de115d2277cc4ae77cb8e1d3c3fc1794b42798780c7c1d79ec83f91f23e6411",
-    "fixture": "962f489e57862eb07035c71c6ecfd5de3746d26afc368a129239e60c93f0aefb",
+    "fixture": "25e46005e8649fa92c16e628cdcee8e37851f4be83a25ed9fcff1d0d81945a96",
     "engines": [
      "xtemu",
      "unicorn"
@@ -82,7 +82,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ant_tx_cfg.c",
     "source_sha256": "a41120b9de9abf711ac77176217c780ff311041c74624a7a3d15b87be268eef6",
-    "fixture": "c5cb15847949e85e34c9fd42de667eaf43dc8df898a3b9f5129e449172111fe5",
+    "fixture": "7c5bf6d7cee9d226cce6bc14d09ce31a4c9dc891dd8cd8bd19ed8fc9dd074971",
     "engines": [
      "xtemu",
      "unicorn"
@@ -95,7 +95,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ant_wifirx_cfg.c",
     "source_sha256": "6b998be45820d91649f00de790ed57711ab83bc2eb5f85f727599623f872f9d1",
-    "fixture": "4202631a2a9fedbcdfa9d905f7ecf3353b5d8ba0f12c4da3baf0a3ff924f5571",
+    "fixture": "bfc3bed20387c0d3d99604bca8010194b4aec7e34f54959525fb2ea82fef3154",
     "engines": [
      "xtemu",
      "unicorn"
@@ -108,7 +108,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ant_wifitx_cfg.c",
     "source_sha256": "7e046cb91b95a078ecb3f57242be3155327909a7ac6bf04765ffe718bce90d61",
-    "fixture": "09ca733cd55ff8e8eeea14adfbe922a450247833b6cf56653e53edcb6591cc97",
+    "fixture": "19e8b4884c0455a94996989c137bbc8baf04c8a93e64c6334683a5e294100d62",
     "engines": [
      "xtemu",
      "unicorn"
@@ -121,7 +121,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/bias_reg_set.c",
     "source_sha256": "4d01686fee34f13138e25d0a57e3be9c42ebfa4aa4e842b236233a0a414483aa",
-    "fixture": "74ce7a760a03d78c441cd3cb79866e2e327268719ac3964642a6386c7e3dc00a",
+    "fixture": "f071c3a8f100f49defe9e6940593886154e7f68927dd5b3fb41dea7af8d9dcf0",
     "engines": [
      "xtemu",
      "unicorn"
@@ -133,8 +133,8 @@
    {
     "kind": "c3-adapted",
     "source": "targets/esp32c3/baseline/main/rate_helpers/bt_track_pll_cap.c",
-    "source_sha256": "ca14171d98c4dcaaaea48c65bdd306d0a03eba33ff409bdff2db513f0598a35c",
-    "fixture": "9e136d6e90facf584a0c1ab63d5bee429a15456b1e39105b25813df9473ee29a",
+    "source_sha256": "ffedd3d93a161633766fa3c2d44749b52052e41beebc90a54a7730c85622788d",
+    "fixture": "298cac540f1546e94d82571c4e8463eb7a0103ef961dd8e9dd84364bfd6a60ea",
     "engines": [
      "xtemu",
      "unicorn"
@@ -150,7 +150,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/bt_tx_gain_init.c",
     "source_sha256": "79b4757399edf748423ee017b14743a786f364eed22c5bbe371ba61c77fd7357",
-    "fixture": "b6666b4ae9aaedf7a5ab00d61772def3b4149f0c1f86eb0bbb3248024aa547c9",
+    "fixture": "87b6d003ce2df04b13cc588853820f0e1a03b20c513da1105d51630fc0041895",
     "engines": [
      "xtemu",
      "unicorn"
@@ -163,7 +163,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/bt_tx_pwctrl_init.c",
     "source_sha256": "f9af784c057af946c7d4ea7e31e57cfe0052e9ffffe242fe24ece953d47dc460",
-    "fixture": "af8cfc0ee3e01f121c4e12e5d21e61e07208fd3219e9a4d13fe3e1a158021614",
+    "fixture": "ef34e95a9c1359096e579fbbcbbca47a809542f5998e9f07a199d0636b30448b",
     "engines": [
      "xtemu",
      "unicorn"
@@ -176,7 +176,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/bt_txdc_cal.c",
     "source_sha256": "4e0ca5bbdf48c9c775f4e2bb21b454731fae342cbb71dae2c67be86069849082",
-    "fixture": "6a79c49507b1c919d81ef5deb43d3d0b1479ad0ff90c1db28ac81167c67ead02",
+    "fixture": "cc9ce22bdb7d0a243d567b2282fc82c254536bed2db0b6365b1e3e341aa35c5c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -189,7 +189,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/bt_txiq_cal.c",
     "source_sha256": "0752fa4d9bf71ffd258b2c81b9d157c503587f953067a58bcaf64cb79ba712d3",
-    "fixture": "2a0dce315a3667fa0f1d93a886176dce1a3991a7661a9d504b8fe0857e270915",
+    "fixture": "2874bed62b199a640cf3d25af998d78301dab9579cec05d1e4702b83ad66d741",
     "engines": [
      "xtemu",
      "unicorn"
@@ -202,7 +202,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/btbb_wifi_bb_cfg2.c",
     "source_sha256": "27a8de657f3b486bfd01b5aa8cc3eba1ec4ddf2a2539024a494fabc00d563f05",
-    "fixture": "00c94275925c7736bc8fa5b64952a165c9e16ca387d4b67845a4ba494e890c74",
+    "fixture": "a1adb2a26377dc39648c3ac5bfff5c537d1a113f4a935514fb535b3a9d35992f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -215,7 +215,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/chan14_mic_cfg.c",
     "source_sha256": "e29fc006af16951a6a784c283f696f24fc2ce1722aaf86ac15f78c2f533577a4",
-    "fixture": "1e5785f79fedfe746663d44a362d039d70667ab26c7c5a4ba252c7875a54a82e",
+    "fixture": "45783f848defcfc2e84984b7b32c93f4806d15890208dc8f5e58e4f0b5f02991",
     "engines": [
      "xtemu",
      "unicorn"
@@ -228,7 +228,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/chan14_mic_enable.c",
     "source_sha256": "c0da22c2d236d0a3bf7f13952f88a9cf982ba4e6901c15145c951828bb7d8c7d",
-    "fixture": "276d19a9669eeef81b1a364b89f29659b8e110a3971bb976c8916b255540b7e3",
+    "fixture": "31598346d324537157fd5e55adad18ec256400893bd7de859dbff390cad2096a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -241,16 +241,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan.c",
     "source_sha256": "800b3cca7c56a34287d120933b9ef5c319d21f1bf7bbbde51ee094c056b2dfee",
-    "fixture": "e3a166c9c313b344285400222aa4a8a06edb5ecb11f7ea914c430c63f198abb7",
+    "fixture": "e57670bdc2c1d366d9998166ffcd906ab5fd6f74f5cbcf95f99cb29cae45830b",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 40,
-     "rejected": 40,
-     "identical_object": 5
+     "tried": 41,
+     "rejected": 41,
+     "identical_object": 5,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -259,7 +260,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan_ana.c",
     "source_sha256": "076964453d62200b88262e6a1217270769c92f26d20e47fc8033deae1f36a2c6",
-    "fixture": "df3d355110782fb9874eb5c17f41ac09500ef261bb7e79257971fb5450079800",
+    "fixture": "2e24e433ddeb4d2dab3a90059cf6cd9d4b250243aec039fe326952fd0081e542",
     "engines": [
      "xtemu",
      "unicorn"
@@ -272,16 +273,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan_misc.c",
     "source_sha256": "2e91c1bb2d4fe145079164fefb4b3e38f4764923e409a20e344799b31d51435c",
-    "fixture": "ae3fc23841fd8d14dd6124b02be6ada385598137bbd022030e2935eb218a8993",
+    "fixture": "f0195930537564f0f142a63627df89f957619771762b00e9a2eb00eae57f6a36",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 17,
-     "rejected": 17,
-     "identical_object": 2
+     "tried": 19,
+     "rejected": 19,
+     "identical_object": 2,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -290,16 +292,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan_offset.c",
     "source_sha256": "9a612129764fef75859db1538555f2a83c4c9189af159818c3a0331abb76693f",
-    "fixture": "329a95604f275ac9e3fbd9dca5cf6c8644ad249470f7f2a1faf23bd0de838f8e",
+    "fixture": "f4c7de6be91d2e28c5b5ae1c521d7a2534928d50e47344e66ef6f9bbb78eda30",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 23,
-     "rejected": 23,
-     "identical_object": 4
+     "tried": 24,
+     "rejected": 24,
+     "identical_object": 4,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -1577,7 +1580,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/esp_phy_efuse_get_chip_ver_pkg.c",
     "source_sha256": "0753cbb0dce902e4e678a5c9b8f88e9d055419cdd49d55c9343daac78f3a0289",
-    "fixture": "348fa4af0527ff1018ad7801479163abaa13d9c1c9c66c3e6156ec9469d0789d",
+    "fixture": "608740543e03d9a89371fe9a4b75fb41442880ddd598df51166e3db9685ae220",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1589,8 +1592,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/esp_phy_efuse_get_mac.c",
-    "source_sha256": "5286d310d41fbddf9492ab60b49078741729d3136bbbb9a63e0e890a541d4ea2",
-    "fixture": "e79bd47260550d4412ccad0d58c89d518f161a924ee85300c0bc15052758dbdb",
+    "source_sha256": "e6ce3f0823d59a98c24943f70a73a2b427a4bc98693c490111ce88936228ce8d",
+    "fixture": "5fd195b0408fabde05f7c69d68e8c4bedbdd347939eb63fdd316fe4a9f6a60aa",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1603,7 +1606,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/esp_tx_state_out.c",
     "source_sha256": "91a58ed90519e31d5b6313045d57fbd3e93fc9ce7154e3d444817215b120c495",
-    "fixture": "244570ffaa5ac3efa1d2595b1499b2454ad776ec777cf1d0164c1b84b668d4c2",
+    "fixture": "cd03bc879a2c207491517bb155f03dfbbabc37bc7d7fa13aaf16f7df9817e290",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1615,8 +1618,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/force_txrx_off.c",
-    "source_sha256": "5294e35bd77094a7bb5b1d38f92ecdc938f06459d3e512f7d2e85bd1ca9b9e07",
-    "fixture": "8bda16b1960b2da06eac50a2c2bc2a435e38d637ffa88115e28402ce95d926ff",
+    "source_sha256": "4421333b0662a881fb781ebbcedc8bc032dce480e4c19d1ecca90dfc8f2b46ba",
+    "fixture": "24c5810fe7a61a3a87ee0cb3dca2cd57ac541f65b665e608dd771292fd77c8a6",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1629,7 +1632,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_bias_ref_code.c",
     "source_sha256": "69254e1f06dbe5e1624f3b970ca2a202c1faaad5e792fc91a6b7e424c40426e7",
-    "fixture": "1ecb1186000dea1389e9e0da150fbae5a85fdd6187fa7f33160b29e8d4a8ad57",
+    "fixture": "e22e788e20323d4dcdd8d6c814227b7a6728f05fc423a49f2870beed27c0edf8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1642,7 +1645,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_chip_version.c",
     "source_sha256": "126db45181ca4dcd69cadb0f6b63991e1ba5af84152d2855b2205ad69c76b7f7",
-    "fixture": "7acce1c9f1bc94e2c6227bfa18eda50a11dd7ebed0ba25f515e2d96c0617b183",
+    "fixture": "e6445269ee7549fada255f1d08f09f38a619d852f9708a936d22c0987aff9b86",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1655,7 +1658,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/get_dc_value.c",
     "source_sha256": "889d7883e0c513db79ee3163f8181a6f974ac46fe3a5a267dd959fb6c53d017d",
-    "fixture": "fac65b5856f7b884b27a4490f9284429b9411ab52fec4d345f823390a82ee433",
+    "fixture": "be6d69f66d785b1a3698e7f6d99374666d80b2ef33f02492b718f1b38172bc22",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1668,7 +1671,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/get_fm_sar_dout.c",
     "source_sha256": "e3fcbbbc7093efafe51709d5143ed2bdfc238f231f28fe1d07fc40f9fb42af14",
-    "fixture": "ded0f955a7af381b3ef08c51993e53bdbcc71e3c22de4bd2a8a5cf0bab325cb0",
+    "fixture": "67b06af85e75a24233f00f949eec21f50bab1e596f1c7ced19f863c012323188",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1681,7 +1684,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_iq_value.c",
     "source_sha256": "eb881ff40843bc319406c81ca6e004fffa2e1899dd83a1aa980a5fd5b5695101",
-    "fixture": "631c946dedb2a6ac75e1d4dc192d3adfda9b71931227e5c0fae0c0e93703416b",
+    "fixture": "0a2abf3d47cd59511c2c931b5eaced484b7001e4a3ac52242c803d770fbdbe4f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1694,7 +1697,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_max_power.c",
     "source_sha256": "5d0e7751d078b0d2c017aace3a2448f9b37834c8fe94d37a963d3cb5fcec5f39",
-    "fixture": "874f789dda6503a272454dd37678d9c2b47fc7417a6ca1716837272ec40b7082",
+    "fixture": "2df667fab039b8afe71bf23685c59f638acfa34856ad7b743db0a262fe1eac25",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1707,7 +1710,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/get_phy_version_str.c",
     "source_sha256": "9bc8e6a196f3efa7b0890975f4cf9b644ce35e2c3e52860353e0a4ab0b4e73a5",
-    "fixture": "f559f727a339f77118d5300d47912132b9c39d8c7f4df3e03433e680ede06ccf",
+    "fixture": "b4269238572ff6ea6e41088590a5f0449c9ff38dff480ed268aba01abd814ed7",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1716,7 +1719,8 @@
     "wrong_c": {
      "tried": 2,
      "rejected": 2,
-     "identical_object": 0
+     "identical_object": 0,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -1725,7 +1729,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/get_pll_ref_code.c",
     "source_sha256": "8ce639b56879dfa7615d3cb16395a362e723d630121481d130df526830a3095c",
-    "fixture": "669b11459c737f3381169a75c356cae31b6b8be11757013197617b736baaee6a",
+    "fixture": "662c8f41457f23faaae2bd12930358a41b6b5f219fde1045c6eff26fbbafdd95",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1738,7 +1742,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_power_db.c",
     "source_sha256": "afa6093391e40d90318bd4a1a10ed2e6a768cb559b19a8de179f7c50978a9e30",
-    "fixture": "409acece0a363058d87eedb755a2fff175a91a245efadff334ad9a83e51814df",
+    "fixture": "784fa29ab14b87d64a29f9f02aa24d4d42a0f50d7ec7f38086226e09161ccdc6",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1751,7 +1755,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_rc_dout.c",
     "source_sha256": "f9190683494d95eba92961d306f97f1024c5b76815c2f4e721bea1a8afd99680",
-    "fixture": "a8788cb94bf0292509d684c7b364320cea77f24dfb92f0b6417feda511aece7a",
+    "fixture": "5ac1a1185fac954dae3a5a859aa36520fe31d71307df08bcf905d8791cd6f0ee",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1764,7 +1768,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_rf_freq_cap.c",
     "source_sha256": "279dd559e8e6c43361f898539549f1f676889414ffcf537362e0abc65aa3f106",
-    "fixture": "28438a15e412f6694262c70ff47f5e6a4d87321bb24cc7e81815f5c709eb0407",
+    "fixture": "47a9fc08c6fa3372588e3a29b599fee5f590d23ac504dd13b7898dcf40aa7a15",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1772,12 +1776,31 @@
     "dual_engine": "agree"
    }
   ],
+  "get_sar_sig_ref": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_sar_sig_ref.c",
+    "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
+    "fixture": "a868cba55ff3875221499b77b806b195f91fa0f90dc7ca1d3eaedd081492cfa8",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 12,
+     "rejected": 12,
+     "identical_object": 0,
+     "reviewed_equivalent": 2
+    }
+   }
+  ],
   "get_temp_init": [
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_temp_init.c",
     "source_sha256": "ebeeb16f8d857ccd1c78ec314f2d989b50589d7fd01119ae85ae8edf03e6de20",
-    "fixture": "ce99fdfe410c19acc433c6f4d11cf13a073a1343469657419d430c391b905ffe",
+    "fixture": "75287c520e80ef647e395203010e9b412f2dc751c94383577267fef4fe814e95",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1790,7 +1813,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/get_txcap_data.c",
     "source_sha256": "18a258e0f425520ba7378377de91b529e2980240dfbb3e78b8d5c7147f0825a7",
-    "fixture": "0dc37634342ff201e5ddc071fd3554f3982ff655be5fc06bb84051a6901713c7",
+    "fixture": "7bb645e1c4976b5ae884c40ad8735fcb5dead40f6bbb0e559fc7f412a21de28a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1881,7 +1904,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/i2c_bbpll_set.c",
     "source_sha256": "ab4e10131aac3d5aca23cfb2f441e673927ff36b72af94c79be72c4e78d26a49",
-    "fixture": "97e8474458e454a90f9fa4ef182ebabc62efa742566b5d42615c60c88a4d46db",
+    "fixture": "3c3a590bffec689268151380462c6aa325c02df50cb85bbf92480eee3651c256",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1920,16 +1943,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/meas_tone_pwr_db.c",
     "source_sha256": "10113dacb8b69a1fe50285ae28c459df9c69ce6d5a57425af7a341d56653265e",
-    "fixture": "4d94c1f307219d188588034a051a3d7465365338713de75db88d77f4fc1ae0dd",
+    "fixture": "b26721b539d9a4819c4f1f2d8fe62ce2aa629ef341a5811a6d6a464509e29c32",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 15,
-     "rejected": 15,
-     "identical_object": 0
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -1938,7 +1962,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/noise_check_loop.c",
     "source_sha256": "1425f91dd53bc738608b82426c0df569de115308119f93becade40d43e7304aa",
-    "fixture": "b88f7c80251fe1eeee74d83724396efca7fcfca7a938c10c3cd1979eb26a6b59",
+    "fixture": "bdf0b40e2e0c2f3da42a60f92feb6c396a761cd1ee167ca23780591ad05fa615",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1951,7 +1975,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/pbus_print.c",
     "source_sha256": "0c0d2f7c921120376f75b1d2fb5d90cc60f9e5ce0e634452f39ec23e5e24cae8",
-    "fixture": "f5cf394f58ed811298b628fe8a5ab9cb54f5c8cc9534e107c161997a936b6fdd",
+    "fixture": "d72f69b06f6a4ce81ec76ad4e78d734e7e7008cf7d99f6a7929543e10583919a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1977,7 +2001,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_bbpll_en_usb.c",
     "source_sha256": "eab51ed9d6dd354a2cee49efde195244d81037722c8f04725f4238da84ec1b7a",
-    "fixture": "85491a7d507f4d81c1315354ce83dd17ddcbdfd332cc371b02f1da454fd64dd5",
+    "fixture": "84a0c564e499257329198baed99c3248d5583c18c2649b7540c386c8e720a089",
     "engines": [
      "xtemu",
      "unicorn"
@@ -1990,7 +2014,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_bt_power_track.c",
     "source_sha256": "0364dac964607d6717cb336462b24afaaa8f8425975cac74a84d96bcd788854d",
-    "fixture": "e0e95db21b35d3ce32819c0e7c1264d9295bc456c0790872917a75c5a0d150b5",
+    "fixture": "e17e3e3f78a577e00f911ab0ef14d1880fe46d5830e2e3079e2135964d615948",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2002,8 +2026,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_chan_dump_cfg.c",
-    "source_sha256": "8a6b2d8c28be318ee2f4d1b8d902d9eb1ff1a6a9812fc8ef9701c997942ed699",
-    "fixture": "4e74bce5ee6adbc88925e869e493104a10e82929fa1e7ef55737525b1589b556",
+    "source_sha256": "9b9c304763131c9bb429c161a59c4c2b24679ed6213d0efd1a8936fba714f7f0",
+    "fixture": "1baf45eac0fd75e109af72bb3057f116493f69bd5f40e0d074ec6792f857a94c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2015,8 +2039,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_chan_filt_set.c",
-    "source_sha256": "179fbdbd79ca9875f336b72123843bd85f5307ac8d2aa96230c686fe9ae93c57",
-    "fixture": "314964784b688edf9c1333a14eceac6dd5b66654fe2c039385f262025d7af866",
+    "source_sha256": "2dd81fd13069b13950b64f4d19bf3f060fe10052432d02a4ba57bceb46f9ab9e",
+    "fixture": "500348a536a10eb0502ab7efa95978af13b60411ec0f80c7c7827cbd62f6fb7c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2029,7 +2053,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_change_channel.c",
     "source_sha256": "c7be516c392eb430b404f9a0d32450f0eae3744056accb3463de1303d47594f5",
-    "fixture": "67be47076d50ab30afecf941c9055770e9a6d1b5ce44e56cf842d2ef9a328672",
+    "fixture": "d5373274b0b35d74fcb7908ececcde03df5ad5f09a108d9722edec94aad083c8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2055,7 +2079,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_close_pa.c",
     "source_sha256": "8271ec581216c409e6272e936894b46eabfa9ca21174eed905851fe6d953201c",
-    "fixture": "bdb978f6936400300896950bf41cbd46a8238baa859dcfa641938caf4853a216",
+    "fixture": "78d3451b84428ab83ee0190257ba19b0fe90b93ff3634c55152a276cdf0bab1b",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2068,7 +2092,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_close_rf.c",
     "source_sha256": "723b3e28cf0a00cf934dafb5e5224325d1566c9f4d40e8f1ecf56df617ccad27",
-    "fixture": "18c08bdc3fd1e995d4fcee8851459e0204858c086f71ffdc05c473623994a8a7",
+    "fixture": "d662d6901a178e00be023d799d12ec957293cd6b889564505086b2613dee0eab",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2081,7 +2105,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_dig_reg_backup.c",
     "source_sha256": "ec51e63763749ff1d6b3021d9be63e179c388239bce9e8ecd619343439e58879",
-    "fixture": "f001b36f391a2172f9bdd45ee294fff7fa9db14d7c5d81f22907c90f7e0b1b4e",
+    "fixture": "39e9381e6192782385fb2478c014a62ae79c0057a042d21aae6c662abd4bfad6",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2094,7 +2118,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_disable_low_rate.c",
     "source_sha256": "b5daea93343c9d55c0c03c4ffa793def2e2d57cd004152e5ab49697fd5845cc2",
-    "fixture": "0891a10a8a0f2a96e635325c02ad103e28f36015222c2ab1397b18bf3cb188a7",
+    "fixture": "36eab5998e764b947b06cb2560d1e6abe109f74e22b55e64d7f4e8cd0aeefdcd",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2107,7 +2131,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_enable_low_rate.c",
     "source_sha256": "c6336ed58a51f8ba6bdb26fc8275e0bc57d3b14a09b7157ef06b4ee0df19bdbc",
-    "fixture": "6311bf961aa37fc7dcaa6cf8b4f00302278d46532ffe759f293b512d7a46eeed",
+    "fixture": "e335aac7cfa56441a519b6598511744bb97d0cf10e0ead10455d513234c09c58",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2120,7 +2144,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_fft_scale_force.c",
     "source_sha256": "562975c6282f47dcbfa79217639a5fcfab3a1cee0dd36cba4d7c830292a5461c",
-    "fixture": "e43154d518324d0b270623b5c18b1e186158c21d27285dae77091fa8a0414911",
+    "fixture": "153903ded3c65d24a89fdb2c30af68d9fb9fd2b01df37b689a73590461c8503a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2133,7 +2157,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_force_rx_gain.c",
     "source_sha256": "7735e772e572a558a8c561d85a33f4f6366d0afcfb3efb28c125c0ae5d506bd5",
-    "fixture": "15548274edb23d7372c2b27e2071c626448a98a221740d3c2a7eb25623c0203d",
+    "fixture": "a0b8365fbd159ff592c158e7416f2607e5f474c4fd5a396473d47ab0a385a139",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2146,7 +2170,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_force_rx_gain_trig.c",
     "source_sha256": "f5a66f707a4cdc153c2e5d158883326b67f3723d8cfd0bd969f41007c24790d4",
-    "fixture": "c5e819f069a39d7f64b00951db447c9468b0ad17c5b5c243599a6de41aeb8ac7",
+    "fixture": "72d77f60d9e6adfaa3ceb073a2aa77bad117db1288f6f77c177fc34afde48ea8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2159,7 +2183,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_freq_mem_backup.c",
     "source_sha256": "701eebd35d208872b890b2e41eabf2197bad36232b68a7e497d39d09b1f266cb",
-    "fixture": "9ab176c412f7db243901727837844a0858c0f0f049d23c678136acb63063727c",
+    "fixture": "8a7e18ddc0b8baf0a9be79865a3000ccb42c70db646772e084fe742e6de298ab",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2172,7 +2196,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_freq_module_resetn.c",
     "source_sha256": "bb6efc87d6e9dd9179a69110c62deaf5182834df1830e3a08e373e242abf1f91",
-    "fixture": "b89eacacef470847d1ee67266df7a8a8c758e1e31f1a11e7de16252d6a03dffa",
+    "fixture": "6a74f954cb83cdbac467e92d28a9d25a6cc6e2fa8480ea55ffd2a8f14cbd5d82",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2184,8 +2208,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_adc_rand.c",
-    "source_sha256": "c480d716a92bc3d8320e686171b8de9fd41faace7df52842ee27866ea0926402",
-    "fixture": "ab72593371c61f5e8e1162a48aa7f8d8fe570012c5fb81db6864b7a5ab0636b6",
+    "source_sha256": "f28e2c1bfea9e91550094a799e812d2eaa7f6eeb19bfedebbbe185b8ce935c2f",
+    "fixture": "4b85bba4e826c1790f5b1a259c3158545c7dbf9878438847f73d47735804bfc1",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2196,7 +2220,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_adc_rand.c",
     "source_sha256": "a40af64ea69b669de3b22581784f48e0a9eacd3eaa259543329cdcea4346aef6",
-    "fixture": "ab72593371c61f5e8e1162a48aa7f8d8fe570012c5fb81db6864b7a5ab0636b6",
+    "fixture": "4b85bba4e826c1790f5b1a259c3158545c7dbf9878438847f73d47735804bfc1",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2209,7 +2233,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_cca.c",
     "source_sha256": "8a9cbee2ffe88c209234204dba10c9a529f11f8b54644ec141d02e90ec478f7d",
-    "fixture": "3246f0033f6ad5183a4a9d550304b821a42ebbc179af6e449f4eee8257ea85b7",
+    "fixture": "54060c50deec1fb462ffd78baf77bd510fcc88bb2b9f5c755d46956f7b791acd",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2221,8 +2245,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_cca_cnt.c",
-    "source_sha256": "7ee54bb5fc6c6db7965c74c28544fadb9801527e3fbf84971c7907007f93fb23",
-    "fixture": "277d3500e8bbc3a5e14c881d3a9219e8fcc0c1b86a60f45d6322ae5d77be990e",
+    "source_sha256": "07566b084b947ac97f3075e50325e51f099061ecf9b6bb1862bfe2dead6a2146",
+    "fixture": "d836e6b64d301749e8369b2827b640406434bd294436a0f889260c480b7c7f32",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2235,7 +2259,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_fetx_delay.c",
     "source_sha256": "93d296ec16fc833f406b876ec6d98f8437687fb6bf3a89d4f6d346e3d2c179ba",
-    "fixture": "1608fb8dc193899be5fdcb7bf65409ac71ee4c9752bfbc22aaa781ea49b5b432",
+    "fixture": "8f49df970f01be12596914fcc75090929dd294006cbd91c6056125911d30299c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2248,7 +2272,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_mac_addr.c",
     "source_sha256": "b062b968c038b98e95b4a6845353729f42b8ba04d92fbf9d4c438eaa0178a9d0",
-    "fixture": "ed9161c58e7bf08adb88ff8695d212b361e52b29a36b852aea542342ff12c391",
+    "fixture": "0712807f188b1e2036a47405980a576b7c4370d62e7a341d5c0f44dc7ce01e83",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2257,7 +2281,8 @@
     "wrong_c": {
      "tried": 23,
      "rejected": 23,
-     "identical_object": 1
+     "identical_object": 1,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -2266,7 +2291,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_noise_floor.c",
     "source_sha256": "b4612256be408d778a999ee7946edc2a3c068daeb66f4630008cf8ad943beb08",
-    "fixture": "b4fb821bb0baa96d37d71ea3ff99e7baf1864a74594997656fdbcc3fdfb2c90c",
+    "fixture": "c4ab5d891c90e8cbc31fba474c9163c8a39ec32e24282da93b2c8b9f480297c6",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2279,7 +2304,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_rf_cal_version.c",
     "source_sha256": "2bf65fb22f3301db86b96e5284af0eddb4dcc4879f63beb070cf46c20bfad72d",
-    "fixture": "78dea4cc6893526130f58c8145b0fbf7a34b79fb996491ee54a673cdfac466ca",
+    "fixture": "63e9f4202b7332b30689fbe01e468e4f8ed873ac1870db6e226a161cd257afed",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2292,7 +2317,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_rfdata_num.c",
     "source_sha256": "320d3a0005efa6dc9f9d5460e98e478f380b49745a5f05c113d948df0a8c752d",
-    "fixture": "1ebf748541106dab025cf99d16ebe256f1a0ef3113ca1fba21c0f0bf74ae5c37",
+    "fixture": "446d943cf1dee88a91b2b06472d2c4a9974827a97ef35abb6a3f6aa664466701",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2314,7 +2339,8 @@
     "wrong_c": {
      "tried": 63,
      "rejected": 63,
-     "identical_object": 30
+     "identical_object": 30,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -2322,8 +2348,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_rssi.c",
-    "source_sha256": "542ba5e46cd4fae0cd19992cfe7ed81130a6f79b327fcbc1b00665162a953b10",
-    "fixture": "7a34866706ae4df1c19a457afd9142b8df24e93e096cb32dd7c29dfd2c2c6668",
+    "source_sha256": "3d65f720b42943f4d465e1746e2fd4a9b6d3f858c1bd92e9ef2a330de45f9435",
+    "fixture": "8c4121551a480941533f925841087fb5d39db6f3e78cd94ee1082875649b6d0a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2336,7 +2362,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_rx_gain.c",
     "source_sha256": "24a3f02b5e6c8cd90799ffd128b620af165382f0a351e2b7b29280877f585438",
-    "fixture": "3dfbbf254289e410b2896e02646813806ff853b5fd8f09767e4946ee88b65ba1",
+    "fixture": "790d697bcedefc61f5b2017c7c6cac74b2d35af0e7fbd986a05131d6b64f2acd",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2348,8 +2374,8 @@
    {
     "kind": "c3-adapted",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_tsens_value.c",
-    "source_sha256": "14f8bb2d68f93a0d6b1dc216eff9405a511c3732917ed173883c6f179afd4dbe",
-    "fixture": "6adbb37963f8706de8668d5e548cf682d27edbc6afd18b2de3cb644610dd371d",
+    "source_sha256": "8ba95b5b3cf31170ff320791e38058a8276009af6bccb6218adfdb7175a484c4",
+    "fixture": "c8991d805332f1733126e73f9e2c86b84ca2a7d6d30cc6d378e0bcb1319ffb54",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2365,7 +2391,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_tx_rate.c",
     "source_sha256": "94fea614186cb374589323d5a560327e9dfb59c6e999afb4efada55ea23eed42",
-    "fixture": "5fcfce0dd07be0f21fa5dc54159013eeafd974f27a8f6e27474919150f1a80b3",
+    "fixture": "b0ba78aeb1d8c317485abe2c45136c221f203e083aca487826cb7969ae0f2d2d",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2378,7 +2404,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_tx_seed.c",
     "source_sha256": "7bebc984f1d692c33b50d02ed6a236e03660c1659cac339c040ae0209c4717be",
-    "fixture": "0bb32c354d3998bac5cbed9b5d0885d0430bb8fdd119d61dbd43b06f33a2b0f7",
+    "fixture": "11b00a5636fd80357ff5d95d8561e24212d2de229a5e664335844189f41e8081",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2391,7 +2417,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_txpwr_param.c",
     "source_sha256": "3eaf362d8137415ec8834a413227b9217a01a01cbb1dea11059e0100ba470591",
-    "fixture": "a3a7440a7cd5aec14186368cbf03d03f690f3cd519913c6350455b8f586a08ab",
+    "fixture": "116be99437e327565104ee35fe77a90a273b95a0bb3f4581fcec24bc6e6ffb0c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2404,7 +2430,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_get_vdd33.c",
     "source_sha256": "2455c5ce1cbfc13ca5661c69ebc9a38c5edf1f8b3b33660f44194e1694328b4e",
-    "fixture": "bf05e2343984edc222c6d1abcb8e433569b25a6f20056bb1e44c0bdc9025c698",
+    "fixture": "5e3c1a9d5e8d25f482094dc3fc9b0d84be1303c94a5ca8424cabfd6ee09e9b5e",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2417,16 +2443,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_i2c_bbtop_wakeup.c",
     "source_sha256": "cfe9a5677e9d8c6772060340c3f9088ff39a0640b6a9011edb9e0855a3b722c7",
-    "fixture": "8e65ac42342c65e5b75d6cac345316bdb3be258e52393315326e190fbb1f2806",
+    "fixture": "ea9eb8e8fea67712cddb6e9cc0b26de8f3461c657df3fbc1b0cb5c65dcdb2984",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 10,
-     "rejected": 10,
-     "identical_object": 0
+     "tried": 12,
+     "rejected": 12,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -2435,7 +2462,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_i2c_check.c",
     "source_sha256": "ea73ca6a38ae8ff3edc53b442cf190510fdf2e9fb314c8d171b52c7a9c7cfcc1",
-    "fixture": "c4f2087d07841b4e8b7af500367a28d7bb1f9d078feb9830abd5051b49e9080e",
+    "fixture": "6b1f371051ddf50355660c27540cbd4dcb0e0f35651e38b61743a6b6fbea1e99",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2448,7 +2475,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_i2c_enter_critical.c",
     "source_sha256": "6f2e76e323ae1646cdc05430c1851f1018f09767f264f9785846cbb94cd46de6",
-    "fixture": "67b8cb490c8fc0fabed6c0f96090941b2022b65ab2b704b5bf75f53088f18df3",
+    "fixture": "fa7562b0f791c0f73da79d0f003123bd832e062111b750dbb1986b5e155ac492",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2461,7 +2488,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_i2c_exit_critical.c",
     "source_sha256": "8a2bafc0ddf5868e8c5d5456f1a6c4c0a1820d4cd1dc2688102b09182ce55389",
-    "fixture": "8af6b286bd5b920df7fad8479af5f1a939ba8fd3483c4c346d73a1f545c041ba",
+    "fixture": "3de6dabf694455be088adc1c447198bb22a6390052006b5e7416d703a9fbced9",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2474,7 +2501,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_init_flag.c",
     "source_sha256": "20bdca63da106ab3105980ac28a9c3f50458c92608ec4503c0be512f18c35942",
-    "fixture": "b39859db8af7fbf9d7bb0e21645d7046eced3b6cb46a786ae369e8e8136c5c76",
+    "fixture": "4273fefc39b41b229f7546cdc71642ae3dcd0143091ee3e7541eb711280858fe",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2487,7 +2514,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_init_param_set.c",
     "source_sha256": "bd5ad08228aa884da7cb73729b697e9d549f51c5066e765da44513beacfd4937",
-    "fixture": "ec6389b44d5b73791a21c90387b2034965e8f2cdf702b1cbc9b0b4558b718d38",
+    "fixture": "2e01e15b99662f36a490cc4bb97f1a1655d17ff93e9a593186aeafee28423f66",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2500,7 +2527,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_internal_delay.c",
     "source_sha256": "77f075e3e9a9fa5b5b70d0afd152e08dc30bcf398e42712d6ca451f1a43e133c",
-    "fixture": "79500e4d14335f10f1cac2db82f3fcd252d04f655973d5b1f16a94f56024ec7f",
+    "fixture": "6ce204aa002e6852182f9dd0974e3691ac22e2abcfceff21ea549c5c630abe07",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2513,7 +2540,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_param_set.c",
     "source_sha256": "abc97d523ffc7625a8dd2cd0b242049ab6116bafe0d3242081bf166cbd7aae8e",
-    "fixture": "daf4a42537eabd780575b020f4902eb309e59cccdd98180e1b80d68d3dd82fbf",
+    "fixture": "3e647bbd2c5763a22debab434334d0793f578b22ec724630ddf936242e058007",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2526,7 +2553,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_reg_check.c",
     "source_sha256": "47e6f836ffdb2df30b0f75dbb59689b1623357392dc90060b389834611f339be",
-    "fixture": "71076a0d523270104495097b1d45ba95e2485d1337d4fc6f154fd27dd1323286",
+    "fixture": "8910fdfc63931c43435fae0f399d530602f0c85ab771d06f2b73cd7c1891fcee",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2552,7 +2579,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_rfcal_data_check.c",
     "source_sha256": "3a14591c4c6f776fe04d744a4b621dbd703aee249ce5a532515c38ea4a884c5e",
-    "fixture": "7ed77356e1c09bb903f8c0afb4195399d7cd9a590926d3a3d5dcf3b91069c803",
+    "fixture": "fd88ea41ca2687987e6fb7600493468d2a25b78341213f27b81094c71966854f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2565,7 +2592,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_rx11blr_cfg.c",
     "source_sha256": "08e4ab79d4966f9c1db996bcd3ef7eb2960d4a34d1ebb61b3d886b2142cf4498",
-    "fixture": "998de7d12c5ac2bdde7010371146df9187d307dceb7d17a19c081f08717be085",
+    "fixture": "e7ae6168f559de9911685977efe0cc2803c27c524aabdec90a515c98ed8d0d16",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2578,7 +2605,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_rifs_en.c",
     "source_sha256": "c13549353624ac08f055639a45a6c9f7775c60280ef24278f33aaf1579ac7509",
-    "fixture": "aebbb0b388aba4e3bf67c4574f66f4723d9b61d310872cbabcf8c30aad908e79",
+    "fixture": "4cbe2e857170db280f9ba27f08c306ae5511b0c7de88693b9cdfb9245518c797",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2591,7 +2618,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_sense_set.c",
     "source_sha256": "0ec818fce374547d63ad733b4b33558fe808f66ba6443c12a5b04063e6651f09",
-    "fixture": "65fd6688b8e647e6977f310a473da544e969e787677b4f323bedc1b63ae99d6f",
+    "fixture": "46748aa8fda94f228cba2f6b3b52fc5ce6d9452039ae16b2ce1c9e7fd6cf9189",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2603,8 +2630,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_table_init.c",
-    "source_sha256": "355bb06cbf913a1b7bf4669eeca007c4bc7407672b4b3db94bf89fb5948cd29b",
-    "fixture": "4caa5cd7dd2db2e2d6bce482ac1f070a069b5217c0c67ab21b17591b24fc85da",
+    "source_sha256": "6ff85dd3f26b4ebf74103576b79785481bfc70d0aaee47e6f04f1bab947776eb",
+    "fixture": "b27e84d5e7697cbcd4e9dd699d4fa5e5b0ad1979a24a8f8d5f4f63c7f9b7ecfc",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2617,7 +2644,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_cca_cnt.c",
     "source_sha256": "d5652ffd60a9e07308b29c10f874534653030a48152456c62deac16337c17026",
-    "fixture": "349dabdf4c2607f46fbd97e109743ad427978e7b5f2e43991c4a01303368745e",
+    "fixture": "5eb3027627d3bd0a81c8856a82d36512140dcd36767bfc9d4ce96f7c49ebe662",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2630,7 +2657,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_freq.c",
     "source_sha256": "f1776446f565485792f159d04e8e9c9a9645c3c21ac742a264432ac157962464",
-    "fixture": "b276ab78e3ae27216e4c91781f4def7e6f9f85421c954dfb382578e76ed26482",
+    "fixture": "cd201b8527504305653de692cf3b238d9b6f11545082c6a54dd2c01364cdfcc9",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2643,7 +2670,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_most_tpw.c",
     "source_sha256": "73bca31b50193f541c93ba43ec2b64a0386b3c7121b7e3ce5b4dc5e61fb26d42",
-    "fixture": "4217dde4722dd3012ed286e21c3af90f07a77b422586f3148f762160136323b3",
+    "fixture": "758f8a48e533f7ecf857fbe37e4e0a67ef35ef85af7e13bfd26563b58e4c431d",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2656,7 +2683,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_set_pwdet_power.c",
     "source_sha256": "d9f6ac2073a97c63def86bcb21c62c44a84e4f93c17d1d65509a37f5c2e92d42",
-    "fixture": "a8332a4e6cc4d47a40e075158d778911fd0feb94836d08b16623476d5c83536f",
+    "fixture": "e77660d9bac26ed02f55ec30227803e9e6e87a75d91c3d9d285ff2e9247094f5",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2669,7 +2696,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_signal_test.c",
     "source_sha256": "9726897be8d9c926db595c4b51021fcb5e497a57a7f66c9607283ac2f18df528",
-    "fixture": "646fc311e886fcfb946167d515c5a97ca3112c03503dcc29fe02b85a6bbb7009",
+    "fixture": "e0b0e902b71d283e92eeec439495df6750445f316b832382d3f94d3ada09467e",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2682,7 +2709,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_tsens_power.c",
     "source_sha256": "400f18e5644313cf049a7b5d8400e8e9e460f212ced1de126e6850762c350ae7",
-    "fixture": "24fab651147e2977415ac84c3d59bcd691713b57561326d52533fcd6de19ac1f",
+    "fixture": "dd51535669224a05fccd840e9c5ca59f0412c16bdfbc39c89895e61b57dad179",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2695,7 +2722,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_tsens_range.c",
     "source_sha256": "c264c912988b52cc31e3c10106c305cfc1395c00fda4f0a72b438474ad137093",
-    "fixture": "5e97bcfd8060f1f4c46d037775cf0f38e8d1ed11ec68aae56141870af43299cd",
+    "fixture": "8f6aec5d2d36a3b8a662a9825d9d36135bbc773338bcdf1da4cc242f9e581350",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2708,7 +2735,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_set_tx_seed.c",
     "source_sha256": "b6f460082504ade312de038a60f40a9fc3a446d9bbf5e56ac494b8565e5e7eef",
-    "fixture": "e19c348b0758c55ff4bff3e2d9318f6df0a36d42d58388440bf3fef590a9c8cd",
+    "fixture": "fc063a2a6116495052daf909e6c064d44b99f96788e460daa8eedb3f83efabb5",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2721,7 +2748,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_set_wifi_mode_only.c",
     "source_sha256": "788c52cb46b8eb244c064fab09d7a70dd01ec6017a035863ae5fda8e1abd8aeb",
-    "fixture": "9b26eeaa694c0ecd3da3f6f48dab1bcd3800898264e160bdda4f4e9042c5077b",
+    "fixture": "07cb21940bbb489e4e5f3febd429211b40f492524e1d7597d6b47b035d1c826f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2734,7 +2761,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_track_temp_debug.c",
     "source_sha256": "b6caa627bda47bf5405da837e5a09e9a503f1e4cfa79d273b9870ee6ecb370ac",
-    "fixture": "1e238bf2d3a92546b9ebe17c128c8de5ef147bf61914a06dc40c2e75c2d9008e",
+    "fixture": "0da156a162380d35e2006a3fb99d1dc1b27a585032c62513ad06dc0b3a060d59",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2747,16 +2774,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_tx_gain_print.c",
     "source_sha256": "46c60a8ec9734133905f28748a2fdb8a423c354114a1218f6dd3f74e535c841c",
-    "fixture": "b4046485bdea2e86616bf50e98b4f6ada8471f7fcb928156457df5cdce2e15b3",
+    "fixture": "d781f69bea2ffcbf0e071b96b0692a113c62195209e1e688b5edad8f12c558e3",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 47,
-     "rejected": 47,
-     "identical_object": 0
+     "tried": 48,
+     "rejected": 48,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -2765,7 +2793,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_txpwr_backoff.c",
     "source_sha256": "249e9ded06da7382f44e1d49dca32b41346e6ef755b3481a378b966cacb77a9e",
-    "fixture": "7fc48df7c2d170b257508cc43f55bf94a006233ed81342dd8660e8e650388ef1",
+    "fixture": "2a3769430035b3116d4641c244e7f5dcb709103d8165b183d2be7cf219400658",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2778,7 +2806,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_txtone_stop.c",
     "source_sha256": "4a8ea61f8d6c27f892ab8dbb33354178b5d548e214eebf590d56d7bb35e69093",
-    "fixture": "1d5bee9badddaa0eee9b26164b3e9aa296913b05bed4d72af214ffa285197e90",
+    "fixture": "a40acfc28d9f06f27927d84f9a850d3fffb3a019973d3a77062193cf96c471cb",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2791,7 +2819,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_version_print.c",
     "source_sha256": "a78513c808f10238ec33c47d269395924570d6cee7ad67e04ca6df6ba02215be",
-    "fixture": "d8b43b0159dc681c513680e7f2aca9ef0b2d23cd91706e50ff37b7c8f3a7d0be",
+    "fixture": "ce011c189b02ebbe73046dbf45e7f35dcb49f0600c601456a22d76c803b4bab7",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2804,7 +2832,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/phy_wait_freq_hw_hop_done.c",
     "source_sha256": "b427a23b1b3132e240febabdfba852c37e3d8f3e46854343d092b98287eeb2e0",
-    "fixture": "d2248a89f4c1f60e484c85d37f081ef2bd60054eaf9467910b7a25561f18745b",
+    "fixture": "a66328942b9daa7e76f7b01cbf90d4d9964a261686cfea79f31277593990e1e6",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2817,7 +2845,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_wakeup_init.c",
     "source_sha256": "d758259a85498290d850c88f4eb3d099c15154e6383ed6862fd4f9c85111c2ac",
-    "fixture": "a3dcfb85021282caa95f5de5a5fe1e3dc5a4897f5a89fecf535aeb0345e6abbd",
+    "fixture": "f220ea634aca55218c2091f0efbfb522bb3f22df2a856d891c1655dfd5553c0e",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2830,7 +2858,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_wftx_ref_set.c",
     "source_sha256": "1ec33f2aa7fe44dd2ca9897644872c60cffb10259a61260b614c9f8219cd4a84",
-    "fixture": "e4c1d1aca5cf7a8f16ae3761c5b8652d1cfee66b28f1ea6770d11911f4a83f07",
+    "fixture": "a18682f0f3ab29955d6fc94054f03feaa0b3257cfae41b9a6b5fdbb4669ef2e4",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2843,7 +2871,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_wifi_enable_set.c",
     "source_sha256": "53516c01b022b296586f419bef69096935ef6dedc4fdb1d0a34ff6da2089b988",
-    "fixture": "74d87ba68015319c3a9401b4809ebdf3acd5ae2402f315f12181fe3cd671de21",
+    "fixture": "7f8875ea07f1c7f294f829b95e69b90afb5e12cf49a4792eae772ec41244e664",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2856,7 +2884,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/phy_xpd_tsens.c",
     "source_sha256": "ee8750d9027abe07ece664ac565b14c099fa5f7ef6bb71fb004b74d7fad24053",
-    "fixture": "6d8ef0cd4734609e0f4754e03b1f65b4c13bbd998cdf40fc30b9c2e0a840d4d2",
+    "fixture": "b4ee9f7d752b0d2e0ba2afb052ea3d253563473268073f6a7e3018a59c05eb3a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2869,7 +2897,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/pwdet_code_cal.c",
     "source_sha256": "b891f5140121b23cb04327c75f9b7e65a082da4daed0a4d37c4d62b3fec63e89",
-    "fixture": "349a9f9750ab8531af013d9e078bdd1c16762c7ac06f01c13f91b97ca6ea86ce",
+    "fixture": "0a3c416c430e4df50c0b2c1eba3277339409d65fde826781c504c04368206bd2",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2881,8 +2909,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/pwdet_ref_code.c",
-    "source_sha256": "3893fe5e7702ba364a5df203b3cc0ecdc131b02071c88922ef17a4101163cd08",
-    "fixture": "25f055efdc91c2cc8dbe2cfbdb448d552406b530690e2ccbbc09dfc5814dcdeb",
+    "source_sha256": "c8eee8925747598156fb7d53549ee0df00e2f639481935971fba4eb62f78512a",
+    "fixture": "31848d66267d1bb5337bb64b4657169c3c7ca47be971330b07bf34354611eeaa",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2893,7 +2921,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/pwdet_ref_code.c",
     "source_sha256": "2e06dc77571b42c478193b93e8e8d26726050985f3a9e925dd8d252bd1a3c5f7",
-    "fixture": "25f055efdc91c2cc8dbe2cfbdb448d552406b530690e2ccbbc09dfc5814dcdeb",
+    "fixture": "31848d66267d1bb5337bb64b4657169c3c7ca47be971330b07bf34354611eeaa",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2906,7 +2934,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/pwdet_tone_start.c",
     "source_sha256": "e9c7954e5bb79af2e893008c75d037a6ef562768248a6253d9f45a62f35bef6e",
-    "fixture": "125a4f923123adffd737ff49bbb9579935cb2c8494502d40a91894c2b24ad6f5",
+    "fixture": "28fb3f0df38738b797c87f156872604f03fbcf6fe7d5186c09b613c3acefb891",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2919,16 +2947,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/pwr_limit_force.c",
     "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
-    "fixture": "33672faca96a85f84a05f56ef82fa6916b33307f2242a00dc986d3a9e35c4165",
+    "fixture": "c5d4442effbe629270b171f44921b685f840ff0ea6bf11387bb430534385cc2d",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 17,
-     "rejected": 17,
-     "identical_object": 1
+     "tried": 19,
+     "rejected": 19,
+     "identical_object": 1,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -2937,7 +2966,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_bb_reg_init.c",
     "source_sha256": "19e3f1403f3c4dd9ff3d476b4e3504e05a5c8d2971b4343cc3e65ff2e620d72e",
-    "fixture": "8ddd537501b3ecc1de7129aa7b80c9aaaa55e5b39955ddfa57591d5660b86c6c",
+    "fixture": "cd52feac67c32219c38b58e1b7fc723e2c0dcfb05452237d89073d6b4d6bf9c8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2950,7 +2979,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_set_tx_gain.c",
     "source_sha256": "4945e2baf69f6b15b23d1bd11e6076ea33b93808aff8b10d2f7e8757e24d06f9",
-    "fixture": "08426233f0322267a0b87181943b18efa5676a679f567dd429550e4a1d866eba",
+    "fixture": "206f36ce29fe7ef4c4f7a94ce5dbe50d516968b29ceb4aa4c5b1eb25577bed1a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2963,7 +2992,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_track_pll_cap.c",
     "source_sha256": "59eaf397f317e4efb68e149dca178672421eaa57f35b576a82eaf786db23c0de",
-    "fixture": "7774d5ec3b6bc6291c774d8c20438afed2cfc4f7ae3dd5f9e285985bd8f5fa18",
+    "fixture": "7e8d8b03b79e91e61627297e8cf589a98c77462e74a3b5c65fc0ec946794fbf0",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2972,7 +3001,8 @@
     "wrong_c": {
      "tried": 17,
      "rejected": 17,
-     "identical_object": 4
+     "identical_object": 4,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -2981,7 +3011,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_track_tx_power.c",
     "source_sha256": "ed1c1c881f33d8e0ba032d2dd250da56a02b7c67df47a2d43b7fce585a64b281",
-    "fixture": "0f0e125a0c555866f38dbb195d5d92f5c34e69b02dae0192adaa1afeef268a7a",
+    "fixture": "3df546cc21f1685e305943e05dbdbfb4421146069d2eab7d5ad97f3c681aba93",
     "engines": [
      "xtemu",
      "unicorn"
@@ -2994,7 +3024,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_chip_i2c_readReg.c",
     "source_sha256": "c999eafe9b2bf85482aa9652553c82dd6901070fcf155c51e47a2b4246810cc6",
-    "fixture": "965d873bf5d07ee75e42ef99caef8a0ca3086458ad7c5453992d1bdee6874940",
+    "fixture": "12105d6be112a596fa988df4394d1ff3d386b8710893d7d05ee7fc2aa045334a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3003,7 +3033,8 @@
     "wrong_c": {
      "tried": 8,
      "rejected": 8,
-     "identical_object": 6
+     "identical_object": 6,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -3012,7 +3043,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_chip_i2c_writeReg.c",
     "source_sha256": "e4988f3bddb9e744747ce2927a337a5779ee5b87f80364bef53dcd7c2f6fe449",
-    "fixture": "d2ff8ba836d266d1b06a3c542a4eac4b76902bcb0a9537c694cdcd9bdeeca318",
+    "fixture": "d3ed147cc0c78cf9338054f0a8b7ec8fcb8c1368452e66344d5d8a0cf17e384e",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3021,7 +3052,8 @@
     "wrong_c": {
      "tried": 17,
      "rejected": 17,
-     "identical_object": 4
+     "identical_object": 4,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -3030,7 +3062,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_disable_wifi_agc.c",
     "source_sha256": "4fb24f9a5e58a4a64175c74c6379c108d0dad2adb8e3f3786e72e725764ec5d8",
-    "fixture": "80abe76ab65b1e338a0053a3d7fa624f64ffa113abf10b2e3b00d2ce9c1efb1a",
+    "fixture": "faf4390e2f58acd48c51f07c5b34a009c378f9cb8b9d68b009014dd60297f1cc",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3043,7 +3075,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_enable_wifi_agc.c",
     "source_sha256": "f9149d893ea4af00539d409b75106eaa9eca4af8964ae03b84279bd836b35452",
-    "fixture": "925a2431beff82b8d2cbdb25106413ecb23eeddd69806dce57de90690b1da5a1",
+    "fixture": "357aa781fa779df2c5d92bcbebe7a20c07960f5bb0fc650daffe4af31d75b2d7",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3056,7 +3088,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_fe_i2c_reg_renew.c",
     "source_sha256": "ce7240804684e69ee7f3cd9dbab2b674a31e0a888a754ffba266ffecbcda92c3",
-    "fixture": "2b49b91436041c6979d2f28d26588b33d520a8415e58cfd7c23141a49252f9c8",
+    "fixture": "000ec8830e4d3586b06d5e7d495cca664084928f9f430a448585c2403c177c39",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3082,7 +3114,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_pbus_force_mode.c",
     "source_sha256": "737fdec8e4824f0aedf25d9648e69b10e6faf5202e165b75d9f35c1a0572fa7a",
-    "fixture": "c6550b4a6f10fcdbc22f68bfeaee682339a33a9846fedc0fc101e37f8cac4355",
+    "fixture": "0458e649df401563741c79af075e7375fca78029b5fa4e62784506e17e49299f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3095,7 +3127,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_phy_close_rf.c",
     "source_sha256": "19e595c9ab55c81f06bca7d7434d1b6155435c88d08b757bcad89cbd6f219a4e",
-    "fixture": "08a470c262bb0d379f7e7dc05b9d28c8af73d8b06dd02d1977c09ec082ba80ac",
+    "fixture": "2f87a4b26e1d77dac3c614facfe44d5907a0dc0f8a46af96f61a9938a83b8d71",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3108,7 +3140,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_phy_dis_hw_set_freq.c",
     "source_sha256": "09289e8c71033965064bd0adb49b1464646d72096e37d5463f0f5be3a032bc27",
-    "fixture": "fddc497f17f1f2480ecb440d0a5e4db4fa52bcaed5bfa77052c8f081017d113f",
+    "fixture": "a8cd69b132dafcb00df807bc2958431db0b86037fbb85ab659c8425c180d2fd4",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3121,7 +3153,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_phy_en_hw_set_freq.c",
     "source_sha256": "35b5ef5c3a407172199e6db6f9d7721b9cc5ee14031bec0a45515068e237609a",
-    "fixture": "2f76d394f19bcbf8392ef1f9aecca17ab4ff374430fd2d8ab1f6cf2f7433f2f0",
+    "fixture": "58dc12ff80a648a40fc7104a1376d1e40aac0480e100bed2d6b09eba6b9a48d4",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3134,7 +3166,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/ram_pll_vol_cal.c",
     "source_sha256": "1b47a08fb2ebee8a973288925067c39326f1a2d316e1cde9a8fd765e1413a2b0",
-    "fixture": "4d39614643a40fd1ea28413d6c78f9410b2ad0cd6d5e30ff663d112e40280a5a",
+    "fixture": "c6902560e3debef68b372fd430b0d753925a8bdf3a53e754ffcdd04528cfb273",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3147,7 +3179,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_read_sar2_code.c",
     "source_sha256": "1859ab8ae6d6625911db2c38a4d267696d5be7c9587842339c307d5411e80891",
-    "fixture": "70b1fa27543ef1c1fce85267e9b086d13d3642a956867ab367843166a207a920",
+    "fixture": "5a239b476c0e19b4ba9a944d4043690b178be6870f2313a7f5b5c1c1bcf8e543",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3160,7 +3192,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_set_noise_floor.c",
     "source_sha256": "477fd96b85f37143ab2a2d21e1ba26370e51f2efc68cab746ea2f1ecf07c5926",
-    "fixture": "eef3bb4abcdcdad41abb7065c65ede3ff0810dbaeec0327cb0cb8d7088c25db7",
+    "fixture": "b967ac88c81bdf398e7c5b49e79ba49af171c1d3a26c25959da47d996a4cf99f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3173,7 +3205,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_set_pbus_reg.c",
     "source_sha256": "922a8bcf148f6648d7d36809d3640f25d5c458d520089715c4f4dadf2111085d",
-    "fixture": "682c3b15700ad0a6232c7de4af9ac9288015bdf2f557c15d3e45afa0d8ccdaa1",
+    "fixture": "0388f18b470eb293fe6612f0f1badc2123dc90a954e0913b739922ff56d1e581",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3185,8 +3217,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_tester_bt_cali.c",
-    "source_sha256": "fd6e045ce4f0c9be088314436f29ef60a6164884742cf1c1efc662fddb60b723",
-    "fixture": "6dbd301668600c8fc033dd28dccc40fca198b53eeb6a1eddb38960d291675a41",
+    "source_sha256": "9c21ff5edaffe18088e0a19615217755a2e5e4cea6fbc75eb72f13f156a612d2",
+    "fixture": "e66a2e7e734bba97b3eccfa41acd01fb6ab14fe610f7dca9c1ccb422a91a60b5",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3199,7 +3231,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_tester_wifi_cali.c",
     "source_sha256": "985f182c82529e3fedefe0fb46adb3a652b49ce6a21e284389045f44e600cb27",
-    "fixture": "b568b170be528a99b201a7f8d0facf4c3d213bbad3df2469c8662db68e694248",
+    "fixture": "700736029fecf03772a67944987fa861785089f631fcded5d8b69a453c03ea4b",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3212,7 +3244,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_tsens_code_read.c",
     "source_sha256": "6c516080a14aea81812c3a456f6584fc4baebff60a7389655a167398ba31aee1",
-    "fixture": "953f9e9f753c1c49d25ba77e78ff0a0019cec90e0696ebe186cdec70d182c42c",
+    "fixture": "29132436ab3e6034974248bd9e7ff72b544eac36206b380b026d0775b3a39707",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3224,8 +3256,8 @@
    {
     "kind": "c3-adapted",
     "source": "targets/esp32c3/baseline/main/rate_helpers/rom1_tsens_temp_read.c",
-    "source_sha256": "24bdd0adc1eac3fccadef6d009e868c3be50cd4e106a58924ff50c45cf3fa61f",
-    "fixture": "e326bdb47bb2d091906032306c596f2b0100b431de2ce176faab4766023f1773",
+    "source_sha256": "17c8dd7ee82a505a28ea93b01ed66bab8a36d62d0b1551b2394b51c324a1a429",
+    "fixture": "ca17dcd5f53ccd384e77638dd5808f67194ae64a73d4e4ca81be15dba732567e",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3241,7 +3273,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_tx_pwctrl_background.c",
     "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
-    "fixture": "87915fc7bc75e4a379529b22d816862ca7622a408f05b325362d44439de25993",
+    "fixture": "970e2d0e454e5404fd787886cc8c4e59d7676893380c0cff49452cd8f82a433c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3250,7 +3282,8 @@
     "wrong_c": {
      "tried": 17,
      "rejected": 17,
-     "identical_object": 4
+     "identical_object": 4,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -3259,7 +3292,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_wifi_track_tx_power.c",
     "source_sha256": "cb800cd608a7775fe4280eef54bd57f430682e3101e99ed40dc3e2edfbb9fe6d",
-    "fixture": "73db021ee3e34765941c40f468ae67586d1c2b2b94243caaefb6b682f86b1d50",
+    "fixture": "60f30fc6b9f2242abc5798297cde1b89f95fd15aca5374dc7e057dfaac5a1f3f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3272,16 +3305,17 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_wifi_tx_dig_gain_reg.c",
     "source_sha256": "3f61ddbd75047a766578a9bd4957bf20a2049d6fe702b6d0e753ba3d364a0b5c",
-    "fixture": "9832625ef8794efd99a2c15f0bd55e42c0477b9ecfa9dd0f3a0d1d3788224991",
+    "fixture": "d84f71e3a17befb5e176bedd731406a6d5d81488d83b97fb1c4ab78fe39e33aa",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 36,
-     "rejected": 36,
-     "identical_object": 0
+     "tried": 37,
+     "rejected": 37,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -3290,7 +3324,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ram_write_pll_cap.c",
     "source_sha256": "82cd205a587f4fb104628e22b8331b3141fd2dcfe41ee03e6820bfb677983848",
-    "fixture": "db92d0c0f6f369b10fde8a90548978cdddbcdf865f736ea408e1a9685ae2b0b6",
+    "fixture": "de9787558bc57b787fd7442a522c6b70f62c174ab1e0ba2f8dfafb325a2a2a41",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3303,7 +3337,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/read_hw_noisefloor.c",
     "source_sha256": "1a803791436c0876eb15e95fbafda31f5e23a0404adb29d6594929126f837b47",
-    "fixture": "d3741910623a439ee7f4db480845cc1f6b3a9cbab534dbe8d933ff54016c62b6",
+    "fixture": "e8d44ce83bf683649ebd796f0b2317d79185990642c81567bc0e6e862634b12a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3316,7 +3350,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/read_pll_cap.c",
     "source_sha256": "9e30e5f211df20b823d4821aa2027aff704305a2ce28984fbf75221b3e100093",
-    "fixture": "d1c4ce6a71c0a4aa12b84bae35bc5da20cdc8d76d775d980ce5ce3a766a0f95b",
+    "fixture": "b24db41f65ede7588d3bef43bd26a77f186dcf30561a49cb2978173c6820d23f",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3329,7 +3363,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/restart_cal.c",
     "source_sha256": "70345d6a7810c2e30e7404733bfb30e17e61f259b84dc57343f6ddbebedaeb0e",
-    "fixture": "775e628bb75c1c154c4ebb588253e04345d7836a6a1d54849d9b1a5daa24c53b",
+    "fixture": "5a3159449b289504fec7e1c8fbbfe4dc31e35f166635961e3039dc813445785d",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3342,7 +3376,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/rf_cal_data_backup.c",
     "source_sha256": "ef1929388dae84bf4c91bb603afa476bcc9ed1623f9d09bbf3028e9dcb92cd5f",
-    "fixture": "b32f1f4875a96c15a11c7ec8f884b0e27be02d4ee6c1b1945fd81f364c5d76cd",
+    "fixture": "e31c8cd0a1a5d32b560506169e806f911036bcb1ecfa752288ebb25b2e573dae",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3355,7 +3389,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rf_cal_data_recovery.c",
     "source_sha256": "986755661df083877a18f90a8311cec6ccd307094cbe6a5663ba5ae40fbecc19",
-    "fixture": "36e4eb0e801f4d31e0e5e0d2c6506f538829ef04adc240e1c9ee1858f41b0751",
+    "fixture": "29f6009e25c76af50790b6e6056ba1b15d274b6beff988c53fa43b51eba8c13c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3368,7 +3402,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rfcal_rxiq.c",
     "source_sha256": "16cb8070b3cc7e86ac45796cec5bd0d6fc87070c4f86bca4807edede5936a1d2",
-    "fixture": "dcc4c31f45e67b4b92f85ff9614d43b1c1e9d17cc39c1db729f5da9e354ae676",
+    "fixture": "eb15785b58774cfac9e07df5cd621a4e8a4923d0ea4ccb4ad51ea03c3e40adfd",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3381,7 +3415,7 @@
     "kind": "graded-source",
     "source": "oracle/xtensa/oracle/candidates/phy/rfpll_set_freq.c",
     "source_sha256": "5c30d1cb4bbc7970fcfa8b6fc433a4239d9c220355a5af844a800248109dea33",
-    "fixture": "2e53000e00ec43fd44db4a3996ea7d0ac52ea8c8b55ff91f4312047c77a67bb0",
+    "fixture": "5c6a6f529eee756c705261d14c0cf503fadb7792d5cee532feb241f68cb41575",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3390,7 +3424,8 @@
     "wrong_c": {
      "tried": 29,
      "rejected": 29,
-     "identical_object": 0
+     "identical_object": 0,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -3399,7 +3434,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rfrx_sat_rst.c",
     "source_sha256": "1d8f4e8f92f9989d423ab3548a8fe25d9cdbe1b3bc4a497a65bbd16fc103a5fb",
-    "fixture": "808adb79bbe39d6edf0d9e05b9addde9d100072fe201983c3d9c8a31b7f9d43c",
+    "fixture": "f8bba27ff1655d0c1281b020a7b34300095eb97fcd290a2f41af68d7dece73ab",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3412,7 +3447,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_agc_reg_init.c",
     "source_sha256": "0d142c182de2e34cb9e9925c7ce9b548cf00ebd048948067596562688cdc5a97",
-    "fixture": "1c84a750b74fe873f3cfaaf96636252ea8f5c1f63fdc851bc5cf6ade84d2684c",
+    "fixture": "3df997a3389abee6824d0e7eb5844e7015f78579f37383663b400313d1bfc036",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3425,7 +3460,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_bt_filter_reg.c",
     "source_sha256": "b5a7e2f099be8736262cccc842cc087c708541dac48c4fa319c9e3e88076057b",
-    "fixture": "8116095ce28922a66b00f3f5a212e0a200d8c1f7b986ded097d221a05f9c8cf9",
+    "fixture": "2266961673e74f3c910009db0543094890e4b23c79025eded82b375db611ce6d",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3438,7 +3473,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_bt_tx_dig_gain.c",
     "source_sha256": "067835198e8f91458f24a3902716a748489aba56c1d155d5d0e5fb6c785156b0",
-    "fixture": "53a92a56fabf109b15dc8485ef9ff2d11277e2b3482939517138265825f51549",
+    "fixture": "fb0d71d1c7ba44067469eeb774a7f1c23f497a629bb253b927404e3e9c2c940d",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3451,7 +3486,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_i2c_sar2_init_code.c",
     "source_sha256": "110b5c11fdab7651cd2521b90b24393f050a207e125fc2e390e52bc0c4e69ff7",
-    "fixture": "fee3cd46b0d08c5363b29b11618f1df607f6419cb3690d9e42a9df9d4a82fb0a",
+    "fixture": "dd62ebea10b5197ab42dc9828d6960e4e29eec2239a90dbf7ca5ecba643d5479",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3464,7 +3499,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_index_to_txbbgain.c",
     "source_sha256": "f92d83aca10bcc67b34bbbdbf99a58f4cc30caf7a6b7d596963d58d940780bce",
-    "fixture": "90dcca057dcb412ae0d790efe5bac0db13ee353c0cbcc32db1377b8d8f4af94c",
+    "fixture": "6988d90fb3d5b9fb17b2e467ccdfce5c9a5618eb033f87df34e6cc630f39feb4",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3477,7 +3512,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_open_i2c_xpd.c",
     "source_sha256": "29f139ee7faa7172c8b45beb01b884d3aae0bf9a465f3492beeefa4870d6a254",
-    "fixture": "3ef773cffbba5c6f52bc7b959ba54cd0f42600884097686610b7798a7da1ff4a",
+    "fixture": "4d715f70776978116c0a7bf0b4824c8e486030e635d3f363df6f49d561a9a794",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3490,7 +3525,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_ant_init.c",
     "source_sha256": "a062bb7f09e8733a1bdf54d4f96b6c07d31335eda8005a4710c5a2b45680e372",
-    "fixture": "37d92ada535babec53ce0083e7e058f5ce1c5fb02ba22a1f18672987e26f2fdb",
+    "fixture": "2fbb21426576e4dc5e1d8100ecfa35953ba088a18a04c76684cc7a4c3c7d2a78",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3503,7 +3538,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_bbpll_cal.c",
     "source_sha256": "b5ee5e6b97985131d74438b9b34fe06d68c48ffced65eaaf24699555658f441a",
-    "fixture": "6316324def37b7a88496bcbe935776ac23fe8505fd89bb5a7eecd28cd274aea2",
+    "fixture": "2463c00c3ca2ae617621d2f285aa54183c981b2e68f149a1df3dd31b22a847b8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3516,7 +3551,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_dig_reg_backup.c",
     "source_sha256": "c011e871c5b2e24428852f2b0d2fdf8b852989f6a83d687eda8604975d717c80",
-    "fixture": "3c282dda8224dd21408bfd93524d06d213646612ebf3fb509da8012a18e363bc",
+    "fixture": "7d3119bbca11f1d101081de8d2965776e2fe35726a8ce25a4280e1f428e5822a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3524,21 +3559,41 @@
     "dual_engine": "agree"
    }
   ],
-  "rom_phy_xpd_rf": [
+  "rom_phy_reg_init": [
    {
     "kind": "graded-source",
-    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_xpd_rf.c",
-    "source_sha256": "bce8ae7b958df2248ebf07f53e293fb705da1756f0db066f90c5b83b808cf3e1",
-    "fixture": "bbf1c937c6a2becf11e3ed88252399bf9d36e8cc28bf252a9d4ffe3603c975a9",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_reg_init.c",
+    "source_sha256": "f5d263461ee6d242c53874b867290c1944d065eb856a4b71be9be1fb3b58bcae",
+    "fixture": "f72cd86334f8ec2e2b8607a72f6383aa6d7d0f042e4f802d9cf18af44a4e5814",
     "engines": [
      "xtemu",
      "unicorn"
     ],
     "dual_engine": "agree",
     "wrong_c": {
-     "tried": 20,
-     "rejected": 20,
-     "identical_object": 7
+     "tried": 18,
+     "rejected": 18,
+     "identical_object": 12,
+     "reviewed_equivalent": 1
+    }
+   }
+  ],
+  "rom_phy_xpd_rf": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_xpd_rf.c",
+    "source_sha256": "bce8ae7b958df2248ebf07f53e293fb705da1756f0db066f90c5b83b808cf3e1",
+    "fixture": "af70c2f950c0575681d60d3054e1bb253b749401e7160b66e8332d2ef5ca6424",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 22,
+     "rejected": 22,
+     "identical_object": 7,
+     "reviewed_equivalent": 0
     }
    }
   ],
@@ -3547,7 +3602,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_xpd_tsens.c",
     "source_sha256": "5596b3a0ef88bae595120fbad4d6c8fe86e27cf7500396c8e01b89db6e7c2474",
-    "fixture": "068c87933cc052449f7399067eac61b39fb14739ff0ed2f23e255e71aefa3805",
+    "fixture": "2d9b188155d38e2a9f6e4d241548cf1722c63a7a330cb83ec2f4b7eb8c7b04eb",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3560,7 +3615,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_set_chan_reg.c",
     "source_sha256": "0157bbfd6db5e9dce19bee21864a223b9c45f92efc2f88358360d17221a450b3",
-    "fixture": "309f3615c869a49f647fe69bdfd904902a8431c69d221e91dc7a47f5d5d6057d",
+    "fixture": "f795e62ce3e15d401ff2304641b494a16015b778c68b9aca7765a0b8e1d96ced",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3573,7 +3628,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/rom_set_tx_dig_gain.c",
     "source_sha256": "338fe889b343cd2666cd8cb0c0518651eb75e967f048d37c6a7c5d0ec2862d8e",
-    "fixture": "68d96c23590bd0e803983e5fd30fe143ec785e518540e632de2935e3c9550c2e",
+    "fixture": "1ca0a7a43e3b5f46ad3c921c80b6a14058fc8be3240927d7c0218bf551d2a079",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3586,7 +3641,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/rom_wifi_agc_sat_gain.c",
     "source_sha256": "4e8cb30015e3cf6dc226c0971ed30e26846bc88f748bd11c2afff320ee0ae97a",
-    "fixture": "95d62b14569aa95cd0baf3d73c7f9181c507aabdb0d48be4c1ae98a025a8f95d",
+    "fixture": "14ac681ad3085bc5265230fec7f11ce6eab59736fbc264198b3c7288d38f8d2d",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3599,7 +3654,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_wifi_track_pll_cap.c",
     "source_sha256": "8ee469303ca5c0718ffe94de04c1010ea418c455fe8112636697b308c24bf081",
-    "fixture": "6c719854336e6ff79a0ce7676d1b214e965e8840b671b6762ed9a6691129dcba",
+    "fixture": "627d04cc4105e495799e02760f07058146560a93c6b7a98cad8b8ff37a95e3ee",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3612,7 +3667,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rom_write_txrate_power_offset.c",
     "source_sha256": "3e62968ca921a58dcff88f5f8b92afc56ec981d81df197243751a751b79e3a39",
-    "fixture": "3726ce83c8929bb00b8b9f2d847f630acdacccb231ca95e4d8f760713f98ee0a",
+    "fixture": "1edf85e781e44d002830ce187b316be5897f8502b956671864cef57735be57cb",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3625,7 +3680,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rx_11b_opt.c",
     "source_sha256": "a83f3c3e28a65ad2668e9df1ea01a46df380febfd3b4c8ae4d5bb3b815797c0c",
-    "fixture": "0cc0fe7226eb96e48c42e9a7307d28360662d387c762fd2f66f4d66931e02246",
+    "fixture": "79174b79ecff4cdaa405b5e916cb1d4a937323d52484739edade059e4c115521",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3638,7 +3693,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rx_agc_reg_opt.c",
     "source_sha256": "bcccdead0a8e51fc96c5d1324d30f57c0cece396355f7c63f58db5be4a959210",
-    "fixture": "e8a520fa380fd972e9fa101f19bb4792b9744e7fbf569ef774ec5b1e0ba9ee2b",
+    "fixture": "a429d4323bb31b3d4d36e712bfc8f023ed932abc025aa3fe7efbbe68d33d3ea8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3651,7 +3706,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/rx_blocking_set.c",
     "source_sha256": "995c4f76581ed5235c7217cb4a5543fe805e34da3408e5bbd90cb08db329e0af",
-    "fixture": "a57cba76b6811f2ba14e5c44f08127ceae45068eb31096c0999731e8d5dc8097",
+    "fixture": "37fd8fa28a22965f5292667fb2e8c913b28ccc41529db9d472ac523657113ea3",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3664,7 +3719,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/save_pbus_reg.c",
     "source_sha256": "561f4a3e451479cf46588e701c23c89275cc170f126c30a39f826e6b78bd9439",
-    "fixture": "a530d3a2e7e40051ba9b6c27bcde5d1352f5d0549ca1bca026e7a6a6f89ad71d",
+    "fixture": "7205829942a5fdf7d7b75883a7d668b18097e26f3c40b6fe35c264f2dee5eacd",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3677,7 +3732,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/set_chan_freq_hw_init.c",
     "source_sha256": "2a432d49f63116c0f57fd6ce32d2f5a5def86181cdeef2e42a9c413a17f866eb",
-    "fixture": "27b9d1aa73cd774f20806dbf52bb50781e98b3da5154c7f7a7cc5bd53edf4b26",
+    "fixture": "11dcbf0a425ccbfa7cf31d8de8c1f78e7b3ce3400a524bc56189bc1d6576f04a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3690,7 +3745,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/set_chan_freq_sw_start.c",
     "source_sha256": "28fa45aabcee0b64fbaedce75670fc3dafff3f9c235e47d2b419a025a1b4b31a",
-    "fixture": "96504332f45593279b800c03dba303be278386bc65650ddb1c3f0afb61f8da93",
+    "fixture": "7eeee88fc35682524c4ddc8aa5c0b9fd1a4c92a144654579bbd6401082091c48",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3703,7 +3758,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/set_chanfreq.c",
     "source_sha256": "1b414841daa385793a3d68ac7a61a16ea90a7d67deded20b572e1d9c013f7728",
-    "fixture": "371c3ba1c4b2d4dbb2f81e05b7a25f350481f9e6ff1b54a267dd533c582a8e56",
+    "fixture": "2eef27f37f1e37ace7f47c2afb3471ca4b61d78172af7798679f4de84a4a9733",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3716,7 +3771,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/set_channel_rfpll_freq.c",
     "source_sha256": "3ab01517fb06438e29fc63186c0860c426fd98afae9f9f4369b3dc194dd68138",
-    "fixture": "ee7d3fc303cc1ef9cb5ce6938994ee0ed02f1a05c2d29adbd690d78d35659680",
+    "fixture": "437de240057d5779cee2660e28d591be7f73dacef47302614d7b24cf53eb77b8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3729,7 +3784,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/set_rf_freq_offset.c",
     "source_sha256": "733ba30f72ca808ea3d486f751bfdfc5f4cb9315dfa9d45bf87c3a2e645f168b",
-    "fixture": "29e697e00a8dbb2e69d7fd921f061a750c71b3632eeb5d58b7f98a9f9cfb8ea8",
+    "fixture": "990cf9b9a96b20d61ad420714cf8ccf667509d90c39735ae59546c94dcbbd683",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3742,7 +3797,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/set_rfpll_freq.c",
     "source_sha256": "a89458f0d9b087e3f758abb6e8d15be6f1fb7053476bd3f0a905eea9533c9732",
-    "fixture": "0da19fe0454553368ced2e16e1f2916dea133a0270d5f26b07f7c62dd1fe93b7",
+    "fixture": "dd80d29b29e12c6a3e2fb93eec4046963bbf4ccbb41e93e6a7078210bad9a278",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3755,7 +3810,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/start_tx_tone.c",
     "source_sha256": "16ec2a35dc2c2d9d793afc20bdd089d941e20bf595880bfdb0a9ca87823218a8",
-    "fixture": "a9cfcda02a2489b4f498221a09381d9fa6da74b93015b7be6afbb25936b0eb30",
+    "fixture": "29991ae797d2afb23a00b2553b8b8dc107233fe01f6d3f4c719fde1073ff89e8",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3768,7 +3823,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/start_tx_tone_step.c",
     "source_sha256": "c85eba1182129e4f01d14a247c39c35af3404ac10e1ef09deab35ed85d8ee0a1",
-    "fixture": "f46191b90a3c633c5f2e4f37ddffb7644318b231ee7b8f54f9535a41b3e95813",
+    "fixture": "f0670945ec6a9d08a3b9958319681c827f9ae249ae7e4213ecb87018e1605d32",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3780,8 +3835,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/stop_tx_tone.c",
-    "source_sha256": "3819424fbcf1115ad06242cf41cbbb81d2fc4236e497af5a68128ba54896ecc7",
-    "fixture": "706309c66c00bec5154c51a13e9b8893f3cb6357f48eaf45c4a8372888be93da",
+    "source_sha256": "7e0fb5decf3363a74d6ef730851957ff6f740d5c41dcbabf507059f334b2cb46",
+    "fixture": "066e8ac916d7e4df304e4636afbfc6e0e7ab6a53cc7c80248a6235cacd15cdeb",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3792,7 +3847,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/stop_tx_tone.c",
     "source_sha256": "3d10292153271f6d9479e2e64a2cf9012995a6bf78bda58e04466088e46fd5e3",
-    "fixture": "706309c66c00bec5154c51a13e9b8893f3cb6357f48eaf45c4a8372888be93da",
+    "fixture": "066e8ac916d7e4df304e4636afbfc6e0e7ab6a53cc7c80248a6235cacd15cdeb",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3805,7 +3860,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/target_power_backoff.c",
     "source_sha256": "add7deb27d76f124837cb8520e9942e08d30f04e71ef36bece3a11ffc5515579",
-    "fixture": "91f597f3eb3fe5a5ebbb0bee0c39e7a78c407f3b83656ae976522641c8a014c0",
+    "fixture": "c1a624636a81ba48f3b07f9f694cc4cb0089312a9fad151fb9019d582908b609",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3824,6 +3879,17 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   },
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/tsens_dac_to_index.c",
+    "source_sha256": "6ac01e65e5b554d73e763c30727bd613702307c9b84a5278d56451bdf300981f",
+    "fixture": "fb243d12a5889b497f31a533c83f981feb4daa4ab68206404a9fb6fe5a239782",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
    }
   ],
   "tsens_read_init_new": [
@@ -3831,7 +3897,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/tsens_read_init_new.c",
     "source_sha256": "f51501b80808b4196c4e9d4c11ebc66885e6f56a0148405b7daf330cbdc649a0",
-    "fixture": "ef860eae07be6f7b41138767410ce4849121945d0b89109116151e1b41140879",
+    "fixture": "a55ee1869305f9a377a2f089da8bbbb25a4d7715abeec86e379eff30b963e8cf",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3844,7 +3910,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/tx_pwctrl_background.c",
     "source_sha256": "7442b645507726962be8d23260c8e73a689b944392f54d8adf171bbd02ca2a37",
-    "fixture": "ae90a47133e840c0762fcaf9a037fc4ee45547ab78a8209b92444a97d9ef0654",
+    "fixture": "b80ecbb3b439ab302c3d4ed4785f1464e0206bef4f832e6e6280394af8d69717",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3857,7 +3923,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/tx_pwctrl_init.c",
     "source_sha256": "2bcfa121d2391ea81d03c66d1484591799c4a828bc723b038bde4fc277926270",
-    "fixture": "b696abdfe2383ab9a4ebbe67d2ef3ff6be4a2b95eadfd27478ce767e70cb230b",
+    "fixture": "026cd7e0a0e14015f37cc455f65bd5a778fb21d446c32edeb5beae427270b73c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3870,7 +3936,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/tx_state_set.c",
     "source_sha256": "85d09ea47b5ac9cf504d65779ca16c2c3d3916c555dbc874ade23678a6ba9e41",
-    "fixture": "95066be85a889f5ce1a4eb49493ac4fd031e1533391622266458c9126cb07bc6",
+    "fixture": "d8bdd288edfc4968ee5306a52ed2d8eaa3418419c7ea114b9988eda0380250ef",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3882,8 +3948,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/txcal_debuge_mode.c",
-    "source_sha256": "fc0df2254062cfc48b6d47555359ab68d3eebdd63f7434c96bb2aa989af6d87b",
-    "fixture": "f8bf88b3ac7d1f822c55d997e558dd43931b8c318a2e5bc5bc747710720d129a",
+    "source_sha256": "fafb703dc71b0c707944f4590803a33bb2b9d72444e9591fc9949f8f77672c83",
+    "fixture": "39406b25d35831936d5239343f30e5c304de030a7fafe8003d8b04edf9142cec",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3896,7 +3962,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/txcal_work_mode.c",
     "source_sha256": "58e90386ef187bb8752a3abfaea68b91061ac8de7fba4afca7ef66253259dca9",
-    "fixture": "8ce7377e128e121d3530179ead200c46c9fa11c8b09cf432b80ef3ed730de1a9",
+    "fixture": "f4b413c6eff73a35ecd14b1d0e6c614b48c8ab1a32028a237ed9d73de38bc8c9",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3909,7 +3975,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/txdc_cal_init.c",
     "source_sha256": "26ea9a2f245bf4ef9819871bc5a6540a3890a70f613f0aca58047536b35f30df",
-    "fixture": "2debf5169a409f3502fdda11d8d89e8d828ee8a0c12ab88a13622b87077949ac",
+    "fixture": "63899821c1934133305fe79065dbe9460e053360c17c13016aa9e702b6fb84f2",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3917,12 +3983,31 @@
     "dual_engine": "agree"
    }
   ],
+  "txiq_cal_init": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/txiq_cal_init.c",
+    "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
+    "fixture": "25c18e4e1dd4770fb0356aeb0a2b18eb68c219fceb02aca04f2c154f21b34fd5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 22,
+     "rejected": 22,
+     "identical_object": 3,
+     "reviewed_equivalent": 3
+    }
+   }
+  ],
   "txiq_get_mis_pwr": [
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/txiq_get_mis_pwr.c",
     "source_sha256": "228cff0531d58810c9813e69e9c52894644b3068eb93217bcee91a18d79a7ef7",
-    "fixture": "74b1cf1217750071b84f1a5fe1a6c4f7ef14a0c31c530a1b8f58e0e37455e1e7",
+    "fixture": "08d0fb5f1aa5f0a628676f8567922ce46167e9c018f1a7d8efd72ddf195f6f66",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3934,8 +4019,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/txiq_set_reg.c",
-    "source_sha256": "f1c70c045af62680d2d1dc62217bc1d38c778ac7f856a92ebc42eebb9b69ef3e",
-    "fixture": "9d8d358d9c99f27b49017ea111da4bbacb39e94ca7ea39764a3ff9c333d64d32",
+    "source_sha256": "5a8642f298f81bb7cc04868ccffacd1db387716930ce42f63227d2f41bba0aa3",
+    "fixture": "3753df688f9a934c356284cca86fc39ae154f6d94e27e75612365556cbba594c",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3948,7 +4033,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/ulp_ext_code_set.c",
     "source_sha256": "a8ed08ae686150a957bbb7a6d6bcc014e756793c764a80ac5b8b994741f66749",
-    "fixture": "afe3b05e2dd62afb873a8ca80311359a9d85e58ead55adaec4d99e549fcc090e",
+    "fixture": "85ba0c9eb99ece230856b0dbbcae94383b73f3a19a07fe908ad5b7c6015bf202",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3974,7 +4059,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/wait_hw_freq_busy.c",
     "source_sha256": "ee826007cfdbcf7f161ff63c149a8aa1ea0fea6b8a4511d2eed4a1ce7cbdec29",
-    "fixture": "cd11da9185c23c7581fdfd083d2b646232bd9dbd8731cd59e3b2c0a121ed2ff1",
+    "fixture": "eede9d2ade64703adc3cdb959a36bd09168b57b5d281ac2d2c69ab448b8402ec",
     "engines": [
      "xtemu",
      "unicorn"
@@ -3986,8 +4071,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/wait_rfpll_cal_end.c",
-    "source_sha256": "093f83a76bedeccd4ad49cc5077dbf1516815d216cc4c03269c26b5e7ba7f359",
-    "fixture": "df1621c536d24f6024db4f4bc642ba56327f38f2a116a7cb05dad27c94ec3faa",
+    "source_sha256": "72ec4602d561d5ef5e05fc2ef3e02678d337cfdf6140873da79ded0502334674",
+    "fixture": "67d649a3bfe6b6b58860d71ab4028d33fb7e11e0e9101e61783da0fa1f1f08e3",
     "engines": [
      "xtemu",
      "unicorn"
@@ -4000,7 +4085,7 @@
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_rifs_mode_en.c",
     "source_sha256": "0bfc4a3da74e8a1d850c46c90523fd0d4a968862087cba48472a1f2b3feef13e",
-    "fixture": "96129bf1e407a0aa4bc8cea58395ac7968640a2c7320fc5123d2c675e32b2527",
+    "fixture": "a701d300a132f071c68a57d3da9314a31bb61f0c009d39f37094d50a0c55157b",
     "engines": [
      "xtemu",
      "unicorn"
@@ -4012,8 +4097,8 @@
    {
     "kind": "c3-unchanged",
     "source": "targets/esp32c3/baseline/main/rate_helpers/wr_rf_freq_mem.c",
-    "source_sha256": "13abea788429c7138df7aee75b6636a3529b8111058fa130874112784fa2daa4",
-    "fixture": "cf3b438dd320a63edd4d1240e001c133b02639d142942392e5acfa1d2b734699",
+    "source_sha256": "c667b30ea97b4ba7076cd82b335cce5ddedda54b33449ccdcb343bf04433daaa",
+    "fixture": "4c5e917889d7cee075137338a399be7eaad00bbe5ffafce5cd57120a19609c5a",
     "engines": [
      "xtemu",
      "unicorn"
@@ -4026,7 +4111,7 @@
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/write_freq_mem_all.c",
     "source_sha256": "9425ae82c9e8d09b351aaef7b2d742444df65f806e33d215c604ade8be7da493",
-    "fixture": "6493aecbd8867061d0ad41376db421975db8a00cc10ebd299c670a7a7909a644",
+    "fixture": "258aa0a17776ed82dce0ffe25af4f9dad127a5c3a7e48e9347bc22eec1872b74",
     "engines": [
      "xtemu",
      "unicorn"
@@ -4038,8 +4123,8 @@
    {
     "kind": "coordinator-smoke",
     "source": "oracle/xtensa/oracle/candidates/phy/write_rfpll_sdm.c",
-    "source_sha256": "d25f1b6b3379ecefd45f7e2ced5de8a18cb543b03aa767d727bf8f16a1a5fcd0",
-    "fixture": "2259fb1a8ec59bfd8a42b8ba4fbfe9d51d5b65bdc03911b8e2f9d95984e85cd2",
+    "source_sha256": "dd63a0e2feb4dd385db4dea72b23d53fb4694015ce151a31d15b2afb44c079b4",
+    "fixture": "58b3b50ccaf5f2a42aef21fec641bd8b8fe60bc1f914e2d2dbac24ef79dfba98",
     "engines": [
      "xtemu",
      "unicorn"
