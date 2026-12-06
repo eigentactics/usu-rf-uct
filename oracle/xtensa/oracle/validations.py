@@ -10,6 +10,8 @@ as ready for dispatch only after a known-correct source passed it:
   c3-unchanged       the project's C3 reconstruction of the same function, compiled unchanged (c3trial.py)
   c3-adapted         that source with only the S3 names of stripped statics substituted (c3trial.py)
   coordinator-smoke  C written by the coordinator from the S3 disassembly, labelled as such (pilot.py)
+  graded-source      the hash-bound graded source itself, accepted, with every mechanical wrong-C mutant of it
+                     rejected (graded_validation.py; coordinator ruling 2026-12-06)
 Each record in fixture-validations.json is bound to the fixture it was accepted under by a digest of
 the pinned body, the declaration, the callee kinds and the cases; change any of them and the record
 no longer counts.  verify.py puts fixture_validated in every receipt, ready.py keeps unvalidated
@@ -22,7 +24,7 @@ from pathlib import Path
 from . import catalog, layout
 
 VALIDATIONS = layout.HERE / "fixture-validations.json"
-KINDS = ("c3-unchanged", "c3-adapted", "coordinator-smoke")
+KINDS = ("c3-unchanged", "c3-adapted", "coordinator-smoke", "graded-source")
 UNVALIDATED = "no known-correct implementation has been accepted under this fixture"
 
 
@@ -45,14 +47,19 @@ def load(path=None):
     return book
 
 
-def record(book, spec, cases, kind, source, receipt, substitutions=None):
+def record(book, spec, cases, kind, source, receipt, substitutions=None, wrong_c=None):
     """Add to `book` that `source` was accepted under the current fixture of `spec`."""
     if kind not in KINDS or receipt.get("outcome") != "accepted":
         raise ValueError("only an accepted grade of a known-correct source validates a fixture")
+    if kind == "graded-source":
+        if not wrong_c or not wrong_c.get("tried") or wrong_c.get("rejected") != wrong_c["tried"]:
+            raise ValueError("a graded-source validation needs every wrong-C mutant of the source rejected")
     row = dict(kind=kind, source=str(source), source_sha256=receipt["source_sha256"], fixture=fixture_digest(spec, cases),
                engines=receipt["engines"], dual_engine=receipt["dual_engine"])
     if substitutions:
         row["substitutions"] = list(substitutions)          # names only: "C3 name -> S3 name"
+    if wrong_c:
+        row["wrong_c"] = dict(wrong_c)
     rows = [old for old in book["validations"].get(spec.name, []) if (old["kind"], old["source"]) != (kind, row["source"])]
     book["validations"][spec.name] = sorted(rows + [row], key=lambda r: (r["kind"], r["source"]))
 
