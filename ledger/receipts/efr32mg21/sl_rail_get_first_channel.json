@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "first-channel",
-    "oracle_files_sha256": "c1016590a30888d28485548f612a457d44fad655e80c94352844fde33b2ba091"
+    "oracle_files_sha256": "8561db2ee234518f013235bad9354146caf229b7cd766b18a43e48ccffd21b1d"
   },
   "engines": {
     "used": [
@@ -31,13 +31,13 @@
   "fixture": {
     "cases": 82,
     "held": true,
-    "unclassified_survivors": 5
+    "unclassified_survivors": 4
   },
   "mutation_sweep": {
     "tried": 192,
-    "caught": 187,
-    "survivors": 5,
-    "unreviewed_survivors": 5
+    "caught": 188,
+    "survivors": 4,
+    "unreviewed_survivors": 4
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

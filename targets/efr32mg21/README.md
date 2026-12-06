@@ -23,6 +23,8 @@ mkdir -p local/efr32mg21
 python3 -B -m oracle.armv8m inventory > local/efr32mg21/inventory.json
 python3 -B -m oracle.armv8m stage-pa local/efr32mg21/staged
 python3 -B -m oracle.armv8m pilot
+python3 -B -m oracle.armv8m pilot --symbol sl_rail_get_channel
+python3 -B -m oracle.armv8m channel-config > local/efr32mg21/channel-config.json
 python3 -B -m unittest discover -s tools -p test_efr32mg21.py
 ```
 
@@ -53,6 +55,13 @@ The audit checks that the four PA sections belong to the staged replacement
 and that both relinks match the supplied binary byte for byte. Use the
 generated Makefile and toolchain from the same build. The relink runs offline.
 
+For the channel accessor, capture the dry run with `-W` set to the pinned
+driver archive (`librail_module_efr32xg21_gcc_release.a`). Run `relink-channel`
+with the same options and a separate output directory. It stages `get-channel.o`,
+removes the original accessor from `rail_rf.o`, and confirms that the two exported
+names point to the same body and that the link map attributes it to the staged
+replacement. The control binary must match the reference.
+
 ## Evidence and scope
 
 - The driver archive has 79 members and 1,234 ELF function starts, with
@@ -67,9 +76,18 @@ generated Makefile and toolchain from the same build. The relink runs offline.
   compares the return value, saved registers, memory and ordered accesses,
   including access widths. The 82 executions cover both outcomes at all
   three retail branches. The empty-body control was rejected. The
-  single-bit sweep caught 187 of 192 mutations, leaving the grade
+  single-bit sweep caught 188 of 192 mutations, leaving the grade
   `fixture-held`. The source was written by the oracle author and has
   no hardware reach receipt.
+- The `sl_rail_get_channel` fixture matches 60 cases and both outcomes at
+  both branches. It rejects an empty body and catches 203 of 208 single-bit
+  mutations, leaving the grade `fixture-held`. The [live A/B](../../evidence/efr32mg21/channel-ab.md)
+  traced the reconstructed body from the transmit-power caller and verified
+  Thread attachment and the HTTP response on both images.
+- The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
+  and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
+  DWARF types to name fields and records section metadata, payload hashes,
+  exports and relocation targets.
 - The leaf engine runs with explicit code and RAM mappings. Callee stubs,
   radio MMIO models, independent engine comparison and ROM attribution
   are future work. EFR32xG21 radio sequencer payloads remain separate

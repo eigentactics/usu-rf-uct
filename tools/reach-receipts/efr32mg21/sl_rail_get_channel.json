@@ -1,0 +1,24 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sl_rail_get_channel",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rail_rf.o",
+    "section": ".text.sl_rail_get_channel",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "26c08411a148f9d1978eabc2b5db66945f7e4307052da4fae09aacd065b77004",
+      "caller": "sl_get_tx_power_for_current_channel.isra.0",
+      "site": "0x2e7aa",
+      "workload": "styrbar-thread-http/channel-25-txpower",
+      "result": "pass",
+      "date": "2026-12-05",
+      "evidence": "evidence/efr32mg21/channel-ab.md"
+    }
+  ],
+  "observations_total": 1
+}

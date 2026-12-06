@@ -28,7 +28,7 @@ def audit_map(path, archive):
         raise ValueError("a PA section still comes from an unexpected archive")
 
 
-def verify_image(retail, staged, output, firmware_dir, recipe, reference):
+def replay_images(retail, staged, output, firmware_dir, recipe):
     """Replay a private generated Makefile link command, with isolated outputs."""
     commands = [shlex.split(line) for line in recipe.read_text().splitlines()
                 if "@build/release/linker_objs " in line]
@@ -47,10 +47,16 @@ def verify_image(retail, staged, output, firmware_dir, recipe, reference):
         args[map_index] = "-Wl,-Map=" + str(image.with_suffix(".map"))
         args[elf_index] = str(image.with_suffix(".out"))
         subprocess.run(args, cwd=firmware_dir, check=True)
-        audit_map(image.with_suffix(".map"), archive)
         binary = image.with_suffix(".bin")
         subprocess.run(["arm-none-eabi-objcopy", "-O", "binary", image.with_suffix(".out"), binary],
                        check=True)
+        yield label, image, archive
+
+
+def verify_image(retail, staged, output, firmware_dir, recipe, reference):
+    for label, image, archive in replay_images(retail, staged, output, firmware_dir, recipe):
+        audit_map(image.with_suffix(".map"), archive)
+        binary = image.with_suffix(".bin")
         if binary.read_bytes() != reference.read_bytes():
             raise ValueError(f"{label} image disagrees with the supplied reference")
     print(f"{reference.stat().st_size} matching firmware bytes, SHA-256 {digest(reference)}")

@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import tempfile
 
-from .objects import (CONFIG, TARGET, ELFFile, allocated, archives, compile_c,
+from .objects import (CONFIG, DRIVER, TARGET, ELFFile, allocated, archives, compile_c,
                       data_signature, digest, functions, members, read_member)
 
 MEMBER = "rail_pa_curves.o"
@@ -73,31 +73,49 @@ def main():
                         help="pinned Simplicity SDK checkout (or SIMPLICITY_SDK_PATH)")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("inventory", help="emit the archive and body inventory as JSON")
+    subparsers.add_parser("channel-config", help="describe the coherent 2.4 GHz descriptor graph")
     pa = subparsers.add_parser("stage-pa", help="replace the PA object in a private archive copy")
     pa.add_argument("output", type=Path)
-    relink = subparsers.add_parser("relink-pa", help="audit a private cat-server relink")
-    relink.add_argument("output", type=Path)
-    relink.add_argument("--firmware-dir", type=Path, required=True)
-    relink.add_argument("--link-recipe", type=Path, required=True)
-    relink.add_argument("--reference", type=Path, required=True)
-    subparsers.add_parser("pilot", help="run the Armv8-M differential pilot")
+    channel = subparsers.add_parser("stage-channel", help="replace the channel accessor in a private archive copy")
+    channel.add_argument("output", type=Path)
+    for command, component in (("relink-pa", "PA"), ("relink-channel", "channel accessor")):
+        relink = subparsers.add_parser(command, help=f"audit the {component} in a private cat-server relink")
+        relink.add_argument("output", type=Path)
+        relink.add_argument("--firmware-dir", type=Path, required=True)
+        relink.add_argument("--link-recipe", type=Path, required=True)
+        relink.add_argument("--reference", type=Path, required=True)
+    pilot = subparsers.add_parser("pilot", help="run a channel accessor differential fixture")
+    pilot.add_argument("--symbol", choices=("sl_rail_get_first_channel", "sl_rail_get_channel"),
+                       default="sl_rail_get_first_channel")
+    pilot.add_argument("--survivors", type=Path, help="write private mutation locations to this path")
     args = parser.parse_args()
     if not args.sdk:
         parser.error("provide --sdk or set SIMPLICITY_SDK_PATH")
     pinned = archives(args.sdk)
     if args.command == "inventory":
         print(json.dumps(list(inventory(pinned)), indent=2))
+    elif args.command == "channel-config":
+        from .channel_config import graph
+        print(json.dumps(graph(pinned), indent=2))
     elif args.command == "stage-pa":
         stage_pa(pinned, args.output)
+    elif args.command == "stage-channel":
+        from .get_channel import stage
+        print(stage(pinned, args.output))
     elif args.command == "relink-pa":
         from .relink import verify_image
         staged = args.output / "staged"
         stage_pa(pinned, staged)
         verify_image(pinned[CONFIG], staged / CONFIG, args.output, args.firmware_dir,
                      args.link_recipe, args.reference)
+    elif args.command == "relink-channel":
+        from .get_channel import stage, verify_image
+        staged = stage(pinned, args.output / "staged")
+        verify_image(pinned[DRIVER], staged, args.output, args.firmware_dir,
+                     args.link_recipe, args.reference)
     else:
         from .pilot import verify
-        print(json.dumps(verify(pinned), indent=2))
+        print(json.dumps(verify(pinned, args.symbol, args.survivors), indent=2))
 
 
 if __name__ == "__main__":
