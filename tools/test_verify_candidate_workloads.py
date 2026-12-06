@@ -51,6 +51,14 @@ class CompareTest(unittest.TestCase):
         self.assertIn("source: candidate-03 STA block did not finish", report["problems"])
         self.assertFalse(report["matching"])
 
+    def test_unfinished_reach_block(self):
+        reach = GOOD.replace("CAND sta workloads passed\n", "CAND sta workloads passed\nCAND reach sta mac err=0x0\n"
+                             "CAND reach txpower 40 readback=40\nCAND reach sta workloads passed\n")
+        self.assertEqual(self.run_pair(reach, reach)["problems"], [])
+        stopped = reach.replace("CAND reach sta workloads passed\n", "")
+        self.assertIn("source: reach STA block did not finish", self.run_pair(reach, stopped)["problems"])
+        self.assertIn("retail: reach STA block did not finish", self.run_pair(stopped, reach)["problems"])
+
 
 if __name__ == "__main__":
     unittest.main()

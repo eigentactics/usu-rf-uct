@@ -72,6 +72,9 @@ candidates2=${C3_CANDIDATE2_WORKLOADS:-OFF}
 # wpa2-hostapd, CSA, WPS and PEAP steps. Needs C3_CANDIDATE_WORKLOADS=ON. C3_FTM=ON turns on
 # CONFIG_ESP_WIFI_FTM_ENABLE (initiator and responder) in both images.
 candidates3=${C3_CANDIDATE3_WORKLOADS:-OFF}
+# C3 reach workloads (evidence/c3-reach-02): long power save with host traffic, TX power steps,
+# fixed rates, receive-only channel changes and a Wi-Fi restart. Needs C3_CANDIDATE_WORKLOADS=ON.
+reach=${C3_REACH_WORKLOADS:-OFF}
 peer_sta=${C3_PEER_STA_MAC:-} peer_ap=${C3_PEER_AP_MAC:-}
 # C3_PEER_MESH=ON: an ESP-WIFI-MESH root phase with the peer board as a mesh node (peer built
 # with -D C3_PEER_MESH=ON).
@@ -109,6 +112,7 @@ boardq_submit_args() {
     if [[ $candidates == ON ]]; then workload+=+cand; fi
     if [[ $candidates2 == ON ]]; then workload+=+cand2; fi
     if [[ $candidates3 == ON ]]; then workload+=+cand3; fi
+    if [[ $reach == ON ]]; then workload+=+reach; fi
     if [[ -n $peer_sta || -n $peer_ap ]]; then workload+=+peer; fi
     if [[ $peer_mesh == ON ]]; then workload+=+mesh; fi
     if [[ $ftm == ON ]]; then workload+=+ftm; fi
@@ -158,7 +162,7 @@ set_kconfig() {
 }
 common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$C3_AP_BSSID"
         -D "C3_PROBE_SSID=$probe_ssid" -D "C3_AP_PSK=$C3_AP_PSK" -D "C3_PROBE_PSK=$C3_PROBE_PSK"
-        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
+        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
 registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
 mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")
