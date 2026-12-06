@@ -835,7 +835,12 @@ mod ieee80211_crypto_legacy;
 #[cfg(any(port_name = "gcmp_decap", port_name = "gcmp_encap"))]
 mod ieee80211_crypto_gcmp;
 
-#[cfg(any(port_name = "ccmp_decap", port_name = "ccmp_encap"))]
+#[cfg(any(
+    port_name = "ccmp_decap",
+    port_name = "ccmp_encap",
+    port_name = "ieee80211_ccmp_encrypt",
+    port_name = "ieee80211_decrypt_espnow_pkt"
+))]
 mod ieee80211_crypto_ccmp;
 
 #[cfg(any(port_name = "sms4_decap", port_name = "sms4_encap"))]
@@ -844,9 +849,34 @@ mod ieee80211_crypto_sms4;
 #[cfg(any(
     port_name = "is_rsne_override_oui",
     port_name = "ieee80211_rsn_cipher_priority",
-    port_name = "ieee80211_better_rsn_pairwise_cipher"
+    port_name = "ieee80211_better_rsn_pairwise_cipher",
+    port_name = "wpa_cipher",
+    port_name = "ieee80211_deliver_data",
+    port_name = "ieee80211_is_11b_rate",
+    port_name = "ieee80211_alloc_challenge",
+    port_name = "ieee80211_parse_wpa",
+    port_name = "ieee80211_parse_wapi"
 ))]
 mod ieee80211_input;
+
+#[cfg(any(
+    port_name = "ieee80211_psq_cleanup",
+    port_name = "ieee80211_psq_find_max_bss",
+    port_name = "ieee80211_psq_take_head",
+    port_name = "ieee80211_psq_take_tail",
+    port_name = "ieee80211_psq_drop_one_pkt",
+    port_name = "ieee80211_psq_send_one_pkt"
+))]
+mod ieee80211_power;
+
+#[cfg(any(
+    port_name = "ieee80211_rfid_locp_recv_open",
+    port_name = "ieee80211_rfid_locp_recv_close",
+    port_name = "ieee80211_rfid_locp_recv",
+    port_name = "register_ieee80211_rfid_locp_recv_cb",
+    port_name = "unregister_ieee80211_rfid_locp_recv_cb"
+))]
+mod ieee80211_rfid;
 
 #[cfg(any(
     port_name = "ieee80211_crypto_available",
@@ -890,7 +920,8 @@ mod ieee80211_action_vendor;
     port_name = "create_new_bss_for_sa_query_failed_sta",
     port_name = "ieee80211_hostap_attach",
     port_name = "wifi_softap_stop",
-    port_name = "ap_try_sa_query_process"
+    port_name = "ap_try_sa_query_process",
+    port_name = "wifi_softap_cur_max_ap_bss_num"
 ))]
 mod ieee80211_hostap;
 
