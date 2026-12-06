@@ -835,8 +835,18 @@ mod ieee80211_crypto_legacy;
 #[cfg(any(port_name = "gcmp_decap", port_name = "gcmp_encap"))]
 mod ieee80211_crypto_gcmp;
 
+#[cfg(any(port_name = "ccmp_decap", port_name = "ccmp_encap"))]
+mod ieee80211_crypto_ccmp;
+
 #[cfg(any(port_name = "sms4_decap", port_name = "sms4_encap"))]
 mod ieee80211_crypto_sms4;
+
+#[cfg(any(
+    port_name = "is_rsne_override_oui",
+    port_name = "ieee80211_rsn_cipher_priority",
+    port_name = "ieee80211_better_rsn_pairwise_cipher"
+))]
+mod ieee80211_input;
 
 #[cfg(any(
     port_name = "ieee80211_crypto_available",
@@ -863,6 +873,26 @@ mod ieee80211_crypto;
     port_name = "unregister_ieee80211_action_vendor_spec_cb"
 ))]
 mod ieee80211_action_vendor;
+
+#[cfg(any(
+    port_name = "ieee80211_hostapd_beacon_txcb",
+    port_name = "ieee80211_hostap_send_beacon",
+    port_name = "hostap_handle_timer",
+    port_name = "ap_try_sa_query",
+    port_name = "ap_sa_query_timeout",
+    port_name = "free_mac_info",
+    port_name = "clear_mac_queue",
+    port_name = "ieee80211_hostapd_ps_txcb",
+    port_name = "hostap_delete_ptk",
+    port_name = "hostap_deliver_data",
+    port_name = "ieee80211_hostapd_data_txcb",
+    port_name = "ap_rx_cb",
+    port_name = "create_new_bss_for_sa_query_failed_sta",
+    port_name = "ieee80211_hostap_attach",
+    port_name = "wifi_softap_stop",
+    port_name = "ap_try_sa_query_process"
+))]
+mod ieee80211_hostap;
 
 #[inline(always)]
 #[allow(dead_code)]

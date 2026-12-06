@@ -40,6 +40,11 @@ class PeerCheckTest(unittest.TestCase):
         self.assertIn('"--peer-port"', source)
         self.assertIn('ANALYSIS / "ble_peer_check.py"', source)
 
+    def test_pair_runner_lingers_for_a_coverage_dump(self):
+        source = (HERE / "ble-board-pair.py").read_text()
+        self.assertIn('"--linger"', source)
+        self.assertIn('extra.startswith(b"COVER done")', source)
+
 
 if __name__ == "__main__":
     unittest.main()

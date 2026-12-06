@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "esp_ble_dis_privacy_err_report",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "section": ".text.esp_ble_dis_privacy_err_report",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "b1f64b95f8ef57bd4a5f165e32d4e4d842b7b31a0cc177539d2135a394231b87",
+   "caller": "esp_ble_internal_test_reset",
+   "site": null,
+   "workload": "c3-reach-03/ble-gatt-shard3-20261206T202638",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-03/ble-gatt-shard3-20261206T202638/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

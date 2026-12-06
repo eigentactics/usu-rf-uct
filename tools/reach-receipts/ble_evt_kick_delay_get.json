@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ble_evt_kick_delay_get",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "sch_prog.o",
+  "section": ".iram1.4",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "9ab637af0cc82c7c408224afbaec9ed21e47d02fc41e2fff61f2a5dfef7b68b4",
+   "caller": "r_sch_arb_event_start_isr_hack",
+   "site": null,
+   "workload": "c3-reach-03/ble-gatt-shard2-20261206T202331",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-03/ble-gatt-shard2-20261206T202331/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

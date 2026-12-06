@@ -1,0 +1,543 @@
+{
+ "elf_sha256": "a3b2adc01adc4d7475be44a7994342d00a1a95c30164454991d01109025ba088",
+ "probe": {
+  "functions": 129,
+  "overflow": 0
+ },
+ "reached": 88,
+ "reached_bodies": [
+  {
+   "caller": "esp_bt_controller_init",
+   "coverage": "candidate",
+   "key": "advFilter_stack_enableDupExcListVsCmd",
+   "member": "vshci_task.o"
+  },
+  {
+   "caller": "register_chipv7_phy",
+   "coverage": "whole",
+   "key": "bb_init",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "btdm_funcs_table_ready_wrapper",
+   "coverage": "candidate",
+   "key": "ble_dtm_funcs_reset",
+   "member": "arch_main.o"
+  },
+  {
+   "caller": "btdm_funcs_table_ready_wrapper",
+   "coverage": "candidate",
+   "key": "ble_ext_adv_funcs_reset",
+   "member": "arch_main.o"
+  },
+  {
+   "caller": "btdm_funcs_table_ready_wrapper",
+   "coverage": "candidate",
+   "key": "ble_scan_funcs_reset",
+   "member": "arch_main.o"
+  },
+  {
+   "caller": "bt_txpwr_freq",
+   "coverage": "whole",
+   "key": "bt_chan_pwr_interp",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "r_rw_rf_init",
+   "coverage": "candidate",
+   "key": "bt_rf_coex_hook_register",
+   "member": "rf_coexist_hook.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "whole",
+   "key": "bt_tx_gain_init",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "bt_tx_gain_init",
+   "coverage": "whole",
+   "key": "bt_txpwr_freq",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "btdm_controller_init",
+   "coverage": "candidate",
+   "key": "btdm_hli_get_null_funcs",
+   "member": "hl_itf.o"
+  },
+  {
+   "caller": "btdm_low_power_mode_init",
+   "coverage": "candidate",
+   "key": "btdm_lpclk_set_div",
+   "member": "arch_main.o"
+  },
+  {
+   "caller": "btdm_controller_task",
+   "coverage": "candidate",
+   "key": "btdm_vnd_offload_task_register",
+   "member": "task.o"
+  },
+  {
+   "caller": "set_rx_gain_cal_dc",
+   "coverage": "whole",
+   "key": "chip_v7_set_chan_ana",
+   "member": "phy_rfpll.o"
+  },
+  {
+   "caller": "chip_v7_set_chan",
+   "coverage": "whole",
+   "key": "chip_v7_set_chan_misc",
+   "member": "phy_rfpll.o"
+  },
+  {
+   "caller": "coex_enable",
+   "coverage": "whole",
+   "key": "coex_core_enable",
+   "member": "coexist_core.o"
+  },
+  {
+   "caller": "coex_init",
+   "coverage": "whole",
+   "key": "coex_core_init",
+   "member": "coexist_core.o"
+  },
+  {
+   "caller": "esp_bt_controller_enable",
+   "coverage": "whole",
+   "key": "coex_enable",
+   "member": "coexist_api.o"
+  },
+  {
+   "caller": "bt_rf_coex_hook_st_set",
+   "coverage": "candidate",
+   "key": "coex_hook_check_coex_schm_st",
+   "member": "rf_coexist_hook.o"
+  },
+  {
+   "caller": "esp_bt_controller_init",
+   "coverage": "whole",
+   "key": "coex_init",
+   "member": "coexist_api.o"
+  },
+  {
+   "caller": "coex_rom_osi_funcs_init",
+   "coverage": "whole",
+   "key": "coex_rom_data_init",
+   "member": "coexist_param.o"
+  },
+  {
+   "caller": "coex_schm_status_bit_set",
+   "coverage": "whole",
+   "key": "coex_schm_is_loop_allowed",
+   "member": "coexist_scheme.o"
+  },
+  {
+   "caller": "coex_schm_register_btdm_callback_wrapper",
+   "coverage": "whole",
+   "key": "coex_schm_register_callback",
+   "member": "coexist_scheme.o"
+  },
+  {
+   "caller": "coex_schm_status_bit_clear_wrapper",
+   "coverage": "whole",
+   "key": "coex_schm_status_bit_clear",
+   "member": "coexist_scheme.o"
+  },
+  {
+   "caller": "coex_schm_status_bit_set_wrapper",
+   "coverage": "whole",
+   "key": "coex_schm_status_bit_set",
+   "member": "coexist_scheme.o"
+  },
+  {
+   "caller": "coex_schm_status_bit_set",
+   "coverage": "whole",
+   "key": "coex_schm_status_change",
+   "member": "coexist_scheme.o"
+  },
+  {
+   "caller": "set_chan_freq_sw_start",
+   "coverage": "whole",
+   "key": "correct_rfpll_offset",
+   "member": "phy_rfpll.o"
+  },
+  {
+   "caller": "esp_ble_internal_test_reset",
+   "coverage": "candidate",
+   "key": "esp_ble_disable_adv_delay",
+   "member": "arch_main.o"
+  },
+  {
+   "caller": "freq_i2c_data_write",
+   "coverage": "whole",
+   "key": "freq_get_i2c_data",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "set_chan_freq_hw_init",
+   "coverage": "whole",
+   "key": "freq_i2c_data_write",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "freq_i2c_data_write",
+   "coverage": "whole",
+   "key": "freq_i2c_write_set",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "get_power_db",
+   "coverage": "whole",
+   "key": "get_fm_sar_dout",
+   "member": "phy_pwdet.o"
+  },
+  {
+   "caller": "esp_phy_load_cal_and_init",
+   "coverage": "whole",
+   "key": "get_phy_version_str",
+   "member": "phy_debug.o"
+  },
+  {
+   "caller": "tx_cap_init_impl",
+   "coverage": "whole",
+   "key": "get_power_atten",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "get_power_atten",
+   "coverage": "whole",
+   "key": "get_power_db",
+   "member": "phy_pwdet.o"
+  },
+  {
+   "caller": "set_rx_gain_cal_iq",
+   "coverage": "whole",
+   "key": "get_rfcal_rxiq_data",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "get_fm_sar_dout",
+   "coverage": "whole",
+   "key": "get_sar_sig_ref",
+   "member": "phy_pwdet.o"
+  },
+  {
+   "caller": "register_chipv7_phy",
+   "coverage": "whole",
+   "key": "get_temp_init",
+   "member": "phy_tsens.o"
+  },
+  {
+   "caller": "pwdet_ref_code",
+   "coverage": "whole",
+   "key": "get_tone_sar_dout",
+   "member": "phy_pwdet.o"
+  },
+  {
+   "caller": "esp_phy_load_cal_and_init",
+   "coverage": "whole",
+   "key": "phy_bbpll_en_usb",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "get_phy_version_str",
+   "coverage": "whole",
+   "key": "phy_get_rf_cal_version",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "txpwr_offset_impl",
+   "coverage": "whole",
+   "key": "phy_get_vdd33",
+   "member": "phy_debug.o"
+  },
+  {
+   "caller": "esp_phy_load_cal_and_init",
+   "coverage": "whole",
+   "key": "phy_init_param_set",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "register_chipv7_phy",
+   "coverage": "whole",
+   "key": "phy_rfcal_data_check",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "phy_rfcal_data_check",
+   "coverage": "whole",
+   "key": "phy_set_mac_data",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "whole",
+   "key": "phy_wifi_enable_set",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "pwdet_code_cal",
+   "coverage": "whole",
+   "key": "pwdet_ref_code",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "r_llc_hci_command_handler_hack",
+   "coverage": "candidate",
+   "key": "r_llc_hci_command_handler_pre",
+   "member": "llc_hci.o"
+  },
+  {
+   "caller": "r_lld_llcp_rx_ind_handler_hack",
+   "coverage": "candidate",
+   "key": "r_llc_llcp_pdu_handler_end",
+   "member": "llc_llcp.o"
+  },
+  {
+   "caller": "0x4001ba84",
+   "coverage": "candidate",
+   "key": "r_lld_con_evt_time_update_eco",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "rtp_pwr_tbl_desc_init",
+   "coverage": "candidate",
+   "key": "r_rf_pwr_tbl_get",
+   "member": "rf_txpwr.o"
+  },
+  {
+   "caller": "r_rwble_init",
+   "coverage": "candidate",
+   "key": "r_rwble_hw_disable",
+   "member": "rwble.o"
+  },
+  {
+   "caller": "chip_v7_set_chan_misc",
+   "coverage": "whole",
+   "key": "ram1_wifi_set_tx_gain",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "register_chipv7_phy",
+   "coverage": "whole",
+   "key": "register_chipv7_phy_init_param",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "register_chipv7_phy",
+   "coverage": "whole",
+   "key": "rf_cal_data_backup",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "whole",
+   "key": "rf_cal_level_check",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "register_chipv7_phy",
+   "coverage": "whole",
+   "key": "rf_init",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "tx_pwctrl_init_cal",
+   "coverage": "whole",
+   "key": "rfcal_pwrctrl",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "get_rfcal_rxiq_data",
+   "coverage": "whole",
+   "key": "rfcal_rxiq",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "tx_cap_init_impl",
+   "coverage": "whole",
+   "key": "rfcal_txcap",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "txiq_cal_init_impl",
+   "coverage": "whole",
+   "key": "rfcal_txiq",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "get_rf_freq_init_impl",
+   "coverage": "whole",
+   "key": "rfpll_cap_init_cal",
+   "member": "phy_rfpll.o"
+  },
+  {
+   "caller": "set_rfpll_freq",
+   "coverage": "whole",
+   "key": "rfpll_set_freq",
+   "member": "phy_rfpll.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "whole",
+   "key": "rfrx_sat_rst.part.1",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "rom1_bt_set_tx_gain",
+   "coverage": "whole",
+   "key": "rom1_bt_get_tx_gain_new",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "bt_tx_gain_init",
+   "coverage": "whole",
+   "key": "rom1_bt_set_tx_gain",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "chip_v7_set_chan",
+   "coverage": "whole",
+   "key": "rom1_enable_wifi_agc",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "rom1_chip_i2c_writeReg",
+   "coverage": "whole",
+   "key": "rom1_get_i2c_hostid",
+   "member": "phy_i2c.o"
+  },
+  {
+   "caller": "0x4003ad90",
+   "coverage": "whole",
+   "key": "rom1_set_noise_floor",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "whole",
+   "key": "rom1_tsens_temp_read",
+   "member": "phy_tsens.o"
+  },
+  {
+   "caller": "ram1_wifi_set_tx_gain",
+   "coverage": "whole",
+   "key": "rom1_wifi_get_tx_gain",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "ram1_wifi_set_tx_gain",
+   "coverage": "whole",
+   "key": "rom1_wifi_tx_dig_gain",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "rom1_bt_get_tx_gain_new",
+   "coverage": "whole",
+   "key": "rom2_get_tx_gain_value1",
+   "member": "phy_tx_gain.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "whole",
+   "key": "rx_11b_opt",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "rfcal_rxiq",
+   "coverage": "whole",
+   "key": "rxiq_cover_mg_mp",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "rxiq_cover_mg_mp",
+   "coverage": "whole",
+   "key": "rxiq_get_mis",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "rxiq_cover_mg_mp",
+   "coverage": "whole",
+   "key": "rxiq_set_reg",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "esp_bt_controller_init",
+   "coverage": "candidate",
+   "key": "scan_stack_enableAdvFlowCtrlVsCmd",
+   "member": "vshci_task.o"
+  },
+  {
+   "caller": "rf_init",
+   "coverage": "whole",
+   "key": "set_chan_freq_hw_init",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "set_channel_rfpll_freq",
+   "coverage": "whole",
+   "key": "set_chan_freq_sw_start",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "set_rx_gain_param",
+   "coverage": "whole",
+   "key": "set_rx_gain_cal_dc",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "pwdet_ref_code",
+   "coverage": "whole",
+   "key": "start_tx_tone_step",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "txcal_work_mode",
+   "coverage": "whole",
+   "key": "stop_tx_tone",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "pwdet_code_cal",
+   "coverage": "whole",
+   "key": "txcal_work_mode",
+   "member": "phy_pbus.o"
+  },
+  {
+   "caller": "rfcal_txiq",
+   "coverage": "whole",
+   "key": "txiq_cover",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "txiq_cover",
+   "coverage": "whole",
+   "key": "txiq_set_reg",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "txiq_get_mis_pwr",
+   "coverage": "whole",
+   "key": "txtone_linear_pwr",
+   "member": "phy_pwdet.o"
+  },
+  {
+   "caller": "get_rf_freq_init_impl",
+   "coverage": "whole",
+   "key": "wr_rf_freq_mem",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "set_rx_gain_table",
+   "coverage": "whole",
+   "key": "wr_rx_gain_mem",
+   "member": "phy_rx_gain.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 16,
+  "whole": 72
+ },
+ "schema": "c3-reach-coverage/1"
+}
