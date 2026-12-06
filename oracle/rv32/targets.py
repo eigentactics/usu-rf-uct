@@ -283,6 +283,14 @@ def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         result = yield from _family_cases("regdomain", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         if result is not FALLTHROUGH:
             return
+    if family == "regdomain_tail":
+        result = yield from _family_cases("regdomain_tail", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "rate_tail":
+        result = yield from _family_cases("rate_tail", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
     if family == "phy":
         result = yield from _family_cases("phy", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         if result is not FALLTHROUGH:

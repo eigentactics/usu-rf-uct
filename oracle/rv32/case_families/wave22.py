@@ -45,6 +45,36 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         (w22.REG_ACTIVE_RET, pack("<i", 1)),
         (w22.PM_COEX_RET, pack("<i", 0)),
     ]
+    if name == "scan_check_hidden":
+        element = arena + 0x1000
+        for length in (0, 1, 2, 7, 32, 127, 255):
+            yield case((element,), [(element, bytes([0, length]) + bytes(length))])
+            for position in ({0, length // 2, length - 1} if length else set()):
+                payload = bytearray(length)
+                payload[position] = 0x80
+                yield case((element,), [(element, bytes([0, length]) + payload)])
+        return
+    if name == "scan_get_apnum":
+        for count in (0, 1, 2, 255, 256, 0x7fff, 0xffff):
+            yield case((), [(arena + 0x3344, pack("<H", count))])
+        return
+    if name == "check_bss_queue":
+        query, first, second = arena + 0x1000, arena + 0x1100, arena + 0x1200
+        osi = arena + 0x1c00
+        base = [
+            (arena + 0x840, pack("<I", osi)),
+            (arena + 0x844, pack("<I", arena + 0x1300)),
+            (osi + 84, pack("<I", w22.cb_addr("osi_lock_cb"))),
+            (osi + 88, pack("<I", w22.cb_addr("osi_unlock_cb"))),
+        ]
+        mac1 = b"\x10\x22\x33\x44\x55\x66"
+        mac2 = b"\xaa\xbb\xcc\xdd\xee\xff"
+        yield case((query,), [*base, (query, mac1), (ic + 0x130, pack("<I", 0))])
+        chain = [(ic + 0x130, pack("<I", first)), (first, pack("<I", second) + mac1),
+                 (second, pack("<I", 0) + mac2)]
+        for mac in (mac1, mac2, b"\xff" * 6):
+            yield case((query,), [*base, *chain, (query, mac)])
+        return
     if name in ("scan_enter_oper_channel", "scan_inter_channel_timeout"):
         for arg in (0, arena + 0x1000, 0x12345678):
             yield case((arg,), [])

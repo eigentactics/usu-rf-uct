@@ -1555,10 +1555,33 @@ def build(directory, name, candidate, candidate_object=None):
                    cwd=directory, check=True)
     support = []
     family = TARGETS[name][3]
-    if family in ("leaf", "country", "regdomain", "phy", "regdomain_cb", "chm_cb", "wave5", "wave6", "wave7", "wave8", "wave9", "wave10", "wave11", "wave13", "wave14", "wave15", "wave16", "wave17", "wave18", "wave19", "wave20", "wave21", "wave22", "wave23", "wave24", "wave25", "wave26", "wave27", "wave28", "wave29", "wave30", "wave31", "wave39", "wave40", "wave41", "wave42", "wave43", "wave44", "wave45", "wave46", "wave47", "wave48", "wave49", "wave50", "wave51", "wave52", "wave53", "wave54", "wave55", "wave56", "wave57", "wave58", "scan_beacon"):
+    if family in ("leaf", "country", "regdomain", "regdomain_tail", "rate_tail", "phy", "regdomain_cb", "chm_cb", "wave5", "wave6", "wave7", "wave8", "wave9", "wave10", "wave11", "wave13", "wave14", "wave15", "wave16", "wave17", "wave18", "wave19", "wave20", "wave21", "wave22", "wave23", "wave24", "wave25", "wave26", "wave27", "wave28", "wave29", "wave30", "wave31", "wave39", "wave40", "wave41", "wave42", "wave43", "wave44", "wave45", "wave46", "wave47", "wave48", "wave49", "wave50", "wave51", "wave52", "wave53", "wave54", "wave55", "wave56", "wave57", "wave58", "scan_beacon"):
         subprocess.run([tool("gcc"), "-march=rv32imc", "-mabi=ilp32", "-c", HERE / "support.S", "-o", "extra.o"],
                        cwd=directory, check=True)
         support.extend(["extra.o", "libc.o"])
+    if family == "regdomain_tail":
+        # Force both images through the controlled support.S callbacks instead
+        # of allowing the retail target to bind to its same-member helpers.
+        remove_member = runpy.run_path(str(REMOVE))["remove_member"]
+        callees = {
+            "ieee80211_regdomain_chan_in_range": {
+                "ieee80211_regdomain_min_chan", "ieee80211_regdomain_max_chan"},
+            "ieee80211_regdomain_check_channel": {
+                "ieee80211_regdomain_chan_in_range"},
+            "ieee80211_regdomain_check_ap_channel": {
+                "ieee80211_regdomain_ap_min_chan", "ieee80211_regdomain_ap_max_chan"},
+        }[name]
+        remove_member(shared.sdk_archive(), directory / "retail.o", member,
+                      {callee: ".text." + callee for callee in callees},
+                      "ar", tool("objcopy"))
+    if family == "rate_tail":
+        import rate_tail_callbacks
+        (directory / "rate_tail_callbacks.S").write_text(rate_tail_callbacks.stub_asm())
+        subprocess.run([tool("gcc"), "-march=rv32imc", "-mabi=ilp32", "-c",
+                        "rate_tail_callbacks.S", "-o", "rate_tail_callbacks.o"],
+                       cwd=directory, check=True)
+        support.insert(0, "rate_tail_callbacks.o")
+        sections.append(f".rate_tail_callbacks {rate_tail_callbacks.CALLBACK_BASE:#x} : {{ KEEP(*(.rate_tail_callbacks)) }}")
     if family == "wave26":
         w26_locals = {
             "ieee80211_is_action_category_robust", "sta_assoc_comeback",
@@ -3791,6 +3814,9 @@ def build(directory, name, candidate, candidate_object=None):
         ])
     if family == "wave22":
         w22_per_target = {
+            "scan_check_hidden": set(),
+            "scan_get_apnum": set(),
+            "check_bss_queue": {"osi_lock_cb", "osi_unlock_cb"},
             "scan_enter_oper_channel": {"ieee80211_timer_process"},
             "scan_inter_channel_timeout": {"ieee80211_timer_process"},
             "scan_remove_bssid": set(),
@@ -4939,6 +4965,13 @@ def build(directory, name, candidate, candidate_object=None):
         sections.append(f".wave5_callbacks {wave5_callbacks.CALLBACK_BASE:#x} : {{ KEEP(*(.wave5_callbacks)) }}")
     if family == "chm_cb":
         chm_per_target = {
+            "chm_acquire_lock": {"chm_cancel_op"},
+            "chm_cancel_op": {"chm_end_op"},
+            "chm_check_channel_is_valid": set(),
+            "chm_end_op": set(),
+            "chm_get_chan_info": set(),
+            "chm_get_channel_index": set(),
+            "chm_get_snd_chan_mode": {"ieee80211_regdomain_min_chan", "ieee80211_regdomain_max_chan"},
             "chm_release_lock": set(),
             "chm_deinit": set(),
             "chm_end_op_timeout_process": {"chm_end_op"},
@@ -4966,7 +4999,7 @@ def build(directory, name, candidate, candidate_object=None):
                 pre_opts.append("--globalize-symbol=" + esym)
         if pre_opts:
             subprocess.run([tool("objcopy"), *pre_opts, directory / "retail.o"], check=True)
-        strip_syms = {sym for sym in ("chm_end_op", "chm_set_current_channel", "chm_set_home_channel",
+        strip_syms = {sym for sym in ("chm_cancel_op", "chm_end_op", "chm_set_current_channel", "chm_set_home_channel",
                                       "chm_get_chan_info", "chm_mhz2num", "chm_change_channel",
                                       "chm_end_op_timeout", "chm_phy_change_channel") if sym in selected}
         if strip_syms:
@@ -5058,6 +5091,11 @@ def build(directory, name, candidate, candidate_object=None):
         cc = candidate_input.c_compile_command(
             tool, candidate, strict_logs=os.environ.get("C3_STRICT_LOGS") == "1")
     dependencies = []
+    if family == "rate_tail":
+        remove_member = runpy.run_path(str(REMOVE))["remove_member"]
+        remove_member(shared.sdk_archive(), directory / "dependencies.o", member,
+                      {name: ".text." + name}, "ar", tool("objcopy"))
+        dependencies.append("dependencies.o")
     if (family == "country" and name != COUNTRY) or name in ("ieee80211_regdomain_get_country_info", "ieee80211_update_phy_country", "wep_encap", "tkip_encap", "ccmp_encap", "gcmp_encap", "sms4_encap"):
         if name in ("gcmp_encap", "sms4_encap"):
             # Strip the local section so candidate.o supplies the symbol while .data.{gcmp,sms4} remains available.
@@ -5880,6 +5918,13 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
     assert_hangs = {
         "mesh_ps_control_set_sleep": {0x24, 0x44, 0x5a, 0x6e},  # libmesh: 4 reached only by out-of-domain cases (mesh_cases/excluded.json)
         "ieee80211_phy_init": {0x1a},  # libnet80211: (a) assert/hang exit 0x1a
+        "ieee80211_setup_phy_mode": {0xa, 0x12},  # NULL node/vap assert-hang paths
+        "ieee80211_setup_basic_htrates": {0x0},  # NULL node assert-hang path
+        # NULL node/vap assert-hang paths; 0xbc is one-way because the cleared
+        # 127-entry set can first become full only while accepting MCS 126,
+        # after which the bounded loop has no next iteration to test it.
+        "ieee80211_setup_htrates": {0xe, 0x16, 0xbc},
+        "ieee80211_setup_ratetable": {0x52},  # successful allocation plus NULL VAP assert-hang
         "chm_set_home_channel": {0x12},  # libnet80211: (a) assert/hang exit 0x12
         "ieee80211_recv_action": {0x0},  # libnet80211: (a) assert/hang exit 0x0
         # 0x122: dead: s1 is 3 at .L140 (only modes 2/3 reach .L134 and mode 2 branches away at 0xd8)
@@ -7086,6 +7131,8 @@ def main():
         parser.error("--candidate-object and --candidate-manifest must be supplied together")
     repo = HERE.parent.parent
     tools = [HERE / path for path in ("verify.py", "candidate_input.py", "targets.py", "catalog.py", "scan_storage.py", "scan_lock.py", "domain_label.py", "member_callbacks.py", "chm_callbacks.py", "wave5_callbacks.py", "wave6_callbacks.py", "support.S")]
+    if TARGETS[args.name][3] == "rate_tail":
+        tools.append(HERE / "rate_tail_callbacks.py")
     tools.append(REMOVE)
     tools.append(HERE / "altfill.py")
     tools.append(HERE / "hiword.py")
