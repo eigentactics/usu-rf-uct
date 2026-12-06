@@ -11,7 +11,10 @@ use core::arch::asm;
 #[cfg(any(
     port_name = "cipher_map_net80211_to_public_cipher",
     port_name = "chm_get_band_from_chan",
+    port_name = "esp_wifi_get_user_init_flag_internal",
+    port_name = "esp_wifi_sta_is_ap_notify_completed_rsne_internal",
     port_name = "wifi_ant_to_ant_type",
+    port_name = "ieee80211_sta_is_connected",
     port_name = "ieee80211_parse_action",
     port_name = "is_non_esp_oui",
     port_name = "is_esp_manufacturer_oui",
@@ -19,17 +22,19 @@ use core::arch::asm;
 use core::ffi::c_int;
 #[cfg(port_name = "ieee80211_parse_action")]
 use core::ffi::c_void;
-#[cfg(any(
-    port_name = "ieee80211_parse_action",
-    port_name = "rsn_cipher",
-    port_name = "is_non_esp_oui",
-    port_name = "is_esp_manufacturer_oui",
-))]
+#[allow(unused_imports)]
 use core::ptr;
 
 #[cfg(rust_trace)]
 unsafe extern "C" {
     fn __cyg_profile_func_enter(function: *const (), caller: *const ());
+}
+
+#[allow(dead_code)]
+unsafe extern "C" {
+    static mut g_wifi_nvs: *mut u8;
+    static g_ic: u8;
+    static g_sta_connected_flag: u8;
 }
 
 #[cfg(rust_trace)]
@@ -51,6 +56,31 @@ macro_rules! trace_entry {
     };
 }
 
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn nvs_base() -> *mut u8 {
+    unsafe { ptr::read(&raw const g_wifi_nvs) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn nvs_u8(offset: usize) -> u8 {
+    unsafe { ptr::read(nvs_base().add(offset)) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn nvs_ptr(offset: usize) -> *mut u8 {
+    unsafe { nvs_base().add(offset) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_u8(offset: usize) -> u8 {
+    let base = &raw const g_ic;
+    unsafe { ptr::read(base.add(offset)) }
+}
+
 #[cfg(port_name = "rsn_cipher")]
 unsafe extern "C" {
     static g_wifi_menuconfig: u8;
@@ -59,6 +89,181 @@ unsafe extern "C" {
 #[cfg(port_name = "ieee80211_parse_action")]
 unsafe extern "C" {
     fn memcmp(left: *const c_void, right: *const c_void, count: usize) -> c_int;
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_max_sta_conn")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_max_sta_conn() -> u8 {
+    trace_entry!(esp_wifi_ap_get_max_sta_conn);
+    unsafe { nvs_u8(1014) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_owe_config_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_owe_config_internal() -> u8 {
+    trace_entry!(esp_wifi_ap_get_owe_config_internal);
+    unsafe { nvs_u8(1349) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_prof_ap_ssid_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_prof_ap_ssid_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_ap_get_prof_ap_ssid_internal);
+    unsafe { nvs_ptr(872) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_prof_authmode_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_prof_authmode_internal() -> u8 {
+    trace_entry!(esp_wifi_ap_get_prof_authmode_internal);
+    unsafe { nvs_u8(1012) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_prof_pairwise_cipher_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_prof_pairwise_cipher_internal() -> u8 {
+    trace_entry!(esp_wifi_ap_get_prof_pairwise_cipher_internal);
+    unsafe { nvs_u8(1023) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_prof_password_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_prof_password_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_ap_get_prof_password_internal);
+    unsafe { nvs_ptr(914) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_prof_pmk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_prof_pmk_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_ap_get_prof_pmk_internal);
+    unsafe { nvs_ptr(1300) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_sae_ext_config_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_sae_ext_config_internal() -> u8 {
+    trace_entry!(esp_wifi_ap_get_sae_ext_config_internal);
+    unsafe { nvs_u8(1025) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_transition_disable_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_transition_disable_internal() -> u8 {
+    trace_entry!(esp_wifi_ap_get_transition_disable_internal);
+    unsafe { nvs_u8(1340) }
+}
+
+#[cfg(port_name = "esp_wifi_ap_get_gtk_rekeying_config_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_get_gtk_rekeying_config_internal() -> u16 {
+    trace_entry!(esp_wifi_ap_get_gtk_rekeying_config_internal);
+    unsafe { u16::from_le_bytes([nvs_u8(1026), nvs_u8(1027)]) }
+}
+
+#[cfg(port_name = "esp_wifi_get_user_init_flag_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_user_init_flag_internal() -> c_int {
+    trace_entry!(esp_wifi_get_user_init_flag_internal);
+    i32::from(unsafe { ic_u8(0x1e9) } >= 2)
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_config_sae_pk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_config_sae_pk_internal() -> u8 {
+    trace_entry!(esp_wifi_sta_get_config_sae_pk_internal);
+    unsafe { nvs_u8(1048) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_group_cipher_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_group_cipher_internal() -> u8 {
+    trace_entry!(esp_wifi_sta_get_group_cipher_internal);
+    unsafe { ic_u8(0x200) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_pairwise_cipher_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_pairwise_cipher_internal() -> u8 {
+    trace_entry!(esp_wifi_sta_get_pairwise_cipher_internal);
+    unsafe { ic_u8(0x1fe) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_prof_authmode_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_prof_authmode_internal() -> u8 {
+    trace_entry!(esp_wifi_sta_get_prof_authmode_internal);
+    unsafe { ic_u8(0x1fd) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_prof_password_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_prof_password_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_sta_get_prof_password_internal);
+    unsafe { nvs_ptr(47) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_prof_ssid_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_prof_ssid_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_sta_get_prof_ssid_internal);
+    unsafe { nvs_ptr(4) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_reset_nvs_pmk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_reset_nvs_pmk_internal() -> u8 {
+    trace_entry!(esp_wifi_sta_get_reset_nvs_pmk_internal);
+    unsafe { ic_u8(0x202) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_sae_identifier_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_sae_identifier_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_sta_get_sae_identifier_internal);
+    unsafe { nvs_ptr(1149) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_is_ap_notify_completed_rsne_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_is_ap_notify_completed_rsne_internal() -> c_int {
+    trace_entry!(esp_wifi_sta_is_ap_notify_completed_rsne_internal);
+    i32::from(unsafe { ic_u8(0x203) } != 0)
+}
+
+#[cfg(port_name = "esp_wifi_sta_pmf_enabled")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_pmf_enabled() -> u16 {
+    trace_entry!(esp_wifi_sta_pmf_enabled);
+    unsafe { u16::from_le_bytes([ic_u8(0x204), ic_u8(0x205)]) }
+}
+
+#[cfg(port_name = "esp_wifi_use_supp_pmk_cache")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_use_supp_pmk_cache() -> u8 {
+    trace_entry!(esp_wifi_use_supp_pmk_cache);
+    unsafe { ic_u8(0x260) }
+}
+
+#[cfg(port_name = "ieee80211_espnow_get_init_flag")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_espnow_get_init_flag() -> u8 {
+    trace_entry!(ieee80211_espnow_get_init_flag);
+    unsafe { ic_u8(0x1d0) }
+}
+
+#[cfg(port_name = "wifi_sta_get_prof_password")]
+#[unsafe(no_mangle)]
+pub extern "C" fn wifi_sta_get_prof_password() -> *mut u8 {
+    trace_entry!(wifi_sta_get_prof_password);
+    unsafe { nvs_ptr(47) }
+}
+
+#[cfg(port_name = "ieee80211_sta_is_connected")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_sta_is_connected() -> c_int {
+    trace_entry!(ieee80211_sta_is_connected);
+    i32::from(unsafe { ptr::read(&raw const g_sta_connected_flag) } == 1)
 }
 
 #[cfg(port_name = "cipher_map_net80211_to_public_cipher")]

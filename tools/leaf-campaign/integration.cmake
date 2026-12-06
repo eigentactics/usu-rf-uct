@@ -12,14 +12,40 @@ set(C3_RUST_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/esp32c3/rust" CACHE PAT
 set(C3_RUST_FUNCTIONS
     cipher_map_net80211_to_public_cipher
     cipher_type_map_public_to_internal
+    esp_wifi_ap_get_gtk_rekeying_config_internal
+    esp_wifi_ap_get_max_sta_conn
+    esp_wifi_ap_get_owe_config_internal
+    esp_wifi_ap_get_prof_ap_ssid_internal
+    esp_wifi_ap_get_prof_authmode_internal
+    esp_wifi_ap_get_prof_pairwise_cipher_internal
+    esp_wifi_ap_get_prof_password_internal
+    esp_wifi_ap_get_prof_pmk_internal
+    esp_wifi_ap_get_sae_ext_config_internal
+    esp_wifi_ap_get_transition_disable_internal
+    esp_wifi_get_user_init_flag_internal
+    esp_wifi_sta_get_config_sae_pk_internal
+    esp_wifi_sta_get_group_cipher_internal
+    esp_wifi_sta_get_pairwise_cipher_internal
+    esp_wifi_sta_get_prof_authmode_internal
+    esp_wifi_sta_get_prof_password_internal
+    esp_wifi_sta_get_prof_ssid_internal
+    esp_wifi_sta_get_reset_nvs_pmk_internal
+    esp_wifi_sta_get_sae_identifier_internal
+    esp_wifi_sta_is_ap_notify_completed_rsne_internal
+    esp_wifi_sta_pmf_enabled
+    esp_wifi_use_supp_pmk_cache
     ieee80211_get_cipher_mic_len
+    ieee80211_espnow_get_init_flag
     chm_get_band_from_chan
+    ieee80211_sta_is_connected
     wifi_ant_to_ant_type
+    wifi_sta_get_prof_password
     ftm_burst_dur_to_usec
     ieee80211_parse_action
     rsn_cipher
     is_non_esp_oui
-    is_esp_manufacturer_oui)
+    is_esp_manufacturer_oui
+)
 
 function(c3_rust_object symbol output)
     set(rust_object_dir "${CMAKE_CURRENT_BINARY_DIR}/rust-objects")
