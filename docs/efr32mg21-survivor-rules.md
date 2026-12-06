@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 Two independent reviewers checked the surviving single-bit substitutions
 against the pinned EFR32MG21 RAIL archive and the STYRBAR Thread images on
 2026-12-06. They agreed on 20 bodies, including one with zero survivors.
-A subsequent applicability review cleared 26 more bodies. Three of those
+Subsequent applicability reviews cleared 42 more bodies. Three of those
 needed the mutated section re-decoded with its original IT conditions.
 The receipts keep the measured mutation counts and record how many of
 the survivors were cleared by review. [SDK pin](../sdk/simplicity-sdk.lock)
@@ -19,6 +19,8 @@ The approvals apply to the Secure-only, non-TrustZone STYRBAR build with
 `SCB->CCR.DIV_0_TRP = 0`. At the sites reviewed under R-BLXLR, the link
 register holds an ordinary Thumb return address. An entry carrying an
 exception or Security function return value requires a fresh review.
+The linked firmware is the sole writer of the reviewed callback slots,
+with no debugger or DMA writes.
 Review the affected cases again for a Non-secure image or with the
 divide-by-zero trap enabled. [Armv8-M Architecture Reference Manual](https://developer.arm.com/documentation/ddi0553/latest).
 
@@ -77,21 +79,32 @@ python3 -B -m oracle.armv8m.survivor_check \
 ```
 
 The checker binds the retail code to the archive and reports proposed
-R-PAD, R-FLAGS, R-DEADREG, R-BXNS and R-BLXLR instances. It follows direct
+R-PAD, R-FLAGS, R-DEADREG, R-BXNS, R-BLXLR and exact R-SAMEVAL instances.
+It also checks R-MOD instances where an immediate consumer discards the
+differing bits and the wider value is dead. It checks R-RANGE when the
+linked definitions bound both inputs of a comparison. It follows direct
 branches, IT conditions, bounded inline table branches, and definite
 register and flag effects in linked callees. For a call, the checker uses
 the state that either linked definition reads and the state that both
 definitions definitely overwrite. It also follows return observations
 through known direct callers and tail branches, including post-call uses
-in the same archive member. An opaque operation keeps
+in the same archive member. The accessor's declared result words are live
+at its return. It resolves an indirect target when a
+single-entry instruction chain computes the tagged address from immediate
+values and immutable linked data. An opaque operation keeps
 potentially observable state live. [Arm Thumb-2 branch and call sequences](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/branch-and-call-sequences-explained).
 
 The JSON names the linked image hashes, checks incoming targets and
 literal reads, and identifies the live registers and flags at each proof
 site. It records indirect transfers traced to a literal, a forwarded
 argument, or the initial contents of a writable callback slot. Writable
-slots require separate evidence for runtime writers. Positions with
-unresolved targets, incomplete caller evidence or
-unmodeled instruction forms include the limit of the analysis. Reviewers
-use these results alongside fixture evidence and the scope of the linked
-firmware before clearing survivors in a grading receipt.
+slots require separate evidence for runtime writers. A trace that depends
+on a register surviving an unresolved call identifies that call for review.
+Positions with unresolved targets, incomplete caller evidence or unmodeled
+instruction forms include the limit of the analysis. A survivor stays open
+until there is a proposal. It stays proposed until an independent review
+upholds it. Reviewers use the checker results alongside fixture evidence
+and the scope of the linked firmware. Every survivor of a strong body has
+an upheld verdict at the exact position, with a rule and a review ID.
+The [verdict registry](../ledger/efr32mg21-survivor-verdicts.json) binds
+those decisions to each receipt's survivor digest.

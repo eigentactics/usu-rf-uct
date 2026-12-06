@@ -286,7 +286,7 @@ TIMER_DRIVER_ACCESSORS = (
              globals=(Global(TK_TO_FRACTION, RAM + 0x300), Global(TK_TO_INTEGER, RAM + 0x304)),
              result_words=2, private_frame=True),
     Accessor("sli_rail_5f12b34062831b04c973e29e5af1c3e1", "rfhal_radio.o", "radio-clock-rate.c", (),
-             (0x8, 0xe), partial(sweep, clock_case, (None, 0, 10, 11, 120), (0, 0x81feca89)),
+             (0x8, 0xe), partial(sweep, clock_case, (None, 0, 10, 11, 120, 0x80000000), (0, 0x81feca89)),
              calls=(Call(CHECK_CLOCK, ()),), globals=(Global("RAIL_ActiveHandle", RAM + 0x300),)),
     Accessor("sli_rail_d0624f6fcee08e0118682e206e15dbd7", "rfhal_radio.o", "set-radio-clock-offset.c", ("offset",),
              (0x4, 0x8), partial(sweep, offset_case, (-128, -127, -100, -51, -50, -49, -1, 0, 14, 70, 74, 76, 77, 78, 126, 127))),

@@ -1,0 +1,58 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_53ead1b019a1cdfd0829dbc64825eeac",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_bufc.o",
+    "section": ".text.sli_rail_53ead1b019a1cdfd0829dbc64825eeac",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/radio-update-buffer-limit.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "7a7e08ee5438bbdb5992784277941b7a87584cec87b8509fbf4ac27c5e6d72eb",
+    "closure_sha256": "6d1cf862dd48aab20169dd8ebed48f79ca496bf30068a2f17ee2e50de6b2734f"
+  },
+  "oracle": {
+    "family": "radio-update-buffer-limit",
+    "oracle_files_sha256": "23b2d9bc6fef1b052c9c25dd256f61863b09fdfb8e95c97fe02fbc6b938293e3"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 78,
+    "held": false,
+    "unclassified_survivors": 0
+  },
+  "mutation_sweep": {
+    "tried": 640,
+    "caught": 622,
+    "survivors": 18,
+    "unreviewed_survivors": 0,
+    "survivor_positions_sha256": "8d65036781e76fbb161e61ed728dae29eb8e442feba6c23388e86fdc08b14173",
+    "survivors_reviewed": {
+      "count": 18,
+      "rules": {
+        "R-DEADREG": 1,
+        "R-PAD": 16,
+        "R-SAMEVAL": 1
+      },
+      "review_date": "2026-12-06",
+      "evidence": "docs/efr32mg21-survivor-rules.md"
+    }
+  },
+  "outcome": "accepted",
+  "evidence_strength": "strong",
+  "branch_coverage": "4/4",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}

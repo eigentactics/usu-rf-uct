@@ -4,14 +4,14 @@
 
 from bisect import bisect_right
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import re
 import struct
 import subprocess
 
 from .objects import ELFFile, allocated, digest
-from .thumb_flow import (AAPCS_RETURN, MACHINE, OPAQUE, TableBranch, analyze, effect, is_return,
+from .thumb_flow import (AAPCS_RETURN, GENERAL, MACHINE, OPAQUE, SAVED, TableBranch, analyze, effect, immediate, is_return,
                          parse_listing, register, summarize)
 
 
@@ -34,11 +34,14 @@ class PointerSource:
     words: tuple[int, ...]
     instructions: tuple[int, ...]
     writable: bool
+    assumed_preserved_at: tuple[int, ...] = ()
 
 
-def immediate(operand):
-    match = re.fullmatch(r"#(-?(?:0x[0-9a-f]+|[0-9]+))", operand)
-    return int(match[1], 0) if match else None
+def register_offset(operand):
+    match = re.fullmatch(r"\[(r\d+)(?:, (#-?(?:0x[0-9a-f]+|\d+)))?\]", operand)
+    if match:
+        return match[1], immediate(match[2]) if match[2] else 0
+    return None
 
 
 class Image:
@@ -114,6 +117,7 @@ class Image:
         self._effects = {}
         self._flows = {}
         self._bodies = {}
+        self._indirect_calls = {}
         self._return_observations = {}
         self._pointer_entries = None
 
@@ -171,15 +175,45 @@ class Image:
     def direct_targets(self, function):
         return frozenset(insn.target for insn in self.body(function).values() if insn.target is not None)
 
-    def literal_thumb_target(self, instruction):
-        if instruction.op != "ldr" or instruction.literal is None:
+    def immutable_value(self, function, before, name, remaining=16):
+        """Resolve a register along an unbroken, single-entry instruction chain."""
+        if (remaining == 0 or before == function.pc or self.inbound[before]
+                or before in self.roots or self._address_taken(before)):
             return None
-        data = self.bytes_at(instruction.literal, 4, immutable=True)
-        if data is None:
+        previous = self.previous.get(before)
+        if (previous is None or previous.pc < function.pc or previous.predicate or is_return(previous)
+                or previous.op in {"b", "cbz", "cbnz", "bl", "blx", "bx", "blxns", "bxns", "tbb", "tbh"}):
             return None
-        value = int.from_bytes(data, "little")
-        if value & 1 and value & ~1 in self.functions:
-            return value & ~1
+        action = effect(previous)
+        if action is OPAQUE or "pc" in action.writes:
+            return None
+        if name not in action.writes:
+            return self.immutable_value(function, previous.pc, name, remaining - 1)
+        operands = previous.operands
+        if len(operands) == 2 and register(operands[0]) == name:
+            if previous.op in {"mov", "movs", "movw"}:
+                source = register(operands[1])
+                if source is not None:
+                    return self.immutable_value(function, previous.pc, source, remaining - 1)
+                return immediate(operands[1])
+            if previous.op == "movt":
+                low = self.immutable_value(function, previous.pc, name, remaining - 1)
+                high = immediate(operands[1])
+                if low is not None and high is not None:
+                    return (low & 0xffff) | (high << 16)
+            if previous.op == "ldr":
+                address = previous.literal
+                if address is None:
+                    indirect = register_offset(operands[1])
+                    if indirect is not None:
+                        source, displacement = indirect
+                        base = self.immutable_value(function, previous.pc, source, remaining - 1)
+                        if base is not None:
+                            address = (base + displacement) & 0xffffffff
+                if address is not None:
+                    data = self.bytes_at(address, 4, immutable=True)
+                    if data is not None:
+                        return int.from_bytes(data, "little")
         return None
 
     def pointer_word(self, address, instruction, base=None):
@@ -190,7 +224,8 @@ class Image:
         return PointerSource(int.from_bytes(data, "little"),
                              (*base.words, address) if base else (address,),
                              (*base.instructions, instruction) if base else (instruction,),
-                             writable or bool(base and base.writable))
+                             writable or bool(base and base.writable),
+                             base.assumed_preserved_at if base else ())
 
     def preserves_register(self, target, name):
         # Only use closed leaf summaries here. An arbitrary call can change
@@ -225,8 +260,7 @@ class Image:
                 for incoming in self.inbound[before]:
                     if incoming.kind in {"b", "bl"} and self.owner(incoming.pc) != function:
                         for source in trace(incoming.pc, register_name):
-                            yield PointerSource(source.value, source.words, (*source.instructions, incoming.pc),
-                                                source.writable)
+                            yield replace(source, instructions=(*source.instructions, incoming.pc))
             for incoming in self.inbound[before]:
                 if incoming.kind in {"b", "cbz", "cbnz"} and self.owner(incoming.pc) == function:
                     yield from trace(incoming.pc, register_name)
@@ -238,6 +272,11 @@ class Image:
             if previous.op in {"bl", "blx", "blxns"}:
                 if self.preserves_register(previous.target, register_name):
                     yield from trace(previous.pc, register_name)
+                elif previous.target is None and register_name in SAVED & GENERAL:
+                    # The ABI provides a possible origin. Keep the assumption
+                    # in the report until the intervening target is known.
+                    for source in trace(previous.pc, register_name):
+                        yield replace(source, assumed_preserved_at=(*source.assumed_preserved_at, previous.pc))
                 return
             action = effect(previous)
             if action is OPAQUE:
@@ -256,10 +295,10 @@ class Image:
                 if source is not None:
                     yield source
                 return
-            match = re.fullmatch(r"\[(r\d+)(?:, (#-?(?:0x[0-9a-f]+|\d+)))?\]", operands[1])
-            if match:
-                displacement = immediate(match[2]) if match[2] else 0
-                for base in trace(previous.pc, match[1]):
+            indirect = register_offset(operands[1])
+            if indirect:
+                source_register, displacement = indirect
+                for base in trace(previous.pc, source_register):
                     source = self.pointer_word(base.value + displacement, previous.pc, base)
                     if source is not None:
                         yield source
@@ -278,17 +317,21 @@ class Image:
                 name = register(insn.operands[0])
                 if name is None or name == "lr":
                     continue
-                sources = sorted(self.pointer_sources(insn, name), key=lambda source: (source.words, source.instructions))
+                sources = sorted(self.pointer_sources(insn, name),
+                                 key=lambda source: (source.words, source.instructions, source.assumed_preserved_at))
                 for source in sources:
                     address = source.value & ~1
                     if source.value & 1 and address in self.functions:
                         self._pointer_entries[address].append({
                             "transfer": insn.pc, "operation": insn.op, "pointer_loads": source.instructions,
                             "pointer_words": source.words, "writable_initializer": source.writable,
+                            "assumed_preserved_at": source.assumed_preserved_at,
                         })
         return tuple(self._pointer_entries[function.pc])
 
     def indirect_calls(self, function):
+        if function.pc in self._indirect_calls:
+            return self._indirect_calls[function.pc]
         body = self.body(function)
         resolved = {}
         for insn in body.values():
@@ -297,17 +340,10 @@ class Image:
             register_name = register(insn.operands[0])
             if register_name is None or insn.predicate:
                 continue
-            # The adjacent literal load must dominate the transfer. No other
-            # entry or branch may jump straight to the transfer instruction.
-            if insn.pc == function.pc or self.inbound[insn.pc] or self._address_taken(insn.pc):
-                continue
-            previous = next((body[pc] for pc in (insn.pc - 2, insn.pc - 4)
-                             if pc in body and body[pc].next == insn.pc), None)
-            if (previous and not previous.predicate and previous.operands
-                    and register(previous.operands[0]) == register_name):
-                target = self.literal_thumb_target(previous)
-                if target is not None:
-                    resolved[insn.pc] = target
+            value = self.immutable_value(function, insn.pc, register_name)
+            if value is not None and value & 1 and value & ~1 in self.functions:
+                resolved[insn.pc] = value & ~1
+        self._indirect_calls[function.pc] = resolved
         return resolved
 
     def immutable_targets(self, function):
@@ -401,7 +437,7 @@ class Image:
         if (not sites or pc in self.roots or self._address_taken(pc) or self.alternate_entries(function)
                 or pc in pending or len(pending) >= 16):
             return MACHINE
-        observed = AAPCS_RETURN | {"r0", "r1"}
+        observed = AAPCS_RETURN
         for site in sites:
             parent = self.owner(site.pc)
             if parent is None:

@@ -1,0 +1,48 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_fdb72a38ba19fe991e9d245e317c2d16",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_pa.o",
+    "section": ".text.sli_rail_fdb72a38ba19fe991e9d245e317c2d16",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/store-radio-pa-calibration.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "5e571048fce1bc1457f9d842cc2036d0348db73004b94fe9ba71b3514781499c",
+    "closure_sha256": "69c1b06f92ad995d94d8b913c02b230c126bb54841c3fb21e6237348d0950f2b"
+  },
+  "oracle": {
+    "family": "store-radio-pa-calibration",
+    "oracle_files_sha256": "23b2d9bc6fef1b052c9c25dd256f61863b09fdfb8e95c97fe02fbc6b938293e3"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 20,
+    "held": true,
+    "unclassified_survivors": 18
+  },
+  "mutation_sweep": {
+    "tried": 96,
+    "caught": 78,
+    "survivors": 18,
+    "survivor_positions_sha256": "319d92d2700712d6571d23a434c7cf6cb33d619b80028a1109db7972f0c860b4",
+    "unreviewed_survivors": 18
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}

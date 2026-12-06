@@ -16,6 +16,7 @@ from unicorn import UcError, __version__ as unicorn_version
 from .accessors import ACCESSORS, FIRST_CHANNEL
 from .engine import CODE, STUB_OFFSET, default_entry_flags, execute
 from .objects import DRIVER, ELFFile, TARGET, compile_c, read_member
+from .spec import survivor_positions_sha256
 
 R_ARM_ABS32 = 2
 R_ARM_THM_CALL = 10
@@ -168,10 +169,12 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
             survivors.append({"byte_offset": byte, "bit": bit})
     if survivor_file is not None:
         survivor_file.write_text(json.dumps(survivors, indent=2) + "\n")
+    survivor_digest = survivor_positions_sha256((site["byte_offset"], site["bit"]) for site in survivors)
     return {"engine": f"Unicorn {unicorn_version} Arm M33",
             "cases": len(fixtures), "branch_coverage": f"{covered}/{len(branches)}",
-            "empty_body_rejected": True, "mutations": {"tried": tried, "caught": tried - len(survivors),
-                                                         "survivors": len(survivors)}}
+            "empty_body_rejected": True, "mutations": {
+                "tried": tried, "caught": tried - len(survivors), "survivors": len(survivors),
+                "survivor_positions_sha256": survivor_digest}}
 
 
 def timed_report(pinned, symbol, survivor_file):

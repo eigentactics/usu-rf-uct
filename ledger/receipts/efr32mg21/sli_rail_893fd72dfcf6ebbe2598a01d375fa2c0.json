@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "service-rx-buffer-state",
-    "oracle_files_sha256": "24d10f950abc97b2236a90071da183c86b434d7d147f1d0cc9e7bcfcc296cc78"
+    "oracle_files_sha256": "23b2d9bc6fef1b052c9c25dd256f61863b09fdfb8e95c97fe02fbc6b938293e3"
   },
   "engines": {
     "used": [
@@ -29,15 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 8,
+    "cases": 12,
     "held": true,
-    "unclassified_survivors": 22
+    "unclassified_survivors": 21
   },
   "mutation_sweep": {
     "tried": 672,
-    "caught": 650,
-    "survivors": 22,
-    "unreviewed_survivors": 22
+    "caught": 651,
+    "survivors": 21,
+    "unreviewed_survivors": 21,
+    "survivor_positions_sha256": "7ced879fe4cecb4ea29a43f5c2bf6cbf092c7e9c811e7deb3d42799b2959d035"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

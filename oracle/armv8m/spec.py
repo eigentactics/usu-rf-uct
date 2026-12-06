@@ -4,7 +4,9 @@
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from hashlib import sha256
 import itertools
+import json
 from pathlib import Path
 from typing import NamedTuple
 
@@ -14,6 +16,11 @@ FILLS = (0x25, 0xba)
 ASSERT_HELPER = "sli_rail_205167ae842e22724c3f35c6430eeddb"
 ENTER_CRITICAL = "CORE_EnterCritical"
 EXIT_CRITICAL = "CORE_ExitCritical"
+
+
+def survivor_positions_sha256(positions: Iterable[tuple[int, int]]) -> str:
+    """Hash the sorted (byte offset, bit) coordinates of a single-bit sweep."""
+    return sha256(json.dumps(sorted(positions), separators=(",", ":")).encode()).hexdigest()
 
 
 class Register(NamedTuple):
@@ -60,6 +67,7 @@ class Global:
     address: int
     local_section: str | None = None
     section_anchor: bool = False
+    thumb_function: bool = False
 
 
 @dataclass(frozen=True)

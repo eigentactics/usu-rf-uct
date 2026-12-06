@@ -63,10 +63,16 @@ fields that are deterministic, privacy-safe and free of vendor bytes:
 | `oracle` | `recorded_in_commit` (the development commit that added the raw receipt), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
 | `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
 | `fixture` | fixture validation digest and case-set digest where recorded, case count, S3 held state and unclassified survivor count |
-| `mutation_sweep` | S3: tried, caught, per-kind counts, survivor count and classes, approval |
+| `mutation_sweep` | S3 has tried, caught, per-kind counts, survivor count and classes, and approval. EFR32 also records the SHA-256 of the sorted survivor coordinates. |
 | `outcome`, `evidence_strength`, `branch_coverage`, `date` | as graded and as the ledger states |
 
-No retail observation bytes, disassembly, case inputs or outputs, survivor sites or negative-control
-details are copied. Most C3 grades predate committed per-body receipts: their receipts say
+Receipts omit retail observation bytes, disassembly, case inputs and outputs, survivor sites and
+negative-control details. Most C3 grades predate committed per-body receipts: their receipts say
 `historical: true` with `receipt_unavailable` and carry only the ledger's own fields. Regrading
 (`tools/regress.py` after `oracle/regenerate-cases.py`) is how such a body gets a full receipt.
+
+The [EFR32 verdict registry](efr32mg21-survivor-verdicts.json) records independent approvals for
+reviewed receipts. Each upheld row contains the byte offset, bit index, rule and review ID. The
+review IDs bind the independent reports and applicable inputs by SHA-256. Tier 1 checks that the
+upheld positions for a strong receipt hash to its complete measured survivor set. With the pinned
+SDK, the grading replay recomputes that digest from the mutations it runs.

@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "default-pa-voltage",
-    "oracle_files_sha256": "24d10f950abc97b2236a90071da183c86b434d7d147f1d0cc9e7bcfcc296cc78"
+    "oracle_files_sha256": "23b2d9bc6fef1b052c9c25dd256f61863b09fdfb8e95c97fe02fbc6b938293e3"
   },
   "engines": {
     "used": [
@@ -46,7 +46,8 @@
       },
       "review_date": "2026-12-06",
       "evidence": "docs/efr32mg21-survivor-rules.md"
-    }
+    },
+    "survivor_positions_sha256": "08c2c03fb0ef77176e1c8a52176fd82e8d45c9face77462462c527767d0c61ea"
   },
   "outcome": "accepted",
   "evidence_strength": "strong",

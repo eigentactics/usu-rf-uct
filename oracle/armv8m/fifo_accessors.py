@@ -47,10 +47,10 @@ def adapter_case(arguments, callee, status, fill):
                    call_results=((callee, status),))
 
 
-def copy_case(split, fill):
+def copy_case(second_length, fill):
     ram = bytearray([fill] * PAGE)
-    struct.pack_into("<HH", ram, INFO - RAM + 2, 170 if split else 90, 90)
-    struct.pack_into("<II", ram, INFO - RAM + 8, BUFFER, RAM + 0x200 if split else 0)
+    struct.pack_into("<HH", ram, INFO - RAM + 2, 90 + (second_length or 0), 90)
+    struct.pack_into("<II", ram, INFO - RAM + 8, BUFFER, RAM + 0x200 if second_length is not None else 0)
     return Fixture(bytes(ram), (HANDLE, DESTINATION, INFO), fill)
 
 
@@ -225,7 +225,7 @@ FIFO_ACCESSORS = (
              partial(sweep, adapter_case, (('handle', 'details'),), ("sli_rail_7c201d3a9ca88f5ac3f4c5533bfc9411",), (0, 14, 255)),
              calls=(Call("sli_rail_7c201d3a9ca88f5ac3f4c5533bfc9411", ('handle', 'details')),)),
     Accessor("sl_rail_copy_rx_packet", "rail_data.o", "copy-rx-packet.c", ("handle", "destination", "packet"),
-             (0x14,), partial(sweep, copy_case, (False, True)), calls=(COPY,)),
+             (0x14,), partial(sweep, copy_case, (None, 0, 80, 0x301, 0x8201)), calls=(COPY,)),
     Accessor(RX_READY, "rail_data.o", "rx-fifo-ready.c", ("handle",), (0x4, 0xa),
              partial(sweep, ready_case, (0, 1, 0x8000), (0, 1, 0xffff))),
     Accessor("sli_rail_7a1b83c18f57d5dc8774009ae81ab08e", "rail_rx.o", "start-rx-fifo.c", ("handle", "channel"),
@@ -243,7 +243,7 @@ FIFO_ACCESSORS = (
              ring_write_cases,
              jump_sites=((0x88, 4),), result_words=0, calls=(COPY,), instruction_budget=128),
     Accessor(RX_SERVICE, "rfhal_bufc.o", "service-rx-buffer-state.c", (), (0x8,),
-             partial(sweep, service_case, (0x0000ffff, 0x80010000), (0, 0xaf01f3e8)),
+             partial(sweep, service_case, (0x0000ffff, 0x00010000, 0x80010000), (0, 0xaf01f3e8)),
              local=True, result_words=0),
     Accessor("sli_rail_0906929bba6a17fd8a9605e65064a9f4", "rfhal_bufc.o", "latch-rx-fifo-packet.c", (), (0x44, 0x4c),
              partial(sweep, latch_case, (8, 120), (8, 16), (*range(8), 0xfc)), globals=(ACTIVE, LATCH), private_frame=True),

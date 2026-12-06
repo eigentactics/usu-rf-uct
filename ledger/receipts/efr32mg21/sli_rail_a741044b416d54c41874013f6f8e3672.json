@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "timer-queue-contains",
-    "oracle_files_sha256": "24d10f950abc97b2236a90071da183c86b434d7d147f1d0cc9e7bcfcc296cc78"
+    "oracle_files_sha256": "23b2d9bc6fef1b052c9c25dd256f61863b09fdfb8e95c97fe02fbc6b938293e3"
   },
   "engines": {
     "used": [
@@ -48,7 +48,8 @@
       },
       "review_date": "2026-12-06",
       "evidence": "docs/efr32mg21-survivor-rules.md"
-    }
+    },
+    "survivor_positions_sha256": "3feea0c91b3bbc138f95cf5be0a48e7f621d6d62819e68a235f936a5276f769b"
   },
   "outcome": "accepted",
   "evidence_strength": "strong",

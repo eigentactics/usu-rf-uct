@@ -112,7 +112,8 @@ def stage(pinned, output, symbols=GET_CHANNEL):
                         anchors[global_.symbol] = section
                         exports.add((global_.symbol, 0, "STT_OBJECT", "STB_GLOBAL", section, 0))
                     elif global_.local_section is not None:
-                        retained_locals[global_.symbol] = (global_.local_section, "STT_OBJECT", 0)
+                        kind, value = ("STT_FUNC", 1) if global_.thumb_function else ("STT_OBJECT", 0)
+                        retained_locals[global_.symbol] = (global_.local_section, kind, value)
                 for call in spec.calls:
                     if call.local:
                         section = f".text.{call.symbol}"
