@@ -237,10 +237,12 @@ def writes(*addresses):
     return tuple(Register(address, readable=False, writable=True) for address in addresses)
 
 
-def wake_config_case(delay, enabled, lead, clock, rate, ticks, fill, *, control=None):
+def wake_config_case(delay, enabled, lead, clock, rate, ticks, fill, *, control=None, fields=None):
     ram = bytearray([fill] * PAGE)
     struct.pack_into("<I", ram, 0x108, lead)
-    channel, flags, source, divisor = (3, 7, 0x85, 0x10) if delay < 0xfffe else (6, 1, 3, 0x7f)
+    if fields is None:
+        fields = (3, 7, 0x85, 0x10) if delay < 0xfffe else (6, 1, 3, 0x7f)
+    channel, flags, source, divisor = fields
     args = (RAM + 0x100, delay, channel, flags, enabled, source, divisor)
     if control is None:
         control = 0x89a54321 if delay >= 0xfffe else 0xffffffff
@@ -266,6 +268,20 @@ def wake_config_cases():
     # one, exposing both extra ORR bits and every changed bit of that literal.
     for fill in FILLS:
         yield wake_config_case(120, 1, 100, 0x40, 1, 0, fill, control=0)
+    # Exercise predicate and signedness boundaries that ordinary clock values
+    # do not reach, while keeping every argument within its declared ABI type.
+    extras = (
+        (120, 0, 5, 0, 0, 0, {"control": 0, "fields": (3, 0, 0x85, 0x10)}),
+        (0x10001, 0, 5, 0, 0, 0, {}),
+        (0x80010000, 0, 5, 0, 0, 0, {}),
+        (120, 1, 0x80000000, 0, 0, 0, {}),
+        (120, 1, 100, 0x40, 0xffffffff, 0, {}),
+        (0, 1, 100, 0, 0, 0x80000000, {}),
+        (0x7fffffff, 1, 100, 0, 0, 0xfffffffe, {}),
+    )
+    for row, fill in itertools.product(extras, FILLS):
+        delay, enabled, lead, clock, rate, ticks, options = row
+        yield wake_config_case(delay, enabled, lead, clock, rate, ticks, fill, **options)
 
 
 def wake_reset_cases():
