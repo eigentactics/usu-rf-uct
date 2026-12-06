@@ -358,8 +358,16 @@ CAPACITY_LINKED = (
     "wl_clear_ap_no_lr",
 )
 
+# The ioctl dispatcher reaches this handler through a data table, so the static
+# linked-caller audit cannot prove the edge in its default configuration.  Keep
+# it in MEMBERS (and therefore available to explicit board selections), but do
+# not make the default tier-2 selection depend on an unprovable call edge.
+DEFAULT_EXCLUDED = frozenset({"wifi_get_tsf_time_process"})
+
 DEFAULT_MEMBERS = tuple(
-    s for s in MEMBERS if s not in capacity["TARGETS"] or s in CAPACITY_LINKED
+    s for s in MEMBERS
+    if (s not in capacity["TARGETS"] or s in CAPACITY_LINKED)
+    and s not in DEFAULT_EXCLUDED
 )
 
 if __name__ == "__main__":
