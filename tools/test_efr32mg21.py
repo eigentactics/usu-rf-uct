@@ -11,7 +11,9 @@ import sys
 import tempfile
 import unittest
 
-from _needs import apply
+import _needs
+
+_needs.guard_module(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "ledger/efr32mg21.json"
@@ -89,4 +91,4 @@ class SimplicityParity(unittest.TestCase):
             self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
 
 
-apply(globals())
+_needs.apply(globals())
