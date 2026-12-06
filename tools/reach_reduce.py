@@ -39,7 +39,17 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def reduce(capture, elf, out, flags, ble=False):
+def mesh_to_ble(run, outcome):
+    """tools/ble-mesh-pair.py output (one round): scenarios as a list, images keyed dut:NAME."""
+    images = {k.split(":", 1)[1]: v for k, v in run["images"].items() if k.startswith("dut:") and k != "dut:restore"}
+    scenarios = {s["name"]: {"outcome": s["outcome"], "lost": s.get("lost")} for s in outcome["scenarios"]}
+    run = {"images": images, "adapter": "c3-mesh-provisioner"}
+    outcome = {"order": [s["name"] for s in outcome["scenarios"]], "scenarios": scenarios,
+               "rig_error": outcome.get("rig_error"), "seconds": outcome.get("seconds")}
+    return run, outcome
+
+
+def reduce(capture, elf, out, flags, ble=False, mesh=False):
     capture, out = Path(capture), Path(out)
     if not STAMP.search(out.name):
         raise SystemExit(f"{out.name}: the round name must carry a YYYYMMDDTHHMMSS timestamp")
@@ -51,6 +61,9 @@ def reduce(capture, elf, out, flags, ble=False):
     run = json.loads((capture / "run.json").read_text())
     outcome = json.loads((capture / "outcome.json").read_text())
     coverage = json.loads((capture / "coverage.json").read_text())
+    if mesh:
+        run, outcome = mesh_to_ble(run, outcome)
+        ble = True
     if ble:
         rename = {"removed": "source"}
         run = {"images": {rename.get(k, k): v for k, v in run["images"].items()}, "channel": None,
@@ -68,11 +81,13 @@ def reduce(capture, elf, out, flags, ble=False):
         "workload_flags": sorted(flags),
     }
     if ble:
-        reduced_run["ble_peer"] = "c3-central" if run.get("ble_peer") == "c3-peer" else "host-adapter"
+        reduced_run["ble_peer"] = {"c3-peer": "c3-central", "c3-mesh-provisioner": "c3-mesh-provisioner"}.get(
+            run.get("ble_peer"), "host-adapter")
         del reduced_run["ap_tx_power_dbm"]
     reduced_outcome = {
         "order": outcome["order"],
-        "scenarios": {k: {"outcome": v["outcome"]} for k, v in outcome["scenarios"].items()},
+        "scenarios": {k: {kk: vv for kk, vv in v.items() if kk in ("outcome", "lost")}
+                      for k, v in outcome["scenarios"].items()},
         "rig_error": None if outcome.get("rig_error") is None else "recorded (not published)",
         "seconds": outcome.get("seconds"),
     }
@@ -100,8 +115,9 @@ def main(argv=None):
     ap.add_argument("out", type=Path)
     ap.add_argument("--flag", action="append", default=[])
     ap.add_argument("--ble", action="store_true", help="a tools/ble-board-pair.py round")
+    ap.add_argument("--mesh", action="store_true", help="a tools/ble-mesh-pair.py round (one round)")
     args = ap.parse_args(argv)
-    run, outcome, coverage = reduce(args.capture, args.elf, args.out, args.flag, ble=args.ble)
+    run, outcome, coverage = reduce(args.capture, args.elf, args.out, args.flag, ble=args.ble, mesh=args.mesh)
     print(f"{args.out}: {outcome['scenarios']}, {len(coverage['reached_bodies'])} reached bodies")
     return 0
 

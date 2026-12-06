@@ -1,0 +1,180 @@
+{
+ "_doc": "c3-reach-05: reached libble_mesh bodies that tools/coverage_unsafe.py flagged but were instrumented (coordinator ruling, 2026-12-06). Parity: audits-and-parity.json (five uninstrumented paired rounds).",
+ "bodies": {
+  "bt_mesh_choose_better_security_cred": {
+   "rounds": [
+    "mesh-shard3-20261206T231936"
+   ],
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_comp_page_check": {
+   "rounds": [
+    "mesh-shard4-20261206T232306"
+   ],
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_get_comp_data": {
+   "rounds": [
+    "mesh-shard1-20261206T231355"
+   ],
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_net_adv_xmit_update": {
+   "rounds": [
+    "mesh-shard4-20261206T232306"
+   ],
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_prov_conf_epa": {
+   "rounds": [
+    "mesh-shard2-20261206T231649"
+   ],
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_prov_conf_key_epa": {
+   "rounds": [
+    "mesh-shard3-20261206T231936"
+   ],
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_prov_conf_salt_epa": {
+   "rounds": [
+    "mesh-shard4-20261206T232306"
+   ],
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    4,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_prov_salt_epa": {
+   "rounds": [
+    "mesh-shard1-20261206T231355"
+   ],
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_v11_init": {
+   "rounds": [
+    "mesh-shard4-20261206T232306"
+   ],
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "bt_mesh_valid_security_cred": {
+   "rounds": [
+    "mesh-shard1-20261206T231355"
+   ],
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "get_comp_data_size": {
+   "rounds": [
+    "mesh-shard2-20261206T231649"
+   ],
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  }
+ }
+}

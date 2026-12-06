@@ -90,10 +90,20 @@ for variant in "${variants[@]}"; do
             defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh-prov"
             mesh=ON
             [[ $variant == *removed ]] && helpers=$selection
+            # Provision only the bench's own boards (allowlist.patch): C3_MESH_ALLOW lists their BT
+            # addresses ("aa:bb:cc:dd:ee:ff;..."), from the environment so none is committed.
+            mesh_allow=$(tr 'A-F;' 'a-f,' <<< "${C3_MESH_ALLOW:-}" | tr -d ':')
+            if [[ ! $mesh_allow =~ ^[0-9a-f]{12}(,[0-9a-f]{12})*$ ]]; then
+                echo "$variant: set C3_MESH_ALLOW to the bench boards' BT addresses (aa:bb:cc:dd:ee:ff;...)" >&2
+                exit 2
+            fi
             mesh_main="$out/mesh-prov-src/main.c"
             mkdir -p "$out/mesh-prov-src"
-            patch -s -o "$mesh_main.new" "$IDF_PATH/examples/bluetooth/esp_ble_mesh/provisioner/main/main.c" \
+            patch -s -o "$mesh_main.cycles" "$IDF_PATH/examples/bluetooth/esp_ble_mesh/provisioner/main/main.c" \
                 tools/ble-mesh-prov/cycles.patch
+            patch -s -o "$mesh_main.allow" "$mesh_main.cycles" tools/ble-mesh-prov/allowlist.patch
+            { echo "#define C3_MESH_ALLOW \"$mesh_allow\""; cat "$mesh_main.allow"; } > "$mesh_main.new"
+            rm -f "$mesh_main.cycles" "$mesh_main.allow"
             # Keep the timestamp when unchanged so a rebuild stays incremental.
             cmp -s "$mesh_main.new" "$mesh_main" && rm "$mesh_main.new" || mv "$mesh_main.new" "$mesh_main" ;;
         *) echo "unknown variant $variant" >&2; exit 2 ;;

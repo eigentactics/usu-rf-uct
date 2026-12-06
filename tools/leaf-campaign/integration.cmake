@@ -5973,7 +5973,9 @@ if(C3_COVERAGE)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/../replacements.json")
     get_target_property(main_sources ${main_lib} SOURCES)
     foreach(source IN LISTS main_sources)
-        if(source MATCHES "^${C3_RATE_SOURCE_DIR}/.*\\.c$")
+        # The BLE mesh reconstructions live in ble_mesh_helpers/ (C3_BLE_MESH_SRCS above), not in
+        # C3_RATE_SOURCE_DIR; coverage_sources.py names their stems like any other.
+        if(source MATCHES "^${C3_RATE_SOURCE_DIR}/.*\\.c$" OR source MATCHES "/ble_mesh_helpers/[^/]*\\.c$")
             get_filename_component(stem "${source}" NAME_WE)
             if((NOT C3_RATE_PROBE OR NOT stem IN_LIST C3_RATE_HELPERS) AND stem IN_LIST coverage_stems)
                 set_property(SOURCE "${source}" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY

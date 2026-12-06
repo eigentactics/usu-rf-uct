@@ -1,0 +1,49 @@
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: Apache-2.0
+Applied after cycles.patch by tools/check-ble-workload.sh (mesh-prov variants). The stock provisioner
+offers every unprovisioned device whose UUID starts with 0xdd 0xdd for provisioning and logs its
+address first. This returns before any logging unless the device's address is one of the bench's
+own boards. C3_MESH_ALLOW ("aabbccddeeff,..." lowercase hex) is defined at the top of the generated
+main.c from the build environment, so no address is committed.
+
+--- a/main.c
++++ b/main.c
+@@ -255,6 +255,27 @@
+              bearer == ESP_BLE_MESH_PROV_ADV ? "PB-ADV" : "PB-GATT", reason);
+ }
+ 
++/* C3 reach addition (tools/ble-mesh-prov/allowlist.patch): provision only the bench boards. */
++static bool c3_mesh_allowed(const uint8_t addr[BD_ADDR_LEN])
++{
++    static const char allow[] = C3_MESH_ALLOW;
++    char fwd[13], rev[13];
++    for (int i = 0; i < BD_ADDR_LEN; i++) {
++        sprintf(fwd + 2 * i, "%02x", addr[i]);
++        sprintf(rev + 2 * i, "%02x", addr[BD_ADDR_LEN - 1 - i]);
++    }
++    for (const char *p = allow; *p;) {
++        if (strncmp(p, fwd, 12) == 0 || strncmp(p, rev, 12) == 0) {
++            return true;
++        }
++        p += strcspn(p, ",");
++        if (*p == ',') {
++            p++;
++        }
++    }
++    return false;
++}
++
+ static void recv_unprov_adv_pkt(uint8_t dev_uuid[16], uint8_t addr[BD_ADDR_LEN],
+                                 esp_ble_mesh_addr_type_t addr_type, uint16_t oob_info,
+                                 uint8_t adv_type, esp_ble_mesh_prov_bearer_t bearer)
+@@ -262,6 +283,10 @@
+     esp_ble_mesh_unprov_dev_add_t add_dev = {0};
+     int err;
+ 
++    if (!c3_mesh_allowed(addr)) {
++        return;
++    }
++
+     /* Due to the API esp_ble_mesh_provisioner_set_dev_uuid_match, Provisioner will only
+      * use this callback to report the devices, whose device UUID starts with 0xdd & 0xdd,
+      * to the application layer.

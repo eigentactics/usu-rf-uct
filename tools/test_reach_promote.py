@@ -130,6 +130,14 @@ class Reduce(unittest.TestCase):
                     p.unlink()
                 out.rmdir()
 
+    def test_mesh_round_maps_dut_images(self):
+        run, outcome = reach_reduce.mesh_to_ble(
+            {"images": {"dut:retail": "aa" * 32, "dut:removed": "bb" * 32, "prov:prov": "cc" * 32, "dut:restore": "dd" * 32}},
+            {"scenarios": [{"name": "retail", "outcome": "passed", "lost": 2},
+                           {"name": "removed", "outcome": "passed", "lost": 5}], "seconds": 9.0})
+        self.assertEqual(run["images"], {"retail": "aa" * 32, "removed": "bb" * 32})
+        self.assertEqual(outcome["scenarios"]["removed"], {"outcome": "passed", "lost": 5})
+
     def test_round_name_needs_a_timestamp(self):
         with self.assertRaises(SystemExit):
             reach_reduce.reduce(Path("."), Path("."), ROOT / "evidence/c3-reach-01/no-stamp", [])
