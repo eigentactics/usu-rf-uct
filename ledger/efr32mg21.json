@@ -734,7 +734,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Configure the wake control and optional lead time from the timer parameters, with the original assertion and MMIO order.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_c56d74b2e97779a8ba6abf73cb41be06.json",
-      "notes": "Zeroed fields plus signedness and predicate boundary cases kill 23 field, literal and condition mutations; 31 single-bit survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Zeroed fields, predicate boundaries and the exact linked assertion-helper residue kill 24 field, literal and condition mutations; 30 single-bit survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_d5b550977201abcbb2803777a2b507a5": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

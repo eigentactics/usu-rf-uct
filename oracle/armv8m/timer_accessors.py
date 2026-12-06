@@ -282,6 +282,12 @@ def wake_config_cases():
     for row, fill in itertools.product(extras, FILLS):
         delay, enabled, lead, clock, rate, ticks, options = row
         yield wake_config_case(delay, enabled, lead, clock, rate, ticks, fill, **options)
+    # The linked assertion helper's successful CBNZ path returns with r0 still
+    # equal to one. Model that exact callee residue to expose a BPL target that
+    # otherwise divides by the pilot's large generic caller-clobber value.
+    for fill in FILLS:
+        fixture = wake_config_case(120, 1, 100, 0, 0, 0, fill)
+        yield fixture._replace(call_results=((ASSERT_HELPER, 1), *fixture.call_results))
 
 
 def wake_reset_cases():
