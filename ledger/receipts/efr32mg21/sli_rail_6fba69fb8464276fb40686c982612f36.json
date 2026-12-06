@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "radio-configure-protimer-capture",
-    "oracle_files_sha256": "5aee84b91dc4f4ec1e1ab3fbd86defecfde0eb70a4bd72755ab55aa3d72db296"
+    "oracle_files_sha256": "65c5323e10788effefdde7f97b783babc8f7788c8de4f3dc9e5264621dbf3d25"
   },
   "engines": {
     "used": [
@@ -29,15 +29,15 @@
     }
   },
   "fixture": {
-    "cases": 18,
+    "cases": 32,
     "held": true,
-    "unclassified_survivors": 22
+    "unclassified_survivors": 21
   },
   "mutation_sweep": {
     "tried": 192,
-    "caught": 170,
-    "survivors": 22,
-    "unreviewed_survivors": 22
+    "caught": 171,
+    "survivors": 21,
+    "unreviewed_survivors": 21
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

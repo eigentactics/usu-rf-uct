@@ -229,7 +229,7 @@ IEEE_ACCESSORS = (
              aliases=("RAIL_IEEE802154_ConfigEOptions",)),
     Accessor(INITIAL_RADIO_OPTIONS, HAL, "ieee802154-initialize-radio-options.c",
              ("handle", "first", "second", "third", "frame_mask"), (0x10, 0x1a, 0x28, 0x2c),
-             partial(sweep, initial_radio_case, (None, 0, 1), (None, 0, 1), ((0, 0, 0, 0), (0x81, 0x42, 0xab, 0xef))),
+             partial(sweep, initial_radio_case, (None, 0, 1), (None, 0, 1), ((0, 0, 0, 0), (0x81, 0x42, 0xab, 0xef), (0xff, 0xff, 0xff, 0xff), (7, 3, 0x41, 0x68))),
              globals=(PHY_GLOBAL, Global(DIVERSITY_PHY, RAM + 0x304)),
              calls=(PROFILE, APPLY_OPTIONS, Call(RESET_OPTIONS, ("handle", "first", "second"))), instruction_budget=96),
     Accessor(INITIAL_CONFIG, HAL, "ieee802154-read-initial-options.c", ("handle", "config"), (),

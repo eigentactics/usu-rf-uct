@@ -5,7 +5,7 @@
 from functools import partial
 import struct
 
-from .spec import ASSERT_HELPER, PAGE, RAM, Accessor, Call, Fixture, Global, Register, sweep
+from .spec import ASSERT_HELPER, FILLS, PAGE, RAM, Accessor, Call, Fixture, Global, Register, sweep
 
 RADIO = "rfhal_radio.o"
 ENABLE_CLOCKS = "sli_rail_ff78d9bb4bfe772063473783474f9dc5"
@@ -98,13 +98,21 @@ def chip_settings_case(major, trim, fill):
                    call_outputs=(("SYSTEM_ChipRevisionGet", bytes((0x82, major, 0x45, 0xba))),))
 
 
-def rtcc_config_case(unit, channel, period, clock, fill):
+def rtcc_config_case(unit, channel, period, clock, fill, *, quotient=0xf98a7ab87c18ac3f):
     ram = bytearray([fill] * PAGE)
     struct.pack_into("<I", ram, INPUT - RAM, clock)
     pin = 7 if unit == 0xff else min(unit, 11)
     return Fixture(bytes(ram), (unit, channel), fill,
                    (Register(0xb801c030, period),) + write_registers(0x50038000 + (pin + 6) * 4),
-                   call_results=((RTCC_RATE, 32768), (DIVIDE, (0xf98a7ab87c18ac3f, 0x94e538a71287ec53))))
+                   call_results=((RTCC_RATE, 32768), (DIVIDE, (quotient, 0x94e538a71287ec53))))
+
+
+def rtcc_config_cases():
+    yield from sweep(rtcc_config_case, (0, 11, 12, 0xff), (0, 2, 3, 0xff),
+                     (0xffffff00, 0x543), (0x97c134a1,))
+    for quotient in (0x00800000, 0x00400000, 0x01000000, 0xffffffff):
+        for fill in FILLS:
+            yield rtcc_config_case(7, 1, 0x1000, 38400000, fill, quotient=quotient)
 
 
 RADIO_CLOCK_ACCESSORS = (
@@ -124,7 +132,7 @@ RADIO_CLOCK_ACCESSORS = (
              calls=(Call(ENABLE_CLOCKS, ()), Call(CONFIG_SYNTH, ()), Call(CHIP_SETTINGS, ()),
                     Call(GET_ANTENNA, ()), Call(SET_ANTENNA, ("mode", "flags"))), result_words=0),
     Accessor("sli_rail_0a958662e0f9b48ba3742030a3e4e70c", RADIO, "radio-initialize-sequencer.c", (), (0x22,),
-             partial(sweep, sequencer_case, ((0,), (0x1700ea19, 0x80004319), (0x01000000, 0x08000000, 0xf00000ff))),
+             partial(sweep, sequencer_case, ((0,), (0x1700ea19, 0x80004319), (0x01000000, 0x08000000, 0xf00000ff), (0x80f70000,))),
              globals=(Global(SEQUENCER_LOADER, STATE, f".data.{SEQUENCER_LOADER}"),),
              calls=(Call("load_sequencer", (), indirect=True),), result_words=0, instruction_budget=96),
     Accessor("sli_rail_7eef505a2ab2bf9ba8257b9a73e538f4", RADIO, "radio-load-sequencer-image.c", (), (),
@@ -132,7 +140,7 @@ RADIO_CLOCK_ACCESSORS = (
              calls=(Call("memcpy", ("destination", "source", "size")), Call("sli_rail_9743c96ef075be688881e5d1e5667476", ())),
              globals=(Global(SEQUENCER_WORDS, STATE), Global(SEQUENCER_IMAGE, INPUT)), local=True, result_words=0),
     Accessor("sli_rail_1161b5fbd248b16b9006cacb961f2bf2", RADIO, "radio-apply-startup-scratch.c", ("handle", "flags"),
-             (0xe, 0x1a), partial(sweep, startup_scratch_case, (0, 0x80), (0x12e42, 0x400000), (0, 1, 0x80)),
+             (0xe, 0x1a), partial(sweep, startup_scratch_case, (0, 0x7f, 0x80, 0xff), (0x12e42, 0x400000, 0xffbfffff, 0xffffffff), (0, 1, 0x80)),
              result_words=0),
     Accessor("sli_rail_4baddb3f7581dff171ab25f7b0ebdad3", "rfhal_timings.o", "radio-program-timing-scale.c", (), (0x40,),
              partial(sweep, timing_scale_case, (0, 1, 38400000, 0xafffffff, 0xffffffff), (0, 32768, 0x71fedfaf)),
@@ -146,8 +154,7 @@ RADIO_CLOCK_ACCESSORS = (
              globals=(Global(SAVED_TRIM, STATE),), result_words=0, instruction_budget=96),
     Accessor("sli_rail_b0d09aa0d08a9ecba14eb758811c09b4", "rfhal_rtccsync.o", "radio-configure-rtcc-sync.c",
              ("unit", "channel"), (4, 8, 0xe, 0x14, 0x18, 0x62, 0x84),
-             partial(sweep, rtcc_config_case, (0, 11, 12, 0xff), (0, 2, 3, 0xff),
-                     (0xffffff00, 0x543), (0x97c134a1,)),
+             rtcc_config_cases,
              calls=(Call(RTCC_RATE, (), local=True), DIVIDE_CALL, Call(ASSERT_HELPER, ("condition", "file", "line"))),
              globals=(Global(RTCC_STATE, STATE), Global(TIMER_CLOCK, INPUT)), instruction_budget=160),
 )

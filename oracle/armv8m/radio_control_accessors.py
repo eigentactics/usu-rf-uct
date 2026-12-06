@@ -99,6 +99,8 @@ def rac_state_case(states, address, flags, fill):
 def rac_state_cases(waiting, address, busy, next_state):
     cases = [((state,), (0,)) for state in range(16) if state != waiting]
     cases += [((waiting,), (0,)), ((waiting, next_state), (busy,)), ((waiting, waiting), (busy, 0))]
+    if waiting == 11:
+        cases.append(((waiting,), (0xfffeffff,)))
     for states, flags in cases:
         for fill in FILLS:
             yield rac_state_case(states, address, flags, fill)
@@ -173,7 +175,7 @@ RADIO_CONTROL_ACCESSORS = (
     Accessor("sli_rail_2867cf1f7327fd002fccf5d8ded311be", "rfhal_protimer.o", "radio-enable-protimer-irq.c", (), (),
              partial(sweep, registers_case, ((),), ((0xe000e284, 0xe000e104, 0xb801c00c),)), result_words=0),
     Accessor("sli_rail_6fba69fb8464276fb40686c982612f36", "rfhal_protimer_shared.o", "radio-configure-protimer-capture.c",
-             ("channel", "source"), (), partial(sweep, capture_case, (0, 1, 7), (0, 0x01000000, 0xffdeadbe)), result_words=0),
+             ("channel", "source"), (), partial(sweep, capture_case, (0, 1, 7, 15), (0, 0x00200000, 0x01000000, 0xffdeadbe)), result_words=0),
     Accessor("sli_rail_cdbd2ef4368f95ff8e91482f629bd134", BUFC, "radio-configure-buffer-counter.c", ("limit", "initial"), (),
              partial(sweep, buffer_counter_case, (0, 0x14b2, 0x12345678), (0, 0x73a, 0xf45afa39)), result_words=0),
     Accessor("sli_rail_32732aa1d78833fa65026efd536f2c3e", BUFC, "radio-configure-buffer-fifo.c", ("configuration",), (),

@@ -65,17 +65,39 @@ def start_case(ready, prepare, status, fill):
                    call_results=((RX_READY, ready), (RX_PREPARE, prepare), (RX_START, status)))
 
 
-def ring_read_case(destination, offset, count, consume, fill):
-    registers = (Register(BUFC, 0x80000000), Register(BUFC + 4, BUFFER - RAM), write(BUFC + 12))
+def ring_read_case(destination, offset, count, consume, fill, *, exponent=0, base=BUFFER):
+    registers = (Register(BUFC, 0x80000000 | exponent), Register(BUFC + 4, base - RAM), write(BUFC + 12))
     return Fixture(bytes([fill]) * PAGE, (BUFC, destination, count, offset, consume), fill, registers)
 
 
-def ring_write_case(offset, count, fill):
+def ring_write_case(offset, count, fill, *, exponent=0, base=BUFFER, start_byte=0):
     ram = bytearray([fill] * PAGE)
-    ram[0xa00:0xa00 + count] = bytes(range(count))
-    registers = (Register(BUFC, 0x80000000), Register(BUFC + 4, BUFFER - RAM),
+    ram[0xa00:0xa00 + count] = bytes((start_byte + index) & 0xff for index in range(count))
+    registers = (Register(BUFC, 0x80000000 | exponent), Register(BUFC + 4, base - RAM),
                  Register(BUFC + 8, offset, writable=True), write(BUFC + 24))
     return Fixture(bytes(ram), (BUFC, DESTINATION, count), fill, registers)
+
+
+def ring_read_cases():
+    yield from sweep(ring_read_case, (0, DESTINATION), (0, 62, 0x7d), (0, 1, 7, 64), (0, 1))
+    for exponent in (1, 2, 3, 4, 5):
+        capacity = 64 << exponent
+        for (destination, offset, count), fill in itertools.product(
+            ((DESTINATION, capacity - 1, 4), (0, 2 * capacity - 2, 3)), FILLS
+        ):
+            yield ring_read_case(destination, offset, count, 1, fill, exponent=exponent, base=RAM + 0x100)
+
+
+def ring_write_cases():
+    yield from sweep(ring_write_case, (3, 0x7c, 0x7f), (0, 1, 2, 3, 4, 5, 10, 32))
+    for exponent in (1, 2, 3, 4, 5):
+        capacity = 64 << exponent
+        for (offset, count, first), fill in itertools.product(
+            ((capacity - 2, 7, 0xa0), (capacity + 1, 15, 0x81)), FILLS
+        ):
+            yield ring_write_case(offset, count, fill, exponent=exponent, base=RAM + 0x100, start_byte=first)
+    for count, fill in itertools.product((1, 2, 3, 4), FILLS):
+        yield ring_write_case(3, count, fill, start_byte=0xe1)
 
 
 def service_case(flags, position, fill):
@@ -133,6 +155,10 @@ def packet_info_cases():
         (0, 32, 1, 0, INFO, 1, 0x94, 20, 0, 240, 287, 0x0),
         (0, 32, 1, 0, INFO, 1, 0x24, 20, 0, 28, 28, 0x03000000),
         (0, 32, 1, 0, INFO, 1, 0x24, 20, 0, 28, 28, 0x02000000),
+        (0, 32, 1, 0, INFO, 1, 0xa5, 0x7e, 32, 0, 0, 0),
+        (0, 32, 1, QUEUE + 1, INFO, 5, 0xaa, 0x1a, 32, 0, 0, 0),
+        (120, 32, QUEUE + 8, 0, INFO, 4, 0x2d, 0x63, 24, 0, 0, 0),
+        (0, 16, 1, 0, INFO, 3, 0x43, 0x7001, 0, 126, 129, 0x01000000),
     )
     for row, fill in itertools.product(rows, FILLS):
         position, queued, packet, latch, output, status, filter_mask, header, completed, cursor, end, state = row
@@ -157,6 +183,9 @@ def release_cases():
         (0, 32, 1, QUEUE+1, 0, 4),
         (0, 32, QUEUE+8, 0, 1, 3),
         (0, 40, 1, QUEUE+1, 1, 5),
+        (112, 32, QUEUE + 120, 0, 0, 3),
+        (120, 40, QUEUE + 8, QUEUE + 121, 0, 7),
+        (8, 48, 2, 0, 1, 2),
     )
     for (position, queued, packet, latch, skip_first, status), fill in itertools.product(rows, FILLS):
         ram = queue_state(fill, position, queued, latch)
@@ -202,15 +231,14 @@ FIFO_ACCESSORS = (
              calls=(Call(RX_READY, ("handle",)), Call(RX_PREPARE, ("handle", "channel")),
                     Call(RX_START, ("handle", "channel")))),
     Accessor(RING_READ, "rfhal_bufc.o", "read-rx-ring.c", ("fifo", "destination", "length", "offset", "consume"),
-             (0x22, 0x38, 0x50), partial(sweep, ring_read_case, (0, DESTINATION), (0, 62, 0x7d), (0, 1, 7, 64),
-                                        (0, 1)), calls=(COPY,), local=True, result_words=0, instruction_budget=120),
+             (0x22, 0x38, 0x50), ring_read_cases, calls=(COPY,), local=True, result_words=0, instruction_budget=120),
     Accessor("sli_rail_cf127192a488f2899b98e74293e0d50f", "rfhal_bufc.o", "peek-rx-ring.c",
              ("fifo", "destination", "length", "offset"), (),
              partial(sweep, ring_read_case, (0, DESTINATION), (0, 0x7d), (0, 1, 0x1234), (0,)),
              calls=(Call(RING_READ, ("fifo", "destination", "length", "offset", "consume"), local=True),)),
     Accessor("sli_rail_d098fb7ee08dc8d454a1df118de69bc4", "rfhal_bufc.o", "write-tx-ring.c",
              ("fifo", "source", "length"), (0xc, 0x48, 0x86),
-             partial(sweep, ring_write_case, (3, 0x7c, 0x7f), (0, 1, 2, 3, 4, 5, 10, 32)),
+             ring_write_cases,
              jump_sites=((0x88, 4),), result_words=0, calls=(COPY,), instruction_budget=128),
     Accessor(RX_SERVICE, "rfhal_bufc.o", "service-rx-buffer-state.c", (), (0x8,),
              partial(sweep, service_case, (0x0000ffff, 0x80010000), (0, 0xaf01f3e8)),
