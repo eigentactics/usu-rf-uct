@@ -21,3 +21,14 @@ The reduced link audit contains image hashes, linked object names, code addresse
 attribution only. Serial logs and local machine, interface, network and board identifiers are not
 published. After the run the timer image passed its self-check, the transient AP profile was
 deleted, and the assigned AP interface was left down.
+
+## Correction (2026-12-06): no AP-to-board traffic in this run
+
+`tools/rig_traffic.py`, the host side of the candidates-02 `traffic`, `agg` and `delba` steps, was
+missing from this tree until commit 4519ee57, and the capture tool did not then report a failed
+host step. If this run used this tree's capture tool, as the C3 reach lane's runs did, no AP-to-board
+data was sent: the A-MPDU downlink, the AP's block-ack session towards the board, and the DELBA
+teardown did not happen. The run's host-actions logs (not published) settle it.
+The board's own uplink, its TX block-ack session and the action-frame steps did run. The reach
+records are unaffected, because they list only bodies observed reached. Since 4519ee57 the helper is
+back, and a failed host step now makes the scenario inconclusive.

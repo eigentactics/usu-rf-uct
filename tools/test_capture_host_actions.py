@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""capture-passive-pair.py HostActions: a host step that does not complete makes the scenario inconclusive.
+
+tools/rig_traffic.py was missing from the public tree, so every "CANDHOST traffic" step exited 2
+and the scenario still passed: no AP-to-board data flowed and nothing said so. A failed host action
+is now recorded, and capture_scenario turns a passed scenario into an inconclusive one."""
+import importlib.util
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+_saved_path = list(sys.path)
+sys.path.insert(0, str(HERE))
+try:
+    spec = importlib.util.spec_from_file_location("capture_passive_pair_hosts", HERE / "capture-passive-pair.py")
+    cpp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cpp)
+finally:
+    sys.path[:] = _saved_path
+
+PEER = "02:43:33:00:00:01"
+
+
+class HostActionsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.log = Path(self.tmp.name) / "host-actions.log"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_line(self, line, hostapd=None, returncode=0):
+        host = cpp.HostActions("wlan-test", hostapd, self.log)
+        done = subprocess.CompletedProcess([], returncode, stdout="sent=0 errors=0", stderr="")
+        with mock.patch.object(cpp.subprocess, "run", return_value=done) as run:
+            host(line.encode())
+            host.finish()
+        return host, run
+
+    def test_helper_exit_status_is_a_failure(self):
+        host, run = self.run_line(f"CANDHOST traffic peer={PEER} seconds=3", returncode=2)
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(host.failures, ["traffic: exit 2"])
+        self.assertIn("FAILED traffic: exit 2", self.log.read_text())
+
+    def test_successful_helper_is_not(self):
+        host, _ = self.run_line(f"CANDHOST traffic peer={PEER} seconds=3")
+        self.assertEqual(host.failures, [])
+
+    def test_bad_requests_are_failures(self):
+        self.assertTrue(self.run_line("CANDHOST traffic peer=nonsense")[0].failures)
+        self.assertTrue(self.run_line(f"CANDHOST teleport peer={PEER}")[0].failures)
+
+    def test_hostapd_step_without_hostapd_is_a_skip_not_a_failure(self):
+        host, run = self.run_line(f"CANDHOST bss-tm peer={PEER}")
+        self.assertEqual(host.failures, [])
+        self.assertEqual(run.call_count, 0)
+        self.assertIn("skipped, no hostapd profile", self.log.read_text())
+
+    def test_failed_hostapd_cli_is_a_failure(self):
+        hostapd = mock.Mock(channel=1)
+        hostapd.cli.return_value = (1, "FAIL")
+        host, _ = self.run_line(f"CANDHOST sa-query peer={PEER}", hostapd=hostapd)
+        self.assertEqual(host.failures, ["sa-query: hostapd_cli exit 1"])
+
+    def test_capture_scenario_turns_a_pass_inconclusive(self):
+        source = (HERE / "capture-passive-pair.py").read_text()
+        self.assertIn('if host.failures and result and result[0] == "passed":', source)
+        self.assertIn('result = ("inconclusive", "host action failed: "', source)
+
+
+if __name__ == "__main__":
+    unittest.main()
