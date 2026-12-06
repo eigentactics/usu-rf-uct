@@ -387,6 +387,64 @@ class ThumbSurvivors(unittest.TestCase):
         self.assertNotIn("rule", mechanical_rule(analyze(body, 0, tables=jumps_to_slot), slot, None))
         self.assertEqual(mechanical_rule(analyze(body, 0, tables=jumps_past_slot), slot, None)["rule"], "R-PAD")
 
+    @unittest.skipUnless(find_spec("elftools") and shutil.which("arm-none-eabi-gcc")
+                         and shutil.which("arm-none-eabi-objdump"), "the linked regression needs Arm GNU tools and pyelftools")
+    def test_table_branch_base_can_be_halfword_aligned(self):
+        from oracle.armv8m.thumb_image import Image
+
+        source = """
+.syntax unified
+.thumb
+.section .vectors,"a",%progbits
+.word 0x20001000
+.word test_tbb
+.text
+.macro make_table name, branch, entry
+  .balign 4
+  .global \\name
+  .type \\name, %function
+  .thumb_func
+\\name:
+  nop
+  cmp r0, #1
+  bhi 3f
+  .ifc \\branch,tbb
+    tbb [pc, r0]
+  .else
+    tbh [pc, r0, lsl #1]
+  .endif
+1:
+  .\\entry (2f-1b)/2, (3f-1b)/2
+2:
+  movs r0, #5
+  bx lr
+3:
+  movs r0, #7
+  bx lr
+  .size \\name, .-\\name
+.endm
+make_table test_tbb, tbb, byte
+make_table test_tbh, tbh, hword
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            assembly = Path(temp) / "table.s"
+            executable = assembly.with_suffix(".out")
+            assembly.write_text(source)
+            subprocess.run(["arm-none-eabi-gcc", "-march=armv8-m.main", "-mthumb", "-nostdlib", "-Ttext=0x10000",
+                            "-Wl,--section-start=.vectors=0", "-Wl,-e,test_tbb", assembly, "-o", executable], check=True)
+            image = Image(executable)
+        for op, table_size in (("tbb", 2), ("tbh", 4)):
+            with self.subTest(op=op):
+                fn = image.function(f"test_{op}")
+                site = fn.pc + 6
+                table = site + 4
+                actual = image.table_branches(fn)
+                self.assertEqual(actual, {site: TableBranch(table, table_size, (table + table_size, table + table_size + 4))})
+                self.assertFalse(image.flow(fn).unresolved_transfers)
+                image.roots.add(site)
+                self.assertFalse(image.table_branches(fn))
+                image.roots.remove(site)
+
     def test_branch_targets_must_converge_without_observable_work(self):
         original = instruction(0, "b", "4", predicate="eq")
         mutant = instruction(0, "b", "8", predicate="eq")
