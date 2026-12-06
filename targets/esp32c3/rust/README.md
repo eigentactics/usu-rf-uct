@@ -5,11 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # ESP32-C3 Rust radio pilot
 
-This `no_std` crate contains ABI-compatible Rust ports of 35 functions from the reconstructed
-ESP32-C3 Wi-Fi stack: the original ten-function pilot and 25 supplicant accessors. Each function is
-compiled into its own RV32IMC relocatable object because an oracle fixture may define the other
-functions as callbacks. The public Rust ledger keeps a port at `candidate` until the Rust body is
-linked into firmware and reached by a real caller on a board.
+This `no_std` crate contains ABI-compatible Rust ports of 60 functions from the reconstructed
+ESP32-C3 Wi-Fi stack: the original ten-function pilot and 50 selected supplicant and net80211
+bodies. Each function is compiled into its own RV32IMC relocatable object because an oracle fixture
+may define the other functions as callbacks. The public Rust ledger keeps a port at `candidate`
+until the Rust body is linked into firmware and reached by a real caller on a board.
 
 The pinned toolchain and target install through rustup:
 
@@ -48,9 +48,11 @@ retail-section-removal and caller checks as registry bodies.
 Selecting `ftm_burst_dur_to_usec` requires an FTM-enabled firmware configuration; the cumulative
 workload check supplies that with `C3_FTM=ON` and rejects the selection otherwise.
 
-The cumulative archive-out integration has been audited with all 35 Rust ports, including an
-FTM-enabled build for `ftm_burst_dur_to_usec`. The leaf audit proves each Rust object owns the final
-symbol, its original retail section is absent, and a linked caller reaches it. Passing paired board
-runs have reached 18 of the ports from attributable callers; their Rust-specific receipts are under
-`tools/reach-receipts/esp32c3-rust/`. The other 17 ports remain candidates until a board workload
+The latest cumulative archive-out integration audits 48 Rust ports together, including an
+FTM-enabled build for `ftm_burst_dur_to_usec`. The leaf audit proves each included Rust object owns
+the final symbol, its original retail section is absent, and a linked caller reaches it. Twelve new
+dependency-only helpers are deliberately omitted from that image because their known callers need
+candidate-03, WPS, or enterprise workloads unavailable on the bench. Passing paired board runs
+have reached 26 ports from attributable callers; their Rust-specific receipts are under
+`tools/reach-receipts/esp32c3-rust/`. The other 34 ports remain candidates until a board workload
 actually reaches each one.

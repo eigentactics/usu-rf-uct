@@ -8,22 +8,11 @@
 
 #[cfg(rust_trace)]
 use core::arch::asm;
-#[cfg(any(
-    port_name = "cipher_map_net80211_to_public_cipher",
-    port_name = "chm_get_band_from_chan",
-    port_name = "esp_wifi_get_user_init_flag_internal",
-    port_name = "esp_wifi_sta_is_ap_notify_completed_rsne_internal",
-    port_name = "wifi_ant_to_ant_type",
-    port_name = "ieee80211_sta_is_connected",
-    port_name = "ieee80211_parse_action",
-    port_name = "is_non_esp_oui",
-    port_name = "is_esp_manufacturer_oui",
-))]
-use core::ffi::c_int;
-#[cfg(port_name = "ieee80211_parse_action")]
-use core::ffi::c_void;
 #[allow(unused_imports)]
-use core::ptr;
+use core::{
+    ffi::{c_int, c_void},
+    mem, ptr,
+};
 
 #[cfg(rust_trace)]
 unsafe extern "C" {
@@ -33,8 +22,24 @@ unsafe extern "C" {
 #[allow(dead_code)]
 unsafe extern "C" {
     static mut g_wifi_nvs: *mut u8;
-    static g_ic: u8;
+    static mut g_misc_nvs: *mut u8;
+    static mut g_osi_funcs_p: *mut u8;
+    static mut g_ic: u8;
     static g_sta_connected_flag: u8;
+
+    #[link_name = "cipher_type_map_public_to_internal"]
+    fn cipher_type_map_public_to_internal_external(cipher: u32) -> u32;
+    fn cnx_auth_done();
+    fn cnx_do_handoff_internal(arg: *mut c_void) -> c_int;
+    fn cnx_node_search(address: *const u8) -> *mut u8;
+    fn esp_wifi_set_appie_internal(kind: u8, data: *mut u8, length: u16, flag: u8) -> c_int;
+    #[link_name = "esp_wifi_unregister_wpa_cb_internal"]
+    fn esp_wifi_unregister_wpa_cb_external() -> c_int;
+    #[link_name = "esp_wifi_unregister_wpa2_cb_internal"]
+    fn esp_wifi_unregister_wpa2_cb_external() -> c_int;
+    fn wifi_get_macaddr(interface: u8, address: *mut u8) -> c_int;
+    fn wifi_set_wps_start_flag(flag: u8) -> c_int;
+    fn wifi_sta_reg_eapol_txdone_cb(callback: *mut c_void);
 }
 
 #[cfg(rust_trace)]
@@ -79,6 +84,292 @@ unsafe fn nvs_ptr(offset: usize) -> *mut u8 {
 unsafe fn ic_u8(offset: usize) -> u8 {
     let base = &raw const g_ic;
     unsafe { ptr::read(base.add(offset)) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_u16(offset: usize) -> u16 {
+    let base = &raw const g_ic;
+    unsafe { ptr::read_unaligned(base.add(offset).cast()) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_u32(offset: usize) -> u32 {
+    let base = &raw const g_ic;
+    unsafe { ptr::read_unaligned(base.add(offset).cast()) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_pointer(offset: usize) -> *mut c_void {
+    let base = &raw const g_ic;
+    unsafe { ptr::read_unaligned(base.add(offset).cast()) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_write_u8(offset: usize, value: u8) {
+    let base = &raw mut g_ic;
+    unsafe { ptr::write(base.add(offset), value) };
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_write_u16(offset: usize, value: u16) {
+    let base = &raw mut g_ic;
+    unsafe { ptr::write_unaligned(base.add(offset).cast(), value) };
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_write_u32(offset: usize, value: u32) {
+    let base = &raw mut g_ic;
+    unsafe { ptr::write_unaligned(base.add(offset).cast(), value) };
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn ic_write_pointer(offset: usize, value: *mut c_void) {
+    let base = &raw mut g_ic;
+    unsafe { ptr::write_unaligned(base.add(offset).cast(), value) };
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn misc_u32(offset: usize) -> u32 {
+    let base = unsafe { ptr::read(&raw const g_misc_nvs) };
+    unsafe { ptr::read_unaligned(base.add(offset).cast()) }
+}
+
+#[inline(always)]
+#[allow(dead_code)]
+unsafe fn osi_free(allocation: *mut c_void) {
+    let table = unsafe { ptr::read(&raw const g_osi_funcs_p) };
+    let raw = unsafe { ptr::read_unaligned(table.add(176).cast::<*const ()>()) };
+    let free: unsafe extern "C" fn(*mut c_void) = unsafe { mem::transmute(raw) };
+    unsafe { free(allocation) };
+}
+
+#[cfg(port_name = "ieee80211_mt_key_clear_mask")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_mt_key_clear_mask(index: u32, bit: u32) {
+    trace_entry!(ieee80211_mt_key_clear_mask);
+    let offset = 0x1c8usize.wrapping_add((index as usize).wrapping_mul(4));
+    let mask = 1u32 << (bit & 31);
+    unsafe { ic_write_u32(offset, ic_u32(offset) & !mask) };
+}
+
+#[cfg(port_name = "ieee80211_mt_key_is_mask")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_mt_key_is_mask(index: u32, bit: u32) -> c_int {
+    trace_entry!(ieee80211_mt_key_is_mask);
+    let offset = 0x1c8usize.wrapping_add((index as usize).wrapping_mul(4));
+    i32::from(unsafe { ic_u32(offset) } & (1u32 << (bit & 31)) != 0)
+}
+
+#[cfg(port_name = "ieee80211_mt_key_is_mask_zero")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_mt_key_is_mask_zero(index: u32) -> c_int {
+    trace_entry!(ieee80211_mt_key_is_mask_zero);
+    let offset = 0x1c8usize.wrapping_add((index as usize).wrapping_mul(4));
+    i32::from(unsafe { ic_u32(offset) } == 0)
+}
+
+#[cfg(port_name = "ieee80211_mt_key_set_mask")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_mt_key_set_mask(index: u32, bit: u32) {
+    trace_entry!(ieee80211_mt_key_set_mask);
+    let offset = 0x1c8usize.wrapping_add((index as usize).wrapping_mul(4));
+    let mask = 1u32 << (bit & 31);
+    unsafe { ic_write_u32(offset, ic_u32(offset) | mask) };
+}
+
+#[cfg(port_name = "esp_wifi_ap_set_group_mgmt_cipher_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_ap_set_group_mgmt_cipher_internal(cipher: u32) {
+    trace_entry!(esp_wifi_ap_set_group_mgmt_cipher_internal);
+    let internal = unsafe { cipher_type_map_public_to_internal_external(cipher) };
+    unsafe { ic_write_u16(0x29c, internal as u16) };
+}
+
+#[cfg(port_name = "esp_wifi_auth_done_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_auth_done_internal() -> c_int {
+    trace_entry!(esp_wifi_auth_done_internal);
+    unsafe { cnx_auth_done() };
+    1
+}
+
+#[cfg(port_name = "esp_wifi_register_eapol_txdonecb_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_register_eapol_txdonecb_internal(callback: *mut c_void) -> c_int {
+    trace_entry!(esp_wifi_register_eapol_txdonecb_internal);
+    unsafe { wifi_sta_reg_eapol_txdone_cb(callback) };
+    0
+}
+
+#[cfg(port_name = "esp_wifi_set_wpa2_ent_state_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_set_wpa2_ent_state_internal(state: u32) -> c_int {
+    trace_entry!(esp_wifi_set_wpa2_ent_state_internal);
+    unsafe { ic_write_u32(0x240, state) };
+    0
+}
+
+#[cfg(port_name = "esp_wifi_set_wps_start_flag_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_set_wps_start_flag_internal(flag: u8) -> c_int {
+    trace_entry!(esp_wifi_set_wps_start_flag_internal);
+    unsafe { wifi_set_wps_start_flag(flag) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_set_reset_nvs_pmk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_set_reset_nvs_pmk_internal(value: u8) -> c_int {
+    trace_entry!(esp_wifi_sta_set_reset_nvs_pmk_internal);
+    unsafe { ic_write_u8(0x202, value) };
+    0
+}
+
+#[cfg(port_name = "ieee80211_espnow_set_init_flag")]
+#[unsafe(no_mangle)]
+pub extern "C" fn ieee80211_espnow_set_init_flag(flag: u8) {
+    trace_entry!(ieee80211_espnow_set_init_flag);
+    unsafe { ic_write_u8(0x1d0, flag) };
+}
+
+#[cfg(port_name = "wifi_sta_connect_internal_process")]
+#[unsafe(no_mangle)]
+pub extern "C" fn wifi_sta_connect_internal_process(arg: *mut c_void) -> c_int {
+    trace_entry!(wifi_sta_connect_internal_process);
+    match unsafe { cnx_do_handoff_internal(arg) } {
+        1 | 4 => -1,
+        _ => 0,
+    }
+}
+
+#[cfg(port_name = "esp_wifi_get_appie_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_appie_internal(index: u32) -> *mut c_void {
+    trace_entry!(esp_wifi_get_appie_internal);
+    if index > 10 {
+        ptr::null_mut()
+    } else {
+        unsafe { ic_pointer(0x28 + (index as usize) * 4) }
+    }
+}
+
+#[cfg(port_name = "esp_wifi_get_pmf_config_internal")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn esp_wifi_get_pmf_config_internal(out: *mut u8, interface: u32) {
+    trace_entry!(esp_wifi_get_pmf_config_internal);
+    let offset = if interface == 0 { 864 } else { 1021 };
+    unsafe {
+        ptr::write(out.add(1), u8::from(nvs_u8(offset + 1) != 0));
+        ptr::write(out, u8::from(nvs_u8(offset) != 0));
+    }
+}
+
+#[cfg(port_name = "esp_wifi_get_spp_attrubute_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_spp_attrubute_internal(selector: u32) -> u16 {
+    trace_entry!(esp_wifi_get_spp_attrubute_internal);
+    if selector > 1 {
+        0
+    } else {
+        unsafe { ic_u16(0x270 + (selector as usize) * 2) }
+    }
+}
+
+#[cfg(port_name = "esp_wifi_unset_appie_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_unset_appie_internal(kind: u8) -> c_int {
+    trace_entry!(esp_wifi_unset_appie_internal);
+    unsafe { esp_wifi_set_appie_internal(kind, ptr::null_mut(), 0, 0) }
+}
+
+#[cfg(port_name = "esp_wifi_get_macaddr_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_macaddr_internal(interface: u8, address: *mut u8) -> c_int {
+    trace_entry!(esp_wifi_get_macaddr_internal);
+    unsafe { wifi_get_macaddr(interface, address) }.wrapping_sub(1)
+}
+
+#[cfg(port_name = "esp_wifi_register_wpa2_cb_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_register_wpa2_cb_internal(callbacks: *mut c_void) -> c_int {
+    trace_entry!(esp_wifi_register_wpa2_cb_internal);
+    unsafe { esp_wifi_unregister_wpa2_cb_external() };
+    unsafe { ic_write_pointer(0x1b8, callbacks) };
+    0
+}
+
+#[cfg(port_name = "esp_wifi_register_wpa_cb_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_register_wpa_cb_internal(callbacks: *mut c_void) -> c_int {
+    trace_entry!(esp_wifi_register_wpa_cb_internal);
+    unsafe { esp_wifi_unregister_wpa_cb_external() };
+    unsafe { ic_write_pointer(0x1b4, callbacks) };
+    0
+}
+
+#[cfg(port_name = "esp_wifi_get_wps_status_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_wps_status_internal() -> u32 {
+    trace_entry!(esp_wifi_get_wps_status_internal);
+    unsafe { misc_u32(8) }
+}
+
+#[cfg(port_name = "esp_wifi_get_wps_type_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_get_wps_type_internal() -> u32 {
+    trace_entry!(esp_wifi_get_wps_type_internal);
+    unsafe { misc_u32(4) }
+}
+
+#[cfg(port_name = "esp_wifi_sta_get_ap_info_prof_pmk_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_sta_get_ap_info_prof_pmk_internal() -> *mut u8 {
+    trace_entry!(esp_wifi_sta_get_ap_info_prof_pmk_internal);
+    let selected = unsafe { nvs_u8(159) } as usize;
+    unsafe { nvs_ptr(160 + selected * 140 + 107) }
+}
+
+#[cfg(port_name = "esp_wifi_unregister_wpa2_cb_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_unregister_wpa2_cb_internal() -> c_int {
+    trace_entry!(esp_wifi_unregister_wpa2_cb_internal);
+    let callbacks = unsafe { ic_pointer(0x1b8) };
+    if !callbacks.is_null() {
+        unsafe { osi_free(callbacks) };
+    }
+    unsafe { ic_write_pointer(0x1b8, ptr::null_mut()) };
+    0
+}
+
+#[cfg(port_name = "esp_wifi_unregister_wpa_cb_internal")]
+#[unsafe(no_mangle)]
+pub extern "C" fn esp_wifi_unregister_wpa_cb_internal() -> c_int {
+    trace_entry!(esp_wifi_unregister_wpa_cb_internal);
+    let callbacks = unsafe { ic_pointer(0x1b4) };
+    if !callbacks.is_null() {
+        unsafe { osi_free(callbacks) };
+    }
+    unsafe { ic_write_pointer(0x1b4, ptr::null_mut()) };
+    0
+}
+
+#[cfg(port_name = "ieee80211_get_ptk")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_get_ptk(address: *const u8) -> u8 {
+    trace_entry!(ieee80211_get_ptk);
+    let node = unsafe { cnx_node_search(address) };
+    if node.is_null() {
+        0
+    } else {
+        unsafe { ptr::read(node.add(0x134)) }
+    }
 }
 
 #[cfg(port_name = "rsn_cipher")]
