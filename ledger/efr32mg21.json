@@ -2140,12 +2140,12 @@
       "source_sha256": "b892149bb19069c38c8af19d350ded096a418ace383827d900446c92387217e2",
       "source_closure_sha256": "f1b8b58a8688fe7ad44a8bf9fba4102a5b72195706e7ae469437616a1db0c92f",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "1/1",
       "source_kind": "oracle-author-pilot",
       "contract": "Update the sequencer field only in the requested RAC state.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_98702195dd5df205b66d73f7f1b701b5.json",
-      "notes": "10 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Differential witnesses catch all six previously open substitutions. Independent review upheld the four remaining substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build with ordinary Thumb return addresses at the reviewed BLX LR site."
     },
     "sli_rail_1161b5fbd248b16b9006cacb961f2bf2": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2468,7 +2468,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Validate the FIFO start offset and pass the initial length to the FIFO helper.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sl_rail_set_tx_fifo.json",
-      "notes": "10 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "8 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_2867cf1f7327fd002fccf5d8ded311be": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -3114,7 +3114,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Apply a masked event update and dispatch the enabled pending events.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_2a4da4d01b26a7f90998f094ef0d126c.json",
-      "notes": "21 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "20 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_f70cad743ef3526a2ef7ac090e6c385a": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

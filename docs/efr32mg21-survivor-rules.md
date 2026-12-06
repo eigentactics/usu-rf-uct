@@ -56,7 +56,11 @@ ABI scratch register may still hold a live input across an internal call.
 
 The grading replay rejects the reviewed unpredictable Thumb encodings,
 including nested IT blocks, BX or BLX before the final IT slot, and
-reserved register-list bits in Thumb-2 multiple-transfer instructions. It varies entry NZCV,
+reserved register-list bits in Thumb-2 multiple-transfer instructions.
+It also applies the Armv8-M T1 register and bit-range constraints for BFI
+and BFC. [Armv8-M Architecture Reference Manual, sections C2.4.21 and C2.4.22](https://community.arm.com/cfs-file/__key/communityserver-discussions-components-files/471/DDI0553B_5F00_y_5F00_armv8m_5F00_arm.pdf#page=573).
+
+The replay varies entry NZCV,
 exercising both carry values at each input, and uses two code and call-stub
 placements by default. The RX classifier adds a placement with LR bit 12
 set, as seen at its linked radio caller. Every surviving substitution needs
@@ -95,8 +99,9 @@ runs. An indirect BLX can read the old LR as its target. The checker follows
 return observations through known direct callers and every edge in a tail
 chain. Supply the exact GNU linker maps with `--retail-map` and
 `--replacement-map` to apply the same-object restriction for `r2`, `r3` and
-`r12` at each positively identified object boundary. Unknown ownership
-keeps those registers live wherever they may be read. The JSON binds the map
+`r12` at each positively identified object boundary. Ownership comes from
+the ELF's allocated executable sections and their GNU map entries. Unknown
+ownership keeps those registers live wherever they may be read. The JSON binds the map
 hashes to the ELF hashes. The accessor's declared result words are live at
 its return. A balanced leaf frame can save and restore callee-saved words
 without observing them when no instruction can inspect the frame. A scratch
