@@ -2,24 +2,19 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """ELF identities, register arguments and fixture inputs for the RAIL driver."""
 
-from collections.abc import Callable, Iterable
-from dataclasses import dataclass
 from functools import partial
 import itertools
-from pathlib import Path
 import struct
-from typing import NamedTuple
 
-RAM = 0x20000000
-PAGE = 4096
-FILLS = (0x25, 0xba)
+from .spec import (ASSERT_HELPER, ENTER_CRITICAL, EXIT_CRITICAL, FILLS, PAGE, RAM,
+                   Accessor, Call, Fixture, Global, Register, sweep)
+from .timer_accessors import TIMER_ACCESSORS
+from .timer_driver_accessors import TIMER_DRIVER_ACCESSORS
+
 FIRST_CHANNEL = "sl_rail_get_first_channel"
 GET_CHANNEL = "sl_rail_get_channel"
 TX_POWER = "sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369"
 SYMBOL_RATE = "sli_rail_abc7196ead04976a18289a1791500047"
-ASSERT_HELPER = "sli_rail_205167ae842e22724c3f35c6430eeddb"
-ENTER_CRITICAL = "CORE_EnterCritical"
-EXIT_CRITICAL = "CORE_ExitCritical"
 ACTIVE_HANDLE = "RAIL_ActiveHandle"
 RADIO_REVISION = "sli_rail_125ec31d46a455a6cd0914d6eaef7418"
 RADIO_MODE = "sli_rail_99f0e717b1ae5f07aeace88464176fa9"
@@ -66,75 +61,6 @@ MODE_RESTORE_HANDLE = "sli_rail_1161b5fbd248b16b9006cacb961f2bf2"
 MODE_RESTORE_CONTROL = "sli_rail_57fa2c163b50cc6661e10e0e7662afb8"
 MODE_PREVIOUS = "sli_rail_5a9077e9c0cbcd4a8e8818747521397a"
 MODE_PENDING_STATE = "sli_rail_639739279e8d3d2b15a09f3a35c0cf79"
-
-
-class Register(NamedTuple):
-    address: int
-    value: int = 0
-    width: int = 4
-    readable: bool = True
-    writable: bool = False
-
-
-class Fixture(NamedTuple):
-    ram: bytes
-    registers: tuple[int, ...]
-    fill: int
-    mmio: tuple[Register, ...] = ()
-    call_results: tuple[tuple[str, int | tuple[int, ...]], ...] = ()
-    callbacks: tuple[tuple[int, str], ...] = ()
-    call_outputs: tuple[tuple[str, bytes], ...] = ()
-
-
-@dataclass(frozen=True)
-class Call:
-    symbol: str
-    arguments: tuple[str | None, ...]
-    indirect: bool = False
-    stack_output: tuple[int, int] | None = None
-    preserves: tuple[int, ...] = ()
-    local: bool = False
-
-
-@dataclass(frozen=True)
-class Global:
-    symbol: str
-    address: int
-    local_section: str | None = None
-
-
-@dataclass(frozen=True)
-class Accessor:
-    symbol: str
-    member: str
-    source: str
-    arguments: tuple[str, ...]
-    branch_sites: tuple[int, ...]
-    fixtures: Callable[[], Iterable[Fixture]]
-    aliases: tuple[str, ...] = ()
-    calls: tuple[Call, ...] = ()
-    command: str | None = None
-    returns: bool = True
-    jump_sites: tuple[tuple[int, int], ...] = ()
-    globals: tuple[Global, ...] = ()
-    local: bool = False
-    instruction_budget: int = 64
-
-    @property
-    def section(self):
-        return f".text.{self.symbol}"
-
-    @property
-    def replacement(self):
-        return Path(self.source).with_suffix(".o").name
-
-    @property
-    def exports(self):
-        return (self.symbol, *self.aliases)
-
-
-def sweep(case, *axes):
-    return itertools.starmap(case, itertools.product(*axes, FILLS))
 
 
 def first_channel_case(source, count, channel, fill):
@@ -211,7 +137,8 @@ def radio_state_case(state, fallback, fill):
 def read_rac_flag_case(flags, fill):
     return Fixture(bytes([fill]) * PAGE, (), fill,
                    (Register(0xb8020070, flags),
-                    Register(0xb8022070, readable=False, writable=True)))
+                    Register(0xb8022070, readable=False, writable=True)),
+                   entry_flags=(fill & 0xf) << 28)
 
 
 def apply_rac_flag_case(flags, control, fill):
@@ -230,7 +157,9 @@ def prepare_radio_case(flags, revision, active, fill):
     struct.pack_into("<I", ram, 0x104, active)
     writes = tuple(Register(address, readable=False, writable=True)
                    for address in (0xb802107c, 0xb800402c, 0xb8021014))
-    return Fixture(bytes(ram), (), fill, (Register(0x0fe0814c, flags), *writes))
+    scratch = (0xffffffff,) if flags == 1 else ()
+    saved = ((5, 0xffffffff),) if flags == 1 else ()
+    return Fixture(bytes(ram), scratch, fill, (Register(0x0fe0814c, flags), *writes), saved_registers=saved)
 
 
 def restore_radio_mask_case(mask, critical_state, fill):
@@ -309,6 +238,9 @@ def configure_channel_cases():
         (26, 0, 0, 1, 1, 0x400, 25, 26),
         (27, 0, 0, 1, 1, 0x400, 25, 26),
         (0xffff, 0, 0, 1, 1, 0xffffffff, 25, 0xffff),
+        (25, 0, 0, 1, 1, 0x400, 26, 27),
+        (0x8001, 0, 0, 1, 1, 0x400, 0x8001, 0x8002),
+        (0x8000, 0, 0, 1, 1, 0x400, 0x8001, 0x8002),
     )
     handle = 0x100
     for row, critical, fill in itertools.product(rows, (0, 0x12345678), FILLS):
@@ -335,6 +267,10 @@ def channel_power_cases():
         (2, 1, 9, 8, None, 0, 0, 0xff, 25, 14),
         (2, 1, 7, 8, -10, -9, 0, 1, 0, 0),
         (2, 1, 7, 8, 10, -11, 0, 0, 26, 0),
+        (2, 1, 3, 8, 5, 6, 0, 3, 0, 0),
+        (13, 1, 7, 8, None, 0, 0, 3, 0, 0),
+        (2, 1, 0x90, 0xc0, None, 0, 0, 3, 0, 0),
+        (2, 1, 0xf0, 0xc0, None, 0, 0, 3, 7, 17),
     )
     handle = 0x100
     custom = 0x380
@@ -357,6 +293,7 @@ def dispatch_power_cases():
         (1, 0, -100, 1, 0, -100, 0, 0, 0),
         (1, 1, -32768, 0, 1, -250, 13, 0, 5),
         (0, 0, -32768, 0, 1, -100, 0, 1, 14),
+        (0, 1, -100, 0, 0xca, -100, 2, 9, 14),
         (0, 1, 32767, 3, 0x80000000, 300, 12, 0xff, 33),
         (0, 1, 0, 0x80000000, 0, 0, 0xff, 0x80, 0),
         (0xff, 1, 100, 0, 1, 32767, 2, 0x80, 0xffffffff),
@@ -390,7 +327,7 @@ def mode_cases():
         ram = bytearray([fill]) * PAGE
         handle = 0x100
         struct.pack_into("<I", ram, handle + 148, 0x80123456)
-        ram[0x500:0x504] = bytes((1, 0, 2, 3))
+        ram[0x500:0x504] = bytes((1, 0, 2, 0x80 if items[3] == 0xff else 3))
         ram[0x510:0x514] = bytes(items)
         ram[0x520:0x524] = bytes((0, 2, 5, 0xff))
         struct.pack_into("<II", ram, 0x600, RAM + handle, 0x80402010)
@@ -417,6 +354,13 @@ def select_channel_cases():
         (0xffff, 0, False, True, True, 5, False),
         (0x8000, 0, False, True, True, 5, False),
         (33, 0, False, True, True, 0x10005, False),
+        (25, 24, True, True, True, 5, False),
+        (10, 0, False, True, True, 1, False),
+        (10, 0, False, True, True, 2, False),
+        (15, 0, False, True, True, 3, False),
+        (26, 0, False, True, True, 4, False),
+        (0x8001, 0, False, True, True, 65, True),
+        (0x8004, 0, False, True, True, 65, False),
     )
     handle = 0x100
     config = 0x300
@@ -424,15 +368,19 @@ def select_channel_cases():
     for row, fill in itertools.product(rows, FILLS):
         channel, current, active, has_config, has_entries, count, callback = row
         ram = bytearray([fill]) * PAGE
-        ram[handle + 304] = 2
+        ram[handle + 304] = 0x80 if count == 65 else 2
         struct.pack_into("<H", ram, handle + 46, current)
         struct.pack_into("<III", ram, handle + 220, RAM + config if has_config else 0,
                          RAM + entries if active else 0, 0)
         struct.pack_into("<I", ram, handle + 240, 0)
         struct.pack_into("<II", ram, config + 8, RAM + entries if has_entries else 0, count)
-        for index, (start, end, power) in enumerate(((10, 12, -100), (15, 19, 12), (25, 26, -10), (32, 33, 32767), (40, 41, -32768))):
+        ranges = ((10, 12, -100), (15, 19, 12), (25, 26, -10), (32, 33, 32767), (40, 41, -32768))
+        if count == 65:
+            ranges = tuple((start, start + 1, -10) for start in range(0, 256, 4)) + ((0x8000, 0x8001, -20),)
+        for index, (start, end, power) in enumerate(ranges):
             struct.pack_into("<HHh", ram, entries + 36 * index + 14, start, end, power)
-        yield Fixture(bytes(ram), (RAM + handle, channel), fill, call_results=((DBM_TO_RAW, channel & 0xff),),
+        raw = (channel ^ 0x7f) & 0xff if count == 65 else channel & 0xff
+        yield Fixture(bytes(ram), (RAM + handle, channel), fill, call_results=((DBM_TO_RAW, raw),),
                       callbacks=((RAM + handle + 240, "channel_callback"),) if callback else ())
 
 
@@ -470,14 +418,14 @@ ACCESSORS = {body.symbol: body for body in (
              (), (), partial(sweep, read_rac_flag_case, (0, 1 << 19, 0xffffffff, 0xfff7ffff))),
     Accessor(APPLY_RAC_FLAG, "rail_rf_hal.o", "apply-rac-flag.c",
              ("handle",), (0x2c,),
-             partial(sweep, apply_rac_flag_case, (0, 0x10, 0x6f, 0xff), (0, 0x12345678, 0xffffffff)),
+             partial(sweep, apply_rac_flag_case, (0, 0x10, 0x6f, 0x80, 0xff), (0, 0x12345678, 0xffffffff)),
              calls=(Call("sli_rail_fc431c63280fcec9c8f1f2616df249e6", ("handle", "mask", "value")),),
-             returns=False, local=True),
+             result_words=0, local=True),
     Accessor("sli_rail_3e587e95c937431090ed1e304e004f0f", "rail_rf_hal.o", "prepare-radio.c",
              (), (0xa, 0x10, 0x18, 0x1c, 0x22),
-             partial(sweep, prepare_radio_case, (0, 0x40000000, 0xffffffff, 0xbfffffff), (0, 1, 2, 8, 255),
+             partial(sweep, prepare_radio_case, (0, 1, 0x40000000, 0xffffffff, 0xbfffffff), (0, 1, 2, 8, 255),
                      (0, RAM + 0x200)),
-             calls=(Call(RADIO_MODE, ("mode", "notify")),), returns=False,
+             calls=(Call(RADIO_MODE, ("mode", "notify")),), result_words=0,
              globals=(Global(RADIO_REVISION, RAM + 0x100), Global(ACTIVE_HANDLE, RAM + 0x104))),
     Accessor("sli_rail_3209015e469febd3aebf12c10b838c78", "rail_rf_hal.o", "restore-radio-mask.c",
              (), (0x10,), partial(sweep, restore_radio_mask_case, (0xffff, 0, 0x1234, 0xfffe), (0, 1, 0x89abcdef)),
@@ -485,10 +433,10 @@ ACCESSORS = {body.symbol: body for body in (
              globals=(Global(SAVED_RADIO_MASK, RAM + 0x100, f".data.{SAVED_RADIO_MASK}"),)),
     Accessor("sli_rail_d1d4eb521738daaaf990d077e5426baf", "rail_rf_hal.o", "dispatch-radio-events.c",
              ("handle", "padding", "events_low", "events_high"), (0xe,),
-             partial(sweep, dispatch_radio_events_case, (0, 0x8000000000000000, 0x1, 0x1234567887654321),
+             partial(sweep, dispatch_radio_events_case, (0, 0x100000000, 0x8000000000000000, 0x1, 0x1234567887654321),
                      (0, 0x8000000000000000, 0x1, 0xff00ff0000ff00ff, 0xffffffffffffffff)),
              calls=(Call("event_callback", ("handle", None, "events_low", "events_high"), indirect=True),),
-             returns=False, globals=(Global(EVENT_CALLBACK, RAM + 0x300, f".data.{EVENT_CALLBACK}"),)),
+             result_words=0, globals=(Global(EVENT_CALLBACK, RAM + 0x300, f".data.{EVENT_CALLBACK}"),)),
     Accessor("sli_rail_dadf1c52f26190429dcacf7151424c68", "rail_rf_hal.o", "complete-radio-setup.c",
              ("handle",), (8,), partial(sweep, complete_radio_setup_case, (0, 1, 0x40000000),
                                          (0, 0xffffffff, 0x12345678), (0, 1, 0x89abcdef)),
@@ -549,7 +497,7 @@ ACCESSORS = {body.symbol: body for body in (
                       Global(MODE_ITEMS, RAM + 0x510, f".rodata.{MODE_ITEMS}"),
                       Global(MODE_EXTRA, RAM + 0x520, f".rodata.{MODE_EXTRA}"),
                       Global(ACTIVE_HANDLE, RAM + 0x600), Global(MODE_PREVIOUS, RAM + 0x604),
-                      Global(RADIO_CALLBACKS, RAM + 0x640)), returns=False, instruction_budget=128),
+                      Global(RADIO_CALLBACKS, RAM + 0x640)), result_words=0, instruction_budget=128),
     Accessor(SELECT_CHANNEL, "rail_rf.o", "select-channel-entry.c", ("handle", "channel"),
              (0xc, 0x12, 0x1a, 0x20, 0x26, 0x2e, 0x3a, 0x40, 0x5c, 0x64, 0x98), select_channel_cases,
              calls = (Call(DBM_TO_RAW, ("handle", "mode", "power")),
@@ -559,6 +507,8 @@ ACCESSORS = {body.symbol: body for body in (
              globals = PENDING_MODE_GLOBAL),
     Accessor(MODE_PENDING, "generic_phy.o", "radio-mode-secondary-pending.c", (), (), PENDING_MODE_CASES,
              globals = PENDING_MODE_GLOBAL),
+    *TIMER_ACCESSORS,
+    *TIMER_DRIVER_ACCESSORS,
 )}
 
 

@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_e2c55c14e1f5adab2d585f317054a417",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "tmrdrv.o",
+    "section": ".text.sli_rail_e2c55c14e1f5adab2d585f317054a417",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/schedule-timer-descriptor.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "df8275ac47691f74161d1c609d6c54a29036ad6625a2c53878e00366887bf4f2",
+    "closure_sha256": "7839461fbddf2189d14694aebc2f4c97916473ec99f13d68de97a05434aa45a9"
+  },
+  "oracle": {
+    "family": "schedule-timer-descriptor",
+    "oracle_files_sha256": "0ebc24328d5f0d17866cb3ab249ceeae8a44c07546401b8d4cb1eb50d2c0b264"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 18,
+    "held": true,
+    "unclassified_survivors": 32
+  },
+  "mutation_sweep": {
+    "tried": 1248,
+    "caught": 1216,
+    "survivors": 32,
+    "unreviewed_survivors": 32
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "7/7",
+  "coverage": "whole",
+  "date": "2026-12-05"
+}

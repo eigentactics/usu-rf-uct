@@ -92,8 +92,10 @@ names its ELF symbol and member, source, register arguments, fixture sweep,
 and branch sites. The fixture can declare readable and writable MMIO
 registers, relocated globals, and direct or indirect call stubs. The stubs
 record register and stack arguments, can fill a caller-owned stack buffer,
-and can return a sequence of values for repeated calls. The grade command
-reports elapsed oracle time per body.
+and can return a sequence of values for repeated calls. Fixtures can supply
+stack arguments at entry, observe two-register returns and prescribe a
+sequence of reads from one MMIO address. The grade command reports elapsed
+oracle time per body.
 Keep any `--survivors-dir` output in ignored local storage.
 
 Use the driver-archive link recipe to stage and audit a batch in one control
@@ -159,6 +161,11 @@ python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
   channel-25 scans in a cumulative image. The transmit-power configuration
   wrapper caught every single-bit mutation. The other ten fixtures have
   survivors awaiting review. [PA and radio control A/B](../../evidence/efr32mg21/pa-radio-control-ab.md)
+- The nineteen-body protocol timer batch covers timer queue dispatch, counter
+  rollover, clock conversion and wakeup control. All nineteen ran during
+  channel-25 Thread HTTP requests, and twelve ran during energy scans.
+  A separate timer compare-programming body awaits an oracle that can observe
+  conditional store traffic reliably. [Protocol timer A/B](../../evidence/efr32mg21/timer-ab.md)
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,
