@@ -560,6 +560,14 @@ class MachineHelpers(unittest.TestCase):
         expected = dict(clean=[dict(unaligned=())], deep=[dict(unaligned=((stack + shift, 2),))], forced=[dict(unaligned=())])
         self.assertEqual(verify.unaligned_evidence(expected), (True, None))
 
+    def test_receipt_result_basis_keeps_only_the_caller_scan_counts(self):
+        from oracle import receipt
+        evidence = {"basis": "callers-discard", "calls": 3, "callers_reading_a10": 0, "address_taken": False,
+                    "declared": ["C3 reconstruction: uint32_t"], "callers": ["pocket_sar_power"]}
+        self.assertEqual(receipt.result_basis(evidence),
+                         {"basis": "callers-discard", "calls": 3, "callers_reading_a10": 0, "address_taken": False})
+        self.assertEqual(receipt.result_basis({"basis": "declared-void"}), {"basis": "declared-void"})
+
     def test_preempt_points(self):
         self.assertEqual(verify.preempt_points(5), [0, 1, 2, 3, 4])
         points = verify.preempt_points(1000)
