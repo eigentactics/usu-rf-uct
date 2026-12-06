@@ -55,6 +55,16 @@ def linked_owner(map_body, section, address):
     return owners[0]
 
 
+def linked_owner_by_address(map_body, address):
+    """Find an input owner when ld merged its named input section into a different output section."""
+    owners = re.findall(
+        rf"^\s+0x{address:x}\s+0x[\da-f]+\s+(.+\.(?:o|obj)\))$", map_body, re.M
+    )
+    owners = list(dict.fromkeys(owners))
+    require(len(owners) == 1, f"cannot identify owner at 0x{address:x}: {owners}")
+    return owners[0]
+
+
 def audit(mode, build, free_bss=False, clear_bss=False, queue_wrappers=False, bulk_api=False):
     manifest = json.loads(MANIFEST.read_text())
     symbols = manifest["getter_pilot_retire"]

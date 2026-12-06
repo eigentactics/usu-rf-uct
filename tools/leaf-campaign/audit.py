@@ -15,6 +15,7 @@ from packet import sdk_archive, tool
 
 getter = runpy.run_path(str(Path(__file__).resolve().parents[1] / "audit-getter-link.py"))
 linked_owner = getter["linked_owner"]
+linked_owner_by_address = getter["linked_owner_by_address"]
 object_sections = getter["object_sections"]
 
 
@@ -35,7 +36,8 @@ def replacement_owner(owner, name, rust, extra_source_callers=()):
             (name in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)")))
 
 
-def audit(build, names, log=None, extra_source_callers=(), helpers=None):
+def audit(build, names, log=None, extra_source_callers=(), helpers=None,
+          observation_callers=()):
     """helpers maps a traced C helper (no registry member of its own) to the retail local
     symbol it replaces, e.g. scan_add_ssid -> scan_add_ssid.isra.0."""
     helpers = dict(helpers or {})
@@ -63,7 +65,8 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
     sections = {member: (object_sections(stock, member),
                          object_sections(selected, member, allow_missing=True) if selected else {})
                 for member in {MEMBERS[name] for name in names}}
-    source_symbols = set(names) | set(helpers) | set(extra_source_callers)
+    observation_callers = set(observation_callers)
+    source_symbols = set(names) | set(helpers) | set(extra_source_callers) | observation_callers
     traced = list(names) + [name for name in helpers if name not in names]
     callers = {name: {} for name in traced}
     dump = subprocess.check_output([tool("objdump"), "-d", elf], text=True)
@@ -92,10 +95,14 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
             if match[3] in ("jal", "jalr"):
                 return_sites[pc + len(match[2]) // 2] = (caller, callee, pc)
             if callee in callers and int(match[4], 16) == addresses[callee]:
-                owner = linked_owner(source_map, ".text." + caller, addresses[caller])
+                try:
+                    owner = linked_owner(source_map, ".text." + caller, addresses[caller])
+                except ValueError:
+                    owner = linked_owner_by_address(source_map, addresses[caller])
                 retail = owner.endswith((".o)", ".obj)")) and any(lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(", "libesp_wifi.a("))
                 replacement = replacement_owner(owner, caller, rust, extra_source_callers)
-                if retail or replacement:
+                observation = caller in observation_callers and owner.endswith("/libmain.a(probe.c.obj)")
+                if retail or replacement or observation:
                     callers[callee][pc] = (caller, pc + len(match[2]) // 2 if match[3] in ("jal", "jalr") else None)
     application_sha256 = digest(build / "c3_diagnostic.bin")
     observed = {}
@@ -141,8 +148,13 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
         # C caller, to a body whose address the image takes.
         if direct_callee is None and ret in indirect_return_sites and name in address_taken:
             up_parent, up_pc = indirect_return_sites[ret]
-            owner = linked_owner(source_map, ".text." + up_parent, addresses[up_parent]) \
-                if up_parent in addresses else ""
+            if up_parent in addresses:
+                try:
+                    owner = linked_owner(source_map, ".text." + up_parent, addresses[up_parent])
+                except ValueError:
+                    owner = linked_owner_by_address(source_map, addresses[up_parent])
+            else:
+                owner = ""
             retail = owner.endswith((".o)", ".obj)")) and any(
                 lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(",
                                          "libesp_wifi.a(", "libmesh.a("))
@@ -152,6 +164,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
         raise ValueError(f"{name}: cannot attribute observed return address {ret:#x}")
 
     results = {}
+    missing_linked_paths = []
     for name in traced:
         section = ".text." + name
         if name in helpers:
@@ -180,7 +193,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
             pending.extend(upstream.intersection(traced))
             ancestors.update(upstream)
         if not ancestors.difference(source_symbols) and not ancestors.intersection(extra_source_callers):
-            raise ValueError(f"no linked path from retail to {name}")
+            missing_linked_paths.append(name)
         record = dict(member=member or f"(helper replacing retail {helpers[name] or name})", source_object=owner, source_address=hex(address),
                       retail_callers=sorted(origins.difference(source_symbols)))
         if origins.intersection(source_symbols):
@@ -198,6 +211,8 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None):
                                           for ret in returns]
             record["unrecorded_distinct_callers"] = more
         results[name] = record
+    if missing_linked_paths:
+        raise ValueError("no linked path from retail to: " + ", ".join(missing_linked_paths))
     return dict(elf_sha256=digest(elf), application_sha256=application_sha256,
                 retail_archive_sha256=digest(stock), linked_archive_sha256=digest(selected) if selected else None, functions=results)
 
@@ -212,6 +227,8 @@ def main():
                         help="a retained body this workload provably skips (exempt from --retain-observations)")
     parser.add_argument("--source-caller", action="append", default=[],
                         help="source caller covered by a separate link audit")
+    parser.add_argument("--observation-caller", action="append", default=[],
+                        help="application workload caller trusted only for board return-address attribution")
     parser.add_argument("--helper", action="append", default=[], metavar="NAME[=RETAIL_SYMBOL]",
                         help="traced C helper with no registry member, and the retail local symbol it replaces "
                              "(default: the same name, which must then be defined exactly once)")
@@ -223,7 +240,8 @@ def main():
         parser.error("--require-reached requires --serial")
     if args.retain_observations and not args.serial:
         parser.error("--retain-observations requires --serial")
-    result = audit(args.build, args.symbols, args.serial, args.source_caller, helpers)
+    result = audit(args.build, args.symbols, args.serial, args.source_caller, helpers,
+                   args.observation_caller)
     for requirement in args.require_reached:
         name, _, wanted = requirement.partition("=")
         row = result["functions"].get(name)
@@ -237,7 +255,10 @@ def main():
             parser.error(f"required body {name} reached only from {sorted(seen)}, not {wanted}")
     if args.retain_observations:
         prior = json.loads(args.retain_observations.read_bytes())
-        if prior["retail_archive_sha256"] != result["retail_archive_sha256"]:
+        prior_archive = prior.get("retail_archive_sha256")
+        if prior_archive is None and prior.get("schema") != "c3-rust-link-audit/1":
+            parser.error("reference audit has neither a retail archive hash nor the reduced Rust audit schema")
+        if prior_archive is not None and prior_archive != result["retail_archive_sha256"]:
             parser.error("reference audit belongs to a different retail archive")
         required = {name for name, row in prior["functions"].items() if row["observed_caller"]}
         required -= set(args.not_reached)
