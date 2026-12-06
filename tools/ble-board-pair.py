@@ -71,6 +71,10 @@ class HostCheck:
             command = [sys.executable, "-B", str(ANALYSIS / "ble_peer_check.py"), "--port", str(self.args.peer_port),
                        "--name", self.ready["name"], "--addr", self.ready["addr"],
                        "--addr-type", self.ready["addr_type"], "--token", self.ready["token"], "--json", str(out)]
+            if self.args.peer_rich:
+                command += ["--rich", str(self.args.peer_rich), "--timeout", "80"]
+                if self.args.peer_smp:
+                    command.append("--smp")
         else:
             command = [self.args.checker_python, "-B", str(ANALYSIS / "ble_host_check.py"),
                        "--name", self.ready["name"], "--token", self.ready["token"],
@@ -183,6 +187,9 @@ def main():
     parser.add_argument("--checker-python", default=str(Path.home() / ".local/share/c3-ble/venv/bin/python"),
                         help="Python with bleak for ble_host_check.py")
     parser.add_argument("--serial-timeout", type=int, default=120)
+    parser.add_argument("--peer-rich", type=int, default=0,
+                        help="with --peer-port: the peer's RICH check with this many echo rounds")
+    parser.add_argument("--peer-smp", action="store_true", help="with --peer-rich: pair and encrypt")
     parser.add_argument("--linger", type=float, default=0,
                         help="after the completion line, read up to this many seconds more, until a "
                              "COVER done line (coverage images)")

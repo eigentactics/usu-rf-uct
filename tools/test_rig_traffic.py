@@ -25,6 +25,13 @@ class RigTrafficTest(unittest.TestCase):
     def test_mac_bytes(self):
         self.assertEqual(rig_traffic.mac_bytes("02:43:33:00:00:01"), bytes([2, 0x43, 0x33, 0, 0, 1]))
 
+    def test_arp_request_is_well_formed(self):
+        arp = rig_traffic.arp_request("02:43:33:00:00:01")
+        self.assertEqual(len(arp), 28)
+        self.assertEqual(arp[:8], bytes.fromhex("0001080006040001"))
+        self.assertEqual(arp[14:18], bytes([169, 254, 67, 1]))
+        self.assertEqual(arp[24:28], bytes([169, 254, 67, 2]))
+
     def test_rejects_unknown_actions(self):
         run = subprocess.run([sys.executable, "-I", str(HERE / "rig_traffic.py"), "inject", "lo", "02:00:00:00:00:01"],
                              capture_output=True, text=True)

@@ -1,0 +1,22 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": 0.0,
+  "set": 0
+ },
+ "channel": 1,
+ "images": {
+  "retail": "fd0c8da98a9b341b301bf33911626418027179b83a0a278fae1e44897c2abf9b",
+  "source": "db42ee34d4622675f76bbb9cc31f43133e67a29bc3fbc05f12dc90b392f42eb0"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "open",
+ "softap_client": false,
+ "workload_flags": [
+  "cand",
+  "cand3",
+  "coverage=libespnow.a",
+  "espnow-peer",
+  "extra",
+  "uninstrumented=naked"
+ ]
+}

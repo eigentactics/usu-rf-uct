@@ -42,6 +42,10 @@ class BoardqDryRunTest(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout.strip(), f"[{want}]")
 
+    def test_espnow_lmk_caller_is_trusted_only_with_a_peer(self):
+        script = SCRIPT.read_text()
+        self.assertIn("$([[ -n $peer_sta ]] && echo --source-caller mt_set_lmk_impl)", script)
+
     def test_every_combination_queues(self):
         flags = ["C3_SOFTAP_CLIENT", "C3_EXTRA_WORKLOADS", "C3_COVERAGE", "C3_API_LINK_SMOKE"]
         labels = ["+softap", "+extra", "+coverage", "+api"]

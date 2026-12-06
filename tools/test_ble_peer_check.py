@@ -40,6 +40,16 @@ class PeerCheckTest(unittest.TestCase):
         self.assertIn('"--peer-port"', source)
         self.assertIn('ANALYSIS / "ble_peer_check.py"', source)
 
+    def test_rich_arguments(self):
+        base = [sys.executable, "-B", str(HERE / "ble_peer_check.py"), "--port", "/nonexistent", "--name", "n",
+                "--addr", "02:00:00:00:00:01", "--token", "c3p:0123abcd"]
+        for extra in (["--rich", "501"], ["--smp"], ["--rich", "-1"]):
+            run = subprocess.run(base + extra, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2, (extra, run.stderr))
+        source = (HERE / "ble-board-pair.py").read_text()
+        self.assertIn('"--peer-rich"', source)
+        self.assertIn('command += ["--rich", str(self.args.peer_rich)', source)
+
     def test_pair_runner_lingers_for_a_coverage_dump(self):
         source = (HERE / "ble-board-pair.py").read_text()
         self.assertIn('"--linger"', source)

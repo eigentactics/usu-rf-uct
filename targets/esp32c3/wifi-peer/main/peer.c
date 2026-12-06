@@ -1,0 +1,219 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+// Peer board for the candidates-03 steps (tools/check-wifi-workloads.sh). It runs the retail IDF stack unchanged and
+// gives the board under test something to talk to:
+//   - a hidden SoftAP on the rig channel with ftm_responder set (FTM initiator steps);
+//   - an ESP-NOW peer that answers the board's "c3n ..." messages, plain and then with a
+//     local master key, so the board receives (and decrypts) ESP-NOW action frames.
+// Radio rules: the SoftAP is hidden, uses locally administered MACs and stays on the rig's
+// channel at the rig's TX cap; ESP-NOW replies go only to C3_PEER_BOARD_MAC.
+#include <stdio.h>
+#include <string.h>
+#include "esp_event.h"
+#include "esp_mac.h"
+#include "esp_now.h"
+#include "esp_random.h"
+#include "esp_wifi.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+#include "nvs_flash.h"
+
+static const uint8_t board[6] = {C3_PEER_BOARD_MAC_BYTES};
+static const uint8_t pmk[16] = "c3-cand3-pmk-01";
+static const uint8_t lmk[16] = "c3-cand3-lmk-01";
+
+typedef struct {
+    int len;
+    char text[32];
+} message_t;
+
+static QueueHandle_t inbox;
+static volatile int sent_status = -1;
+
+static void on_recv(const esp_now_recv_info_t *info, const uint8_t *data, int len)
+{
+    if (memcmp(info->src_addr, board, 6) != 0 || len <= 0) {
+        return;
+    }
+    message_t message = {.len = len < 31 ? len : 31};
+    memcpy(message.text, data, message.len);
+    xQueueSend(inbox, &message, 0);
+}
+
+static void on_sent(const esp_now_send_info_t *info, esp_now_send_status_t status)
+{
+    (void)info;
+    sent_status = status;
+}
+
+static void reply(const char *text)
+{
+    sent_status = -1;
+    esp_err_t err = esp_now_send(board, (const uint8_t *)text, strlen(text) + 1);
+    for (int i = 0; i < 40 && sent_status < 0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(5));
+    }
+    printf("PEER reply %s err=0x%x status=%d\n", text, (unsigned)err, sent_status);
+}
+
+static void set_peer(bool encrypt)
+{
+    esp_now_peer_info_t peer = {.channel = 0, .ifidx = WIFI_IF_STA, .encrypt = encrypt};
+    memcpy(peer.peer_addr, board, 6);
+    memcpy(peer.lmk, lmk, 16);
+    if (esp_now_is_peer_exist(board)) {
+        esp_now_del_peer(board);
+    }
+    printf("PEER board peer encrypt=%d err=0x%x\n", encrypt, (unsigned)esp_now_add_peer(&peer));
+}
+
+static void on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base;
+    if (id == WIFI_EVENT_AP_STACONNECTED) {
+        const wifi_event_ap_staconnected_t *event = data;
+        printf("PEER ap station joined " MACSTR "\n", MAC2STR(event->mac));
+    }
+}
+
+#ifdef C3_PEER_MESH
+#include "esp_mesh.h"
+// Mesh node: joins the board's fixed-root mesh (mesh ID C3_MESH_ID, the rig channel, the rig
+// AP as router) and answers "c3m ping N" from the root with "c3m pong N"; it also sends one
+// "c3m up" to the root when it joins. Everything stays on the rig channel (no channel switch).
+static const uint8_t mesh_id[6] = {0x02, 0x43, 0x33, 0x45, 0x58, 0x30};
+
+static void on_mesh(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    printf("PEER mesh event %ld layer=%d root=%d\n", (long)id, esp_mesh_get_layer(), esp_mesh_is_root());
+}
+
+static void mesh_main(void)
+{
+    ESP_ERROR_CHECK(esp_mesh_init());
+    ESP_ERROR_CHECK(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, on_mesh, NULL));
+    ESP_ERROR_CHECK(esp_mesh_fix_root(true));
+    ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));
+    ESP_ERROR_CHECK(esp_mesh_disable_ps());
+    ESP_ERROR_CHECK(esp_mesh_set_ap_assoc_expire(10));
+    mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
+    memcpy(cfg.mesh_id.addr, mesh_id, 6);
+    cfg.channel = C3_PEER_CHANNEL;
+    cfg.router.ssid_len = sizeof C3_PEER_ROUTER_SSID - 1;
+    memcpy(cfg.router.ssid, C3_PEER_ROUTER_SSID, cfg.router.ssid_len);
+    memcpy(cfg.router.password, C3_PEER_ROUTER_PSK, sizeof C3_PEER_ROUTER_PSK - 1);
+    ESP_ERROR_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK));
+    cfg.mesh_ap.max_connection = 1;
+    cfg.mesh_ap.nonmesh_max_connection = 0;
+    memcpy(cfg.mesh_ap.password, "c3cand3mesh01", 13);
+    ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
+    ESP_ERROR_CHECK(esp_mesh_start());
+    ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+    printf("PEER mesh started channel=%d\n", C3_PEER_CHANNEL);
+    static uint8_t buffer[64];
+    bool announced = false;
+    for (;;) {
+        if (!announced && esp_mesh_is_device_active() && esp_mesh_get_layer() == 2) {
+            mesh_data_t up = {.data = (uint8_t *)"c3m up", .size = 7, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
+            esp_err_t err = esp_mesh_send(NULL, &up, MESH_DATA_P2P, NULL, 0);
+            printf("PEER mesh up sent err=0x%x\n", (unsigned)err);
+            announced = err == ESP_OK;
+        }
+        mesh_addr_t from;
+        mesh_data_t data = {.data = buffer, .size = sizeof buffer - 1};
+        int flag = 0;
+        esp_err_t err = esp_mesh_recv(&from, &data, 1000, &flag, NULL, 0);
+        if (err != ESP_OK) {
+            if (esp_mesh_get_layer() != 2) {
+                announced = false;
+            }
+            continue;
+        }
+        buffer[data.size] = 0;
+        printf("PEER mesh got %s from " MACSTR "\n", (char *)buffer, MAC2STR(from.addr));
+        if (strncmp((char *)buffer, "c3m ping", 8) == 0) {
+            char text[80];
+            snprintf(text, sizeof text, "c3m pong%s", (char *)buffer + 8);
+            mesh_data_t pong = {.data = (uint8_t *)text, .size = strlen(text) + 1, .proto = MESH_PROTO_BIN,
+                                .tos = MESH_TOS_P2P};
+            printf("PEER mesh pong err=0x%x\n", (unsigned)esp_mesh_send(NULL, &pong, MESH_DATA_P2P, NULL, 0));
+        }
+    }
+}
+#endif
+
+void app_main(void)
+{
+    ESP_ERROR_CHECK(nvs_flash_init());
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&init));
+    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, on_wifi, NULL));
+    ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
+#ifdef C3_PEER_MESH
+    ESP_ERROR_CHECK(esp_wifi_start());
+    mesh_main();
+#endif
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
+    const uint8_t ap_mac[6] = {C3_PEER_AP_MAC_BYTES}, sta_mac[6] = {C3_PEER_STA_MAC_BYTES};
+    ESP_ERROR_CHECK(esp_wifi_set_mac(WIFI_IF_AP, ap_mac));
+    ESP_ERROR_CHECK(esp_wifi_set_mac(WIFI_IF_STA, sta_mac));
+    wifi_config_t ap = {
+        .ap = {
+            .ssid = C3_PEER_SSID,
+            .ssid_len = sizeof C3_PEER_SSID - 1,
+            .channel = C3_PEER_CHANNEL,
+            .authmode = WIFI_AUTH_WPA2_PSK,
+            .ssid_hidden = 1,
+            .max_connection = 1,
+            .ftm_responder = true,
+        },
+    };
+    for (unsigned i = 0; i < 4; i++) {  // nobody joins this SoftAP
+        snprintf((char *)ap.ap.password + 8 * i, 9, "%08lx", (unsigned long)esp_random());
+    }
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap));
+    ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+
+    inbox = xQueueCreate(8, sizeof(message_t));
+    ESP_ERROR_CHECK(esp_now_init());
+    ESP_ERROR_CHECK(esp_now_register_recv_cb(on_recv));
+    ESP_ERROR_CHECK(esp_now_register_send_cb(on_sent));
+    ESP_ERROR_CHECK(esp_now_set_pmk(pmk));
+    set_peer(false);
+    uint8_t primary;
+    wifi_second_chan_t secondary;
+    esp_wifi_get_channel(&primary, &secondary);
+    printf("PEER ready channel=%u ap=" MACSTR " sta=" MACSTR " board=" MACSTR " power=%d\n", primary,
+           MAC2STR(ap_mac), MAC2STR(sta_mac), MAC2STR(board), power);
+
+    message_t message;
+    for (;;) {
+        if (xQueueReceive(inbox, &message, pdMS_TO_TICKS(30000)) != pdTRUE) {
+            printf("PEER idle\n");
+            continue;
+        }
+        message.text[message.len] = 0;
+        printf("PEER got %s\n", message.text);
+        if (strcmp(message.text, "c3n hello") == 0) {
+            set_peer(false);
+            reply("c3n hello-ack");
+        } else if (strcmp(message.text, "c3n encrypt") == 0) {
+            reply("c3n encrypt-ack");
+            set_peer(true);
+        } else if (strcmp(message.text, "c3n secret") == 0) {
+            reply("c3n secret-ack");
+        } else if (strcmp(message.text, "c3n bye") == 0) {
+            reply("c3n bye-ack");
+            set_peer(false);
+        }
+    }
+}
