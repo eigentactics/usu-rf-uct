@@ -38,6 +38,23 @@
       "contract": "Aligned EFR32xG21 RAIL handle and uint16_t output. An absent channel state returns INVALID_CALL without writing the output. Otherwise store the requested channel, including UINT16_MAX for the invalid-channel sentinel. Return INVALID_CALL for that sentinel and OK for other values. RAIL_GetChannel aliases this body.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sl_rail_get_channel.json",
       "notes": "C candidate from the pinned body and SDK declarations, written by the fixture author. Five mutations await independent review. Live Thread HTTP A/B traced the replacement."
+    },
+    "sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369": {
+      "archive": "librail_module_efr32xg21_gcc_release.a",
+      "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+      "member": "rail_rf_hal.o",
+      "section": ".text.sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/get-tx-power.c",
+      "source_sha256": "c02d0c08005de67ad4fbc428aa48a63db3a851e94838e9f569f38b1f2d8cfa59",
+      "source_closure_sha256": "261c762ff1c367c3867eaea03f024f86cd39345b709cef1098fe29917c93f13e",
+      "coverage": "whole",
+      "evidence_strength": "fixture-held",
+      "branch_coverage": "1/1",
+      "source_kind": "oracle-author-pilot",
+      "contract": "Return the cached raw transmit-power level from a valid EFR32xG21 RAIL handle. With the PA unconfigured, return UINT8_MAX without loading the level. The public RAIL_GetTxPower wrapper tail-calls this leaf.",
+      "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369.json",
+      "notes": "Four single-bit mutation survivors await independent review. OpenThread radio configuration reached the replacement on the STYRBAR."
     }
   },
   "data_entries": {

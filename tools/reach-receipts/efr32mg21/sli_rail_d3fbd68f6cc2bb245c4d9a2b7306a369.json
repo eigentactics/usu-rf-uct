@@ -1,0 +1,24 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rail_rf_hal.o",
+    "section": ".text.sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "2720ab8c6498b96bbda60152c4dad0de989ebf6f5352455a4ea33c92ec186ac5",
+      "caller": "efr32RailConfigLoad",
+      "site": "0xe24",
+      "workload": "styrbar-thread-http/channel-25-radio-init",
+      "result": "pass",
+      "date": "2026-12-05",
+      "evidence": "evidence/efr32mg21/tx-power-ab.md"
+    }
+  ],
+  "observations_total": 1
+}

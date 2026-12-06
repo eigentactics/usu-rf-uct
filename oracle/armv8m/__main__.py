@@ -78,18 +78,20 @@ def main():
     pa.add_argument("output", type=Path)
     channel = subparsers.add_parser("stage-channel", help="replace the channel accessor in a private archive copy")
     channel.add_argument("output", type=Path)
+    power = subparsers.add_parser("stage-tx-power", help="replace the raw power accessor in a private archive copy")
+    power.add_argument("output", type=Path)
     descriptor = subparsers.add_parser("stage-channel-config", help="replace the coherent channel config in a private archive copy")
     descriptor.add_argument("output", type=Path)
     for command, component in (("relink-pa", "PA"), ("relink-channel", "channel accessor"),
+                               ("relink-tx-power", "raw power accessor"),
                                ("relink-channel-config", "coherent channel config")):
         relink = subparsers.add_parser(command, help=f"audit the {component} in a private cat-server relink")
         relink.add_argument("output", type=Path)
         relink.add_argument("--firmware-dir", type=Path, required=True)
         relink.add_argument("--link-recipe", type=Path, required=True)
         relink.add_argument("--reference", type=Path, required=True)
-    pilot = subparsers.add_parser("pilot", help="run a channel accessor differential fixture")
-    pilot.add_argument("--symbol", choices=("sl_rail_get_first_channel", "sl_rail_get_channel"),
-                       default="sl_rail_get_first_channel")
+    pilot = subparsers.add_parser("pilot", help="run an accessor differential fixture")
+    pilot.add_argument("--symbol", default="sl_rail_get_first_channel", help="exact ELF symbol to grade")
     pilot.add_argument("--survivors", type=Path, help="write private mutation locations to this path")
     args = parser.parse_args()
     if not args.sdk:
@@ -102,9 +104,10 @@ def main():
         print(json.dumps(graph(pinned), indent=2))
     elif args.command == "stage-pa":
         stage_pa(pinned, args.output)
-    elif args.command == "stage-channel":
-        from .get_channel import stage
-        print(stage(pinned, args.output))
+    elif args.command in ("stage-channel", "stage-tx-power"):
+        from .get_channel import GET_CHANNEL, TX_POWER, stage
+        symbol = TX_POWER if args.command == "stage-tx-power" else GET_CHANNEL
+        print(stage(pinned, args.output, symbol))
     elif args.command == "stage-channel-config":
         from .coherent_descriptor import stage
         print(stage(pinned, args.sdk, args.output))
@@ -114,11 +117,12 @@ def main():
         stage_pa(pinned, staged)
         verify_image(pinned[CONFIG], staged / CONFIG, args.output, args.firmware_dir,
                      args.link_recipe, args.reference)
-    elif args.command == "relink-channel":
-        from .get_channel import stage, verify_image
-        staged = stage(pinned, args.output / "staged")
+    elif args.command in ("relink-channel", "relink-tx-power"):
+        from .get_channel import GET_CHANNEL, TX_POWER, stage, verify_image
+        symbol = TX_POWER if args.command == "relink-tx-power" else GET_CHANNEL
+        staged = stage(pinned, args.output / "staged", symbol)
         verify_image(pinned[DRIVER], staged, args.output, args.firmware_dir,
-                     args.link_recipe, args.reference)
+                     args.link_recipe, args.reference, symbol)
     elif args.command == "relink-channel-config":
         from .coherent_descriptor import audit_image_map, stage
         from .relink import verify_image
@@ -126,7 +130,9 @@ def main():
         verify_image(pinned[CONFIG], staged, args.output, args.firmware_dir,
                      args.link_recipe, args.reference, audit=audit_image_map)
     else:
-        from .pilot import verify
+        from .pilot import ACCESSOR_NAMES, verify
+        if args.symbol not in ACCESSOR_NAMES:
+            parser.error(f"--symbol must be one of {', '.join(ACCESSOR_NAMES)}")
         print(json.dumps(verify(pinned, args.symbol, args.survivors), indent=2))
 
 
