@@ -373,7 +373,17 @@ def add_ssid_cases(case):
 
 def cases(name, arena, nvs, ic, case):
     assert arena == A and ic == ab(sb.IC) and nvs == ab(sb.NVS)
-    if name == "scan_add_ssid_do":
+    if name == "free_bss_info":
+        yield case((0,), base_world())
+        entry = ab(sb.HEAP)
+        first = entry + 0x100
+        second = entry + 0x180
+        for first_pointer, second_pointer in ((0, 0), (first, 0), (0, second), (first, second)):
+            body = bytearray(96)
+            body[52:56] = pack("<I", first_pointer)
+            body[56:60] = pack("<I", second_pointer)
+            yield case((entry,), [*base_world(), (entry, bytes(body)), (first, bytes(32)), (second, bytes(32))])
+    elif name == "scan_add_ssid_do":
         yield from add_ssid_do_cases(case)
     elif name == "scan_add_ssid":
         yield from add_ssid_cases(case)

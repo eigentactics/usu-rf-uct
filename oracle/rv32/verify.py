@@ -3814,6 +3814,7 @@ def build(directory, name, candidate, candidate_object=None):
         ])
     if family == "wave22":
         w22_per_target = {
+            "clear_bss_queue": {"wifi_log", "free_bss_info", "osi_lock_cb", "osi_unlock_cb"},
             "scan_check_hidden": set(),
             "scan_get_apnum": set(),
             "check_bss_queue": {"osi_lock_cb", "osi_unlock_cb"},
@@ -3916,7 +3917,7 @@ def build(directory, name, candidate, candidate_object=None):
             "scan_add_owe_channel", "scan_inter_channel_timeout_process",
             "scan_start_handler", "scan_reset_offchan_duration", "scan_check_hidden",
             "scan_reset_cipher_and_akm", "cnx_get_authtype_strength", "ieee80211_cipher_name",
-            "clear_bss_queue", "check_bss_queue",
+            "clear_bss_queue", "free_bss_info", "check_bss_queue",
         }
         if same_member:
             obj_path = directory / "retail.o"

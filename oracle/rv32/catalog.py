@@ -475,6 +475,8 @@ TARGETS = {
     "hostap_input": ("ieee80211_hostap.o", "int", "uint8_t *, uint8_t *, int, uint32_t, uint8_t *", "wave21", (0x752, 0x0ff00493, 0x0fe00493, 4)),
     "hostap_recv_mgmt": ("ieee80211_hostap.o", "void", "uint8_t *, uint8_t *, uint32_t, int, uint32_t", "wave21", (0xa6, 0x08000793, 0x08100793, 4)),
     # Wave 22a: 26 smaller functions in ieee80211_scan.o
+    "free_bss_info": ("ieee80211_scan.o", "void", "void *", "scan_beacon", (0xa, 0x4611, 0x4615, 2)),
+    "clear_bss_queue": ("ieee80211_scan.o", "void", "void", "wave22", (0xa, 0x4611, 0x4615, 2)),
     "scan_enter_oper_channel": ("ieee80211_scan.o", "void", "void *", "wave22", (0x2, 0x4589, 0x4585, 2)),
     "scan_inter_channel_timeout": ("ieee80211_scan.o", "void", "void *", "wave22", (0x2, 0x4585, 0x4589, 2)),
     "scan_remove_bssid": ("ieee80211_scan.o", "void", "void", "wave22", (0x8, 0x0a078123, 0x00000013, 4)),
