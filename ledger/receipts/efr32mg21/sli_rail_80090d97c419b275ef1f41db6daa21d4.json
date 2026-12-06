@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "radio-timing-adjust",
-    "oracle_files_sha256": "e6906e675a6dd4b8cbf389a9d9126932292625c9631f9953faf602bf768fc591"
+    "oracle_files_sha256": "24d10f950abc97b2236a90071da183c86b434d7d147f1d0cc9e7bcfcc296cc78"
   },
   "engines": {
     "used": [
@@ -29,15 +29,15 @@
     }
   },
   "fixture": {
-    "cases": 56,
+    "cases": 136,
     "held": true,
-    "unclassified_survivors": 23
+    "unclassified_survivors": 10
   },
   "mutation_sweep": {
     "tried": 448,
-    "caught": 425,
-    "survivors": 23,
-    "unreviewed_survivors": 23
+    "caught": 438,
+    "survivors": 10,
+    "unreviewed_survivors": 10
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

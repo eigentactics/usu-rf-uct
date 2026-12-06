@@ -88,9 +88,9 @@ def clear_addresses_cases():
                       call_results=tuple(zip((PAN, SHORT, LONG), statuses)))
 
 
-def extract_initial_options_case(status, fill):
+def extract_initial_options_case(values, status, fill):
     ram = bytearray([fill] * PAGE)
-    ram[CONFIG - RAM + 40:CONFIG - RAM + 44] = bytes((0x81, 0x42, 0x29, 0xab))
+    ram[CONFIG - RAM + 40:CONFIG - RAM + 44] = bytes(values)
     return Fixture(bytes(ram), (HANDLE, CONFIG), fill, call_results=((INITIAL_RADIO_OPTIONS, status),))
 
 
@@ -229,11 +229,12 @@ IEEE_ACCESSORS = (
              aliases=("RAIL_IEEE802154_ConfigEOptions",)),
     Accessor(INITIAL_RADIO_OPTIONS, HAL, "ieee802154-initialize-radio-options.c",
              ("handle", "first", "second", "third", "frame_mask"), (0x10, 0x1a, 0x28, 0x2c),
-             partial(sweep, initial_radio_case, (None, 0, 1), (None, 0, 1), ((0, 0, 0, 0), (0x81, 0x42, 0xab, 0xef))),
+             partial(sweep, initial_radio_case, (None, 0, 1), (None, 0, 1), ((0, 0, 0, 0), (0x81, 0x42, 0xab, 0xef), (0xff, 0xff, 0xff, 0xff), (7, 3, 0x41, 0x68))),
              globals=(PHY_GLOBAL, Global(DIVERSITY_PHY, RAM + 0x304)),
              calls=(PROFILE, APPLY_OPTIONS, Call(RESET_OPTIONS, ("handle", "first", "second"))), instruction_budget=96),
     Accessor(INITIAL_CONFIG, HAL, "ieee802154-read-initial-options.c", ("handle", "config"), (),
-             partial(sweep, extract_initial_options_case, (0, 1, 33)),
+             partial(sweep, extract_initial_options_case, ((0x81, 0x42, 0x29, 0xab), (0x81, 0x80, 0xff, 0xab)),
+                     (0, 1, 33)),
              calls=(Call(INITIAL_RADIO_OPTIONS, ("handle", "first", "second", "third", "frame_mask")),)),
     Accessor("sl_rail_ieee802154_init", API, "ieee802154-initialize.c", ("handle", "config"),
              (0xe, 0x34, 0x40), init_cases,

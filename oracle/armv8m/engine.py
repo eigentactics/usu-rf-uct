@@ -52,6 +52,29 @@ def validate_thumb32(first, second):
         raise ValueError("UNPREDICTABLE Thumb replicated zero immediate")
 
 
+def thumb_it_slots(halfword):
+    mask = halfword & 15
+    if halfword >> 8 == 0xbf and mask and ((halfword >> 4) & 15) < 14:
+        return 5 - (mask & -mask).bit_length()
+    return 0
+
+
+def thumb_it_end(code, offset, slots):
+    address = offset + 2
+    for slot in range(slots):
+        if address + 2 > len(code):
+            raise ValueError("Thumb IT block extends beyond the body")
+        instruction, = struct.unpack_from("<H", code, address)
+        if slot + 1 < slots and instruction & 0xff00 == 0x4700:
+            raise ValueError("UNPREDICTABLE Thumb BX or BLX before the last IT slot")
+        address += 4 if instruction >= 0xe800 else 2
+    return address
+
+
+def default_entry_flags(fill, private_frame):
+    return (fill & 0xf) << 28 if private_frame else 0
+
+
 def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), call_outputs=(),
             entry_flags=None, saved_registers=(), call_writes=(), readonly_data=(), *, calls=(), result_words=1,
             instruction_budget=64, relocated_data=False, private_frame=False, resume_after_it_store=False,
@@ -117,9 +140,9 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         uc.mem_map(STACK, PAGE, UC_PROT_READ | UC_PROT_WRITE)
         uc.mem_write(STACK, bytes([fill]) * PAGE)
         stack = STACK + PAGE - 16
-        uc.reg_write(UC_ARM_REG_APSR, (fill & 0xf) << 28)
-    if entry_flags is not None:
-        uc.reg_write(UC_ARM_REG_APSR, entry_flags)
+    if entry_flags is None:
+        entry_flags = default_entry_flags(fill, uses_private_frame)
+    uc.reg_write(UC_ARM_REG_APSR, entry_flags)
     for index, value in enumerate(stack_arguments):
         uc.mem_write(stack + index * 4, value.to_bytes(4, "little"))
     stack_limit = stack + len(stack_arguments) * 4
@@ -168,25 +191,21 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         offset = address - code_base
         if size == 4 and 0 <= offset <= len(code) - size:
             validate_thumb32(*struct.unpack_from("<HH", code, offset))
-        if resume_after_it_store:
-            if it_end is not None and offset >= it_end:
-                it_end = None
-                if pause_after_it:
-                    # Unicorn can carry a stale IT condition past a taken store hook.
-                    # Resume at the first unconditional instruction with the same CPU state.
-                    pause_after_it = False
-                    resume_at = address
-                    core.emu_stop()
-                    return
-            if 0 <= offset + 1 < len(code):
-                halfword = int.from_bytes(code[offset:offset + 2], "little")
-                mask = halfword & 15
-                if halfword >> 8 == 0xbf and mask:
-                    it_end = offset + 2
-                    slots = 5 - (mask & -mask).bit_length()
-                    for _ in range(slots):
-                        following = int.from_bytes(code[it_end:it_end + 2], "little")
-                        it_end += 4 if following >= 0xe800 else 2
+        if it_end is not None and offset >= it_end:
+            it_end = None
+            if pause_after_it:
+                # Unicorn can carry a stale IT condition past a taken store hook.
+                # Resume at the first unconditional instruction with the same CPU state.
+                pause_after_it = False
+                resume_at = address
+                core.emu_stop()
+                return
+        if size == 2 and 0 <= offset <= len(code) - 2:
+            halfword, = struct.unpack_from("<H", code, offset)
+            if slots := thumb_it_slots(halfword):
+                end = thumb_it_end(code, offset, slots)
+                if resume_after_it_store:
+                    it_end = end
 
         # Update the device state only after the preceding CPU read has completed.
         for register_address, value in pending_mmio.items():

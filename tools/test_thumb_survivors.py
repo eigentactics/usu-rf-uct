@@ -1,0 +1,304 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+
+from importlib.util import find_spec
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+from oracle.armv8m.survivor_check import ReturnProof, mechanical_rule
+from oracle.armv8m.thumb_flow import AAPCS_RETURN, Instruction, TableBranch, analyze, parse_listing, summarize
+
+
+def instruction(pc, op, *operands, predicate="", literal=None, size=2):
+    return Instruction(pc, size, op, operands, predicate, literal)
+
+
+def instructions(*rows):
+    return {item.pc: item for item in rows}
+
+
+class ThumbSurvivors(unittest.TestCase):
+    def decide(self, body, original, mutant, **options):
+        flow = analyze(body, 0, exits=AAPCS_RETURN | {"r0"})
+        return mechanical_rule(flow, original, mutant, **options)
+
+    def test_flag_written_before_conditional_branch(self):
+        original = instruction(0, "mov", "r0", "r1")
+        mutant = instruction(0, "movs", "r0", "r1")
+        body = instructions(original, instruction(2, "cmp", "r0", "#0"),
+                            instruction(4, "b", "8", predicate="eq"),
+                            instruction(6, "mov", "r0", "r2"), instruction(8, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, mutant)["rule"], "R-FLAGS")
+
+    def test_live_flag_at_branch_rejects(self):
+        original = instruction(0, "mov", "r0", "r1")
+        mutant = instruction(0, "movs", "r0", "r1")
+        body = instructions(original, instruction(2, "b", "6", predicate="eq"),
+                            instruction(4, "mov", "r0", "r2"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, mutant)["reason"], "a changed flag is live")
+
+    def test_carry_used_by_adc_rejects(self):
+        original = instruction(0, "add", "r1", "r2", "#1", size=4)
+        mutant = instruction(0, "adds", "r1", "r2", "#1", size=4)
+        body = instructions(original, instruction(4, "adc", "r0", "r2", "#0", size=4),
+                            instruction(8, "bx", "lr"))
+        self.assertIn("C", self.decide(body, original, mutant)["live_after"])
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+
+    def test_variable_shift_can_preserve_carry(self):
+        original = instruction(0, "add", "r1", "r2", "#1", size=4)
+        mutant = instruction(0, "adds", "r1", "r2", "#1", size=4)
+        body = instructions(original, instruction(4, "lsls", "r1", "r2"),
+                            instruction(6, "adc", "r0", "r2", "#0", size=4),
+                            instruction(10, "bx", "lr"))
+        self.assertIn("C", self.decide(body, original, mutant)["live_after"])
+
+    def test_it_reads_flags_and_may_skip_write(self):
+        original = instruction(0, "mov", "r2", "r1")
+        body = instructions(original, instruction(2, "it", "eq"),
+                            instruction(4, "mov", "r2", "r1", predicate="eq"),
+                            instruction(6, "mov", "r0", "r2"), instruction(8, "bx", "lr"))
+        mutation = instruction(0, "mov", "r3", "r1")
+        self.assertEqual(self.decide(body, original, mutation)["reason"], "a changed register is live")
+        self.assertEqual(self.decide(body, original, instruction(0, "movs", "r2", "r1"))["reason"],
+                         "a changed flag is live")
+
+    def test_loop_carried_register_is_live(self):
+        original = instruction(0, "mov", "r2", "r1")
+        body = instructions(original, instruction(2, "cbz", "r2", "6"),
+                            instruction(4, "b", "2"), instruction(6, "bx", "lr"))
+        mutation = instruction(0, "mov", "r3", "r1")
+        self.assertEqual(self.decide(body, original, mutation)["reason"], "a changed register is live")
+
+    def test_two_dead_registers(self):
+        original = instruction(0, "mov", "r2", "r1")
+        body = instructions(original, instruction(2, "bx", "lr"))
+        mutation = instruction(0, "mov", "r3", "r1")
+        self.assertEqual(self.decide(body, original, mutation)["rule"], "R-DEADREG")
+        self.assertNotIn("rule", self.decide(body, original, instruction(0, "mov", "r4", "r1")))
+
+    def test_caller_saved_may_pass_through_a_call(self):
+        original = instruction(0, "mov", "r2", "r1")
+        mutation = instruction(0, "mov", "r3", "r1")
+        caller = instructions(original, instruction(2, "bl", "100", size=4),
+                              instruction(6, "mov", "r0", "r2"), instruction(8, "bx", "lr"))
+        passing = summarize(instructions(instruction(0x100, "bx", "lr")), 0x100)
+        replacing = summarize(instructions(instruction(0x100, "mov", "r2", "#0"),
+                                           instruction(0x102, "bx", "lr")), 0x100)
+        self.assertNotIn("r2", passing.writes)
+        self.assertIn("r2", replacing.writes)
+        flow = analyze(caller, 0, exits=AAPCS_RETURN | {"r0"}, callees={0x100: passing})
+        self.assertNotIn("rule", mechanical_rule(flow, original, mutation))
+        flow = analyze(caller, 0, exits=AAPCS_RETURN | {"r0"}, callees={0x100: replacing})
+        self.assertEqual(mechanical_rule(flow, original, mutation)["rule"], "R-DEADREG")
+
+    def test_unknown_call_keeps_registers_and_flags_live(self):
+        original = instruction(0, "mov", "r2", "r1")
+        caller = instructions(original, instruction(2, "bl", "100", size=4), instruction(6, "bx", "lr"))
+        for mutation in (instruction(0, "mov", "r3", "r1"), instruction(0, "movs", "r2", "r1")):
+            self.assertNotIn("rule", self.decide(caller, original, mutation))
+
+    def test_call_follows_carry_into_the_callee(self):
+        original = instruction(0, "add", "r1", "r2", "#1", size=4)
+        mutant = instruction(0, "adds", "r1", "r2", "#1", size=4)
+        caller = instructions(original, instruction(4, "bl", "100", size=4), instruction(8, "bx", "lr"))
+        read_carry = instruction(0x102, "adc", "r0", "r0", "r2", size=4)
+        before = summarize(instructions(instruction(0x100, "nop"), read_carry, instruction(0x106, "bx", "lr")),
+                           0x100)
+        after = summarize(instructions(instruction(0x100, "cmp", "r0", "#0"), read_carry,
+                                       instruction(0x106, "bx", "lr")), 0x100)
+        flow = analyze(caller, 0, exits=AAPCS_RETURN | {"r0"}, callees={0x100: before})
+        self.assertEqual(mechanical_rule(flow, original, mutant)["reason"], "a changed flag is live")
+        flow = analyze(caller, 0, exits=AAPCS_RETURN | {"r0"}, callees={0x100: after})
+        self.assertEqual(mechanical_rule(flow, original, mutant)["rule"], "R-FLAGS")
+
+    def test_padding_after_return(self):
+        slot = instruction(2, "nop")
+        body = instructions(instruction(0, "bx", "lr"), slot)
+        self.assertEqual(self.decide(body, slot, None)["rule"], "R-PAD")
+        self.assertNotIn("rule", mechanical_rule(analyze(body, 0, entries=(2,)), slot, None))
+
+    def test_reachable_padding_rejects(self):
+        slot = instruction(2, "nop")
+        body = instructions(instruction(0, "b", "2"), slot, instruction(4, "bx", "lr"))
+        self.assertNotIn("rule", self.decide(body, slot, None))
+
+    def test_a_literal_read_of_padding_rejects(self):
+        slot = instruction(4, "nop")
+        body = instructions(instruction(0, "ldr", "r0", "[pc, #0]", literal=4),
+                            instruction(2, "bx", "lr"), slot)
+        self.assertNotIn("rule", self.decide(body, slot, None))
+
+    def test_unresolved_transfer_cannot_prove_padding(self):
+        slot = instruction(2, "nop")
+        body = instructions(instruction(0, "bx", "r3"), slot)
+        self.assertNotIn("rule", self.decide(body, slot, None))
+
+    def test_bounded_table_can_reach_padding(self):
+        slot = instruction(8, "nop")
+        body = instructions(instruction(0, "tbb", "[pc, r0]", size=4), slot,
+                            instruction(10, "bx", "lr"))
+        jumps_to_slot = {0: TableBranch(4, 1, (8,))}
+        jumps_past_slot = {0: TableBranch(4, 1, (10,))}
+        self.assertNotIn("rule", mechanical_rule(analyze(body, 0, tables=jumps_to_slot), slot, None))
+        self.assertEqual(mechanical_rule(analyze(body, 0, tables=jumps_past_slot), slot, None)["rule"], "R-PAD")
+
+    def test_final_it_slot_with_dead_flags(self):
+        original = Instruction(2, 4, "mov", ("r0", "r1"), "eq", it_start=0, last_in_it=True)
+        mutant = Instruction(2, 4, "movs", ("r0", "r1"), "eq", it_start=0, last_in_it=True)
+        body = instructions(instruction(0, "it", "eq"), original, instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, mutant)["rule"], "R-FLAGS")
+        outside = instruction(2, "movs", "r0", "r1", size=4)
+        self.assertNotIn("rule", self.decide(body, original, outside))
+
+    def test_return_variants_need_their_own_evidence(self):
+        original = instruction(0, "bx", "lr")
+        bxns = instruction(0, "bxns", "lr")
+        blx = instruction(0, "blx", "lr")
+        observed = ReturnProof((0x100,), (0x200,), True)
+        body = instructions(original)
+        self.assertNotIn("rule", self.decide(body, original, bxns, ordinary=observed))
+        self.assertEqual(self.decide(body, original, bxns, secure_only=True, ordinary=observed)["rule"], "R-BXNS")
+        self.assertNotIn("rule", self.decide(body, original, blx, secure_only=True, ordinary=observed))
+        self.assertEqual(self.decide(body, original, blx, secure_only=True, dead_lr=observed)["rule"], "R-BLXLR")
+        self.assertNotIn("rule", self.decide(body, original, blx, secure_only=True,
+                                           dead_lr=ReturnProof((0x100,), (0x200,), False)))
+
+    def test_conditional_objdump_operands(self):
+        result = parse_listing("""
+   0:  bf0c       \tite\teq
+   2:  2101       \tmoveq\tr1, #1
+   4:  2102       \tmovne\tr1, #2
+   6:  4901       \tldr\tr1, [pc, #4]\t@ (c <example+0xc>)
+   8:  4770       \tbx\tlr
+""")
+        self.assertEqual((result[2].op, result[2].predicate), ("mov", "eq"))
+        self.assertEqual((result[4].op, result[4].predicate), ("mov", "ne"))
+        self.assertFalse(result[2].last_in_it)
+        self.assertTrue(result[4].last_in_it)
+        self.assertEqual(result[6].operands, ("r1", "[pc, #4]"))
+        self.assertEqual(result[6].literal, 12)
+
+    @unittest.skipUnless(find_spec("elftools") and shutil.which("arm-none-eabi-gcc")
+                         and shutil.which("arm-none-eabi-objdump"), "the linked regression needs Arm GNU tools and pyelftools")
+    def test_linked_caller_liveness_and_pointer_sources(self):
+        from oracle.armv8m.thumb_image import Image
+
+        source = """
+.syntax unified
+.thumb
+.section .vectors,"a",%progbits
+.word 0x20001000
+.word boot
+.word exception_leaf
+.text
+.macro begin name
+  .global \\name
+  .type \\name, %function
+  .thumb_func
+\\name:
+.endm
+.macro end name
+  .size \\name, . - \\name
+.endm
+begin boot
+  bl dead_caller
+  bl live_caller
+  bl forwarder
+  bl table_caller
+1: b 1b
+end boot
+begin dead_caller
+  push {r4, lr}
+  bl dead_leaf
+  pop {r4, pc}
+end dead_caller
+begin live_caller
+  push {r4, lr}
+  bl live_leaf
+  adc.w r0, r0, r2
+  mov r1, lr
+  pop {r4, pc}
+end live_caller
+begin dead_leaf
+  bx lr
+end dead_leaf
+begin live_leaf
+  bx lr
+end live_leaf
+begin exception_leaf
+  bx lr
+end exception_leaf
+begin forwarder
+  ldr r0, =forwarded_leaf
+  b dispatcher
+end forwarder
+begin dispatcher
+  push {r4, lr}
+  mov r4, r0
+  bl keeper
+  blx r4
+  pop {r4, pc}
+end dispatcher
+begin keeper
+  mrs r0, primask
+  bx lr
+end keeper
+begin table_caller
+  push {r4, lr}
+  ldr r3, =slot
+  ldr r3, [r3]
+  blx r3
+  pop {r4, pc}
+end table_caller
+begin forwarded_leaf
+  bx lr
+end forwarded_leaf
+begin initialized_leaf
+  bx lr
+end initialized_leaf
+.ltorg
+.data
+.balign 4
+slot:
+  .word initialized_leaf
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            assembly = Path(temp) / "calls.s"
+            executable = assembly.with_suffix(".out")
+            assembly.write_text(source)
+            subprocess.run(["arm-none-eabi-gcc", "-march=armv8-m.main", "-mthumb", "-nostdlib", "-Ttext=0x10000",
+                            "-Wl,--section-start=.vectors=0", "-Wl,-e,boot", assembly, "-o", executable], check=True)
+            image = Image(executable)
+        self.assertTrue(image.ordinary_entry(image.function("dead_leaf"), dead_lr=True))
+        self.assertTrue(image.ordinary_entry(image.function("live_leaf")))
+        self.assertFalse(image.ordinary_entry(image.function("live_leaf"), dead_lr=True))
+        self.assertFalse(image.ordinary_entry(image.function("exception_leaf")))
+        self.assertTrue({"r2", "C"} <= image.observed_on_return(image.function("live_leaf")))
+        forwarded, = image.indirect_entries(image.function("forwarded_leaf"))
+        self.assertFalse(forwarded["writable_initializer"])
+        self.assertEqual(image.owner(forwarded["transfer"]).names, ("dispatcher",))
+        initialized, = image.indirect_entries(image.function("initialized_leaf"))
+        self.assertTrue(initialized["writable_initializer"])
+        self.assertEqual(len(initialized["pointer_words"]), 2)
+        self.assertFalse(image.ordinary_entry(image.function("initialized_leaf")))
+
+    @unittest.skipUnless(find_spec("unicorn"), "the encoding execution regression needs Unicorn")
+    def test_thumb_gate_rejects_bx_before_final_it_slot(self):
+        from struct import pack
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE
+
+        for value in (0, 1):
+            with self.subTest(value=value):
+                # CMP r0,#0; IT EQ; BXEQ LR; NOP; BX LR.
+                execute(pack("<5H", 0x2800, 0xbf08, 0x4770, 0xbf00, 0x4770), bytes(PAGE), (value,), 0x25)
+                with self.assertRaisesRegex(ValueError, "UNPREDICTABLE Thumb BX"):
+                    execute(pack("<5H", 0x2800, 0xbf04, 0x4770, 0xbf00, 0x4770), bytes(PAGE), (value,), 0x25)
+
+
+if __name__ == "__main__":
+    unittest.main()

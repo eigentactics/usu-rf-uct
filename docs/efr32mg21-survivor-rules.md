@@ -7,6 +7,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 Two independent reviewers checked the surviving single-bit substitutions
 against the pinned EFR32MG21 RAIL archive and the STYRBAR Thread images on
 2026-12-06. They agreed on 20 bodies, including one with zero survivors.
+A subsequent applicability review cleared 26 more bodies. Three of those
+needed the mutated section re-decoded with its original IT conditions.
 The receipts keep the measured mutation counts and record how many of
 the survivors were cleared by review. [SDK pin](../sdk/simplicity-sdk.lock)
 and [archive pins](../sdk/efr32mg21-archives.sha256).
@@ -35,8 +37,8 @@ at its reset value. [Pinned EFR32MG21 startup source](https://github.com/Silicon
 | R-PAD | The changed bytes lie in alignment padding after an unconditional transfer outside an IT block. Check fall-through, all branch and table targets, and literal reads. |
 | R-BXNS | The caller runs Secure and the target is an ordinary Thumb address with bit 0 set. Follow indirect targets through their actual initializers and writers. |
 | R-BLXLR | The function returns through an ordinary Thumb address in LR and the caller has no live dependency on the old LR. Check for handler entry through tail calls and for address-taken bodies before excluding exception or function return values. |
-| R-FLAGS | Every changed flag is overwritten before its next read or is dead at return. Include IT blocks, conditional branches and carry consumers, and follow any calls that preserve a live flag. |
-| R-DEADREG | The extra destination is dead on every path, with any callee-saved value restored. Follow its value through callees that pass it through until a write replaces it or the chain returns. |
+| R-FLAGS | Every changed flag is overwritten before its next read or is dead at return. Include IT blocks, conditional branches and carry consumers. Follow the linked callee's flag reads, definite overwrites and pass-through at each call. |
+| R-DEADREG | The extra destination is dead on every path, with any callee-saved value restored. Follow it through pass-through callees and inspect same-object callers after each `bl`. Interprocedural register allocation can leave `r2`, `r3` or `r12` live across the return. |
 | R-SAMEVAL | The old and new operands or stored values agree on every incoming path. Prove any required register equalities and check side effects. |
 | R-RANGE | The differing operation agrees for all reachable operands. Establish the range from load width, structural bounds, or every relevant direct and indirect caller. |
 | R-MOD | The changed intermediate value gives the same result at each use after the actual arithmetic modulus or truncation. |
@@ -51,6 +53,45 @@ ABI scratch register may still hold a live input across an internal call.
 [Procedure Call Standard for the Arm Architecture](https://github.com/ARM-software/abi-aa/blob/2025Q1/aapcs32/aapcs32.rst).
 
 The grading replay rejects the reviewed unpredictable Thumb encodings,
-uses two different code and call-stub placements, and includes the added
-input and channel-table witnesses. Every surviving substitution needs a
-review that covers the current body, configuration and caller domain.
+including BX or BLX before the final IT slot. It uses two code and call-stub
+placements and varies entry NZCV, exercising both carry values at each
+input. Every surviving substitution needs a review that covers the current
+body, configuration and caller domain.
+
+## Mechanical review
+
+Run the checker with the pinned SDK, the linked retail and replacement
+ELFs, and private survivor lists from the grading run. Each input file is
+named for its exact ELF symbol and contains the byte offsets and bit indices
+reported by `grade-accessors`. Put the output under `local/` because it
+contains instruction details from the archive. Supply `--secure-only` for
+the reviewed STYRBAR configuration described above.
+
+```sh
+python3 -B -m oracle.armv8m.survivor_check \
+  --sdk "$SIMPLICITY_SDK_PATH" \
+  --retail "$RELINK_DIR/control.out" \
+  --replacement "$RELINK_DIR/reconstructed.out" \
+  --survivors-dir "$SURVIVORS_DIR" \
+  --secure-only > local/efr32mg21/survivor-review.json
+```
+
+The checker binds the retail code to the archive and reports proposed
+R-PAD, R-FLAGS, R-DEADREG, R-BXNS and R-BLXLR instances. It follows direct
+branches, IT conditions, bounded inline table branches, and definite
+register and flag effects in linked callees. For a call, the checker uses
+the state that either linked definition reads and the state that both
+definitions definitely overwrite. It also follows return observations
+through known direct callers and tail branches, including post-call uses
+in the same archive member. An opaque operation keeps
+potentially observable state live. [Arm Thumb-2 branch and call sequences](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/branch-and-call-sequences-explained).
+
+The JSON names the linked image hashes, checks incoming targets and
+literal reads, and identifies the live registers and flags at each proof
+site. It records indirect transfers traced to a literal, a forwarded
+argument, or the initial contents of a writable callback slot. Writable
+slots require separate evidence for runtime writers. Positions with
+unresolved targets, incomplete caller evidence or
+unmodeled instruction forms include the limit of the analysis. Reviewers
+use these results alongside fixture evidence and the scope of the linked
+firmware before clearing survivors in a grading receipt.

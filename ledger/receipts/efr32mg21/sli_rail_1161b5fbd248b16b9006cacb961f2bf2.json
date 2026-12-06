@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "radio-apply-startup-scratch",
-    "oracle_files_sha256": "e6906e675a6dd4b8cbf389a9d9126932292625c9631f9953faf602bf768fc591"
+    "oracle_files_sha256": "24d10f950abc97b2236a90071da183c86b434d7d147f1d0cc9e7bcfcc296cc78"
   },
   "engines": {
     "used": [
@@ -29,15 +29,15 @@
     }
   },
   "fixture": {
-    "cases": 24,
+    "cases": 96,
     "held": true,
-    "unclassified_survivors": 37
+    "unclassified_survivors": 24
   },
   "mutation_sweep": {
     "tried": 416,
-    "caught": 379,
-    "survivors": 37,
-    "unreviewed_survivors": 37
+    "caught": 392,
+    "survivors": 24,
+    "unreviewed_survivors": 24
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

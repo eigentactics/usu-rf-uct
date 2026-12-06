@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "read-rx-ring",
-    "oracle_files_sha256": "e6906e675a6dd4b8cbf389a9d9126932292625c9631f9953faf602bf768fc591"
+    "oracle_files_sha256": "24d10f950abc97b2236a90071da183c86b434d7d147f1d0cc9e7bcfcc296cc78"
   },
   "engines": {
     "used": [
@@ -29,15 +29,15 @@
     }
   },
   "fixture": {
-    "cases": 96,
+    "cases": 116,
     "held": true,
-    "unclassified_survivors": 32
+    "unclassified_survivors": 22
   },
   "mutation_sweep": {
     "tried": 832,
-    "caught": 800,
-    "survivors": 32,
-    "unreviewed_survivors": 32
+    "caught": 810,
+    "survivors": 22,
+    "unreviewed_survivors": 22
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
