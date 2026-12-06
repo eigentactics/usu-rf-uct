@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""Stage and audit the RAIL channel and power accessor replacements."""
+"""Stage and audit the RAIL accessor replacements."""
 
 from pathlib import Path
 import re
@@ -9,14 +9,16 @@ import subprocess
 import tempfile
 
 from .objects import DRIVER, ELFFile, TARGET, compile_c, data_signature, digest, members, read_member
-from .pilot import GET_CHANNEL, MEMBER, TX_POWER, TX_POWER_MEMBER, code_for
+from .pilot import (ASSERT_HELPER, GET_CHANNEL, MEMBER, SYMBOL_RATE, TX_POWER, TX_POWER_MEMBER,
+                    bind_assert_call, code_for)
 from .relink import replay_images
 
 ALIAS = "RAIL_GetChannel"
 REPLACEMENT = "get-channel.o"
 TX_POWER_REPLACEMENT = "get-tx-power.o"
 ACCESSORS = {GET_CHANNEL: (MEMBER, REPLACEMENT, (GET_CHANNEL, ALIAS)),
-             TX_POWER: (TX_POWER_MEMBER, TX_POWER_REPLACEMENT, (TX_POWER,))}
+             TX_POWER: (TX_POWER_MEMBER, TX_POWER_REPLACEMENT, (TX_POWER,)),
+             SYMBOL_RATE: (TX_POWER_MEMBER, "get-symbol-rate.o", (SYMBOL_RATE,))}
 
 
 def accessor(elf, symbol=GET_CHANNEL):
@@ -52,10 +54,13 @@ def stage(pinned, output, symbol=GET_CHANNEL):
     if destination.resolve() == retail.resolve():
         raise ValueError("choose an output directory outside the vendor archive directory")
 
-    contents, relocations, exports = data_signature(read_member(retail, member))
+    retail_member = read_member(retail, member)
+    code_for(retail_member, symbol)
+    contents, relocations, exports = data_signature(retail_member)
     del contents[section]
-    if section in relocations or {entry[0] for entry in exports if entry[4] == section} != set(aliases):
-        raise ValueError("unexpected relocations or exports in the retail accessor section")
+    relocations.pop(section, None)
+    if {entry[0] for entry in exports if entry[4] == section} != set(aliases):
+        raise ValueError("unexpected exports in the retail accessor section")
     exports = {entry for entry in exports if entry[4] != section}
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as directory:
@@ -64,7 +69,8 @@ def stage(pinned, output, symbol=GET_CHANNEL):
         compile_c(TARGET / "src" / replacement.with_suffix(".c").name, replacement)
         with replacement.open("rb") as stream:
             elf = ELFFile(stream)
-            if accessor(elf, symbol) != (0, code_for(elf, symbol)):
+            code, _ = code_for(elf, symbol)
+            if accessor(elf, symbol) != (0, code):
                 raise ValueError("the replacement must occupy its independent Thumb section")
 
         trimmed = temporary / member
@@ -89,9 +95,16 @@ def verify_image(retail, staged, output, firmware_dir, recipe, reference, symbol
     section = f".text.{symbol}"
     for label, image, archive in replay_images(retail, staged, output, firmware_dir, recipe):
         member = retail_member if label == "control" else replacement
-        _, expected = accessor(read_member(archive, member), symbol)
+        expected, call = code_for(read_member(archive, member), symbol)
         with image.with_suffix(".out").open("rb") as stream:
-            address, actual = accessor(ELFFile(stream), symbol)
+            elf = ELFFile(stream)
+            address, actual = accessor(elf, symbol)
+            if call is not None:
+                helper, = elf.get_section_by_name(".symtab").get_symbol_by_name(ASSERT_HELPER)
+                if (not isinstance(helper["st_shndx"], int) or helper["st_info"]["type"] != "STT_FUNC"
+                        or not helper["st_value"] & 1):
+                    raise ValueError("linked assert helper must name a Thumb function")
+                expected = bind_assert_call(expected, call, address, helper["st_value"] & ~1)
         if actual != expected:
             raise ValueError(f"{label} accessor does not match {member}")
 

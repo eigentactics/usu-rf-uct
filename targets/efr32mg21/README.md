@@ -26,6 +26,7 @@ python3 -B -m oracle.armv8m stage-channel-config local/efr32mg21/staged-config
 python3 -B -m oracle.armv8m pilot
 python3 -B -m oracle.armv8m pilot --symbol sl_rail_get_channel
 python3 -B -m oracle.armv8m pilot --symbol sli_rail_d3fbd68f6cc2bb245c4d9a2b7306a369
+python3 -B -m oracle.armv8m pilot --symbol sli_rail_abc7196ead04976a18289a1791500047
 python3 -B -m oracle.armv8m channel-config > local/efr32mg21/channel-config.json
 python3 -B -m unittest discover -s tools -p test_efr32mg21.py
 ```
@@ -79,6 +80,11 @@ output directory to audit the raw transmit-power callee. Its replacement
 comes from `get-tx-power.o` and the existing `RAIL_GetTxPower` entry point
 tail-calls it.
 
+Use `relink-symbol-rate` with the same driver-archive dry run to check the
+symbol-rate callee. The audit resolves the C object's assert relocation
+against the final firmware and compares the resulting body bytes with the
+linked image.
+
 ## Evidence and scope
 
 - The driver archive has 79 members and 1,234 ELF function starts, with
@@ -107,6 +113,12 @@ tail-calls it.
   single-bit changes were detected. Its fixture remains `fixture-held`.
   The [live A/B](../../evidence/efr32mg21/tx-power-ab.md) traced both images
   from OpenThread radio setup and checked Thread attachment and HTTP responses.
+- The symbol-rate callee matches 400 cases and both directions of its three
+  conditional branches. The fixture records the assert stub's arguments and
+  its position in the ordered memory accesses. The empty body and 349 of 352
+  single-bit changes were detected. Its fixture remains `fixture-held`.
+  The [live scan A/B](../../evidence/efr32mg21/symbol-rate-ab.md) reached the
+  callee during a channel-25 energy scan.
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,
@@ -114,8 +126,8 @@ tail-calls it.
   24 bytes and two relocations, the entry array's 72 bytes and six relocations,
   and 10 bytes of shared channel attributes and stack information. The modem
   tables they reference come from the pinned member.
-- The leaf engine runs with explicit code and RAM mappings. Callee stubs,
-  radio MMIO models, independent engine comparison and ROM attribution
-  are future work. EFR32xG21 radio sequencer payloads remain separate
-  data inputs. The example link retains 7,084 bytes from its sequencer
-  object.
+- The oracle runs with explicit code and RAM mappings and supports a returning
+  assert stub on a bounded private stack. Radio MMIO models, independent engine
+  comparison and ROM attribution are future work. EFR32xG21 radio sequencer
+  payloads remain separate data inputs. The example link retains 7,084 bytes
+  from its sequencer object.

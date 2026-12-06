@@ -111,10 +111,11 @@ class SimplicityParity(unittest.TestCase):
                     self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
 
     def test_staged_accessor_replaces_retail_symbols(self):
-        from oracle.armv8m.get_channel import ACCESSORS, GET_CHANNEL, TX_POWER, accessor
+        from oracle.armv8m.get_channel import ACCESSORS, GET_CHANNEL, SYMBOL_RATE, TX_POWER, accessor
         from oracle.armv8m.objects import DRIVER, read_member
 
-        for command, symbol in (("stage-channel", GET_CHANNEL), ("stage-tx-power", TX_POWER)):
+        for command, symbol in (("stage-channel", GET_CHANNEL), ("stage-tx-power", TX_POWER),
+                                ("stage-symbol-rate", SYMBOL_RATE)):
             with self.subTest(symbol=symbol), tempfile.TemporaryDirectory() as temp:
                 self.command(command, temp)
                 archive = Path(temp) / DRIVER
@@ -125,6 +126,26 @@ class SimplicityParity(unittest.TestCase):
                 address, body = accessor(read_member(archive, replacement), symbol)
                 self.assertEqual(address, 0)
                 self.assertTrue(body)
+
+    def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
+        from oracle.armv8m.engine import CODE, execute
+        from oracle.armv8m.objects import DRIVER, archives, read_member
+        from oracle.armv8m.pilot import (ASSERT_STUB_OFFSET, SYMBOL_RATE, TX_POWER_MEMBER, bind_assert_call,
+                                        code_for, get_symbol_rate_case)
+
+        pinned = archives(os.environ["SIMPLICITY_SDK_PATH"])
+        body, offset = code_for(read_member(pinned[DRIVER], TX_POWER_MEMBER), SYMBOL_RATE)
+        retail = bind_assert_call(body, offset, CODE, CODE + ASSERT_STUB_OFFSET)
+        fixture = get_symbol_rate_case(None, 0, 0, 0xba)
+        original, _ = execute(retail, *fixture, stub_offset=ASSERT_STUB_OFFSET)
+        self.assertEqual(original.calls, ((1, (0, 76, 3168)),))
+
+        # Change the MOVS immediate for the file ID and leave the return value alone.
+        bad = bytearray(retail)
+        bad[offset - 4] ^= 1
+        altered, _ = execute(bytes(bad), *fixture, stub_offset=ASSERT_STUB_OFFSET)
+        self.assertEqual((altered.result, altered.accesses), (original.result, original.accesses))
+        self.assertEqual(altered.calls, ((1, (0, 77, 3168)),))
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))
