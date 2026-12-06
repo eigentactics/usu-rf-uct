@@ -100,8 +100,8 @@
       "section": ".rodata.ieee802154_2p4_coherent_channelConfig",
       "offset": 0,
       "source": "targets/efr32mg21/src/mgm210l-coherent-channel-config.c",
-      "source_sha256": "703c161d19b89c261e27207ee2560f48fa00ebb9256665e121bd1cbf1ca0f621",
-      "source_closure_sha256": "dc24dce0b13880412bea523768d8ab00060ee5fa064f05d7091ac50dccaddfbd",
+      "source_sha256": "58dd1bea2945a65404477cb9dbc847688e6b4252f7a1e1abfffb8be3c620315a",
+      "source_closure_sha256": "b8b6ea69e7cc852d6220dad7fb490ae3ca93f41c0573521bf2b29bcd41da3be9",
       "size": 24,
       "coverage": "pending",
       "evidence": "Compiled SDK descriptor owns the original section in the partial link. Both pointer relocations and the full member allocation, ABI exports and section order match. The example firmware relink is byte-identical."
@@ -113,8 +113,8 @@
       "section": ".rodata.ieee802154_2p4_coherent_channels",
       "offset": 0,
       "source": "targets/efr32mg21/src/mgm210l-coherent-channel-entries.c",
-      "source_sha256": "55d0143e932a029c5d60f3fdc8a4a19ebc218d8f276d97f026947e4d17d009f3",
-      "source_closure_sha256": "c89b3b36e41e7064f9489da70099ebaf2fbd406b4076563f0694334e2455373b",
+      "source_sha256": "a9cb93a65151b4652c692626de338f3114e9d3058857b071f6c5cc46c0c6a31c",
+      "source_closure_sha256": "7a64e12deb762ba8fe68fe3bab68d209c30da25fa054a29a37f60b6821d600c2",
       "size": 72,
       "coverage": "pending",
       "evidence": "Compiled typed entry array owns the original section in the partial link. All six relocations and their local and global bindings match. The relink with the descriptor is byte-identical."

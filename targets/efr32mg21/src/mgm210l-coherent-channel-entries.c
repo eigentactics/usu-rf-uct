@@ -1,5 +1,5 @@
 /*
- * MGM210L coherent IEEE 802.15.4 channel entries.
+ * Reconstructed MGM210L coherent IEEE 802.15.4 channel entries.
  * SPDX-FileCopyrightText: Silicon Laboratories Inc.
  * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
  * SPDX-License-Identifier: Zlib
