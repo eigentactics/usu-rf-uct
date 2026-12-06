@@ -26,6 +26,7 @@ REPO = Path(__file__).resolve().parent.parent
 KINDS = {
     "sdk": (2, "ESP-IDF v6.1.1 (IDF_PATH) with riscv32-esp-elf-gcc on PATH"),
     "uv": (2, "uv on PATH (runs a PEP 723 script with pinned pyelftools/unicorn)"),
+    "romelf": (2, "the ESP32-C3 ROM ELF from esp-rom-elfs (ESP-IDF's install.sh installs it; ESP_ROM_ELF_DIR)"),
     "sdkgen": (2, "retail data regenerated from your SDK by targets/esp32c3/gen/regen-data.py"),
     "pools": (3, "generated oracle pools/tables (oracle/regenerate-cases.py and the generators named in "
                  "oracle/README.md)"),
@@ -42,9 +43,12 @@ GEN_DATA = ["targets/esp32c3/gen/data/*.c"]
 # module -> [(selector, kind, [paths or globs relative to the repository root])]
 # selector: "*" (whole module), "Class" or "Class.test_method".
 NEEDS = {
-    "test_ble_flash_altfill": [("FocusedEvidence", "private", ["evidence/blemesh-flash-altfill-01/focused.json"])],
+    "test_ble_flash_altfill": [("FocusedEvidence", "private", ["evidence/blemesh-flash-altfill-01/focused.json"]),
+                               ("Exemptions", "romelf", [])],
+    "test_btdm_flash_auto_seeds": [("Pass2Choices.test_discovery_refinds_the_hand_seeds", "romelf", [])],
+    "test_w59_osi_arity": [("OsiArity", "romelf", [])],
     "test_mesh_streams": [("MeshStreams", "pools", ["oracle/rv32/ble_mesh_cases/timeout_handler.json"])],
-    "test_btdm_world": [("*", "sdk", [])],
+    "test_btdm_world": [("*", "sdk", []), ("*", "romelf", [])],
     "test_rom_real": [("*", "pools", ROM_EXEC)],
     "test_archive_out": [("ArchiveTable.test_rows", "private", ["evidence/archive-out-*"])],
     "test_ble_mesh_generic_labels": [("GenericLabels.test_labelled_cases_listed_and_compared", "pools",
@@ -119,6 +123,15 @@ NEEDS = {
 }
 
 
+def rom_elf(name="esp32c3_rev3_rom.elf"):
+    """Where oracle/rv32/btdm_live_args.py looks: ESP_ROM_ELF_DIR, then $IDF_TOOLS_PATH and ~/.espressif."""
+    found = [Path(os.environ["ESP_ROM_ELF_DIR"]) / name] if os.environ.get("ESP_ROM_ELF_DIR") else []
+    for tools in (os.environ.get("IDF_TOOLS_PATH"), str(Path.home() / ".espressif")):
+        if tools:
+            found += sorted((Path(tools) / "tools/esp-rom-elfs").glob(f"*/{name}"), reverse=True)
+    return next((p for p in found if p.is_file()), None)
+
+
 def _present(pattern):
     if any(c in pattern for c in "*?["):
         return bool(glob.glob(str(REPO / pattern)))
@@ -136,6 +149,8 @@ def missing(kind, paths):
         return None
     if kind == "uv":
         return None if shutil.which("uv") else "uv"
+    if kind == "romelf":
+        return None if rom_elf() else "esp32c3_rev3_rom.elf (esp-rom-elfs)"
     gone = [p for p in paths if not _present(p)]
     return ", ".join(gone) if gone else None
 

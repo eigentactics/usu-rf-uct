@@ -23,8 +23,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 Besides the pools, the RV32 oracle and some tests read tables generated from the pinned
 archives or a built image. Tests that need one are skipped, naming the file, while it is absent
-(`tools/_needs.py`). The commands are each script's own usage text; like the pools, they have
-not yet been rerun from a clean checkout:
+(`tools/_needs.py`). `oracle/regenerate-cases.py` runs these first, in this order, before the case
+searches (`--no-tables` skips them):
 
 | File | Generator |
 |---|---|
@@ -32,7 +32,8 @@ not yet been rerun from a clean checkout:
 | `oracle/rv32/calleeargs_btdm.json` | `python3 -B oracle/rv32/btdm_live_args.py --calleeargs` |
 | `oracle/rv32/calleeargs_links.json` | `python3 -B oracle/rv32/table_links.py` |
 | `tools/rom-survey/rom_tables.json` | `python3 -B tools/rom-survey/generate_rom_tables.py` |
-| `tools/rom-survey/rom_exec.json` | `python3 -B tools/rom-survey/classify_rom_exec.py` |
+| `tools/rom-survey/rom_functions.json` | `python3 -B tools/rom-survey/generate_rom_functions.py` (after rom_tables.json) |
+| `tools/rom-survey/rom_exec.json` | `python3 -B tools/rom-survey/classify_rom_exec.py` (after rom_functions.json) |
 | `targets/esp32s3/phy-map/phy_map.json` | see `targets/esp32s3/README.md` |
 
 Unicorn (GPL-2.0) is a runtime dependency, installed separately; see the top-level README.

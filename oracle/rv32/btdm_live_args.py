@@ -45,6 +45,7 @@ non-empty set. calleeargs reads it for the BT families' dropped registers (secti
 round 3).
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -58,7 +59,25 @@ import mesh_live_args as M  # noqa: E402
 IDF = Path.home() / "esp/esp-idf"
 LIB = IDF / "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a"
 BT_C = IDF / "components/bt/controller/esp32c3/bt.c"
-ROM = sorted((Path.home() / ".espressif/tools/esp-rom-elfs").glob("*/esp32c3_rev3_rom.elf"))[-1]
+
+
+def rom_elf(name="esp32c3_rev3_rom.elf"):
+    """The ESP32-C3 ROM ELF from esp-rom-elfs: ESP_ROM_ELF_DIR (set by ESP-IDF's export.sh), else the newest
+    version under $IDF_TOOLS_PATH or ~/.espressif. FileNotFoundError says what to install when it is absent."""
+    found = []
+    if os.environ.get("ESP_ROM_ELF_DIR"):
+        found.append(Path(os.environ["ESP_ROM_ELF_DIR"]) / name)
+    for tools in (os.environ.get("IDF_TOOLS_PATH"), str(Path.home() / ".espressif")):
+        if tools:
+            found += sorted((Path(tools) / "tools/esp-rom-elfs").glob(f"*/{name}"), reverse=True)
+    for path in found:
+        if path.is_file():
+            return path
+    raise FileNotFoundError(f"ROM ELF not found ({name}; install esp-rom-elfs: ESP-IDF's install.sh installs it, "
+                            "or set ESP_ROM_ELF_DIR)")
+
+
+ROM = rom_elf()
 TABLES = {"ip": ("ip_funcs.o", "r_ip_funcs_ro"), "mod": ("modules_funcs.o", "r_modules_funcs_ro"),
           "plf": ("plf_funcs.o", "r_plf_funcs_ro")}
 SECTION = re.compile(r"^Disassembly of section \S+:")

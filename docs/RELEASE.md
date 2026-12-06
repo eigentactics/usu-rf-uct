@@ -45,6 +45,9 @@ because the public oracle looked for `phy_map.json` beside itself instead of in
 
 1. **Tiers 1 and 2 pass** on the tagged commit, in CI and from a fresh clone. Record the test
    counts (ran / skipped / failures / errors) and the skip reasons per tier.
+   Run tier 2 once more in a clean HOME holding only the documented ESP-IDF install
+   (`sdk/fetch-and-verify.sh --fetch ~/esp/esp-idf`, `install.sh esp32c3,esp32s3`), so a test cannot
+   lean on tools that happen to be installed on a maintainer's machine; CI does the same.
 2. **Tier 3** if the release changes an oracle, a fixture or a grade.
 3. **Privacy and vendor bytes.** `tools/privacy_check.py .` reports 0 findings over every
    tracked and untracked-not-ignored file, and the same over the history being published:

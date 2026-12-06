@@ -8,6 +8,8 @@ _btdm_sleep_check_duration(int32_t *), and retail's a1 is leftover `lui` junk). 
 comes from btdm_live_args.osi_slots() (rulings #1167, #1174): lowered to the declared count,
 never raised, variadic slots untouched.
 """
+import _needs  # noqa: E402  (public tree: tier skips, tools/_needs.py)
+_needs.guard_module(__name__)
 import json
 import shutil
 import subprocess
@@ -87,6 +89,9 @@ class OsiArity(unittest.TestCase):
     def test_no_variadic_slot_is_lowered(self):
         for slot in self.r["variadic"]:
             self.assertGreaterEqual(self.r["arity"][slot], 2, slot)
+
+
+_needs.apply(globals())
 
 
 if __name__ == "__main__":

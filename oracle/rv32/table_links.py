@@ -56,7 +56,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(HERE.parent), str(HERE)]
+sys.path[:0] = [str(HERE.parents[1] / "tools"), str(HERE)]  # analysis/ in the development layout
 import retail_arity as ra  # noqa: E402
 
 IDF = Path.home() / "esp/esp-idf"

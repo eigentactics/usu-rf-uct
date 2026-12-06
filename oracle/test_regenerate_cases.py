@@ -48,6 +48,23 @@ class PublicDryRunTest(unittest.TestCase):
         seeds = [c[c.index("--seed") + 1] for c in cmds[1:]]
         self.assertEqual(seeds, ["1", "3"])
 
+    def test_generator_command_lines_match_their_usage(self):
+        mod = load()
+        rows = [{"file": "ble_mesh_cases/x.json", "function": "rpr_link_open", "generator": "ble_mesh_search.py", "seed": 1}]
+        (cmd,) = list(mod.rv32_commands(rows))
+        entry = mod.ledger_entry("rpr_link_open")
+        self.assertEqual(cmd[3:], ["rpr_link_open", entry["member"], str(mod.REPO / entry["source"]), "--seed", "1", "--write"])
+        rows = [{"file": "mesh_cases/x.json", "function": "mesh_nwk_task_deinit", "generator": "mesh_cases.py", "seed": 7}]
+        for cmd in mod.rv32_commands(rows):
+            if cmd[0] != "#":
+                self.assertIn("--seed", cmd)
+
+    def test_tables_come_first_in_dependency_order(self):
+        names = [Path(c[2]).name for _, c in load().table_commands(Path("x.elf"))]
+        self.assertLess(names.index("calleeargs_live.py"), names.index("table_links.py"))
+        self.assertLess(names.index("generate_rom_tables.py"), names.index("generate_rom_functions.py"))
+        self.assertLess(names.index("generate_rom_functions.py"), names.index("classify_rom_exec.py"))
+
     def test_searched_case_without_seed_is_rejected(self):
         mod = load()
         rows = [{"file": "x_cases/a.json", "function": "a", "generator": "case_search.py", "seed": None}]

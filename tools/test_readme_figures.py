@@ -25,6 +25,15 @@ def recount():
     return rows
 
 
+def section(heading):
+    """README text from HEADING to the next heading of the same or a higher level (other targets have their own)."""
+    text = (REPO / "README.md").read_text()
+    start = text.index(heading)
+    level = len(heading) - len(heading.lstrip("#"))
+    nxt = re.search(r"(?m)^#{1,%d} " % level, text[start + len(heading):])
+    return text[start: start + len(heading) + nxt.start()] if nxt else text[start:]
+
+
 def num(text):
     return int(text.strip("* ").replace(",", ""))
 
@@ -32,7 +41,7 @@ def num(text):
 class ReadmeFigures(unittest.TestCase):
     def test_coverage_table_matches_the_ledger(self):
         rows = recount()
-        text = (REPO / "README.md").read_text()
+        text = section("### Coverage and evidence (ESP32-C3")
         table = re.findall(r"(?m)^\| (lib\w+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) / ([\d,]+) \|$", text)
         self.assertEqual({t[0] for t in table}, set(rows))
         for name, *cells in table:
@@ -76,16 +85,15 @@ class S3Figures(unittest.TestCase):
 
     def test_s3_table_matches_the_ledger(self):
         rows = self.recount()
-        text = (REPO / "README.md").read_text()
-        section = text[text.index("### Evidence (ESP32-S3"):]
-        table = re.findall(r"(?m)^\| (lib\w+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", section)
+        section_text = section("### Evidence (ESP32-S3")
+        table = re.findall(r"(?m)^\| (lib\w+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", section_text)
         self.assertEqual({t[0] for t in table}, set(rows))
         for name, *cells in table:
             r = rows[name]
             self.assertEqual([int(c) for c in cells], [r["entries"], *(r[s] for s in self.STRENGTHS), r["whole"]], name)
         self.assertEqual(sum(sum(r[s] for s in self.STRENGTHS) for r in rows.values()),
                          sum(r["entries"] for r in rows.values()), "a strength the table does not show")
-        total = re.search(r"(?m)^\| \*\*Total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|", section)
+        total = re.search(r"(?m)^\| \*\*Total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|", section_text)
         self.assertEqual([int(x) for x in total.groups()], [sum(r["entries"] for r in rows.values()),
                                                             sum(r["strong"] for r in rows.values())])
 

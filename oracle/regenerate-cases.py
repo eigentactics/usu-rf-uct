@@ -8,7 +8,7 @@ by running the retail bodies under emulation, plus what retail did with them. Th
 derived from Espressif's archives, so this repository ships only case-manifest.json (which
 function, which generator, which seed) and this script.
 
-usage: oracle/regenerate-cases.py [--target rv32|xtensa] [--only SUBSTRING] [--dry-run] [-j N]
+usage: oracle/regenerate-cases.py [--target rv32|xtensa] [--only SUBSTRING] [--dry-run] [--no-tables] [--osi-elf ELF]
 
 Every search needs the pinned archives (run sdk/fetch-and-verify.sh first) and Unicorn
 for the RV32 side; expect hours, not minutes, for the full set. Searches are seeded, but
@@ -21,6 +21,7 @@ from a clean checkout, so treat a regenerated pool as unverified until it has be
 """
 import argparse
 import collections
+import functools
 import json
 import shlex
 import subprocess
@@ -33,13 +34,38 @@ RV = HERE / "rv32"
 XT = HERE / "xtensa"
 
 
-def ledger_source(name):
-    ledger = json.loads((REPO / "ledger" / "esp32c3.json").read_text())
+@functools.lru_cache(maxsize=1)
+def c3_ledger():
+    return json.loads((REPO / "ledger" / "esp32c3.json").read_text())
+
+
+def ledger_entry(name):
+    ledger = c3_ledger()
     for key in (name, f"btdm::{name}", f"btdm_flash::{name}", f"ble_mesh::{name}"):
         entry = ledger["entries"].get(key)
         if entry and entry.get("source"):
-            return str(REPO / entry["source"])
+            return entry
     return None
+
+
+def ledger_source(name):
+    entry = ledger_entry(name)
+    return str(REPO / entry["source"]) if entry else None
+
+
+def table_commands(osi_elf):
+    """The generated tables the searches and oracle tests read, in dependency order (oracle/README.md).
+    calleeargs_live.py reads a built C3 diagnostic image (tools/check-wifi-workloads.sh, tier 2)."""
+    py = [sys.executable, "-B"]
+    yield REPO, [*py, str(RV / "calleeargs_live.py"), "--osi-elf", str(osi_elf)]
+    yield REPO, [*py, str(RV / "btdm_live_args.py"), "--calleeargs"]
+    yield REPO, [*py, str(RV / "table_links.py")]
+    yield REPO, [*py, str(REPO / "tools/rom-survey/generate_rom_tables.py")]
+    yield REPO, [*py, str(REPO / "tools/rom-survey/generate_rom_functions.py")]
+    yield REPO, [*py, str(REPO / "tools/rom-survey/classify_rom_exec.py")]
+    yield REPO, [*py, str(REPO / "targets/esp32s3/phy-map/phy_map.py"), "--out",
+                 str(REPO / "targets/esp32s3/phy-map/phy_map.json"), "--repo", str(REPO)]
+    yield XT, [*py, "oracle/catalog.py", "--rebuild"]
 
 
 def rv32_commands(entries):
@@ -69,8 +95,18 @@ def rv32_commands(entries):
             for n in names:
                 src = ledger_source(n)
                 if src:
-                    yield [*py, str(RV / gen), n, "--source", src, "--write"]
-        elif gen in ("ble_mesh_search.py", "btdm_flash_search.py"):
+                    yield [*py, str(RV / gen), n, "--source", src, "--seed", str(seed), "--write"]
+                else:
+                    yield ["#", f"{n}: no ledger source; {gen} needs one"]
+        elif gen == "ble_mesh_search.py":
+            # one body per run: FN MEMBER CANDIDATE (its --partial batch mode skips fully covered bodies)
+            for n in names:
+                entry = ledger_entry(n)
+                if entry:
+                    yield [*py, str(RV / gen), n, entry["member"], str(REPO / entry["source"]), "--seed", str(seed), "--write"]
+                else:
+                    yield ["#", f"{n}: no ledger entry; {gen} needs its member and source"]
+        elif gen == "btdm_flash_search.py":
             yield [*py, str(RV / gen), *names, "--seed", str(seed), "--write"]
         else:
             yield ["#", f"{len(names)} case file(s) from {gen!r} in {directory} are not regenerable"]
@@ -93,9 +129,16 @@ def main():
     ap.add_argument("--target", choices=("rv32", "xtensa"))
     ap.add_argument("--only", default="")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-tables", action="store_true", help="skip regenerating the generated tables first")
+    ap.add_argument("--osi-elf", type=Path, default=REPO / "local/cumulative-check/removed/c3_diagnostic.elf",
+                    help="the built C3 diagnostic image calleeargs_live.py reads (tools/check-wifi-workloads.sh)")
     a = ap.parse_args()
     manifest = json.loads((HERE / "case-manifest.json").read_text())
     plan = []
+    if not a.no_tables and not a.only:
+        if not a.dry_run and not a.osi_elf.is_file():
+            raise SystemExit(f"{a.osi_elf}: build it first (tools/check-wifi-workloads.sh), or pass --osi-elf or --no-tables")
+        plan += list(table_commands(a.osi_elf))
     if a.target in (None, "rv32"):
         rows = [e for e in manifest["rv32"] if a.only in e["function"]]
         plan += [(RV, c) for c in rv32_commands(rows)]

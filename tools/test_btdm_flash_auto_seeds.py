@@ -7,6 +7,8 @@ where the fixture leaves the shared fill or NULL. Automatic discovery must reach
 choice from the generic runs alone, or its seeds are not the same domain. Runs the search under
 uv (unicorn) and needs the ESP-IDF toolchain to build the four bodies.
 """
+import _needs  # noqa: E402  (public tree: tier skips, tools/_needs.py)
+_needs.guard_module(__name__)
 import json
 import os
 import shutil
@@ -38,6 +40,9 @@ class Pass2Choices(unittest.TestCase):
             self.assertEqual(rows[fn]["auto_getters"], getters, fn)
             # a per-activity table is one slot, however many of its entries the run read
             self.assertEqual(len(rows[fn]["auto_slots"]), len(set(s.split("+")[0] for s in rows[fn]["auto_slots"])), fn)
+
+
+_needs.apply(globals())
 
 
 if __name__ == "__main__":
