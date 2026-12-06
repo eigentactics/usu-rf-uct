@@ -92,7 +92,8 @@ def verify(pinned, symbol=FIRST_CHANNEL, survivor_file=None):
         with candidate_path.open("rb") as stream:
             candidate, candidate_relocations = code_for(ELFFile(stream), symbol)
     options = {"result_words": spec.result_words, "calls": spec.calls, "instruction_budget": spec.instruction_budget,
-               "relocated_data": bool(spec.globals), "private_frame": spec.private_frame}
+               "relocated_data": bool(spec.globals), "private_frame": spec.private_frame,
+               "resume_after_it_store": spec.resume_after_it_store}
     targets = {global_.symbol: global_.address for global_ in spec.globals}
     targets.update({call.symbol: CODE + STUB_OFFSET + index * 2 for index, call in enumerate(spec.calls)})
     retail = bind(retail, retail_relocations, CODE, targets)

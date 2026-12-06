@@ -9,6 +9,7 @@ import struct
 from .spec import (ASSERT_HELPER, ENTER_CRITICAL, EXIT_CRITICAL, FILLS, PAGE, RAM,
                    Accessor, Call, Fixture, Global, Register, sweep)
 from .timer_accessors import TIMER_ACCESSORS
+from .timer_driver_accessors import TIMER_DRIVER_ACCESSORS
 
 FIRST_CHANNEL = "sl_rail_get_first_channel"
 GET_CHANNEL = "sl_rail_get_channel"
@@ -507,6 +508,7 @@ ACCESSORS = {body.symbol: body for body in (
     Accessor(MODE_PENDING, "generic_phy.o", "radio-mode-secondary-pending.c", (), (), PENDING_MODE_CASES,
              globals = PENDING_MODE_GLOBAL),
     *TIMER_ACCESSORS,
+    *TIMER_DRIVER_ACCESSORS,
 )}
 
 

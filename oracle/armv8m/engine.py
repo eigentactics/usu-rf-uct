@@ -35,12 +35,14 @@ class Observation:
 
 
 def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), call_outputs=(),
-            entry_flags=None, saved_registers=(), *, calls=(), result_words=1, instruction_budget=64,
-            relocated_data=False, private_frame=False):
+            entry_flags=None, saved_registers=(), call_writes=(), *, calls=(), result_words=1, instruction_budget=64,
+            relocated_data=False, private_frame=False, resume_after_it_store=False):
+    stubs = {STUB_OFFSET + index * 2: call for index, call in enumerate(calls)}
+    indirect_targets = {call.symbol: (CODE + offset) | 1 for offset, call in stubs.items() if call.indirect}
+    arguments = tuple(indirect_targets[value] if isinstance(value, str) else value for value in arguments)
     stack_arguments = arguments[len(ARGUMENT_REGISTERS):]
     if len(code) >= RETURN - CODE or len(ram) != PAGE or len(stack_arguments) > 4:
         raise ValueError("leaf fixture exceeds the engine's mapped code, RAM, or argument limits")
-    stubs = {STUB_OFFSET + index * 2: call for index, call in enumerate(calls)}
     if stubs and (min(stubs) < len(code) or max(stubs) >= RETURN - CODE):
         raise ValueError("call stubs overlap the body or return address")
     results = dict(call_results)
@@ -48,15 +50,21 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         raise ValueError("fixture specifies a return value for an unknown callee")
     call_counts = defaultdict(int)
     outputs = dict(call_outputs)
-    if outputs.keys() - {call.symbol for call in calls if call.stack_output is not None}:
-        raise ValueError("fixture specifies output bytes for an unknown callee or a callee without stack output")
+    if outputs.keys() - {call.symbol for call in calls if call.stack_output or call.ram_output}:
+        raise ValueError("fixture specifies output bytes for a callee without an output buffer")
+    writes = dict(call_writes)
+    if writes.keys() - {call.symbol for call in calls}:
+        raise ValueError("fixture specifies writes for an unknown callee")
+    for effects in writes.values():
+        for address, data in effects:
+            if not RAM <= address <= RAM + PAGE - len(data):
+                raise ValueError("callee write lies outside fixture RAM")
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     uc.ctl_set_cpu_model(ARM_M33_MODEL)
     uc.mem_map(CODE, PAGE, UC_PROT_READ | UC_PROT_EXEC)
     uc.mem_map(RAM, PAGE, UC_PROT_READ | UC_PROT_WRITE)
     uc.mem_write(CODE, code)
     uc.mem_write(RAM, ram)
-    indirect_targets = {call.symbol: (CODE + offset) | 1 for offset, call in stubs.items() if call.indirect}
     for address, name in callbacks:
         if not RAM <= address <= RAM + PAGE - 4 or address % 4:
             raise ValueError("callback pointer lies outside the aligned fixture RAM")
@@ -99,9 +107,15 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         uc.reg_write(register, value)
     uc.reg_write(UC_ARM_REG_LR, RETURN | 1)
     accesses, called, visited = [], [], []
+    it_end = None
+    pause_after_it = False
+    resume_at = None
 
     def memory(core, access, address, size, value, _):
+        nonlocal pause_after_it
         write = access == UC_MEM_WRITE
+        if write and it_end is not None:
+            pause_after_it = True
         if (address & -PAGE) in mmio_pages:
             register = mmio_registers.get(address)
             if register is None or size != register.width or not (register.writable if write else register.readable):
@@ -123,6 +137,28 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         accesses.append((write, address, size, value & ((1 << (size * 8)) - 1)))
 
     def instruction(core, address, size, _user):
+        nonlocal it_end, pause_after_it, resume_at
+        offset = address - CODE
+        if resume_after_it_store:
+            if it_end is not None and offset >= it_end:
+                it_end = None
+                if pause_after_it:
+                    # Unicorn can carry a stale IT condition past a taken store hook.
+                    # Resume at the first unconditional instruction with the same CPU state.
+                    pause_after_it = False
+                    resume_at = address
+                    core.emu_stop()
+                    return
+            if 0 <= offset + 1 < len(code):
+                halfword = int.from_bytes(code[offset:offset + 2], "little")
+                mask = halfword & 15
+                if halfword >> 8 == 0xbf and mask:
+                    it_end = offset + 2
+                    slots = 5 - (mask & -mask).bit_length()
+                    for _ in range(slots):
+                        following = int.from_bytes(code[it_end:it_end + 2], "little")
+                        it_end += 4 if following >= 0xe800 else 2
+
         # Update the device state only after the preceding CPU read has completed.
         for register_address, value in pending_mmio.items():
             if value is None:
@@ -131,7 +167,6 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                 width = mmio_registers[register_address].width
                 core.mem_write(register_address, value.to_bytes(width, "little"))
         pending_mmio.clear()
-        offset = address - CODE
         visited.append(offset)
         if offset in stubs:
             call = stubs[offset]
@@ -145,16 +180,22 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                     raise ValueError("callee arguments lie outside the private stack")
                 values.extend(int.from_bytes(core.mem_read(sp + index * 4, 4), "little")
                               for index in range(stack_words))
-            if call.stack_output is not None:
-                index, size = call.stack_output
+            output_buffer = call.stack_output or call.ram_output
+            if output_buffer is not None:
+                index, size = output_buffer
                 pointer = values[index]
-                if not sp + stack_words * 4 <= pointer <= stack - size or pointer % 4:
-                    raise ValueError("callee output lies outside its aligned private stack frame")
+                if call.stack_output is not None:
+                    if not sp + stack_words * 4 <= pointer <= stack - size or pointer % 4:
+                        raise ValueError("callee output lies outside its aligned private stack frame")
+                    values[index] = "stack output"
+                elif not RAM <= pointer <= RAM + PAGE - size:
+                    raise ValueError("callee output lies outside fixture RAM")
                 output = outputs.get(call.symbol, bytes(size))
                 if len(output) != size:
                     raise ValueError("fixture output has the wrong size")
                 core.mem_write(pointer, output)
-                values[index] = "stack output"
+            for address, data in writes.get(call.symbol, ()):
+                core.mem_write(address, data)
             called.append((len(accesses), call.symbol, tuple(value for argument, value in zip(call.arguments, values)
                                                             if argument is not None)))
             for index, reg in enumerate((*ARGUMENT_REGISTERS, UC_ARM_REG_R12)):
@@ -177,7 +218,12 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
 
     uc.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, memory)
     uc.hook_add(UC_HOOK_CODE, instruction)
-    uc.emu_start(CODE | 1, RETURN, count=instruction_budget)
+    address = CODE
+    while len(visited) < instruction_budget:
+        uc.emu_start(address | 1, RETURN, count=instruction_budget - len(visited))
+        if resume_at is None:
+            break
+        address, resume_at = resume_at, None
     if uc.reg_read(UC_ARM_REG_PC) != RETURN:
         raise ValueError("leaf did not return within its instruction budget")
     result = None

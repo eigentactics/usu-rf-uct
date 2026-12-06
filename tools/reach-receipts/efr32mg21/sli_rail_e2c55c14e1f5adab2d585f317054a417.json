@@ -1,0 +1,34 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sli_rail_e2c55c14e1f5adab2d585f317054a417",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "tmrdrv.o",
+    "section": ".text.sli_rail_e2c55c14e1f5adab2d585f317054a417",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "47ddd138e3924ba740d35871f7e0d897301eec88b4bbcb37da2e73a816647e8b",
+      "caller": "sli_rail_80a95b4aaea926537c097a70e34624c5",
+      "site": "0x396cc",
+      "workload": "styrbar-thread-http/channel-25-energy-scan",
+      "result": "pass",
+      "date": "2026-12-05",
+      "evidence": "evidence/efr32mg21/timer-driver-ab.md"
+    },
+    {
+      "method": "trace",
+      "image_sha256": "47ddd138e3924ba740d35871f7e0d897301eec88b4bbcb37da2e73a816647e8b",
+      "caller": "sli_rail_80a95b4aaea926537c097a70e34624c5",
+      "site": "0x396cc",
+      "workload": "styrbar-thread-http/channel-25-http-request",
+      "result": "pass",
+      "date": "2026-12-05",
+      "evidence": "evidence/efr32mg21/timer-driver-ab.md"
+    }
+  ],
+  "observations_total": 2
+}

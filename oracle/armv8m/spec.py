@@ -27,7 +27,7 @@ class Register(NamedTuple):
 
 class Fixture(NamedTuple):
     ram: bytes
-    registers: tuple[int, ...]
+    registers: tuple[int | str, ...]
     fill: int
     mmio: tuple[Register, ...] = ()
     call_results: tuple[tuple[str, int | tuple[int, ...]], ...] = ()
@@ -35,6 +35,7 @@ class Fixture(NamedTuple):
     call_outputs: tuple[tuple[str, bytes], ...] = ()
     entry_flags: int | None = None
     saved_registers: tuple[tuple[int, int], ...] = ()
+    call_writes: tuple[tuple[str, tuple[tuple[int, bytes], ...]], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,7 @@ class Call:
     arguments: tuple[str | None, ...]
     indirect: bool = False
     stack_output: tuple[int, int] | None = None
+    ram_output: tuple[int, int] | None = None
     preserves: tuple[int, ...] = ()
     local: bool = False
     result_words: int = 1
@@ -73,6 +75,7 @@ class Accessor:
     local: bool = False
     instruction_budget: int = 64
     private_frame: bool = False
+    resume_after_it_store: bool = False
 
     @property
     def section(self):

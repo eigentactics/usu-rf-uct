@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 import _needs
+from grade_receipts import load_bundle
 
 _needs.guard_module(__name__)
 
@@ -22,6 +23,7 @@ RECEIPTS = ROOT / "ledger/receipts/efr32mg21"
 
 class Ledger(unittest.TestCase):
     def check_pins_and_source_hashes(self, ledger, root=ROOT):
+        bundle = load_bundle()
         pins = ROOT / "sdk/efr32mg21-archives.sha256"
         archives = {Path(path).name: digest for line in pins.read_text().splitlines()
                     if line and not line.startswith("#") for digest, path in [line.split()]}
@@ -30,8 +32,10 @@ class Ledger(unittest.TestCase):
             source = root / row["source"]
             self.assertEqual(row["source_sha256"], hashlib.sha256(source.read_bytes()).hexdigest(),
                              f"{name}: source_sha256")
-            closure = f"{source.name} {row['source_sha256']}\n".encode()
-            self.assertEqual(row["source_closure_sha256"], hashlib.sha256(closure).hexdigest(),
+            # The existing data entries bind the source and pin the SDK separately.
+            closure = (bundle.closure_sha256(source) if name in ledger["entries"] else
+                       hashlib.sha256(f"{source.name} {row['source_sha256']}\n".encode()).hexdigest())
+            self.assertEqual(row["source_closure_sha256"], closure,
                              f"{name}: source_closure_sha256")
 
     def test_pins_and_source_hashes(self):
@@ -204,6 +208,20 @@ class SimplicityParity(unittest.TestCase):
                 counter_reads = [value for write, address, width, value in observed.accesses
                                  if not write and address == 0xb801c020 and width == 4]
                 self.assertEqual(counter_reads, [0xfffffff0, 0x14])
+
+    def test_timer_conditional_store_preserves_following_compare(self):
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE, RAM
+
+        # Store R0 through R2 if R1 is 1, then return 116 if R3 is at least 0x40000000.
+        body = bytes.fromhex("10b5012908bfc2f80000b3f1804f01d300f001f810bd74207047")
+        for store in (0, 1):
+            for value, expected in ((0x3fffffff, 99), (0x40000000, 116)):
+                with self.subTest(store=store, value=value):
+                    observed, _ = execute(body, bytes(PAGE), (99, store, RAM, value), 0x25,
+                                          private_frame=True, resume_after_it_store=True)
+                    self.assertEqual(observed.result, expected)
+                    self.assertEqual(observed.accesses, ((True, RAM, 4, 99),) if store else ())
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))
