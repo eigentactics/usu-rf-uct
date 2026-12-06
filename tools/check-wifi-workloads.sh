@@ -162,6 +162,13 @@ common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$
 registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
 mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")
+audit_symbols=("${symbols[@]}")
+if [[ -n $rust_helpers ]]; then
+    IFS=';' read -r -a requested_rust_symbols <<< "$rust_helpers"
+    for symbol in "${requested_rust_symbols[@]}"; do
+        [[ " ${audit_symbols[*]} " == *" $symbol "* ]] || audit_symbols+=("$symbol")
+    done
+fi
 for role in retail removed; do
     build_dir="$out/$role"
     variant=(-D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_HELPERS= -D C3_RUST_HELPERS= -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE=
@@ -255,14 +262,15 @@ for caller in \
     _do_wifi_start _do_wifi_stop addba_timeout chip_disable chip_enable chm_change_channel \
     chm_end_op_timeout create_new_bss_for_sa_query_failed_sta esp_sta_reset_rmac_process \
     esp_wifi_scan_get_ap_num esp_wifi_send_deauth_local ftm_initiator_negotiate_session \
-    ftm_request_timeout ht_recv_action_ba_addba_request ieee80211_add_htinfo_body ieee80211_alloc_deauth \
+    ftm_request_timeout ftm_send_initial_resp ftm_resp_allocate_para ftm_initiator_process_resp \
+    ftm_initiator_start_session ht_recv_action_ba_addba_request ieee80211_add_htinfo_body ieee80211_alloc_deauth \
     ieee80211_ampdu_request ieee80211_ampdu_timeout ieee80211_ht_attach ieee80211_ht_updatehtcap \
-    ieee80211_ht_updateparams ieee80211_protocol_attach ieee80211_recv_sa_query_req \
+    ieee80211_ht_updateparams ieee80211_parse_rsn ieee80211_protocol_attach ieee80211_recv_sa_query_req \
     ieee80211_recv_sa_query_resp ieee80211_set_phy_bw ieee80211_sta_disconnect ieee80211_sta_scan \
     ieee80211_update_channel public_recv_action_ht2040_coex roc_op_end roc_op_start roc_sess_handler \
     scan_add_owe_channel send_wake_null_timeout sta_assoc_comeback sta_sa_query_timeout \
     sta_set_rmac_restart sta_try_sa_query wifi_ap_remove_sta_node_process \
-    wifi_ap_sta_sae_auth_done_process wifi_connect_process wifi_deinit wifi_get_channel_process \
+    wifi_ap_sta_sae_auth_done_process wifi_connect_process wifi_deinit wifi_get_ap_info_process wifi_get_channel_process \
     wifi_hmac_init wifi_hw_start wifi_hw_stop wifi_init_process wifi_nvs_validate_ap_chan \
     wifi_scan_restore_random_mac wifi_scan_start_process wifi_send_mgmt_frame wifi_set_channel_process \
     wifi_set_config_process wifi_set_mode_process wifi_set_rxcb_process wifi_softap_get_config \
@@ -278,7 +286,7 @@ done
 scan_helpers=(--helper scan_add_ssid=scan_add_ssid.isra.0 --helper scan_add_ssid_do=scan_add_ssid_do.constprop.0
               --helper scan_send_probe --helper scan_add_owe_channel --helper scan_owe_trans_bssid_valid
               --helper scan_parse_owe_opclass_chan=scan_parse_owe_opclass_chan.constprop.0.isra.0)
-python3 -B tools/leaf-campaign/audit.py "$out/removed" "${symbols[@]}" "${source_callers[@]}" "${scan_helpers[@]}" \
+python3 -B tools/leaf-campaign/audit.py "$out/removed" "${audit_symbols[@]}" "${source_callers[@]}" "${scan_helpers[@]}" \
     > "$out/link-audit.json"
 audit_capture() {
     traces=("$1/retail-serial.log" "$1/source-serial.log")
@@ -306,7 +314,7 @@ audit_capture() {
     else
         echo "OWE helper reach requirements skipped in $1: no OWE-transition pair in this round" >&2
     fi
-    python3 -B tools/leaf-campaign/audit.py "$out/removed" "${symbols[@]}" \
+    python3 -B tools/leaf-campaign/audit.py "$out/removed" "${audit_symbols[@]}" \
         --serial "${traces[1]}" "${source_callers[@]}" "${scan_helpers[@]}" "${reached[@]}" \
         --retain-observations evidence/gemini-trial-01-wave31-board/link-audit.json \
         $([[ $softap_client == ON ]] && echo --source-caller recv_assoc) \
