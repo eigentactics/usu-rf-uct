@@ -143,6 +143,27 @@ def exponent_cases():
     boundaries = (limit + delta for limit in limits for delta in (-1, 0, 1))
     yield from sweep(exponent_case, (0, 1, *boundaries, 0xffffffffffffffff))
 
+    # Deterministic mutation witnesses for operand substitutions in the
+    # split 64-bit shift and for bypassing the loop's high-word update.
+    # The saved-register values make the r7/r8/r11 substitutions independent
+    # of the engine's default register fill.
+    witnesses = (
+        (0x12FA1C2BA4C61B82, 0xFF, 9, ()),
+        (0x22E2058E41CB202A, 0xFF, 7, ()),
+        (0x091B3B603E445BA5, 0xFF, 5, ((8, 0x01F6BF37),)),
+        (0xBB923A7630081E5A, 0x00, 8, ((7, 0xF3B1AB0E),)),
+        (0x307595C9586B9ADD, 0x00, 13, ((11, 0x3BAFF10E),)),
+        (0x7677E9E81713C68F, 0xFF, 1, ()),
+    )
+    for ticks, fill, flags, saved_registers in witnesses:
+        yield Fixture(
+            bytes([fill]) * PAGE,
+            (ticks & 0xFFFF_FFFF, ticks >> 32),
+            fill,
+            entry_flags=flags << 28,
+            saved_registers=saved_registers,
+        )
+
 
 def cycles_case(interval, state, fill):
     reads = (0x8000, state) if state is not None else (0,)
