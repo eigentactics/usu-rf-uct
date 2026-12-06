@@ -36,6 +36,22 @@ def replacement_owner(owner, name, rust, extra_source_callers=()):
             (name in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)")))
 
 
+def direct_transfer(line):
+    """Return (pc, instruction bytes, opcode, target, callee) for an annotated transfer."""
+    patterns = (
+        # A direct call beyond jal's range remains auipc+jalr after relaxation.
+        r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jalr)\s+-?\d+\(ra\)\s+# ([0-9a-f]+) <([^+>]+)>$",
+        # Rust and C wrappers commonly relax a long tail call to auipc+jr through t1.
+        r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jr)\s+-?\d+\([^)]*\)\s+# ([0-9a-f]+) <([^+>]+)>$",
+        r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jal|j)\s+([0-9a-f]+) <([^+>]+)>$",
+    )
+    for pattern in patterns:
+        if match := re.match(pattern, line):
+            return (int(match[1], 16), len(match[2]) // 2, match[3],
+                    int(match[4], 16), match[5])
+    return None
+
+
 def audit(build, names, log=None, extra_source_callers=(), helpers=None,
           observation_callers=()):
     """helpers maps a traced C helper (no registry member of its own) to the retail local
@@ -79,22 +95,18 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
     for line in dump.splitlines():
         if match := re.fullmatch(r"[0-9a-f]+ <(.+)>:", line):
             caller = match[1]
-        # A direct call beyond jal's +-1 MiB stays auipc+jalr after relaxation; objdump
-        # annotates the jalr with its target. Treat that like jal (large coverage images
-        # push retail callers out of jal range).
-        long_call = re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jalr)\s+-?\d+\(ra\)\s+# ([0-9a-f]+) <([^+>]+)>$", line)
         if (taken := re.search(r"\s(?:addi|lui|auipc|li|mv)\s.*# ([0-9a-f]+) <([^+>]+)>$", line)) and \
                 taken[2] in callers and int(taken[1], 16) == addresses.get(taken[2]):
             address_taken.add(taken[2])
-        if not long_call and (match := re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+jalr\b", line)):
+        transfer = direct_transfer(line)
+        if not transfer and (match := re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+jalr\b", line)):
             pc = int(match[1], 16)
             indirect_return_sites[pc + len(match[2]) // 2] = (caller, pc)
-        if match := long_call or re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jal|j)\s+([0-9a-f]+) <([^+>]+)>$", line):
-            callee = match[5]
-            pc = int(match[1], 16)
-            if match[3] in ("jal", "jalr"):
-                return_sites[pc + len(match[2]) // 2] = (caller, callee, pc)
-            if callee in callers and int(match[4], 16) == addresses[callee]:
+        if transfer:
+            pc, size, opcode, target, callee = transfer
+            if opcode in ("jal", "jalr"):
+                return_sites[pc + size] = (caller, callee, pc)
+            if callee in callers and target == addresses[callee]:
                 try:
                     owner = linked_owner(source_map, ".text." + caller, addresses[caller])
                 except ValueError:
@@ -103,7 +115,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
                 replacement = replacement_owner(owner, caller, rust, extra_source_callers)
                 observation = caller in observation_callers and owner.endswith("/libmain.a(probe.c.obj)")
                 if retail or replacement or observation:
-                    callers[callee][pc] = (caller, pc + len(match[2]) // 2 if match[3] in ("jal", "jalr") else None)
+                    callers[callee][pc] = (caller, pc + size if opcode in ("jal", "jalr") else None)
     application_sha256 = digest(build / "c3_diagnostic.bin")
     observed = {}
     observed_all = {}
