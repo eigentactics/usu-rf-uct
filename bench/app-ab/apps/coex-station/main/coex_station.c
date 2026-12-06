@@ -364,6 +364,10 @@ void app_main(void)
     s_t_start0 = esp_timer_get_time();
 #endif
     ESP_ERROR_CHECK(esp_wifi_start());
+#if CONFIG_APP_WIFI_PS_NONE
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
+    printf("APP ps=none\n");
+#endif
 #if CONFIG_APP_PHY_HOOKS
     s_t_start1 = esp_timer_get_time();
     phy_cal_report();

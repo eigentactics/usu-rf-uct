@@ -1,0 +1,362 @@
+{
+ "cases": [
+  {
+   "args": [
+    0,
+    0,
+    [
+     "ptr",
+     1536
+    ]
+   ],
+   "seed": 1,
+   "returns": {
+    "txiq_set_reg": [
+     0
+    ],
+    "phyfun_slot_0xec": [
+     2
+    ],
+    "txiq_get_mis_pwr": [
+     0
+    ]
+   },
+   "calls": {
+    "txiq_get_mis_pwr": [
+     [
+      "OUT",
+      3,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "OUT",
+      4,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       65,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    [
+     "ptr",
+     1536
+    ]
+   ],
+   "seed": 2,
+   "returns": {
+    "txiq_set_reg": [
+     0
+    ],
+    "phyfun_slot_0xec": [
+     2
+    ],
+    "txiq_get_mis_pwr": [
+     0
+    ]
+   },
+   "calls": {
+    "txiq_get_mis_pwr": [
+     [
+      "OUT",
+      3,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       257,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "OUT",
+      4,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       255,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    [
+     "ptr",
+     1536
+    ]
+   ],
+   "seed": 3,
+   "returns": {
+    "txiq_set_reg": [
+     0
+    ],
+    "phyfun_slot_0xec": [
+     2
+    ],
+    "txiq_get_mis_pwr": [
+     0
+    ]
+   },
+   "calls": {
+    "txiq_get_mis_pwr": [
+     [
+      "OUT",
+      3,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       64,
+       0,
+       64,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "OUT",
+      4,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       65,
+       0,
+       65,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    [
+     "ptr",
+     1536
+    ]
+   ],
+   "seed": 4,
+   "returns": {
+    "txiq_set_reg": [
+     0
+    ],
+    "phyfun_slot_0xec": [
+     2
+    ],
+    "txiq_get_mis_pwr": [
+     0
+    ]
+   },
+   "calls": {
+    "txiq_get_mis_pwr": [
+     [
+      "OUT",
+      3,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       257,
+       0,
+       257,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "OUT",
+      4,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       255,
+       0,
+       255,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "args": [
+    0,
+    0,
+    [
+     "ptr",
+     1536
+    ]
+   ],
+   "seed": 5,
+   "returns": {
+    "txiq_set_reg": [
+     0
+    ],
+    "phyfun_slot_0xec": [
+     0,
+     2
+    ],
+    "txiq_get_mis_pwr": [
+     0
+    ]
+   },
+   "calls": {
+    "txiq_get_mis_pwr": [
+     [
+      "OUT",
+      3,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "OUT",
+      4,
+      2,
+      0,
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "notes": {
+  "0": "0xf7 addi.n a10,a10,2 -> 3: passes 3..6 continue (slot_0xec returns 2); only the first txiq_get_mis_pwr call of pass 3 (call 6) writes [sp+2]=64,[sp+0]=65, so out[0]=1 once and a6=1; in pass 6 retail (1+2)>>2=0, mutant (1+3)>>2=1: the final txiq_set_reg argument and out[0] differ",
+  "1": "0x102 addi.n a10,a10,2 -> 3: as case 0, but the second mis_pwr call of pass 3 (call 7) writes [sp+2]=257,[sp+0]=255, so q1=1 once and a3=1; in pass 6 retail (1+2)>>2=0, mutant 1: the second final txiq_set_reg argument and out[1] differ",
+  "2": "0xf7 addi.n a10,a10,2 -> 1: as case 0 with q0=1 in passes 3 and 4 (calls 6 and 8), so a6=2; retail (2+2)>>2=1, mutant (2+1)>>2=0",
+  "3": "0x102 addi.n a10,a10,2 -> 1: as case 1 with q1=1 in passes 3 and 4 (calls 7 and 9), so a3=2; retail 1, mutant 0",
+  "4": "0xed bgei a10,2 -> bgei a10,3: in pass 3 slot_0xec returns 0 on its first call and 2 on its second, so retail goes on to pass 4 and the mutant leaves the loop: the call list differs"
+ }
+}

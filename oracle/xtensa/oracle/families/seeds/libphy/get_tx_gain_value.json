@@ -1,0 +1,6 @@
+{"cases": [
+ {"args": [0, 0, 256, ["ptr", 1792], ["ptr", 2048], ["ptr", 3072]], "seed": 1, "stack": [["ptr", 2560], ["ptr", 2816], ["ptr", 3072], 0, 127], "memory": {"3072": {"hex": "1000"}}}
+],
+ "notes": {
+  "0": "0x60 s16i a8,a7,0 -> s16i a9,a7,0: the difference out-pointer (a7) is the threshold table T (stack word 2) itself; count 0 skips the loop, so index 0 is used; T[0]=0x10, value 0x100. Retail stores 0xF0 at T[0], re-reads it and finally stores 0x100-0xF0=0x10; the mutant stores the low half of the address of T (0x0c00), re-reads that and finally stores 0x100-0x0c00=0xf500: the final arena halfword at T differs"
+ }}

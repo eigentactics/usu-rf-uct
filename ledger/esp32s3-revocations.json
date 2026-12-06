@@ -1,0 +1,35 @@
+{
+ "target": "ESP32-S3 ESP-IDF v6.1.1",
+ "regrades": [
+  {
+   "id": "s3-lane/result-policy-01/pwr_limit_force",
+   "regrade_of": "ledger:pwr_limit_force",
+   "function": "pwr_limit_force",
+   "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
+   "outcome": "behavior_failure",
+   "diagnostic": "result (a2) compared under the review-03 result policy: case 0 clean pass, retail 0x3fc9c713, candidate 0x3fc9c705",
+   "date": "2026-12-06",
+   "reason": "the review-03 result policy compares a2 (docs/esp32s3-result-policy-01.md)"
+  },
+  {
+   "id": "s3-lane/result-policy-01/ram_tx_pwctrl_background",
+   "regrade_of": "ledger:ram_tx_pwctrl_background",
+   "function": "ram_tx_pwctrl_background",
+   "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
+   "outcome": "behavior_failure",
+   "diagnostic": "result (a2) compared under the review-03 result policy: case 0 clean pass, retail 255, candidate 0",
+   "date": "2026-12-06",
+   "reason": "the review-03 result policy compares a2 (docs/esp32s3-result-policy-01.md)"
+  },
+  {
+   "id": "s3-lane/result-policy-01/wait_rfpll_cal_end",
+   "regrade_of": "ledger:wait_rfpll_cal_end",
+   "function": "wait_rfpll_cal_end",
+   "source_sha256": "693bd1d8fa75bd3a29960f66d67d2663f59a7bb6b66c7a27c7ecd8daeab84ea0",
+   "outcome": "behavior_failure",
+   "diagnostic": "result (a2) compared under the review-03 result policy: case 0 clean pass, retail 0, candidate 0x4686cbf6",
+   "date": "2026-12-06",
+   "reason": "the review-03 result policy compares a2 (docs/esp32s3-result-policy-01.md)"
+  }
+ ]
+}
