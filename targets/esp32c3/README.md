@@ -20,6 +20,21 @@ tools/check-wifi-workloads.sh         # builds local/cumulative-check/{retail,re
 tools/check-ble-workload.sh           # the BLE controller variants
 ```
 
+The diagnostic also has a fenced libnet80211 implementation switch:
+
+```sh
+idf.py -C targets/esp32c3/baseline -B local/c3-net80211-retail -D C3_NET80211=retail build
+idf.py -C targets/esp32c3/baseline -B local/c3-net80211-c      -D C3_NET80211=c build
+idf.py -C targets/esp32c3/baseline -B local/c3-net80211-rust   -D C3_NET80211=rust build
+```
+
+`retail` uses the pinned ESP-IDF archive. `c` assembles all 1,222 reconstructed ledger bodies.
+`rust` builds `libnet80211_rust.a` from the separately graded Rust object for every available port
+and an explicit generated C bridge for the rest. Configuration prints and records the Rust/bridge
+counts. Every Rust object must reproduce its receipt hash before the archive is created, and
+`audit_c3_net80211.py` rejects wrong final-image owners, missing required weak fallbacks, any
+surviving retail section, or Rust panic machinery. Tier 2 builds and audits this Rust selection.
+
 `check-wifi-workloads.sh` with no arguments builds the retail image and the "removed" image
 (whose edited archives no longer contain the reconstructed bodies, so the C must supply
 them), then runs the ownership, placement, data and shadow audits. With two arguments
