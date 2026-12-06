@@ -311,6 +311,15 @@ class SimplicityParity(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "UNPREDICTABLE Thumb"):
                     execute(pack("<HHH", *invalid, 0x4770), bytes(PAGE), (), 0x25)
 
+    def test_thumb_gate_rejects_cbz_inside_an_it_block(self):
+        from struct import pack
+        from oracle.armv8m.engine import thumb_it_end
+
+        # ITEE LE followed by MOVLE, SUBGT and a mutated CBZGT. CBZ and
+        # CBNZ are not permitted in any slot of an IT block.
+        with self.assertRaisesRegex(ValueError, "CBZ or CBNZ inside an IT block"):
+            thumb_it_end(pack("<HHHH", 0xbfd2, 0x2100, 0x1aa3, 0xb39b), 0, 3)
+
 
     def test_coherent_descriptor_relocation_closure(self):
         report = json.loads(self.command("channel-config"))

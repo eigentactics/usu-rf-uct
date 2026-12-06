@@ -140,10 +140,17 @@ def clear_case(latched, fill):
     return Fixture(bytes(ram), (), fill)
 
 
-def incoming_case(position, end, filter_mask, fill):
+def incoming_case(position, end, filter_mask, fill, *, fifo_size=256):
     ram = queue_state(fill, 0, 0, 0)
+    struct.pack_into("<H", ram, HANDLE - RAM + 18, fifo_size)
     registers = (Register(BUFC + 72, position), Register(BUFC + 64, end), Register(RAC + 120, filter_mask))
     return Fixture(bytes(ram), (INFO,), fill, registers)
+
+
+def incoming_cases():
+    yield from sweep(incoming_case, (0, 128, 0x1ff), (0, 220, 0x1ff, 0x200), (0, 0xabcd1234))
+    for fill in FILLS:
+        yield incoming_case(500, 530, 0xa0, fill, fifo_size=512)
 
 
 def packet_info_cases():
@@ -259,7 +266,7 @@ FIFO_ACCESSORS = (
              partial(sweep, clear_case, (0, QUEUE, QUEUE+1)), globals=(ACTIVE, LATCH),
              calls=(Call(RELEASE, ("handle", "packet")),), result_words=0),
     Accessor("sli_rail_1f9411ee6496fcdb8c7503df81a89421", "rfhal_bufc.o", "read-incoming-rx-packet-info.c", ("info",),
-             (0x1e, 0x3c), partial(sweep, incoming_case, (0, 128, 0x1ff), (0, 220, 0x1ff, 0x200), (0, 0xabcd1234)),
+             (0x1e, 0x3c), incoming_cases,
              globals=(ACTIVE,), private_frame=True, instruction_budget=100),
     Accessor(RELEASE, "rfhal_bufc.o", "release-rx-packet.c", ("handle", "packet"),
              (0x8, 0x2c, 0x32, 0x4c, 0x62, 0x76, 0x7c, 0x86, 0xc4, 0xec, 0xf8, 0x100), release_cases,
