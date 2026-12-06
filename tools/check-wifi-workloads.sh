@@ -325,11 +325,13 @@ audit_capture() {
         > "$1/link-audit.json"
 }
 
+# C3_AP_TX_POWER_DBM (opt-in, direct board runs only) fixes the test AP card's radio TX power.
 if [[ $# == 2 ]]; then
     capture=$(mktemp -d "$out/capture-XXXXXXXX")/board
     python3 -B tools/capture-passive-pair.py --port "$1" --interface "$2" \
         --task "Cumulative Wi-Fi regression" --channel "$channel" --security "$security" --ssid "$ap_ssid" \
         --probe-ssid "$probe_ssid" $([[ $softap_client == ON ]] && echo --softap-client) \
+        ${C3_AP_TX_POWER_DBM:+--ap-tx-power "$C3_AP_TX_POWER_DBM"} \
         --retail "$out/retail/c3_diagnostic.bin" --source "$out/removed/c3_diagnostic.bin" \
         --restore build/esp32c3_prime.bin --output "$capture"
     audit_capture "$capture"

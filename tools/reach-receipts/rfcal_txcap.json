@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "rfcal_txcap",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_tx_cal.o",
+  "section": ".text.rfcal_txcap",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "5a17657f7794aa70a7c1ab40704e8c38665119001626d40069a7c69965498547",
+   "caller": "tx_cap_init_impl",
+   "site": null,
+   "workload": "c3-reach-01/open-20261206T185723",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-01/open-20261206T185723/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "e6f286880f31d6220878561cb7fc6412e9d4fd0c411ea0d39c436405865d91bf",
+   "caller": "tx_cap_init_impl",
+   "site": null,
+   "workload": "c3-reach-01/wpa2-softap-20261206T190351",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-01/wpa2-softap-20261206T190351/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}
