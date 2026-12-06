@@ -1,0 +1,40 @@
+{
+ "cases": [
+  {
+   "args": [
+    0
+   ],
+   "seed": 2,
+   "returns": {
+    "phyfun_slot_0x104": [
+     0,
+     400
+    ],
+    "chip_v7_set_chan": [
+     0
+    ],
+    "phy_set_freq": [
+     0
+    ],
+    "phyfun_slot_0x40": [
+     0
+    ],
+    "start_tx_tone_step": [
+     0
+    ],
+    "phyfun_slot_0xf0": [
+     0
+    ],
+    "phyfun_slot_0xf4": [
+     0
+    ],
+    "phy_printf": [
+     0
+    ]
+   }
+  }
+ ],
+ "notes": {
+  "0": "0xdd movi.n a8,24 -> 25: slot_0x104 returns 400, a7=25: retail makes a second iteration, the mutant leaves the loop; every other callee returns 0 (inside each result domain)"
+ }
+}

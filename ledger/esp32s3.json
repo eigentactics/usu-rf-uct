@@ -11204,14 +11204,14 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "whole",
+   "coverage": "candidate",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
     "unicorn"
    ],
    "evidence": "local/s3-lane/promo2/pwr_limit_force.json",
-   "evidence_strength": "strong",
+   "evidence_strength": "revoked",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
@@ -11605,7 +11605,7 @@
      "replacement": "rodata+0x23:81"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 367/432 caught; 65 survivor(s) classified (65 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 367/432 caught; 65 survivor(s) classified (65 equivalent), review approved. REVOKED: the cited bytes were rejected on regrade (s3-lane/result-policy-01/pwr_limit_force: behavior_failure); this entry is listed, and counted nowhere. Whole withdrawn: the reach receipt bound the revoked source bytes.",
    "offset": 20,
    "provisional_questions": [],
    "section": ".text.pwr_limit_force",
@@ -11613,9 +11613,16 @@
    "source_closure_sha256": "86f959030b299709b2e84d3c5092aac3684a3dccef16a59951ae5594ee357c4a",
    "source_kind": "claude-writer",
    "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
-   "strength_blockers": [],
+   "strength_blockers": [
+    "regrade-rejected"
+   ],
    "survivor_approval": "approved",
-   "reach_receipt": "tools/reach-receipts/esp32s3/pwr_limit_force.json"
+   "revoked": {
+    "regrade": "s3-lane/result-policy-01/pwr_limit_force",
+    "outcome": "behavior_failure",
+    "was": "strong",
+    "diagnostic": "result (a2) compared under the review-03 result policy: case 0 clean pass, retail 0x3fc9c713, candidate 0x3fc9c705"
+   }
   },
   "ram_bb_reg_init": {
    "archive": "libphy.a",
@@ -24073,7 +24080,7 @@
     "unicorn"
    ],
    "evidence": "local/s3-lane/promo3/ram_tx_pwctrl_background.json",
-   "evidence_strength": "strong",
+   "evidence_strength": "revoked",
    "member": "phy_track.o",
    "mutation_survivors": [
     {
@@ -24101,7 +24108,7 @@
      "replacement": "303084"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164, 0x28c keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit arg0: argument 0 (a2) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a2 (1 call(s): extui 8 x1); address never taken. Class (b) domain limit arg1: argument 1 (a3) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a3 (1 call(s): extui 8 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164, 0x28c keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit arg0: argument 0 (a2) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a2 (1 call(s): extui 8 x1); address never taken. Class (b) domain limit arg1: argument 1 (a3) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a3 (1 call(s): extui 8 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review approved. REVOKED: the cited bytes were rejected on regrade (s3-lane/result-policy-01/ram_tx_pwctrl_background: behavior_failure); this entry is listed, and counted nowhere.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.ram_tx_pwctrl_background",
@@ -24109,8 +24116,16 @@
    "source_closure_sha256": "397e4c2d063bfc4636eb3eca04c31c1dfb58f1a7ad73cc2e1f9b06b667100137",
    "source_kind": "claude-writer",
    "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
-   "strength_blockers": [],
-   "survivor_approval": "approved"
+   "strength_blockers": [
+    "regrade-rejected"
+   ],
+   "survivor_approval": "approved",
+   "revoked": {
+    "regrade": "s3-lane/result-policy-01/ram_tx_pwctrl_background",
+    "outcome": "behavior_failure",
+    "was": "strong",
+    "diagnostic": "result (a2) compared under the review-03 result policy: case 0 clean pass, retail 255, candidate 0"
+   }
   },
   "ram_wifi_get_tx_gain": {
    "archive": "libphy.a",
@@ -41306,14 +41321,14 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "6/6",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "whole",
+   "coverage": "candidate",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
     "unicorn"
    ],
    "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_worker/wait_rfpll_cal_end.json",
-   "evidence_strength": "strong",
+   "evidence_strength": "revoked",
    "member": "phy_rfpll.o",
    "mutation_survivors": [
     {
@@ -41329,7 +41344,7 @@
      "replacement": "202084"
     }
    ],
-   "notes": "Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/wait_rfpll_cal_end.c (coordinator-smoke, 20 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 357/359 caught; 2 survivor(s) classified (2 equivalent), review approved.",
+   "notes": "Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/wait_rfpll_cal_end.c (coordinator-smoke, 20 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 357/359 caught; 2 survivor(s) classified (2 equivalent), review approved. REVOKED: the cited bytes were rejected on regrade (s3-lane/result-policy-01/wait_rfpll_cal_end: behavior_failure); this entry is listed, and counted nowhere. Whole withdrawn: the reach receipt bound the revoked source bytes.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.wait_rfpll_cal_end",
@@ -41337,9 +41352,16 @@
    "source_closure_sha256": "b0762a7d6669259d715500958450d9d3d680381467fed576a3c9079ae7c5a771",
    "source_kind": "worker",
    "source_sha256": "693bd1d8fa75bd3a29960f66d67d2663f59a7bb6b66c7a27c7ecd8daeab84ea0",
-   "strength_blockers": [],
+   "strength_blockers": [
+    "regrade-rejected"
+   ],
    "survivor_approval": "approved",
-   "reach_receipt": "tools/reach-receipts/esp32s3/wait_rfpll_cal_end.json"
+   "revoked": {
+    "regrade": "s3-lane/result-policy-01/wait_rfpll_cal_end",
+    "outcome": "behavior_failure",
+    "was": "strong",
+    "diagnostic": "result (a2) compared under the review-03 result policy: case 0 clean pass, retail 0, candidate 0x4686cbf6"
+   }
   },
   "wifi_rifs_mode_en": {
    "archive": "libphy.a",

@@ -1,0 +1,21 @@
+{
+ "cases": [
+  {
+   "args": [
+    [
+     "ptr",
+     "chip7_phy_init_ctrl+-18"
+    ]
+   ],
+   "seed": 1,
+   "memory": {
+    "chip7_phy_init_ctrl": {
+     "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c"
+    }
+   }
+  }
+ ],
+ "notes": {
+  "0": "0x98 movi.n a9,14 -> 30: addr = &chip7_phy_init_ctrl - 18, so the copy source addr+19.. overlaps the destination ctrl+1..; ctrl byte k = k. Retail shifts ctrl[0..13] down by one, then the third loop copies ctrl[15..28] (still k) to ctrl[14..27]: ctrl[14]=15. The mutant shifts ctrl[0..29], so the third loop reads already shifted bytes: ctrl[14]=16. The final arena differs"
+ }
+}

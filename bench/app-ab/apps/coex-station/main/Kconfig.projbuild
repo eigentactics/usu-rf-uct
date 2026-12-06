@@ -23,4 +23,7 @@ menu "Coex station"
     config APP_PHY_HOOKS
         bool "PHY A/B hooks: HT20, boot marks, calibration report, /phy, /txpower, /reboot"
         default n
+    config APP_WIFI_PS_NONE
+        bool "Wi-Fi modem sleep off (WIFI_PS_NONE) after start; default: the ESP-IDF default (minimum modem sleep)"
+        default n
 endmenu

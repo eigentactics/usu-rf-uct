@@ -1,0 +1,28 @@
+{
+ "cases": [
+  {
+   "args": [
+    1610637312,
+    0
+   ],
+   "seed": 4,
+   "memory": {
+    "phy_param+0x2cd": {
+     "hex": "00"
+    }
+   },
+   "mmio": 67305985,
+   "returns": {
+    "phyfun_slot_0x190": [
+     0
+    ],
+    "phyfun_slot_0x198": [
+     0
+    ]
+   }
+  }
+ ],
+ "notes": {
+  "0": "0x14 addi.n a11,a2,3 -> 4: the table argument points at the MMIO window (0x60006000): retail makes 9 byte loads, the mutant a fourth row (loads at +3, +6, +9), observed as MMIO loads; every other callee returns 0 (inside each result domain)"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "cases": [
+  {
+   "args": [
+    0,
+    [
+     "ptr",
+     1024
+    ],
+    1
+   ],
+   "seed": 1,
+   "memory": {
+    "phy_param+0xe5": {
+     "hex": "00"
+    },
+    "phy_param+0x120": {
+     "hex": "ffffffff"
+    }
+   },
+   "returns": {
+    "phy_rfcal_data_check": [
+     0
+    ],
+    "bb_init": [
+     0
+    ],
+    "chip_v7_set_chan_offset": [
+     0
+    ],
+    "get_chip_version": [
+     0
+    ],
+    "get_temp_init": [
+     0
+    ],
+    "phy_get_rf_cal_version": [
+     0
+    ],
+    "phy_get_romfunc_addr": [
+     0
+    ],
+    "phyfun_slot_0x188": [
+     0
+    ],
+    "phyfun_slot_0x200": [
+     0
+    ],
+    "phyfun_slot_0x204": [
+     0
+    ],
+    "phyfun_slot_0x234": [
+     0
+    ],
+    "phyfun_slot_0x240": [
+     0
+    ],
+    "pwr_limit_force": [
+     0
+    ],
+    "register_chipv7_phy_init_param": [
+     0
+    ],
+    "rf_cal_data_recovery": [
+     0
+    ],
+    "rf_init": [
+     0
+    ],
+    "rf_cal_data_backup": [
+     0
+    ],
+    "phy_rfcal_data_check_value": [
+     0
+    ]
+   }
+  }
+ ],
+ "notes": {
+  "0": "0xd7 literal 0xfffefddf -> bits 1,2,3,4,6,7 flipped: phy_param+0xe5=0, cal_mode 1, phy_rfcal_data_check returns 0, so the body takes the rf_cal_data_recovery path and masks phy_param+0x120 (all ones) with the literal: the stored word (arena at rf_init and at the end) differs in the flipped bit; every other callee returns 0 (inside each result domain)"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {
+   "args": [
+    0
+   ],
+   "seed": 101,
+   "memory": {
+    "phy_param+0x2a4": {
+     "hex": "00"
+    },
+    "phy_param+0x2e2": {
+     "hex": "0100"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0xec": 5,
+    "ulp_code_track": 0
+   }
+  },
+  {
+   "args": [
+    1
+   ],
+   "seed": 102,
+   "memory": {
+    "phy_param+0x2a4": {
+     "hex": "00"
+    },
+    "phy_param+0x2e2": {
+     "hex": "0300"
+    }
+   },
+   "returns": {
+    "phyfun_slot_0xec": 0,
+    "ulp_code_track": 3,
+    "phyfun_slot_0x194": 33
+   }
+  }
+ ],
+ "notes": {
+  "0": "0x12 bbci a5,0 -> bbci a5,1 and 0x15 l8ui a6 -> l8ui a7: phy_param[0x2e2]=1 (bit 0 set, bit 1 clear) so retail takes the threshold a6 = phy_param[0x2e3] = 0, and slot 0xec (no result domain) returns 5 >= 0, so retail goes on (stores phy_param+0x2a4, calls slot 0x204, wait_hw_freq_busy, ...). Both mutants keep the default threshold 10 and return at once. ulp_code_track returns 0 (its result domain is within 0xff).",
+  "1": "0x15 l8ui a6 -> l8ui a7: the same with bits 0 and 1 set, report=1 and slot 0xec returning 0 (the exact threshold): retail goes on (0 >= 0) to the phy_printf path; the mutant compares 0 with 10 and returns. slot 0x194 and ulp_code_track return values inside their 0xff result domains."
+ }
+}

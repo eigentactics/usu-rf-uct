@@ -57,6 +57,9 @@ LEDGER = layout.REPO / "ledger" / "esp32s3.json"
 ATTEMPTS = layout.HERE / "s3-attempts.jsonl"
 C3_LEDGER = layout.REPO / "tools" / "replacements.json"
 SMOKE_PREFIX = "coordinator-smoke:"
+# Kinds whose entry a failed regrade revokes (2026-12-06: a Claude writer's source rejected under the stricter result
+# policy is revoked like a worker's; revoking for a proven wrong result tightens, it never loosens).
+REVOCABLE = ("worker", "claude-writer")
 SOURCE_KINDS = ("worker", "coordinator-smoke", "claude-writer", "coordinator-fix", "c3-reconstruction", "c3-alias")
 REQUIRED = ("archive", "archive_sha256", "member", "section", "offset", "source", "source_kind", "coverage", "contract",
             "evidence", "branch_coverage", "evidence_strength", "notes", "provisional_questions", "engines", "dual_engine",
@@ -86,8 +89,8 @@ def revoke(entry, regrade_id, outcome, diagnostic=""):
     """Mark a worker's entry revoked by the REGRADE row `regrade_id`, which graded the bytes the entry cites again
     under the current fixture and did not accept them.  The entry keeps everything it said; the strength it had is
     kept in `revoked.was`."""
-    if entry["source_kind"] != "worker":
-        raise ValueError("only a worker's entry is revoked: a coordinator smoke source that fails stops its pilot")
+    if entry["source_kind"] not in REVOCABLE:
+        raise ValueError("only a worker's or a Claude writer's entry is revoked: a coordinator smoke source that fails stops its pilot")
     if outcome == "accepted" or not regrade_id:
         raise ValueError("an entry is revoked by a REGRADE row that did not accept its bytes")
     if not is_revoked(entry):
@@ -187,9 +190,9 @@ def check(ledger):
             raise ValueError(f"{name}: 'fixture-held' and the {HELD} blocker go together")
         if not (is_revoked(row) == (row["evidence_strength"] == "revoked") == (REVOKED in row["strength_blockers"])):
             raise ValueError(f"{name}: `revoked`, the strength 'revoked' and the {REVOKED} blocker go together")
-        if is_revoked(row) and (row["source_kind"] != "worker" or not row["revoked"].get("regrade")
+        if is_revoked(row) and (row["source_kind"] not in REVOCABLE or not row["revoked"].get("regrade")
                                 or row["revoked"].get("outcome") in (None, "accepted")):
-            raise ValueError(f"{name}: a revoked entry is a worker's, and names the REGRADE row that did not accept its bytes")
+            raise ValueError(f"{name}: a revoked entry is a worker's or a Claude writer's, and names the REGRADE row that did not accept its bytes")
     return len(counted(ledger))                      # revoked entries are listed, not counted
 
 
@@ -206,6 +209,14 @@ def check_sources(ledger):
         if "source_closure_sha256" in row and bundle.closure_sha256(path) != row["source_closure_sha256"]:
             raise ValueError(f"{name}: {source_path(row)} or a file it includes changed since it was graded (source_closure_sha256)")
     return len(ledger["entries"])
+
+
+def published_regrades(path=None):
+    """The REGRADE rows this tree publishes for its revoked entries (ledger/esp32s3-revocations.json).  The attempt log
+    of the development tree is not published, so a revocation made here records its rejecting regrade in reduced form:
+    id, function, the source bytes rejected, the outcome and the first difference (retail vs ours)."""
+    path = Path(path or layout.REPO / "ledger" / "esp32s3-revocations.json")
+    return json.loads(path.read_text())["regrades"] if path.is_file() else []
 
 
 def revoked_rows(ledger, rows):
@@ -229,7 +240,7 @@ def summary(ledger, rows=None):
     kinds = {}
     for row in counted(ledger).values():
         kinds[row.get("source_kind", "?")] = kinds.get(row.get("source_kind", "?"), 0) + 1
-    gone = revoked_rows(ledger, attempts() if rows is None else rows)
+    gone = revoked_rows(ledger, attempts() + published_regrades() if rows is None else rows)
     return (f"{LEDGER.name}: {total} entries, target {ledger['target']}; by source: "
             + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items()))
             + f"; revoked {len(gone)} (listed, counted nowhere)" + ("".join(f"\n  revoked: {name} by {row}" for name, row in sorted(gone.items()))))

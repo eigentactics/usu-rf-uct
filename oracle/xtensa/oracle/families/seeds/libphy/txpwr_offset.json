@@ -1,0 +1,8 @@
+{"cases": [
+ {"args": [], "seed": 1, "memory": {"phy_param+0x120": {"hex": "00000000"}}, "returns": {"phy_get_vdd33": [3299], "phyfun_slot_0x104": [3400, 3200]}},
+ {"args": [], "seed": 2, "memory": {"phy_param+0x120": {"hex": "00000000"}}, "returns": {"phy_get_vdd33": [3300], "phyfun_slot_0x104": [3400, 3200]}}
+],
+ "notes": {
+  "0": "0x18 literal 0xce3 -> 0xce2/0xce1/0xcc3/0xca3/0xc63: phy_param+0x120 bit 22 clear and phy_get_vdd33 = 0xce3 (3299), so retail (threshold 0xce3 >= vdd) calls phyfun_slot_0x104 twice and the mutants (threshold < vdd) skip them",
+  "1": "0x18 literal 0xce3 -> 0xce4/0xce7/0xceb/0xcf3/0xde3/0xee3: phy_get_vdd33 = 0xce4 (3300), so retail skips the slot_0x104 calls and the mutants (threshold >= vdd) make them"
+ }}
