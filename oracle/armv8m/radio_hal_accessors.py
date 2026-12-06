@@ -103,6 +103,7 @@ def rx_limit_case(limit, capacity, current_buffer, mode, isolated, fill):
 def rx_limit_cases():
     yield from sweep(rx_limit_case, (0, 64, 65, 0xffffffff), (64,), (0, INPUT), (0, 7, 8, 9, 12, 13), (0, 1))
     yield from sweep(rx_limit_case, (64,), (64,), (0,), (5, 6, 10, 11), (1,))
+    yield from sweep(rx_limit_case, (64,), (64,), (INPUT + 4,), (0,), (0,))
 
 
 def seq_globals_case(restore, fill):
@@ -152,12 +153,13 @@ def event_mask_cases():
 
 def init_fifo_cases():
     setup = (0xb800404c, 0x5400402c, 0x5400405c, 0xb800504c, 0xb8022070)
-    for fill in FILLS:
-        ram = data(fill)
-        word(ram, HANDLE + 148, 0x8a034792)
-        registers = tuple(Register(address, readable=False, writable=True) for address in setup)
-        writes = ((CLEAR_FIFO_SETTINGS, ((HANDLE + 40, bytes((0x97,))),)),)
-        yield Fixture(bytes(ram), (HANDLE,), fill, registers, call_writes=writes)
+    registers = tuple(Register(address, readable=False, writable=True) for address in setup)
+    for handle in (HANDLE, HANDLE + 0x40):
+        for fill in FILLS:
+            ram = data(fill)
+            word(ram, handle + 148, 0x8a034792)
+            writes = ((CLEAR_FIFO_SETTINGS, ((handle + 40, bytes((0x97,))),)),)
+            yield Fixture(bytes(ram), (handle,), fill, registers, call_writes=writes)
 
 
 def timing_case(values, threshold, defaults, fill):

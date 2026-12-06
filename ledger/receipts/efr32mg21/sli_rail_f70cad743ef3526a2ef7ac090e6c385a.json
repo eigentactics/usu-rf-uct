@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "initialize-radio-hal-fifos",
-    "oracle_files_sha256": "e4f2058a28cba2cb7f92fad08b8d86d822d47d18fe94c87a7c1d9379523d4009"
+    "oracle_files_sha256": "1e762b26caf03e54ed864d637df47b75618df60eff3081a06cdeee1b517571bc"
   },
   "engines": {
     "used": [
@@ -29,16 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 2,
+    "cases": 4,
     "held": true,
-    "unclassified_survivors": 52
+    "unclassified_survivors": 51
   },
   "mutation_sweep": {
     "tried": 1536,
-    "caught": 1484,
-    "survivors": 52,
-    "survivor_positions_sha256": "f0e6ea09fec6f43b7e952fa4214b5b18f433f42ba3e251257117212c3397875d",
-    "unreviewed_survivors": 52
+    "caught": 1485,
+    "survivors": 51,
+    "survivor_positions_sha256": "b00c16533612c5770d1d854d66d217a023ab521153778d15df6e3eeff44fdb15",
+    "unreviewed_survivors": 51
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
