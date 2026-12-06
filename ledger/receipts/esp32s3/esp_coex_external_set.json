@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
+  "member": "external_coex.o",
+  "offset": 4,
+  "section": ".text.esp_coex_external_set"
+ },
+ "branch_coverage": "0/0",
+ "date": "2026-12-06",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "case_set_sha256": "8d4c82a18f756c1e99d033da289fb1976323b48a6854275538d2936e6c07f47f",
+  "cases": 13,
+  "digest": "acfef6801e283ed7bb3440d92a467f5e70e87612b250e9d2c5f44e72ca1988c4",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
+ },
+ "historical": false,
+ "ledger_key": "esp_coex_external_set",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "instruction": {
+    "caught": 6,
+    "survivors": 0,
+    "tried": 6
+   },
+   "literal": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   }
+  },
+  "caught": 6,
+  "survivor_approval": "none",
+  "survivor_classes": {
+   "equivalent": 0,
+   "outside-domain": 0
+  },
+  "survivors": 0,
+  "tried": 6,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "coexist_wrap",
+  "oracle_files_sha256": "be2cfc2491c95cadacfac12a40ffc797453c3e173b01b0b07a6e56609a437e01",
+  "recorded_in_commit": "43460f78878adf6a7e8c0e7ca9e360e3c9a411c3"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "ac019d74a52b3611c42d15fdae9b5d4e11e47208e7ce720846194a609b701604",
+  "kind": "c3-reconstruction",
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_external_set.c",
+  "sha256": "b92b5970bf943edceec9b923ea05b3fdef928dea60ae2884c0f6a0e97ceae762"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}
