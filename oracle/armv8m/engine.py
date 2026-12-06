@@ -123,7 +123,9 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                 raise ValueError("callee write lies outside fixture RAM")
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     uc.ctl_set_cpu_model(ARM_M33_MODEL)
-    uc.mem_map(code_base, PAGE, UC_PROT_READ | UC_PROT_EXEC)
+    code_page = code_base & -PAGE
+    return_page = return_address & -PAGE
+    uc.mem_map(code_page, return_page + PAGE - code_page, UC_PROT_READ | UC_PROT_EXEC)
     uc.mem_map(RAM, PAGE, UC_PROT_READ | UC_PROT_WRITE)
     uc.mem_write(code_base, code)
     for address, data in readonly_data:

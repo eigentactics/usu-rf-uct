@@ -130,9 +130,10 @@ RADIO_CLOCK_ACCESSORS = (
              (0xa,), sequencer_field_cases,
              result_words=0),
     Accessor("sli_rail_d0c1b6aa0db6742c099aa9a06dbabf70", RADIO, "radio-decode-signed-offset.c", ("encoded",),
-             (6, 0x16, 0x22), partial(sweep, decode_case,
-                                     tuple(((value & 0x3ff) << 6) | 0x27
-                                           for value in (-512, -511, -312, -311, -310, -1, 0, 200, 511)))),
+             (6, 0x16, 0x22), partial(sweep, decode_case, (0,) + tuple(
+                 ((value & 0x3ff) << 6) | 0x27 for value in (-512, -511, -312, -311, -310, -1, 0, 200, 511))),
+             # Match LR at the linked RSSI caller's return to flash.
+             additional_layouts=((0x35490, 0x400),)),
     Accessor(ENABLE_CLOCKS, RADIO, "radio-enable-block-clocks.c", (), (),
              partial(sweep, block_clocks_case, (0xa598b6e2, 0xa598b6ea, 0x58c70915)), result_words=0),
     Accessor("sli_rail_83b3e2e99c8f4d3fd0b62943447c7cff", RADIO, "radio-initialize-antenna-state.c", (), (),
