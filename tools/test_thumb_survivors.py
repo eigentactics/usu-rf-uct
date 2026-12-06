@@ -32,6 +32,7 @@ class ThumbSurvivors(unittest.TestCase):
             ({"dead_registers": {"r3"}}, "R-DEADREG"),
             ({"dead_flags": {"N", "Z"}}, "R-FLAGS"),
             ({"modulus": True}, "R-MOD"),
+            ({"range_equal": True}, "R-RANGE"),
         )
         for measured, expected in cases:
             with self.subTest(measured=measured):
