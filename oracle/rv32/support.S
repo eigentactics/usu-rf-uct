@@ -91,12 +91,53 @@ chm_get_band_from_chan:
     ret
 .size chm_get_band_from_chan, .-chm_get_band_from_chan
 
+/* Controlled regulatory callbacks for regdomain_tail. */
+.macro reg_tail_stub name, offset
+.section .text.\name,"ax",@progbits
+.weak \name
+.type \name, @function
+\name:
+    li t0, 0x400870 + \offset
+    lw a0, 0(t0)
+    ret
+.size \name, .-\name
+.endm
+reg_tail_stub chm_check_channel_is_valid, 0
+reg_tail_stub ieee80211_regdomain_min_chan, 4
+reg_tail_stub ieee80211_regdomain_max_chan, 8
+reg_tail_stub ieee80211_regdomain_ap_min_chan, 12
+reg_tail_stub ieee80211_regdomain_ap_max_chan, 16
+reg_tail_stub ieee80211_regdomain_chan_in_range, 20
+
 .section .text.wifi_log,"ax",@progbits
 .weak wifi_log
 .type wifi_log, @function
 wifi_log:
     ret
 .size wifi_log, .-wifi_log
+
+.section .text.ic_set_sta,"ax",@progbits
+.weak ic_set_sta
+.type ic_set_sta, @function
+ic_set_sta:
+    ret
+.size ic_set_sta, .-ic_set_sta
+
+.section .text.__ctzsi2,"ax",@progbits
+.weak __ctzsi2
+.type __ctzsi2, @function
+__ctzsi2:
+    li t0, 0
+1:
+    andi t1, a0, 1
+    bnez t1, 2f
+    srli a0, a0, 1
+    addi t0, t0, 1
+    j 1b
+2:
+    mv a0, t0
+    ret
+.size __ctzsi2, .-__ctzsi2
 
 .section .text.strncmp,"ax",@progbits
 .weak strncmp

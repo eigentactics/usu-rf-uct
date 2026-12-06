@@ -26,6 +26,52 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         (osi + 232, pack("<I", chm_callbacks.cb_addr("osi_232"))),
         (osi + 236, pack("<I", chm_callbacks.cb_addr("osi_236"))),
     ]
+    if name == "chm_acquire_lock":
+        cancel = chm_callbacks.cb_addr("chm_cancel_op")
+        for locked, old_priority, priority in product((0, 1), (0, 3, 255), (0, 2, 4, 255)):
+            yield case((priority, 0x12345678, 0x87654321), [
+                *osi_writes, (chm + 28, pack("<II", cancel, 0xabcdef01)),
+                (chm + 76, bytes([locked, old_priority])),
+            ])
+        return
+    if name == "chm_cancel_op":
+        callback = chm_callbacks.cb_addr("op_start_cb")
+        for primary, cb in product((0xff, 1, 11), (0, callback)):
+            yield case((), [
+                *osi_writes, (chm + 4, bytes([primary])),
+                (chm + 28, pack("<II", cb, 0x24681357)),
+            ])
+        return
+    if name == "chm_check_channel_is_valid":
+        for flags, channel in product((0, 1, 2, 3, 0xffffffff), range(256)):
+            yield case((channel,), [*osi_writes, (nvs + 1480, pack("<I", flags))])
+        return
+    if name == "chm_end_op":
+        callback = chm_callbacks.cb_addr("op_start_cb")
+        for status, cb in product((0, 1, 4, -1), (0, callback)):
+            yield case((status,), [
+                *osi_writes, (chm + 4, bytes(range(24))),
+                (chm + 16, pack("<I", 0x24681357)), (chm + 24, pack("<I", cb)),
+            ])
+        return
+    if name == "chm_get_chan_info":
+        for channel in range(256):
+            yield case((channel,), osi_writes)
+        return
+    if name == "chm_get_channel_index":
+        table = arena + 0x2200
+        for count, channel in product((0, 1, 4, 14, 255), (0, 1, 6, 11, 14, 255)):
+            channels = bytes(((index * 5 + 1) & 0xff) for index in range(count))
+            yield case((channel,), [*osi_writes, (arena + 0x824, pack("<I", arena + 0x1800)),
+                                    (arena + 0x1800 + 72, bytes([count]) + b"\0\0\0" + pack("<I", table)),
+                                    (table, channels)])
+        return
+    if name == "chm_get_snd_chan_mode":
+        for minimum, maximum, channel in product((0, 1, 6, 11, 0xffffffff),
+                                                  (0, 4, 11, 14, 0xffffffff), range(256)):
+            yield case((channel,), [*osi_writes, (arena + 0x858, pack("<I", minimum)),
+                                    (arena + 0x85c, pack("<I", maximum))])
+        return
     if name == "chm_release_lock":
         yield case((), [*osi_writes, (chm + 28, pack("<II", 0x12345678, 0x9abcdef0)), (chm + 76, pack("<H", 0xbeef))])
         return

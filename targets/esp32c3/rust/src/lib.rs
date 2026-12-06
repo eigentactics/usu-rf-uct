@@ -321,6 +321,7 @@ unsafe extern "C" {
     fn sta_get_owe_data() -> *mut u8;
     fn scan_parse_owe_opclass_chan(ie: *const u8, opclass: *mut u8, channel: *mut u8) -> c_int;
     fn scan_add_owe_channel(channel: u8);
+    #[cfg(not(port_name = "scan_check_hidden"))]
     fn scan_check_hidden(ssid: *const u8) -> c_int;
     #[link_name = "scan_send_probe"]
     fn scan_send_probe_external() -> c_int;
@@ -328,6 +329,7 @@ unsafe extern "C" {
     #[link_name = "ieee80211_regdomain_is_active_scan"]
     fn ieee80211_regdomain_is_active_scan_external(channel: u32) -> c_int;
     fn scan_owe_trans_bssid_valid(transition_bssid: *const u8, bssid: *const u8) -> c_int;
+    #[cfg(not(port_name = "check_bss_queue"))]
     fn check_bss_queue(bssid: *const u8) -> c_int;
     fn scan_add_ssid(
         frame: *const u8,
@@ -477,6 +479,7 @@ unsafe extern "C" {
         hardware_index: c_int,
     ) -> c_int;
     fn ic_set_mac(interface: u32, address: *const u8);
+    fn ic_set_sta(interface: u32, node: *mut u8);
     fn ic_set_bssid(interface: u32, address: *const u8);
     fn ic_set_rx_policy(interface: u32, policy: u32, bssid: u32, data: u32);
     fn ic_set_rx_policy_ubssid_check(interface: u32, enabled: u32);
@@ -505,6 +508,7 @@ unsafe extern "C" {
     ) -> c_int;
     fn esp_wifi_vnd_lora_enable(interface: c_int);
     fn esp_wifi_vnd_lora_disable(interface: c_int);
+    #[cfg(not(port_name = "ieee80211_setup_ratetable"))]
     fn ieee80211_setup_ratetable(interface: *mut u8, selector: u32, mode: u32) -> c_int;
     fn ic_trc_update_ifx_phy_mode(interface: c_int, mode: c_int);
     fn wDev_enable_low_rate();
@@ -513,6 +517,7 @@ unsafe extern "C" {
     fn ieee80211_tx_mgt_cb();
     fn ic_set_ac_param(ac: u8, aifs: u8, cw_min: u8, cw_max: u8, txop: u16);
     fn pp_post(event: u32, message: *mut c_void) -> c_int;
+    #[cfg(not(port_name = "chm_acquire_lock"))]
     fn chm_acquire_lock(priority: u32, callback: *const (), argument: *mut c_void) -> c_int;
     fn pm_wake_up();
     fn pm_wake_done();
@@ -2995,9 +3000,9 @@ pub unsafe extern "C" fn chm_get_snd_chan_mode(channel: u8) -> c_int {
     if channel == 14 {
         return 0;
     }
-    let ordered = (u32::from(channel) ^ 0x8000_0000) as i32;
-    let upper = (maximum.wrapping_sub(3) ^ 0x8000_0000) as i32;
-    let lower = (minimum.wrapping_add(3) ^ 0x8000_0000) as i32;
+    let ordered = i32::from(channel);
+    let upper = maximum.wrapping_sub(3) as i32;
+    let lower = minimum.wrapping_add(3) as i32;
     let mut mode = 0;
     if channel < 10 && ordered < upper {
         mode |= 1;
@@ -6003,6 +6008,293 @@ pub unsafe extern "C" fn ieee80211_setup_rates(
     0
 }
 
+#[cfg(port_name = "ieee80211_set_max_rate")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_set_max_rate(node: *mut u8) {
+    trace_entry!(ieee80211_set_max_rate);
+    let old_phy = unsafe { ptr::read(node.add(0x32)) };
+    if old_phy == 4 {
+        return;
+    }
+    let old_rate = unsafe { ptr::read(node.add(0x2ef)) };
+    let mut rate = unsafe { ptr::read(node.add(0x2ee)) };
+    let max_g = unsafe { ptr::read(node.add(0x2ed)) };
+    if rate < max_g {
+        rate = max_g;
+        unsafe { ptr::write(node.add(0x32), 2) };
+    }
+    let max_b = unsafe { ptr::read(node.add(0x2ec)) };
+    if rate < max_b {
+        rate = max_b;
+        unsafe { ptr::write(node.add(0x32), 1) };
+    }
+    unsafe { ptr::write(node.add(0x2ef), rate) };
+    let phy = unsafe { ptr::read(node.add(0x32)) };
+    let signal = match phy {
+        1 => unsafe { ptr::read(node.add(0x2f0)) },
+        2 | 5 => unsafe { ptr::read(node.add(0x2f1)) },
+        _ => unsafe { ptr::read(node.add(0x2f2)) },
+    };
+    let old_signal = unsafe { ptr::read(node.add(0x2f3)) };
+    if unsafe { ptr::read(node.add(0x0a)) } & 4 != 0 && (rate != old_rate || signal != old_signal) {
+        unsafe {
+            wifi_log(
+                1,
+                8,
+                4,
+                c"set max rate: from <rate=%d, phy=%d, sig=%d> to <rate=%d, phy=%d sig=%d>"
+                    .as_ptr()
+                    .cast(),
+                u32::from(old_rate),
+                u32::from(old_phy),
+                u32::from(old_signal),
+                u32::from(rate),
+                u32::from(phy),
+                u32::from(signal),
+            );
+            wifi_log(
+                1,
+                8,
+                4,
+                c"sig_b=%d, sig_g=%d, sig_n=%d, max_b=%d, max_g=%d, max_n=%d"
+                    .as_ptr()
+                    .cast(),
+                u32::from(ptr::read(node.add(0x2f0))),
+                u32::from(ptr::read(node.add(0x2f1))),
+                u32::from(ptr::read(node.add(0x2f2))),
+                u32::from(max_b),
+                u32::from(max_g),
+                u32::from(ptr::read(node.add(0x2ee))),
+            );
+            ptr::write(node.add(0x2f3), signal);
+            let vap = ps_pointer(node, 0);
+            if !vap.is_null()
+                && ps_pointer(vap, 0xe4) == node
+                && ptr::read_unaligned(vap.add(0x98).cast::<u32>()) == 5
+            {
+                wifi_log(1, 8, 4, c"update trc".as_ptr().cast());
+                ic_set_sta(1, node);
+            }
+        }
+    } else {
+        unsafe { ptr::write(node.add(0x2f3), signal) };
+    }
+    unsafe {
+        ptr::write_unaligned(node.add(0x2ec).cast::<u16>(), 0);
+        ptr::write(node.add(0x2ee), 0);
+        ptr::write_unaligned(node.add(0x2f0).cast::<u16>(), 0);
+        ptr::write(node.add(0x2f2), 0);
+    }
+}
+
+#[cfg(port_name = "ieee80211_setup_basic_htrates")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_setup_basic_htrates(node: *mut u8, mut element: *const u8) {
+    trace_entry!(ieee80211_setup_basic_htrates);
+    if unsafe { ptr::read(element) } == 221 {
+        element = unsafe { element.add(4) };
+    }
+    let count = unsafe { ptr::read(node.add(0x163)) };
+    if count == 0 {
+        unsafe {
+            wifi_log(
+                1,
+                32,
+                2,
+                c"mcs set is empty!".as_ptr().cast(),
+                u32::from(ptr::read(element)),
+            )
+        };
+        return;
+    }
+    for mcs in 0usize..127 {
+        if unsafe { ptr::read(element.add(8 + mcs / 8)) } & (1 << (mcs & 7)) == 0 {
+            continue;
+        }
+        for index in 0..usize::from(count) {
+            let slot = unsafe { node.add(0x164 + index) };
+            let rate = unsafe { ptr::read(slot) };
+            if usize::from(rate & 0x7f) == mcs {
+                unsafe { ptr::write(slot, rate | 0x80) };
+            }
+        }
+    }
+}
+
+#[cfg(port_name = "ieee80211_setup_htrates")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_setup_htrates(node: *mut u8, mut element: *const u8) -> c_int {
+    trace_entry!(ieee80211_setup_htrates);
+    let vap = unsafe { ps_pointer(node, 0) };
+    let streams = unsafe { ptr::read(vap.add(0x153)) };
+    let caps = unsafe { ptr::read_unaligned(vap.add(0x14c).cast::<u32>()) };
+    let extended = if caps & (1 << 23) == 0 {
+        0
+    } else if streams <= 2 {
+        38
+    } else if streams == 3 {
+        52
+    } else {
+        76
+    };
+    unsafe { memset(node.add(0x163).cast(), 0, 128) };
+    if element.is_null() {
+        return 0;
+    }
+    if unsafe { ptr::read(element) } == 221 {
+        element = unsafe { element.add(4) };
+    }
+    for mcs in 0u8..127 {
+        if unsafe { ptr::read(element.add(5 + usize::from(mcs / 8))) } & (1 << (mcs & 7)) == 0 {
+            continue;
+        }
+        let count = unsafe { ptr::read(node.add(0x163)) };
+        if count == 127 {
+            break;
+        }
+        let allowed = if mcs < 32 {
+            mcs < streams.saturating_mul(8)
+        } else if mcs == 32 {
+            caps & (1 << 24) != 0
+        } else {
+            mcs <= extended
+        };
+        if allowed {
+            unsafe {
+                ptr::write(node.add(0x163), count.wrapping_add(1));
+                ptr::write(node.add(0x164 + usize::from(count)), mcs);
+            }
+        }
+    }
+    0
+}
+
+#[cfg(port_name = "ieee80211_phy_type_get")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_phy_type_get(node: *const u8) -> c_int {
+    trace_entry!(ieee80211_phy_type_get);
+    let phy = unsafe { ptr::read(node.add(0x32)) };
+    if phy == 4 {
+        return 6;
+    }
+    if phy != 3 {
+        return c_int::from(phy != 1);
+    }
+    let secondary = unsafe { ptr::read(node.add(0xac)) };
+    let primary = unsafe { ptr::read(node.add(0xab)) };
+    let flags = unsafe { ptr::read_unaligned(node.add(0x0c).cast::<u32>()) };
+    if matches!(secondary, 1 | 2) {
+        let first = if secondary == 1 { 1 } else { 5 };
+        if primary.wrapping_sub(first) <= 8 {
+            return 4 + ((flags >> 16) & 1) as c_int;
+        }
+    }
+    2 + ((flags >> 15) & 1) as c_int
+}
+
+#[cfg(port_name = "ieee80211_setup_ratetable")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_setup_ratetable(
+    vap: *mut u8,
+    mode: u32,
+    selector: u32,
+) -> c_int {
+    trace_entry!(ieee80211_setup_ratetable);
+    const CCK_B: [u8; 64] = [
+        0, 0, 0, 0, 0x7c, 0x15, 0, 0, 4, 2, 0x8b, 1, 0xdf, 0, 0x7f, 0, 0, 0, 0, 0, 0xf8, 0x2a, 0,
+        0, 4, 3, 0x96, 1, 0xd5, 0, 0x75, 0, 0, 0, 0, 0, 0xe8, 3, 0, 0, 0, 0, 0x82, 0, 0x3a, 1,
+        0x3a, 1, 0, 0, 0, 0, 0xd0, 7, 0, 0, 4, 1, 0x84, 1, 2, 1, 0xa2, 0,
+    ];
+    const CCK_G: [u8; 64] = [
+        0, 0, 0, 0, 0x7c, 0x15, 0, 0, 4, 2, 0x8b, 2, 0xdf, 0, 0x7f, 0, 0, 0, 0, 0, 0xf8, 0x2a, 0,
+        0, 4, 3, 0x96, 3, 0xd5, 0, 0x75, 0, 0, 0, 0, 0, 0xe8, 3, 0, 0, 0, 0, 0x82, 0, 0x3a, 1,
+        0x3a, 1, 0, 0, 0, 0, 0xd0, 7, 0, 0, 4, 1, 0x84, 1, 2, 1, 0xa2, 0,
+    ];
+    const OFDM: [u8; 128] = [
+        1, 0, 0, 0, 0x70, 0x17, 0, 0, 0, 0x0b, 0x0c, 4, 0x3c, 0, 0x3c, 0, 1, 0, 0, 0, 0xe0, 0x2e,
+        0, 0, 0, 0x0a, 0x18, 6, 0x30, 0, 0x30, 0, 1, 0, 0, 0, 0xc0, 0x5d, 0, 0, 0, 9, 0x30, 8,
+        0x2c, 0, 0x2c, 0, 1, 0, 0, 0, 0x80, 0xbb, 0, 0, 0, 8, 0x60, 8, 0x2c, 0, 0x2c, 0, 1, 0, 0,
+        0, 0xf0, 0xd2, 0, 0, 0, 0x0c, 0x6c, 8, 0x2c, 0, 0x2c, 0, 1, 0, 0, 0, 0x28, 0x23, 0, 0, 0,
+        0x0f, 0x12, 4, 0x3c, 0, 0x3c, 0, 1, 0, 0, 0, 0x50, 0x46, 0, 0, 0, 0x0e, 0x24, 6, 0x30, 0,
+        0x30, 0, 1, 0, 0, 0, 0xa0, 0x8c, 0, 0, 0, 0x0d, 0x48, 8, 0x2c, 0, 0x2c, 0,
+    ];
+    let table = unsafe { osi_wifi_zalloc(212) };
+    if table.is_null() {
+        unsafe { wifi_log(1, 0x4000, 1, c"setup rate: out of memory!".as_ptr().cast()) };
+        return 257;
+    }
+    if vap.is_null() {
+        unsafe {
+            wifi_log(
+                1,
+                0x800,
+                1,
+                c"%s %d\n".as_ptr().cast(),
+                c"ieee80211_phy.c".as_ptr(),
+                415u32,
+            )
+        };
+        loop {
+            core::hint::spin_loop();
+        }
+    }
+    unsafe {
+        ptr::write(vap.add(0x196), 2);
+        ptr::write(vap.add(0x197), 32);
+        ptr::write(vap.add(0x198), 33);
+        memset(table.cast(), 0, 212);
+    }
+    let mut mask;
+    if selector == 1 {
+        unsafe { ptr::write(table, 4) };
+        for (index, value) in CCK_B.iter().enumerate() {
+            unsafe { ptr::write(table.add(0x14 + index), *value) };
+        }
+        mask = 0x00f;
+    } else {
+        if selector == 4 {
+            unsafe { ptr::write(vap.add(405), 1) };
+        }
+        unsafe { ptr::write(table, 12) };
+        if mode == 2 {
+            for (index, value) in OFDM.iter().enumerate() {
+                unsafe { ptr::write(table.add(0x54 + index), *value) };
+            }
+            mask = 0xff0;
+        } else {
+            for (index, value) in CCK_G.iter().enumerate() {
+                unsafe { ptr::write(table.add(0x14 + index), *value) };
+            }
+            for (index, value) in OFDM.iter().enumerate() {
+                unsafe { ptr::write(table.add(0x54 + index), *value) };
+            }
+            mask = 0xfff;
+        }
+    }
+    let configured = unsafe { ptr::read_unaligned(vap.add(0x1a0).cast::<u32>()) };
+    if configured != 0 {
+        mask &= configured;
+    }
+    unsafe { ptr::write(vap.add(0x155), 0) };
+    while mask != 0 {
+        let bit = mask.trailing_zeros();
+        let count = unsafe { ptr::read(vap.add(0x155)) };
+        unsafe {
+            ptr::write(vap.add(0x155), count.wrapping_add(1));
+            ptr::write(
+                vap.add(0x156 + usize::from(count)),
+                ptr::read(table.add(((bit + 1) * 16 + 14) as usize)),
+            );
+        }
+        mask &= !(1 << bit);
+    }
+    if unsafe { ptr::read_unaligned((&raw const g_ic).add(20).cast::<*mut u8>()) } == vap {
+        unsafe { ptr::write((&raw mut g_ic).add(532), 1) };
+    }
+    unsafe { osi_free(table.cast()) };
+    0
+}
+
 #[cfg(port_name = "ieee80211_setup_rateset")]
 #[unsafe(no_mangle)]
 pub extern "C" fn ieee80211_setup_rateset() -> c_int {
@@ -6153,6 +6445,79 @@ pub unsafe extern "C" fn scan_set_current_scan_times(times: *const u32, home: u8
 pub unsafe extern "C" fn scan_set_desChan(channel: u8) {
     trace_entry!(scan_set_desChan);
     unsafe { ptr::write_volatile(scan_base().add(0x9b), channel) };
+}
+
+#[cfg(all(port_name = "scan_check_hidden", rust_trace))]
+static mut SCAN_CHECK_HIDDEN_CALLS: u32 = 0;
+
+#[cfg(port_name = "scan_check_hidden")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn scan_check_hidden(element: *const u8) -> c_int {
+    trace_entry!(scan_check_hidden);
+    #[cfg(rust_trace)]
+    {
+        let calls = &raw mut SCAN_CHECK_HIDDEN_CALLS;
+        unsafe { ptr::write_volatile(calls, ptr::read_volatile(calls).wrapping_add(1)) };
+    }
+    let length = usize::from(unsafe { ptr::read(element.add(1)) });
+    for index in 0..length {
+        if unsafe { ptr::read(element.add(2 + index)) } != 0 {
+            return 0;
+        }
+    }
+    1
+}
+
+#[cfg(all(port_name = "scan_check_hidden", rust_trace))]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn scan_check_hidden_call_count() -> u32 {
+    unsafe { ptr::read_volatile(&raw const SCAN_CHECK_HIDDEN_CALLS) }
+}
+
+#[cfg(port_name = "scan_get_apnum")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn scan_get_apnum() -> u16 {
+    trace_entry!(scan_get_apnum);
+    unsafe { ptr::read_volatile(&raw const scannum) }
+}
+
+#[cfg(all(port_name = "check_bss_queue", rust_trace))]
+static mut CHECK_BSS_QUEUE_CALLS: u32 = 0;
+
+#[cfg(port_name = "check_bss_queue")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn check_bss_queue(bssid: *const u8) -> c_int {
+    trace_entry!(check_bss_queue);
+    #[cfg(rust_trace)]
+    {
+        let calls = &raw mut CHECK_BSS_QUEUE_CALLS;
+        unsafe { ptr::write_volatile(calls, ptr::read_volatile(calls).wrapping_add(1)) };
+    }
+    let lock = unsafe { ptr::read(&raw const g_wifi_global_lock) };
+    unsafe { osi_mutex(0x54, lock) };
+    let mut entry = unsafe { ptr::read_unaligned((&raw const g_ic).add(0x130).cast::<*mut u8>()) };
+    while !entry.is_null() {
+        let mut equal = true;
+        for index in 0..6 {
+            if unsafe { ptr::read(entry.add(4 + index)) != ptr::read(bssid.add(index)) } {
+                equal = false;
+                break;
+            }
+        }
+        if equal {
+            unsafe { osi_mutex(0x58, lock) };
+            return 1;
+        }
+        entry = unsafe { ptr::read_unaligned(entry.cast::<*mut u8>()) };
+    }
+    unsafe { osi_mutex(0x58, lock) };
+    0
+}
+
+#[cfg(all(port_name = "check_bss_queue", rust_trace))]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn check_bss_queue_call_count() -> u32 {
+    unsafe { ptr::read_volatile(&raw const CHECK_BSS_QUEUE_CALLS) }
 }
 
 #[cfg(port_name = "scan_set_scan_id")]
