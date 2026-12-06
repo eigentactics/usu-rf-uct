@@ -13,7 +13,7 @@ link command is then rewritten once for all of them:
                         grade of its source; revoked entries stay out.  FOR AN EXPERIMENTAL A/B IMAGE ONLY: the
                         image then holds code whose evidence is not strong, and the audit says so at its top
                         (INCLUDES_NON_STRONG_CODE, with the functions by strength).
-  --coex TRIAL          our libcoexist, from a c3-source-trial.json and the strong ledger entries (build_coex.py)
+  --coex [TRIAL]        our libcoexist: every body's strong ledger entry, or a c3-source-trial.json first (build_coex.py)
   --mac-libs DIR        our libnet80211/libpp/libcore (build_libs.py output), as build_coex.py and relink_app.py
                         link them: libmain after libpp, the no-ROM-Wi-Fi ROM script, retail-matched MAC IRAM
                         placement (sections_ours.ld), -u wifi_assert
@@ -41,6 +41,7 @@ from pathlib import Path
 
 PORT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PORT))
+sys.path.insert(0, str(PORT.parent.parent / "oracle" / "xtensa"))      # the oracle package (oracle/xtensa/oracle)
 import build_coex  # noqa: E402
 import build_phy  # noqa: E402
 import linkcmd  # noqa: E402
@@ -118,8 +119,12 @@ def main():
                          "are linked from C; the rest of libphy stays retail (the audit records the subset)")
     ap.add_argument("--phy-source", action="append", default=[], metavar="NAME=FILE",
                     help="investigation: compile FILE instead of the ledger source of NAME (recorded in the audit)")
-    ap.add_argument("--coex", metavar="TRIAL", help="our libcoexist from this c3-source-trial.json (build_coex.py)")
+    ap.add_argument("--coex", nargs="?", const="ledger", metavar="TRIAL",
+                    help="our libcoexist: the strong ledger entries (no value), or a c3-source-trial.json (build_coex.py)")
     ap.add_argument("--mac-libs", help="our MAC archives (build_libs.py output)")
+    ap.add_argument("--coverage", action="store_true",
+                    help="compile our libphy/libcoexist with -finstrument-functions for board reach (the app must link "
+                         "targets/esp32s3/coverage/s3_coverage.c and --wrap=app_main: phy_ab/build.sh COVERAGE=1)")
     args = ap.parse_args()
     if not (args.phy or args.coex or args.mac_libs):
         ap.error("choose at least one of --phy, --coex, --mac-libs")
@@ -129,6 +134,9 @@ def main():
     stem = linkcmd.stem(f"{args.target}_{args.stem}")
     report = dict(image=stem, libraries=[k for k, v in (("libphy", args.phy), ("libcoexist", args.coex), ("mac", args.mac_libs)) if v])
     phy = coex = None
+    if args.coverage:
+        build_phy.EXTRA_CFLAGS[:] = build_coex.EXTRA_CFLAGS[:] = ["-finstrument-functions"]
+        report["coverage"] = "instrumented: -finstrument-functions on our libphy/libcoexist (reach evidence image)"
     if args.phy:
         rows = build_phy.sources(strengths=SETS[args.phy_set])
         if args.phy_only:
@@ -146,7 +154,7 @@ def main():
             rows = [(name, Path(swap[name]).resolve(), renames, origin) if name in swap else (name, path, renames, origin)
                     for name, path, renames, origin in rows]
             report["phy_source_overrides"] = {name: str(Path(path).resolve()) for name, path in sorted(swap.items())}
-        ledger = json.loads((PORT / "oracle/s3-replacements.json").read_text())["entries"]
+        ledger = json.loads((PORT.parent.parent / "ledger/esp32s3.json").read_text())["entries"]
         by_strength = {}
         for name, *_ in rows:
             by_strength.setdefault(ledger[name]["evidence_strength"], []).append(name)
@@ -167,7 +175,7 @@ def main():
     if args.coex:
         coex_dir = out / "coex"
         coex_dir.mkdir(exist_ok=True)
-        rows = build_coex.sources(args.coex)
+        rows = build_coex.sources(None if args.coex == "ledger" else args.coex)
         coex = build_coex.prepare(rows, coex_dir)
     if args.mac_libs:
         import relink_app

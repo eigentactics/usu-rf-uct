@@ -7,16 +7,17 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 One JSON ledger per target. A body is identified by archive SHA-256, member, executable
 section and start offset; aliases at the same start share an entry.
 
-- `esp32c3.json`: 8,321 function entries (`entries`; 1,541 `whole`, 6,780 `candidate`) and
+- `esp32c3.json`: 8,321 function entries (`entries`; 1,614 `whole`, 6,707 `candidate`) and
   697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
 - `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. A port remains
   `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt
   under `tools/reach-receipts/esp32c3-rust/`.
-- `esp32s3.json`: 367 entries for ESP32-S3 `libphy` (270) and `libcoexist` (97, every body of the archive), all `candidate`.
+- `esp32s3.json`: 367 entries for ESP32-S3 `libphy` (270) and `libcoexist` (97, every body of the archive); 127 `whole` with a board reach receipt under `tools/reach-receipts/esp32s3/`, the rest `candidate`.
 - `efr32mg21.json`: the RAIL Arm M33 accessors, MGM210L PA data, and coherent 2.4 GHz channel config and shared metadata. Data parity is recorded separately from function grading. EFR32MG21 board reach receipts live under `tools/reach-receipts/efr32mg21/`.
 - `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,
   `receipts/efr32mg21/`: one public grading receipt per function entry (below).
 - `graded-verbatim.txt`: the S3-graded sources and their include closures, published byte for byte.
+- `esp32s3-fill-variants.json`: the S3 stack-fill and arena-seed re-grading of every `strong` entry (reduced: per entry the source hash, outcome, case count and variant run counts; no observations). `tools/test_s3_fill_variants.py` binds it to the ledger.
 
 These are the development ledgers with paths rewritten to this tree. They are not slimmed:
 the build and audit tools read most fields, including `notes`.

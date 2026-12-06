@@ -28,9 +28,9 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 83 have committed raw per-body grading receipts, while 8,238 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 1,541 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,780 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 83 have committed raw per-body grading receipts, while 8,238 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 1,614 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,707 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 497 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 274 `candidate`, 469 `strong`, 28 `partial`, 223 `whole`; 376 link in the default selectable Rust firmware and 223 have Rust-specific board caller receipts. |
-| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: all 367 S3 ledger entries are `candidate` (287 `strong`, 73 `fixture-held`). See below. |
+| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 367 S3 ledger entries, 127 `whole` (a board run reached the C from a verified call site) and 240 `candidate` (293 `strong`, 73 `fixture-held`). See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 20 `fixture-held`, 175 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
 
 The chips' mask ROMs stay in place. Some ledger bodies (982 on the C3) have copies in ROM
@@ -42,7 +42,7 @@ build. The ledger marks them with `runs_from: rom`.
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | libnet80211 | 1,222 | 773 | 449 | 1,113 | 97 | 0 | 6,763 / 6,949 |
-| libpp | 920 | 321 | 599 | 894 | 26 | 0 | 2,212 / 2,242 |
+| libpp | 920 | 336 | 584 | 894 | 26 | 0 | 2,212 / 2,242 |
 | libcore | 4 | 2 | 2 | 4 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 90 | 203 | 292 | 1 | 0 | 711 / 716 |
 | libcoexist | 96 | 24 | 72 | 96 | 0 | 0 | 259 / 259 |
@@ -53,11 +53,11 @@ build. The ledger marks them with `runs_from: rom`.
 | libbtbb | 35 | 0 | 35 | 35 | 0 | 0 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 16 | 0 | 768 / 792 |
 | libbttestmode | 217 | 0 | 217 | 199 | 18 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 331 | 1,184 | 1,191 | 324 | 0 | 5,352 / 6,262 |
+| libbtdm_app | 1,515 | 389 | 1,126 | 1,191 | 324 | 0 | 5,352 / 6,262 |
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 4,296 / 6,342 |
 | libble_mesh | 1,302 | 0 | 1,302 | 1,170 | 94 | 38 | 7,049 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 196 | 9 | 0 | 655 / 668 |
-| **Total** | **8,321** | **1,541** | **6,780** | **6,706** | **1,521** | **82** | |
+| **Total** | **8,321** | **1,614** | **6,707** | **6,706** | **1,521** | **82** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -77,12 +77,15 @@ BLE flash controller still have many `partial` bodies. Read the labels before re
 
 | Archive | Entries | `strong` | `survivors-pending` | `provisional` | `fixture-held` | Whole |
 |---|---:|---:|---:|---:|---:|---:|
-| libphy | 270 | 190 | 6 | 1 | 73 | 0 |
-| libcoexist | 97 | 97 | 0 | 0 | 0 | 0 |
-| **Total** | **367** | **287** | **6** | **1** | **73** | **0** |
+| libphy | 270 | 196 | 0 | 1 | 73 | 93 |
+| libcoexist | 97 | 97 | 0 | 0 | 0 | 34 |
+| **Total** | **367** | **293** | **0** | **1** | **73** | **127** |
 
-Every S3 entry is a `candidate`: graded on two independent emulators (xtemu and Unicorn's Xtensa
-port, which agree on all of them), none yet reached on hardware. `strong` means every retail
+Every S3 entry is graded on two independent emulators (xtemu and Unicorn's Xtensa port, which
+agree on all of them). 127 are `whole`: a coverage build of our libphy and libcoexist on an
+ESP32-S3 board reached each one's C from a real call site (a `call8`/`callx8` ending at the
+recorded return address), under Wi-Fi traffic, RF calibration boots, TX power and channel changes
+and BLE coexistence (`tools/reach-receipts/esp32s3/`); the rest are `candidate`. `strong` means every retail
 mutation was caught or its survivor class was approved by a second reviewer. A **fixture-held**
 entry was graded on a stored case search that still leaves retail mutation survivors without a
 class, so it can never be `strong` until the fixture is fixed; `survivors-pending` waits on a
@@ -101,10 +104,10 @@ MAC/coexistence side, not the PHY. Of the two anomalies found:
 - **Explained:** with strong libphy alone, a few stored calibration bytes (202, 370-378) were 1
   below retail's on one board. They are an analog RC-calibration reading taken about 100 µs after
   start; code placement shifts that moment by a few tens of µs, which moves the value by 1 LSB. It
-  is not a defect in the C: the oracle has no notion of time, and all 208 entries `strong` at the time also
-  pass its new stack-fill and arena-seed re-grading (a run recorded in the unpublished
-  investigation evidence, not yet in `ledger/receipts/`; grades made since run those variants
-  themselves). The A/B report now compares those bytes
+  is not a defect in the C: the oracle has no notion of time, and every `strong` entry passes its
+  stack-fill and arena-seed re-grading: all 287 at once on 2026-12-06, on both engines (17,434
+  stack-fill and 17,142 arena-seed runs), published in reduced form in
+  `ledger/esp32s3-fill-variants.json`. Every grade since runs those variants itself. The A/B report now compares those bytes
   as timing readings within ±1 of retail's pooled envelope.
 - **Open, under investigation:** the experimental all-accepted libphy with our MAC and libcoexist
   lost host reachability for 40-60 s in 2 of 4 runs on one board, one of them after a 10 s idle.

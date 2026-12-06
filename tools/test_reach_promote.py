@@ -104,6 +104,32 @@ class Reduce(unittest.TestCase):
                     p.unlink()
                 out.rmdir()
 
+    def test_ble_round_maps_removed_to_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            capture = Path(tmp)
+            (capture / "run.json").write_text(json.dumps({
+                "port": "x", "adapter": "c3-peer",
+                "images": {"retail": "aa" * 32, "removed": "bb" * 32, "restore": "cc" * 32}}))
+            (capture / "outcome.json").write_text(json.dumps({
+                "order": ["retail", "removed"], "rig_error": None, "seconds": 5.0,
+                "scenarios": {"retail": {"outcome": "passed", "sha256": "aa" * 32},
+                              "removed": {"outcome": "passed", "sha256": "bb" * 32}}}))
+            (capture / "coverage.json").write_text(json.dumps({"reached_bodies": []}))
+            elf = capture / "x.elf"
+            elf.write_bytes(b"elf")
+            out = ROOT / "evidence" / f"test-ble-{Path(tmp).name}-20261206T000000"
+            try:
+                run, outcome, _ = reach_reduce.reduce(capture, elf, out, ["ble"], ble=True)
+                self.assertEqual(run["images"]["source"], "bb" * 32)
+                self.assertEqual(run["security"], "ble")
+                self.assertEqual(run["ble_peer"], "c3-central")
+                self.assertEqual(outcome["scenarios"]["source"]["outcome"], "passed")
+                self.assertEqual(outcome["order"], ["retail", "source"])
+            finally:
+                for p in out.glob("*"):
+                    p.unlink()
+                out.rmdir()
+
     def test_round_name_needs_a_timestamp(self):
         with self.assertRaises(SystemExit):
             reach_reduce.reduce(Path("."), Path("."), ROOT / "evidence/c3-reach-01/no-stamp", [])

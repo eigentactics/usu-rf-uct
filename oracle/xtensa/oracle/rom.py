@@ -561,6 +561,27 @@ def with_stack_words(kinds, name, archive="libphy.a"):
     return "".join(tokens + ["x"] * (6 - len(tokens)) + ["i"] * words)
 
 
+# Callees that an ESP-IDF v6.1.1 application links from ESP-IDF's own C, not from the pinned archive: libphy.a's weak
+# definitions that components/esp_phy/src/phy_override.c replaces, and phy_enter/exit_critical (esp_phy/src/phy_init.c),
+# which no linked archive defines.  Their kinds follow those C declarations, never a pinned body: the body a weak
+# definition or an unrelated archive holds is not the code real callers reach (s3-lane finding, 2026-12-06: before
+# this, phy_exit_critical took librftest.a's 5-byte stub's kinds and its `level` argument was never compared).
+IDF_OVERRIDES = {
+    "phy_enter_critical": "",                  # uint32_t phy_enter_critical(void)
+    "phy_exit_critical": "i",                  # void phy_exit_critical(uint32_t level)
+    "phy_i2c_enter_critical": "",              # void phy_i2c_enter_critical(void)
+    "phy_i2c_exit_critical": "",               # void phy_i2c_exit_critical(void)
+    "phy_get_tsens_value": "",                 # int16_t phy_get_tsens_value(void)
+    "phy_set_pwdet_power": "i",                # void phy_set_pwdet_power(bool en)
+    "phy_set_tsens_power": "i",                # void phy_set_tsens_power(bool en)
+    "esp_phy_efuse_get_chip_ver_pkg": "",      # uint32_t esp_phy_efuse_get_chip_ver_pkg(void)
+    "esp_phy_efuse_get_mac": "p6",             # void esp_phy_efuse_get_mac(uint8_t *mac): the 6 bytes behind mac
+}
+# Other pinned archives whose definitions the application links for a callee its own archive does not define.
+# librftest.a and libbttestmode.a are RF-test builds only: never a source of kinds.
+LINKED_WITH = ("libbtbb.a",)
+
+
 @functools.lru_cache(maxsize=None)
 def callee_kinds(archive):
     """Integer argument kinds for everything a body of `archive` can reach, from the callee's own
@@ -574,16 +595,21 @@ def callee_kinds(archive):
         if body["archive"] == archive:
             names.update(body["names"])
     for name in sorted(names):
-        try:
-            found = catalog.args_read(catalog.find(name, archive))
-        except KeyError:
+        if name in IDF_OVERRIDES:
+            continue
+        found = None
+        for where in (archive, *LINKED_WITH):
             try:
-                found = catalog.args_read(catalog.find(name))
+                found = catalog.args_read(catalog.find(name, where))
+                break
             except KeyError:
-                found = args_read(name)
+                continue
+        else:
+            found = args_read(name)              # the mask ROM, or None: no kinds, and the callee fails closed
         if found and found[1]:
             out[name] = "i" * (max(found[0]) - 1 if found[0] else 0)
     out = {name: with_stack_words(kinds, name, archive) for name, kinds in out.items()}
+    out.update({name: kinds for name, kinds in IDF_OVERRIDES.items() if name in names})
     out.update(PRINTF)
     return out
 

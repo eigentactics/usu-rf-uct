@@ -513,7 +513,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -532,7 +532,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "4d01686fee34f13138e25d0a57e3be9c42ebfa4aa4e842b236233a0a414483aa",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/bias_reg_set.json"
   },
   "bt_chan_pwr_interp": {
    "archive": "libphy.a",
@@ -805,7 +806,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -824,14 +825,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "79b4757399edf748423ee017b14743a786f364eed22c5bbe371ba61c77fd7357",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/bt_tx_gain_init.json"
   },
   "bt_tx_pwctrl_init": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -881,14 +883,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "f9af784c057af946c7d4ea7e31e57cfe0052e9ffffe242fe24ece953d47dc460",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/bt_tx_pwctrl_init.json"
   },
   "bt_txdc_cal": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -914,14 +917,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "4e0ca5bbdf48c9c775f4e2bb21b454731fae342cbb71dae2c67be86069849082",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/bt_txdc_cal.json"
   },
   "bt_txiq_cal": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -947,7 +951,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "0752fa4d9bf71ffd258b2c81b9d157c503587f953067a58bcaf64cb79ba712d3",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/bt_txiq_cal.json"
   },
   "bt_txpwr_freq": {
    "archive": "libphy.a",
@@ -999,7 +1004,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1018,7 +1023,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "27a8de657f3b486bfd01b5aa8cc3eba1ec4ddf2a2539024a494fabc00d563f05",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/btbb_wifi_bb_cfg2.json"
   },
   "chan14_mic_cfg": {
    "archive": "libphy.a",
@@ -1097,7 +1103,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "8/8",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1138,7 +1144,7 @@
      "replacement": "303084"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 285/290 caught; 5 survivor(s) classified (4 equivalent, 1 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x160, 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit result:phyfun_slot_0x160: phyfun_slot_0x160 returns only values within 0x0: the possible ones of a2 at every return of its own pinned or ROM body (rom.result_mask). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 285/290 caught; 5 survivor(s) classified (4 equivalent, 1 outside-domain), review approved.",
    "offset": 40,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan",
@@ -1147,14 +1153,15 @@
    "source_kind": "claude-writer",
    "source_sha256": "800b3cca7c56a34287d120933b9ef5c319d21f1bf7bbbde51ee094c056b2dfee",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/chip_v7_set_chan.json"
   },
   "chip_v7_set_chan_ana": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1180,14 +1187,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "076964453d62200b88262e6a1217270769c92f26d20e47fc8033deae1f36a2c6",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/chip_v7_set_chan_ana.json"
   },
   "chip_v7_set_chan_misc": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1213,7 +1221,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "2e91c1bb2d4fe145079164fefb4b3e38f4764923e409a20e344799b31d51435c",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/chip_v7_set_chan_misc.json"
   },
   "chip_v7_set_chan_offset": {
    "archive": "libphy.a",
@@ -1249,7 +1258,7 @@
      "replacement": "bd05"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 154/157 caught; 3 survivor(s) classified (3 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 154/157 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.chip_v7_set_chan_offset",
@@ -1382,7 +1391,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "6/6",
    "contract": "coex_env+12 is NULL or a callable start callback.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1414,14 +1423,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "d8a685fc33aed458cea0a127e08f3ef0e300f16f346fb353cebe2b99e62b2da3",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_enable.json"
   },
   "coex_core_event_duration_get": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "14/14",
    "contract": "duration is NULL or writable.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1447,14 +1457,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "7883fe172a3712ea1d0c03227425980ef83fc95716ee93223f0a7e9b43d47f71",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_event_duration_get.json"
   },
   "coex_core_init": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1473,14 +1484,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "d0013d3ffcb2c78b9dcbab1c052aabb91367c816a8d272142ee6d33d1d160947",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_init.json"
   },
   "coex_core_lock": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "6/6",
    "contract": "coex_env+0 is NULL or a mutex handle.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1499,14 +1511,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "23e04eb5e456239ede0990b36fad5a135973149b5d67270ca3b6a49c79a7a192",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_lock.json"
   },
   "coex_core_pre_init": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "8/8",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1525,7 +1538,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "8d001814e16df1fce101e3105238b007d732bf56f5ebfef959552f98d6a0ab51",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_pre_init.json"
   },
   "coex_core_pti_get": {
    "archive": "libcoexist.a",
@@ -1597,7 +1611,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "Any pointer.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1616,7 +1630,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "6ad4edddc9a6d4437bcbe68186de5514b83d1b29c94c740f69b3117718921a38",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_register_start_cb.json"
   },
   "coex_core_release": {
    "archive": "libcoexist.a",
@@ -1701,7 +1716,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "Any event value.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1720,14 +1735,15 @@
    "source_kind": "worker",
    "source_sha256": "0aaaffb20921ce31ba811dba436e92e334a53564c4c1b789409f599b82d6531e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_timer_idx_get.json"
   },
   "coex_core_unlock$isra$0": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "6/6",
    "contract": "coex_env+0 is NULL or a mutex handle.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1746,14 +1762,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "347cca316ec41850bdd60437b8350a8d1b017990daaa6c9df8dbf36c92503a38",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_core_unlock_isra_0.json"
   },
   "coex_dbg_output": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "The registered callback is NULL or callable.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1772,7 +1789,8 @@
    "source_kind": "c3-alias",
    "source_sha256": "f5ed919fb4ccefdb3384b699a0d87661d4d7449e42d913239f18a0cd8b11d40a",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_dbg_output.json"
   },
   "coex_dbg_set_log_level": {
    "archive": "libcoexist.a",
@@ -1857,7 +1875,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -1876,7 +1894,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "c1bf47792be007c9c0d175858465ff89a0f3fb76511255e3f32d46db1b4943b0",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_enable.json"
   },
   "coex_event_duration_get": {
    "archive": "libcoexist.a",
@@ -2313,7 +2332,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2332,7 +2351,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "f33901f4677c270307ea1ccc23353edae4444aac71492325d384bfb01c8229ae",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_init.json"
   },
   "coex_is_running": {
    "archive": "libcoexist.a",
@@ -2365,7 +2385,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "libcoexist_reversion_git points to a string.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2384,7 +2404,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "c8c9258421d8be9278d899bb6bf0ba5f225a9822783484ef3c5059d2907c9215",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_pre_init.json"
   },
   "coex_preference_set": {
    "archive": "libcoexist.a",
@@ -2417,7 +2438,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "Any arguments.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2436,7 +2457,8 @@
    "source_kind": "worker",
    "source_sha256": "38353eb17b2c0c42198af68be1c44831e82f9f59f3f1e471bc1013db2b548402",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_pti_get.json"
   },
   "coex_pti_set": {
    "archive": "libcoexist.a",
@@ -2469,7 +2491,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "Any arguments.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2488,7 +2510,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "b8602d9ccf033213258565ab11232c6d965c45d12cd85002bb9267d6898df8b2",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_register_start_cb.json"
   },
   "coex_register_wifi_channel_change_callback": {
    "archive": "libcoexist.a",
@@ -2521,7 +2544,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2540,7 +2563,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "fa2e7e7c2e55c53337a49a43a3185b4f4aa61cce698f1fce03fd57f32847f71e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_rom_data_init.json"
   },
   "coex_rom_osi_funcs_deinit": {
    "archive": "libcoexist.a",
@@ -2573,7 +2597,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "4/4",
    "contract": "esp_coex_rom_version_get returns a string.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2592,14 +2616,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "11d7da8eea79ae3909802b2aac25ea36bd824bd71fe917b2478e98038688cbf8",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_rom_osi_funcs_init.json"
   },
   "coex_schm_change_phase": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "34/34",
    "contract": "coex_schm_env+0 is NULL or points to a scheme whose phase table covers the phase index; the callbacks at coex_schm_env+52 and +20 are NULL or callable.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2649,14 +2674,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "70e9518101f5dfa3ad42c3945b8dd9b4969015b6aeebbd8089af8a3893e810f2",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_change_phase.json"
   },
   "coex_schm_curr_period_get": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "4/4",
    "contract": "coex_schm_env+0 is NULL or points to a scheme.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2675,14 +2701,15 @@
    "source_kind": "coordinator-fix",
    "source_sha256": "cbc419e7e6f4dd221db1bc84c7676743bdd5384bf64b00b5c81b7bb83e5205ed",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_curr_period_get.json"
   },
   "coex_schm_curr_phase_get": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "6/6",
    "contract": "coex_schm_env+0 is NULL or points to a scheme.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2708,7 +2735,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "e34791806c9ceb4d3f42e145c7b4c97dc41dd2879d05d7c3381a1f2d885c375a",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_curr_phase_get.json"
   },
   "coex_schm_curr_phase_idx_get": {
    "archive": "libcoexist.a",
@@ -2904,7 +2932,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "4/4",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2923,14 +2951,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "1e85e4839b2b308d90e2ac901bd43efdc96c0ed1a67be48e2d7b21a42b1a32dc",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_init.json"
   },
   "coex_schm_interval_get": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -2949,7 +2978,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "7141e572649f5a91b94ec25cfe97e9b85583fc10a8fd40d8022438d31ca9e82c",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_interval_get.json"
   },
   "coex_schm_interval_set": {
    "archive": "libcoexist.a",
@@ -2989,7 +3019,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "8/8",
    "contract": "Any coex_schm_env contents.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3069,7 +3099,8 @@
    "source_kind": "coordinator-fix",
    "source_sha256": "925976217f0e1ea8d48714e013833df636fbce6e709325b58181546fb0ef7d3f",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_is_loop_allowed.json"
   },
   "coex_schm_lock": {
    "archive": "libcoexist.a",
@@ -3102,7 +3133,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3121,14 +3152,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "3763220c4bca122952776d5d2c25024ab5d697704627eba95ca03554252516d8",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_process_restart.json"
   },
   "coex_schm_register_callback": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "6/6",
    "contract": "Any arguments.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3147,14 +3179,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "6a46ba746f755b53ce12a3621acde1af31df37597ae375222b0c35e55fb668da",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_register_callback.json"
   },
   "coex_schm_status_bit_clear": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "14/14",
    "contract": "Any arguments.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3173,14 +3206,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "ac0f2bab8c07ad6e38eddb6abcf9a53554f50b47a44cc0f1dcd3333f0c847ddc",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_status_bit_clear.json"
   },
   "coex_schm_status_bit_set": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "24/24",
    "contract": "Any arguments.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3224,14 +3258,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "01907ad3c3846f52b5b3e13dccabe149d6f3edbeb1701bf974c0d3961a6eeb1f",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_status_bit_set.json"
   },
   "coex_schm_status_bitmap_get": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "Any coex_schm_env contents.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3281,14 +3316,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "06b56ca9d942a3a89d1f8f16e469c3907e595b742f4388ed01b0eb52eb5e2823",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_status_bitmap_get.json"
   },
   "coex_schm_status_change": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "226/226",
    "contract": "Any coex_schm_env status words.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3374,7 +3410,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "4e94170c640e23ed1105b0bbfc9cc01717d6880038f2646192e1bb65822f4ee7",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_status_change.json"
   },
   "coex_schm_status_get": {
    "archive": "libcoexist.a",
@@ -3407,7 +3444,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "None.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3426,7 +3463,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "1c537c10cccc0895dbd48aba6d6075abd810ede7745f2fc9cb66737194b2c7fe",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_schm_timeout_process.json"
   },
   "coex_schm_unlock": {
    "archive": "libcoexist.a",
@@ -3485,7 +3523,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "Any mask.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3517,14 +3555,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "406b0512c3807f9fa185c375d7a168f05c1c178b4bed41d2cfd693096bf5e879",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_status_get.json"
   },
   "coex_update_lpclk_interval": {
    "archive": "libcoexist.a",
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "2/2",
    "contract": "The registered callback is NULL or callable.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3543,7 +3582,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "7f939e0504d44703b54798c1d758a14e7a5ffcda451da8651b7a356a3c9273db",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_update_lpclk_interval.json"
   },
   "coex_version_get": {
    "archive": "libcoexist.a",
@@ -3665,7 +3705,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "4/4",
    "contract": "coex_schm_env+28 is NULL or a callable callback.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3684,7 +3724,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "9c54edf74284425f005b799a3616732124c1282535b105e03c7391a40bb20881",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_wifi_channel_set.json"
   },
   "coex_wifi_register_update_lpclk_callback": {
    "archive": "libcoexist.a",
@@ -3743,7 +3784,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "0/0",
    "contract": "Any arguments.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3762,7 +3803,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "2ced195302f92d2c52455eb2d47d3f53b830c21171fff13a0f1799106dd9b56e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/coex_wifi_request.json"
   },
   "dig_gain_check": {
    "archive": "libphy.a",
@@ -3885,7 +3927,7 @@
    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
    "branch_coverage": "8/8",
    "contract": "funcs is NULL or points to an adapter table of at least 80 bytes.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -3904,7 +3946,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "f30b7da3a9cbcf5729aa7da615c6ec151b8c89385cd46fee7dadaa61ed8c94fd",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/esp_coex_adapter_register.json"
   },
   "esp_coex_external_get_wire_type": {
    "archive": "libcoexist.a",
@@ -4339,7 +4382,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -4377,7 +4420,8 @@
    "source_kind": "worker",
    "source_sha256": "cae7f0de9abbd88a54780b81139c0d248dd04f5c241a1c4db54a172eae478545",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/force_txrx_off.json"
   },
   "freq_i2c_data_write": {
    "archive": "libphy.a",
@@ -4652,7 +4696,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -4671,14 +4715,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "69254e1f06dbe5e1624f3b970ca2a202c1faaad5e792fc91a6b7e424c40426e7",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_bias_ref_code.json"
   },
   "get_chip_version": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -4697,7 +4742,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "126db45181ca4dcd69cadb0f6b63991e1ba5af84152d2855b2205ad69c76b7f7",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_chip_version.json"
   },
   "get_dc_value": {
    "archive": "libphy.a",
@@ -4730,7 +4776,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -4749,14 +4795,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "e3fcbbbc7093efafe51709d5143ed2bdfc238f231f28fe1d07fc40f9fb42af14",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_fm_sar_dout.json"
   },
   "get_iq_value": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "8/8",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -4800,7 +4847,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "eb881ff40843bc319406c81ca6e004fffa2e1899dd83a1aa980a5fd5b5695101",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_iq_value.json"
   },
   "get_max_power": {
    "archive": "libphy.a",
@@ -4840,7 +4888,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -4859,7 +4907,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "9bc8e6a196f3efa7b0890975f4cf9b644ce35e2c3e52860353e0a4ab0b4e73a5",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_phy_version_str.json"
   },
   "get_pll_ref_code": {
    "archive": "libphy.a",
@@ -4999,7 +5048,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -5018,14 +5067,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "afa6093391e40d90318bd4a1a10ed2e6a768cb559b19a8de179f7c50978a9e30",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_power_db.json"
   },
   "get_rc_dout": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -5051,7 +5101,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "f9190683494d95eba92961d306f97f1024c5b76815c2f4e721bea1a8afd99680",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_rc_dout.json"
   },
   "get_rf_freq_cap": {
    "archive": "libphy.a",
@@ -5390,36 +5441,36 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/get_sar_sig_ref.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/get_sar_sig_ref.json",
+   "evidence_strength": "strong",
    "member": "phy_pwdet.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x14",
      "replacement": "972205"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1a",
      "replacement": "90a223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x23",
      "replacement": "972805"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x29",
      "replacement": "902823"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 70/74 caught; 4 survivor(s) classified (4 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 70/74 caught; 4 survivor(s) classified (4 equivalent), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.get_sar_sig_ref",
@@ -5427,17 +5478,15 @@
    "source_closure_sha256": "8826bbec842d58925d0afe6621a1bd67e211db7402f9c0e075fee9f124932407",
    "source_kind": "claude-writer",
    "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "get_temp_init": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -5456,7 +5505,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "ebeeb16f8d857ccd1c78ec314f2d989b50589d7fd01119ae85ae8edf03e6de20",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/get_temp_init.json"
   },
   "get_tone_sar_dout": {
    "archive": "libphy.a",
@@ -5815,7 +5865,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -5834,7 +5884,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "ab4e10131aac3d5aca23cfb2f441e673927ff36b72af94c79be72c4e78d26a49",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/i2c_bbpll_set.json"
   },
   "ic_set_extern_coex": {
    "archive": "libcoexist.a",
@@ -5938,7 +5989,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -5957,7 +6008,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "1425f91dd53bc738608b82426c0df569de115308119f93becade40d43e7304aa",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/noise_check_loop.json"
   },
   "pbus_print": {
    "archive": "libphy.a",
@@ -6498,7 +6550,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -6517,7 +6569,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "eab51ed9d6dd354a2cee49efde195244d81037722c8f04725f4238da84ec1b7a",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_bbpll_en_usb.json"
   },
   "phy_bt_power_track": {
    "archive": "libphy.a",
@@ -6861,7 +6914,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -6880,14 +6933,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "c7be516c392eb430b404f9a0d32450f0eae3744056accb3463de1303d47594f5",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_change_channel.json"
   },
   "phy_check_rx_sat": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "6/6",
    "contract": "Force the RX gain table, poll the saturation field 100 times, flag phy_param[0x2da].",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -6906,7 +6960,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "44622b700954928c6c9f10da5a6e6115bdbd5a864e13d71ea746bb354632eabd",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_check_rx_sat.json"
   },
   "phy_close_pa": {
    "archive": "libphy.a",
@@ -6946,7 +7001,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -6965,7 +7020,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "723b3e28cf0a00cf934dafb5e5224325d1566c9f4d40e8f1ecf56df617ccad27",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_close_rf.json"
   },
   "phy_dig_ldo_cal": {
    "archive": "libphy.a",
@@ -7185,7 +7241,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -7204,14 +7260,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "ec51e63763749ff1d6b3021d9be63e179c388239bce9e8ecd619343439e58879",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_dig_reg_backup.json"
   },
   "phy_disable_low_rate": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -7230,7 +7287,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "b5daea93343c9d55c0c03c4ffa793def2e2d57cd004152e5ab49697fd5845cc2",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_disable_low_rate.json"
   },
   "phy_enable_low_rate": {
    "archive": "libphy.a",
@@ -7484,7 +7542,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -7528,7 +7586,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "f5a66f707a4cdc153c2e5d158883326b67f3723d8cfd0bd969f41007c24790d4",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_force_rx_gain_trig.json"
   },
   "phy_freq_correct": {
    "archive": "libphy.a",
@@ -7782,7 +7841,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -7801,7 +7860,8 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "bb6efc87d6e9dd9179a69110c62deaf5182834df1830e3a08e373e242abf1f91",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_freq_module_resetn.json"
   },
   "phy_ftm_comp": {
    "archive": "libphy.a",
@@ -8195,7 +8255,7 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/promo2/phy_get_mac_addr.json",
+   "evidence": "local/s3-lane/promo3/phy_get_mac_addr.json",
    "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
@@ -8349,7 +8409,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -8368,7 +8428,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "2bf65fb22f3301db86b96e5284af0eddb4dcc4879f63beb070cf46c20bfad72d",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_get_rf_cal_version.json"
   },
   "phy_get_rfdata_num": {
    "archive": "libphy.a",
@@ -8401,7 +8462,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Fetch the ROM's PHY function table and install the libphy RAM overrides into its slots.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -8420,7 +8481,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "6d9c6b405d1f4756dbb91a03d89d8471fbe0f2787ae7df502cd6e23395ed34fc",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_get_romfunc_addr.json"
   },
   "phy_get_rssi": {
    "archive": "libphy.a",
@@ -8680,7 +8742,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -8699,14 +8761,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "2455c5ce1cbfc13ca5661c69ebc9a38c5edf1f8b3b33660f44194e1694328b4e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_get_vdd33.json"
   },
   "phy_i2c_bbtop_wakeup": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -8725,7 +8788,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "cfe9a5677e9d8c6772060340c3f9088ff39a0640b6a9011edb9e0855a3b722c7",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_i2c_bbtop_wakeup.json"
   },
   "phy_i2c_check": {
    "archive": "libphy.a",
@@ -8886,7 +8950,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -8905,7 +8969,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "bd5ad08228aa884da7cb73729b697e9d549f51c5066e765da44513beacfd4937",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_init_param_set.json"
   },
   "phy_internal_delay": {
    "archive": "libphy.a",
@@ -9053,7 +9118,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -9103,7 +9168,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "3a14591c4c6f776fe04d744a4b621dbd703aee249ce5a532515c38ea4a884c5e",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_rfcal_data_check.json"
   },
   "phy_rfcal_data_check_value": {
    "archive": "libphy.a",
@@ -9899,7 +9965,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -9918,7 +9984,8 @@
    "source_kind": "worker",
    "source_sha256": "8eee72295b485db6660aad052192e0cf49e5d1b337d7024b62ff4b6e4daffced",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_rx_table_init.json"
   },
   "phy_set_cca_cnt": {
    "archive": "libphy.a",
@@ -9958,7 +10025,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -9977,7 +10044,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "f1776446f565485792f159d04e8e9c9a9645c3c21ac742a264432ac157962464",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_set_freq.json"
   },
   "phy_set_mac_data": {
    "archive": "libphy.a",
@@ -10029,7 +10097,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -10048,7 +10116,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "73bca31b50193f541c93ba43ec2b64a0386b3c7121b7e3ce5b4dc5e61fb26d42",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_set_most_tpw.json"
   },
   "phy_set_pwdet_power": {
    "archive": "libphy.a",
@@ -10172,7 +10241,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -10198,7 +10267,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "b6f460082504ade312de038a60f40a9fc3a446d9bbf5e56ac494b8565e5e7eef",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_set_tx_seed.json"
   },
   "phy_set_wifi_mode_only": {
    "archive": "libphy.a",
@@ -10690,7 +10760,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -10709,14 +10779,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "b427a23b1b3132e240febabdfba852c37e3d8f3e46854343d092b98287eeb2e0",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_wait_freq_hw_hop_done.json"
   },
   "phy_wakeup_init": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -10735,7 +10806,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "d758259a85498290d850c88f4eb3d099c15154e6383ed6862fd4f9c85111c2ac",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_wakeup_init.json"
   },
   "phy_wftx_ref_set": {
    "archive": "libphy.a",
@@ -10787,7 +10859,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -10806,20 +10878,21 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "53516c01b022b296586f419bef69096935ef6dedc4fdb1d0a34ff6da2089b988",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_wifi_enable_set.json"
   },
   "phy_xpd_tsens": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_coordinator-smoke/phy_xpd_tsens.json",
+   "evidence": "local/s3-lane/promo3/phy_xpd_tsens.json",
    "evidence_strength": "strong",
    "member": "phy_api.o",
    "mutation_survivors": [],
@@ -10832,7 +10905,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "ee8750d9027abe07ece664ac565b14c099fa5f7ef6bb71fb004b74d7fad24053",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/phy_xpd_tsens.json"
   },
   "pll_cap_mem_update": {
    "archive": "libphy.a",
@@ -11024,7 +11098,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11043,14 +11117,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "b891f5140121b23cb04327c75f9b7e65a082da4daed0a4d37c4d62b3fec63e89",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/pwdet_code_cal.json"
   },
   "pwdet_ref_code": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11094,14 +11169,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "2e06dc77571b42c478193b93e8e8d26726050985f3a9e925dd8d252bd1a3c5f7",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/pwdet_ref_code.json"
   },
   "pwdet_tone_start": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11120,14 +11196,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "e9c7954e5bb79af2e893008c75d037a6ef562768248a6253d9f45a62f35bef6e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/pwdet_tone_start.json"
   },
   "pwr_limit_force": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11537,7 +11614,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/pwr_limit_force.json"
   },
   "ram_bb_reg_init": {
    "archive": "libphy.a",
@@ -11635,7 +11713,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11654,7 +11732,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "4945e2baf69f6b15b23d1bd11e6076ea33b93808aff8b10d2f7e8757e24d06f9",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_bt_set_tx_gain.json"
   },
   "ram_bt_track_pll_cap": {
    "archive": "libphy.a",
@@ -11667,24 +11746,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/promo2/ram_bt_track_pll_cap.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/ram_bt_track_pll_cap.json",
+   "evidence_strength": "strong",
    "member": "phy_track.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x17",
      "replacement": "5d0a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x46",
      "replacement": "bd04"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 158/160 caught; 2 survivor(s) classified (2 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x160, 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 158/160 caught; 2 survivor(s) classified (2 equivalent), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.ram_bt_track_pll_cap",
@@ -11692,17 +11771,15 @@
    "source_closure_sha256": "70bd8131519b6f925e787f8e56c3bf1c4cf9c501a3def3ce666c9bdcc53db892",
    "source_kind": "claude-writer",
    "source_sha256": "59eaf397f317e4efb68e149dca178672421eaa57f35b576a82eaf786db23c0de",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_bt_track_tx_power": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11721,7 +11798,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "ed1c1c881f33d8e0ba032d2dd250da56a02b7c67df47a2d43b7fce585a64b281",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_bt_track_tx_power.json"
   },
   "ram_check_noise_floor": {
    "archive": "libphy.a",
@@ -11874,7 +11952,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11891,7 +11969,7 @@
      "replacement": "bd05"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 87/88 caught; 1 survivor(s) classified (1 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164, 0x168 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 87/88 caught; 1 survivor(s) classified (1 equivalent), review approved.",
    "offset": 796,
    "provisional_questions": [],
    "section": ".iram1",
@@ -11900,14 +11978,15 @@
    "source_kind": "claude-writer",
    "source_sha256": "c999eafe9b2bf85482aa9652553c82dd6901070fcf155c51e47a2b4246810cc6",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_chip_i2c_readReg.json"
   },
   "ram_chip_i2c_writeReg": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -11960,7 +12039,7 @@
      "replacement": "00380098"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 188/195 caught; 7 survivor(s) classified (7 equivalent), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 188/195 caught; 7 survivor(s) classified (7 equivalent), review approved.",
    "offset": 908,
    "provisional_questions": [],
    "section": ".iram1",
@@ -11969,14 +12048,15 @@
    "source_kind": "claude-writer",
    "source_sha256": "e4988f3bddb9e744747ce2927a337a5779ee5b87f80364bef53dcd7c2f6fe449",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_chip_i2c_writeReg.json"
   },
   "ram_disable_wifi_agc": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -12044,14 +12124,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "4fb24f9a5e58a4a64175c74c6379c108d0dad2adb8e3f3786e72e725764ec5d8",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_disable_wifi_agc.json"
   },
   "ram_enable_wifi_agc": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -12083,14 +12164,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "f9149d893ea4af00539d409b75106eaa9eca4af8964ae03b84279bd836b35452",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_enable_wifi_agc.json"
   },
   "ram_fe_i2c_reg_renew": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -12188,7 +12270,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "ce7240804684e69ee7f3cd9dbab2b674a31e0a888a754ffba266ffecbcda92c3",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_fe_i2c_reg_renew.json"
   },
   "ram_get_chan_target_power": {
    "archive": "libphy.a",
@@ -21484,7 +21567,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "8/8",
    "contract": "Reset both I2C masters inside the critical section, polling bit 25 until clear.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -21503,7 +21586,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "e8706dc7c4e3d6d112ad78aa2d703c166df6b52297b8560fe4896d5700e0e49e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_i2c_master_reset.json"
   },
   "ram_iq_est_enable": {
    "archive": "libphy.a",
@@ -21701,7 +21785,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -21720,14 +21804,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "19e595c9ab55c81f06bca7d7434d1b6155435c88d08b757bcad89cbd6f219a4e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_phy_close_rf.json"
   },
   "ram_phy_dis_hw_set_freq": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -21746,14 +21831,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "09289e8c71033965064bd0adb49b1464646d72096e37d5463f0f5be3a032bc27",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_phy_dis_hw_set_freq.json"
   },
   "ram_phy_en_hw_set_freq": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -21772,7 +21858,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "35b5ef5c3a407172199e6db6f9d7721b9cc5ee14031bec0a45515068e237609a",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_phy_en_hw_set_freq.json"
   },
   "ram_phy_i2c_init1": {
    "archive": "libphy.a",
@@ -21960,7 +22047,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -21979,7 +22066,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "1859ab8ae6d6625911db2c38a4d267696d5be7c9587842339c307d5411e80891",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_read_sar2_code.json"
   },
   "ram_set_chan_cal_interp": {
    "archive": "libphy.a",
@@ -22126,7 +22214,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -22145,14 +22233,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "477fd96b85f37143ab2a2d21e1ba26370e51f2efc68cab746ea2f1ecf07c5926",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_set_noise_floor.json"
   },
   "ram_set_pbus_reg": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -22171,7 +22260,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "922a8bcf148f6648d7d36809d3640f25d5c458d520089715c4f4dadf2111085d",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_set_pbus_reg.json"
   },
   "ram_set_txcap_reg": {
    "archive": "libphy.a",
@@ -22512,7 +22602,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -22531,7 +22621,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "81090b891dd5ce128a201a636c44d6c280235c96f6108b4bbcc086728a140af9",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_tsens_temp_read.json"
   },
   "ram_tsens_temp_read_new": {
    "archive": "libphy.a",
@@ -23981,36 +24072,36 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/promo2/ram_tx_pwctrl_background.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/ram_tx_pwctrl_background.json",
+   "evidence_strength": "strong",
    "member": "phy_track.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x1d",
      "replacement": "7d0a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "bd06"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0x6",
      "replacement": "202084"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0xb",
      "replacement": "303084"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x164, 0x28c keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit arg0: argument 0 (a2) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a2 (1 call(s): extui 8 x1); address never taken. Class (b) domain limit arg1: argument 1 (a3) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a3 (1 call(s): extui 8 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 155/159 caught; 4 survivor(s) classified (2 equivalent, 2 outside-domain), review approved.",
    "offset": 16,
    "provisional_questions": [],
    "section": ".text.ram_tx_pwctrl_background",
@@ -24018,10 +24109,8 @@
    "source_closure_sha256": "397e4c2d063bfc4636eb3eca04c31c1dfb58f1a7ad73cc2e1f9b06b667100137",
    "source_kind": "claude-writer",
    "source_sha256": "2598519749cf31c0f3737f997d98a2aec7867495b9ca0d228931452144ce439a",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ram_wifi_get_tx_gain": {
    "archive": "libphy.a",
@@ -24158,7 +24247,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -24177,7 +24266,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "cb800cd608a7775fe4280eef54bd57f430682e3101e99ed40dc3e2edfbb9fe6d",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_wifi_track_tx_power.json"
   },
   "ram_wifi_tx_dig_gain": {
    "archive": "libphy.a",
@@ -24262,7 +24352,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -24360,14 +24450,15 @@
    "source_kind": "claude-writer",
    "source_sha256": "3f61ddbd75047a766578a9bd4957bf20a2049d6fe702b6d0e753ba3d364a0b5c",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_wifi_tx_dig_gain_reg.json"
   },
   "ram_write_pll_cap": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -24386,7 +24477,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "82cd205a587f4fb104628e22b8331b3141fd2dcfe41ee03e6820bfb677983848",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/ram_write_pll_cap.json"
   },
   "rc_cal": {
    "archive": "libphy.a",
@@ -24917,7 +25009,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -24936,7 +25028,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "9e30e5f211df20b823d4821aa2027aff704305a2ce28984fbf75221b3e100093",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/read_pll_cap.json"
   },
   "register_chipv7_phy": {
    "archive": "libphy.a",
@@ -25182,7 +25275,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -25201,14 +25294,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "70345d6a7810c2e30e7404733bfb30e17e61f259b84dc57343f6ddbebedaeb0e",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/restart_cal.json"
   },
   "rf_cal_data_backup": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -25227,14 +25321,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "ef1929388dae84bf4c91bb603afa476bcc9ed1623f9d09bbf3028e9dcb92cd5f",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rf_cal_data_backup.json"
   },
   "rf_cal_data_recovery": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -25253,7 +25348,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "986755661df083877a18f90a8311cec6ccd307094cbe6a5663ba5ae40fbecc19",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rf_cal_data_recovery.json"
   },
   "rf_init": {
    "archive": "libphy.a",
@@ -27071,7 +27167,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -27103,7 +27199,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "16cb8070b3cc7e86ac45796cec5bd0d6fc87070c4f86bca4807edede5936a1d2",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rfcal_rxiq.json"
   },
   "rfcal_txcap": {
    "archive": "libphy.a",
@@ -27483,7 +27580,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -27506,7 +27603,7 @@
      "replacement": "b80b0080"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 111/113 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Class (b) domain limit arg1: argument 1 (a3) is below 2^8; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a3 (2 call(s): extui 8 x1, l8ui 8 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 111/113 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.rfpll_set_freq",
@@ -27515,14 +27612,15 @@
    "source_kind": "claude-writer",
    "source_sha256": "5c30d1cb4bbc7970fcfa8b6fc433a4239d9c220355a5af844a800248109dea33",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rfpll_set_freq.json"
   },
   "rfrx_sat_rst": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -27548,7 +27646,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "1d8f4e8f92f9989d423ab3548a8fe25d9cdbe1b3bc4a497a65bbd16fc103a5fb",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rfrx_sat_rst.json"
   },
   "rom_agc_reg_init": {
    "archive": "libphy.a",
@@ -32906,30 +33005,30 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/rom_phy_reg_init.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/rom_phy_reg_init.json",
+   "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "1c1a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "0c0a"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x48",
      "replacement": "0c2a"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 165/168 caught; 3 survivor(s) classified (3 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x70, 0xb4, 0x134, 0x13c, 0x238, 0x284 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 165/168 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 164,
    "provisional_questions": [],
    "section": ".iram1",
@@ -32937,10 +33036,8 @@
    "source_closure_sha256": "e596f840a6fb844d381c4ffe8dddc2a6349e903e1fa8a55accf38f466a5ae204",
    "source_kind": "claude-writer",
    "source_sha256": "f5d263461ee6d242c53874b867290c1944d065eb856a4b71be9be1fb3b58bcae",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "rom_phy_xpd_rf": {
    "archive": "libphy.a",
@@ -33030,7 +33127,7 @@
      "replacement": "0040ffff"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 305/317 caught; 12 survivor(s) classified (11 equivalent, 1 outside-domain), review approved.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Scope condition (survivor reviews 01/02): the approved survivor classes rely on g_phyFuns slot(s) 0x160, 0x164 keeping the ROM functions phy_get_romfunc_addr installs; nothing in the pinned archives, the ROM or ESP-IDF v6.1.1 rewrites them at run time. A firmware that does must reopen them. Class (b) domain limit result:phyfun_slot_0x160: phyfun_slot_0x160 returns only values within 0x0: the possible ones of a2 at every return of its own pinned or ROM body (rom.result_mask). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 305/317 caught; 12 survivor(s) classified (11 equivalent, 1 outside-domain), review approved.",
    "offset": 28,
    "provisional_questions": [],
    "section": ".iram1",
@@ -33209,7 +33306,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -33331,14 +33428,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "a83f3c3e28a65ad2668e9df1ea01a46df380febfd3b4c8ae4d5bb3b815797c0c",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rx_11b_opt.json"
   },
   "rx_agc_reg_opt": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -33454,7 +33552,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "bcccdead0a8e51fc96c5d1324d30f57c0cece396355f7c63f58db5be4a959210",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/rx_agc_reg_opt.json"
   },
   "rx_blocking_set": {
    "archive": "libphy.a",
@@ -33946,7 +34045,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -33965,7 +34064,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "561f4a3e451479cf46588e701c23c89275cc170f126c30a39f826e6b78bd9439",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/save_pbus_reg.json"
   },
   "set_adc_rand": {
    "archive": "libphy.a",
@@ -34094,7 +34194,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -34156,14 +34256,15 @@
    "source_kind": "c3-reconstruction",
    "source_sha256": "2a432d49f63116c0f57fd6ce32d2f5a5def86181cdeef2e42a9c413a17f866eb",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/set_chan_freq_hw_init.json"
   },
   "set_chan_freq_sw_start": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -34213,14 +34314,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "28fa45aabcee0b64fbaedce75670fc3dafff3f9c235e47d2b419a025a1b4b31a",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/set_chan_freq_sw_start.json"
   },
   "set_chanfreq": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -34246,14 +34348,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "1b414841daa385793a3d68ac7a61a16ea90a7d67deded20b572e1d9c013f7728",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/set_chanfreq.json"
   },
   "set_channel_rfpll_freq": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -34423,7 +34526,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "3ab01517fb06438e29fc63186c0860c426fd98afae9f9f4369b3dc194dd68138",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/set_channel_rfpll_freq.json"
   },
   "set_pbus_mem": {
    "archive": "libphy.a",
@@ -34983,7 +35087,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -35009,14 +35113,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "733ba30f72ca808ea3d486f751bfdfc5f4cb9315dfa9d45bf87c3a2e645f168b",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/set_rf_freq_offset.json"
   },
   "set_rfpll_freq": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -35042,7 +35147,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "a89458f0d9b087e3f758abb6e8d15be6f1fb7053476bd3f0a905eea9533c9732",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/set_rfpll_freq.json"
   },
   "set_rx_gain_cal_iq": {
    "archive": "libphy.a",
@@ -38104,7 +38210,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -38160,14 +38266,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "c85eba1182129e4f01d14a247c39c35af3404ac10e1ef09deab35ed85d8ee0a1",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/start_tx_tone_step.json"
   },
   "stop_tx_tone": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "6/6",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -38186,7 +38293,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "3d10292153271f6d9479e2e64a2cf9012995a6bf78bda58e04466088e46fd5e3",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/stop_tx_tone.json"
   },
   "target_power_backoff": {
    "archive": "libphy.a",
@@ -39075,24 +39183,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "local/s3-lane/w8b/tsens_dac_to_index.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/tsens_dac_to_index.json",
+   "evidence_strength": "strong",
    "member": "phy_tsens.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0x3",
      "replacement": "208064"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-02)",
      "class": "outside-domain",
      "offset": "0x3",
      "replacement": "208084"
     }
    ],
-   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 44/46 caught; 2 survivor(s) classified (2 outside-domain), review pending.",
+   "notes": "Written by a Claude writer subagent (s3-lane) from the retail disassembly and packet only (header in the file). Class (b) domain limit arg0: argument 0 (a2) is below 2^4; cases and survivor classes do not vary its other bits. Evidence: every pinned caller extends a2 (1 call(s): extui 4 x1); address never taken. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 44/46 caught; 2 survivor(s) classified (2 outside-domain), review approved.",
    "offset": 0,
    "provisional_questions": [],
    "section": ".text.tsens_dac_to_index",
@@ -39100,23 +39208,21 @@
    "source_closure_sha256": "054bb3b81711ed643ceef4dc5d24148ff502256b02ef12558176ef7604e6d053",
    "source_kind": "claude-writer",
    "source_sha256": "ce57eec09097d6cda8211ec40685cb01f4d65d65eea66548b9f3a96f96840d3b",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "tsens_read_init_new": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_coordinator-smoke/tsens_read_init_new.json",
+   "evidence": "local/s3-lane/promo3/tsens_read_init_new.json",
    "evidence_strength": "strong",
    "member": "phy_tsens.o",
    "mutation_survivors": [],
@@ -39129,7 +39235,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "f51501b80808b4196c4e9d4c11ebc66885e6f56a0148405b7daf330cbdc649a0",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/tsens_read_init_new.json"
   },
   "tx_cap_init": {
    "archive": "libphy.a",
@@ -39529,7 +39636,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -39548,7 +39655,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "2bcfa121d2391ea81d03c66d1484591799c4a828bc723b038bde4fc277926270",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/tx_pwctrl_init.json"
   },
   "tx_pwctrl_init_cal": {
    "archive": "libphy.a",
@@ -39885,7 +39993,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -39911,14 +40019,15 @@
    "source_kind": "worker",
    "source_sha256": "d37bb800546e1b6ba4a7467b58f226a24d75676b1efd90220f53402b7ce1782b",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/txcal_debuge_mode.json"
   },
   "txcal_work_mode": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -39937,14 +40046,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "58e90386ef187bb8752a3abfaea68b91061ac8de7fba4afca7ef66253259dca9",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/txcal_work_mode.json"
   },
   "txdc_cal_init": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -39963,7 +40073,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "26ea9a2f245bf4ef9819871bc5a6540a3890a70f613f0aca58047536b35f30df",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/txdc_cal_init.json"
   },
   "txdc_cal_v70": {
    "archive": "libphy.a",
@@ -40361,84 +40472,84 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/txiq_cal_init.json",
-   "evidence_strength": "survivors-pending",
+   "evidence": "local/s3-lane/promo3/txiq_cal_init.json",
+   "evidence_strength": "strong",
    "member": "phy_tx_cal.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "902223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "802233"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x26",
      "replacement": "40f430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x2c",
      "replacement": "40a430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x38",
      "replacement": "90ee23"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x38",
      "replacement": "80ee33"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "90ee23"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "80ee33"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x4b",
      "replacement": "40a430"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x1e",
      "replacement": "702223"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x38",
      "replacement": "70ee23"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-01)",
      "class": "equivalent",
      "offset": "0x43",
      "replacement": "70ee23"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/simple/txiq_cal_init.c (claude-writer, 24 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 213/225 caught; 12 survivor(s) classified (12 equivalent), review pending.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Also accepted under this fixture: oracle/xtensa/oracle/candidates/phy/simple/txiq_cal_init.c (claude-writer, 24 lines). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 213/225 caught; 12 survivor(s) classified (12 equivalent), review approved.",
    "offset": 28,
    "provisional_questions": [],
    "section": ".text.txiq_cal_init",
@@ -40446,10 +40557,8 @@
    "source_closure_sha256": "9e127c5bb53ea4bc857d79991d01ee2b8bd1133cbbb77ebb721767445ea849c0",
    "source_kind": "claude-writer",
    "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
-   "strength_blockers": [
-    "survivor-review-pending"
-   ],
-   "survivor_approval": "pending"
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "txiq_cover": {
    "archive": "libphy.a",
@@ -40613,7 +40722,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -40723,14 +40832,15 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "228cff0531d58810c9813e69e9c52894644b3068eb93217bcee91a18d79a7ef7",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/txiq_get_mis_pwr.json"
   },
   "txiq_set_reg": {
    "archive": "libphy.a",
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "10/10",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -40762,7 +40872,8 @@
    "source_kind": "worker",
    "source_sha256": "d1c42584de46c0eca542d97d8d64b5a237e2274b30b7c04a7d0ddc2c42de7adf",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/txiq_set_reg.json"
   },
   "txpwr_offset": {
    "archive": "libphy.a",
@@ -41142,7 +41253,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "4/4",
    "contract": "Poll the frequency-set busy flag against the MAC timer; reset and log after 1000 ticks.",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -41161,7 +41272,8 @@
    "source_kind": "coordinator-smoke",
    "source_sha256": "88afc478973ae1fe9754513bafebf732660623bc46b1246b6e6c00ae19e3e477",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/wait_freq_set_busy.json"
   },
   "wait_hw_freq_busy": {
    "archive": "libphy.a",
@@ -41194,7 +41306,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "6/6",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -41226,7 +41338,8 @@
    "source_kind": "worker",
    "source_sha256": "693bd1d8fa75bd3a29960f66d67d2663f59a7bb6b66c7a27c7ecd8daeab84ea0",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/wait_rfpll_cal_end.json"
   },
   "wifi_rifs_mode_en": {
    "archive": "libphy.a",
@@ -41266,7 +41379,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "2/2",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -41316,7 +41429,8 @@
    "source_kind": "claude-writer",
    "source_sha256": "af2c9a67c70c72b4980358d68e8744591fdbe24d173cf3a59fd3a208f5d459cb",
    "strength_blockers": [],
-   "survivor_approval": "approved"
+   "survivor_approval": "approved",
+   "reach_receipt": "tools/reach-receipts/esp32s3/wr_rf_freq_mem.json"
   },
   "write_freq_mem_all": {
    "archive": "libphy.a",
@@ -41349,7 +41463,7 @@
    "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
    "branch_coverage": "0/0",
    "contract": "Any register arguments and state for which the retail body runs to its return (searched cases).",
-   "coverage": "candidate",
+   "coverage": "whole",
    "dual_engine": "agree",
    "engines": [
     "xtemu",
@@ -41368,7 +41482,8 @@
    "source_kind": "worker",
    "source_sha256": "389fdaf28fda63d00d9eb1084d7ba4e03765e93609b0e9ce8ee8e02b3fef74dc",
    "strength_blockers": [],
-   "survivor_approval": "none"
+   "survivor_approval": "none",
+   "reach_receipt": "tools/reach-receipts/esp32s3/write_rfpll_sdm.json"
   }
  },
  "target": "ESP32-S3 ESP-IDF v6.1.1"

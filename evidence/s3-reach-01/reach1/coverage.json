@@ -1,0 +1,1021 @@
+{
+ "cover_done": [
+  132,
+  0
+ ],
+ "image_elf_sha256": "076baef3a4e78669d7819844a4eb2e290263c7a8c9de1bdf738b47c6bbcef159",
+ "phase": "reach1",
+ "reached": {
+  "bias_reg_set": [
+   {
+    "caller": "rf_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d6fd"
+   }
+  ],
+  "bt_tx_gain_init": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d1ee"
+   }
+  ],
+  "bt_tx_pwctrl_init": [
+   {
+    "caller": "bt_tx_gain_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204a635"
+   }
+  ],
+  "bt_txdc_cal": [
+   {
+    "caller": "bt_tx_gain_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204a62f"
+   }
+  ],
+  "bt_txiq_cal": [
+   {
+    "caller": "bt_tx_gain_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204a632"
+   }
+  ],
+  "btbb_wifi_bb_cfg2": [
+   {
+    "caller": "ram_fe_i2c_reg_renew",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037e25c"
+   }
+  ],
+  "chip_v7_set_chan": [
+   {
+    "caller": "phy_2448m_spur_pwr",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4205106c"
+   }
+  ],
+  "chip_v7_set_chan_ana": [
+   {
+    "caller": "set_rx_gain_cal_dc",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42050c8f"
+   }
+  ],
+  "chip_v7_set_chan_misc": [
+   {
+    "caller": "chip_v7_set_chan",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204aac9"
+   }
+  ],
+  "coex_core_enable": [
+   {
+    "caller": "coex_enable",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4205204b"
+   }
+  ],
+  "coex_core_event_duration_get": [
+   {
+    "caller": "coex_event_duration_get",
+    "in_rom": true,
+    "insn": "callx8",
+    "site": "0x4003926e"
+   }
+  ],
+  "coex_core_init": [
+   {
+    "caller": "coex_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051fd7"
+   }
+  ],
+  "coex_core_lock": [
+   {
+    "caller": "coex_core_pre_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4205230c"
+   }
+  ],
+  "coex_core_pre_init": [
+   {
+    "caller": "coex_pre_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051f9b"
+   }
+  ],
+  "coex_core_register_start_cb": [
+   {
+    "caller": "coex_register_start_cb",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052101"
+   }
+  ],
+  "coex_core_timer_idx_get": [
+   {
+    "caller": "coex_core_release",
+    "in_rom": true,
+    "insn": "callx8",
+    "site": "0x40039355"
+   }
+  ],
+  "coex_core_unlock$isra$0": [
+   {
+    "caller": "coex_core_pre_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052319"
+   }
+  ],
+  "coex_dbg_output": [
+   {
+    "caller": "coex_schm_change_phase",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x420529ef"
+   }
+  ],
+  "coex_enable": [
+   {
+    "caller": "coex_enable_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b53df"
+   }
+  ],
+  "coex_init": [
+   {
+    "caller": "esp_wifi_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42034356"
+   }
+  ],
+  "coex_pre_init": [
+   {
+    "caller": "__esp_sys_init_fn_init_coexist",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4200eab9"
+   }
+  ],
+  "coex_pti_get": [
+   {
+    "caller": "coex_pti_get_wrapper",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x40382d8a"
+   }
+  ],
+  "coex_register_start_cb": [
+   {
+    "caller": "coex_register_start_cb_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b5349"
+   }
+  ],
+  "coex_rom_data_init": [
+   {
+    "caller": "coex_rom_osi_funcs_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052566"
+   }
+  ],
+  "coex_rom_osi_funcs_init": [
+   {
+    "caller": "coex_core_pre_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052314"
+   }
+  ],
+  "coex_schm_change_phase": [
+   {
+    "caller": "coex_schm_process_restart",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052e59"
+   }
+  ],
+  "coex_schm_curr_period_get": [
+   {
+    "caller": "coex_schm_curr_period_get_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b537f"
+   }
+  ],
+  "coex_schm_curr_phase_get": [
+   {
+    "caller": "coex_schm_curr_phase_get_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b5373"
+   }
+  ],
+  "coex_schm_init": [
+   {
+    "caller": "coex_core_pre_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420522e4"
+   }
+  ],
+  "coex_schm_interval_get": [
+   {
+    "caller": "coex_schm_interval_get_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b538b"
+   }
+  ],
+  "coex_schm_is_loop_allowed": [
+   {
+    "caller": "coex_schm_status_bit_set",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052ad8"
+   }
+  ],
+  "coex_schm_process_restart": [
+   {
+    "caller": "coex_schm_process_restart_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b5367"
+   }
+  ],
+  "coex_schm_register_callback": [
+   {
+    "caller": "coex_schm_register_cb_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b5359"
+   }
+  ],
+  "coex_schm_status_bit_clear": [
+   {
+    "caller": "coex_schm_status_bit_clear_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b53ad"
+   }
+  ],
+  "coex_schm_status_bit_set": [
+   {
+    "caller": "coex_schm_status_bit_set_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b539d"
+   }
+  ],
+  "coex_schm_status_bitmap_get": [
+   {
+    "caller": "coex_status_get",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037eea4"
+   }
+  ],
+  "coex_schm_status_change": [
+   {
+    "caller": "coex_schm_status_bit_set",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42052afd"
+   }
+  ],
+  "coex_status_get": [
+   {
+    "caller": "coex_status_get_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037dabd"
+   }
+  ],
+  "coex_update_lpclk_interval": [
+   {
+    "caller": "btdm_low_power_mode_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4201b3e2"
+   }
+  ],
+  "coex_wifi_channel_set": [
+   {
+    "caller": "coex_wifi_channel_set_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b53bd"
+   }
+  ],
+  "coex_wifi_request": [
+   {
+    "caller": "coex_wifi_request_wrapper",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420b53cd"
+   }
+  ],
+  "esp_coex_adapter_register": [
+   {
+    "caller": "__esp_sys_init_fn_init_coexist",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4200eab6"
+   }
+  ],
+  "force_txrx_off": [
+   {
+    "caller": "chip_v7_set_chan",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204aaaf"
+   }
+  ],
+  "get_bias_ref_code": [
+   {
+    "caller": "set_chan_freq_hw_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c1cb"
+   }
+  ],
+  "get_chip_version": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d800"
+   }
+  ],
+  "get_fm_sar_dout": [
+   {
+    "caller": "get_power_db",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204af03"
+   }
+  ],
+  "get_iq_value": [
+   {
+    "caller": "phy_rfcal_data_check_value",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d53f"
+   }
+  ],
+  "get_phy_version_str": [
+   {
+    "caller": "esp_phy_load_cal_and_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42031033"
+   }
+  ],
+  "get_power_db": [
+   {
+    "caller": "get_power_atten",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051775"
+   }
+  ],
+  "get_rc_dout": [
+   {
+    "caller": "rc_cal",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204ed77"
+   }
+  ],
+  "get_temp_init": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d8a9"
+   }
+  ],
+  "i2c_bbpll_set": [
+   {
+    "caller": "rf_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d708"
+   }
+  ],
+  "noise_check_loop": [
+   {
+    "caller": "pm_noise_check",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42073309"
+   }
+  ],
+  "phy_bbpll_en_usb": [
+   {
+    "caller": "esp_phy_load_cal_and_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420310b1"
+   }
+  ],
+  "phy_change_channel": [
+   {
+    "caller": "libnet80211.a(wl_chm.o):.text.chm_phy_change_channel$constprop$0",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4205969e"
+   }
+  ],
+  "phy_check_rx_sat": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d201"
+   }
+  ],
+  "phy_close_rf": [
+   {
+    "caller": "esp_phy_disable",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x42030e10"
+   }
+  ],
+  "phy_dig_reg_backup": [
+   {
+    "caller": "phy_digital_regs_store",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x42030bb1"
+   }
+  ],
+  "phy_disable_low_rate": [
+   {
+    "caller": "hal_mac_disable_low_rate",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4207b41a"
+   }
+  ],
+  "phy_force_rx_gain_trig": [
+   {
+    "caller": "phy_check_rx_sat",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204b2cb"
+   }
+  ],
+  "phy_freq_module_resetn": [
+   {
+    "caller": "rf_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d70e"
+   }
+  ],
+  "phy_get_rf_cal_version": [
+   {
+    "caller": "get_phy_version_str",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204aeaf"
+   }
+  ],
+  "phy_get_romfunc_addr": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d808"
+   }
+  ],
+  "phy_get_vdd33": [
+   {
+    "caller": "txpwr_offset",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d0b6"
+   }
+  ],
+  "phy_i2c_bbtop_wakeup": [
+   {
+    "caller": "ram_phy_wakeup_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037e963"
+   }
+  ],
+  "phy_init_param_set": [
+   {
+    "caller": "esp_phy_load_cal_and_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42031054"
+   }
+  ],
+  "phy_rfcal_data_check": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d847"
+   }
+  ],
+  "phy_rx_table_init": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d1f9"
+   }
+  ],
+  "phy_set_freq": [
+   {
+    "caller": "phy_2448m_spur_pwr",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051075"
+   }
+  ],
+  "phy_set_most_tpw": [
+   {
+    "caller": "wifi_set_max_tpw",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4206444e"
+   }
+  ],
+  "phy_set_tx_seed": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d230"
+   }
+  ],
+  "phy_wait_freq_hw_hop_done": [
+   {
+    "caller": "esp_phy_disable",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42030e19"
+   }
+  ],
+  "phy_wakeup_init": [
+   {
+    "caller": "esp_phy_enable",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x420311d4"
+   }
+  ],
+  "phy_wifi_enable_set": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d25e"
+   }
+  ],
+  "phy_xpd_tsens": [
+   {
+    "caller": "esp_phy_disable",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x42030e16"
+   }
+  ],
+  "pwdet_code_cal": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d1cd"
+   }
+  ],
+  "pwdet_ref_code": [
+   {
+    "caller": "pwdet_code_cal",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204b931"
+   }
+  ],
+  "pwdet_tone_start": [
+   {
+    "caller": "get_tone_sar_dout",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204eeec"
+   }
+  ],
+  "pwr_limit_force": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d805"
+   }
+  ],
+  "ram_bt_set_tx_gain": [
+   {
+    "caller": "bt_tx_gain_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204a644"
+   }
+  ],
+  "ram_bt_track_tx_power": [
+   {
+    "caller": "phy_param_track_tot",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d14e"
+   }
+  ],
+  "ram_chip_i2c_readReg": [
+   {
+    "caller": "rom_i2c_readReg",
+    "in_rom": true,
+    "insn": "callx8",
+    "site": "0x4003580d"
+   }
+  ],
+  "ram_chip_i2c_writeReg": [
+   {
+    "caller": "rom_i2c_writeReg",
+    "in_rom": true,
+    "insn": "callx8",
+    "site": "0x40035897"
+   }
+  ],
+  "ram_disable_wifi_agc": [
+   {
+    "caller": "chip_v7_set_chan",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204aaaa"
+   }
+  ],
+  "ram_enable_wifi_agc": [
+   {
+    "caller": "chip_v7_set_chan",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204aaf3"
+   }
+  ],
+  "ram_fe_i2c_reg_renew": [
+   {
+    "caller": "rf_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d73a"
+   }
+  ],
+  "ram_i2c_master_reset": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d81e"
+   }
+  ],
+  "ram_phy_close_rf": [
+   {
+    "caller": "phy_close_rf",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037dd14"
+   }
+  ],
+  "ram_phy_dis_hw_set_freq": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d816"
+   }
+  ],
+  "ram_phy_en_hw_set_freq": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d91f"
+   }
+  ],
+  "ram_read_sar2_code": [
+   {
+    "caller": "rom_get_sar2_vol",
+    "in_rom": true,
+    "insn": "callx8",
+    "site": "0x40036b2d"
+   }
+  ],
+  "ram_set_noise_floor": [
+   {
+    "caller": "rom_set_chan_reg",
+    "in_rom": true,
+    "insn": "callx8",
+    "site": "0x4003746b"
+   }
+  ],
+  "ram_set_pbus_reg": [
+   {
+    "caller": "ram_phy_wakeup_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4037e8e7"
+   }
+  ],
+  "ram_tsens_temp_read": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d1f6"
+   }
+  ],
+  "ram_wifi_track_tx_power": [
+   {
+    "caller": "phy_param_track_tot",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d15d"
+   }
+  ],
+  "ram_wifi_tx_dig_gain_reg": [
+   {
+    "caller": "ram_wifi_tx_dig_gain",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037ea4b"
+   }
+  ],
+  "ram_write_pll_cap": [
+   {
+    "caller": "get_rf_freq_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204e230"
+   }
+  ],
+  "read_pll_cap": [
+   {
+    "caller": "rfpll_cap_init_cal",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204ebab"
+   }
+  ],
+  "restart_cal": [
+   {
+    "caller": "set_rfpll_freq",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c4b1"
+   }
+  ],
+  "rf_cal_data_backup": [
+   {
+    "caller": "register_chipv7_phy",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d8d0"
+   }
+  ],
+  "rf_cal_data_recovery": [
+   {
+    "caller": "phy_rfcal_data_check_value",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d3f0"
+   }
+  ],
+  "rfcal_rxiq": [
+   {
+    "caller": "get_rfcal_rxiq_data",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x420500cc"
+   }
+  ],
+  "rfpll_set_freq": [
+   {
+    "caller": "set_rfpll_freq",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c4a9"
+   }
+  ],
+  "rfrx_sat_rst": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d1fe"
+   }
+  ],
+  "rx_11b_opt": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204d21e"
+   }
+  ],
+  "rx_agc_reg_opt": [
+   {
+    "caller": "rx_11b_opt",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4037e629"
+   }
+  ],
+  "save_pbus_reg": [
+   {
+    "caller": "set_pbus_mem",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204db97"
+   }
+  ],
+  "set_chan_freq_hw_init": [
+   {
+    "caller": "rf_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d7ab"
+   }
+  ],
+  "set_chan_freq_sw_start": [
+   {
+    "caller": "set_channel_rfpll_freq",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c404"
+   }
+  ],
+  "set_chanfreq": [
+   {
+    "caller": "phy_change_channel",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204b255"
+   }
+  ],
+  "set_channel_rfpll_freq": [
+   {
+    "caller": "tx_cap_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051ad5"
+   }
+  ],
+  "set_rf_freq_offset": [
+   {
+    "caller": "set_rx_gain_table",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204f4f7"
+   }
+  ],
+  "set_rfpll_freq": [
+   {
+    "caller": "get_rf_freq_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204e252"
+   }
+  ],
+  "start_tx_tone_step": [
+   {
+    "caller": "pwdet_ref_code",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204b987"
+   }
+  ],
+  "stop_tx_tone": [
+   {
+    "caller": "txcal_work_mode",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c90d"
+   }
+  ],
+  "tsens_read_init_new": [
+   {
+    "caller": "rf_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d72a"
+   }
+  ],
+  "tx_pwctrl_init": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d1dd"
+   }
+  ],
+  "txcal_debuge_mode": [
+   {
+    "caller": "pwdet_code_cal",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204b92c"
+   }
+  ],
+  "txcal_work_mode": [
+   {
+    "caller": "pwdet_code_cal",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204b934"
+   }
+  ],
+  "txdc_cal_init": [
+   {
+    "caller": "bb_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204d1c1"
+   }
+  ],
+  "txiq_get_mis_pwr": [
+   {
+    "caller": "txiq_cover",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051644"
+   }
+  ],
+  "txiq_set_reg": [
+   {
+    "caller": "txiq_cover",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x42051627"
+   }
+  ],
+  "wait_freq_set_busy": [
+   {
+    "caller": "set_chan_freq_sw_start",
+    "in_rom": false,
+    "insn": "callx8",
+    "site": "0x4204c2fc"
+   }
+  ],
+  "wait_rfpll_cal_end": [
+   {
+    "caller": "set_rfpll_freq",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c4b4"
+   }
+  ],
+  "wr_rf_freq_mem": [
+   {
+    "caller": "get_rf_freq_init",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204e33b"
+   }
+  ],
+  "write_rfpll_sdm": [
+   {
+    "caller": "set_rfpll_freq",
+    "in_rom": false,
+    "insn": "call8",
+    "site": "0x4204c4ae"
+   }
+  ]
+ },
+ "rejected_lines": 28,
+ "schema": "s3-reach-coverage/1",
+ "workload": "s3-reach-01/none-ch6"
+}

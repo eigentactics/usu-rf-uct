@@ -1,0 +1,154 @@
+{
+ "ap_tx_power_dbm": 0,
+ "board_max_tx_power_dbm": 10,
+ "images": {
+  "ours_radio": "34a191b47e6467b7b329900118ecd94d355d5ef4bdca04a810853426347bab01",
+  "retail": "e12c483a0071d3fd03e2c3d49d527678ae968c552922e7113e3ee128702f572f"
+ },
+ "phase": "reach1",
+ "rounds": [
+  {
+   "calibration_boots": 4,
+   "channels": [
+    6
+   ],
+   "image": "ours_radio",
+   "outcome": "passed",
+   "phases": [
+    "idle",
+    "load",
+    "txpower-2",
+    "txpower-6",
+    "txpower-10",
+    "boot-1",
+    "boot-2",
+    "boot-3",
+    "boot-4"
+   ],
+   "round": 1,
+   "sha256": "34a191b47e6467b7b329900118ecd94d355d5ef4bdca04a810853426347bab01",
+   "txpower_steps": [
+    {
+     "dbm": 2,
+     "readback_qdbm": 8
+    },
+    {
+     "dbm": 6,
+     "readback_qdbm": 24
+    },
+    {
+     "dbm": 10,
+     "readback_qdbm": 40
+    }
+   ]
+  },
+  {
+   "calibration_boots": 4,
+   "channels": [
+    6
+   ],
+   "image": "retail",
+   "outcome": "passed",
+   "phases": [
+    "idle",
+    "load",
+    "txpower-2",
+    "txpower-6",
+    "txpower-10",
+    "boot-1",
+    "boot-2",
+    "boot-3",
+    "boot-4"
+   ],
+   "round": 1,
+   "sha256": "e12c483a0071d3fd03e2c3d49d527678ae968c552922e7113e3ee128702f572f",
+   "txpower_steps": [
+    {
+     "dbm": 2,
+     "readback_qdbm": 8
+    },
+    {
+     "dbm": 6,
+     "readback_qdbm": 24
+    },
+    {
+     "dbm": 10,
+     "readback_qdbm": 40
+    }
+   ]
+  },
+  {
+   "calibration_boots": 4,
+   "channels": [
+    6
+   ],
+   "image": "ours_radio",
+   "outcome": "passed",
+   "phases": [
+    "idle",
+    "load",
+    "txpower-2",
+    "txpower-6",
+    "txpower-10",
+    "boot-1",
+    "boot-2",
+    "boot-3",
+    "boot-4"
+   ],
+   "round": 2,
+   "sha256": "34a191b47e6467b7b329900118ecd94d355d5ef4bdca04a810853426347bab01",
+   "txpower_steps": [
+    {
+     "dbm": 2,
+     "readback_qdbm": 8
+    },
+    {
+     "dbm": 6,
+     "readback_qdbm": 24
+    },
+    {
+     "dbm": 10,
+     "readback_qdbm": 40
+    }
+   ]
+  },
+  {
+   "calibration_boots": 4,
+   "channels": [
+    6
+   ],
+   "image": "retail",
+   "outcome": "passed",
+   "phases": [
+    "idle",
+    "load",
+    "txpower-2",
+    "txpower-6",
+    "txpower-10",
+    "boot-1",
+    "boot-2",
+    "boot-3",
+    "boot-4"
+   ],
+   "round": 2,
+   "sha256": "e12c483a0071d3fd03e2c3d49d527678ae968c552922e7113e3ee128702f572f",
+   "txpower_steps": [
+    {
+     "dbm": 2,
+     "readback_qdbm": 8
+    },
+    {
+     "dbm": 6,
+     "readback_qdbm": 24
+    },
+    {
+     "dbm": 10,
+     "readback_qdbm": 40
+    }
+   ]
+  }
+ ],
+ "schema": "s3-reach-run/1",
+ "security": "wpa2",
+ "workload": "s3-reach-01/none-ch6"
+}

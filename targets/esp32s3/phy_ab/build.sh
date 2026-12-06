@@ -9,12 +9,18 @@
 #   ours_phy_all    our libphy, all accepted entries (EXPERIMENTAL / INCLUDES_NON_STRONG_CODE)
 #   ours_full       our pure-C MAC + our libcoexist + our libphy (strong)
 #   ours_full_all   ours_full with the all-accepted libphy (EXPERIMENTAL)
+#   ours_radio      our libphy (strong) + our libcoexist, retail MAC (the reach image of the S3 lane)
+#   ours_radio_all  EXPERIMENTAL: the all-accepted libphy + our libcoexist, retail MAC (anomaly attribution)
+#   ours_mac        our pure-C MAC only: retail libphy and libcoexist (anomaly attribution)
 #
 #   build.sh OUT_DIR SSID PSK_ENV_FILE [MODE ...]          MODE: none (default), adv, scan
 #
 # Environment:
 #   IMAGES      which images to build (default all five; IMAGES=retail validates a rig)
-#   COEX_TRIAL  libcoexist trial (default oracle/evidence/s3-oracle-fix-02/c3-source-trial-coexist.json)
+#   COEX_TRIAL  libcoexist trial (default: none; every body's strong ledger entry, all 97 since 2026-12-06)
+#   COVERAGE    1: a coverage build for board reach. The app links targets/esp32s3/coverage/s3_coverage.c
+#               (wrapping app_main), and our libphy/libcoexist are compiled with -finstrument-functions
+#               (build_radio.py --coverage). Coverage images are reach evidence, not replacement images.
 #   JOBS        build_libs.py parallelism (default 16)
 #
 # PSK_ENV_FILE holds `export C3_AP_PSK=...`; the PSK goes only into a mode-600 sdkconfig fragment,
@@ -31,7 +37,8 @@ source ~/esp/esp-idf/export.sh >/dev/null
 command -v ninja >/dev/null || { echo "build.sh: ninja not on PATH" >&2; exit 1; }
 umask 077
 mkdir -p "$out"
-coex_trial=${COEX_TRIAL:-$repo/oracle/xtensa/oracle/evidence/s3-oracle-fix-02/c3-source-trial-coexist.json}
+coex_flag=(--coex); [[ -n ${COEX_TRIAL:-} ]] && coex_flag=(--coex "$COEX_TRIAL")
+cov_flag=(); [[ ${COVERAGE:-0} == 1 ]] && cov_flag=(--coverage)
 macs=$out/s3-build
 want() { [[ " $images " == *" $1 "* ]]; }
 
@@ -41,6 +48,12 @@ for mode in "${modes[@]}"; do
     rm -rf "$app"
     cp -r "$repo/bench/app-ab/apps/coex-station" "$app"
     cp "$repo/targets/esp32c3/baseline/partitions.csv" "$app/partitions.csv"
+    if [[ ${COVERAGE:-0} == 1 ]]; then
+        cp "$repo/targets/esp32s3/coverage/s3_coverage.c" "$app/main/"
+        sed -i 's/SRCS "coex_station.c"/SRCS "coex_station.c" "s3_coverage.c"/' "$app/main/CMakeLists.txt"
+        grep -q s3_coverage.c "$app/main/CMakeLists.txt" || { echo "COVERAGE: could not add s3_coverage.c" >&2; exit 1; }
+        echo 'target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=app_main")' >> "$app/main/CMakeLists.txt"
+    fi
     upper=$(echo "$mode" | tr a-z A-Z)
     {
         sed 's/CONFIG_IDF_TARGET="esp32c3"/CONFIG_IDF_TARGET="esp32s3"/' "$repo/bench/app-ab/sdkconfig.base"
@@ -75,11 +88,19 @@ for mode in "${modes[@]}"; do
                     ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \
                         -j "${JOBS:-16}" >"$out/build_libs.log" 2>&1 )
                 fi
-                flags=(--phy --phy-set "$set_" --coex "$coex_trial" --mac-libs "$macs");;
+                flags=(--phy --phy-set "$set_" "${coex_flag[@]}" --mac-libs "$macs");;
+            ours_radio) flags=(--phy --phy-set strong "${coex_flag[@]}");;
+            ours_radio_all) flags=(--phy --phy-set all-accepted "${coex_flag[@]}");;
+            ours_mac)
+                if [[ ! -f $macs/libpp.a ]]; then
+                    ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \
+                        -j "${JOBS:-16}" >"$out/build_libs.log" 2>&1 )
+                fi
+                flags=(--mac-libs "$macs");;
             *) echo "unknown image $image" >&2; exit 2;;
         esac
         python3 -B "$repo/targets/esp32s3/build_radio.py" --relink "$app/build" --target coex_station \
-            --out "$out/radio-$mode-$image" --stem "$image" "${flags[@]}" >"$out/relink-$mode-$image.log" 2>&1
+            --out "$out/radio-$mode-$image" --stem "$image" "${flags[@]}" "${cov_flag[@]}" >"$out/relink-$mode-$image.log" 2>&1
         cp "$app/build/coex_station_$image.bin" "$out/images/$mode/$image.bin"
         cp "$out/radio-$mode-$image"/audit-*.json "$out/images/$mode/" 2>/dev/null || true
     done
