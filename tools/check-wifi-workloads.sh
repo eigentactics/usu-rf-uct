@@ -331,6 +331,7 @@ audit_capture() {
         $([[ $extra == ON ]] && echo --observation-caller sta_extra_workloads) \
         $([[ -n $rust_helpers ]] && echo --retain-observations evidence/c3-rust-03/link-audit.json) \
         $([[ $softap_client == ON ]] && echo --source-caller recv_assoc) \
+        $([[ -n $peer_sta ]] && echo --source-caller mt_set_lmk_impl) \
         $([[ $security != open && $security != transition ]] && echo --not-reached esp_wifi_sta_prof_is_wapi_internal) \
         > "$1/link-audit.json"
 }
