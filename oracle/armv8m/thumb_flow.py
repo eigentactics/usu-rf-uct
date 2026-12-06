@@ -59,6 +59,11 @@ def address(text):
     return None
 
 
+def immediate(operand):
+    match = re.fullmatch(r"#(-?(?:0x[0-9a-f]+|[0-9]+))", operand)
+    return int(match[1], 0) if match else None
+
+
 @dataclass(frozen=True)
 class Instruction:
     pc: int
@@ -164,6 +169,17 @@ def changed_flags(insn):
     return frozenset(("N", "Z", "C"))
 
 
+def shifter_writes_carry(op, operands):
+    if op == "rrx" or operands[-1] == "rrx":
+        return True
+    if op in SHIFT:
+        amount = immediate(operands[-1])
+    else:
+        shifter = operands[-1].split()
+        amount = immediate(shifter[1]) if len(shifter) == 2 and shifter[0] in SHIFT else None
+    return amount is not None and amount > 0
+
+
 def effect(insn):
     """Model reads and definite writes; an unrecognized instruction reads everything."""
     op, sets = opcode(insn)
@@ -180,7 +196,10 @@ def effect(insn):
         return Effect(used | condition)
     if op in {"cmp", "cmn", "tst", "teq"}:
         written = NZCV if op in {"cmp", "cmn"} else frozenset(("N", "Z"))
-        return Effect(used | condition, written)
+        if op in {"tst", "teq"} and operands and shifter_writes_carry(op, operands):
+            written |= {"C"}
+        carry = frozenset(("C",)) if "rrx" in args else frozenset()
+        return Effect(used | condition | carry, written)
     if op in {"push", "pop", "ldm", "ldmia", "ldmdb", "stm", "stmia", "stmdb"} and operands:
         base = register(operands[0].rstrip("!")) if op not in {"push", "pop"} else "sp"
         if base is None:
@@ -218,8 +237,9 @@ def effect(insn):
             source |= {"C"}
         written = frozenset((destination,))
         if sets:
-            # Logical and variable shift forms can preserve carry.
             written |= NZCV if op in ARITHMETIC else frozenset(("N", "Z"))
+            if shifter_writes_carry(op, operands):
+                written |= {"C"}
         return Effect(source | condition, written)
     return OPAQUE
 

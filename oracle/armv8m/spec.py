@@ -60,6 +60,7 @@ class Global:
     address: int
     local_section: str | None = None
     section_anchor: bool = False
+    thumb_function: bool = False
 
 
 @dataclass(frozen=True)

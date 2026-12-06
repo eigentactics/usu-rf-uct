@@ -9,8 +9,11 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from .thumb_flow import (AAPCS_RETURN, FLAG_FORMS, GENERAL, OPAQUE, SAFE_DESTINATION,
-                         Effect, analyze, changed_flags, opcode, parse_listing, register, registers)
+from .thumb_flow import (AAPCS_RETURN, ARITHMETIC, FLAG_FORMS, GENERAL, LOGICAL, OPAQUE, SAFE_DESTINATION,
+                         Effect, analyze, changed_flags, immediate, opcode, parse_listing, register, registers)
+
+LOAD_EXTENSIONS = {("ldrb", "ldrsb"): 8, ("ldrsb", "ldrb"): 8,
+                   ("ldrh", "ldrsh"): 16, ("ldrsh", "ldrh"): 16}
 
 
 @dataclass(frozen=True)
@@ -24,8 +27,79 @@ class ReturnProof:
         return bool(self.retail_calls and self.replacement_calls and self.retail_lr_ordinary)
 
 
+def truncation_proof(flow, original, mutant, body):
+    if not original.operands or not mutant.operands or flow.successors[original.pc] != (original.next,):
+        return {}
+    destination = register(original.operands[0])
+    if destination not in GENERAL or register(mutant.operands[0]) != destination:
+        return {}
+    consumer = body[original.next]
+    if consumer.predicate:
+        return {}
+    retained = None
+    overwritten = False
+    if len(consumer.operands) == 2:
+        target, source = consumer.operands
+        if consumer.op in {"uxtb", "sxtb", "uxth", "sxth"} and register(source) == destination:
+            retained = 8 if consumer.op.endswith("b") else 16
+            overwritten = register(target) == destination
+        elif consumer.op in {"strb", "strh"} and register(target) == destination and destination not in registers(source):
+            retained = 8 if consumer.op == "strb" else 16
+    elif consumer.op in {"lsl", "lsls"} and len(consumer.operands) == 3:
+        target, source, shift = consumer.operands
+        amount = immediate(shift)
+        if register(source) == destination and amount is not None and 0 < amount < 32:
+            retained = 32 - amount + (consumer.op == "lsls")
+            overwritten = register(target) == destination
+    if retained is None or (not overwritten and destination in flow.live_out[consumer.pc]):
+        return {}
+    if original.operands == mutant.operands:
+        equivalent = retained <= LOAD_EXTENSIONS.get((original.op, mutant.op), 0)
+    else:
+        equivalent = False
+        if (original.op == mutant.op and original.op in ARITHMETIC | LOGICAL
+                and original.operands[:-1] == mutant.operands[:-1]):
+            old, new = immediate(original.operands[-1]), immediate(mutant.operands[-1])
+            equivalent = old is not None and new is not None and ((old ^ new) & ((1 << retained) - 1)) == 0
+    if equivalent:
+        return {"rule": "R-MOD", "classification": "equivalent", "consumer": consumer.pc,
+                "observable_low_bits": retained, "live_after_consumer": sorted(flow.live_out[consumer.pc])}
+    return {}
+
+
+def branch_path(start, changed, body):
+    """Follow plain branches and nops up to the first observable instruction."""
+    path = []
+    site = start
+    while site in body and site != changed and site not in path:
+        instruction = body[site]
+        if instruction.it_start is not None or instruction.op.startswith("."):
+            return ()
+        path.append(site)
+        if instruction.op == "nop":
+            site = instruction.next
+        elif instruction.op == "b" and not instruction.predicate:
+            site = instruction.target
+        else:
+            return tuple(path)
+    return ()
+
+
+def branch_proof(original, mutant, body):
+    if original.op != mutant.op or original.op not in {"b", "cbz", "cbnz"}:
+        return {}
+    if original.op in {"cbz", "cbnz"} and original.operands[:1] != mutant.operands[:1]:
+        return {}
+    before = branch_path(original.target, original.pc, body)
+    after = branch_path(mutant.target, original.pc, body)
+    if before and after and before[-1] == after[-1]:
+        return {"rule": "R-SAMEVAL", "classification": "equivalent",
+                "retail_branch_path": before, "mutation_branch_path": after}
+    return {}
+
+
 def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=ReturnProof(),
-                    dead_lr=ReturnProof(), immutable_thumb=None):
+                    dead_lr=ReturnProof(), immutable_thumb=None, body=None):
     """Return a proposed classification with the concrete proof conditions."""
     site = original.pc
     if (original.op == "nop" and site not in flow.reachable and not flow.unknown_flow
@@ -34,8 +108,10 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return {"rule": "R-PAD", "classification": "unreachable", "reachable_instructions": len(flow.reachable),
                 "literal_reference": False}
     if (mutant is None or mutant.size != original.size or original.pc not in flow.reachable
-            or original.predicate != mutant.predicate or (original.predicate and not original.last_in_it)):
+            or original.predicate != mutant.predicate or (original.it_start is not None and not original.last_in_it)):
         return {"reason": "unsupported encoding, IT slot, or an unproved entry path"}
+    if body and (same_path := branch_proof(original, mutant, body)):
+        return same_path
     if (not original.predicate and original.op in {"bx", "blx"}
             and mutant.op == original.op + "ns" and mutant.operands == original.operands):
         if secure_only and original.operands == ("lr",) and ordinary.complete:
@@ -56,13 +132,24 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
     new_op, new_sets = opcode(mutant)
     old_inputs = registers(",".join(original.operands))
     new_inputs = registers(",".join(mutant.operands))
-    if (
-        old_op != new_op or old_op not in FLAG_FORMS | SAFE_DESTINATION
-        or not (old_inputs | new_inputs) <= GENERAL
-    ):
+    if not (old_inputs | new_inputs) <= GENERAL:
         return {"reason": "the substitution is outside the modeled register and flag forms"}
+    if body and (truncated := truncation_proof(flow, original, mutant, body)):
+        return truncated
     live = flow.live_out[site]
     measured = {"successors": flow.successors[site], "live_after": sorted(live)}
+    if old_op == "cmp" and new_op == "sub" and new_sets and mutant.operands:
+        destination = register(mutant.operands[0])
+        subtraction = mutant.operands[1:] if len(mutant.operands) > 2 else mutant.operands
+        if original.operands == subtraction and destination in GENERAL:
+            if subtraction == (destination, "#0"):
+                return {**measured, "rule": "R-SAMEVAL", "classification": "equivalent", "affected": []}
+            measured["affected"] = [destination]
+            if destination not in live:
+                return {**measured, "rule": "R-DEADREG", "classification": "equivalent"}
+            return {**measured, "reason": "the subtraction result is live"}
+    if old_op != new_op or old_op not in FLAG_FORMS | SAFE_DESTINATION:
+        return {"reason": "the substitution is outside the modeled register and flag forms"}
     if old_sets != new_sets and original.operands == mutant.operands:
         affected = changed_flags(original) | changed_flags(mutant)
         measured["affected"] = sorted(affected)
@@ -70,11 +157,13 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
             return {**measured, "rule": "R-FLAGS", "classification": "equivalent"}
         return {**measured, "reason": "a changed flag is live"}
 
-    if (old_op in SAFE_DESTINATION and old_sets == new_sets and original.operands and mutant.operands
-            and original.operands[1:] == mutant.operands[1:]):
+    if old_op in SAFE_DESTINATION and old_sets == new_sets and original.operands and mutant.operands:
         old_destination = register(original.operands[0])
         new_destination = register(mutant.operands[0])
-        if old_destination in GENERAL and new_destination in GENERAL and old_destination != new_destination:
+        same_sources = original.operands[1:] == mutant.operands[1:]
+        if old_sets and (not same_sources or old_destination == new_destination):
+            return {**measured, "reason": "the changed operands can change live flags"}
+        if old_destination in GENERAL and new_destination in GENERAL:
             # Flag-setting two-operand ALU forms can use the destination as an input.
             if old_sets and len(original.operands) == 2 and old_op not in {"mov", "mvn"}:
                 return {**measured, "reason": "the changed destination can change a live data operand or flags"}
@@ -189,7 +278,7 @@ def review_body(pinned, retail, replacement, symbol, positions, *, secure_only):
             result = mechanical_rule(
                 flow, instruction, mutant if not invalid else None, secure_only=secure_only,
                 ordinary=ReturnProof(ordinary_calls, replacement_calls, normal),
-                dead_lr=ReturnProof(dead_calls, replacement_dead_calls, normal), immutable_thumb=target)
+                dead_lr=ReturnProof(dead_calls, replacement_dead_calls, normal), immutable_thumb=target, body=body)
             if invalid and pc in flow.reachable:
                 result = {"classification": "invalid_encoding", "reason": invalid}
             decoded = (None if mutant is None else

@@ -23,7 +23,7 @@ def instructions(*rows):
 class ThumbSurvivors(unittest.TestCase):
     def decide(self, body, original, mutant, **options):
         flow = analyze(body, 0, exits=AAPCS_RETURN | {"r0"})
-        return mechanical_rule(flow, original, mutant, **options)
+        return mechanical_rule(flow, original, mutant, body=body, **options)
 
     def test_flag_written_before_conditional_branch(self):
         original = instruction(0, "mov", "r0", "r1")
@@ -56,6 +56,30 @@ class ThumbSurvivors(unittest.TestCase):
                             instruction(10, "bx", "lr"))
         self.assertIn("C", self.decide(body, original, mutant)["live_after"])
 
+    def test_register_shift_can_pass_carry_back_to_the_caller(self):
+        original = instruction(0, "add", "r1", "r2", "#1", size=4)
+        mutant = instruction(0, "adds", "r1", "r2", "#1", size=4)
+        caller = instructions(original, instruction(4, "bl", "100", size=4),
+                              instruction(8, "adc", "r0", "r2", "#0", size=4), instruction(12, "bx", "lr"))
+        for count in ("r2", "#9"):
+            with self.subTest(count=count):
+                callee = instructions(instruction(0x100, "lsls", "r3", "r2", count),
+                                      instruction(0x102, "bx", "lr"))
+                flow = analyze(caller, 0, exits=AAPCS_RETURN | {"r0"}, callees={0x100: summarize(callee, 0x100)})
+                result = mechanical_rule(flow, original, mutant)
+                if count == "r2":
+                    self.assertEqual(result["reason"], "a changed flag is live")
+                else:
+                    self.assertEqual(result["rule"], "R-FLAGS")
+
+    def test_rotate_with_extend_reads_carry_before_comparing(self):
+        original = instruction(0, "add", "r1", "r2", "#1", size=4)
+        change = instruction(0, "adds", "r1", "r2", "#1", size=4)
+        body = instructions(original, instruction(4, "cmp", "r0", "r2", "rrx", size=4),
+                            instruction(8, "b", "c", predicate="eq"),
+                            instruction(10, "movs", "r0", "#0"), instruction(12, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["reason"], "a changed flag is live")
+
     def test_it_reads_flags_and_may_skip_write(self):
         original = instruction(0, "mov", "r2", "r1")
         body = instructions(original, instruction(2, "it", "eq"),
@@ -79,6 +103,49 @@ class ThumbSurvivors(unittest.TestCase):
         mutation = instruction(0, "mov", "r3", "r1")
         self.assertEqual(self.decide(body, original, mutation)["rule"], "R-DEADREG")
         self.assertNotIn("rule", self.decide(body, original, instruction(0, "mov", "r4", "r1")))
+
+    def test_dead_unflagged_result_can_change(self):
+        original = instruction(0, "and", "r2", "r0", "#3", size=4)
+        change = instruction(0, "and", "r2", "r0", "#1", size=4)
+        body = instructions(original, instruction(4, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-DEADREG")
+        with_use = instructions(original, instruction(4, "mov", "r0", "r2"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(with_use, original, change)["reason"], "a changed register is live")
+
+    def test_compare_to_subtraction(self):
+        original = instruction(0, "cmp", "r2", "#4")
+        change = instruction(0, "subs", "r2", "#4")
+        branch = instruction(2, "b", "6", predicate="eq")
+        body = instructions(original, branch, instruction(4, "mov", "r0", "r1"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-DEADREG")
+        with_use = instructions(original, branch, instruction(4, "mov", "r0", "r2"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(with_use, original, change)["reason"], "the subtraction result is live")
+        zero = instruction(0, "cmp", "r2", "#0")
+        identity = instruction(0, "subs", "r2", "#0")
+        with_use[0] = zero
+        self.assertEqual(self.decide(with_use, zero, identity)["rule"], "R-SAMEVAL")
+
+    def test_byte_store_drops_only_unobserved_bits(self):
+        original = instruction(0, "orr", "r2", "r2", "#1", size=4)
+        change = instruction(0, "orr", "r2", "r2", "#257", size=4)
+        body = instructions(original, instruction(4, "strb", "r2", "[r3]"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-MOD")
+        with_use = instructions(original, instruction(4, "strb", "r2", "[r3]"),
+                                instruction(6, "mov", "r0", "r2"), instruction(8, "bx", "lr"))
+        self.assertNotIn("rule", self.decide(with_use, original, change))
+        body[4] = instruction(4, "strb", "r2", "[r2]")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
+    def test_flag_setting_shift_observes_its_carry_bit(self):
+        original = instruction(0, "orr", "r2", "r2", "#0", size=4)
+        carry_change = instruction(0, "orr", "r2", "r2", "#2", size=4)
+        body = instructions(original, instruction(4, "lsls", "r0", "r2", "#31"), instruction(6, "bx", "lr"))
+        self.assertNotIn("rule", self.decide(body, original, carry_change))
+        high_change = instruction(0, "orr", "r2", "r2", "#4", size=4)
+        self.assertEqual(self.decide(body, original, high_change)["observable_low_bits"], 2)
+        body[0] = instruction(0, "ldrb", "r2", "[r3]", size=4)
+        signed = instruction(0, "ldrsb", "r2", "[r3]", size=4)
+        self.assertEqual(self.decide(body, body[0], signed)["rule"], "R-MOD")
 
     def test_caller_saved_may_pass_through_a_call(self):
         original = instruction(0, "mov", "r2", "r1")
@@ -146,6 +213,19 @@ class ThumbSurvivors(unittest.TestCase):
         self.assertNotIn("rule", mechanical_rule(analyze(body, 0, tables=jumps_to_slot), slot, None))
         self.assertEqual(mechanical_rule(analyze(body, 0, tables=jumps_past_slot), slot, None)["rule"], "R-PAD")
 
+    def test_branch_targets_must_converge_without_observable_work(self):
+        original = instruction(0, "b", "4", predicate="eq")
+        mutant = instruction(0, "b", "8", predicate="eq")
+        body = instructions(original, instruction(2, "mov", "r0", "#0"),
+                            instruction(4, "b", "a"), instruction(8, "nop"), instruction(10, "bx", "lr"))
+        evidence = self.decide(body, original, mutant)
+        self.assertEqual(evidence["retail_branch_path"], (4, 10))
+        self.assertEqual(evidence["mutation_branch_path"], (8, 10))
+        body[8] = instruction(8, "mov", "r0", "#1")
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+        body[8] = instruction(8, "b", "0")
+        self.assertNotIn("rule", self.decide(body, original, mutant))
+
     def test_final_it_slot_with_dead_flags(self):
         original = Instruction(2, 4, "mov", ("r0", "r1"), "eq", it_start=0, last_in_it=True)
         mutant = Instruction(2, 4, "movs", ("r0", "r1"), "eq", it_start=0, last_in_it=True)
@@ -181,6 +261,22 @@ class ThumbSurvivors(unittest.TestCase):
         self.assertTrue(result[4].last_in_it)
         self.assertEqual(result[6].operands, ("r1", "[pc, #4]"))
         self.assertEqual(result[6].literal, 12)
+
+    def test_s_suffixes_only_change_predicate_inside_it(self):
+        result = parse_listing("""
+   0:  2201       \tmovs\tr2, #1
+   2:  3a01       \tsubs\tr2, #1
+   4:  439a       \tbics\tr2, r3
+   6:  bf68       \tit\tvs
+   8:  2200       \tmovvs\tr2, #0
+   a:  4610       \tmov\tr0, r2
+   c:  4770       \tbx\tlr
+""")
+        self.assertEqual([(result[pc].op, result[pc].predicate) for pc in (0, 2, 4, 8)],
+                         [("movs", ""), ("subs", ""), ("bics", ""), ("mov", "vs")])
+        flow = analyze(result, 0, exits=AAPCS_RETURN | {"r0"})
+        self.assertIn("r2", flow.live_in[8])
+        self.assertNotIn("r2", flow.live_in[0])
 
     @unittest.skipUnless(find_spec("elftools") and shutil.which("arm-none-eabi-gcc")
                          and shutil.which("arm-none-eabi-objdump"), "the linked regression needs Arm GNU tools and pyelftools")
@@ -254,6 +350,30 @@ begin table_caller
   blx r3
   pop {r4, pc}
 end table_caller
+begin table_caller_after_callback
+  push {r4, lr}
+  ldr r4, =slot
+  blx r2
+  ldr r3, [r4]
+  blx r3
+  pop {r4, pc}
+end table_caller_after_callback
+begin readonly_caller
+  push {r4, lr}
+  ldr r2, =read_slot
+  ldr r3, [r2, #4]
+  mov r4, r3
+  blx r4
+  pop {r4, pc}
+end readonly_caller
+begin bypass_caller
+  push {r4, lr}
+  ldr r2, =read_slot
+  cbz r0, 1f
+  ldr r3, [r2, #4]
+1: blx r3
+  pop {r4, pc}
+end bypass_caller
 begin forwarded_leaf
   bx lr
 end forwarded_leaf
@@ -261,6 +381,11 @@ begin initialized_leaf
   bx lr
 end initialized_leaf
 .ltorg
+.section .rodata,"a",%progbits
+.balign 4
+read_slot:
+  .word 0
+  .word forwarded_leaf
 .data
 .balign 4
 slot:
@@ -278,12 +403,21 @@ slot:
         self.assertFalse(image.ordinary_entry(image.function("live_leaf"), dead_lr=True))
         self.assertFalse(image.ordinary_entry(image.function("exception_leaf")))
         self.assertTrue({"r2", "C"} <= image.observed_on_return(image.function("live_leaf")))
-        forwarded, = image.indirect_entries(image.function("forwarded_leaf"))
-        self.assertFalse(forwarded["writable_initializer"])
-        self.assertEqual(image.owner(forwarded["transfer"]).names, ("dispatcher",))
-        initialized, = image.indirect_entries(image.function("initialized_leaf"))
-        self.assertTrue(initialized["writable_initializer"])
-        self.assertEqual(len(initialized["pointer_words"]), 2)
+        forwarded = image.indirect_entries(image.function("forwarded_leaf"))
+        self.assertTrue(all(not row["writable_initializer"] for row in forwarded))
+        self.assertEqual({image.owner(row["transfer"]).names for row in forwarded},
+                         {("bypass_caller",), ("dispatcher",), ("readonly_caller",)})
+        self.assertEqual(image.immutable_targets(image.function("readonly_caller")),
+                         {image.function("forwarded_leaf").pc})
+        self.assertFalse(image.immutable_targets(image.function("bypass_caller")))
+        self.assertFalse(image.immutable_targets(image.function("table_caller")))
+        initializers = {image.owner(row["transfer"]).names[0]: row
+                        for row in image.indirect_entries(image.function("initialized_leaf"))}
+        self.assertEqual(set(initializers), {"table_caller", "table_caller_after_callback"})
+        self.assertTrue(all(row["writable_initializer"] and len(row["pointer_words"]) == 2
+                            for row in initializers.values()))
+        self.assertFalse(initializers["table_caller"]["assumed_preserved_at"])
+        self.assertEqual(len(initializers["table_caller_after_callback"]["assumed_preserved_at"]), 1)
         self.assertFalse(image.ordinary_entry(image.function("initialized_leaf")))
 
     @unittest.skipUnless(find_spec("unicorn"), "the encoding execution regression needs Unicorn")

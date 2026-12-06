@@ -192,6 +192,24 @@ class SimplicityParity(unittest.TestCase):
             _, relocations, _ = data_signature(power)
             self.assertIn((0x6c, 2, callback, None), relocations[".text.sl_rail_deinit_power_manager"])
 
+    def test_staged_channel_callback_preserves_the_retained_thumb_entry(self):
+        from oracle.armv8m.accessors import ACCESSORS
+        from oracle.armv8m.objects import DRIVER, data_signature, read_member
+        from oracle.armv8m.radio_configuration_accessors import DEFAULT_CALLBACK
+
+        wrapper = "sli_rail_ae1c971823300cdc95a697ee27859a7c"
+        spec = ACCESSORS[wrapper]
+        with tempfile.TemporaryDirectory() as temp:
+            self.command("stage-accessors", temp, wrapper)
+            staged = Path(temp) / DRIVER
+            retained = read_member(staged, spec.member)
+            symbol, = retained.get_section_by_name(".symtab").get_symbol_by_name(DEFAULT_CALLBACK)
+            self.assertEqual((symbol["st_info"]["type"], symbol["st_info"]["bind"]), ("STT_FUNC", "STB_GLOBAL"))
+            self.assertEqual(symbol["st_value"], 1)
+            self.assertEqual(retained.get_section(symbol["st_shndx"]).name, ".text." + DEFAULT_CALLBACK)
+            _, relocations, _ = data_signature(read_member(staged, spec.replacement))
+            self.assertEqual(sum(row[1:] == (2, DEFAULT_CALLBACK, None) for row in relocations[spec.section]), 1)
+
     def test_symbol_rate_fixture_distinguishes_assert_arguments(self):
         from oracle.armv8m.accessors import ACCESSORS, ASSERT_HELPER, SYMBOL_RATE, get_symbol_rate_case
         from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
