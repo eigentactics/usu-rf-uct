@@ -196,6 +196,86 @@ set(C3_RUST_FUNCTIONS
     scan_get_scan_id
     scan_get_type
     scan_inter_channel_timeout_process
+    ieee80211_adjust_2nd_chan
+    wifi_nvs_commit
+    wifi_nvs_compare_cfg_diff
+    wifi_nvs_deinit
+    wifi_nvs_get
+    wifi_nvs_init
+    wifi_nvs_set
+    wifi_nvs_validate_ap_num
+    wifi_nvs_validate_lr_info
+    wifi_nvs_validate_sta_listen_interval
+    wifi_set_default_ssid
+    ap_sa_query_timeout_process
+    hostap_add_in_mac_list
+    hostap_del_mac_info_from_list
+    hostap_query_mac_in_list
+    ieee80211_free_beacon_eb
+    wifi_ap_reg_rxcb
+    hostap_handle_timer_process
+    ieee80211_hostap_send_beacon_process
+    ieee80211_gpsq_init
+    ieee80211_is_bufferable_mmpdu
+    ieee80211_node_pwrsave
+    ieee80211_psq_init
+    ieee80211_psq_is_buff_pkt
+    ieee80211_pwrsave
+    ieee80211_pwrsave_node_cleanup
+    ieee80211_pwrsave_txcb
+    ieee80211_set_tim
+    pwrsave_flushq
+    esp_wifi_register_mgmt_frame_internal
+    esp_wifi_send_mgmt_frm_internal
+    esp_wifi_set_appie_internal
+    esp_wifi_set_igtk_internal
+    esp_wifi_sta_connect_internal
+    esp_wifi_sta_get_ie
+    esp_wifi_sta_prof_is_rsn_internal
+    esp_wifi_wpa_ptk_init_done_internal
+    ieee80211_get_spp
+    ieee80211_set_gtk
+    esp_wifi_set_ap_key_internal
+    esp_wifi_set_sta_key_internal
+    ppInstallKey
+    wifi_set_rx_policy
+    ieee80211_amsdu_negotiate
+    ieee80211_is_ht_cipher
+    ieee80211_setup_rateset
+    scan_pm_offchan
+    scan_remove_bssid
+    scan_remove_probe_ssid
+    scan_reset_cipher_and_akm
+    scan_reset_default_app_params
+    scan_reset_offchan_duration
+    scan_set_current_scan_times
+    scan_set_desChan
+    scan_set_scan_id
+    scan_update_scan_history
+    ieee80211_phy_deinit
+    ieee80211_phy_init
+    ieee80211_phy_mode_show
+    ieee80211_mlme_connect_bss
+    ieee80211_proto_attach
+    ieee80211_set_shortslottime
+    ieee80211_wme_updateparams
+    ieee80211_recv_action_register
+    ieee80211_send_action
+    ieee80211_send_action_register
+    offchan_in_progress
+    offchan_send_action_tx_status
+    ieee80211_getbcnframe
+    ieee80211_getmgtframe
+    ieee80211_action_vendor_spec_attach
+    ieee80211_crypto_attach
+    ieee80211_rfid_locp_recv_reset
+    ieee80211_timer_process
+    scan_start
+    scan_send_probe
+    ieee80211_decap
+    ieee80211_ccmp_decrypt
+    offchan_roc_req
+    scan_prefer_chan
 )
 
 function(c3_rust_object symbol output)
@@ -2926,9 +3006,11 @@ if(C3_RATE_PROBE AND "scan_parse_beacon" IN_LIST C3_RATE_HELPERS AND "scan_start
     # calls them; record every distinct caller of all seven (rate-watch.inc).
     foreach(helper IN ITEMS scan_add_ssid scan_add_ssid_do scan_send_probe scan_add_owe_channel
                             scan_owe_trans_bssid_valid scan_parse_owe_opclass_chan)
-        set_property(SOURCE "${C3_RATE_SOURCE_DIR}/${helper}.c" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY
-                     COMPILE_OPTIONS -finstrument-functions)
-        string(APPEND trace_symbols "TRACE_SYMBOL(${helper})\n")
+        if(NOT helper IN_LIST c3_rust_active)
+            set_property(SOURCE "${C3_RATE_SOURCE_DIR}/${helper}.c" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY
+                         COMPILE_OPTIONS -finstrument-functions)
+            string(APPEND trace_symbols "TRACE_SYMBOL(${helper})\n")
+        endif()
         string(APPEND watch_symbols "WATCH_SYMBOL(${helper})\n")
     endforeach()
     string(APPEND watch_symbols "WATCH_SYMBOL(scan_parse_beacon)\n")

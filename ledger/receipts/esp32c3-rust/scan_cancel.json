@@ -10,7 +10,7 @@
   "build": {
     "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
     "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-    "manifest_sha256": "2a4ea7a50152c07f3a0dd5ceeed71ba87d9be8fd367d6eb480f2c224988a8e16",
+    "manifest_sha256": "d1e382a29eb665c1ef7e32df20f8c91d6bbdc3ebb1ccb478e03d5dbe5552350d",
     "object_bytes": 1792,
     "object_sha256": "44c47f483772457705d71dbac18388f407c386f7c02249ffe49d2dccdf185e19",
     "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
@@ -51,7 +51,7 @@
   "source": {
     "kind": "rust-port",
     "path": "targets/esp32c3/rust/src/lib.rs",
-    "sha256": "b22e452f13ebad28ae3cbf1d73663ed353590670ccd470d324efe561a6d94055"
+    "sha256": "449407f1d3547a57b995ddc70652b115d59487729bc2977f50d26d63b000182a"
   },
   "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
 }
