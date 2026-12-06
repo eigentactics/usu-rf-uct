@@ -35,12 +35,13 @@ tier1() {
 
 tier2() {
     : "${IDF_PATH:?tier 2 needs ESP-IDF v6.1.1: source export.sh first}"
+    step 2 "ESP-IDF and archive pins";     sdk/fetch-and-verify.sh
+    step 2 "retail data from your SDK";    $PY -B targets/esp32c3/gen/regen-data.py
+    # Runs after regen-data.py: the plan links the regenerated libnet80211 data sources.
     # This archive is assembled from one rebuilt object per receipt.  Its hash checks are the
     # current-source reproduction gate as well as the firmware integration test.
     step 2 "C3 Rust receipt-bound libnet80211 build + ownership"
                                            bash tools/check-c3-net80211-rust.sh
-    step 2 "ESP-IDF and archive pins";     sdk/fetch-and-verify.sh
-    step 2 "retail data from your SDK";    $PY -B targets/esp32c3/gen/regen-data.py
     step 2 "C3 diagnostic build + audits"; tools/check-wifi-workloads.sh
     step 2 "unit tests with the SDK";      $PY -B -m unittest discover -s tools
 }
