@@ -795,6 +795,207 @@ macro_rules! trace_entry {
     };
 }
 
+#[cfg(any(
+    port_name = "ieee80211_add_ie_vendor_esp_head",
+    port_name = "ieee80211_add_ie_vendor_esp_now_head",
+    port_name = "ieee80211_add_ie_vendor_esp_mesh_group",
+    port_name = "ieee80211_add_ie_vendor_esp_simple_pair",
+    port_name = "ieee80211_add_ie_vendor_esp_freq_annon",
+    port_name = "ieee80211_add_ie_vendor_esp_now",
+    port_name = "ieee80211_add_ie_vendor_esp_ssid",
+    port_name = "ieee80211_add_ie_vendor_esp_manufacturer",
+))]
+mod ieee80211_ie_vendor;
+
+#[cfg(any(
+    port_name = "send_inval",
+    port_name = "recv_inval",
+    port_name = "ieee80211_send_action_unregister",
+    port_name = "ieee80211_recv_action_unregister",
+))]
+mod ieee80211_action;
+
+#[cfg(any(port_name = "ieee80211_gettid", port_name = "ieee80211_wme_initparams"))]
+mod ieee80211_proto;
+
+#[cfg(any(
+    port_name = "dbg_hmac_statis_dump",
+    port_name = "dbg_hmac_rxtx_statis_dump",
+    port_name = "wifi_log"
+))]
+mod ieee80211_debug;
+
+#[cfg(any(
+    port_name = "ieee80211_ampdu_age_handle",
+    port_name = "ieee80211_ap_sa_query_timeout",
+    port_name = "ieee80211_ap_try_sa_query",
+    port_name = "ieee80211_chm_dwell",
+    port_name = "ieee80211_csa",
+    port_name = "ieee80211_hostap_handle",
+    port_name = "ieee80211_register_hostap_timer",
+    port_name = "ieee80211_scan_enter_op_chan",
+    port_name = "ieee80211_send_beacon",
+    port_name = "ieee80211_timer_do_process"
+))]
+mod ieee80211_timer;
+
+#[cfg(any(
+    port_name = "ftm_get_resp_session_for_peer",
+    port_name = "ftm_initiator_cleanup",
+    port_name = "ftm_initiator_negotiate_session",
+    port_name = "ftm_initiator_on_disconnect",
+    port_name = "ftm_initiator_post_event",
+    port_name = "ftm_initiator_session_abort",
+    port_name = "ftm_initiator_session_end",
+    port_name = "ftm_is_initiator_supported",
+    port_name = "ftm_is_responder_supported",
+    port_name = "ftm_parse_data",
+    port_name = "ftm_responder_cleanup",
+    port_name = "ftm_responder_on_peer_leave",
+    port_name = "ieee80211_ftm_attach",
+    port_name = "ieee80211_ftm_detach"
+))]
+mod ieee80211_ftm;
+
+#[cfg(any(
+    port_name = "ieee80211_freedom_inside_cb",
+    port_name = "ieee80211_get_tx_info_from_eb",
+    port_name = "ieee80211_recv_sa_query_req",
+    port_name = "ieee80211_send_sa_query",
+    port_name = "ieee80211_send_sa_query_req",
+    port_name = "ieee80211_send_sa_query_resp",
+    port_name = "wifi_create_softap",
+    port_name = "wifi_destroy_softap"
+))]
+mod ieee80211_core;
+
+#[cfg(any(
+    port_name = "wifi_nvs_cfg_init",
+    port_name = "wifi_nvs_cfg_item_init",
+    port_name = "wifi_nvs_load",
+    port_name = "wifi_nvs_restore",
+    port_name = "wifi_nvs_validate_ap_chan",
+    port_name = "wifi_nvs_validate_ap_password",
+    port_name = "wifi_nvs_validate_ap_ssid",
+    port_name = "wifi_nvs_validate_country",
+    port_name = "wifi_nvs_validate_sta_password",
+    port_name = "wifi_nvs_validate_sta_sae_identifier",
+))]
+mod ieee80211_nvs_member;
+
+#[cfg(any(
+    port_name = "offchan_action_tx_req",
+    port_name = "offchan_action_tx_sess_handler",
+    port_name = "offchan_trigger_in_progress",
+    port_name = "offchan_txop_end",
+    port_name = "offchan_txop_start",
+    port_name = "roc_op_end",
+    port_name = "roc_op_start",
+    port_name = "roc_sess_handler",
+))]
+mod wl_offchan;
+
+#[cfg(any(
+    port_name = "wep_encap",
+    port_name = "wep_decap",
+    port_name = "tkip_encap",
+    port_name = "tkip_decap",
+))]
+mod ieee80211_crypto_legacy;
+
+#[cfg(any(port_name = "gcmp_decap", port_name = "gcmp_encap"))]
+mod ieee80211_crypto_gcmp;
+
+#[cfg(any(
+    port_name = "ccmp_decap",
+    port_name = "ccmp_encap",
+    port_name = "ieee80211_ccmp_encrypt",
+    port_name = "ieee80211_decrypt_espnow_pkt"
+))]
+mod ieee80211_crypto_ccmp;
+
+#[cfg(any(port_name = "sms4_decap", port_name = "sms4_encap"))]
+mod ieee80211_crypto_sms4;
+
+#[cfg(any(
+    port_name = "is_rsne_override_oui",
+    port_name = "ieee80211_rsn_cipher_priority",
+    port_name = "ieee80211_better_rsn_pairwise_cipher",
+    port_name = "wpa_cipher",
+    port_name = "ieee80211_deliver_data",
+    port_name = "ieee80211_is_11b_rate",
+    port_name = "ieee80211_alloc_challenge",
+    port_name = "ieee80211_parse_wpa",
+    port_name = "ieee80211_parse_wapi"
+))]
+mod ieee80211_input;
+
+#[cfg(any(
+    port_name = "ieee80211_psq_cleanup",
+    port_name = "ieee80211_psq_find_max_bss",
+    port_name = "ieee80211_psq_take_head",
+    port_name = "ieee80211_psq_take_tail",
+    port_name = "ieee80211_psq_drop_one_pkt",
+    port_name = "ieee80211_psq_send_one_pkt"
+))]
+mod ieee80211_power;
+
+#[cfg(any(
+    port_name = "ieee80211_rfid_locp_recv_open",
+    port_name = "ieee80211_rfid_locp_recv_close",
+    port_name = "ieee80211_rfid_locp_recv",
+    port_name = "register_ieee80211_rfid_locp_recv_cb",
+    port_name = "unregister_ieee80211_rfid_locp_recv_cb"
+))]
+mod ieee80211_rfid;
+
+#[cfg(any(
+    port_name = "ieee80211_crypto_available",
+    port_name = "ieee80211_crypto_bip_encrypt_with_key",
+    port_name = "ieee80211_crypto_bip_verify_with_key",
+    port_name = "ieee80211_crypto_encap",
+    port_name = "ieee80211_crypto_gmac_decrypt",
+    port_name = "ieee80211_crypto_setkey"
+))]
+mod ieee80211_crypto;
+
+#[cfg(any(
+    port_name = "get_iav_key",
+    port_name = "ieee80211_action_vendor_reset_seq_state",
+    port_name = "ieee80211_add_action_vendor_spec_esp",
+    port_name = "ieee80211_alloc_action_vendor_spec",
+    port_name = "ieee80211_construct_action_vendor_spec",
+    port_name = "ieee80211_recv_action_vendor_esp_now",
+    port_name = "ieee80211_recv_action_vendor_spec",
+    port_name = "ieee80211_send_action_vendor_spec",
+    port_name = "register_ieee80211_action_vendor_get_key_cb",
+    port_name = "register_ieee80211_action_vendor_spec_cb",
+    port_name = "unregister_ieee80211_action_vendor_get_key_cb",
+    port_name = "unregister_ieee80211_action_vendor_spec_cb"
+))]
+mod ieee80211_action_vendor;
+
+#[cfg(any(
+    port_name = "ieee80211_hostapd_beacon_txcb",
+    port_name = "ieee80211_hostap_send_beacon",
+    port_name = "hostap_handle_timer",
+    port_name = "ap_try_sa_query",
+    port_name = "ap_sa_query_timeout",
+    port_name = "free_mac_info",
+    port_name = "clear_mac_queue",
+    port_name = "ieee80211_hostapd_ps_txcb",
+    port_name = "hostap_delete_ptk",
+    port_name = "hostap_deliver_data",
+    port_name = "ieee80211_hostapd_data_txcb",
+    port_name = "ap_rx_cb",
+    port_name = "create_new_bss_for_sa_query_failed_sta",
+    port_name = "ieee80211_hostap_attach",
+    port_name = "wifi_softap_stop",
+    port_name = "ap_try_sa_query_process",
+    port_name = "wifi_softap_cur_max_ap_bss_num"
+))]
+mod ieee80211_hostap;
+
 #[inline(always)]
 #[allow(dead_code)]
 unsafe fn nvs_base() -> *mut u8 {

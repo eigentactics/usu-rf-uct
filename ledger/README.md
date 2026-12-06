@@ -7,16 +7,17 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 One JSON ledger per target. A body is identified by archive SHA-256, member, executable
 section and start offset; aliases at the same start share an entry.
 
-- `esp32c3.json`: 8,321 function entries (`entries`; 1,541 `whole`, 6,780 `candidate`) and
+- `esp32c3.json`: 8,321 function entries (`entries`; 1,614 `whole`, 6,707 `candidate`) and
   697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
 - `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. A port remains
   `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt
   under `tools/reach-receipts/esp32c3-rust/`.
-- `esp32s3.json`: 367 entries for ESP32-S3 `libphy` (270) and `libcoexist` (97, every body of the archive), all `candidate`.
+- `esp32s3.json`: 367 entries for ESP32-S3 `libphy` (270, 3 of them revoked: listed, counted nowhere) and `libcoexist` (97, every body of the archive); 125 `whole` with a board reach receipt under `tools/reach-receipts/esp32s3/`, the rest `candidate`.
 - `efr32mg21.json`: the RAIL Arm M33 accessors, MGM210L PA data, and coherent 2.4 GHz channel config and shared metadata. Data parity is recorded separately from function grading. EFR32MG21 board reach receipts live under `tools/reach-receipts/efr32mg21/`.
 - `receipts/esp32c3/`, `receipts/esp32c3-rust/`, `receipts/esp32s3/`,
   `receipts/efr32mg21/`: one public grading receipt per function entry (below).
 - `graded-verbatim.txt`: the S3-graded sources and their include closures, published byte for byte.
+- `esp32s3-fill-variants.json`: the S3 stack-fill and arena-seed re-grading of every `strong` entry (reduced: per entry the source hash, outcome, case count and variant run counts; no observations). `tools/test_s3_fill_variants.py` binds it to the ledger.
 
 These are the development ledgers with paths rewritten to this tree. They are not slimmed:
 the build and audit tools read most fields, including `notes`.
@@ -50,10 +51,11 @@ the closure's directory; for the one closure that spans directories (`coex_schm_
 `bundle.py` names the files in the layout the grade was recorded in (`GRADED_LAYOUT`), and the
 root-level `baseline` link keeps that source's include resolving. No hash was edited.
 
-For the C3 Rust pilot, `rustc` compiles `lib.rs` separately for each `port_name`. The receipt's
+For the C3 Rust pilot, `rustc` compiles the crate separately for each `port_name`. The receipt's
 `build.object_sha256` is therefore the stable per-function source identity. `source_sha256` records
-the exact whole-crate snapshot graded when that object last changed; an unrelated cfg-gated port
-can change the current `lib.rs` hash without changing or republishing older function objects.
+the root `lib.rs` snapshot graded when that object last changed, while the optional
+`build.source_inputs_sha256` binds every Rust source module in that raw build. An unrelated
+cfg-gated port can change the current source closure without changing or republishing older objects.
 
 ## Grading receipts (`receipts/`, schema `usu-grade-receipt/1`)
 
@@ -64,7 +66,7 @@ fields that are deterministic, privacy-safe and free of vendor bytes:
 |---|---|
 | `body` | archive, archive SHA-256, member, section, offset |
 | `source` | published `path`; `sha256` of the bytes graded (S3: also `closure_sha256`, `kind`); C3: `published_sha256` of this tree's file, which carries an SPDX header the graded bytes did not |
-| `build` | Rust only: target triple, exact `rustc -vV`, build-manifest and graded-object SHA-256, object size, and hashes of `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml` |
+| `build` | Rust only: target triple, exact `rustc -vV`, build-manifest and graded-object SHA-256, object size, optional aggregate Rust-source-input SHA-256, and hashes of `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml` |
 | `oracle` | `recorded_in_commit` (the development commit that added the raw receipt; for S3 receipts made by `oracle/xtensa/oracle/receipt.py`, the commit of this tree the grade ran on), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
 | `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
 | `fixture` | fixture validation digest and case-set digest where recorded, case count, S3 held state and unclassified survivor count; S3 `validated` (a known-correct source was accepted under the fixture and its wrong-C mutants rejected: C3 source, coordinator smoke, or `graded-source`, see `oracle/xtensa/oracle/validations.py`) and, for void bodies, `result_basis` (the caller-scan counts behind the void decision) |

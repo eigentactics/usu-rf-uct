@@ -48,6 +48,7 @@ CAPACITY_LINKED = (
     "chm_get_chan_info",
     "chm_get_channel_index",
     "chm_get_snd_chan_mode",
+    "chm_set_snd_chan",
     "ieee80211_regdomain_chan_in_range",
     "ieee80211_regdomain_check_channel",
     "ieee80211_regdomain_check_ap_channel",

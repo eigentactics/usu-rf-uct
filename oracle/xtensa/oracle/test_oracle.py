@@ -178,6 +178,20 @@ class Ledger(unittest.TestCase):
             self.assertTrue((layout.REPO / row["evidence"]).is_file(), name)
 
 
+class Revocation(unittest.TestCase):
+    def test_a_claude_writer_entry_is_revoked_with_its_evidence_and_a_smoke_entry_is_not(self):
+        entry = dict(source_kind="claude-writer", evidence_strength="strong", strength_blockers=[], notes="n.")
+        ledger.revoke(entry, "s3-lane/result-policy-01/x", "behavior_failure", "retail 255, candidate 0")
+        self.assertEqual((entry["evidence_strength"], entry["revoked"]["was"], entry["revoked"]["diagnostic"]),
+                         ("revoked", "strong", "retail 255, candidate 0"))
+        self.assertIn(ledger.REVOKED, entry["strength_blockers"])
+        with self.assertRaises(ValueError):
+            ledger.revoke(dict(source_kind="coordinator-smoke", evidence_strength="strong", strength_blockers=[], notes=""),
+                          "r", "behavior_failure")
+        with self.assertRaises(ValueError):
+            ledger.revoke(dict(source_kind="claude-writer", evidence_strength="strong", strength_blockers=[], notes=""), "r", "accepted")
+
+
 class SurvivorGate(unittest.TestCase):
     """Integrator rule: a surviving retail mutation is (a) equivalent or (b) outside the documented
     domain, with its argument, and a reviewer other than its author approves the class."""
@@ -635,7 +649,7 @@ class GradedSourceValidation(unittest.TestCase):
         self.assertTrue(result["passed"])
         self.assertEqual(result["holes"], [])
         self.assertGreater(len(result["mutants"]), 10)
-        self.assertTrue(all(outcome == "behavior_failure" for outcome in result["mutants"].values()))
+        self.assertTrue(all(row["outcome"] == "behavior_failure" for row in result["mutants"].values()))
 
     def test_a_mutant_that_compiles_to_the_same_object_is_not_graded(self):
         # the constant 0xff -> 0x100 compiles (say) to the base's object: listed, not graded, not a hole even if accepted
@@ -643,7 +657,7 @@ class GradedSourceValidation(unittest.TestCase):
         result = self._run(lambda text: "0x100" in text, same)
         self.assertTrue(result["passed"])
         self.assertEqual([label.split()[0] for label in result["identical_object"]], ["constant"])
-        self.assertFalse(any("0x100" in label for label in result["mutants"]))
+        self.assertFalse(any("0x100" in row["label"] for row in result["mutants"].values()))
 
     def test_a_reviewed_equivalent_mutant_is_not_a_hole_but_a_self_approved_one_is(self):
         from oracle import graded_validation
@@ -663,6 +677,24 @@ class GradedSourceValidation(unittest.TestCase):
             (Path(work) / "eq.json").write_text(json.dumps(dict(equivalents=[dict(row, approved_by="reviewer", argument=argument + " edited")])))
             self.assertFalse(self._run(hole)["passed"])           # an edited argument voids the approval
 
+    def test_two_edits_with_the_same_words_are_two_mutants_and_each_hole_is_kept(self):
+        # review 02: on `if (atten < 0) atten = 0;` both zeros become `1`; one mutant is equivalent, the other wrong
+        from oracle import graded_validation
+        source = self.SOURCE.replace("    note(d);\n", "    if (d < 0) d = 0;\n    note(d);\n")
+        ops = [(label, text) for label, text in graded_validation.operators(source, "pick") if "`0` -> `1`" in label]
+        self.assertEqual(len({label for label, _ in ops}), len(ops))        # labels name the column too
+        self.assertGreaterEqual(len(ops), 2)
+        original = self.SOURCE
+        try:
+            self.SOURCE = source
+            result = self._run(lambda text: text != source and "if (d < 1) d = 0;" in text)   # one of the two is a hole
+        finally:
+            self.SOURCE = original
+        same_line = [row for row in result["mutants"].values() if "`0` -> `1`" in row["label"]]
+        self.assertGreaterEqual(len(same_line), 2)                               # both graded and counted
+        self.assertEqual(len(result["holes"]), 1)
+        self.assertEqual(len(result["hole_sha256"]), 1)
+
     def test_a_fixture_with_a_known_hole_fails_and_is_not_recorded(self):
         from oracle import graded_validation, validations
         # the fixture never looks at what note() receives: deleting the call is accepted (a hole)
@@ -675,6 +707,32 @@ class GradedSourceValidation(unittest.TestCase):
         with self.assertRaises(ValueError):          # the record itself refuses a graded-source row without its mutants
             validations.record(dict(validations={}), types.SimpleNamespace(name="pick"), [], "graded-source", "pick.c",
                                dict(outcome="accepted", source_sha256="x", engines=[], dual_engine="agree"))
+
+
+class CalleeKinds(unittest.TestCase):
+    """Callee argument kinds follow the code real callers reach (s3-lane finding, 2026-12-06)."""
+
+    @unittest.skipUnless(layout.have_toolchain() and catalog.CATALOG.is_file(), "tier 3: toolchain and s3-catalog.json")
+    def test_a_callee_esp_idf_overrides_gets_its_esp_idf_kinds(self):
+        from oracle import rom
+        kinds = rom.callee_kinds("libphy.a")
+        self.assertEqual(kinds["phy_exit_critical"], "i")          # librftest.a's stub reads nothing; ESP-IDF's reads level
+        self.assertEqual(kinds["phy_set_pwdet_power"], "i")        # libphy.a's weak stub reads nothing; ESP-IDF's reads en
+        self.assertEqual(kinds["phy_enter_critical"], "")
+        self.assertEqual(kinds["esp_phy_efuse_get_mac"], "p6")
+        self.assertIn("coex_pti_print", kinds)                       # libbtbb.a, which the application links
+
+    @unittest.skipUnless(layout.have_toolchain() and catalog.CATALOG.is_file(), "tier 3: toolchain and s3-catalog.json")
+    def test_a_callee_only_an_rf_test_archive_defines_gets_no_kinds_and_fails_closed(self):
+        from oracle import rom
+        try:
+            with unittest.mock.patch.dict(rom.IDF_OVERRIDES, clear=True):
+                rom.callee_kinds.cache_clear()
+                kinds = rom.callee_kinds("libphy.a")
+            self.assertNotIn("phy_exit_critical", kinds)             # not borrowed from librftest.a
+            self.assertIn("coex_pti_print", kinds)                   # a linked archive still counts
+        finally:
+            rom.callee_kinds.cache_clear()
 
 
 class Proxy:
@@ -2419,6 +2477,21 @@ ESCAPE
         finally:
             void.void, void.result_evidence = saved
 
+    def test_a_computed_result_written_for_the_return_is_compared_and_a_leftover_is_not(self):
+        """Review 03 (fail closed): a2 is compared when its last write on some return path reaches the return unread,
+        whatever that write is (rfpll_cap_init_cal's `or a2, a4, a2` before `retw`); void needs an ESP-IDF void
+        declaration or callers that discard a10 and an a2 the body only ever reads (a leftover) or passes through."""
+        body = catalog.find("rfpll_cap_init_cal", "libphy.a")
+        self.assertIsNone(packet.constant_returns(body))                       # not a movi: the old rule missed it
+        self.assertIn(body["offset"] + 0xC1, packet.result_sources(body)["deliberate"])
+        fields = phy_prepare.derive("rfpll_cap_init_cal")
+        self.assertEqual((fields["ret"], fields["ret_evidence"]["basis"]), ("uint32_t", "compared"))
+        sar = catalog.find("get_sar_sig_ref", "libphy.a")
+        sources = packet.result_sources(sar)
+        self.assertEqual(sources["deliberate"], [])
+        self.assertTrue(sources["leftover"])
+        self.assertEqual(phy_prepare.derive("get_sar_sig_ref")["ret"], "void")
+
     def test_a_constant_set_before_every_return_keeps_the_result_compared(self):
         """2a, round 8: callers that discard a10 make a result void only where a2 is not deliberately written.
         `movi a2, K` as the last write of a2 on every path to every return is an int return: compared, "returns K"."""
@@ -2428,8 +2501,9 @@ ESCAPE
             fields = phy_prepare.derive(name)
             self.assertEqual((fields["ret"], fields["ret_evidence"]["basis"], fields["ret_evidence"]["callers_reading_a10"],
                               fields["ret_evidence"]["returns_constants"]), ("uint32_t", "compared", 0, [0]), name)
-            self.assertIn("compared: the body returns 0 (movi a2 before every return, on every path), although every pinned caller discards a10",
-                          fields["ret_basis"])
+            self.assertIn("compared: a2 is written for the return", fields["ret_basis"])
+            self.assertIn("although every pinned caller discards a10", fields["ret_basis"])
+            self.assertIn("returns 0", fields["ret_basis"])
         spec = TARGETS["phy_change_channel"]
         self.assertFalse(spec.void)
         self.assertIn("a2 at return: returns 0 (set by movi before every return, on every path). The result is compared.", packet.render(spec))
@@ -2912,10 +2986,71 @@ uint32_t phy_version_print(void)
         swept = stored["stats"]["sweep"]
         self.assertEqual((swept["instruction"]["hand_written"], swept["immediate"]["unclassified"], swept["literal"]["unclassified"]), (0, 0, 0))
         self.assertTrue(swept["immediate"]["tried"] and swept["literal"]["tried"])
-        # nobody's hand entry is used anywhere else: every other stored libphy fixture has none
+        # a hand entry is used only by the body it names: every other stored libphy fixture has at most as many hand-written
+        # survivors as phy_hand lists for it (none for a body it does not list)
         for path in sorted((layout.HERE / "families" / "searched" / "libphy").glob("*.json")):
             if path.stem != name:
-                self.assertFalse((json.loads(path.read_text()).get("stats") or {}).get("hand_written_survivors"), path.name)
+                used = (json.loads(path.read_text()).get("stats") or {}).get("hand_written_survivors") or 0
+                self.assertLessEqual(used, len(phy_hand.ENTRIES.get(path.stem, ())), path.name)
+
+    def test_the_tier_1_hand_entries_hold_on_their_pinned_bodies_and_on_nothing_else(self):
+        """Tier 1 (s3 hand lane): every hand-written class (a) entry other than rfcal_rxiq's re-derives its facts from its
+        pinned body and stored fixture, carries no prover rule, names one mutant only, and is dropped (with a reason) once
+        the mutated instruction or the control flow it states differs, or (rxiq_get_mis) once the void basis goes."""
+        from oracle.families import phy_hand
+        libphy = layout.HERE / "families" / "searched" / "libphy"
+        for name, entries in sorted(phy_hand.ENTRIES.items()):
+            if name == "rfcal_rxiq":
+                continue
+            body = catalog.find(name, "libphy.a")
+            code, entry, indirect = catalog.instructions(body), body["offset"], catalog.branch_targets(body)
+            fields = json.loads((libphy / f"{name}.json").read_text())["spec"]
+
+            def patched(offset, code=code, entry=entry, **changes):
+                def copy(one):
+                    twin = types.SimpleNamespace(name=one.name, ops=tuple(one.ops), pc=one.pc, size=one.size, raw=one.raw)
+                    if one.pc - entry == offset:
+                        twin.__dict__.update(changes)
+                    return twin
+                return [copy(one) for one in code]
+            for one in entries:
+                mutation = dict(at=one["at"], key=one["mutant"], was=one["was"], now=one["now"])
+                got, dropped = phy_hand.classification(name, mutation, code, entry, indirect, fields)
+                self.assertEqual((got and got["cls"], dropped), ("equivalent", []), (name, hex(one["at"])))
+                self.assertIsNone(equiv.rule_of(got["argument"]))
+                self.assertEqual(phy_hand.classification(name, dict(mutation, key="000000"), code, entry, indirect, fields), (None, []))
+                for broken in (patched(one["at"], name="nop.n", ops=()), patched(one["at"], name="j", ops=(entry,))):
+                    got, dropped = phy_hand.classification(name, mutation, broken, entry, indirect, fields)
+                    self.assertIsNone(got, (name, hex(one["at"])))
+                    self.assertTrue(dropped and all(reason.startswith(f"{name} {one['at']:#x}") for reason in dropped), dropped)
+        # review 03: a call of another width (call4/call12/callx0 rotate differently) drops every entry of the body
+        widths = 0
+        for name, entries in sorted(phy_hand.ENTRIES.items()):
+            if name == "rfcal_rxiq":
+                continue
+            body = catalog.find(name, "libphy.a")
+            code, entry, indirect = catalog.instructions(body), body["offset"], catalog.branch_targets(body)
+            call = next((one for one in code if one.name == "callx8"), None)
+            if call is None:
+                continue
+            fields = json.loads((libphy / f"{name}.json").read_text())["spec"]
+            broken = [types.SimpleNamespace(name="callx4" if one is call else one.name, ops=tuple(one.ops), pc=one.pc, size=one.size,
+                                            raw=one.raw) for one in code]
+            one = entries[0]
+            got, dropped = phy_hand.classification(name, dict(at=one["at"], key=one["mutant"], was=one["was"], now=one["now"]),
+                                                   broken, entry, indirect, fields)
+            self.assertIsNone(got, name)
+            self.assertTrue(any("call8 or callx8" in reason for reason in dropped), dropped)
+            widths += 1
+        self.assertGreater(widths, 0)
+        body = catalog.find("rxiq_get_mis", "libphy.a")
+        fields = json.loads((libphy / "rxiq_get_mis.json").read_text())["spec"]
+        for one in phy_hand.ENTRIES["rxiq_get_mis"]:
+            mutation = dict(at=one["at"], key=one["mutant"], was=one["was"], now=one["now"])
+            got, dropped = phy_hand.classification("rxiq_get_mis", mutation, catalog.instructions(body), body["offset"],
+                                                   catalog.branch_targets(body), dict(fields, ret="uint32_t"))
+            self.assertIsNone(got)
+            self.assertTrue(any("the void basis" in reason for reason in dropped), dropped)
 
     @need_tools
     def test_a_flip_revokes_the_ledger_entry_and_counts_it_nowhere(self):

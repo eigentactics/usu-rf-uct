@@ -60,6 +60,11 @@ from .machine import Machine, digest, observe
 
 ARCHIVE = "libphy.a"
 OUT = layout.HERE / "families" / "searched" / "libphy"
+# Hand-written case seeds (published authored inputs, no retail observations): families/seeds/libphy/NAME.json holds
+# {"cases": [...], "notes": {...}} in the stored encoding.  Every search carries them first, like the cases of a stored
+# fixture; one the retail body cannot run inside the fixture's domain is dropped as any carried case is.  They exist
+# for mutants a random draw does not reach (a callee result between two thresholds, an exact MMIO bit pattern).
+SEEDS = layout.HERE / "families" / "seeds" / "libphy"
 VALUES = (0, 1, 2, 3, 4, 5, 7, 8, 0xF, 0x10, 0x1F, 0x20, 0x3F, 0x40, 0x7F, 0x80, 0xFF, 0x100, 0x1FF, 0x3FF, 0x7FF, 0xFFF, 0x7FFF,
           0x8000, 0xFFFF, 0x10000, 0xFFFFFF, 0x7FFFFFFF, 0x80000000, 0xFFFFFF00, 0xFFFFFFFF)
 RESULTS = (0, 1, 2, 3, 0xFF, 0x100, 0xFFFF, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF)
@@ -563,15 +568,27 @@ def derive(name):
     # last write of a2 on every path to every return is positive evidence of an int return (2a, round 8), and the
     # result stays compared.
     constants = packet.constant_returns(body)
-    if void_declared and not value_in_idf and not used:
-        void, basis, evidence = True, "declared-void", f"declared void ({void_declared[0].strip()})"
-    elif calls and not used and not dispatched and not value_in_idf and constants is not None:
+    # Result policy (coordinator ruling after review 03, fail closed): a2 is compared when on some return path its
+    # last write is a value nothing reads before the return (written for the return).  Void needs positive evidence:
+    # an ESP-IDF (or ESP-IDF ROM header) declaration of void, or callers that all discard a10 and an a2 that is only
+    # ever a leftover (read by the body before every return it reaches) or the incoming a2 passed through.
+    # Callers discarding a10 alone is not enough; a C3 reconstruction's declaration is not evidence.
+    sources = packet.result_sources(body)
+    idf_void = bool(idf and idf[0] == "void")
+    if idf_void and not used:
+        void, basis, evidence = True, "declared-void", f"declared void (ESP-IDF {idf[2]})"
+    elif calls and not used and not dispatched and not value_in_idf and sources["deliberate"]:
         void, basis = False, "compared"
-        evidence = (f"compared: the body returns {', '.join(str(value) for value in constants)} (movi a2 before every return, on every path), "
-                    f"although every pinned caller discards a10 ({calls} call(s))")
-    elif calls and not used and not dispatched and not value_in_idf:
+        evidence = (f"compared: a2 is written for the return (last write at +"
+                    + ", +".join(f"{pc - body['offset']:#x}" for pc in sources["deliberate"])
+                    + f" reaches a return unread), although every pinned caller discards a10 ({calls} call(s))"
+                    + (f"; returns {', '.join(str(v) for v in constants)}" if constants is not None else ""))
+    elif calls and not used and not dispatched and not value_in_idf and (sources["leftover"] or sources["passthrough"]):
         void, basis, evidence = True, "callers-discard", (f"callers discard a10 (every pinned caller: {calls} call(s) in the pinned "
-                                                         f"archives and the ROM); address never taken")
+                                                         f"archives and the ROM); address never taken; a2 at every return is "
+                                                         + ("a leftover the body reads first" if sources["leftover"] else "")
+                                                         + (" and " if sources["leftover"] and sources["passthrough"] else "")
+                                                         + ("the incoming a2 passed through" if sources["passthrough"] else ""))
     else:
         void, basis = False, "compared"
         evidence = ("compared: " + (f"{used} of {calls} callers read a10" if used else f"ESP-IDF declares {idf[0]}" if value_in_idf else
@@ -579,6 +596,9 @@ def derive(name):
                                     "no caller is visible" if not calls else "default"))
     facts_used = dict(basis=basis, calls=calls, callers_reading_a10=used, address_taken=bool(dispatched),
                       declared=[f"{who.strip()}: {ret}" for who, ret in declared])
+    facts_used["a2_sources"] = dict(deliberate=[f"{pc - body['offset']:#x}" for pc in sources["deliberate"]],
+                                    leftover=[f"{pc - body['offset']:#x}" for pc in sources["leftover"]],
+                                    passthrough=sources["passthrough"])
     if constants is not None:
         facts_used["returns_constants"] = constants        # a2 is set by movi before every return
     notes = call_notes().get(name, {})
@@ -2402,7 +2422,7 @@ def prepare(name, pool_size=1200, steps=None, memory_search=False, base_cases=No
         fields = derive(name)
         result["spec"] = fields
         fresh = dict(fields)
-        prior = [*(prior_cases(name, base_cases) if base_cases else []), *prior_cases(name)]
+        prior = [*prior_cases(name, SEEDS), *(prior_cases(name, base_cases) if base_cases else []), *prior_cases(name)]
         try:
             cases, survivors, unclassified, stats = search(name, fields, pool_size, steps, memory_search, prior)
         except Resize as resize:

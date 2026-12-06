@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_nvds_get",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "nvds.o",
+  "section": ".text.r_nvds_get",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "1d5c6273e6decfaf6c09406370586c5bd6b69fe6776c2c13723d471e9eef0cec",
+   "caller": "r_lld_init",
+   "site": null,
+   "workload": "c3-reach-03/ble-gatt-shard1-20261206T202010",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-03/ble-gatt-shard1-20261206T202010/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

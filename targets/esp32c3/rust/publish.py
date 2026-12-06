@@ -28,6 +28,7 @@ GRADE_LEDGER_FIELDS = (
     "rust_toolchain_sha256",
     "rustc_vV",
     "source_sha256",
+    "source_inputs_sha256",
 )
 
 
@@ -38,6 +39,18 @@ def sha256(path):
 def branch_coverage(raw):
     edges = raw.get("conditional_branch_edges", {})
     return f"{sum(len(destinations) > 1 for destinations in edges.values())}/{len(edges)}"
+
+
+def source_inputs_sha256(inputs):
+    """Digest the complete Rust source closure recorded by the raw build manifest."""
+    source_inputs = {
+        path: digest for path, digest in inputs.items()
+        if path.startswith("targets/esp32c3/rust/src/") and path.endswith(".rs")
+    }
+    if not source_inputs:
+        raise ValueError("build manifest has no Rust source inputs")
+    encoded = json.dumps(source_inputs, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def reduced_receipt(name, row, raw, manifest_sha256):
@@ -54,6 +67,7 @@ def reduced_receipt(name, row, raw, manifest_sha256):
             "object_sha256": build["object"]["sha256"],
             "rust_toolchain_sha256": inputs["targets/esp32c3/rust/rust-toolchain.toml"],
             "rustc_vV": build["rustc_vV"],
+            "source_inputs_sha256": source_inputs_sha256(inputs),
             "target": build["target"],
         },
         "coverage": row["coverage"],
@@ -99,7 +113,10 @@ def retain_grade_provenance(row, old_row, old_receipt, current_receipt):
     if not reusable_receipt(old_receipt, current_receipt):
         return current_receipt
     for field in GRADE_LEDGER_FIELDS:
-        row[field] = old_row[field]
+        if field in old_row:
+            row[field] = old_row[field]
+        else:
+            row.pop(field, None)
     receipt = dict(old_receipt)
     # Reach can promote an already graded object without changing its grade provenance.
     receipt["coverage"] = row["coverage"]
@@ -149,6 +166,7 @@ def main():
             "section": raw["section"],
             "source": SOURCE,
             "source_sha256": inputs[SOURCE],
+            "source_inputs_sha256": source_inputs_sha256(inputs),
             "cargo_lock_sha256": inputs["targets/esp32c3/rust/Cargo.lock"],
             "cargo_toml_sha256": inputs["targets/esp32c3/rust/Cargo.toml"],
         }

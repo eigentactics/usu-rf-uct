@@ -1,0 +1,18 @@
+{
+ "ble_peer": "c3-central",
+ "channel": null,
+ "images": {
+  "retail": "7a6f246eccc28f11f6196d0ff1d9b7337c0453d6d8bcd2cf9341009fe2ac15ce",
+  "source": "9ab637af0cc82c7c408224afbaec9ed21e47d02fc41e2fff61f2a5dfef7b68b4"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-gatt",
+  "ble-tx=0dBm",
+  "c3-peer",
+  "coverage=libbtdm_app.a-shard-2-of-4,libphy.a,libcoexist.a",
+  "uninstrumented=naked+coverage_unsafe"
+ ]
+}

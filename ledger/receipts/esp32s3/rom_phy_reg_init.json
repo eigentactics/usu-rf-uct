@@ -7,28 +7,28 @@
   "section": ".iram1"
  },
  "branch_coverage": "0/0",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
-   "libunicorn.so.2": "8c7b2223f9fa243c",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "survivors-pending",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "c953256c46bd2b807aecd22b64499005e010cbac56b7f27ef61bb79a6a6e19a3",
+  "case_set_sha256": "c48c9a1b9b702be504c57dee61073cc0515e4480b95eb7068c482bcd77875da2",
   "cases": 75,
-  "digest": null,
+  "digest": "f72cd86334f8ec2e2b8607a72f6383aa6d7d0f042e4f802d9cf18af44a4e5814",
   "held": false,
   "unclassified_survivors": 0,
-  "validated": false
+  "validated": true
  },
  "historical": false,
  "ledger_key": "rom_phy_reg_init",
@@ -56,7 +56,7 @@
    }
   },
   "caught": 165,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
    "equivalent": 3,
    "outside-domain": 0
@@ -67,8 +67,8 @@
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "ae0002836323ac8ab248c349c937f2d62da3d9c5a981066d42f09272da41be93",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "f378a6c005716103973902e10d86515b5a911346a5fea150344df6c520b88b4b",
+  "recorded_in_commit": "032b82103d463d8365dbb874fa5f4c8ff16dd607"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

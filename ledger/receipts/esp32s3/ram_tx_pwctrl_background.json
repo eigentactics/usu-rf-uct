@@ -21,11 +21,11 @@
    "unicorn"
   ]
  },
- "evidence_strength": "survivors-pending",
+ "evidence_strength": "revoked",
  "fixture": {
   "case_set_sha256": "099d3cbb29f2a6f7788ecf957d4a6bc6e5d66a14e519834a306bd3587b4f1df0",
   "cases": 107,
-  "digest": "87915fc7bc75e4a379529b22d816862ca7622a408f05b325362d44439de25993",
+  "digest": "970e2d0e454e5404fd787886cc8c4e59d7676893380c0cff49452cd8f82a433c",
   "held": false,
   "result_basis": {
    "address_taken": false,
@@ -62,7 +62,7 @@
    }
   },
   "caught": 155,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
    "equivalent": 2,
    "outside-domain": 2
@@ -73,8 +73,8 @@
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "8b93cd0d304415c5d08b7f4c7344db626be9c4d13c6c144545483cfd5c6c2ab4",
-  "recorded_in_commit": "47df72e1b490121a8f2996f0bbb0ccc51b730899"
+  "oracle_files_sha256": "cc8881f992c61c51933b0f82cc25310404c6eb73737067ade9bbd41e7b458347",
+  "recorded_in_commit": "032b82103d463d8365dbb874fa5f4c8ff16dd607"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

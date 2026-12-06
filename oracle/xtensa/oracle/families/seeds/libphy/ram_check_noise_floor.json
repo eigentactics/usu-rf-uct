@@ -1,0 +1,12 @@
+{
+ "cases": [
+  {"args": [], "seed": 201, "reads": {"1610727448": [16777216], "1610727504": [673]}},
+  {"args": [], "seed": 202, "reads": {"1610727448": [0], "1610829824": [0, 10001, 20000]}},
+  {"args": [], "seed": 203, "reads": {"1610727448": [0], "1610829824": [5, 10006, 20005]}}
+ ],
+ "notes": {
+  "0": "0x7b movi a10,-351 -> -350: 0x6001c018 reads 0x01000000 (bit 24 set: the poll exits at once, no timeout); 0x6001c050 reads 0x2a1, so v = 673-1024 = -351. Retail (-351 >= -351) returns -352; the mutant (-351 < -350) returns max(-351,-392) = -351.",
+  "1": "0xe literal 0x2710 -> 0x2711 / 0x2712: bit 24 of 0x6001c018 never sets; the timer 0x60035000 reads 0 then 10001. Retail times out after the second timer read (10001 > 10000); both mutants (10001 <= 10001, 10002) poll again, so the MMIO load sequence differs (an extra 0x6001c018 and timer load) before the timeout.",
+  "2": "As case 1 with a nonzero timer start (5, then 10006: delta 10001)."
+ }
+}
