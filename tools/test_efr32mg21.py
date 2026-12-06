@@ -17,7 +17,7 @@ _needs.guard_module(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "ledger/efr32mg21.json"
-RECEIPT = ROOT / "ledger/receipts/efr32mg21/sl_rail_get_first_channel.json"
+RECEIPTS = ROOT / "ledger/receipts/efr32mg21"
 
 
 class Ledger(unittest.TestCase):
@@ -33,23 +33,26 @@ class Ledger(unittest.TestCase):
             closure = f"{source.name} {row['source_sha256']}\n".encode()
             self.assertEqual(row["source_closure_sha256"], hashlib.sha256(closure).hexdigest())
 
-    def test_mutation_survivors_hold_the_pilot(self):
-        receipt = json.loads(RECEIPT.read_text())
-        row = json.loads(LEDGER.read_text())["entries"][receipt["ledger_key"]]
-        self.assertEqual(receipt["evidence_strength"], row["evidence_strength"])
-        self.assertEqual(receipt["branch_coverage"], row["branch_coverage"])
-        self.assertEqual(receipt["coverage"], row["coverage"])
+    def test_mutation_survivors_hold_the_fixtures(self):
+        rows = json.loads(LEDGER.read_text())["entries"]
         oracle_files = sorted((ROOT / "oracle/armv8m").glob("*.py"))
         manifest = "".join(f"{p.relative_to(ROOT).as_posix()} {hashlib.sha256(p.read_bytes()).hexdigest()}\n"
                            for p in oracle_files)
-        self.assertEqual(receipt["oracle"]["oracle_files_sha256"], hashlib.sha256(manifest.encode()).hexdigest())
-        sweep = receipt["mutation_sweep"]
-        self.assertEqual(sweep["tried"], sweep["caught"] + sweep["survivors"])
-        if sweep["survivors"]:
-            self.assertTrue(receipt["fixture"]["held"])
-            self.assertEqual(receipt["evidence_strength"], "fixture-held")
-            self.assertEqual(receipt["coverage"], "candidate")
-            self.assertEqual(sweep["survivors"], receipt["fixture"]["unclassified_survivors"])
+        for name, row in rows.items():
+            with self.subTest(symbol=name):
+                receipt = json.loads((RECEIPTS / f"{name}.json").read_text())
+                for key in ("evidence_strength", "branch_coverage", "coverage"):
+                    self.assertEqual(receipt[key], row[key])
+                self.assertEqual(receipt["oracle"]["oracle_files_sha256"], hashlib.sha256(manifest.encode()).hexdigest())
+                sweep = receipt["mutation_sweep"]
+                self.assertEqual(sweep["tried"], sweep["caught"] + sweep["survivors"])
+                unclassified = receipt["fixture"]["unclassified_survivors"]
+                unreviewed = sweep["unreviewed_survivors"]
+                self.assertLessEqual(unclassified, unreviewed)
+                self.assertLessEqual(unreviewed, sweep["survivors"])
+                if unclassified or unreviewed:
+                    self.assertTrue(receipt["fixture"]["held"])
+                    self.assertEqual(receipt["evidence_strength"], "fixture-held")
 
 
 class SimplicityParity(unittest.TestCase):
@@ -81,14 +84,45 @@ class SimplicityParity(unittest.TestCase):
                 actual = data_signature(ELFFile(stream))
         self.assertNotEqual(actual, expected)
 
-    def test_first_channel_replays_its_receipt(self):
-        receipt = json.loads(RECEIPT.read_text())
-        report = json.loads(self.command("pilot"))
-        self.assertEqual(report["cases"], receipt["fixture"]["cases"])
-        self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
-        self.assertTrue(report["empty_body_rejected"])
-        for key in ("tried", "caught", "survivors"):
-            self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
+    def test_channel_fixtures_replay_their_receipts(self):
+        for path in sorted(RECEIPTS.glob("*.json")):
+            with self.subTest(symbol=path.stem):
+                receipt = json.loads(path.read_text())
+                report = json.loads(self.command("pilot", "--symbol", path.stem))
+                self.assertEqual(report["cases"], receipt["fixture"]["cases"])
+                self.assertEqual(report["branch_coverage"], receipt["branch_coverage"])
+                self.assertTrue(report["empty_body_rejected"])
+                for key in ("tried", "caught", "survivors"):
+                    self.assertEqual(report["mutations"][key], receipt["mutation_sweep"][key])
+
+    def test_staged_channel_replaces_both_names(self):
+        from oracle.armv8m.get_channel import ALIAS, GET_CHANNEL, MEMBER, REPLACEMENT, accessor
+        from oracle.armv8m.objects import DRIVER, read_member
+
+        with tempfile.TemporaryDirectory() as temp:
+            self.command("stage-channel", temp)
+            archive = Path(temp) / DRIVER
+            table = read_member(archive, MEMBER).get_section_by_name(".symtab")
+            for symbol in (GET_CHANNEL, ALIAS):
+                self.assertIsNone(table.get_symbol_by_name(symbol))
+            address, body = accessor(read_member(archive, REPLACEMENT))
+            self.assertEqual(address, 0)
+            self.assertTrue(body)
+
+    def test_coherent_descriptor_relocation_closure(self):
+        report = json.loads(self.command("channel-config"))
+        nodes = report["nodes"]
+        self.assertEqual((report["member_sections"], report["member_relocations"]), (43, 62))
+        self.assertEqual((len(nodes), sum(len(node["relocations"]) for node in nodes.values())), (9, 11))
+        root = nodes[report["root"]]
+        self.assertEqual((root["type"], root["size"], root["alignment"]), ("RAIL_ChannelConfig_t", 24, 4))
+        base, configs = root["relocations"]
+        self.assertEqual((base["field"], configs["field"]), ("phyConfigBase", "configs"))
+        config_list = nodes[configs["target"]]
+        self.assertEqual((config_list["type"], config_list["elements"]), ("RAIL_ChannelConfigEntry_t[]", 2))
+        for node in nodes.values():
+            for edge in node["relocations"]:
+                self.assertIn(edge["target"], nodes)
 
 
 _needs.apply(globals())

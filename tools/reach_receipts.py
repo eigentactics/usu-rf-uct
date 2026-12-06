@@ -34,8 +34,8 @@ makes that rule mechanical (ledger-reach-01, 2026-12-05):
     python3 -B tools/reach_receipts.py check [--without-evidence]
     python3 -B tools/reach_receipts.py notes      # date-qualify stale 'reach not shown' notes of whole entries
 
-Receipt schema (c3-reach-receipt/1), privacy-safe by construction (no serial ports, SSIDs,
-BSSIDs, MACs, host names, IPs or local paths; check() scans for them anyway):
+Receipt schemas (c3-reach-receipt/1 and efr32mg21-reach-receipt/1) omit serial ports, SSIDs,
+BSSIDs, MACs, host names, IPs and local paths. check() scans for them:
 
   {"schema": "c3-reach-receipt/1", "ledger_key": KEY,
    "body": {"archive": NAME, "archive_sha256": HEX64, "member": M, "section": S, "offset": N},
@@ -460,9 +460,9 @@ def privacy_findings(text):
     return found
 
 
-def receipt_problems(key, entry, receipt, root=ROOT, evidence_files=True):
+def receipt_problems(key, entry, receipt, root=ROOT, evidence_files=True, schema=SCHEMA):
     problems = []
-    if receipt.get("schema") != SCHEMA:
+    if receipt.get("schema") != schema:
         problems.append("schema")
     if receipt.get("ledger_key") != key:
         problems.append(f"ledger_key {receipt.get('ledger_key')!r}")
@@ -492,7 +492,7 @@ def receipt_problems(key, entry, receipt, root=ROOT, evidence_files=True):
     return problems
 
 
-def check(ledger, root=ROOT, evidence_files=True):
+def check(ledger, root=ROOT, evidence_files=True, *, target="esp32c3"):
     """[(key, problem)]: the whole-needs-a-reach-receipt invariant over a parsed ledger.
 
     evidence_files=False (check --without-evidence) is for trees that do not carry the evidence
@@ -500,7 +500,12 @@ def check(ledger, root=ROOT, evidence_files=True):
     but the file itself is not required. Everything else is checked the same way."""
     violations = []
     referenced = set()
-    receipts = Path(root) / "tools/reach-receipts"
+    directory = Path("tools/reach-receipts")
+    schema = SCHEMA
+    if target == "efr32mg21":
+        directory /= target
+        schema = "efr32mg21-reach-receipt/1"
+    receipts = Path(root) / directory
     for key, entry in ledger["entries"].items():
         if entry["coverage"] != "whole":
             if entry.get("reach_receipt"):
@@ -516,7 +521,7 @@ def check(ledger, root=ROOT, evidence_files=True):
             violations.append((key, "whole without reach_receipt"))
             continue
         file = Path(root) / path
-        if not path.startswith("tools/reach-receipts/") or not file.is_file():
+        if Path(path).parent != directory or not file.is_file():
             violations.append((key, f"reach_receipt {path} missing"))
             continue
         referenced.add(file.name)
@@ -525,7 +530,7 @@ def check(ledger, root=ROOT, evidence_files=True):
         except ValueError:
             violations.append((key, f"{path}: not JSON"))
             continue
-        violations += [(key, f"{path}: {p}") for p in receipt_problems(key, entry, receipt, root, evidence_files)]
+        violations += [(key, f"{path}: {p}") for p in receipt_problems(key, entry, receipt, root, evidence_files, schema)]
     if receipts.is_dir():
         for file in receipts.glob("*.json"):
             if file.name not in referenced:
@@ -542,11 +547,14 @@ def main(argv=None):
     ledger = json.loads(LEDGER.read_text())
     if args.command == "check":
         violations = check(ledger, evidence_files=not args.without_evidence)
+        rail = json.loads((ROOT / "ledger/efr32mg21.json").read_text())
+        violations.extend(check(rail, evidence_files=not args.without_evidence, target="efr32mg21"))
+        rail_whole = sum(e["coverage"] == "whole" for e in rail["entries"].values())
         for key, problem in violations[:40]:
             print(f"  {key}: {problem}")
         counts = collections.Counter(e["coverage"] for e in ledger["entries"].values())
-        print(f"reach invariant: {len(violations)} violation(s); coverage " +
-              ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+        print(f"reach invariant: {len(violations)} violation(s); C3 coverage " +
+              ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + f"; EFR32MG21 whole {rail_whole}")
         return 1 if violations else 0
     if args.command == "notes":
         changed = reconcile_notes(ledger)

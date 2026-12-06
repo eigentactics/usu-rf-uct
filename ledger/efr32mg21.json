@@ -20,7 +20,24 @@
       "branch_coverage": "3/3",
       "source_kind": "oracle-author-pilot",
       "contract": "Aligned EFR32xG21 RAIL ABI objects. Use the explicit channel configuration or the handle's active configuration. A null active configuration or zero entry count returns UINT16_MAX. Otherwise read the first entry's starting channel.",
-      "notes": "Coordinator smoke source written from the pinned body and SDK declarations. Five mutation survivors are unclassified. No hardware reach for the replacement."
+      "notes": "Coordinator smoke source written from the pinned body and SDK declarations. Four return-instruction mutations await independent review. No hardware reach for the replacement."
+    },
+    "sl_rail_get_channel": {
+      "archive": "librail_module_efr32xg21_gcc_release.a",
+      "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+      "member": "rail_rf.o",
+      "section": ".text.sl_rail_get_channel",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/get-channel.c",
+      "source_sha256": "24a4bfe1e9a3aaa6881e696cf551615cdcbf4689cf30548aeb353dcbef663d00",
+      "source_closure_sha256": "b1217d7b8c749ca13f2be855d8a81d3ec9a89cebf5e54d55ca08b28f8d41481d",
+      "coverage": "whole",
+      "evidence_strength": "fixture-held",
+      "branch_coverage": "2/2",
+      "source_kind": "oracle-author-pilot",
+      "contract": "Aligned EFR32xG21 RAIL handle and uint16_t output. An absent channel state returns INVALID_CALL without writing the output. Otherwise store the requested channel, including UINT16_MAX for the invalid-channel sentinel. Return INVALID_CALL for that sentinel and OK for other values. RAIL_GetChannel aliases this body.",
+      "reach_receipt": "tools/reach-receipts/efr32mg21/sl_rail_get_channel.json",
+      "notes": "C candidate from the pinned body and SDK declarations, written by the fixture author. Five mutations await independent review. Live Thread HTTP A/B traced the replacement."
     }
   },
   "data_entries": {

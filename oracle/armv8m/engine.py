@@ -8,8 +8,9 @@ from unicorn import (Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_READ,
                      UC_HOOK_MEM_WRITE, UC_MEM_WRITE, UC_MODE_MCLASS,
                      UC_MODE_THUMB, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE)
 from unicorn.arm_const import (UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_SP,
-                               UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R4,
-                               UC_ARM_REG_R11)
+                               UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
+                               UC_ARM_REG_R3, UC_ARM_REG_R4,
+                               UC_ARM_REG_R11, UC_ARM_REG_R12)
 
 ARM_M33_MODEL = 11  # Arm M33 CPU model ID in Unicorn 2.1.4.
 CODE = 0x10000
@@ -17,6 +18,7 @@ RETURN = CODE + 0x800
 RAM = 0x20000000
 PAGE = 4096
 SAVED = (*range(UC_ARM_REG_R4, UC_ARM_REG_R11 + 1), UC_ARM_REG_SP)
+SCRATCH = (UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_R12)
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,7 @@ def execute(code, ram, arguments, fill):
     uc.mem_write(CODE, code)
     uc.mem_write(RAM, ram)
     stack = RAM + PAGE - 16
-    for register in SAVED[:-1]:
+    for register in (*SAVED[:-1], *SCRATCH):
         uc.reg_write(register, fill * 0x01010101 ^ register)
     uc.reg_write(UC_ARM_REG_SP, stack)
     uc.reg_write(UC_ARM_REG_R0, arguments[0])
