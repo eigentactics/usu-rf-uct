@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 
-from oracle.armv8m.survivor_check import ReturnProof, mechanical_rule
+from oracle.armv8m.survivor_check import ReturnProof, measured_effect_rule, mechanical_rule
 from oracle.armv8m.thumb_flow import AAPCS_RETURN, Instruction, TableBranch, analyze, parse_listing, summarize
 
 
@@ -25,6 +25,19 @@ class ThumbSurvivors(unittest.TestCase):
     def decide(self, body, original, mutant, **options):
         flow = analyze(body, 0, exits=AAPCS_RETURN | {"r0"})
         return mechanical_rule(flow, original, mutant, body=body, **options)
+
+    def test_review_rule_is_determined_by_the_measured_effect(self):
+        cases = (
+            ({"value_equal": True}, "R-SAMEVAL"),
+            ({"dead_registers": {"r3"}}, "R-DEADREG"),
+            ({"dead_flags": {"N", "Z"}}, "R-FLAGS"),
+            ({"modulus": True}, "R-MOD"),
+        )
+        for measured, expected in cases:
+            with self.subTest(measured=measured):
+                self.assertEqual(measured_effect_rule(**measured), expected)
+        with self.assertRaises(ValueError):
+            measured_effect_rule()
 
     def test_flag_written_before_conditional_branch(self):
         original = instruction(0, "mov", "r0", "r1")

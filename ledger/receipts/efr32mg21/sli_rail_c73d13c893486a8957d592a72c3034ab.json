@@ -30,18 +30,31 @@
   },
   "fixture": {
     "cases": 64,
-    "held": true,
-    "unclassified_survivors": 9
+    "held": false,
+    "unclassified_survivors": 0
   },
   "mutation_sweep": {
     "tried": 352,
     "caught": 343,
     "survivors": 9,
-    "unreviewed_survivors": 9,
-    "survivor_positions_sha256": "8b8ddbfc3ea4f735a7736f0246aadf75019beb52e2db7a170b340472b6ff68d3"
+    "unreviewed_survivors": 0,
+    "survivor_positions_sha256": "8b8ddbfc3ea4f735a7736f0246aadf75019beb52e2db7a170b340472b6ff68d3",
+    "survivors_reviewed": {
+      "count": 9,
+      "rules": {
+        "R-BLXLR": 1,
+        "R-BXNS": 1,
+        "R-DEADREG": 1,
+        "R-FLAGS": 3,
+        "R-MOD": 2,
+        "R-SAMEVAL": 1
+      },
+      "review_date": "2026-12-06",
+      "evidence": "docs/efr32mg21-survivor-rules.md"
+    }
   },
   "outcome": "accepted",
-  "evidence_strength": "fixture-held",
+  "evidence_strength": "strong",
   "branch_coverage": "2/2",
   "coverage": "whole",
   "date": "2026-12-06"
