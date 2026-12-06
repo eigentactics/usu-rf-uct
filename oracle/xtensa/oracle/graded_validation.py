@@ -20,7 +20,9 @@ Operators (the wrong-C operators of smoke validation, made mechanical):
   delete       an expression statement that calls or assigns (not a declaration) -> `;`
 A mutant whose object compiles to exactly the base's (objdump -dr -s equal: same code, data and relocations; for
 example a slot offset +1 that the source divides by 4) is not a mutant of the machine code: it is listed as
-identical_object, neither graded nor counted.  The record in fixture-validations.json is bound to the fixture
+identical_object, neither graded nor counted.  An accepted mutant that a reviewer other than its author approved as
+equivalent (graded-source-equivalents.json, bound to the function, the base's SHA-256, the mutated text's SHA-256
+and the argument's SHA-256) is listed as reviewed_equivalent and not counted either; any other is a hole.  The record in fixture-validations.json is bound to the fixture
 digest like any other, and says how many mutants were tried and rejected.
 
 Usage: graded_validation.py NAME [NAME ...] [--source FILE] [--jobs N] [--json FILE] [--record]
@@ -44,6 +46,8 @@ from pathlib import Path
 from . import layout, ledger, mutants, validations, verify
 
 KIND = "graded-source"
+EQUIVALENTS = layout.HERE / "graded-source-equivalents.json"
+AUTHOR = "claude lane worker s3-e0"          # who writes the C-level equivalence arguments; never their approver
 REJECTED = ("behavior_failure", "compile_failure", "link_failure")
 DECLARATION = re.compile(r"\s*(?:static\s+|const\s+|volatile\s+|register\s+)*(?:unsigned\s+|signed\s+)?"
                          r"(?:u?int(?:8|16|32|64)_t|int|char|short|long|bool|float|double|size_t|uintptr_t|struct\s+\w+|\w+_t)\b[\s*]*\w+\s*(?:\[|=|;|,)")
@@ -162,6 +166,25 @@ def object_listing(path, work):
     return "\n".join(line for line in listing.splitlines() if "file format" not in line)
 
 
+def mutated_sha256(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def equivalents(path=None):
+    """{(function, source_sha256, mutated_sha256): row} of the reviewed C-level equivalent mutants: an accepted mutant
+    that a reviewer other than AUTHOR approved as computing exactly what the base computes in the documented domain."""
+    path = Path(path or EQUIVALENTS)
+    rows = json.loads(path.read_text())["equivalents"] if path.is_file() else []
+    out = {}
+    for row in rows:
+        if not row.get("approved_by") or row["approved_by"] == AUTHOR or row.get("author") != AUTHOR:
+            continue                                  # unapproved, self-approved or of unknown authorship: not counted
+        if hashlib.sha256(row["argument"].encode()).hexdigest() != row["argument_sha256"]:
+            continue                                  # an edited argument voids its approval
+        out[(row["function"], row["source_sha256"], row["mutated_sha256"])] = row
+    return out
+
+
 def validate(name, source=None, engine_names=None):
     """Grade the base and its mutants.  {"function", "source", "source_sha256", "base", "mutants": {label: outcome},
     "holes": [labels accepted], "passed": bool, "receipt": the base receipt (accepted) or None}."""
@@ -182,7 +205,8 @@ def validate(name, source=None, engine_names=None):
         result["detail"] = mutants.describe(base)
         return result
     text = source.read_text()
-    result["identical_object"] = []
+    result["identical_object"], result["reviewed_equivalent"], result["hole_sha256"] = [], [], {}
+    reviewed = equivalents()
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / source.name
         path.write_text(mutants.absolute_includes(text, source.parent))
@@ -195,7 +219,11 @@ def validate(name, source=None, engine_names=None):
             _, receipt = verify.run(name, path, engine_names)
             result["mutants"][label] = receipt["outcome"]
             if receipt["outcome"] not in REJECTED:
-                result["holes"].append(label)
+                if (name, digest, mutated_sha256(mutated)) in reviewed:
+                    result["reviewed_equivalent"].append(label)
+                else:
+                    result["holes"].append(label)
+                    result["hole_sha256"][label] = mutated_sha256(mutated)
     result["passed"] = bool(result["mutants"]) and not result["holes"]
     result["receipt"] = base
     return result
@@ -208,8 +236,10 @@ def record(book, result):
     from .targets import TARGETS
     spec = TARGETS[result["function"]]
     validations.record(book, spec, list(spec.cases()), KIND, result["source"], result["receipt"],
-                       wrong_c=dict(tried=len(result["mutants"]), rejected=len(result["mutants"]) - len(result["holes"]),
-                                    identical_object=len(result.get("identical_object", ()))))
+                       wrong_c=dict(tried=len(result["mutants"]) - len(result.get("reviewed_equivalent", ())),
+                                    rejected=len(result["mutants"]) - len(result["holes"]) - len(result.get("reviewed_equivalent", ())),
+                                    identical_object=len(result.get("identical_object", ())),
+                                    reviewed_equivalent=len(result.get("reviewed_equivalent", ()))))
 
 
 def _job(args):

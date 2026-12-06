@@ -645,6 +645,24 @@ class GradedSourceValidation(unittest.TestCase):
         self.assertEqual([label.split()[0] for label in result["identical_object"]], ["constant"])
         self.assertFalse(any("0x100" in label for label in result["mutants"]))
 
+    def test_a_reviewed_equivalent_mutant_is_not_a_hole_but_a_self_approved_one_is(self):
+        from oracle import graded_validation
+        hole = lambda text: "    ;\n    if (d == 5)" in text          # deleting note(d) is accepted
+        mutated = self.SOURCE.replace("    note(d);\n", "    ;\n")
+        argument = "note() is never observed in this test fixture, so deleting its call changes nothing observed (test)."
+        row = dict(function="pick", source_sha256=hashlib.sha256(self.SOURCE.encode()).hexdigest(),
+                   mutated_sha256=graded_validation.mutated_sha256(mutated), argument=argument,
+                   argument_sha256=hashlib.sha256(argument.encode()).hexdigest(), author=graded_validation.AUTHOR)
+        for approved_by, passes in ((graded_validation.AUTHOR, False), ("independent reviewer", True)):
+            with tempfile.TemporaryDirectory() as work, unittest.mock.patch.object(graded_validation, "EQUIVALENTS", Path(work) / "eq.json"):
+                (Path(work) / "eq.json").write_text(json.dumps(dict(equivalents=[dict(row, approved_by=approved_by)])))
+                result = self._run(hole)
+            self.assertEqual(result["passed"], passes, approved_by)
+            self.assertEqual(len(result["reviewed_equivalent"]), 1 if passes else 0)
+        with tempfile.TemporaryDirectory() as work, unittest.mock.patch.object(graded_validation, "EQUIVALENTS", Path(work) / "eq.json"):
+            (Path(work) / "eq.json").write_text(json.dumps(dict(equivalents=[dict(row, approved_by="reviewer", argument=argument + " edited")])))
+            self.assertFalse(self._run(hole)["passed"])           # an edited argument voids the approval
+
     def test_a_fixture_with_a_known_hole_fails_and_is_not_recorded(self):
         from oracle import graded_validation, validations
         # the fixture never looks at what note() receives: deleting the call is accepted (a hole)
