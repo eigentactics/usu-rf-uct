@@ -318,7 +318,7 @@ audit_capture() {
         --serial "${traces[1]}" "${source_callers[@]}" "${scan_helpers[@]}" "${reached[@]}" \
         $([[ $candidates == ON ]] && echo --observation-caller cand_sta_workloads) \
         $([[ $candidates2 == ON ]] && echo --observation-caller cand2_sta_workloads) \
-        $([[ $extra_workloads == ON ]] && echo --observation-caller sta_extra_workloads) \
+        $([[ $extra == ON ]] && echo --observation-caller sta_extra_workloads) \
         --retain-observations evidence/c3-rust-03/link-audit.json \
         $([[ $softap_client == ON ]] && echo --source-caller recv_assoc) \
         $([[ $security != open && $security != transition ]] && echo --not-reached esp_wifi_sta_prof_is_wapi_internal) \

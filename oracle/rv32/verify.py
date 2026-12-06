@@ -1555,7 +1555,7 @@ def build(directory, name, candidate, candidate_object=None):
                    cwd=directory, check=True)
     support = []
     family = TARGETS[name][3]
-    if family in ("country", "regdomain", "phy", "regdomain_cb", "chm_cb", "wave5", "wave6", "wave7", "wave8", "wave9", "wave10", "wave11", "wave13", "wave14", "wave15", "wave16", "wave17", "wave18", "wave19", "wave20", "wave21", "wave22", "wave23", "wave24", "wave25", "wave26", "wave27", "wave28", "wave29", "wave30", "wave31", "wave39", "wave40", "wave41", "wave42", "wave43", "wave44", "wave45", "wave46", "wave47", "wave48", "wave49", "wave50", "wave51", "wave52", "wave53", "wave54", "wave55", "wave56", "wave57", "wave58", "scan_beacon"):
+    if family in ("leaf", "country", "regdomain", "phy", "regdomain_cb", "chm_cb", "wave5", "wave6", "wave7", "wave8", "wave9", "wave10", "wave11", "wave13", "wave14", "wave15", "wave16", "wave17", "wave18", "wave19", "wave20", "wave21", "wave22", "wave23", "wave24", "wave25", "wave26", "wave27", "wave28", "wave29", "wave30", "wave31", "wave39", "wave40", "wave41", "wave42", "wave43", "wave44", "wave45", "wave46", "wave47", "wave48", "wave49", "wave50", "wave51", "wave52", "wave53", "wave54", "wave55", "wave56", "wave57", "wave58", "scan_beacon"):
         subprocess.run([tool("gcc"), "-march=rv32imc", "-mabi=ilp32", "-c", HERE / "support.S", "-o", "extra.o"],
                        cwd=directory, check=True)
         support.extend(["extra.o", "libc.o"])

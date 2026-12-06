@@ -229,6 +229,10 @@ def _family_cases(fam, *args):
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     _, _, params, family, _ = TARGETS[name]
     base_only = base_only or mesh_base_only
+    if family == "leaf":
+        result = yield from _family_cases("leaf", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
     if family in BTDM_SEARCH_FAMILIES and not base_only:
         # libbtdm_app: the generic cases, then the searched cases in btdm_cases/<name>.json
         # (case_search.py), replayed in their search order.

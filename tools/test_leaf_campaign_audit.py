@@ -39,6 +39,11 @@ class ObservationTest(unittest.TestCase):
         audit.add_observation(observed, "helper", 0)
         self.assertEqual(observed, {"helper": 0x42001234})
 
+    def test_duplicate_identical_reached_slots_are_coalesced(self):
+        observed = {"helper": 0x42001234}
+        audit.add_observation(observed, "helper", 0x42001234)
+        self.assertEqual(observed, {"helper": 0x42001234})
+
     def test_conflicting_reached_slots_fail(self):
         observed = {"helper": 0x42001234}
         with self.assertRaisesRegex(ValueError, "conflicting observations for helper"):

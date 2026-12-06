@@ -26,6 +26,11 @@ def dry_run(**settings):
 
 
 class BoardqDryRunTest(unittest.TestCase):
+    def test_capture_audit_uses_the_declared_extra_flag(self):
+        script = SCRIPT.read_text()
+        self.assertIn("[[ $extra == ON ]] && echo --observation-caller sta_extra_workloads", script)
+        self.assertNotIn("$extra_workloads", script)
+
     def test_every_combination_queues(self):
         flags = ["C3_SOFTAP_CLIENT", "C3_EXTRA_WORKLOADS", "C3_COVERAGE", "C3_API_LINK_SMOKE"]
         labels = ["+softap", "+extra", "+coverage", "+api"]
