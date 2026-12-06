@@ -1,0 +1,45 @@
+{
+  "schema": "esp32s3-reach-receipt/1",
+  "ledger_key": "coex_init",
+  "body": {
+    "archive": "libcoexist.a",
+    "archive_sha256": "4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0",
+    "member": "coexist_api.o",
+    "section": ".text.coex_init",
+    "offset": 4
+  },
+  "source_sha256": "f33901f4677c270307ea1ccc23353edae4444aac71492325d384bfb01c8229ae",
+  "observations": [
+    {
+      "method": "coverage",
+      "image_sha256": "34a191b47e6467b7b329900118ecd94d355d5ef4bdca04a810853426347bab01",
+      "caller": "esp_wifi_init",
+      "site": "0x42034356",
+      "workload": "s3-reach-01/none-ch6",
+      "result": "reached; call site verified (call8/callx8)",
+      "date": "2026-12-06",
+      "evidence": "evidence/s3-reach-01/reach1/coverage.json"
+    },
+    {
+      "method": "coverage",
+      "image_sha256": "b213b00b1a1ef6dbdb381a1c01c42d4b2a0c68261286b375d962116c51e60bfd",
+      "caller": "esp_wifi_init",
+      "site": "0x42034356",
+      "workload": "s3-reach-01/none-ch6-3-6",
+      "result": "reached; call site verified (call8/callx8)",
+      "date": "2026-12-06",
+      "evidence": "evidence/s3-reach-01/reach2-none/coverage.json"
+    },
+    {
+      "method": "coverage",
+      "image_sha256": "975c4fa435c37ad18977465f61aeb6b89b64ceac5b9c7d4754a53855715b50d8",
+      "caller": "esp_wifi_init",
+      "site": "0x420344ee",
+      "workload": "s3-reach-01/adv-ble-coex",
+      "result": "reached; call site verified (call8/callx8)",
+      "date": "2026-12-06",
+      "evidence": "evidence/s3-reach-01/reach2-adv/coverage.json"
+    }
+  ],
+  "observations_total": 3
+}

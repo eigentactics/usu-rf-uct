@@ -23,6 +23,7 @@ tier1() {
     step 1 "privacy and vendor-bytes scan"; $PY -B tools/privacy_check.py .
     step 1 "SPDX / REUSE metadata";        $PY -B tools/spdx_check.py .
     step 1 "ledger: whole needs a reach receipt"; $PY -B tools/reach_receipts.py check --without-evidence
+    step 1 "S3 reach: receipts bound to published evidence"; $PY -B tools/s3_reach_check.py
     step 1 "grading receipts bind the published sources"; $PY -B tools/grade_receipts.py check
     step 1 "generated linker fragments";   $PY -B tools/gen-wifi-iram-lf.py --check
                                            $PY -B tools/gen-btdm-iram-lf.py --check
