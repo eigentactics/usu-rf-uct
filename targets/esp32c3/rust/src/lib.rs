@@ -2730,6 +2730,66 @@ pub unsafe extern "C" fn ieee80211_add_countryie(out: *mut u8) -> *mut u8 {
     }
 }
 
+#[cfg(port_name = "ieee80211_add_dsparams")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_add_dsparams(out: *mut u8, channel: *const u8) -> *mut u8 {
+    trace_entry!(ieee80211_add_dsparams);
+    if channel.is_null()
+        || (unsafe { ptr::read(channel.add(8)) } & 0x80 == 0
+            && unsafe { ptr::read(channel.add(9)) } & 1 == 0)
+    {
+        return out;
+    }
+    unsafe {
+        ptr::write(out, 3);
+        ptr::write(out.add(1), 1);
+        ptr::write(out.add(2), ptr::read(channel));
+        out.add(3)
+    }
+}
+
+#[cfg(port_name = "ieee80211_add_rates")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_add_rates(out: *mut u8, rates: *const u8) -> *mut u8 {
+    trace_entry!(ieee80211_add_rates);
+    let count = unsafe { ptr::read(rates) }.min(8);
+    if count == 0 {
+        return out;
+    }
+    unsafe {
+        ptr::write(out, 1);
+        ptr::write(out.add(1), count);
+        ptr::copy_nonoverlapping(rates.add(1), out.add(2), usize::from(count));
+        out.add(2 + usize::from(count))
+    }
+}
+
+#[cfg(port_name = "ieee80211_add_xrates")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_add_xrates(out: *mut u8, rates: *const u8) -> *mut u8 {
+    trace_entry!(ieee80211_add_xrates);
+    let count = unsafe { ptr::read(rates) };
+    if count <= 8 {
+        return out;
+    }
+    let extra = count - 8;
+    let advertise_h2e = unsafe { ptr::read(nvs_ptr(1196)) } == 1;
+    let payload = unsafe {
+        ptr::write(out, 50);
+        ptr::write(out.add(1), extra + u8::from(advertise_h2e));
+        if advertise_h2e {
+            ptr::write(out.add(2), 0xfb);
+            out.add(3)
+        } else {
+            out.add(2)
+        }
+    };
+    unsafe {
+        ptr::copy_nonoverlapping(rates.add(9), payload, usize::from(extra));
+        payload.add(usize::from(extra))
+    }
+}
+
 #[cfg(port_name = "get_channel_max_bandwidth")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn get_channel_max_bandwidth(channel: u8, rd: *const u8) -> u32 {

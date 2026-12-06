@@ -32,6 +32,15 @@ capacity = runpy.run_path(str(Path(__file__).resolve().parents[1] / "rv32-capaci
 MEMBERS.update({symbol: spec[0] for symbol, spec in capacity["TARGETS"].items()})
 
 CAPACITY_LINKED = (
+    # Leaf-campaign bodies promoted into the unified RV32 catalog.  They remain
+    # direct linked targets of the cumulative firmware selection.
+    "ieee80211_is_support_rate",
+    "ieee80211_is_lr_only",
+    "ieee80211_add_dsparams",
+    "ieee80211_add_rates",
+    "ieee80211_add_xrates",
+    "ieee80211_regdomain_is_active_scan",
+    "chm_mhz2num",
     # Wave 1 direct-caller targets
     "ieee80211_regdomain_ap_max_chan",
     "ieee80211_regdomain_ap_min_chan",

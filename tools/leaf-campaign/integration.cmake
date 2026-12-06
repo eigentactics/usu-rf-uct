@@ -101,6 +101,7 @@ set(C3_RUST_FUNCTIONS
     ieee80211_mt_key_is_mask_zero
     ieee80211_mt_key_set_mask
     chm_get_band_from_chan
+    chm_mhz2num
     ieee80211_sta_is_connected
     wifi_ant_to_ant_type
     wifi_init_key
@@ -147,6 +148,9 @@ set(C3_RUST_FUNCTIONS
     esp_wifi_get_scan_parameters
     get_channel_max_bandwidth
     ieee80211_add_countryie
+    ieee80211_add_dsparams
+    ieee80211_add_rates
+    ieee80211_add_xrates
     ieee80211_get_regdomain
     ieee80211_is_40mhz_valid_bw
     ieee80211_regdomain_ap_max_chan
@@ -156,6 +160,7 @@ set(C3_RUST_FUNCTIONS
     ieee80211_regdomain_max_chan
     ieee80211_regdomain_min_chan
     ieee80211_regdomain_policy
+    ieee80211_regdomain_is_active_scan
     ieee80211_regdomain_update
     ieee80211_regdomain_update_in_connect
     ieee80211_regdomain_update_in_scan
@@ -241,6 +246,8 @@ set(C3_RUST_FUNCTIONS
     wifi_set_rx_policy
     ieee80211_amsdu_negotiate
     ieee80211_is_ht_cipher
+    ieee80211_is_lr_only
+    ieee80211_is_support_rate
     ieee80211_setup_rateset
     scan_pm_offchan
     scan_remove_bssid
