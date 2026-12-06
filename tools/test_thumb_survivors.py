@@ -536,11 +536,15 @@ end cross_outer
 begin cross_leaf
   bx lr
 end cross_leaf
+.section .debug_loc,"",%progbits
+.space 0x10002
 """
         bridge = """
 begin other_object
   b cross_leaf
 end other_object
+.section .debug_loc,"",%progbits
+.space 0x100
 """
         with tempfile.TemporaryDirectory() as temp:
             main, other, executable, link_map = (Path(temp) / name for name in ("main.s", "other.s", "out", "out.map"))

@@ -55,6 +55,7 @@ class Image:
         self.address_words = set()
         self.low_words = defaultdict(set)
         self.high_words = defaultdict(set)
+        executable_sections = set()
         with self.path.open("rb") as source:
             elf = ELFFile(source)
             if elf["e_type"] != "ET_EXEC" or elf["e_machine"] != "EM_ARM" or not elf.little_endian:
@@ -77,6 +78,8 @@ class Image:
                         names[pc].append(symbol.name)
                         sizes[pc] = max(sizes.get(pc, 0), symbol["st_size"])
             for section in allocated(elf).values():
+                if section["sh_flags"] & 4:
+                    executable_sections.add(section.name)
                 if section["sh_type"] == "SHT_NOBITS":
                     continue
                 start = section["sh_addr"]
@@ -97,10 +100,19 @@ class Image:
 
             link_map = Path(link_map)
             map_text = link_map.read_text()
-            ranges = map_ranges(map_text)
+            heading = "Linker script and memory map\n"
+            map_body = map_text.split(heading, 1)[1].split("Cross Reference Table\n", 1)[0]
+            # Non-allocated debug sections can overlap executable VMAs in a GNU map.
+            code_sections = []
+            for entry in re.split(r"(?m)^(?=\S)", map_body):
+                name = re.match(r"\S+", entry)
+                if name and name[0] in executable_sections:
+                    code_sections.append(entry)
+            code_map = "".join(code_sections)
+            ranges = map_ranges(heading + code_map)
             starts = [first for first, _, _ in ranges]
             map_symbols = defaultdict(set)
-            for address, name in re.findall(r"^[ \t]+0x([0-9a-f]+)[ \t]+(\S+)[ \t]*$", map_text, re.M):
+            for address, name in re.findall(r"^[ \t]+0x([0-9a-f]+)[ \t]+(\S+)[ \t]*$", code_map, re.M):
                 if name in self.symbols:
                     map_symbols[name].add(int(address, 16))
             for pc, function in self.functions.items():
