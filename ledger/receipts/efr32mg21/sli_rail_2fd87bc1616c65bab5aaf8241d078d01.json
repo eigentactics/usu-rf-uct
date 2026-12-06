@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "commit-radio-rx-buffer-limit",
-    "oracle_files_sha256": "794c0b468bfc1d70e64323d9ab7982969882d0209ec6350f3fe332326f7d0be7"
+    "oracle_files_sha256": "e4f2058a28cba2cb7f92fad08b8d86d822d47d18fe94c87a7c1d9379523d4009"
   },
   "engines": {
     "used": [
@@ -29,16 +29,16 @@
     }
   },
   "fixture": {
-    "cases": 192,
+    "cases": 200,
     "held": true,
-    "unclassified_survivors": 29
+    "unclassified_survivors": 25
   },
   "mutation_sweep": {
     "tried": 640,
-    "caught": 611,
-    "survivors": 29,
-    "survivor_positions_sha256": "c4be5a3286222f2c323e21e990c15c4a5bde7d94930726b430dbe7343e2f16a4",
-    "unreviewed_survivors": 29
+    "caught": 615,
+    "survivors": 25,
+    "survivor_positions_sha256": "ea2f80cd7ac3dfc2849459bf36708db27a8c2aa468a301f468705e2e3bc543c6",
+    "unreviewed_survivors": 25
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",

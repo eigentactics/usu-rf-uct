@@ -164,7 +164,7 @@ def changed_flags(insn):
         return frozenset()
     if op in ARITHMETIC | {"cmp", "cmn"}:
         return NZCV
-    if op == "mul":
+    if op == "mul" or (op in LOGICAL and insn.operands and register(insn.operands[-1]) is not None):
         return frozenset(("N", "Z"))
     return frozenset(("N", "Z", "C"))
 
@@ -248,6 +248,8 @@ def is_return(insn):
     if insn.op in {"bx", "bxns"} and insn.operands == ("lr",):
         return True
     if insn.op == "pop" and "pc" in registers(",".join(insn.operands)):
+        return True
+    if insn.op == "ldr" and insn.operands == ("pc", "[sp]", "#4"):
         return True
     return (insn.op in {"ldm", "ldmia"} and insn.operands and insn.operands[0] == "sp!"
             and "pc" in registers(insn.operands[-1]))

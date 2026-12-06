@@ -1,0 +1,48 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_2079853137a39b9d404b4228d973f1ee",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_tempcal.o",
+    "section": ".text.sli_rail_2079853137a39b9d404b4228d973f1ee",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/initialize-radio-temperature-calibration.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "8009703557b95abaa2cf1c45979677dff10f362a93b7ae1dcc0f41d9d0e5425e",
+    "closure_sha256": "03ea4224e8203e07584c86a4131f0302c4fde7f92acd627263eab695c81b719a"
+  },
+  "oracle": {
+    "family": "initialize-radio-temperature-calibration",
+    "oracle_files_sha256": "e4f2058a28cba2cb7f92fad08b8d86d822d47d18fe94c87a7c1d9379523d4009"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 12,
+    "held": true,
+    "unclassified_survivors": 26
+  },
+  "mutation_sweep": {
+    "tried": 256,
+    "caught": 230,
+    "survivors": 26,
+    "survivor_positions_sha256": "b57cfb74c467de1618627463d25a04aa5fb8e221d734e6eacbdd939c3d41b10c",
+    "unreviewed_survivors": 26
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}

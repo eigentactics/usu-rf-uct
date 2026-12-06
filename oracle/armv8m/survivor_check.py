@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from .thumb_conditions import predicate_proof
+from .thumb_conditions import equal_store_address, predicate_proof
 from .thumb_flow import (AAPCS_RETURN, ARITHMETIC, FLAG_FORMS, GENERAL, LOGICAL, OPAQUE, SAFE_DESTINATION,
                          Effect, analyze, changed_flags, immediate, opcode, parse_listing, register, registers)
 
@@ -115,6 +115,16 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return same_condition
     if original.predicate != mutant.predicate:
         return {"reason": "the branch predicate changes"}
+    # The sign of an immediate zero does not change the transfer address.
+    if (original.op == mutant.op == "strd" and len(original.operands) == len(mutant.operands) == 3
+            and original.operands[:2] == mutant.operands[:2]):
+        old_address, new_address = original.operands[2], mutant.operands[2]
+        address, subtract_zero = sorted((old_address, new_address), key=len)
+        if address.endswith("]") and subtract_zero == address[:-1] + ", #-0]":
+            return {"rule": "R-SAMEVAL", "classification": "equivalent",
+                    "reason": "both encodings address the same base with no writeback"}
+    if body and (same_address := equal_store_address(flow, original, mutant, body, entries)):
+        return same_address
     if body and (same_path := branch_proof(original, mutant, body)):
         return same_path
     if (not original.predicate and original.op in {"bx", "blx"}

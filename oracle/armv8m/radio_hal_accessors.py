@@ -102,6 +102,7 @@ def rx_limit_case(limit, capacity, current_buffer, mode, isolated, fill):
 
 def rx_limit_cases():
     yield from sweep(rx_limit_case, (0, 64, 65, 0xffffffff), (64,), (0, INPUT), (0, 7, 8, 9, 12, 13), (0, 1))
+    yield from sweep(rx_limit_case, (64,), (64,), (0,), (5, 6, 10, 11), (1,))
 
 
 def seq_globals_case(restore, fill):
@@ -146,6 +147,7 @@ def event_mask_cases():
         for state in (0, 0x0200, 0xffffffff):
             for fill in FILLS:
                 yield event_mask_case(flags, state, *mask, *options, 0x13402567ae12cb90, fill)
+    yield from sweep(event_mask_case, (0xff,), (0x200,), (0,), (0,), (0,), (0,), (0x13402567ae12cb90,))
 
 
 def init_fifo_cases():
@@ -176,6 +178,12 @@ def timing_cases():
     )
     yield from sweep(timing_case, collective, (0, 1, 100, 0xffff),
                      ((31, 42, 53, 64, 75, 86, 97), (0,) * 7))
+    boundaries = (
+        (91, 1, 1000, 4, 0, 0, 0),
+        (0x80000002, 0, 0x80000002, 0x80000002, 0, 0, 0x80000002),
+        (217, 1, 2, 3, 0, 0, 4),
+    )
+    yield from sweep(timing_case, boundaries, (0,), ((0,) * 7,))
 
 
 RADIO_HAL_ACCESSORS = (

@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """Compare Thumb predicates when their flag-producing inputs have known bounds."""
 
+import re
+
 from .thumb_flow import GENERAL, IT, OPAQUE, effect, immediate, opcode, register
 
 FULL_WORD = 0xffffffff
@@ -9,6 +11,7 @@ SIGNED_ORDERS = {frozenset(pair) for pair in (("hi", "gt"), ("ls", "le"), ("cs",
 ZERO_CARRY = {frozenset(("eq", "cs")), frozenset(("ne", "cc"))}
 CONDITION_ALIAS = {"hs": "cs", "lo": "cc"}
 EXTENSION_BITS = {"ldrb": 8, "uxtb": 8, "ldrh": 16, "uxth": 16}
+STORE_ADDRESS = re.compile(r"\[([^,\]]+)([^!\]]*)\]\Z")
 
 
 def previous_instructions(body, flow, start, entries):
@@ -93,5 +96,27 @@ def predicate_proof(flow, original, mutant, body, entries):
             if (predicates in ZERO_CARRY and immediate(producer.operands[1]) is not None
                     and bounds[0] <= bounds[1]):
                 return {**measured, "rule": "R-RANGE", "unsigned_upper_bounds": bounds}
+        break
+    return {}
+
+
+def equal_store_address(flow, original, mutant, body, entries):
+    if flow.unknown_flow or flow.unknown_entry or original.op not in {"str", "strb", "strh"}:
+        return {}
+    if (original.op != mutant.op or len(original.operands) != 2 or len(mutant.operands) != 2
+            or original.operands[0] != mutant.operands[0]):
+        return {}
+    before = STORE_ADDRESS.fullmatch(original.operands[1])
+    after = STORE_ADDRESS.fullmatch(mutant.operands[1])
+    if before is None or after is None or before[2] != after[2]:
+        return {}
+    bases = {register(before[1]), register(after[1])}
+    if len(bases) != 2 or not bases <= GENERAL:
+        return {}
+    for prior in previous_instructions(body, flow, original.pc, entries):
+        if not bases & effect(prior).writes:
+            continue
+        if opcode(prior)[0] == "mov" and len(prior.operands) == 2 and bases == set(map(register, prior.operands)):
+            return {"rule": "R-SAMEVAL", "classification": "equivalent", "base_copy": prior.pc}
         break
     return {}

@@ -14,6 +14,7 @@ from .radio_configuration_accessors import RADIO_CONFIGURATION_ACCESSORS
 from .radio_control_accessors import RADIO_CONTROL_ACCESSORS
 from .radio_initialization_accessors import RADIO_INITIALIZATION_ACCESSORS
 from .radio_hal_accessors import RADIO_HAL_ACCESSORS
+from .radio_startup_accessors import RADIO_STARTUP_ACCESSORS
 from .spec import (ASSERT_HELPER, ENTER_CRITICAL, EXIT_CRITICAL, FILLS, PAGE, RAM,
                    Accessor, Call, Fixture, Global, Register, sweep)
 from .timer_accessors import TIMER_ACCESSORS
@@ -569,6 +570,7 @@ ACCESSORS = {body.symbol: body for body in (
     *RADIO_CONFIGURATION_ACCESSORS,
     *RADIO_INITIALIZATION_ACCESSORS,
     *RADIO_HAL_ACCESSORS,
+    *RADIO_STARTUP_ACCESSORS,
 )}
 
 

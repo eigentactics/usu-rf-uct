@@ -82,11 +82,14 @@ The checker binds the retail code to the archive and reports proposed
 R-PAD, R-FLAGS, R-DEADREG, R-BXNS, R-BLXLR and exact R-SAMEVAL instances.
 It also checks R-MOD instances where an immediate consumer discards the
 differing bits and the wider value is dead. It checks R-RANGE when the
-linked definitions bound both inputs of a comparison. It follows direct
-branches, IT conditions, bounded inline table branches, and definite
-register and flag effects in linked callees. For a call, the checker uses
+linked definitions bound both inputs of a comparison. The walk starts
+from the archive-backed retail instructions. It follows direct branches,
+bounded inline table branches and the predicates on individual IT slots,
+including when the walk starts inside an IT block. For a call, the checker uses
 the state that either linked definition reads and the state that both
-definitions definitely overwrite. It also follows return observations
+definitions definitely overwrite. A BL installs a new LR before the callee
+runs. An indirect BLX can read the old LR as its target. The checker follows
+return observations
 through known direct callers and tail branches, including post-call uses
 in the same archive member. The accessor's declared result words are live
 at its return. It resolves an indirect target when a
