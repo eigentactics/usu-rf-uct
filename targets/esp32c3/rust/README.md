@@ -50,8 +50,7 @@ workload check supplies that with `C3_FTM=ON` and rejects the selection otherwis
 
 The cumulative archive-out integration has been audited with all 35 Rust ports, including an
 FTM-enabled build for `ftm_burst_dur_to_usec`. The leaf audit proves each Rust object owns the final
-symbol, its original retail section is absent, and a linked caller reaches it. An earlier passing
-paired board run reached `chm_get_band_from_chan` from
-`ieee80211_hostap_send_beacon_process`; its Rust-specific receipt is under
-`tools/reach-receipts/esp32c3-rust/`. The other ports remain candidates until a board workload
+symbol, its original retail section is absent, and a linked caller reaches it. Passing paired board
+runs have reached 18 of the ports from attributable callers; their Rust-specific receipts are under
+`tools/reach-receipts/esp32c3-rust/`. The other 17 ports remain candidates until a board workload
 actually reaches each one.

@@ -27,11 +27,10 @@
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; RV32-verified replacement for cipher_map_net80211_to_public_cipher in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/cipher_map_net80211_to_public_cipher.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -44,17 +43,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.cipher_map_net80211_to_public_cipher",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/cipher_map_net80211_to_public_cipher.json"
     },
     "cipher_type_map_public_to_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/cipher_type_map_public_to_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -67,17 +66,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.cipher_type_map_public_to_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/cipher_type_map_public_to_internal.json"
     },
     "esp_wifi_ap_get_gtk_rekeying_config_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint16_t esp_wifi_ap_get_gtk_rekeying_config_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_gtk_rekeying_config_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -90,17 +89,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_gtk_rekeying_config_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_gtk_rekeying_config_internal.json"
     },
     "esp_wifi_ap_get_max_sta_conn": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t esp_wifi_ap_get_max_sta_conn(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_max_sta_conn.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -113,7 +112,8 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_max_sta_conn",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_max_sta_conn.json"
     },
     "esp_wifi_ap_get_owe_config_internal": {
       "archive": "libnet80211.a",
@@ -142,11 +142,10 @@
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t * esp_wifi_ap_get_prof_ap_ssid_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_prof_ap_ssid_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -159,17 +158,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_prof_ap_ssid_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_prof_ap_ssid_internal.json"
     },
     "esp_wifi_ap_get_prof_authmode_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t esp_wifi_ap_get_prof_authmode_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_prof_authmode_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -182,17 +181,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_prof_authmode_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_prof_authmode_internal.json"
     },
     "esp_wifi_ap_get_prof_pairwise_cipher_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t esp_wifi_ap_get_prof_pairwise_cipher_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_prof_pairwise_cipher_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -205,17 +204,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_prof_pairwise_cipher_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_prof_pairwise_cipher_internal.json"
     },
     "esp_wifi_ap_get_prof_password_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t * esp_wifi_ap_get_prof_password_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_prof_password_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -228,17 +227,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_prof_password_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_prof_password_internal.json"
     },
     "esp_wifi_ap_get_prof_pmk_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t * esp_wifi_ap_get_prof_pmk_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_prof_pmk_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -251,17 +250,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_prof_pmk_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_prof_pmk_internal.json"
     },
     "esp_wifi_ap_get_sae_ext_config_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t esp_wifi_ap_get_sae_ext_config_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_sae_ext_config_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -274,17 +273,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_sae_ext_config_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_sae_ext_config_internal.json"
     },
     "esp_wifi_ap_get_transition_disable_internal": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t esp_wifi_ap_get_transition_disable_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_ap_get_transition_disable_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -297,7 +296,8 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_ap_get_transition_disable_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_ap_get_transition_disable_internal.json"
     },
     "esp_wifi_get_user_init_flag_internal": {
       "archive": "libnet80211.a",
@@ -395,11 +395,10 @@
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t esp_wifi_sta_get_prof_authmode_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_sta_get_prof_authmode_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -412,7 +411,8 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.esp_wifi_sta_get_prof_authmode_internal",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_sta_get_prof_authmode_internal.json"
     },
     "esp_wifi_sta_get_prof_password_internal": {
       "archive": "libnet80211.a",
@@ -602,11 +602,10 @@
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t ieee80211_espnow_get_init_flag(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_espnow_get_init_flag.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -619,7 +618,8 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.ieee80211_espnow_get_init_flag",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_espnow_get_init_flag.json"
     },
     "ieee80211_get_cipher_mic_len": {
       "archive": "libnet80211.a",
@@ -648,11 +648,10 @@
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "14/14",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; int ieee80211_parse_action(uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_parse_action.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -665,17 +664,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.ieee80211_parse_action",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_parse_action.json"
     },
     "ieee80211_sta_is_connected": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; int ieee80211_sta_is_connected(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_sta_is_connected.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -688,7 +687,8 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.ieee80211_sta_is_connected",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_sta_is_connected.json"
     },
     "is_esp_manufacturer_oui": {
       "archive": "libnet80211.a",
@@ -763,11 +763,10 @@
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; RV32-verified replacement for wifi_ant_to_ant_type in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_ant_to_ant_type.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -780,17 +779,17 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.wifi_ant_to_ant_type",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_ant_to_ant_type.json"
     },
     "wifi_sta_get_prof_password": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
-      "candidate_class": "oracle-only-no-hardware-reach",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "contract": "Rust port at the retail C ABI; uint8_t * wifi_sta_get_prof_password(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_sta_get_prof_password.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -803,7 +802,8 @@
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.wifi_sta_get_prof_password",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48"
+      "source_sha256": "bf7a3ed958dfde0242aff31b85f26c6cef23cd0374a2c4432b16d0b3db98cf48",
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_sta_get_prof_password.json"
     }
   },
   "language": "rust",

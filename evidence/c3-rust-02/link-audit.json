@@ -1,0 +1,258 @@
+{
+  "schema": "c3-rust-link-audit/1",
+  "application_sha256": "aa32b86f17eeb7b41ad83a2c163544204c284385ce10387f82cd875c28b2656c",
+  "elf_sha256": "dc96fdbd1df51f8b0822d4805498bf5e3bc560f3a3110bd5cf98e724ee8703a9",
+  "workload": "c3-rust-02/paired-open-candidates-10dbm",
+  "outcomes": {
+    "retail": "pass",
+    "source": "pass"
+  },
+  "functions": {
+    "cipher_map_net80211_to_public_cipher": {
+      "member": "ieee80211_ioctl.o",
+      "source_object": "esp-idf/main/libmain.a(cipher_map_net80211_to_public_cipher.o)",
+      "source_address": "0x42012ae0",
+      "observed_caller": "wifi_get_ap_info_process",
+      "call_address": "0x42029f0e",
+      "observed_return_address": "0x42029f12"
+    },
+    "cipher_type_map_public_to_internal": {
+      "member": "ieee80211_hostap.o",
+      "source_object": "esp-idf/main/libmain.a(cipher_type_map_public_to_internal.o)",
+      "source_address": "0x420128e0",
+      "observed_caller": "esp_wifi_ap_set_group_mgmt_cipher_internal",
+      "call_address": "0x420181bc",
+      "observed_return_address": "0x420181c0"
+    },
+    "esp_wifi_ap_get_gtk_rekeying_config_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_gtk_rekeying_config_internal.o)",
+      "source_address": "0x4201253e",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205def4",
+      "observed_return_address": "0x4205def8"
+    },
+    "esp_wifi_ap_get_max_sta_conn": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_max_sta_conn.o)",
+      "source_address": "0x4201249e",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205e0f6",
+      "observed_return_address": "0x4205e0fa"
+    },
+    "esp_wifi_ap_get_owe_config_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_owe_config_internal.o)",
+      "source_address": "0x420124ee",
+      "observed_caller": null
+    },
+    "esp_wifi_ap_get_prof_ap_ssid_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_prof_ap_ssid_internal.o)",
+      "source_address": "0x42012428",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205de9c",
+      "observed_return_address": "0x4205dea0"
+    },
+    "esp_wifi_ap_get_prof_authmode_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_prof_authmode_internal.o)",
+      "source_address": "0x42012476",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205df0c",
+      "observed_return_address": "0x4205df10"
+    },
+    "esp_wifi_ap_get_prof_pairwise_cipher_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_prof_pairwise_cipher_internal.o)",
+      "source_address": "0x420124c6",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205df30",
+      "observed_return_address": "0x4205df34"
+    },
+    "esp_wifi_ap_get_prof_password_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_prof_password_internal.o)",
+      "source_address": "0x4201260e",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205e0d6",
+      "observed_return_address": "0x4205e0da"
+    },
+    "esp_wifi_ap_get_prof_pmk_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_prof_pmk_internal.o)",
+      "source_address": "0x42012400",
+      "observed_caller": "hostapd_derive_psk",
+      "call_address": "0x42061760",
+      "observed_return_address": "0x42061764"
+    },
+    "esp_wifi_ap_get_sae_ext_config_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_sae_ext_config_internal.o)",
+      "source_address": "0x42012516",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205dea6",
+      "observed_return_address": "0x4205deaa"
+    },
+    "esp_wifi_ap_get_transition_disable_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_ap_get_transition_disable_internal.o)",
+      "source_address": "0x420127c4",
+      "observed_caller": "hostap_init",
+      "call_address": "0x4205e0fe",
+      "observed_return_address": "0x4205e102"
+    },
+    "esp_wifi_get_user_init_flag_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_get_user_init_flag_internal.o)",
+      "source_address": "0x4201271c",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_config_sae_pk_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_config_sae_pk_internal.o)",
+      "source_address": "0x42012596",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_group_cipher_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_group_cipher_internal.o)",
+      "source_address": "0x420126ce",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_pairwise_cipher_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_pairwise_cipher_internal.o)",
+      "source_address": "0x420126aa",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_prof_authmode_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_prof_authmode_internal.o)",
+      "source_address": "0x42012572",
+      "observed_caller": "wpa_sta_connect",
+      "call_address": "0x4205c942",
+      "observed_return_address": "0x4205c946"
+    },
+    "esp_wifi_sta_get_prof_password_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_prof_password_internal.o)",
+      "source_address": "0x4201265e",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_prof_ssid_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_prof_ssid_internal.o)",
+      "source_address": "0x42012450",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_reset_nvs_pmk_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_reset_nvs_pmk_internal.o)",
+      "source_address": "0x42012686",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_get_sae_identifier_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_get_sae_identifier_internal.o)",
+      "source_address": "0x420125be",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_is_ap_notify_completed_rsne_internal": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_is_ap_notify_completed_rsne_internal.o)",
+      "source_address": "0x420125e6",
+      "observed_caller": null
+    },
+    "esp_wifi_sta_pmf_enabled": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_sta_pmf_enabled.o)",
+      "source_address": "0x4201276c",
+      "observed_caller": null
+    },
+    "esp_wifi_use_supp_pmk_cache": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(esp_wifi_use_supp_pmk_cache.o)",
+      "source_address": "0x420127a0",
+      "observed_caller": null
+    },
+    "ieee80211_get_cipher_mic_len": {
+      "member": "ieee80211_crypto.o",
+      "source_object": "esp-idf/main/libmain.a(ieee80211_get_cipher_mic_len.o)",
+      "source_address": "0x420127ec",
+      "observed_caller": null
+    },
+    "ieee80211_espnow_get_init_flag": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(ieee80211_espnow_get_init_flag.o)",
+      "source_address": "0x42012748",
+      "observed_caller": "esp_now_deinit",
+      "call_address": "0x4202db78",
+      "observed_return_address": "0x4202db7c"
+    },
+    "chm_get_band_from_chan": {
+      "member": "wl_chm.o",
+      "source_object": "esp-idf/main/libmain.a(chm_get_band_from_chan.o)",
+      "source_address": "0x420123e2",
+      "observed_caller": "ieee80211_hostap_send_beacon_process",
+      "call_address": "0x4201d434",
+      "observed_return_address": "0x4201d438"
+    },
+    "ieee80211_sta_is_connected": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(ieee80211_sta_is_connected.o)",
+      "source_address": "0x420126f2",
+      "observed_caller": "sta_recv_mgmt",
+      "call_address": "0x420327ec",
+      "observed_return_address": "0x420327f0"
+    },
+    "wifi_ant_to_ant_type": {
+      "member": "ieee80211_ioctl.o",
+      "source_object": "esp-idf/main/libmain.a(wifi_ant_to_ant_type.o)",
+      "source_address": "0x42012b1a",
+      "observed_caller": "wifi_get_ap_info_process",
+      "call_address": "0x42029f1c",
+      "observed_return_address": "0x42029f20"
+    },
+    "wifi_sta_get_prof_password": {
+      "member": "ieee80211_supplicant.o",
+      "source_object": "esp-idf/main/libmain.a(wifi_sta_get_prof_password.o)",
+      "source_address": "0x42012636",
+      "observed_caller": "scan_parse_beacon",
+      "call_address": "0x4201f620",
+      "observed_return_address": "0x4201f624"
+    },
+    "ftm_burst_dur_to_usec": {
+      "member": "ieee80211_ftm.o",
+      "source_object": "esp-idf/main/libmain.a(ftm_burst_dur_to_usec.o)",
+      "source_address": "0x42012aa2",
+      "observed_caller": null
+    },
+    "ieee80211_parse_action": {
+      "member": "ieee80211_input.o",
+      "source_object": "esp-idf/main/libmain.a(ieee80211_parse_action.o)",
+      "source_address": "0x42012824",
+      "observed_caller": "sta_recv_mgmt",
+      "call_address": "0x42032e86",
+      "observed_return_address": "0x42032e8a"
+    },
+    "rsn_cipher": {
+      "member": "ieee80211_input.o",
+      "source_object": "esp-idf/main/libmain.a(rsn_cipher.o)",
+      "source_address": "0x4201291c",
+      "observed_caller": null
+    },
+    "is_non_esp_oui": {
+      "member": "ieee80211_hostap.o",
+      "source_object": "esp-idf/main/libmain.a(is_non_esp_oui.o)",
+      "source_address": "0x420129f6",
+      "observed_caller": null
+    },
+    "is_esp_manufacturer_oui": {
+      "member": "ieee80211_hostap.o",
+      "source_object": "esp-idf/main/libmain.a(is_esp_manufacturer_oui.o)",
+      "source_address": "0x42012a48",
+      "observed_caller": null
+    }
+  }
+}
