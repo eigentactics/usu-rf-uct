@@ -252,6 +252,30 @@ set(C3_RUST_FUNCTIONS
     scan_set_desChan
     scan_set_scan_id
     scan_update_scan_history
+    ieee80211_phy_deinit
+    ieee80211_phy_init
+    ieee80211_phy_mode_show
+    ieee80211_mlme_connect_bss
+    ieee80211_proto_attach
+    ieee80211_set_shortslottime
+    ieee80211_wme_updateparams
+    ieee80211_recv_action_register
+    ieee80211_send_action
+    ieee80211_send_action_register
+    offchan_in_progress
+    offchan_send_action_tx_status
+    ieee80211_getbcnframe
+    ieee80211_getmgtframe
+    ieee80211_action_vendor_spec_attach
+    ieee80211_crypto_attach
+    ieee80211_rfid_locp_recv_reset
+    ieee80211_timer_process
+    scan_start
+    scan_send_probe
+    ieee80211_decap
+    ieee80211_ccmp_decrypt
+    offchan_roc_req
+    scan_prefer_chan
 )
 
 function(c3_rust_object symbol output)
@@ -2982,9 +3006,11 @@ if(C3_RATE_PROBE AND "scan_parse_beacon" IN_LIST C3_RATE_HELPERS AND "scan_start
     # calls them; record every distinct caller of all seven (rate-watch.inc).
     foreach(helper IN ITEMS scan_add_ssid scan_add_ssid_do scan_send_probe scan_add_owe_channel
                             scan_owe_trans_bssid_valid scan_parse_owe_opclass_chan)
-        set_property(SOURCE "${C3_RATE_SOURCE_DIR}/${helper}.c" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY
-                     COMPILE_OPTIONS -finstrument-functions)
-        string(APPEND trace_symbols "TRACE_SYMBOL(${helper})\n")
+        if(NOT helper IN_LIST c3_rust_active)
+            set_property(SOURCE "${C3_RATE_SOURCE_DIR}/${helper}.c" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY
+                         COMPILE_OPTIONS -finstrument-functions)
+            string(APPEND trace_symbols "TRACE_SYMBOL(${helper})\n")
+        endif()
         string(APPEND watch_symbols "WATCH_SYMBOL(${helper})\n")
     endforeach()
     string(APPEND watch_symbols "WATCH_SYMBOL(scan_parse_beacon)\n")

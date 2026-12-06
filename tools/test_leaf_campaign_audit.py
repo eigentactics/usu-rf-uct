@@ -32,5 +32,18 @@ class DirectTransferTest(unittest.TestCase):
         )
 
 
+class ObservationTest(unittest.TestCase):
+    def test_duplicate_zero_slot_keeps_reached_observation(self):
+        observed = {}
+        audit.add_observation(observed, "helper", 0x42001234)
+        audit.add_observation(observed, "helper", 0)
+        self.assertEqual(observed, {"helper": 0x42001234})
+
+    def test_conflicting_reached_slots_fail(self):
+        observed = {"helper": 0x42001234}
+        with self.assertRaisesRegex(ValueError, "conflicting observations for helper"):
+            audit.add_observation(observed, "helper", 0x42005678)
+
+
 if __name__ == "__main__":
     unittest.main()

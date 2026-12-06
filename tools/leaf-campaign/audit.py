@@ -52,6 +52,18 @@ def direct_transfer(line):
     return None
 
 
+def add_observation(observed, name, return_address):
+    """Merge duplicate slots when an instrumented helper is replaced by Rust.
+
+    The generated probe can temporarily contain both the helper slot and the Rust slot. One is
+    necessarily zero; keep the reached slot, while still rejecting conflicting observations.
+    """
+    previous = observed.get(name)
+    if previous is not None and previous and return_address and previous != return_address:
+        raise ValueError(f"conflicting observations for {name}")
+    observed[name] = previous or return_address
+
+
 def audit(build, names, log=None, extra_source_callers=(), helpers=None,
           observation_callers=()):
     """helpers maps a traced C helper (no registry member of its own) to the retail local
@@ -130,9 +142,7 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
                 raise ValueError(f"missing completion marker {expected!r}")
         for line in serial:
             if match := re.fullmatch(r"RATE caller (\w+) return=0x([0-9a-f]+)", line):
-                if match[1] in observed:
-                    raise ValueError(f"duplicate observation for {match[1]}")
-                observed[match[1]] = int(match[2], 16)
+                add_observation(observed, match[1], int(match[2], 16))
             if match := re.fullmatch(r"RATE callers (\w+) returns=((?:0x[0-9a-f]+,?)*) more=(\d+)", line):
                 if match[1] in observed_all:
                     raise ValueError(f"duplicate caller list for {match[1]}")
