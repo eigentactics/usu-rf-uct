@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
+from dataclasses import replace
 from importlib.util import find_spec
 from pathlib import Path
 import shutil
@@ -163,23 +164,39 @@ class ThumbSurvivors(unittest.TestCase):
         for stack_return in (
             instruction(2, "ldr", "pc", "[sp]", "#4", size=4),
             instruction(2, "ldr", "pc", "[sp]", "#8", size=4),
+            instruction(2, "ldr", "pc", "[sp]", "#12", size=4),
+            instruction(2, "ldr", "pc", "[sp]", "#252", size=4),
             instruction(2, "pop", "{r4, pc}"),
             instruction(2, "ldmia", "sp!", "{r4, pc}", size=4),
         ):
             with self.subTest(stack_return=stack_return):
                 following_body = instruction(stack_return.next, "adc", "r0", "r0", "#0", size=4)
                 body = instructions(compare, stack_return, following_body)
-                flow = analyze(body, 0)
+                flow = analyze(body, 0, exits=AAPCS_RETURN | {"r2"})
                 self.assertFalse(flow.unknown_flow)
                 self.assertNotIn(following_body.pc, flow.reachable)
+                self.assertIn("r2", flow.live_in[stack_return.pc])
                 self.assertIn("C", summarize(body, 0).writes)
+
+                skip = replace(stack_return, predicate="eq")
+                continuation = instruction(following_body.next, "bx", "lr")
+                flow = analyze(instructions(compare, skip, following_body, continuation), 0)
+                self.assertEqual(flow.successors[skip.pc], (following_body.pc,))
+                self.assertIn("C", flow.live_in[skip.pc])
         for indirect in (
             instruction(2, "ldr", "pc", "[r0]", size=4),
             instruction(2, "ldr", "pc", "[sp, #8]", size=4),
+            instruction(2, "ldr", "pc", "[sp, #-4]!", size=4),
+            instruction(2, "ldr", "pc", "[sp]", "#-4", size=4),
+            instruction(2, "ldr", "pc", "[sp]", "#3", size=4),
             instruction(2, "ldmia", "r0!", "{r4, pc}", size=4),
         ):
             with self.subTest(indirect=indirect):
-                self.assertTrue(analyze(instructions(compare, indirect), 0).unknown_flow)
+                following = instruction(indirect.next, "nop")
+                flow = analyze(instructions(compare, indirect, following), 0)
+                self.assertTrue(flow.unknown_flow)
+                self.assertNotIn(following.pc, flow.reachable)
+                self.assertIn("C", flow.live_in[indirect.pc])
         nonreturn = instruction(2, "pop", "{r4}")
         following = instruction(nonreturn.next, "adc", "r0", "r0", "#0", size=4)
         self.assertIn(following.pc, analyze(instructions(compare, nonreturn, following), 0).reachable)

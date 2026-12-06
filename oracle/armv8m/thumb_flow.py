@@ -249,10 +249,10 @@ def is_return(insn):
         return True
     if insn.op == "pop" and "pc" in registers(",".join(insn.operands)):
         return True
-    if (insn.op == "ldr" and len(insn.operands) == 3 and insn.operands[:2] == ("pc", "[sp]")
-            and insn.operands[2] in ("#4", "#8")):
-        # One saved word, or a saved LR with one word of stack alignment.
-        return True
+    if insn.op == "ldr" and len(insn.operands) == 3 and insn.operands[:2] == ("pc", "[sp]"):
+        # A post-indexed return loads the saved address before releasing the stack words.
+        increment = immediate(insn.operands[2])
+        return increment is not None and 0 < increment <= 0xff and increment % 4 == 0
     return (insn.op in {"ldm", "ldmia"} and insn.operands and insn.operands[0] == "sp!"
             and "pc" in registers(insn.operands[-1]))
 
