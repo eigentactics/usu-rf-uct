@@ -133,6 +133,8 @@ def choose_phy_cases():
         struct.pack_into("<II", ram, CONFIG - RAM + 8, address, 130)
         yield Fixture(bytes(ram), (HANDLE, CONFIG), fill, readonly_data=((address, bytes(table)),),
                       call_results=((CHANNEL_CONFIG, 0), (SELECT_CHANNEL, 0x23)))
+    for fill in FILLS:
+        yield choose_phy_case((11, 26), 0, fill)
 
 
 def instance_fifo_case(parameters, outcomes, fill):
