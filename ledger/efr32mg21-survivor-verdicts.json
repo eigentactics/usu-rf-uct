@@ -51,6 +51,11 @@
       "6b6717bb6d7a12066cf7be620f706104475946c2a2cb8dd5de72fa3de76cdaee",
       "0496de8e709d5e7595c1db6c8699f3c36607358f567fc2baa3099af1a569264e",
       "0328d622e78b6a7c75f3e70b0d6b47c0dd759475fc5c0d14880305c25ff48110"
+    ],
+    "2026-12-06-review-ten-closures-173321fe-0915": [
+      "c0c842ec66de55421d2ad59cab87517c73f7eaee940d61291381995132f460d7",
+      "43b3f74b9f2074c4c3950f5b06844e8741416ccc031f4fbf512c8b9ee57f6e8c",
+      "a81c1453751b6bcacf24b0b4d54db00fa910b99b4f7fddc4a5823c54a5ca9fa2"
     ]
   },
   "upheld": {
@@ -289,6 +294,10 @@
       [11, 6, "R-PAD", "2026-12-06-adversarial"],
       [11, 7, "R-PAD", "2026-12-06-adversarial"]
     ],
+    "sli_rail_10ac1cf98a783c6bdb18657a1d32c8ed": [
+      [14, 2, "R-BXNS", "2026-12-06-review-init-6f69d665"],
+      [14, 7, "R-BLXLR", "2026-12-06-review-ten-closures-173321fe-0915"]
+    ],
     "sli_rail_1161b5fbd248b16b9006cacb961f2bf2": [
       [2, 4, "R-FLAGS", "2026-12-06-review-followup-e70fb2e2"],
       [8, 4, "R-FLAGS", "2026-12-06-review-followup-e70fb2e2"],
@@ -421,6 +430,32 @@
       [62, 5, "R-MOD", "2026-12-06-review-followup-e70fb2e2"],
       [62, 6, "R-MOD", "2026-12-06-review-followup-e70fb2e2"],
       [62, 7, "R-MOD", "2026-12-06-review-followup-e70fb2e2"]
+    ],
+    "sli_rail_2fd87bc1616c65bab5aaf8241d078d01": [
+      [24, 4, "R-FLAGS", "2026-12-06-review-hal-34227233"],
+      [39, 0, "R-MOD", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [40, 0, "R-DEADREG", "2026-12-06-review-two-closures-6b6132ee"],
+      [40, 1, "R-DEADREG", "2026-12-06-review-hal-34227233"],
+      [42, 1, "R-DEADREG", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [46, 0, "R-DEADREG", "2026-12-06-review-two-closures-6b6132ee"],
+      [46, 1, "R-DEADREG", "2026-12-06-review-two-closures-6b6132ee"],
+      [48, 0, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
+      [74, 0, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 1, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 2, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 3, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 4, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 5, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 6, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [74, 7, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 0, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 1, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 2, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 3, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 4, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 5, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 6, "R-PAD", "2026-12-06-review-hal-34227233"],
+      [75, 7, "R-PAD", "2026-12-06-review-hal-34227233"]
     ],
     "sli_rail_31258cb71f8a6b9069347d576bc679f0": [
       [8, 0, "R-DEADREG", "2026-12-06-follow-up"],
@@ -677,6 +712,39 @@
       [76, 4, "R-FLAGS", "2026-12-06-review-followup-e70fb2e2"],
       [80, 4, "R-FLAGS", "2026-12-06-review-followup-e70fb2e2"]
     ],
+    "sli_rail_4bcf13a8aca9daa76feae0225ecd6008": [
+      [4, 7, "R-DEADREG", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [11, 2, "R-RANGE", "2026-12-06-review-init-6f69d665"],
+      [14, 6, "R-SAMEVAL", "2026-12-06-review-closures-2bbcc26d"],
+      [14, 7, "R-SAMEVAL", "2026-12-06-review-closures-2bbcc26d"],
+      [17, 2, "R-RANGE", "2026-12-06-review-closures-2bbcc26d"],
+      [26, 2, "R-BXNS", "2026-12-06-review-init-6f69d665"],
+      [26, 7, "R-BLXLR", "2026-12-06-review-init-6f69d665"],
+      [29, 4, "R-DEADREG", "2026-12-06-review-closures-2bbcc26d"],
+      [37, 4, "R-SAMEVAL", "2026-12-06-review-0220"],
+      [40, 2, "R-BXNS", "2026-12-06-review-init-6f69d665"],
+      [40, 7, "R-BLXLR", "2026-12-06-review-init-6f69d665"],
+      [44, 2, "R-BXNS", "2026-12-06-review-init-6f69d665"],
+      [44, 7, "R-BLXLR", "2026-12-06-review-init-6f69d665"],
+      [48, 2, "R-BXNS", "2026-12-06-review-init-6f69d665"],
+      [48, 7, "R-BLXLR", "2026-12-06-review-init-6f69d665"],
+      [50, 0, "R-PAD", "2026-12-06-applicability"],
+      [50, 1, "R-PAD", "2026-12-06-applicability"],
+      [50, 2, "R-PAD", "2026-12-06-applicability"],
+      [50, 3, "R-PAD", "2026-12-06-applicability"],
+      [50, 4, "R-PAD", "2026-12-06-applicability"],
+      [50, 5, "R-PAD", "2026-12-06-applicability"],
+      [50, 6, "R-PAD", "2026-12-06-applicability"],
+      [50, 7, "R-PAD", "2026-12-06-applicability"],
+      [51, 0, "R-PAD", "2026-12-06-applicability"],
+      [51, 1, "R-PAD", "2026-12-06-applicability"],
+      [51, 2, "R-PAD", "2026-12-06-applicability"],
+      [51, 3, "R-PAD", "2026-12-06-applicability"],
+      [51, 4, "R-PAD", "2026-12-06-applicability"],
+      [51, 5, "R-PAD", "2026-12-06-applicability"],
+      [51, 6, "R-PAD", "2026-12-06-applicability"],
+      [51, 7, "R-PAD", "2026-12-06-applicability"]
+    ],
     "sli_rail_4f93cdd7aecf168775f2a95c9141aec8": [
       [10, 4, "R-FLAGS", "2026-12-06-applicability"],
       [18, 5, "R-SAMEVAL", "2026-12-06-applicability"],
@@ -760,6 +828,28 @@
       [86, 4, "R-FLAGS", "2026-12-06-review-0220"],
       [100, 4, "R-FLAGS", "2026-12-06-review-0220"]
     ],
+    "sli_rail_66d345e90816f39971179025c7079256": [
+      [24, 0, "R-DEADREG", "2026-12-06-review-init-6f69d665"],
+      [24, 1, "R-DEADREG", "2026-12-06-review-init-6f69d665"],
+      [26, 2, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [30, 2, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [30, 3, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [30, 6, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [32, 4, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [34, 2, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [34, 4, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [34, 5, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [34, 6, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [34, 7, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [35, 4, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [36, 1, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [36, 2, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [36, 6, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [36, 7, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [37, 4, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [37, 7, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [48, 4, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"]
+    ],
     "sli_rail_6fba69fb8464276fb40686c982612f36": [
       [2, 4, "R-FLAGS", "2026-12-06-applicability"],
       [8, 4, "R-FLAGS", "2026-12-06-applicability"],
@@ -842,6 +932,25 @@
       [37, 6, "R-FLAGS", "2026-12-06-review-eight-closures-acd955da"],
       [46, 2, "R-BXNS", "2026-12-06-review-eight-closures-acd955da"],
       [55, 6, "R-FLAGS", "2026-12-06-review-eight-closures-acd955da"]
+    ],
+    "sli_rail_7e61d0565567ab0020244c3cf3f002a7": [
+      [21, 1, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [22, 2, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [22, 4, "R-FLAGS", "2026-12-06-review-init-6f69d665"],
+      [41, 1, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [42, 2, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [42, 4, "R-FLAGS", "2026-12-06-review-init-6f69d665"],
+      [53, 1, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [66, 0, "R-DEADREG", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [66, 1, "R-DEADREG", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [67, 2, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [78, 0, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [87, 4, "R-SAMEVAL", "2026-12-06-review-init-6f69d665"],
+      [93, 4, "R-SAMEVAL", "2026-12-06-review-init-6f69d665"],
+      [97, 1, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [98, 5, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [108, 0, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [108, 2, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"]
     ],
     "sli_rail_7eef505a2ab2bf9ba8257b9a73e538f4": [
       [4, 4, "R-FLAGS", "2026-12-06-follow-up"],
@@ -1156,6 +1265,10 @@
       [23, 6, "R-PAD", "2026-12-06-applicability"],
       [23, 7, "R-PAD", "2026-12-06-applicability"]
     ],
+    "sli_rail_a8ad4c6e1a6fd4bd419176ffe7e198ac": [
+      [2, 2, "R-BXNS", "2026-12-06-review-init-6f69d665"],
+      [2, 7, "R-BLXLR", "2026-12-06-review-ten-closures-173321fe-0915"]
+    ],
     "sli_rail_a9bb67b608f5883ed6b475e254b2ae21": [
       [4, 4, "R-FLAGS", "2026-12-06-review-init-6f69d665"]
     ],
@@ -1191,6 +1304,30 @@
       [133, 2, "R-RANGE", "2026-12-06-applicability"],
       [142, 0, "R-SAMEVAL", "2026-12-06-review-followup-e70fb2e2"],
       [142, 2, "R-SAMEVAL", "2026-12-06-review-followup-e70fb2e2"]
+    ],
+    "sli_rail_ba62dd308ed15b1ffe7bd5b874af6d40": [
+      [4, 1, "R-RANGE", "2026-12-06-review-closures-2bbcc26d"],
+      [10, 2, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [14, 0, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [16, 7, "R-RANGE", "2026-12-06-review-closures-2bbcc26d"],
+      [20, 2, "R-BXNS", "2026-12-06-applicability"],
+      [20, 7, "R-BLXLR", "2026-12-06-applicability"],
+      [22, 0, "R-PAD", "2026-12-06-applicability"],
+      [22, 1, "R-PAD", "2026-12-06-applicability"],
+      [22, 2, "R-PAD", "2026-12-06-applicability"],
+      [22, 3, "R-PAD", "2026-12-06-applicability"],
+      [22, 4, "R-PAD", "2026-12-06-applicability"],
+      [22, 5, "R-PAD", "2026-12-06-applicability"],
+      [22, 6, "R-PAD", "2026-12-06-applicability"],
+      [22, 7, "R-PAD", "2026-12-06-applicability"],
+      [23, 0, "R-PAD", "2026-12-06-applicability"],
+      [23, 1, "R-PAD", "2026-12-06-applicability"],
+      [23, 2, "R-PAD", "2026-12-06-applicability"],
+      [23, 3, "R-PAD", "2026-12-06-applicability"],
+      [23, 4, "R-PAD", "2026-12-06-applicability"],
+      [23, 5, "R-PAD", "2026-12-06-applicability"],
+      [23, 6, "R-PAD", "2026-12-06-applicability"],
+      [23, 7, "R-PAD", "2026-12-06-applicability"]
     ],
     "sli_rail_bd523e50f8dd0476bd448bb4ab0a0bba": [
       [14, 6, "R-SAMEVAL", "2026-12-06-review-init-6f69d665"],
@@ -1520,6 +1657,18 @@
       [79, 6, "R-PAD", "2026-12-06-applicability"],
       [79, 7, "R-PAD", "2026-12-06-applicability"]
     ],
+    "sli_rail_f0f851116f368bc625e2a9fc0cccaa69": [
+      [16, 4, "R-FLAGS", "2026-12-06-review-init-6f69d665"],
+      [22, 6, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [24, 3, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [27, 2, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [48, 4, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [48, 5, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [48, 6, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [50, 0, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [57, 3, "R-RANGE", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [59, 4, "R-SAMEVAL", "2026-12-06-review-init-6f69d665"]
+    ],
     "sli_rail_f3943c2e36906a503d93e1ea68d18ac2": [
       [6, 2, "R-RANGE", "2026-12-06-review-init-6f69d665"],
       [8, 2, "R-BXNS", "2026-12-06-applicability"],
@@ -1566,6 +1715,37 @@
       [9, 5, "R-RANGE", "2026-12-06-review-eight-closures-acd955da"],
       [14, 2, "R-BXNS", "2026-12-06-applicability"],
       [14, 7, "R-BLXLR", "2026-12-06-applicability"]
+    ],
+    "sli_rail_f6dbb0a8d6338735e61b94958eb4964b": [
+      [22, 2, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [39, 6, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [49, 1, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [51, 2, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [51, 4, "R-SAMEVAL", "2026-12-06-review-0220"],
+      [55, 1, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [61, 4, "R-SAMEVAL", "2026-12-06-review-0220"],
+      [65, 0, "R-MOD", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [71, 4, "R-SAMEVAL", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [72, 0, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [78, 1, "R-DEADREG", "2026-12-06-review-init-6f69d665"],
+      [111, 6, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [112, 0, "R-FLAGS", "2026-12-06-review-ten-closures-173321fe-0915"],
+      [114, 0, "R-PAD", "2026-12-06-applicability"],
+      [114, 1, "R-PAD", "2026-12-06-applicability"],
+      [114, 2, "R-PAD", "2026-12-06-applicability"],
+      [114, 3, "R-PAD", "2026-12-06-applicability"],
+      [114, 4, "R-PAD", "2026-12-06-applicability"],
+      [114, 5, "R-PAD", "2026-12-06-applicability"],
+      [114, 6, "R-PAD", "2026-12-06-applicability"],
+      [114, 7, "R-PAD", "2026-12-06-applicability"],
+      [115, 0, "R-PAD", "2026-12-06-applicability"],
+      [115, 1, "R-PAD", "2026-12-06-applicability"],
+      [115, 2, "R-PAD", "2026-12-06-applicability"],
+      [115, 3, "R-PAD", "2026-12-06-applicability"],
+      [115, 4, "R-PAD", "2026-12-06-applicability"],
+      [115, 5, "R-PAD", "2026-12-06-applicability"],
+      [115, 6, "R-PAD", "2026-12-06-applicability"],
+      [115, 7, "R-PAD", "2026-12-06-applicability"]
     ],
     "sli_rail_f70cad743ef3526a2ef7ac090e6c385a": [
       [28, 0, "R-SAMEVAL", "2026-12-06-review-hal-34227233"],
