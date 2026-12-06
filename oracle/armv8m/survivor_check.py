@@ -148,6 +148,38 @@ def extension_truncation_proof(flow, original, mutant, body):
             "consumers": sorted(consumers), "observable_low_bits": retained}
 
 
+def shift_count_truncation_proof(flow, original, mutant, body):
+    """Prove that a register shift discards changed high count bits."""
+    if (original.op != mutant.op or original.op not in {"and", "ands"}
+            or len(original.operands) != 3 or len(mutant.operands) != 3
+            or original.operands[:2] != mutant.operands[:2]
+            or flow.successors[original.pc] != (original.next,)):
+        return {}
+    destination = register(original.operands[0])
+    old, new = immediate(original.operands[2]), immediate(mutant.operands[2])
+    consumer = body.get(original.next)
+    if (destination not in GENERAL or old is None or new is None or consumer is None
+            or (old ^ new) & 0xff or opcode(consumer)[0] not in {"lsl", "lsr", "asr", "ror"}
+            or len(consumer.operands) != 2 or register(consumer.operands[1]) != destination
+            or destination in flow.live_out[consumer.pc]):
+        return {}
+    return {"rule": measured_effect_rule(modulus=True), "classification": "equivalent",
+            "consumer": consumer.pc, "observable_low_bits": 8}
+
+
+def absorbing_constant_proof(original, mutant):
+    """Recognize OR with all ones as the same value as MOV all ones."""
+    for move, combine in ((original, mutant), (mutant, original)):
+        if (move.op == "mov" and combine.op == "orr"
+                and len(move.operands) == 2 and len(combine.operands) == 3
+                and register(move.operands[0]) == register(combine.operands[0])
+                and immediate(move.operands[1]) == immediate(combine.operands[2]) == 0xffffffff
+                and not opcode(move)[1] and not opcode(combine)[1]):
+            return {"rule": measured_effect_rule(value_equal=True), "classification": "equivalent",
+                    "absorbing_constant": 0xffffffff}
+    return {}
+
+
 def branch_path(start, changed, body):
     """Follow plain branches and nops up to the first observable instruction."""
     path = []
@@ -208,6 +240,8 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
         return same_condition
     if original.predicate != mutant.predicate:
         return {"reason": "the branch predicate changes"}
+    if same_value := absorbing_constant_proof(original, mutant):
+        return same_value
     # The sign of an immediate zero does not change the transfer address.
     if (original.op == mutant.op == "strd" and len(original.operands) == len(mutant.operands) == 3
             and original.operands[:2] == mutant.operands[:2]):
@@ -251,6 +285,8 @@ def mechanical_rule(flow, original, mutant, *, secure_only=False, ordinary=Retur
     if not (old_inputs | new_inputs) <= GENERAL:
         return {"reason": "the substitution is outside the modeled register and flag forms"}
     if body and (truncated := extension_truncation_proof(flow, original, mutant, body)):
+        return truncated
+    if body and (truncated := shift_count_truncation_proof(flow, original, mutant, body)):
         return truncated
     if body and (truncated := truncation_proof(flow, original, mutant, body)):
         return truncated

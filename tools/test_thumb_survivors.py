@@ -338,6 +338,24 @@ class ThumbSurvivors(unittest.TestCase):
                             instruction(6, "mov", "r0", "r3"), instruction(8, "bx", "lr"))
         self.assertEqual(self.decide(body, original, change)["rule"], "R-MOD")
 
+    def test_register_shift_uses_only_the_low_count_byte(self):
+        original = instruction(0, "and", "r1", "r1", "#15", size=4)
+        change = instruction(0, "and", "r1", "r1", "#983055", size=4)
+        body = instructions(original, instruction(4, "lsls", "r3", "r1"), instruction(6, "bx", "lr"))
+        result = self.decide(body, original, change)
+        self.assertEqual((result["rule"], result["observable_low_bits"]), ("R-MOD", 8))
+        body[6] = instruction(6, "mov", "r0", "r1")
+        body[8] = instruction(8, "bx", "lr")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
+    def test_orr_with_all_ones_is_the_same_constant(self):
+        original = instruction(0, "mov", "r3", "#4294967295", size=4)
+        change = instruction(0, "orr", "r3", "r7", "#4294967295", size=4)
+        body = instructions(original, instruction(4, "mov", "r0", "r3"), instruction(6, "bx", "lr"))
+        self.assertEqual(self.decide(body, original, change)["rule"], "R-SAMEVAL")
+        setting = instruction(0, "orrs", "r3", "r7", "#4294967295", size=4)
+        self.assertNotIn("rule", self.decide(body, original, setting))
+
     def test_flag_setting_shift_observes_its_carry_bit(self):
         original = instruction(0, "orr", "r2", "r2", "#0", size=4)
         carry_change = instruction(0, "orr", "r2", "r2", "#2", size=4)
