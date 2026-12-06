@@ -1,0 +1,166 @@
+{
+"pm_on_data_tx": {
+"in": [],
+"ret": true,
+"sites": [
+[
+"pm_tx_data_process",
+[],
+false
+]
+]
+},
+"pm_process_tim": {
+"in": [
+0
+],
+"ret": true,
+"sites": [
+[
+"pm_process_tim_impl",
+[
+0,
+1
+],
+false
+]
+]
+},
+"pm_process_tim_impl": {
+"in": [
+0,
+1
+],
+"ret": true,
+"sites": [
+[
+"pm_active_timeout_process",
+[
+0,
+1
+],
+false
+],
+[
+"pm_disable_active_timer",
+[
+0,
+1
+],
+false
+],
+[
+"pm_disable_sleep_delay_timer",
+[
+0,
+1
+],
+false
+],
+[
+"pm_enable_dream_timer",
+[
+0,
+1
+],
+false
+],
+[
+"pm_go_to_wake",
+[
+0,
+1
+],
+false
+],
+[
+"pm_is_in_wifi_slice_threshold",
+[
+0,
+1,
+2
+],
+true
+],
+[
+"pm_sleep",
+[
+0,
+1
+],
+false
+]
+]
+},
+"pm_update_by_connectionless_status": {
+"in": [],
+"ret": true,
+"sites": [
+[
+"pm_coex_separate_connectionless_window",
+[
+0,
+1
+],
+false
+],
+[
+"pm_get_connectionless_status",
+[
+0,
+1
+],
+false
+],
+[
+"pm_wake_done",
+[
+0,
+1
+],
+false
+],
+[
+"raw_osi_call",
+[
+0,
+1
+],
+false
+],
+[
+"raw_osi_call",
+[
+0,
+1
+],
+true
+],
+[
+"wifi_event_post",
+[
+0,
+1,
+2
+],
+false
+],
+[
+"wifi_gpio_debug",
+[
+0,
+1
+],
+false
+]
+]
+},
+"raw_osi_call": {
+"in": [
+0,
+1
+],
+"ret": true,
+"sites": []
+}
+}
