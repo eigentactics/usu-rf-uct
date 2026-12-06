@@ -60,6 +60,11 @@ from .machine import Machine, digest, observe
 
 ARCHIVE = "libphy.a"
 OUT = layout.HERE / "families" / "searched" / "libphy"
+# Hand-written case seeds (published authored inputs, no retail observations): families/seeds/libphy/NAME.json holds
+# {"cases": [...], "notes": {...}} in the stored encoding.  Every search carries them first, like the cases of a stored
+# fixture; one the retail body cannot run inside the fixture's domain is dropped as any carried case is.  They exist
+# for mutants a random draw does not reach (a callee result between two thresholds, an exact MMIO bit pattern).
+SEEDS = layout.HERE / "families" / "seeds" / "libphy"
 VALUES = (0, 1, 2, 3, 4, 5, 7, 8, 0xF, 0x10, 0x1F, 0x20, 0x3F, 0x40, 0x7F, 0x80, 0xFF, 0x100, 0x1FF, 0x3FF, 0x7FF, 0xFFF, 0x7FFF,
           0x8000, 0xFFFF, 0x10000, 0xFFFFFF, 0x7FFFFFFF, 0x80000000, 0xFFFFFF00, 0xFFFFFFFF)
 RESULTS = (0, 1, 2, 3, 0xFF, 0x100, 0xFFFF, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF)
@@ -2402,7 +2407,7 @@ def prepare(name, pool_size=1200, steps=None, memory_search=False, base_cases=No
         fields = derive(name)
         result["spec"] = fields
         fresh = dict(fields)
-        prior = [*(prior_cases(name, base_cases) if base_cases else []), *prior_cases(name)]
+        prior = [*prior_cases(name, SEEDS), *(prior_cases(name, base_cases) if base_cases else []), *prior_cases(name)]
         try:
             cases, survivors, unclassified, stats = search(name, fields, pool_size, steps, memory_search, prior)
         except Resize as resize:

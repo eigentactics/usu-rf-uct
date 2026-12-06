@@ -34,7 +34,7 @@ makes that rule mechanical (ledger-reach-01, 2026-12-05):
     python3 -B tools/reach_receipts.py check [--without-evidence]
     python3 -B tools/reach_receipts.py notes      # date-qualify stale 'reach not shown' notes of whole entries
 
-Receipt schemas (c3-reach-receipt/1 and efr32mg21-reach-receipt/1) omit serial ports, SSIDs,
+Receipt schemas (c3-reach-receipt/1, efr32mg21-reach-receipt/1 and esp32s3-reach-receipt/1) omit serial ports, SSIDs,
 BSSIDs, MACs, host names, IPs and local paths. check() scans for them:
 
   {"schema": "c3-reach-receipt/1", "ledger_key": KEY,
@@ -549,9 +549,9 @@ def check(ledger, root=ROOT, evidence_files=True, *, target="esp32c3"):
     referenced = set()
     directory = Path("tools/reach-receipts")
     schema = SCHEMA
-    if target == "efr32mg21":
+    if target in ("efr32mg21", "esp32s3"):
         directory /= target
-        schema = "efr32mg21-reach-receipt/1"
+        schema = f"{target}-reach-receipt/1"
     receipts = Path(root) / directory
     for key, entry in ledger["entries"].items():
         if entry["coverage"] != "whole":
@@ -616,11 +616,14 @@ def main(argv=None):
         rail = json.loads((ROOT / "ledger/efr32mg21.json").read_text())
         violations.extend(check(rail, evidence_files=not args.without_evidence, target="efr32mg21"))
         rail_whole = sum(e["coverage"] == "whole" for e in rail["entries"].values())
+        s3 = json.loads((ROOT / "ledger/esp32s3.json").read_text())
+        violations.extend(check(s3, evidence_files=not args.without_evidence, target="esp32s3"))
+        s3_whole = sum(e["coverage"] == "whole" for e in s3["entries"].values())
         for key, problem in violations[:40]:
             print(f"  {key}: {problem}")
         counts = collections.Counter(e["coverage"] for e in ledger["entries"].values())
         print(f"reach invariant: {len(violations)} violation(s); C3 coverage " +
-              ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + f"; EFR32MG21 whole {rail_whole}")
+              ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + f"; EFR32MG21 whole {rail_whole}; ESP32-S3 whole {s3_whole}")
         return 1 if violations else 0
     if args.command == "notes":
         changed = reconcile_notes(ledger)

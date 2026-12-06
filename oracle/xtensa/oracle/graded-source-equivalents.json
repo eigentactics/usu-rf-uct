@@ -1,0 +1,89 @@
+{
+ "target": "graded-source C-level equivalents (approved)",
+ "equivalents": [
+  {
+   "function": "get_sar_sig_ref",
+   "source": "oracle/xtensa/oracle/candidates/phy/get_sar_sig_ref.c",
+   "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
+   "mutant": "compare @L13: `>=` -> `>`",
+   "mutated_sha256": "aeae4a88ffb3fe45d15fa75ef43a710ec0522d7f5776c33a4ac9fbd8faf105e0",
+   "cls": "equivalent",
+   "argument": "In `*sig = (v >= base) ? (int16_t)(v - base) : 0;` both v and base are uint16_t, promoted to int. `v >= base` and `v > base` differ only when v == base. Then the base source stores (int16_t)(v - base) = 0 and the mutant stores the literal 0: the same 16-bit value through the same pointer, in the same single store, with nothing else on either branch. Every other v gives both versions the same branch. Equivalent for all inputs.",
+   "argument_sha256": "f1af40e6adc8cb78b02afc3795e5703a62d16bd7ecfff48eb6ed33772426f5d3",
+   "author": "claude lane worker s3-e0",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T11:59",
+   "verdicts": "local/s3-survivor-review-02-verdicts.json sha256 fda142f95b8a1cb1b57a81c682b45e9a20caf87e1eff714e6041c0bc6b86efff"
+  },
+  {
+   "function": "get_sar_sig_ref",
+   "source": "oracle/xtensa/oracle/candidates/phy/get_sar_sig_ref.c",
+   "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
+   "mutant": "compare @L14: `>=` -> `>`",
+   "mutated_sha256": "8cea4c0818a2b83fcd747043e945d3acbcf65d85561fca085a58f06cd12e80c5",
+   "cls": "equivalent",
+   "argument": "In `*ref = (top >= base) ? (int16_t)(top - base) : 0;` both top and base are uint16_t, promoted to int. The two comparisons differ only when top == base. Then the base source stores (int16_t)(top - base) = 0 and the mutant stores the literal 0: the same 16-bit value through the same pointer, in the same single store, with nothing else on either branch. Equivalent for all inputs.",
+   "argument_sha256": "ba84b9b312abbcbe0b2fd3876d3ccad7514c18cf912d416a7c59b949eb23893d",
+   "author": "claude lane worker s3-e0",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T11:59",
+   "verdicts": "local/s3-survivor-review-02-verdicts.json sha256 fda142f95b8a1cb1b57a81c682b45e9a20caf87e1eff714e6041c0bc6b86efff"
+  },
+  {
+   "function": "rom_phy_reg_init",
+   "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_reg_init.c",
+   "source_sha256": "f5d263461ee6d242c53874b867290c1944d065eb856a4b71be9be1fb3b58bcae",
+   "mutant": "constant @L22: `1` -> `2`",
+   "mutated_sha256": "4877edc6c9f582941a777384b445b2b8298f2e49203e1bf0075b343a25ece16b",
+   "cls": "equivalent",
+   "argument": "`SLOT(0x134, void (*)(uint32_t))(1)` -> `(2)` changes only the argument passed to g_phyFuns slot 0x134. That slot is the ROM's rom_phy_set_bbfreq_init. Survivor review 01 checked by hand that it reads no argument register (args_read complete), that no libphy body overrides the slot, and that nothing writes it: no slot writer in the pinned archives, the ROM or the ESP-IDF sources. The retail mutants of the same `movi.n a10, 1` (+0x48: 1 -> 0, 2, 17) were upheld as equivalent on exactly these facts. So the argument is dead and nothing observable changes. Scope condition: nothing rewrites g_phyFuns slot 0x134 at run time (the review-01 slot-table condition).",
+   "argument_sha256": "358cc70ec88a5673f492ae8286c72ed4690c94fe17ced344b9a695bc314ba155",
+   "author": "claude lane worker s3-e0",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T11:59",
+   "verdicts": "local/s3-survivor-review-02-verdicts.json sha256 fda142f95b8a1cb1b57a81c682b45e9a20caf87e1eff714e6041c0bc6b86efff"
+  },
+  {
+   "function": "txiq_cal_init",
+   "source": "oracle/xtensa/oracle/candidates/phy/txiq_cal_init.c",
+   "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
+   "mutant": "constant @L21: `0` -> `1`",
+   "mutated_sha256": "0f07545537f860f50efe78a7c5cb17ab88b5e8e229e30bdb14410a8ed3463165",
+   "cls": "equivalent",
+   "argument": "After `atten = (int8_t)PARAM_U8(216);` atten is in [-128, 127]. `if (atten < 0) atten = 0;` becomes `if (atten < 1) atten = 0;`, and the two conditions differ only when atten == 0. The mutant then assigns 0 to a variable that is already 0. atten has the same value after the statement for every input, and nothing else happens there. Equivalent for all inputs.",
+   "argument_sha256": "6ef64ff8bbaeda3b278ccb3ee355eff8f34971994c29851e402f88b58a8e7f3c",
+   "author": "claude lane worker s3-e0",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T11:59",
+   "verdicts": "local/s3-survivor-review-02-verdicts.json sha256 fda142f95b8a1cb1b57a81c682b45e9a20caf87e1eff714e6041c0bc6b86efff"
+  },
+  {
+   "function": "txiq_cal_init",
+   "source": "oracle/xtensa/oracle/candidates/phy/txiq_cal_init.c",
+   "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
+   "mutant": "compare @L21: `<` -> `<=`",
+   "mutated_sha256": "fd0b8fee19d3c51aa120922821a231f6f06357205120658b5ad799d53c945b89",
+   "cls": "equivalent",
+   "argument": "After `atten = (int8_t)PARAM_U8(216);` atten is in [-128, 127]. `if (atten < 0) atten = 0;` becomes `if (atten <= 0) atten = 0;`, and the two conditions differ only when atten == 0. The mutant then assigns 0 to a variable that is already 0. atten has the same value after the statement for every input. Equivalent for all inputs.",
+   "argument_sha256": "725b228374759ca4e41f201ca9ec8eaf877c305513d364898470c9aae3a85ea6",
+   "author": "claude lane worker s3-e0",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T11:59",
+   "verdicts": "local/s3-survivor-review-02-verdicts.json sha256 fda142f95b8a1cb1b57a81c682b45e9a20caf87e1eff714e6041c0bc6b86efff"
+  },
+  {
+   "function": "txiq_cal_init",
+   "source": "oracle/xtensa/oracle/candidates/phy/txiq_cal_init.c",
+   "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
+   "mutant": "delete @L22: `atten = (int16_t)atten;` -> `;`",
+   "mutated_sha256": "9180818a65efa99b36256df55f0c383ee75c344a7b75cb762ed958a7f9e21481",
+   "cls": "equivalent",
+   "argument": "By line 22, atten (int32_t) is in [0, 127]: it was set from an int8_t at line 20 and clamped below at 0 on line 21. For any value in [0, 127], (int16_t)atten == atten, so the deleted statement is an identity assignment. Nothing else reads or writes there. Equivalent for all inputs.",
+   "argument_sha256": "c0db6e95c79c22158565a03ee8cb012cf573df4a8bd629e1e2de5101b5afed27",
+   "author": "claude lane worker s3-e0",
+   "approved_by": "claude-subagent-reviewer (s3-review-02)",
+   "at": "2026-12-06T11:59",
+   "verdicts": "local/s3-survivor-review-02-verdicts.json sha256 fda142f95b8a1cb1b57a81c682b45e9a20caf87e1eff714e6041c0bc6b86efff"
+  }
+ ]
+}

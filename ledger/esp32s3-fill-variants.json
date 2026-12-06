@@ -1,0 +1,2610 @@
+{
+ "schema": "usu-s3-fill-variants/1",
+ "target": "ESP32-S3 ESP-IDF v6.1.1",
+ "description": "Re-grading of every S3 ledger entry that was strong at the recorded commit, with the candidate run under other stack fills and arena seeds (oracle/xtensa/oracle/verify.py _grade_fills, s3-cal-anomaly). Each compared clean case runs again on the candidate with the stack holding the two other fills (0xA5 and 0x5A xor the case's own), whose observation must stay retail's, and, for two other arena seeds, on retail and on the candidate, whose observations must agree; a case that faults or turns layout-dependent on retail under a seed is skipped for that seed. Full grade otherwise: both engines, mutation sweep, window passes.",
+ "recorded_in_commit": "541cb816",
+ "date": "2026-12-06",
+ "engines": [
+  "xtemu",
+  "unicorn"
+ ],
+ "engine_identities": {
+  "xtemu": "abf8260eeec7df42",
+  "ucxt": "ba8ee6d9a0538437",
+  "libunicorn.so.2": "fc75d81d05801e84",
+  "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)"
+ },
+ "summary": {
+  "entries": 287,
+  "accepted": 287,
+  "dual_engine_agree": 287,
+  "stack_fill_runs": 17434,
+  "arena_seed_runs": 17142,
+  "arena_seed_skipped": 292
+ },
+ "entries": {
+  "RFChannelSel": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d68cf056b9c280bd1633fe1ca58ae5a86f42b9743538770def6934fef4341035",
+   "stack_fill_runs": 50
+  },
+  "ant_btrx_cfg": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "92744c52f731737a9412ff5bf55b4cf0c0cfdeb63159feb0c1c203d1e7e0a7b0",
+   "stack_fill_runs": 38
+  },
+  "ant_bttx_cfg": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2da3a0aa761573b09a6ab6bd6b7b91162717fd71af8d0e1bcbf17f44e9321321",
+   "stack_fill_runs": 38
+  },
+  "ant_dft_cfg": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c4fc8816fd3873c6204ffab78d7bcefc154d14d6026252e3aeb9bd81e45bc8e4",
+   "stack_fill_runs": 36
+  },
+  "ant_rx_cfg": {
+   "arena_seed_runs": 58,
+   "arena_seed_skipped": 0,
+   "cases": 29,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6de115d2277cc4ae77cb8e1d3c3fc1794b42798780c7c1d79ec83f91f23e6411",
+   "stack_fill_runs": 58
+  },
+  "ant_tx_cfg": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a41120b9de9abf711ac77176217c780ff311041c74624a7a3d15b87be268eef6",
+   "stack_fill_runs": 44
+  },
+  "ant_wifirx_cfg": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6b998be45820d91649f00de790ed57711ab83bc2eb5f85f727599623f872f9d1",
+   "stack_fill_runs": 52
+  },
+  "ant_wifitx_cfg": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7e046cb91b95a078ecb3f57242be3155327909a7ac6bf04765ffe718bce90d61",
+   "stack_fill_runs": 50
+  },
+  "bias_reg_set": {
+   "arena_seed_runs": 102,
+   "arena_seed_skipped": 0,
+   "cases": 51,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4d01686fee34f13138e25d0a57e3be9c42ebfa4aa4e842b236233a0a414483aa",
+   "stack_fill_runs": 102
+  },
+  "bt_track_pll_cap": {
+   "arena_seed_runs": 30,
+   "arena_seed_skipped": 0,
+   "cases": 15,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "650d525081d3a7ab35817b36db44fa535dadfe533c0a9ca7bfd55d02e48c2517",
+   "stack_fill_runs": 30
+  },
+  "bt_tx_gain_init": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "79b4757399edf748423ee017b14743a786f364eed22c5bbe371ba61c77fd7357",
+   "stack_fill_runs": 36
+  },
+  "bt_tx_pwctrl_init": {
+   "arena_seed_runs": 164,
+   "arena_seed_skipped": 0,
+   "cases": 82,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f9af784c057af946c7d4ea7e31e57cfe0052e9ffffe242fe24ece953d47dc460",
+   "stack_fill_runs": 164
+  },
+  "bt_txdc_cal": {
+   "arena_seed_runs": 80,
+   "arena_seed_skipped": 8,
+   "cases": 44,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4e0ca5bbdf48c9c775f4e2bb21b454731fae342cbb71dae2c67be86069849082",
+   "stack_fill_runs": 88
+  },
+  "bt_txiq_cal": {
+   "arena_seed_runs": 107,
+   "arena_seed_skipped": 3,
+   "cases": 55,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0752fa4d9bf71ffd258b2c81b9d157c503587f953067a58bcaf64cb79ba712d3",
+   "stack_fill_runs": 110
+  },
+  "btbb_wifi_bb_cfg2": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "27a8de657f3b486bfd01b5aa8cc3eba1ec4ddf2a2539024a494fabc00d563f05",
+   "stack_fill_runs": 26
+  },
+  "chan14_mic_cfg": {
+   "arena_seed_runs": 84,
+   "arena_seed_skipped": 0,
+   "cases": 42,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e29fc006af16951a6a784c283f696f24fc2ce1722aaf86ac15f78c2f533577a4",
+   "stack_fill_runs": 84
+  },
+  "chan14_mic_enable": {
+   "arena_seed_runs": 94,
+   "arena_seed_skipped": 0,
+   "cases": 47,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c0da22c2d236d0a3bf7f13952f88a9cf982ba4e6901c15145c951828bb7d8c7d",
+   "stack_fill_runs": 94
+  },
+  "chip_v7_set_chan": {
+   "arena_seed_runs": 542,
+   "arena_seed_skipped": 0,
+   "cases": 271,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "800b3cca7c56a34287d120933b9ef5c319d21f1bf7bbbde51ee094c056b2dfee",
+   "stack_fill_runs": 542
+  },
+  "chip_v7_set_chan_ana": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "076964453d62200b88262e6a1217270769c92f26d20e47fc8033deae1f36a2c6",
+   "stack_fill_runs": 48
+  },
+  "chip_v7_set_chan_misc": {
+   "arena_seed_runs": 78,
+   "arena_seed_skipped": 0,
+   "cases": 39,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2e91c1bb2d4fe145079164fefb4b3e38f4764923e409a20e344799b31d51435c",
+   "stack_fill_runs": 78
+  },
+  "chip_v7_set_chan_offset": {
+   "arena_seed_runs": 180,
+   "arena_seed_skipped": 0,
+   "cases": 90,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9a612129764fef75859db1538555f2a83c4c9189af159818c3a0331abb76693f",
+   "stack_fill_runs": 180
+  },
+  "coex_bt_release": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c52bcebc24d05b166043f609c4a8ee8829ea7906b9e06cb2d7e90714b7b366a2",
+   "stack_fill_runs": 26
+  },
+  "coex_bt_request": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c26d850fd091320a39a3b31bc3236d50855854cba6e7bc6f77a7973ac028e537",
+   "stack_fill_runs": 26
+  },
+  "coex_core_deinit": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5e3dec6e2995f39796a5fe32b6e1d36c7b902f4d3c487e2d6fc15d78cd4b4e4c",
+   "stack_fill_runs": 8
+  },
+  "coex_core_disable": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 12,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e615d06aab89b98581e93bc5b28e476cb1e831aa75ac1a5e02936a31ebad33ac",
+   "stack_fill_runs": 60
+  },
+  "coex_core_enable": {
+   "arena_seed_runs": 70,
+   "arena_seed_skipped": 20,
+   "cases": 45,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d8a685fc33aed458cea0a127e08f3ef0e300f16f346fb353cebe2b99e62b2da3",
+   "stack_fill_runs": 90
+  },
+  "coex_core_event_duration_get": {
+   "arena_seed_runs": 46,
+   "arena_seed_skipped": 0,
+   "cases": 23,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7883fe172a3712ea1d0c03227425980ef83fc95716ee93223f0a7e9b43d47f71",
+   "stack_fill_runs": 46
+  },
+  "coex_core_init": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d0013d3ffcb2c78b9dcbab1c052aabb91367c816a8d272142ee6d33d1d160947",
+   "stack_fill_runs": 8
+  },
+  "coex_core_lock": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 16,
+   "cases": 33,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "23e04eb5e456239ede0990b36fad5a135973149b5d67270ca3b6a49c79a7a192",
+   "stack_fill_runs": 66
+  },
+  "coex_core_pre_init": {
+   "arena_seed_runs": 78,
+   "arena_seed_skipped": 8,
+   "cases": 43,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8d001814e16df1fce101e3105238b007d732bf56f5ebfef959552f98d6a0ab51",
+   "stack_fill_runs": 86
+  },
+  "coex_core_pti_get": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "79a867717fd9ffcf4bf9617cdb90ac849f255e25ffbf3a3063bc5bc01590f091",
+   "stack_fill_runs": 26
+  },
+  "coex_core_pti_set": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0c625d66f06f9e322c29f375485096f28cae1e9c3f5a6bfde56628d744b380d2",
+   "stack_fill_runs": 34
+  },
+  "coex_core_register_start_cb": {
+   "arena_seed_runs": 18,
+   "arena_seed_skipped": 6,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6ad4edddc9a6d4437bcbe68186de5514b83d1b29c94c740f69b3117718921a38",
+   "stack_fill_runs": 24
+  },
+  "coex_core_release": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 8,
+   "cases": 8,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e62d870e0ff9fef567e43aae41942d26330cb48ad565f06ff7287b0c36c285f6",
+   "stack_fill_runs": 16
+  },
+  "coex_core_request": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 14,
+   "cases": 31,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2fc9c5bd8cdc9b6dcc8c97ca907292af48e2df2d598e51f0a9c7e69ce7552a1d",
+   "stack_fill_runs": 62
+  },
+  "coex_core_status_get": {
+   "arena_seed_runs": 10,
+   "arena_seed_skipped": 0,
+   "cases": 5,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ba2d9cd6439f19dbc0676a7b2f957a8bea9ce03dedb879fe3d59fcb1bb9af3c8",
+   "stack_fill_runs": 10
+  },
+  "coex_core_timer_idx_get": {
+   "arena_seed_runs": 106,
+   "arena_seed_skipped": 0,
+   "cases": 53,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0aaaffb20921ce31ba811dba436e92e334a53564c4c1b789409f599b82d6531e",
+   "stack_fill_runs": 106
+  },
+  "coex_core_unlock$isra$0": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 18,
+   "cases": 31,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "347cca316ec41850bdd60437b8350a8d1b017990daaa6c9df8dbf36c92503a38",
+   "stack_fill_runs": 62
+  },
+  "coex_dbg_output": {
+   "arena_seed_runs": 10,
+   "arena_seed_skipped": 0,
+   "cases": 5,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f5ed919fb4ccefdb3384b699a0d87661d4d7449e42d913239f18a0cd8b11d40a",
+   "stack_fill_runs": 10
+  },
+  "coex_dbg_set_log_level": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "abd80fb235d8e4774028ddef33d6407bf44b0a5082d24dc5c3ed53656847ae3f",
+   "stack_fill_runs": 26
+  },
+  "coex_deinit": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "36ebe75a64e1ff8cfae7ce533e69046d72492cad0afccf7c034c4943649a71da",
+   "stack_fill_runs": 8
+  },
+  "coex_disable": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6c7e342a7b9b033a8d8aac6ce783cbd7847b0d30078d1292ac507ecc247d0264",
+   "stack_fill_runs": 8
+  },
+  "coex_enable": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c1bf47792be007c9c0d175858465ff89a0f3fb76511255e3f32d46db1b4943b0",
+   "stack_fill_runs": 8
+  },
+  "coex_event_duration_get": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c0583e91575fc7d2f3cd0992cd2370e1f0e498a63ea7f8b6cc21adfb51566733",
+   "stack_fill_runs": 26
+  },
+  "coex_gpio_debug_matrix_config": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f183743379919ecf694e57adb090864a7864f647850c62279ca575474ea48715",
+   "stack_fill_runs": 26
+  },
+  "coex_gpio_debug_matrix_init": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e3f6f201856aaf55bdbe65cea6d64d7aba31db4e4d1cb8c78ece5b869436d0dd",
+   "stack_fill_runs": 8
+  },
+  "coex_gpio_debug_max_event_get": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "35417cd59f9040f22de7fb4f83caf565bd1ec264e4baab2f36d0bb3244f2a32e",
+   "stack_fill_runs": 8
+  },
+  "coex_hw_debug_matrix_config": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 0,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "dd859ed6ad610d0f1fd97d6d8667572c6c970ac3a91a7570744128fc739e29dc",
+   "stack_fill_runs": 60
+  },
+  "coex_hw_debug_matrix_init": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "eb8fb233b85c0e3cbb1bfc42e689aeb5b54748c69412ebe470b24feecf6e4c86",
+   "stack_fill_runs": 8
+  },
+  "coex_hw_timer_disable": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7ca074d78a29fb274ba15cf95007a576147f0d7e7c3f3c2b42ef338042697a08",
+   "stack_fill_runs": 42
+  },
+  "coex_hw_timer_enable": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "eec49cd817b692335bb7b0c1646e9ab503096acee692dd194cc6d6d87e458df7",
+   "stack_fill_runs": 42
+  },
+  "coex_hw_timer_force": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "174b06e364c364359923835e6dda4bf50b94643524fc845a9f1b3dc0a1db056f",
+   "stack_fill_runs": 42
+  },
+  "coex_hw_timer_set": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 0,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e5407c0decd3f226d0e69c4297800979deab30a707b4de63605f3cd5a84766cf",
+   "stack_fill_runs": 60
+  },
+  "coex_hw_timer_unforce": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1e505212fb4ec97b3156772eb0f3373c3f632bd84b72dadfb4c6171609059cdb",
+   "stack_fill_runs": 42
+  },
+  "coex_init": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f33901f4677c270307ea1ccc23353edae4444aac71492325d384bfb01c8229ae",
+   "stack_fill_runs": 8
+  },
+  "coex_is_running": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9f286613e1903fe31136b795275e9ea7a67ae46eddc361916ae960c6fad41740",
+   "stack_fill_runs": 8
+  },
+  "coex_pre_init": {
+   "arena_seed_runs": 12,
+   "arena_seed_skipped": 0,
+   "cases": 6,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c8c9258421d8be9278d899bb6bf0ba5f225a9822783484ef3c5059d2907c9215",
+   "stack_fill_runs": 12
+  },
+  "coex_preference_set": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a6154b771fa01c906e8c0cad8581c32f60525724db16072ae03a70f3377730bd",
+   "stack_fill_runs": 8
+  },
+  "coex_pti_get": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "38353eb17b2c0c42198af68be1c44831e82f9f59f3f1e471bc1013db2b548402",
+   "stack_fill_runs": 26
+  },
+  "coex_pti_set": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e020343bc4402d75af581795af86e38304597af6dc81ac52b5a8cdc26cddf832",
+   "stack_fill_runs": 26
+  },
+  "coex_register_start_cb": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b8602d9ccf033213258565ab11232c6d965c45d12cd85002bb9267d6898df8b2",
+   "stack_fill_runs": 26
+  },
+  "coex_register_wifi_channel_change_callback": {
+   "arena_seed_runs": 18,
+   "arena_seed_skipped": 6,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "403bc11a390d7997c9502cd38545fed8a2ac0c8ff8abc8f2125c96e4724c3a41",
+   "stack_fill_runs": 24
+  },
+  "coex_rom_data_init": {
+   "arena_seed_runs": 10,
+   "arena_seed_skipped": 0,
+   "cases": 5,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "fa2e7e7c2e55c53337a49a43a3185b4f4aa61cce698f1fce03fd57f32847f71e",
+   "stack_fill_runs": 10
+  },
+  "coex_rom_osi_funcs_deinit": {
+   "arena_seed_runs": 10,
+   "arena_seed_skipped": 0,
+   "cases": 5,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e0366df2c5258f56dc687be5f6ce4221c4068e4f8c82a543438bde70aedccd4e",
+   "stack_fill_runs": 10
+  },
+  "coex_rom_osi_funcs_init": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "11d7da8eea79ae3909802b2aac25ea36bd824bd71fe917b2478e98038688cbf8",
+   "stack_fill_runs": 24
+  },
+  "coex_schm_change_phase": {
+   "arena_seed_runs": 856,
+   "arena_seed_skipped": 0,
+   "cases": 428,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "70e9518101f5dfa3ad42c3945b8dd9b4969015b6aeebbd8089af8a3893e810f2",
+   "stack_fill_runs": 856
+  },
+  "coex_schm_curr_period_get": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 20,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "cbc419e7e6f4dd221db1bc84c7676743bdd5384bf64b00b5c81b7bb83e5205ed",
+   "stack_fill_runs": 48
+  },
+  "coex_schm_curr_phase_get": {
+   "arena_seed_runs": 78,
+   "arena_seed_skipped": 22,
+   "cases": 50,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e34791806c9ceb4d3f42e145c7b4c97dc41dd2879d05d7c3381a1f2d885c375a",
+   "stack_fill_runs": 100
+  },
+  "coex_schm_curr_phase_idx_get": {
+   "arena_seed_runs": 16,
+   "arena_seed_skipped": 8,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2bfe96d40a7b4a11e18293c32ab207a8c01e7f2abfa5413c3f61afe5b4c16b95",
+   "stack_fill_runs": 24
+  },
+  "coex_schm_curr_phase_idx_set": {
+   "arena_seed_runs": 90,
+   "arena_seed_skipped": 0,
+   "cases": 45,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e96f7bcba2585197fbb2d8481cf234430d28074a35c8d0cd8d2fcfc62fd107ef",
+   "stack_fill_runs": 90
+  },
+  "coex_schm_deinit": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "52ca571e2f1f9c1eb28ef85617097e9e7bdfebcd51a06cce2cefd4140e99e4f0",
+   "stack_fill_runs": 8
+  },
+  "coex_schm_flexible_period_get": {
+   "arena_seed_runs": 14,
+   "arena_seed_skipped": 0,
+   "cases": 7,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4dcdf5b30969219d7446c2c0bf5037bc13313e1bca8682222524d5220d98a30b",
+   "stack_fill_runs": 14
+  },
+  "coex_schm_flexible_period_set": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 12,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "bff7932bbb912367a37c22e31b72b5350487a7663f250d6c50a6ec93b01a29d3",
+   "stack_fill_runs": 48
+  },
+  "coex_schm_get_phase_by_idx": {
+   "arena_seed_runs": 86,
+   "arena_seed_skipped": 0,
+   "cases": 43,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "81510ccf2c9d615b65a5b10ffe0e981bb2381ef41eac7a92d458126c980bd04a",
+   "stack_fill_runs": 86
+  },
+  "coex_schm_init": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1e85e4839b2b308d90e2ac901bd43efdc96c0ed1a67be48e2d7b21a42b1a32dc",
+   "stack_fill_runs": 38
+  },
+  "coex_schm_interval_get": {
+   "arena_seed_runs": 16,
+   "arena_seed_skipped": 8,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7141e572649f5a91b94ec25cfe97e9b85583fc10a8fd40d8022438d31ca9e82c",
+   "stack_fill_runs": 24
+  },
+  "coex_schm_interval_set": {
+   "arena_seed_runs": 16,
+   "arena_seed_skipped": 16,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "84b2f7d1391bee962ae2f82877776599439620b57871d0a4789350546284f6b2",
+   "stack_fill_runs": 32
+  },
+  "coex_schm_is_loop_allowed": {
+   "arena_seed_runs": 68,
+   "arena_seed_skipped": 0,
+   "cases": 34,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "925976217f0e1ea8d48714e013833df636fbce6e709325b58181546fb0ef7d3f",
+   "stack_fill_runs": 68
+  },
+  "coex_schm_lock": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 8,
+   "cases": 8,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a3d7a6e6f7c176ed9b8d6cc1727b8ee60ef6b48fcd508d70f9dffae7e92cdc08",
+   "stack_fill_runs": 16
+  },
+  "coex_schm_process_restart": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3763220c4bca122952776d5d2c25024ab5d697704627eba95ca03554252516d8",
+   "stack_fill_runs": 8
+  },
+  "coex_schm_register_callback": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 12,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6a46ba746f755b53ce12a3621acde1af31df37597ae375222b0c35e55fb668da",
+   "stack_fill_runs": 48
+  },
+  "coex_schm_status_bit_clear": {
+   "arena_seed_runs": 308,
+   "arena_seed_skipped": 0,
+   "cases": 154,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ac0f2bab8c07ad6e38eddb6abcf9a53554f50b47a44cc0f1dcd3333f0c847ddc",
+   "stack_fill_runs": 308
+  },
+  "coex_schm_status_bit_set": {
+   "arena_seed_runs": 480,
+   "arena_seed_skipped": 0,
+   "cases": 240,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "01907ad3c3846f52b5b3e13dccabe149d6f3edbeb1701bf974c0d3961a6eeb1f",
+   "stack_fill_runs": 480
+  },
+  "coex_schm_status_bitmap_get": {
+   "arena_seed_runs": 68,
+   "arena_seed_skipped": 0,
+   "cases": 34,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "06b56ca9d942a3a89d1f8f16e469c3907e595b742f4388ed01b0eb52eb5e2823",
+   "stack_fill_runs": 68
+  },
+  "coex_schm_status_change": {
+   "arena_seed_runs": 296,
+   "arena_seed_skipped": 0,
+   "cases": 148,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4e94170c640e23ed1105b0bbfc9cc01717d6880038f2646192e1bb65822f4ee7",
+   "stack_fill_runs": 296
+  },
+  "coex_schm_status_get": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 16,
+   "cases": 34,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "96a338359e91e00631c705c83032baf7b82c3f6d08ef84256241b80a18cab92b",
+   "stack_fill_runs": 68
+  },
+  "coex_schm_timeout_process": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1c537c10cccc0895dbd48aba6d6075abd810ede7745f2fc9cb66737194b2c7fe",
+   "stack_fill_runs": 8
+  },
+  "coex_schm_unlock": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 8,
+   "cases": 8,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e250f959012996d06b6bb548c2c1cbf389eddc265919d4dece5fcf1f4606dd62",
+   "stack_fill_runs": 16
+  },
+  "coex_set_gpio_debug_cb": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "52f9615079f159ac5f698a75aef715bcb92677c08fb20704e00b44d9513c4f32",
+   "stack_fill_runs": 26
+  },
+  "coex_status_get": {
+   "arena_seed_runs": 108,
+   "arena_seed_skipped": 14,
+   "cases": 61,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "406b0512c3807f9fa185c375d7a168f05c1c178b4bed41d2cfd693096bf5e879",
+   "stack_fill_runs": 122
+  },
+  "coex_update_lpclk_interval": {
+   "arena_seed_runs": 10,
+   "arena_seed_skipped": 0,
+   "cases": 5,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7f939e0504d44703b54798c1d758a14e7a5ffcda451da8651b7a356a3c9273db",
+   "stack_fill_runs": 10
+  },
+  "coex_version_get": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9dea02def326b98753b2ff073e2c53296bba3030df541d275e6b0f54677cf754",
+   "stack_fill_runs": 8
+  },
+  "coex_version_get_value": {
+   "arena_seed_runs": 10,
+   "arena_seed_skipped": 0,
+   "cases": 5,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d396ecf076665ec6486b7267d50276e0982a39399171d05d67e0c015455d776a",
+   "stack_fill_runs": 10
+  },
+  "coex_wifi_channel_get": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 4,
+   "cases": 15,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ac31a017f07bd8932611b94c16ec3dc579beab64cb02522becc383b58768d8fe",
+   "stack_fill_runs": 30
+  },
+  "coex_wifi_channel_set": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 16,
+   "cases": 38,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9c54edf74284425f005b799a3616732124c1282535b105e03c7391a40bb20881",
+   "stack_fill_runs": 76
+  },
+  "coex_wifi_register_update_lpclk_callback": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e9530a39e652ed9a330893fa10d1ca45d7ac09da04d1991fcf24b7f7f36f2206",
+   "stack_fill_runs": 26
+  },
+  "coex_wifi_release": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2d4acdfb1c08550441e8506a9233e85cbab8fc4d7aa1fa11499f1d86b245264a",
+   "stack_fill_runs": 26
+  },
+  "coex_wifi_request": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2ced195302f92d2c52455eb2d47d3f53b830c21171fff13a0f1799106dd9b56e",
+   "stack_fill_runs": 26
+  },
+  "esp_coex_adapter_funcs_md5_check": {
+   "arena_seed_runs": 20,
+   "arena_seed_skipped": 0,
+   "cases": 10,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8e5cb54cbdd4873be08efcd5739070fe5c7be01e8b3249678b50d092a88cab3a",
+   "stack_fill_runs": 20
+  },
+  "esp_coex_adapter_register": {
+   "arena_seed_runs": 30,
+   "arena_seed_skipped": 0,
+   "cases": 15,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f30b7da3a9cbcf5729aa7da615c6ec151b8c89385cd46fee7dadaa61ed8c94fd",
+   "stack_fill_runs": 30
+  },
+  "esp_coex_external_get_wire_type": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c8ab3e9ac3885ae4c5971e593e33e1c217cd645be8afa8ffc018e0eb428eefd1",
+   "stack_fill_runs": 8
+  },
+  "esp_coex_external_set": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b92b5970bf943edceec9b923ea05b3fdef928dea60ae2884c0f6a0e97ceae762",
+   "stack_fill_runs": 26
+  },
+  "esp_coex_external_set_txline": {
+   "arena_seed_runs": 16,
+   "arena_seed_skipped": 0,
+   "cases": 8,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "aad204dabc4bf786279d291cdffa08080237cf3de108cb7424bd8c804ad5c2fa",
+   "stack_fill_runs": 16
+  },
+  "esp_coex_external_set_wire_type": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0f4a2503b6ef85b11b363a191cd41f43ce2d7d6db45119deb45e0008b4bf3f2a",
+   "stack_fill_runs": 26
+  },
+  "esp_coex_external_stop": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "49ede168c93b397049c65f3ac656e557bc0cb8a191b63666dcc4b9434a3bbb2d",
+   "stack_fill_runs": 8
+  },
+  "esp_coex_i154_funcs_md5_check": {
+   "arena_seed_runs": 20,
+   "arena_seed_skipped": 0,
+   "cases": 10,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3c7a84e0ff40b661b3026b72286b6fa4894433c39ed8d89b431969c44d276968",
+   "stack_fill_runs": 20
+  },
+  "esp_coex_status_bit_clear": {
+   "arena_seed_runs": 88,
+   "arena_seed_skipped": 0,
+   "cases": 44,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4de33aa8ecaa7fec4147361ec7982107a6270461712d791b881858371f964822",
+   "stack_fill_runs": 88
+  },
+  "esp_coex_status_bit_set": {
+   "arena_seed_runs": 88,
+   "arena_seed_skipped": 0,
+   "cases": 44,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3983f89e7b55252a752ae1157b7812ce294701f764c1876cb11e6b09969bb877",
+   "stack_fill_runs": 88
+  },
+  "esp_phy_efuse_get_chip_ver_pkg": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0753cbb0dce902e4e678a5c9b8f88e9d055419cdd49d55c9343daac78f3a0289",
+   "stack_fill_runs": 26
+  },
+  "esp_phy_efuse_get_mac": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2848db94d9f5d3656281c6b0d759aae67bab453c184bcd1dec4bdc5ed6423d14",
+   "stack_fill_runs": 32
+  },
+  "esp_tx_state_out": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "91a58ed90519e31d5b6313045d57fbd3e93fc9ce7154e3d444817215b120c495",
+   "stack_fill_runs": 34
+  },
+  "force_txrx_off": {
+   "arena_seed_runs": 76,
+   "arena_seed_skipped": 0,
+   "cases": 38,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "cae7f0de9abbd88a54780b81139c0d248dd04f5c241a1c4db54a172eae478545",
+   "stack_fill_runs": 76
+  },
+  "get_bias_ref_code": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 0,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "69254e1f06dbe5e1624f3b970ca2a202c1faaad5e792fc91a6b7e424c40426e7",
+   "stack_fill_runs": 60
+  },
+  "get_chip_version": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "126db45181ca4dcd69cadb0f6b63991e1ba5af84152d2855b2205ad69c76b7f7",
+   "stack_fill_runs": 44
+  },
+  "get_dc_value": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "889d7883e0c513db79ee3163f8181a6f974ac46fe3a5a267dd959fb6c53d017d",
+   "stack_fill_runs": 26
+  },
+  "get_fm_sar_dout": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e3fcbbbc7093efafe51709d5143ed2bdfc238f231f28fe1d07fc40f9fb42af14",
+   "stack_fill_runs": 40
+  },
+  "get_iq_value": {
+   "arena_seed_runs": 220,
+   "arena_seed_skipped": 0,
+   "cases": 110,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "eb881ff40843bc319406c81ca6e004fffa2e1899dd83a1aa980a5fd5b5695101",
+   "stack_fill_runs": 220
+  },
+  "get_max_power": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5d0e7751d078b0d2c017aace3a2448f9b37834c8fe94d37a963d3cb5fcec5f39",
+   "stack_fill_runs": 32
+  },
+  "get_phy_version_str": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9bc8e6a196f3efa7b0890975f4cf9b644ce35e2c3e52860353e0a4ab0b4e73a5",
+   "stack_fill_runs": 36
+  },
+  "get_pll_ref_code": {
+   "arena_seed_runs": 30,
+   "arena_seed_skipped": 0,
+   "cases": 15,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8ce639b56879dfa7615d3cb16395a362e723d630121481d130df526830a3095c",
+   "stack_fill_runs": 30
+  },
+  "get_power_db": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "afa6093391e40d90318bd4a1a10ed2e6a768cb559b19a8de179f7c50978a9e30",
+   "stack_fill_runs": 50
+  },
+  "get_rc_dout": {
+   "arena_seed_runs": 124,
+   "arena_seed_skipped": 0,
+   "cases": 62,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f9190683494d95eba92961d306f97f1024c5b76815c2f4e721bea1a8afd99680",
+   "stack_fill_runs": 124
+  },
+  "get_rf_freq_cap": {
+   "arena_seed_runs": 80,
+   "arena_seed_skipped": 0,
+   "cases": 40,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "279dd559e8e6c43361f898539549f1f676889414ffcf537362e0abc65aa3f106",
+   "stack_fill_runs": 80
+  },
+  "get_temp_init": {
+   "arena_seed_runs": 168,
+   "arena_seed_skipped": 0,
+   "cases": 84,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ebeeb16f8d857ccd1c78ec314f2d989b50589d7fd01119ae85ae8edf03e6de20",
+   "stack_fill_runs": 168
+  },
+  "get_txcap_data": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "18a258e0f425520ba7378377de91b529e2980240dfbb3e78b8d5c7147f0825a7",
+   "stack_fill_runs": 4
+  },
+  "hal_clr_extern_pti": {
+   "arena_seed_runs": 12,
+   "arena_seed_skipped": 0,
+   "cases": 6,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5abbe40a2fe1d0466787e0ff976d6d219cce95ab808bd471fa9ab65a6c4675b8",
+   "stack_fill_runs": 12
+  },
+  "hal_coex_set_wait_time": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d3c9dc73a92bf2b1c992c987bebea6ffa346cd7eb341f9fbcb36cdc4d47a0014",
+   "stack_fill_runs": 40
+  },
+  "hal_disable_extern_coex": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "512e2425a08d968142876d058fd3ebcaf27ed663e6de40cd2ed350cc09129c13",
+   "stack_fill_runs": 8
+  },
+  "hal_enable_extern_coex": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0f954d80d5128eb5d76a1f0ab13586bbe8f4e66dc86c1e592ac8f496d3d2a3b6",
+   "stack_fill_runs": 8
+  },
+  "hal_set_extern_coex_gpio": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c4996be4b7dc15c42e941608d5fae7650122f74eade4720b81e427ade9cae628",
+   "stack_fill_runs": 48
+  },
+  "hal_set_extern_pti": {
+   "arena_seed_runs": 80,
+   "arena_seed_skipped": 0,
+   "cases": 40,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "eba9e07e5ec27f115d586d2dce1a8ab52eb896a236321fb4d4e0c4a58560dd80",
+   "stack_fill_runs": 80
+  },
+  "i2c_bbpll_set": {
+   "arena_seed_runs": 124,
+   "arena_seed_skipped": 0,
+   "cases": 62,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ab4e10131aac3d5aca23cfb2f441e673927ff36b72af94c79be72c4e78d26a49",
+   "stack_fill_runs": 124
+  },
+  "ic_set_extern_coex": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9a1112be25515aa5c4d25e93577883a1359d355edb69336d1a58a7582e17f713",
+   "stack_fill_runs": 50
+  },
+  "ic_stop_extern_coex": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "cf49cf5b9ce493e16d98a233d40bfea8b8f0fe1cf743a9ccf64a85c56e3dd31b",
+   "stack_fill_runs": 8
+  },
+  "meas_tone_pwr_db": {
+   "arena_seed_runs": 94,
+   "arena_seed_skipped": 0,
+   "cases": 47,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "10113dacb8b69a1fe50285ae28c459df9c69ce6d5a57425af7a341d56653265e",
+   "stack_fill_runs": 94
+  },
+  "noise_check_loop": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1425f91dd53bc738608b82426c0df569de115308119f93becade40d43e7304aa",
+   "stack_fill_runs": 26
+  },
+  "pbus_print": {
+   "arena_seed_runs": 64,
+   "arena_seed_skipped": 0,
+   "cases": 32,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0c0d2f7c921120376f75b1d2fb5d90cc60f9e5ce0e634452f39ec23e5e24cae8",
+   "stack_fill_runs": 64
+  },
+  "phy_acquire_grant_protect": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "02be8e5867f10a9e8eac59bfca65e8b84ee3e3c36587e17df829a2672eb10c43",
+   "stack_fill_runs": 8
+  },
+  "phy_bbpll_en_usb": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "eab51ed9d6dd354a2cee49efde195244d81037722c8f04725f4238da84ec1b7a",
+   "stack_fill_runs": 38
+  },
+  "phy_bt_power_track": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0364dac964607d6717cb336462b24afaaa8f8425975cac74a84d96bcd788854d",
+   "stack_fill_runs": 36
+  },
+  "phy_chan_dump_cfg": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ffbc289adf34967db09b00918c622140673990ddcfa022198e3cf99622548f3f",
+   "stack_fill_runs": 42
+  },
+  "phy_chan_filt_set": {
+   "arena_seed_runs": 146,
+   "arena_seed_skipped": 0,
+   "cases": 73,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "efaa27e40d631403d62ec3373fc4631cc83374fa67b7e624d39034a290e650a2",
+   "stack_fill_runs": 146
+  },
+  "phy_change_channel": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c7be516c392eb430b404f9a0d32450f0eae3744056accb3463de1303d47594f5",
+   "stack_fill_runs": 50
+  },
+  "phy_check_rx_sat": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "44622b700954928c6c9f10da5a6e6115bdbd5a864e13d71ea746bb354632eabd",
+   "stack_fill_runs": 28
+  },
+  "phy_close_pa": {
+   "arena_seed_runs": 78,
+   "arena_seed_skipped": 0,
+   "cases": 39,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8271ec581216c409e6272e936894b46eabfa9ca21174eed905851fe6d953201c",
+   "stack_fill_runs": 78
+  },
+  "phy_close_rf": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "723b3e28cf0a00cf934dafb5e5224325d1566c9f4d40e8f1ecf56df617ccad27",
+   "stack_fill_runs": 24
+  },
+  "phy_dig_reg_backup": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ec51e63763749ff1d6b3021d9be63e179c388239bce9e8ecd619343439e58879",
+   "stack_fill_runs": 48
+  },
+  "phy_disable_low_rate": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b5daea93343c9d55c0c03c4ffa793def2e2d57cd004152e5ab49697fd5845cc2",
+   "stack_fill_runs": 36
+  },
+  "phy_enable_low_rate": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c6336ed58a51f8ba6bdb26fc8275e0bc57d3b14a09b7157ef06b4ee0df19bdbc",
+   "stack_fill_runs": 40
+  },
+  "phy_fft_scale_force": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "562975c6282f47dcbfa79217639a5fcfab3a1cee0dd36cba4d7c830292a5461c",
+   "stack_fill_runs": 50
+  },
+  "phy_force_rx_gain": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7735e772e572a558a8c561d85a33f4f6366d0afcfb3efb28c125c0ae5d506bd5",
+   "stack_fill_runs": 52
+  },
+  "phy_force_rx_gain_trig": {
+   "arena_seed_runs": 68,
+   "arena_seed_skipped": 0,
+   "cases": 34,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f5a66f707a4cdc153c2e5d158883326b67f3723d8cfd0bd969f41007c24790d4",
+   "stack_fill_runs": 68
+  },
+  "phy_freq_mem_backup": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "701eebd35d208872b890b2e41eabf2197bad36232b68a7e497d39d09b1f266cb",
+   "stack_fill_runs": 40
+  },
+  "phy_freq_module_resetn": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "bb6efc87d6e9dd9179a69110c62deaf5182834df1830e3a08e373e242abf1f91",
+   "stack_fill_runs": 26
+  },
+  "phy_get_adc_rand": {
+   "arena_seed_runs": 72,
+   "arena_seed_skipped": 0,
+   "cases": 36,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a40af64ea69b669de3b22581784f48e0a9eacd3eaa259543329cdcea4346aef6",
+   "stack_fill_runs": 72
+  },
+  "phy_get_cca": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8a9cbee2ffe88c209234204dba10c9a529f11f8b54644ec141d02e90ec478f7d",
+   "stack_fill_runs": 28
+  },
+  "phy_get_cca_cnt": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5b9c494fc6d3644fac13b500744fa009619cec970053939cb903a84ebdb036bb",
+   "stack_fill_runs": 34
+  },
+  "phy_get_fetx_delay": {
+   "arena_seed_runs": 66,
+   "arena_seed_skipped": 0,
+   "cases": 33,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "93d296ec16fc833f406b876ec6d98f8437687fb6bf3a89d4f6d346e3d2c179ba",
+   "stack_fill_runs": 66
+  },
+  "phy_get_mac_addr": {
+   "arena_seed_runs": 100,
+   "arena_seed_skipped": 0,
+   "cases": 50,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b062b968c038b98e95b4a6845353729f42b8ba04d92fbf9d4c438eaa0178a9d0",
+   "stack_fill_runs": 100
+  },
+  "phy_get_noise_floor": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b4612256be408d778a999ee7946edc2a3c068daeb66f4630008cf8ad943beb08",
+   "stack_fill_runs": 24
+  },
+  "phy_get_rf_cal_version": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2bf65fb22f3301db86b96e5284af0eddb4dcc4879f63beb070cf46c20bfad72d",
+   "stack_fill_runs": 4
+  },
+  "phy_get_rfdata_num": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "320d3a0005efa6dc9f9d5460e98e478f380b49745a5f05c113d948df0a8c752d",
+   "stack_fill_runs": 4
+  },
+  "phy_get_romfunc_addr": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6d9c6b405d1f4756dbb91a03d89d8471fbe0f2787ae7df502cd6e23395ed34fc",
+   "stack_fill_runs": 4
+  },
+  "phy_get_rssi": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b1cc23e9c99ee85776c3c911532ce62430dfe28dcada20145295a0866f939445",
+   "stack_fill_runs": 38
+  },
+  "phy_get_rx_gain": {
+   "arena_seed_runs": 46,
+   "arena_seed_skipped": 0,
+   "cases": 23,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "24a3f02b5e6c8cd90799ffd128b620af165382f0a351e2b7b29280877f585438",
+   "stack_fill_runs": 46
+  },
+  "phy_get_tsens_value": {
+   "arena_seed_runs": 30,
+   "arena_seed_skipped": 0,
+   "cases": 15,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6365098678cfa1ea9ef1dc626b3651fd2d3d27c5f5411b96333a0e3c0ae8ea21",
+   "stack_fill_runs": 30
+  },
+  "phy_get_tx_rate": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "94fea614186cb374589323d5a560327e9dfb59c6e999afb4efada55ea23eed42",
+   "stack_fill_runs": 24
+  },
+  "phy_get_tx_seed": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7bebc984f1d692c33b50d02ed6a236e03660c1659cac339c040ae0209c4717be",
+   "stack_fill_runs": 26
+  },
+  "phy_get_txpwr_param": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3eaf362d8137415ec8834a413227b9217a01a01cbb1dea11059e0100ba470591",
+   "stack_fill_runs": 32
+  },
+  "phy_get_vdd33": {
+   "arena_seed_runs": 120,
+   "arena_seed_skipped": 0,
+   "cases": 60,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2455c5ce1cbfc13ca5661c69ebc9a38c5edf1f8b3b33660f44194e1694328b4e",
+   "stack_fill_runs": 120
+  },
+  "phy_i2c_bbtop_wakeup": {
+   "arena_seed_runs": 68,
+   "arena_seed_skipped": 0,
+   "cases": 34,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "cfe9a5677e9d8c6772060340c3f9088ff39a0640b6a9011edb9e0855a3b722c7",
+   "stack_fill_runs": 68
+  },
+  "phy_i2c_check": {
+   "arena_seed_runs": 46,
+   "arena_seed_skipped": 0,
+   "cases": 23,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ea73ca6a38ae8ff3edc53b442cf190510fdf2e9fb314c8d171b52c7a9c7cfcc1",
+   "stack_fill_runs": 46
+  },
+  "phy_i2c_enter_critical": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6f2e76e323ae1646cdc05430c1851f1018f09767f264f9785846cbb94cd46de6",
+   "stack_fill_runs": 26
+  },
+  "phy_i2c_exit_critical": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8a2bafc0ddf5868e8c5d5456f1a6c4c0a1820d4cd1dc2688102b09182ce55389",
+   "stack_fill_runs": 28
+  },
+  "phy_init_flag": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "20bdca63da106ab3105980ac28a9c3f50458c92608ec4503c0be512f18c35942",
+   "stack_fill_runs": 24
+  },
+  "phy_init_param_set": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "bd5ad08228aa884da7cb73729b697e9d549f51c5066e765da44513beacfd4937",
+   "stack_fill_runs": 42
+  },
+  "phy_internal_delay": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "77f075e3e9a9fa5b5b70d0afd152e08dc30bcf398e42712d6ca451f1a43e133c",
+   "stack_fill_runs": 26
+  },
+  "phy_param_set": {
+   "arena_seed_runs": 70,
+   "arena_seed_skipped": 0,
+   "cases": 35,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "abc97d523ffc7625a8dd2cd0b242049ab6116bafe0d3242081bf166cbd7aae8e",
+   "stack_fill_runs": 70
+  },
+  "phy_reg_check": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "47e6f836ffdb2df30b0f75dbb59689b1623357392dc90060b389834611f339be",
+   "stack_fill_runs": 36
+  },
+  "phy_release_grant_protect": {
+   "arena_seed_runs": 8,
+   "arena_seed_skipped": 0,
+   "cases": 4,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f38e351302bb175c0feb615f4170bc8b73e92e6fe457a5a51483768623af6c4a",
+   "stack_fill_runs": 8
+  },
+  "phy_rfcal_data_check": {
+   "arena_seed_runs": 140,
+   "arena_seed_skipped": 0,
+   "cases": 70,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3a14591c4c6f776fe04d744a4b621dbd703aee249ce5a532515c38ea4a884c5e",
+   "stack_fill_runs": 140
+  },
+  "phy_rx11blr_cfg": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "08e4ab79d4966f9c1db996bcd3ef7eb2960d4a34d1ebb61b3d886b2142cf4498",
+   "stack_fill_runs": 42
+  },
+  "phy_rx_rifs_en": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c13549353624ac08f055639a45a6c9f7775c60280ef24278f33aaf1579ac7509",
+   "stack_fill_runs": 40
+  },
+  "phy_rx_sense_set": {
+   "arena_seed_runs": 76,
+   "arena_seed_skipped": 0,
+   "cases": 38,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0ec818fce374547d63ad733b4b33558fe808f66ba6443c12a5b04063e6651f09",
+   "stack_fill_runs": 76
+  },
+  "phy_rx_table_init": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 0,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8eee72295b485db6660aad052192e0cf49e5d1b337d7024b62ff4b6e4daffced",
+   "stack_fill_runs": 60
+  },
+  "phy_set_cca_cnt": {
+   "arena_seed_runs": 108,
+   "arena_seed_skipped": 0,
+   "cases": 54,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d5652ffd60a9e07308b29c10f874534653030a48152456c62deac16337c17026",
+   "stack_fill_runs": 108
+  },
+  "phy_set_freq": {
+   "arena_seed_runs": 56,
+   "arena_seed_skipped": 0,
+   "cases": 28,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f1776446f565485792f159d04e8e9c9a9645c3c21ac742a264432ac157962464",
+   "stack_fill_runs": 56
+  },
+  "phy_set_most_tpw": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "73bca31b50193f541c93ba43ec2b64a0386b3c7121b7e3ce5b4dc5e61fb26d42",
+   "stack_fill_runs": 48
+  },
+  "phy_set_pwdet_power": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d9f6ac2073a97c63def86bcb21c62c44a84e4f93c17d1d65509a37f5c2e92d42",
+   "stack_fill_runs": 28
+  },
+  "phy_set_signal_test": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9726897be8d9c926db595c4b51021fcb5e497a57a7f66c9607283ac2f18df528",
+   "stack_fill_runs": 44
+  },
+  "phy_set_tsens_power": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "400f18e5644313cf049a7b5d8400e8e9e460f212ced1de126e6850762c350ae7",
+   "stack_fill_runs": 40
+  },
+  "phy_set_tsens_range": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c264c912988b52cc31e3c10106c305cfc1395c00fda4f0a72b438474ad137093",
+   "stack_fill_runs": 42
+  },
+  "phy_set_tx_seed": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b6f460082504ade312de038a60f40a9fc3a446d9bbf5e56ac494b8565e5e7eef",
+   "stack_fill_runs": 40
+  },
+  "phy_set_wifi_mode_only": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "788c52cb46b8eb244c064fab09d7a70dd01ec6017a035863ae5fda8e1abd8aeb",
+   "stack_fill_runs": 28
+  },
+  "phy_track_temp_debug": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b6caa627bda47bf5405da837e5a09e9a503f1e4cfa79d273b9870ee6ecb370ac",
+   "stack_fill_runs": 44
+  },
+  "phy_tx_gain_print": {
+   "arena_seed_runs": 406,
+   "arena_seed_skipped": 0,
+   "cases": 203,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "46c60a8ec9734133905f28748a2fdb8a423c354114a1218f6dd3f74e535c841c",
+   "stack_fill_runs": 406
+  },
+  "phy_txpwr_backoff": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "249e9ded06da7382f44e1d49dca32b41346e6ef755b3481a378b966cacb77a9e",
+   "stack_fill_runs": 32
+  },
+  "phy_txtone_stop": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4a8ea61f8d6c27f892ab8dbb33354178b5d548e214eebf590d56d7bb35e69093",
+   "stack_fill_runs": 48
+  },
+  "phy_version_print": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a78513c808f10238ec33c47d269395924570d6cee7ad67e04ca6df6ba02215be",
+   "stack_fill_runs": 36
+  },
+  "phy_wait_freq_hw_hop_done": {
+   "arena_seed_runs": 20,
+   "arena_seed_skipped": 0,
+   "cases": 10,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b427a23b1b3132e240febabdfba852c37e3d8f3e46854343d092b98287eeb2e0",
+   "stack_fill_runs": 20
+  },
+  "phy_wakeup_init": {
+   "arena_seed_runs": 86,
+   "arena_seed_skipped": 0,
+   "cases": 43,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d758259a85498290d850c88f4eb3d099c15154e6383ed6862fd4f9c85111c2ac",
+   "stack_fill_runs": 86
+  },
+  "phy_wftx_ref_set": {
+   "arena_seed_runs": 70,
+   "arena_seed_skipped": 0,
+   "cases": 35,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1ec33f2aa7fe44dd2ca9897644872c60cffb10259a61260b614c9f8219cd4a84",
+   "stack_fill_runs": 70
+  },
+  "phy_wifi_enable_set": {
+   "arena_seed_runs": 72,
+   "arena_seed_skipped": 0,
+   "cases": 36,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "53516c01b022b296586f419bef69096935ef6dedc4fdb1d0a34ff6da2089b988",
+   "stack_fill_runs": 72
+  },
+  "phy_xpd_tsens": {
+   "arena_seed_runs": 50,
+   "arena_seed_skipped": 0,
+   "cases": 25,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ee8750d9027abe07ece664ac565b14c099fa5f7ef6bb71fb004b74d7fad24053",
+   "stack_fill_runs": 50
+  },
+  "pwdet_code_cal": {
+   "arena_seed_runs": 62,
+   "arena_seed_skipped": 0,
+   "cases": 31,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b891f5140121b23cb04327c75f9b7e65a082da4daed0a4d37c4d62b3fec63e89",
+   "stack_fill_runs": 62
+  },
+  "pwdet_ref_code": {
+   "arena_seed_runs": 64,
+   "arena_seed_skipped": 0,
+   "cases": 32,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2e06dc77571b42c478193b93e8e8d26726050985f3a9e925dd8d252bd1a3c5f7",
+   "stack_fill_runs": 64
+  },
+  "pwdet_tone_start": {
+   "arena_seed_runs": 70,
+   "arena_seed_skipped": 0,
+   "cases": 35,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e9c7954e5bb79af2e893008c75d037a6ef562768248a6253d9f45a62f35bef6e",
+   "stack_fill_runs": 70
+  },
+  "pwr_limit_force": {
+   "arena_seed_runs": 68,
+   "arena_seed_skipped": 0,
+   "cases": 34,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
+   "stack_fill_runs": 68
+  },
+  "ram_bb_reg_init": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "19e3f1403f3c4dd9ff3d476b4e3504e05a5c8d2971b4343cc3e65ff2e620d72e",
+   "stack_fill_runs": 34
+  },
+  "ram_bt_set_tx_gain": {
+   "arena_seed_runs": 54,
+   "arena_seed_skipped": 0,
+   "cases": 27,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4945e2baf69f6b15b23d1bd11e6076ea33b93808aff8b10d2f7e8757e24d06f9",
+   "stack_fill_runs": 54
+  },
+  "ram_bt_track_tx_power": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ed1c1c881f33d8e0ba032d2dd250da56a02b7c67df47a2d43b7fce585a64b281",
+   "stack_fill_runs": 52
+  },
+  "ram_chip_i2c_readReg": {
+   "arena_seed_runs": 76,
+   "arena_seed_skipped": 0,
+   "cases": 38,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c999eafe9b2bf85482aa9652553c82dd6901070fcf155c51e47a2b4246810cc6",
+   "stack_fill_runs": 76
+  },
+  "ram_chip_i2c_writeReg": {
+   "arena_seed_runs": 174,
+   "arena_seed_skipped": 0,
+   "cases": 87,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e4988f3bddb9e744747ce2927a337a5779ee5b87f80364bef53dcd7c2f6fe449",
+   "stack_fill_runs": 174
+  },
+  "ram_disable_wifi_agc": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4fb24f9a5e58a4a64175c74c6379c108d0dad2adb8e3f3786e72e725764ec5d8",
+   "stack_fill_runs": 36
+  },
+  "ram_enable_wifi_agc": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f9149d893ea4af00539d409b75106eaa9eca4af8964ae03b84279bd836b35452",
+   "stack_fill_runs": 32
+  },
+  "ram_fe_i2c_reg_renew": {
+   "arena_seed_runs": 46,
+   "arena_seed_skipped": 0,
+   "cases": 23,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ce7240804684e69ee7f3cd9dbab2b674a31e0a888a754ffba266ffecbcda92c3",
+   "stack_fill_runs": 46
+  },
+  "ram_i2c_master_reset": {
+   "arena_seed_runs": 90,
+   "arena_seed_skipped": 0,
+   "cases": 45,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "e8706dc7c4e3d6d112ad78aa2d703c166df6b52297b8560fe4896d5700e0e49e",
+   "stack_fill_runs": 90
+  },
+  "ram_pbus_force_mode": {
+   "arena_seed_runs": 116,
+   "arena_seed_skipped": 0,
+   "cases": 58,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "737fdec8e4824f0aedf25d9648e69b10e6faf5202e165b75d9f35c1a0572fa7a",
+   "stack_fill_runs": 116
+  },
+  "ram_phy_close_rf": {
+   "arena_seed_runs": 96,
+   "arena_seed_skipped": 0,
+   "cases": 48,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "19e595c9ab55c81f06bca7d7434d1b6155435c88d08b757bcad89cbd6f219a4e",
+   "stack_fill_runs": 96
+  },
+  "ram_phy_dis_hw_set_freq": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "09289e8c71033965064bd0adb49b1464646d72096e37d5463f0f5be3a032bc27",
+   "stack_fill_runs": 36
+  },
+  "ram_phy_en_hw_set_freq": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "35b5ef5c3a407172199e6db6f9d7721b9cc5ee14031bec0a45515068e237609a",
+   "stack_fill_runs": 24
+  },
+  "ram_pll_vol_cal": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1b47a08fb2ebee8a973288925067c39326f1a2d316e1cde9a8fd765e1413a2b0",
+   "stack_fill_runs": 4
+  },
+  "ram_read_sar2_code": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1859ab8ae6d6625911db2c38a4d267696d5be7c9587842339c307d5411e80891",
+   "stack_fill_runs": 34
+  },
+  "ram_set_noise_floor": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "477fd96b85f37143ab2a2d21e1ba26370e51f2efc68cab746ea2f1ecf07c5926",
+   "stack_fill_runs": 24
+  },
+  "ram_set_pbus_reg": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "922a8bcf148f6648d7d36809d3640f25d5c458d520089715c4f4dadf2111085d",
+   "stack_fill_runs": 34
+  },
+  "ram_tester_bt_cali": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2a6c1b770c21bedaff3d61d412d319bb0ddd95e87f773571d93f6c2547e0fc30",
+   "stack_fill_runs": 44
+  },
+  "ram_tester_wifi_cali": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "985f182c82529e3fedefe0fb46adb3a652b49ce6a21e284389045f44e600cb27",
+   "stack_fill_runs": 36
+  },
+  "ram_tsens_code_read": {
+   "arena_seed_runs": 26,
+   "arena_seed_skipped": 0,
+   "cases": 13,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "6c516080a14aea81812c3a456f6584fc4baebff60a7389655a167398ba31aee1",
+   "stack_fill_runs": 26
+  },
+  "ram_tsens_temp_read": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "81090b891dd5ce128a201a636c44d6c280235c96f6108b4bbcc086728a140af9",
+   "stack_fill_runs": 32
+  },
+  "ram_wifi_track_tx_power": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "cb800cd608a7775fe4280eef54bd57f430682e3101e99ed40dc3e2edfbb9fe6d",
+   "stack_fill_runs": 48
+  },
+  "ram_wifi_tx_dig_gain_reg": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3f61ddbd75047a766578a9bd4957bf20a2049d6fe702b6d0e753ba3d364a0b5c",
+   "stack_fill_runs": 42
+  },
+  "ram_write_pll_cap": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "82cd205a587f4fb104628e22b8331b3141fd2dcfe41ee03e6820bfb677983848",
+   "stack_fill_runs": 44
+  },
+  "read_hw_noisefloor": {
+   "arena_seed_runs": 24,
+   "arena_seed_skipped": 0,
+   "cases": 12,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1a803791436c0876eb15e95fbafda31f5e23a0404adb29d6594929126f837b47",
+   "stack_fill_runs": 24
+  },
+  "read_pll_cap": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9e30e5f211df20b823d4821aa2027aff704305a2ce28984fbf75221b3e100093",
+   "stack_fill_runs": 36
+  },
+  "restart_cal": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "70345d6a7810c2e30e7404733bfb30e17e61f259b84dc57343f6ddbebedaeb0e",
+   "stack_fill_runs": 52
+  },
+  "rf_cal_data_backup": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ef1929388dae84bf4c91bb603afa476bcc9ed1623f9d09bbf3028e9dcb92cd5f",
+   "stack_fill_runs": 38
+  },
+  "rf_cal_data_recovery": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "986755661df083877a18f90a8311cec6ccd307094cbe6a5663ba5ae40fbecc19",
+   "stack_fill_runs": 40
+  },
+  "rfcal_rxiq": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "16cb8070b3cc7e86ac45796cec5bd0d6fc87070c4f86bca4807edede5936a1d2",
+   "stack_fill_runs": 52
+  },
+  "rfpll_set_freq": {
+   "arena_seed_runs": 94,
+   "arena_seed_skipped": 0,
+   "cases": 47,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5c30d1cb4bbc7970fcfa8b6fc433a4239d9c220355a5af844a800248109dea33",
+   "stack_fill_runs": 94
+  },
+  "rfrx_sat_rst": {
+   "arena_seed_runs": 78,
+   "arena_seed_skipped": 0,
+   "cases": 39,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1d8f4e8f92f9989d423ab3548a8fe25d9cdbe1b3bc4a497a65bbd16fc103a5fb",
+   "stack_fill_runs": 78
+  },
+  "rom_agc_reg_init": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0d142c182de2e34cb9e9925c7ce9b548cf00ebd048948067596562688cdc5a97",
+   "stack_fill_runs": 48
+  },
+  "rom_bt_filter_reg": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b5a7e2f099be8736262cccc842cc087c708541dac48c4fa319c9e3e88076057b",
+   "stack_fill_runs": 34
+  },
+  "rom_bt_tx_dig_gain": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "067835198e8f91458f24a3902716a748489aba56c1d155d5d0e5fb6c785156b0",
+   "stack_fill_runs": 34
+  },
+  "rom_i2c_sar2_init_code": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "110b5c11fdab7651cd2521b90b24393f050a207e125fc2e390e52bc0c4e69ff7",
+   "stack_fill_runs": 40
+  },
+  "rom_index_to_txbbgain": {
+   "arena_seed_runs": 134,
+   "arena_seed_skipped": 0,
+   "cases": 67,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f92d83aca10bcc67b34bbbdbf99a58f4cc30caf7a6b7d596963d58d940780bce",
+   "stack_fill_runs": 134
+  },
+  "rom_open_i2c_xpd": {
+   "arena_seed_runs": 34,
+   "arena_seed_skipped": 0,
+   "cases": 17,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "29f139ee7faa7172c8b45beb01b884d3aae0bf9a465f3492beeefa4870d6a254",
+   "stack_fill_runs": 34
+  },
+  "rom_phy_ant_init": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a062bb7f09e8733a1bdf54d4f96b6c07d31335eda8005a4710c5a2b45680e372",
+   "stack_fill_runs": 32
+  },
+  "rom_phy_bbpll_cal": {
+   "arena_seed_runs": 82,
+   "arena_seed_skipped": 0,
+   "cases": 41,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "b5ee5e6b97985131d74438b9b34fe06d68c48ffced65eaaf24699555658f441a",
+   "stack_fill_runs": 82
+  },
+  "rom_phy_dig_reg_backup": {
+   "arena_seed_runs": 76,
+   "arena_seed_skipped": 0,
+   "cases": 38,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c011e871c5b2e24428852f2b0d2fdf8b852989f6a83d687eda8604975d717c80",
+   "stack_fill_runs": 76
+  },
+  "rom_phy_xpd_rf": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "bce8ae7b958df2248ebf07f53e293fb705da1756f0db066f90c5b83b808cf3e1",
+   "stack_fill_runs": 36
+  },
+  "rom_phy_xpd_tsens": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5596b3a0ef88bae595120fbad4d6c8fe86e27cf7500396c8e01b89db6e7c2474",
+   "stack_fill_runs": 4
+  },
+  "rom_set_chan_reg": {
+   "arena_seed_runs": 152,
+   "arena_seed_skipped": 0,
+   "cases": 76,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0157bbfd6db5e9dce19bee21864a223b9c45f92efc2f88358360d17221a450b3",
+   "stack_fill_runs": 152
+  },
+  "rom_set_tx_dig_gain": {
+   "arena_seed_runs": 102,
+   "arena_seed_skipped": 0,
+   "cases": 51,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "338fe889b343cd2666cd8cb0c0518651eb75e967f048d37c6a7c5d0ec2862d8e",
+   "stack_fill_runs": 102
+  },
+  "rom_wifi_agc_sat_gain": {
+   "arena_seed_runs": 38,
+   "arena_seed_skipped": 0,
+   "cases": 19,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "4e8cb30015e3cf6dc226c0971ed30e26846bc88f748bd11c2afff320ee0ae97a",
+   "stack_fill_runs": 38
+  },
+  "rom_wifi_track_pll_cap": {
+   "arena_seed_runs": 4,
+   "arena_seed_skipped": 0,
+   "cases": 2,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "8ee469303ca5c0718ffe94de04c1010ea418c455fe8112636697b308c24bf081",
+   "stack_fill_runs": 4
+  },
+  "rom_write_txrate_power_offset": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3e62968ca921a58dcff88f5f8b92afc56ec981d81df197243751a751b79e3a39",
+   "stack_fill_runs": 36
+  },
+  "rx_11b_opt": {
+   "arena_seed_runs": 76,
+   "arena_seed_skipped": 0,
+   "cases": 38,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a83f3c3e28a65ad2668e9df1ea01a46df380febfd3b4c8ae4d5bb3b815797c0c",
+   "stack_fill_runs": 76
+  },
+  "rx_agc_reg_opt": {
+   "arena_seed_runs": 32,
+   "arena_seed_skipped": 0,
+   "cases": 16,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "bcccdead0a8e51fc96c5d1324d30f57c0cece396355f7c63f58db5be4a959210",
+   "stack_fill_runs": 32
+  },
+  "rx_blocking_set": {
+   "arena_seed_runs": 42,
+   "arena_seed_skipped": 0,
+   "cases": 21,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "995c4f76581ed5235c7217cb4a5543fe805e34da3408e5bbd90cb08db329e0af",
+   "stack_fill_runs": 42
+  },
+  "save_pbus_reg": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "561f4a3e451479cf46588e701c23c89275cc170f126c30a39f826e6b78bd9439",
+   "stack_fill_runs": 36
+  },
+  "set_chan_freq_hw_init": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2a432d49f63116c0f57fd6ce32d2f5a5def86181cdeef2e42a9c413a17f866eb",
+   "stack_fill_runs": 52
+  },
+  "set_chan_freq_sw_start": {
+   "arena_seed_runs": 200,
+   "arena_seed_skipped": 0,
+   "cases": 100,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "28fa45aabcee0b64fbaedce75670fc3dafff3f9c235e47d2b419a025a1b4b31a",
+   "stack_fill_runs": 200
+  },
+  "set_chanfreq": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "1b414841daa385793a3d68ac7a61a16ea90a7d67deded20b572e1d9c013f7728",
+   "stack_fill_runs": 44
+  },
+  "set_channel_rfpll_freq": {
+   "arena_seed_runs": 112,
+   "arena_seed_skipped": 0,
+   "cases": 56,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3ab01517fb06438e29fc63186c0860c426fd98afae9f9f4369b3dc194dd68138",
+   "stack_fill_runs": 112
+  },
+  "set_rf_freq_offset": {
+   "arena_seed_runs": 48,
+   "arena_seed_skipped": 0,
+   "cases": 24,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "733ba30f72ca808ea3d486f751bfdfc5f4cb9315dfa9d45bf87c3a2e645f168b",
+   "stack_fill_runs": 48
+  },
+  "set_rfpll_freq": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a89458f0d9b087e3f758abb6e8d15be6f1fb7053476bd3f0a905eea9533c9732",
+   "stack_fill_runs": 52
+  },
+  "start_tx_tone": {
+   "arena_seed_runs": 146,
+   "arena_seed_skipped": 0,
+   "cases": 73,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "16ec2a35dc2c2d9d793afc20bdd089d941e20bf595880bfdb0a9ca87823218a8",
+   "stack_fill_runs": 146
+  },
+  "start_tx_tone_step": {
+   "arena_seed_runs": 276,
+   "arena_seed_skipped": 0,
+   "cases": 138,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "c85eba1182129e4f01d14a247c39c35af3404ac10e1ef09deab35ed85d8ee0a1",
+   "stack_fill_runs": 276
+  },
+  "stop_tx_tone": {
+   "arena_seed_runs": 172,
+   "arena_seed_skipped": 0,
+   "cases": 86,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "3d10292153271f6d9479e2e64a2cf9012995a6bf78bda58e04466088e46fd5e3",
+   "stack_fill_runs": 172
+  },
+  "target_power_backoff": {
+   "arena_seed_runs": 52,
+   "arena_seed_skipped": 0,
+   "cases": 26,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "add7deb27d76f124837cb8520e9942e08d30f04e71ef36bece3a11ffc5515579",
+   "stack_fill_runs": 52
+  },
+  "tsens_read_init_new": {
+   "arena_seed_runs": 46,
+   "arena_seed_skipped": 0,
+   "cases": 23,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "f51501b80808b4196c4e9d4c11ebc66885e6f56a0148405b7daf330cbdc649a0",
+   "stack_fill_runs": 46
+  },
+  "tx_pwctrl_background": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "7442b645507726962be8d23260c8e73a689b944392f54d8adf171bbd02ca2a37",
+   "stack_fill_runs": 28
+  },
+  "tx_pwctrl_init": {
+   "arena_seed_runs": 131,
+   "arena_seed_skipped": 9,
+   "cases": 70,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "2bcfa121d2391ea81d03c66d1484591799c4a828bc723b038bde4fc277926270",
+   "stack_fill_runs": 140
+  },
+  "tx_state_set": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "85d09ea47b5ac9cf504d65779ca16c2c3d3916c555dbc874ade23678a6ba9e41",
+   "stack_fill_runs": 44
+  },
+  "txcal_debuge_mode": {
+   "arena_seed_runs": 84,
+   "arena_seed_skipped": 0,
+   "cases": 42,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d37bb800546e1b6ba4a7467b58f226a24d75676b1efd90220f53402b7ce1782b",
+   "stack_fill_runs": 84
+  },
+  "txcal_work_mode": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "58e90386ef187bb8752a3abfaea68b91061ac8de7fba4afca7ef66253259dca9",
+   "stack_fill_runs": 36
+  },
+  "txdc_cal_init": {
+   "arena_seed_runs": 162,
+   "arena_seed_skipped": 0,
+   "cases": 81,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "26ea9a2f245bf4ef9819871bc5a6540a3890a70f613f0aca58047536b35f30df",
+   "stack_fill_runs": 162
+  },
+  "txiq_get_mis_pwr": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 0,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "228cff0531d58810c9813e69e9c52894644b3068eb93217bcee91a18d79a7ef7",
+   "stack_fill_runs": 60
+  },
+  "txiq_set_reg": {
+   "arena_seed_runs": 254,
+   "arena_seed_skipped": 0,
+   "cases": 127,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d1c42584de46c0eca542d97d8d64b5a237e2274b30b7c04a7d0ddc2c42de7adf",
+   "stack_fill_runs": 254
+  },
+  "ulp_ext_code_set": {
+   "arena_seed_runs": 80,
+   "arena_seed_skipped": 0,
+   "cases": 40,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a8ed08ae686150a957bbb7a6d6bcc014e756793c764a80ac5b8b994741f66749",
+   "stack_fill_runs": 80
+  },
+  "wait_freq_set_busy": {
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0,
+   "cases": 14,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "88afc478973ae1fe9754513bafebf732660623bc46b1246b6e6c00ae19e3e477",
+   "stack_fill_runs": 28
+  },
+  "wait_hw_freq_busy": {
+   "arena_seed_runs": 44,
+   "arena_seed_skipped": 0,
+   "cases": 22,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "ee826007cfdbcf7f161ff63c149a8aa1ea0fea6b8a4511d2eed4a1ce7cbdec29",
+   "stack_fill_runs": 44
+  },
+  "wait_rfpll_cal_end": {
+   "arena_seed_runs": 152,
+   "arena_seed_skipped": 0,
+   "cases": 76,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "693bd1d8fa75bd3a29960f66d67d2663f59a7bb6b66c7a27c7ecd8daeab84ea0",
+   "stack_fill_runs": 152
+  },
+  "wifi_rifs_mode_en": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "0bfc4a3da74e8a1d850c46c90523fd0d4a968862087cba48472a1f2b3feef13e",
+   "stack_fill_runs": 36
+  },
+  "wr_rf_freq_mem": {
+   "arena_seed_runs": 40,
+   "arena_seed_skipped": 0,
+   "cases": 20,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "af2c9a67c70c72b4980358d68e8744591fdbe24d173cf3a59fd3a208f5d459cb",
+   "stack_fill_runs": 40
+  },
+  "write_freq_mem_all": {
+   "arena_seed_runs": 114,
+   "arena_seed_skipped": 0,
+   "cases": 57,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "9425ae82c9e8d09b351aaef7b2d742444df65f806e33d215c604ade8be7da493",
+   "stack_fill_runs": 114
+  },
+  "write_rfpll_sdm": {
+   "arena_seed_runs": 60,
+   "arena_seed_skipped": 0,
+   "cases": 30,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "389fdaf28fda63d00d9eb1084d7ba4e03765e93609b0e9ce8ee8e02b3fef74dc",
+   "stack_fill_runs": 60
+  }
+ }
+}

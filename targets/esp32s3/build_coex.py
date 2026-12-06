@@ -6,8 +6,9 @@
 Every libcoexist.a body is compiled exactly as the S3 oracle graded it (oracle/layout.CFLAGS,
 the same source text and #define renames, the source directory's header folders beside it), so the
 linked code is the verified code:
-  - c3-source-trial.json rows with outcome "accepted": the C3 source, unchanged except its renames;
-  - every other row: the S3 source of the body's strong ledger entry (oracle/s3-replacements.json).
+  - by default, the source of each body's strong ledger entry (ledger/esp32s3.json; all 97 have one);
+  - with --trial: c3-source-trial.json rows with outcome "accepted" use the C3 source, unchanged except its
+    renames, and every other row the source of the body's strong ledger entry.
 
 The retail archive is kept for its data: every function symbol our objects define is weakened in
 it, our objects go on the link line ahead of the archives, and --gc-sections drops the retail
@@ -15,7 +16,7 @@ bodies nothing references.  The audit then fails on any retail libcoexist code i
 our functions that the S3 ROM linker script still binds to ROM (as retail does).
 
 Usage:
-  build_coex.py --trial EVIDENCE/c3-source-trial.json --out DIR
+  build_coex.py [--trial EVIDENCE/c3-source-trial.json] --out DIR
   build_coex.py ... --relink BUILD_DIR --target coex_station [--mac-libs DIR]   # also relink and audit
 """
 import argparse
@@ -30,16 +31,21 @@ from pathlib import Path
 PORT = Path(__file__).resolve().parent
 REPO = PORT.parent.parent
 sys.path.insert(0, str(PORT))
+sys.path.insert(0, str(PORT.parent.parent / "oracle" / "xtensa"))      # the oracle package (oracle/xtensa/oracle)
 from oracle import layout  # noqa: E402
 import linkcmd  # noqa: E402
 
 GCC, OBJCOPY, NM, AR = "xtensa-esp32s3-elf-gcc", "xtensa-esp32s3-elf-objcopy", "xtensa-esp32s3-elf-nm", "xtensa-esp32s3-elf-ar"
+# build_radio.py --coverage sets ["-finstrument-functions"]: a coverage image, never a replacement image
+EXTRA_CFLAGS = []
 # Retail statics (stripped names) that the verified sources reference: member -> (symbol, section, kind).
 # The sections are the ones the oracle binds the same names to (families/coexist*.py).
 STATICS = {
-    "coexist_core.o": [("coex_enabled_ref", ".bss.coex_enabled_ref", "object")],
+    "coexist_core.o": [("coex_enabled_ref", ".bss.coex_enabled_ref", "object"),
+                       ("rodata_CSWTCH_26", ".rodata.CSWTCH$26", "object")],          # coex_core_timer_idx_get's table
     "coexist_param.o": [("bss_s_coex_rom_data_init", ".bss.s_coex_rom_data_init", "object")],
-    "coexist_api.o": [("s_set_lpclk_source_cb", ".bss.s_set_lpclk_source_cb", "object")],
+    "coexist_api.o": [("s_set_lpclk_source_cb", ".bss.s_set_lpclk_source_cb", "object"),       # the C3 sources' name
+                      ("bss_s_set_lpclk_source_cb", ".bss.s_set_lpclk_source_cb", "object")],  # the S3 sources' name
     "coexist_dbg.o": [("dram1_2", ".dram1.2", "object")],          # s_coex_gpio_debug_cb (4 bytes)
 }
 RETAIL = Path(os.environ.get("IDF_PATH", Path.home() / "esp/esp-idf")) / "components/esp_coex/lib/esp32s3/libcoexist.a"
@@ -48,8 +54,27 @@ DEFSYMS = {"coex_core_unlock.isra.0": "coex_core_unlock_isra_0"}
 EXEC = re.compile(r"^\s*(\.text|\.literal|\.iram1|\.iram|\.wifi0iram|\.wifirxiram|\.wifislpiram)")
 
 
-def sources(trial):
-    ledger = json.loads((PORT / "oracle/s3-replacements.json").read_text())["entries"]
+
+def c3_path(source):
+    """A c3trial row names the C3 source as the development tree did (baseline/...); here it is targets/esp32c3/baseline/."""
+    return "targets/esp32c3/" + source if source.startswith("baseline/") else source
+
+
+def sources(trial=None):
+    """(name, source, renames, origin) for every libcoexist.a body.  Without a trial: the source of each body's strong
+    ledger entry (all 97 bodies have one since 2026-12-06), refused if any body has none."""
+    ledger = json.loads((PORT.parent.parent / "ledger/esp32s3.json").read_text())["entries"]
+    if trial is None:
+        from oracle import catalog
+        bodies = [body for body in json.loads(catalog.CATALOG.read_text())["bodies"] if body["archive"] == "libcoexist.a"]
+        out = []
+        for body in bodies:
+            name = next((n for n in body["names"] if n in ledger), None)
+            entry = ledger.get(name)
+            if not entry or entry["evidence_strength"] != "strong":
+                sys.exit(f"libcoexist body {body['names'] or body['section']}: no strong ledger entry")
+            out.append((name, REPO / entry["source"].split(":", 1)[-1], {}, "s3"))
+        return out
     out = []
     for row in json.loads(Path(trial).read_text()):
         name = row["function"]
@@ -58,7 +83,7 @@ def sources(trial):
             for item in row.get("substitutions") or []:
                 old, rest = item.split(" -> ", 1)
                 renames[old] = rest.split(" (", 1)[0]
-            out.append((name, REPO / row["c3_source"], renames, "c3"))
+            out.append((name, REPO / c3_path(row["c3_source"]), renames, "c3"))
             continue
         entry = ledger.get(name)
         if not entry or entry.get("evidence_strength") != "strong" or "libcoexist" not in entry["archive"]:
@@ -73,7 +98,7 @@ def compile_all(rows, out):
         obj = out / "objs" / (name.replace("$", "_") + ".o")
         obj.parent.mkdir(exist_ok=True)
         if origin == "s3":              # graded in place (its includes are relative to the repo)
-            subprocess.run([GCC, *layout.CFLAGS, "-c", str(path), "-o", str(obj)], check=True)
+            subprocess.run([GCC, *layout.CFLAGS, *EXTRA_CFLAGS, "-c", str(path), "-o", str(obj)], check=True)
             objs.append(obj)
             continue
         work = out / "src" / name.replace("$", "_")
@@ -84,7 +109,7 @@ def compile_all(rows, out):
         for item in path.parent.iterdir():
             if item.is_dir():
                 shutil.copytree(item, work / item.name)
-        subprocess.run([GCC, *layout.CFLAGS, "-c", str(work / "candidate.c"), "-o", str(obj)], check=True)
+        subprocess.run([GCC, *layout.CFLAGS, *EXTRA_CFLAGS, "-c", str(work / "candidate.c"), "-o", str(obj)], check=True)
         objs.append(obj)
     return objs
 
@@ -213,6 +238,7 @@ def audit(elf, mapfile, names, objs, iram):
     in_iram = lambda a: 0x40370000 <= a < 0x403E0000
     misplaced = sorted(n for n in linked if in_iram(symbols[n]) != (n in iram))
     return dict(retail_code_sections=retail_code, ours_defined=len(names), ours_linked_from_c=len(linked),
+                ours_linked_from_c_names=sorted(linked),
                 ours_bound_to_rom=rom, objects_referenced_in_map=ours_in_map,
                 linked_in_iram=sorted(n for n in linked if in_iram(symbols[n])), misplaced=misplaced,
                 retail_mac_archives_in_map=retail_mac)
@@ -230,7 +256,7 @@ def prepare(rows, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--trial", required=True)
+    ap.add_argument("--trial", help="a c3-source-trial.json (default: the strong ledger entries of every body)")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--relink")
     ap.add_argument("--target", type=linkcmd.arg_type(linkcmd.stem))
