@@ -13,7 +13,106 @@ use core::ptr;
 
 unsafe extern "C" {
     static ccmp: u8;
+    static wpa_crypto_funcs: u8;
+    static mut g_osi_funcs_p: *mut u8;
     fn ieee80211_gettid(frame: *const u8) -> u8;
+    fn get_iav_key(address: *const u8) -> *mut u8;
+    fn wifi_log(level0: u32, module: u32, level: u32, format: *const u8, ...);
+}
+
+#[cfg(port_name = "ieee80211_decrypt_espnow_pkt")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_decrypt_espnow_pkt(packet: *mut u8) -> i32 {
+    trace_entry!(ieee80211_decrypt_espnow_pkt);
+    // SAFETY: packet, descriptor, frame, key and cipher use pinned retail layouts.
+    unsafe {
+        let descriptor = load32(packet, 4) as *mut u8;
+        let frame_address = load32(descriptor, 4);
+        let key = get_iav_key(frame_address.wrapping_add(10) as *const u8);
+        if key.is_null() {
+            return -1;
+        }
+        let cipher = load32(key, 160) as *const u8;
+        let prefix = load32(cipher, 4);
+        let suffix = load32(cipher, 8);
+        store32(
+            descriptor,
+            4,
+            frame_address.wrapping_add(prefix).wrapping_add(24),
+        );
+        store16(
+            packet,
+            22,
+            load16(packet, 22).wrapping_sub(prefix.wrapping_add(suffix) as u16),
+        );
+        0
+    }
+}
+
+#[cfg(port_name = "ieee80211_ccmp_encrypt")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_ccmp_encrypt(packet: *mut u8, key: *mut u8) -> i32 {
+    trace_entry!(ieee80211_ccmp_encrypt);
+    // SAFETY: packet, key, callbacks, and descriptors use pinned retail layouts.
+    unsafe {
+        let old_low = load32(key, 0x98);
+        let low = old_low.wrapping_add(1);
+        let high = load32(key, 0x9c).wrapping_add(u32::from(low < old_low));
+        store32(key, 0x98, low);
+        store32(key, 0x9c, high);
+        let mut pn = [
+            (high >> 8) as u8,
+            high as u8,
+            (low >> 24) as u8,
+            (low >> 16) as u8,
+            (low >> 8) as u8,
+            low as u8,
+        ];
+        if low | high == 0 {
+            pn[5] = 1;
+        }
+        let descriptor = load32(packet, 4) as *mut u8;
+        let frame = load32(descriptor, 4) as *mut u8;
+        let length = usize::from(load16(packet, 22)).wrapping_add(usize::from(load16(packet, 20)));
+        let mut output_length = 0usize;
+        let callback_word = load32(&raw const wpa_crypto_funcs, 32);
+        let encrypt: unsafe extern "C" fn(
+            *const u8,
+            *mut u8,
+            usize,
+            usize,
+            *mut u8,
+            i32,
+            *mut usize,
+        ) -> *mut u8 = core::mem::transmute(callback_word);
+        let output = encrypt(
+            key.add(0xa8),
+            frame,
+            length,
+            24,
+            pn.as_mut_ptr(),
+            0,
+            &raw mut output_length,
+        );
+        if output.is_null() {
+            wifi_log(1, 64, 1, c"Failed to encrypt CCMP frame".as_ptr().cast());
+            return 0;
+        }
+        ptr::copy_nonoverlapping(output, frame, output_length);
+        let osi = ptr::read(&raw const g_osi_funcs_p);
+        let free_word = load32(osi, 0xb0);
+        let free: unsafe extern "C" fn(*mut u8) = core::mem::transmute(free_word);
+        free(output);
+        store16(packet, 22, load16(packet, 22).wrapping_add(16));
+        let tx_descriptor = load32(packet, 0x2c) as *mut u8;
+        store32(tx_descriptor, 0, load32(tx_descriptor, 0) & !1);
+        store16(
+            tx_descriptor,
+            0x10,
+            (load16(tx_descriptor, 0x10) & 0xf000) | 0x00c0,
+        );
+        0
+    }
 }
 
 #[inline(always)]
