@@ -43,7 +43,11 @@ def run(args, result):
     import serial  # the rig's ESP-IDF Python has pyserial
     with serial.Serial(str(args.port), 115200, timeout=0.5) as port:
         port.reset_input_buffer()
-        port.write(f"CHECK {args.addr.lower()} {args.addr_type} {args.token}\n".encode())
+        if args.rich:
+            command = f"RICH {args.addr.lower()} {args.addr_type} {args.token} {args.rich} {int(args.smp)}"
+        else:
+            command = f"CHECK {args.addr.lower()} {args.addr_type} {args.token}"
+        port.write((command + "\n").encode())
         port.flush()
         lines, deadline = [], time.monotonic() + args.timeout
         buffer = b""
@@ -54,6 +58,8 @@ def run(args, result):
                 line = raw.decode(errors="replace").strip()
                 if line.startswith("PEER "):
                     lines.append(line)
+                    if line.startswith("PEER RICH "):
+                        result.setdefault("rich", []).append(line[len("PEER RICH "):])
             if any(RESULT.match(line) for line in lines):
                 break
     passed, steps, fields = parse_result(lines)
@@ -73,12 +79,17 @@ def main(argv=None):
     parser.add_argument("--addr-type", type=int, choices=(0, 1), default=0)
     parser.add_argument("--token", required=True, help="token the board printed for this boot")
     parser.add_argument("--timeout", type=float, default=60.0)
+    parser.add_argument("--rich", type=int, default=0,
+                        help="RICH check: MTU, DLE, PHY, interval updates and this many 64-byte echo rounds")
+    parser.add_argument("--smp", action="store_true", help="with --rich: pair and encrypt (board built with C3_BLE_SMP=ON)")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args(argv)
     if not ADDR.match(args.addr):
         parser.error("--addr must be aa:bb:cc:dd:ee:ff")
     if not TOKEN.match(args.token):
         parser.error("--token must be c3p: and 8 hex digits")
+    if not 0 <= args.rich <= 500 or (args.smp and not args.rich):
+        parser.error("--rich must be 0..500, and --smp needs --rich")
     result = {"name": args.name, "adapter": "c3-peer", "steps": [], "passed": False}
     started = time.monotonic()
     try:
