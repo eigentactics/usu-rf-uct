@@ -78,10 +78,10 @@ def main():
     pa.add_argument("output", type=Path)
     channel = subparsers.add_parser("stage-channel", help="replace the channel accessor in a private archive copy")
     channel.add_argument("output", type=Path)
-    descriptor = subparsers.add_parser("stage-channel-config", help="replace the coherent descriptor in a private archive copy")
+    descriptor = subparsers.add_parser("stage-channel-config", help="replace the coherent channel config in a private archive copy")
     descriptor.add_argument("output", type=Path)
     for command, component in (("relink-pa", "PA"), ("relink-channel", "channel accessor"),
-                               ("relink-channel-config", "coherent descriptor")):
+                               ("relink-channel-config", "coherent channel config")):
         relink = subparsers.add_parser(command, help=f"audit the {component} in a private cat-server relink")
         relink.add_argument("output", type=Path)
         relink.add_argument("--firmware-dir", type=Path, required=True)

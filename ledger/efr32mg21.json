@@ -105,6 +105,19 @@
       "size": 24,
       "coverage": "pending",
       "evidence": "Compiled SDK descriptor owns the original section in the partial link. Both pointer relocations and the full member allocation, ABI exports and section order match. The example firmware relink is byte-identical."
+    },
+    "ieee802154_2p4_coherent_channels": {
+      "archive": "librail_config_mgm210l022jnf_gcc.a",
+      "archive_sha256": "9ea3cbaf47bb8a7e39c0ab3c7857d65c6c732c905e224841f12fed0cbe4ece7a",
+      "member": "rail_config.o",
+      "section": ".rodata.ieee802154_2p4_coherent_channels",
+      "offset": 0,
+      "source": "targets/efr32mg21/src/mgm210l-coherent-channel-entries.c",
+      "source_sha256": "55d0143e932a029c5d60f3fdc8a4a19ebc218d8f276d97f026947e4d17d009f3",
+      "source_closure_sha256": "c89b3b36e41e7064f9489da70099ebaf2fbd406b4076563f0694334e2455373b",
+      "size": 72,
+      "coverage": "pending",
+      "evidence": "Compiled typed entry array owns the original section in the partial link. All six relocations and their local and global bindings match. The relink with the descriptor is byte-identical."
     }
   }
 }

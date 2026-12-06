@@ -124,18 +124,24 @@ class SimplicityParity(unittest.TestCase):
             for edge in node["relocations"]:
                 self.assertIn(edge["target"], nodes)
 
-    def test_staged_coherent_descriptor_matches_member(self):
-        from oracle.armv8m.coherent_descriptor import MEMBER
+    def test_staged_coherent_channel_config_matches_member(self):
+        from oracle.armv8m.coherent_descriptor import LOCAL_DEPENDENCIES, MEMBER
         from oracle.armv8m.objects import CONFIG, archives, data_signature, read_member
 
         retail = archives(os.environ["SIMPLICITY_SDK_PATH"])[CONFIG]
         with tempfile.TemporaryDirectory() as temp:
-            self.assertIn("24 matching descriptor bytes, 2 matching relocations",
-                          self.command("stage-channel-config", temp))
+            report = self.command("stage-channel-config", temp)
+            self.assertIn("24 matching descriptor bytes, 2 matching relocations", report)
+            self.assertIn("72 matching entry bytes, 6 matching relocations", report)
             expected = data_signature(read_member(retail, MEMBER))
-            actual = data_signature(read_member(Path(temp) / CONFIG, MEMBER))
+            staged = read_member(Path(temp) / CONFIG, MEMBER)
+            actual = data_signature(staged)
             self.assertEqual(list(actual[0]), list(expected[0]))
             self.assertEqual(actual, expected)
+            table = staged.get_section_by_name(".symtab")
+            for name in LOCAL_DEPENDENCIES:
+                symbol, = table.get_symbol_by_name(name)
+                self.assertEqual(symbol["st_info"]["bind"], "STB_LOCAL", name)
 
     def test_coherent_descriptor_rejects_wrong_pointer_target(self):
         from oracle.armv8m.coherent_descriptor import SOURCE, stage
@@ -150,6 +156,21 @@ class SimplicityParity(unittest.TestCase):
                                                          "ieee802154_2p4_antdiv_channels"))
             with self.assertRaisesRegex(ValueError, "relocations"):
                 stage(pinned, sdk, output, source=source)
+            self.assertFalse((output / CONFIG).exists())
+
+    def test_coherent_entries_reject_wrong_modem_delta(self):
+        from oracle.armv8m.coherent_descriptor import ENTRIES_SOURCE, stage
+        from oracle.armv8m.objects import CONFIG, archives
+
+        sdk = os.environ["SIMPLICITY_SDK_PATH"]
+        pinned = archives(sdk)
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            source = output / ENTRIES_SOURCE.name
+            source.write_text(ENTRIES_SOURCE.read_text().replace("ieee802154_2p4_coherent_11_25_modemConfig",
+                                                                 "ieee802154_2p4_antdiv_11_25_modemConfig"))
+            with self.assertRaisesRegex(ValueError, "relocations"):
+                stage(pinned, sdk, output, entries_source=source)
             self.assertFalse((output / CONFIG).exists())
 
 
