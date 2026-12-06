@@ -149,7 +149,7 @@ def public_address(stem, callee, alias):
 def apply_address(stem, symbol, stack):
     return Accessor(symbol, HAL, f"ieee802154-apply-{stem}.c", ("handle", "address", "index"), (),
                     partial(sweep, split_address_case, (SET_ADDRESS,), (0, 0x8aa1, 0xffff) if stack else (RAM + 0x710,),
-                            (0, 1, 2, 255), (0, 2, 33)),
+                            (0, 1, 2, 126, 127, 128, 255), (0, 2, 33)),
                     calls=(Call(SET_ADDRESS, ("handle", "field", "long", "index", "offset", "filter_offset", "packet"),
                                 stack_input=(6, 2) if stack else None),))
 
