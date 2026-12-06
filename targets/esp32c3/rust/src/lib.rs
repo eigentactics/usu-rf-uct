@@ -795,6 +795,43 @@ macro_rules! trace_entry {
     };
 }
 
+#[cfg(any(
+    port_name = "ieee80211_add_ie_vendor_esp_head",
+    port_name = "ieee80211_add_ie_vendor_esp_now_head",
+    port_name = "ieee80211_add_ie_vendor_esp_mesh_group",
+    port_name = "ieee80211_add_ie_vendor_esp_simple_pair",
+    port_name = "ieee80211_add_ie_vendor_esp_freq_annon",
+    port_name = "ieee80211_add_ie_vendor_esp_now",
+    port_name = "ieee80211_add_ie_vendor_esp_ssid",
+    port_name = "ieee80211_add_ie_vendor_esp_manufacturer",
+))]
+mod ieee80211_ie_vendor;
+
+#[cfg(any(
+    port_name = "send_inval",
+    port_name = "recv_inval",
+    port_name = "ieee80211_send_action_unregister",
+    port_name = "ieee80211_recv_action_unregister",
+))]
+mod ieee80211_action;
+
+#[cfg(any(port_name = "ieee80211_gettid", port_name = "ieee80211_wme_initparams"))]
+mod ieee80211_proto;
+
+#[cfg(any(
+    port_name = "dbg_hmac_statis_dump",
+    port_name = "dbg_hmac_rxtx_statis_dump"
+))]
+mod ieee80211_debug;
+
+#[cfg(any(
+    port_name = "wep_encap",
+    port_name = "wep_decap",
+    port_name = "tkip_encap",
+    port_name = "tkip_decap",
+))]
+mod ieee80211_crypto_legacy;
+
 #[inline(always)]
 #[allow(dead_code)]
 unsafe fn nvs_base() -> *mut u8 {

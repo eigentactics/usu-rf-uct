@@ -3,6 +3,8 @@
 """Stable per-object provenance in the C3 Rust receipt publisher."""
 
 import importlib.util
+import hashlib
+import json
 from pathlib import Path
 import unittest
 
@@ -35,6 +37,19 @@ def receipt(object_hash="a" * 64, source_hash="b" * 64, coverage="candidate"):
 
 
 class StableObjectReceiptTest(unittest.TestCase):
+    def test_source_input_digest_binds_every_rust_module(self):
+        inputs = {
+            "targets/esp32c3/rust/src/lib.rs": "a" * 64,
+            "targets/esp32c3/rust/src/member.rs": "b" * 64,
+            "targets/esp32c3/rust/Cargo.toml": "c" * 64,
+        }
+        expected_inputs = {key: inputs[key] for key in sorted(inputs) if "/src/" in key}
+        expected = hashlib.sha256(
+            json.dumps(expected_inputs, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+
+        self.assertEqual(publish.source_inputs_sha256(inputs), expected)
+
     def test_unchanged_object_retains_grade_provenance(self):
         old = receipt()
         current = receipt(source_hash="e" * 64, coverage="whole")
@@ -62,6 +77,18 @@ class StableObjectReceiptTest(unittest.TestCase):
 
         self.assertIs(kept, current)
         self.assertEqual(row["source_sha256"], "source_sha256-new")
+
+    def test_legacy_receipt_without_source_closure_remains_reusable(self):
+        old = receipt()
+        current = receipt()
+        old_row = {field: field + "-old" for field in publish.GRADE_LEDGER_FIELDS
+                   if field != "source_inputs_sha256"}
+        row = {field: field + "-new" for field in publish.GRADE_LEDGER_FIELDS}
+        row["coverage"] = "candidate"
+
+        publish.retain_grade_provenance(row, old_row, old, current)
+
+        self.assertNotIn("source_inputs_sha256", row)
 
 
 if __name__ == "__main__":

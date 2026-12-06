@@ -12,7 +12,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-INPUTS = (HERE / "src/lib.rs", HERE / "Cargo.toml", HERE / "Cargo.lock",
+INPUTS = (*sorted((HERE / "src").glob("*.rs")), HERE / "Cargo.toml", HERE / "Cargo.lock",
           HERE / "rust-toolchain.toml")
 FUNCTIONS = (
     "ieee80211_setup_ratetable",
@@ -192,6 +192,26 @@ FUNCTIONS = (
     "scan_op_end",
     "scan_set_global_scan_times.constprop.0",
     "scan_parse_owe_opclass_chan.constprop.0.isra.0",
+    "ieee80211_add_ie_vendor_esp_head",
+    "ieee80211_add_ie_vendor_esp_now_head",
+    "ieee80211_add_ie_vendor_esp_mesh_group",
+    "ieee80211_add_ie_vendor_esp_simple_pair",
+    "ieee80211_add_ie_vendor_esp_freq_annon",
+    "ieee80211_add_ie_vendor_esp_now",
+    "ieee80211_add_ie_vendor_esp_ssid",
+    "ieee80211_add_ie_vendor_esp_manufacturer",
+    "send_inval",
+    "recv_inval",
+    "ieee80211_send_action_unregister",
+    "ieee80211_recv_action_unregister",
+    "ieee80211_gettid",
+    "ieee80211_wme_initparams",
+    "dbg_hmac_statis_dump",
+    "dbg_hmac_rxtx_statis_dump",
+    "wep_encap",
+    "wep_decap",
+    "tkip_encap",
+    "tkip_decap",
     "ieee80211_sta_is_connected",
     "wifi_ant_to_ant_type",
     "wifi_init_key",
