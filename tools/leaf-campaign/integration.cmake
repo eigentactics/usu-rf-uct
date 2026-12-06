@@ -22,7 +22,21 @@ set(C3_RUST_FUNCTIONS
     esp_wifi_ap_get_prof_pmk_internal
     esp_wifi_ap_get_sae_ext_config_internal
     esp_wifi_ap_get_transition_disable_internal
+    esp_wifi_ap_set_group_mgmt_cipher_internal
+    esp_wifi_auth_done_internal
+    esp_wifi_get_appie_internal
+    esp_wifi_get_macaddr_internal
+    esp_wifi_get_pmf_config_internal
+    esp_wifi_get_spp_attrubute_internal
     esp_wifi_get_user_init_flag_internal
+    esp_wifi_get_wps_status_internal
+    esp_wifi_get_wps_type_internal
+    esp_wifi_register_eapol_txdonecb_internal
+    esp_wifi_register_wpa2_cb_internal
+    esp_wifi_register_wpa_cb_internal
+    esp_wifi_set_wpa2_ent_state_internal
+    esp_wifi_set_wps_start_flag_internal
+    esp_wifi_sta_get_ap_info_prof_pmk_internal
     esp_wifi_sta_get_config_sae_pk_internal
     esp_wifi_sta_get_group_cipher_internal
     esp_wifi_sta_get_pairwise_cipher_internal
@@ -33,13 +47,24 @@ set(C3_RUST_FUNCTIONS
     esp_wifi_sta_get_sae_identifier_internal
     esp_wifi_sta_is_ap_notify_completed_rsne_internal
     esp_wifi_sta_pmf_enabled
+    esp_wifi_sta_set_reset_nvs_pmk_internal
+    esp_wifi_unregister_wpa2_cb_internal
+    esp_wifi_unregister_wpa_cb_internal
+    esp_wifi_unset_appie_internal
     esp_wifi_use_supp_pmk_cache
     ieee80211_get_cipher_mic_len
+    ieee80211_get_ptk
     ieee80211_espnow_get_init_flag
+    ieee80211_espnow_set_init_flag
+    ieee80211_mt_key_clear_mask
+    ieee80211_mt_key_is_mask
+    ieee80211_mt_key_is_mask_zero
+    ieee80211_mt_key_set_mask
     chm_get_band_from_chan
     ieee80211_sta_is_connected
     wifi_ant_to_ant_type
     wifi_sta_get_prof_password
+    wifi_sta_connect_internal_process
     ftm_burst_dur_to_usec
     ieee80211_parse_action
     rsn_cipher
@@ -279,7 +304,7 @@ if("ieee80211_setup_pmf" IN_LIST C3_RATE_HELPERS)
         "${C3_RATE_SOURCE_DIR}/wifi_destroy_softap.c")
 endif()
 if("wifi_set_rx_policy" IN_LIST C3_RATE_HELPERS)
-    target_sources(${main_lib} PRIVATE
+    c3_add_helper_sources(
         "${C3_RATE_SOURCE_DIR}/ieee80211_supplicant_igtk_data.c"
         "${C3_RATE_SOURCE_DIR}/esp_wifi_get_sta_hw_key_idx_internal.c"
         "${C3_RATE_SOURCE_DIR}/wifi_sta_connect_internal_process.c"
