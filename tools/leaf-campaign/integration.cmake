@@ -307,31 +307,87 @@ set(C3_RUST_FUNCTIONS
     ieee80211_parse_beacon
     scan_profile_check
     scan_parse_beacon
+    ieee80211_crypto_aes_128_cmac_decrypt
+    ieee80211_crypto_decap
+    ieee80211_recv_action
+    owe_trans_data_del
+    offchan_recv_action
+    scan_add_owe_channel
+    scan_fill_wps_scan_ie
+    scan_owe_trans_bssid_valid
+    scan_set_act_duration
+    ieee80211_crypto_bip_encrypt
+    add_mic_ie_bip
+    is_esp_mesh_assoc
+    chip_disable
+    chip_enable
+    config_get_wifi_task_stack_size
+    current_task_is_wifi_task
+    ieee80211_ioctl_deinit
+    ieee80211_ioctl_init
+    ieee80211_sta_scan
+    map_wifi_config_sae_pwe_to_supp
+    wifi_crypto_init
+    wifi_deinit
+    wifi_disconnect_process
+    wifi_get_tsf_time_process
+    wifi_hmac_init
+    wifi_reset_mac
+    wifi_softap_max_support_num
+    wifi_station_save_ap_channel
+    wifi_stop_sw_txq
+    wifi_txq_empty
+    wpa_crypto_funcs_init
+    _do_wifi_start
+    _do_wifi_stop
+    ieee80211_ioctl
+    ieee80211_ioctl_process
+    ieee80211_set_phy_bw
+    ieee80211_sta_connect
+    ieee80211_sta_disconnect
+    wifi_hw_start
+    wifi_hw_stop
+    wifi_lmac_init
+    wifi_menuconfig_init
+    wl_clear_ap_no_lr
+    cnx_csa_cancel_pending_connect
+    cnx_rc_update_age
+    cnx_check_bssid_in_blacklist
+    cnx_rc_search
+    cnx_rc_update_rssi
+    cnx_rc_update_state_metric
+    cnx_can_do_obss_scan
+    cnx_update_bss
+    ieee80211_cnx_attach
 )
 
 function(c3_rust_object symbol output)
     set(rust_object_dir "${CMAKE_CURRENT_BINARY_DIR}/rust-objects")
     set(rust_object "${rust_object_dir}/${symbol}.o")
     set(rust_manifest "${rust_object_dir}/${symbol}.json")
-    set(rust_trace_arg "")
-    if(C3_RATE_PROBE)
-        set(rust_trace_arg --trace)
+    # A whole retail member can expose one body as a registry source and again through a
+    # selected sibling's helper-source list. Both uses need the same object, not two CMake targets.
+    if(NOT TARGET c3_rust_${symbol})
+        set(rust_trace_arg "")
+        if(C3_RATE_PROBE)
+            set(rust_trace_arg --trace)
+        endif()
+        add_custom_command(
+            OUTPUT "${rust_object}" "${rust_manifest}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${rust_object_dir}"
+            COMMAND "${C3_RUST_DIR}/build-object.py" "${symbol}"
+                    --output "${rust_object}" --manifest "${rust_manifest}" ${rust_trace_arg}
+            DEPENDS
+                "${C3_RUST_DIR}/build-object.py"
+                "${C3_RUST_DIR}/src/lib.rs"
+                "${C3_RUST_DIR}/Cargo.toml"
+                "${C3_RUST_DIR}/Cargo.lock"
+                "${C3_RUST_DIR}/rust-toolchain.toml"
+            VERBATIM)
+        add_custom_target(c3_rust_${symbol} DEPENDS "${rust_object}" "${rust_manifest}")
+        add_dependencies(${main_lib} c3_rust_${symbol})
+        set_source_files_properties("${rust_object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
     endif()
-    add_custom_command(
-        OUTPUT "${rust_object}" "${rust_manifest}"
-        COMMAND "${CMAKE_COMMAND}" -E make_directory "${rust_object_dir}"
-        COMMAND "${C3_RUST_DIR}/build-object.py" "${symbol}"
-                --output "${rust_object}" --manifest "${rust_manifest}" ${rust_trace_arg}
-        DEPENDS
-            "${C3_RUST_DIR}/build-object.py"
-            "${C3_RUST_DIR}/src/lib.rs"
-            "${C3_RUST_DIR}/Cargo.toml"
-            "${C3_RUST_DIR}/Cargo.lock"
-            "${C3_RUST_DIR}/rust-toolchain.toml"
-        VERBATIM)
-    add_custom_target(c3_rust_${symbol} DEPENDS "${rust_object}" "${rust_manifest}")
-    add_dependencies(${main_lib} c3_rust_${symbol})
-    set_source_files_properties("${rust_object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
     set(${output} "${rust_object}" PARENT_SCOPE)
 endfunction()
 

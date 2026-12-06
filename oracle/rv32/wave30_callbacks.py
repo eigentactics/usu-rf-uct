@@ -412,6 +412,7 @@ ARITY = {
     "ipc_cb": 1,
     "ioctl_cb_1": 1,
     "ioctl_cb_2": 1,
+    "ieee80211_ioctl_process": 1,
     "_do_wifi_start": 1,
     "_do_wifi_stop": 1,
     "ant_dft_cfg": 1,

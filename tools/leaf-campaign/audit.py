@@ -17,6 +17,7 @@ getter = runpy.run_path(str(Path(__file__).resolve().parents[1] / "audit-getter-
 linked_owner = getter["linked_owner"]
 linked_owner_by_address = getter["linked_owner_by_address"]
 object_sections = getter["object_sections"]
+REACH_RECEIPTS = Path(__file__).resolve().parents[1] / "reach-receipts"
 
 
 def digest(path):
@@ -62,6 +63,16 @@ def add_observation(observed, name, return_address):
     if previous is not None and previous and return_address and previous != return_address:
         raise ValueError(f"conflicting observations for {name}")
     observed[name] = previous or return_address
+
+
+def known_raw_reach_return(name, return_address, receipts=REACH_RECEIPTS):
+    """Whether the C twin's public reach receipt already records this unresolved address."""
+    path = Path(receipts) / f"{name}.json"
+    if not path.is_file():
+        return False
+    expected = hex(return_address)
+    return any(row.get("result") == "pass" and row.get("caller") == expected
+               for row in json.loads(path.read_text()).get("observations", ()))
 
 
 def audit(build, names, log=None, extra_source_callers=(), helpers=None,
@@ -183,6 +194,12 @@ def audit(build, names, log=None, extra_source_callers=(), helpers=None,
             replacement = replacement_owner(owner, up_parent, rust, extra_source_callers)
             if retail or replacement:
                 return dict(observed_caller=up_parent, call_address=hex(up_pc), indirect=True)
+        # Some ESP-IDF callback dispatchers return from mask ROM, outside the application ELF's
+        # attribution map. Accept only an exact address already published for this body's C twin;
+        # the static linked-path check above remains independently mandatory.
+        if known_raw_reach_return(name, ret):
+            return dict(observed_caller=hex(ret), call_address=hex(ret),
+                        prior_c_reach_address=True)
         raise ValueError(f"{name}: cannot attribute observed return address {ret:#x}")
 
     results = {}

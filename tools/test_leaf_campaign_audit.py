@@ -3,8 +3,10 @@
 """Instruction parsing used by the C3 linked-caller audit."""
 
 import importlib.util
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 
@@ -48,6 +50,20 @@ class ObservationTest(unittest.TestCase):
         observed = {"helper": 0x42001234}
         with self.assertRaisesRegex(ValueError, "conflicting observations for helper"):
             audit.add_observation(observed, "helper", 0x42005678)
+
+    def test_exact_passed_raw_address_from_c_reach_is_known(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "helper.json"
+            path.write_text(json.dumps({"observations": [
+                {"caller": "0x4004094c", "result": "pass"},
+                {"caller": "0x40040000", "result": "fail"},
+            ]}))
+            self.assertTrue(audit.known_raw_reach_return(
+                "helper", 0x4004094C, Path(temporary)))
+            self.assertFalse(audit.known_raw_reach_return(
+                "helper", 0x40040000, Path(temporary)))
+            self.assertFalse(audit.known_raw_reach_return(
+                "other", 0x4004094C, Path(temporary)))
 
 
 if __name__ == "__main__":
