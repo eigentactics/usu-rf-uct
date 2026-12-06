@@ -832,6 +832,38 @@ mod ieee80211_debug;
 ))]
 mod ieee80211_crypto_legacy;
 
+#[cfg(any(port_name = "gcmp_decap", port_name = "gcmp_encap"))]
+mod ieee80211_crypto_gcmp;
+
+#[cfg(any(port_name = "sms4_decap", port_name = "sms4_encap"))]
+mod ieee80211_crypto_sms4;
+
+#[cfg(any(
+    port_name = "ieee80211_crypto_available",
+    port_name = "ieee80211_crypto_bip_encrypt_with_key",
+    port_name = "ieee80211_crypto_bip_verify_with_key",
+    port_name = "ieee80211_crypto_encap",
+    port_name = "ieee80211_crypto_gmac_decrypt",
+    port_name = "ieee80211_crypto_setkey"
+))]
+mod ieee80211_crypto;
+
+#[cfg(any(
+    port_name = "get_iav_key",
+    port_name = "ieee80211_action_vendor_reset_seq_state",
+    port_name = "ieee80211_add_action_vendor_spec_esp",
+    port_name = "ieee80211_alloc_action_vendor_spec",
+    port_name = "ieee80211_construct_action_vendor_spec",
+    port_name = "ieee80211_recv_action_vendor_esp_now",
+    port_name = "ieee80211_recv_action_vendor_spec",
+    port_name = "ieee80211_send_action_vendor_spec",
+    port_name = "register_ieee80211_action_vendor_get_key_cb",
+    port_name = "register_ieee80211_action_vendor_spec_cb",
+    port_name = "unregister_ieee80211_action_vendor_get_key_cb",
+    port_name = "unregister_ieee80211_action_vendor_spec_cb"
+))]
+mod ieee80211_action_vendor;
+
 #[inline(always)]
 #[allow(dead_code)]
 unsafe fn nvs_base() -> *mut u8 {
