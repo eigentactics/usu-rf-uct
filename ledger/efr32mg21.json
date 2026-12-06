@@ -377,7 +377,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "For a supported mode, read its lookup bytes, update radio-mode state in a critical section, and restore cached state or notify the callback as requested.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_99f0e717b1ae5f07aeace88464176fa9.json",
-      "notes": "33 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "28 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_a414401b72e85e008bc59287e035ef41": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

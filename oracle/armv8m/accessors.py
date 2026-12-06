@@ -335,6 +335,11 @@ def mode_cases():
         (2, 0, 1, 0, (0, 1, 2, 3), 0xf7),
         (3, 0x80000000, 1, 1, (0, 1, 2, 3), 0xffffffff),
         (3, 1, 0, 0, (0, 2, 8, 0xff), 0x88),
+        # Restore is a truth value, not a one-bit value. Exercise nonzero
+        # results whose upper bits are lost by surviving shift mutations.
+        (1, 0, 2, 0, (0, 1, 2, 3), 0x8),
+        (2, 0, 0x80000000, 1, (0, 1, 2, 3), 0xf7),
+        (3, 0, 0xffffffff, 0, (0, 2, 8, 0xff), 0x88),
     )
     for row, fill in itertools.product(rows, FILLS):
         mode, notify, restore, pending, items, flags = row

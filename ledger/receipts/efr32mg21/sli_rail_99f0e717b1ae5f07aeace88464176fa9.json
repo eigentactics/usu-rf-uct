@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "apply-radio-mode",
-    "oracle_files_sha256": "b76f2108b4b39a83278e395e0b09f6c7a1f336445fe3dfe532e80e6775197ed2"
+    "oracle_files_sha256": "65cb93403e011239fbdd2495338962666077aaec89f421065c70de3a13ff0059"
   },
   "engines": {
     "used": [
@@ -29,20 +29,20 @@
     }
   },
   "fixture": {
-    "cases": 14,
+    "cases": 20,
     "held": true,
-    "unclassified_survivors": 33
+    "unclassified_survivors": 28
   },
   "mutation_sweep": {
     "tried": 1792,
-    "caught": 1759,
-    "survivors": 33,
-    "unreviewed_survivors": 33,
-    "survivor_positions_sha256": "d681fbe4bbbcb221fefe1c7b95694910a9d2700c5b2894dfdf08c469c9d077d4"
+    "caught": 1764,
+    "survivors": 28,
+    "unreviewed_survivors": 28,
+    "survivor_positions_sha256": "6ad0851c980c4e9af677fceed4e74d772b1b6b260f06ba13e4aec90591d44eac"
   },
   "outcome": "accepted",
   "evidence_strength": "fixture-held",
   "branch_coverage": "6/6",
   "coverage": "whole",
-  "date": "2026-12-05"
+  "date": "2026-12-06"
 }
