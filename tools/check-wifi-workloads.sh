@@ -78,6 +78,8 @@ peer_sta=${C3_PEER_STA_MAC:-} peer_ap=${C3_PEER_AP_MAC:-}
 peer_mesh=${C3_PEER_MESH:-OFF}
 ftm=${C3_FTM:-OFF}
 api_smoke=${C3_API_LINK_SMOKE:-OFF}
+# Optional semicolon-separated subset of the cumulative selection to build from the Rust pilot.
+rust_helpers=${C3_RUST_HELPERS:-}
 # Opt-in ROM override of the source image only (evidence/rom-override-01): link the C
 # for the ledger bodies esp32c3.rom.ld binds to mask ROM. Retail is unchanged.
 rom_override=${C3_ROM_OVERRIDE:-OFF}
@@ -113,6 +115,7 @@ boardq_submit_args() {
     if [[ $coverage == ON ]]; then workload+=+coverage; fi
     if [[ $api_smoke == ON ]]; then workload+=+api; fi
     if [[ $rom_override == ON ]]; then workload+=+romov; fi
+    if [[ -n $rust_helpers ]]; then workload+=+rust; fi
     # Leaving out the 'out' archives is the default and gets no label; label only a departure.
     if [[ -n ${C3_ARCHIVE_OUT:-} ]]; then workload+=+out; fi
     if [[ -n ${C3_ARCHIVE_IN:-} ]]; then workload+=+in; fi
@@ -161,10 +164,10 @@ mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")
 for role in retail removed; do
     build_dir="$out/$role"
-    variant=(-D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_HELPERS= -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE=
+    variant=(-D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_HELPERS= -D C3_RUST_HELPERS= -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE=
              -D C3_ARCHIVE_OUT=)
     if [[ $role == removed ]]; then
-        variant=(-D C3_BULK_SCAN_API=ON -D C3_QUEUE_WRAPPERS=ON -D "C3_RATE_HELPERS=$selection"
+        variant=(-D C3_BULK_SCAN_API=ON -D C3_QUEUE_WRAPPERS=ON -D "C3_RATE_HELPERS=$selection" -D "C3_RUST_HELPERS=$rust_helpers"
                  -D "C3_FREE_BSS_SOURCE=$PWD/targets/esp32c3/baseline/main/free_bss_info.c"
                  -D "C3_CLEAR_BSS_SOURCE=$PWD/targets/esp32c3/baseline/main/clear_bss_queue.c"
                  -D "C3_ARCHIVE_OUT=$archive_out"

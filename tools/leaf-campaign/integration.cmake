@@ -6,6 +6,9 @@ set(rate_dir "${CMAKE_CURRENT_LIST_DIR}")
 # bench/app-ab/build.sh points it at targets/esp32c3/baseline/main because its own main is the app.
 set(C3_SUPPORT_DIR "${PROJECT_DIR}/main" CACHE PATH "Directory of the reconstruction's support sources")
 set(C3_RATE_SOURCE_DIR "${C3_SUPPORT_DIR}/rate_helpers" CACHE PATH "Directory of candidate function.c files")
+set(C3_RUST_HELPERS "" CACHE STRING "Selected C3_RATE_HELPERS to build from the Rust pilot")
+set(C3_RUST_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/esp32c3/rust" CACHE PATH
+    "Directory of the ESP32-C3 Rust pilot crate")
 if(CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY)
     set(C3_BTDM_SRC_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/esp32c3/baseline/main/btdm_flash_helpers")
 else()
@@ -78,18 +81,49 @@ if(C3_IRAM_PAD_BYTES GREATER 0)
 endif()
 set(trace_symbols "")
 set(watch_symbols "")
+foreach(symbol IN LISTS C3_RUST_HELPERS)
+    if(NOT symbol IN_LIST C3_RATE_HELPERS)
+        message(FATAL_ERROR "C3_RUST_HELPERS entry ${symbol} is not selected by C3_RATE_HELPERS")
+    endif()
+endforeach()
 foreach(symbol IN LISTS C3_RATE_HELPERS)
     if(NOT symbol MATCHES "^[a-zA-Z_][a-zA-Z0-9_]*$")
         message(FATAL_ERROR "Invalid rate helper name ${symbol}")
     endif()
-    if(symbol STREQUAL "scan_check_hidden" OR symbol STREQUAL "check_bss_queue")
+    if(symbol IN_LIST C3_RUST_HELPERS)
+        set(rust_object_dir "${CMAKE_CURRENT_BINARY_DIR}/rust-objects")
+        set(rust_object "${rust_object_dir}/${symbol}.o")
+        set(rust_manifest "${rust_object_dir}/${symbol}.json")
+        set(rust_trace_arg "")
+        if(C3_RATE_PROBE)
+            set(rust_trace_arg --trace)
+        endif()
+        add_custom_command(
+            OUTPUT "${rust_object}" "${rust_manifest}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${rust_object_dir}"
+            COMMAND "${C3_RUST_DIR}/build-object.py" "${symbol}"
+                    --output "${rust_object}" --manifest "${rust_manifest}" ${rust_trace_arg}
+            DEPENDS
+                "${C3_RUST_DIR}/build-object.py"
+                "${C3_RUST_DIR}/src/lib.rs"
+                "${C3_RUST_DIR}/Cargo.toml"
+                "${C3_RUST_DIR}/Cargo.lock"
+                "${C3_RUST_DIR}/rust-toolchain.toml"
+            VERBATIM)
+        add_custom_target(c3_rust_${symbol} DEPENDS "${rust_object}" "${rust_manifest}")
+        add_dependencies(${main_lib} c3_rust_${symbol})
+        set_source_files_properties("${rust_object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+        set(source "${rust_object}")
+    elseif(symbol STREQUAL "scan_check_hidden" OR symbol STREQUAL "check_bss_queue")
         set(source "${C3_SUPPORT_DIR}/${symbol}.c")
     else()
         set(source "${C3_RATE_SOURCE_DIR}/${symbol}.c")
     endif()
     target_sources(${main_lib} PRIVATE "${source}")
-    if(C3_RATE_PROBE)
+    if(C3_RATE_PROBE AND NOT symbol IN_LIST C3_RUST_HELPERS)
         set_property(SOURCE "${source}" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY COMPILE_OPTIONS -finstrument-functions)
+    endif()
+    if(C3_RATE_PROBE)
         string(APPEND trace_symbols "TRACE_SYMBOL(${symbol})\n")
     endif()
 endforeach()
