@@ -377,7 +377,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "For a supported mode, read its lookup bytes, update radio-mode state in a critical section, and restore cached state or notify the callback as requested.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_99f0e717b1ae5f07aeace88464176fa9.json",
-      "notes": "28 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent review upheld 27 of 28 survivors; one corrected R-DEADREG label awaits review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_a414401b72e85e008bc59287e035ef41": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -746,12 +746,12 @@
       "source_sha256": "4a3be64736b20efbc723d6bc6266b947877c1b7d08bafb9cc68f0cd4b4ded6e6",
       "source_closure_sha256": "8dbce8f695355c09fcbe8af584658d54a8aa8d45f735fbb6851c3e0ee5d43396",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "6/6",
       "source_kind": "oracle-author-pilot",
       "contract": "Clear wake state, restore the applicable radio context, and reset the timer wake registers.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d5b550977201abcbb2803777a2b507a5.json",
-      "notes": "Independent review upheld 22 of 23 surviving substitutions; one corrected R-SAMEVAL proposal awaits review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 23 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build and its reviewed direct-entry paths."
     },
     "sli_rail_03a02e949ccb07bdf2c116a95bc1063d": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1244,7 +1244,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Write up to four bytes through the FIFO register and copy the remainder into the TX ring, wrapping at its capacity.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d098fb7ee08dc8d454a1df118de69bc4.json",
-      "notes": "22 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent review upheld 15 of 22 survivors; seven corrected labels await review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_893fd72dfcf6ebbe2598a01d375fa2c0": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -1720,7 +1720,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Validate the selected enhanced frame options and update the corresponding hardware masks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_8fe50548d7c92364e9952b2618407b80.json",
-      "notes": "29 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "A linked-callee residue case kills the reviewed real difference. Independent review upheld 27 of the remaining 28 survivors; one corrected R-DEADREG label awaits review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sl_rail_ieee802154_config_e_options": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2043,7 +2043,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Use the supplied or retained address defaults and return the first filter failure.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_7ccc3c14971040883cbefc15a5cc66b4.json",
-      "notes": "29 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent review upheld 24 of 29 survivors; five corrected labels await review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_7eef505a2ab2bf9ba8257b9a73e538f4": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -3284,7 +3284,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Claim and program the HAL compare timer, then dispatch the radio status and action callbacks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_ac518f867270b9f0917e2ebaa1bf7e9f.json",
-      "notes": "29 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent review upheld 28 of 29 survivors; one corrected R-FLAGS label awaits review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_c1ee6010aaf86bbd071153c63f21d1bb": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

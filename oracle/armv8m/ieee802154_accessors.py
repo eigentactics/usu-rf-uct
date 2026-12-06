@@ -6,7 +6,7 @@ from functools import partial
 import itertools
 import struct
 
-from .spec import FILLS, PAGE, RAM, Accessor, Call, Fixture, Global, sweep
+from .spec import FILLS, PAGE, RAM, Accessor, Call, Fixture, Global, Register, sweep
 
 API = "rail_ieee802154.o"
 HAL = "rail_ieee802154_rf_hal.o"
@@ -133,9 +133,11 @@ def init_cases():
                                     (CLEAR_ADDRESSES, addr)))
 
 
-def e_options_case(mask, options, active, fill):
-    return Fixture(bytes([fill]) * PAGE, (HANDLE, mask, options), fill,
-                   call_results=((QUERY_OPTIONS, active),))
+def e_options_case(mask, options, active, fill, sequencer=None):
+    mmio = () if sequencer is None else (Register(0xb0001ea0, sequencer, writable=True),)
+    residues = () if sequencer is None else ((QUERY_OPTIONS, ((3, sequencer),)),)
+    return Fixture(bytes([fill]) * PAGE, (HANDLE, mask, options), fill, mmio,
+                   call_results=((QUERY_OPTIONS, active),), call_registers=residues)
 
 
 def e_options_cases():
@@ -146,6 +148,10 @@ def e_options_cases():
                      (0, 1, 2, 3, 4, 7, 0xff), (0, 1))
     # Exercise option bits admitted by widened selected/required masks.
     yield from sweep(e_options_case, (2, 3, 7), (0x100, 0x10000, 0x20000, 0xffffffff), (0, 1))
+    # The linked query callee leaves the sequencer word in r3.  A value of one
+    # distinguishes the retail mismatch return from the redirected-BNE mutant.
+    for fill in FILLS:
+        yield e_options_case(2, 2, 0, fill, sequencer=1)
 
 
 def public_address(stem, callee, alias):

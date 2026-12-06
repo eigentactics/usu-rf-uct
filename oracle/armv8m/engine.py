@@ -24,6 +24,7 @@ STUB_OFFSET = 0x400
 STACK = RAM + PAGE
 STACK_FRAME = 128
 ARGUMENT_REGISTERS = (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3)
+CALLER_SCRATCH = (*ARGUMENT_REGISTERS, UC_ARM_REG_R12)
 SAVED = (*range(UC_ARM_REG_R4, UC_ARM_REG_R11 + 1), UC_ARM_REG_SP)
 
 
@@ -111,7 +112,8 @@ def default_entry_flags(fill, private_frame):
 
 
 def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), call_outputs=(),
-            entry_flags=None, saved_registers=(), call_writes=(), readonly_data=(), *, calls=(), result_words=1,
+            entry_flags=None, saved_registers=(), call_writes=(), readonly_data=(), call_registers=(), *,
+            calls=(), result_words=1,
             instruction_budget=64, relocated_data=False, private_frame=False, resume_after_it_store=False,
             code_base=CODE, stub_offset=STUB_OFFSET):
     return_address = code_base + RETURN_OFFSET
@@ -137,6 +139,13 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
         for address, data in effects:
             if not RAM <= address <= RAM + PAGE - len(data):
                 raise ValueError("callee write lies outside fixture RAM")
+    registers = dict(call_registers)
+    if registers.keys() - {call.symbol for call in calls}:
+        raise ValueError("fixture specifies register residues for an unknown callee")
+    for residues in registers.values():
+        if any(not 0 <= index < len(CALLER_SCRATCH) or not 0 <= value <= 0xffffffff
+               for index, value in residues):
+            raise ValueError("callee register residue is outside caller-scratch registers or uint32")
     uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     uc.ctl_set_cpu_model(ARM_M33_MODEL)
     code_page = code_base & -PAGE
@@ -292,7 +301,7 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                 core.mem_write(address, data)
             called.append((len(accesses), call.symbol, tuple(value for argument, value in zip(call.arguments, values)
                                                             if argument is not None)))
-            for index, reg in enumerate((*ARGUMENT_REGISTERS, UC_ARM_REG_R12)):
+            for index, reg in enumerate(CALLER_SCRATCH):
                 if index not in call.preserves:
                     core.reg_write(reg, fill * 0x01010101 ^ reg)
             if call.symbol in results:
@@ -305,6 +314,8 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
                     call_counts[call.symbol] += 1
                 for index, register in enumerate(ARGUMENT_REGISTERS[:call.result_words]):
                     core.reg_write(register, (result >> (32 * index)) & 0xffffffff)
+            for index, value in registers.get(call.symbol, ()):
+                core.reg_write(CALLER_SCRATCH[index], value)
             if not call.preserves_flags:
                 core.reg_write(UC_ARM_REG_APSR, (~fill & 0xf) << 28)
         elif stubs and not 0 <= offset < offset + size <= len(code):

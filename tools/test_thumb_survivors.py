@@ -915,6 +915,23 @@ slot:
         self.assertEqual(observed.result, after)
         self.assertEqual(observed.calls, ((0, "update_word", (before.to_bytes(4, "little"),)),))
 
+    @unittest.skipUnless(find_spec("unicorn"), "the callee-residue test needs Unicorn")
+    def test_call_fixture_can_model_linked_scratch_register_residue(self):
+        from oracle.armv8m.engine import CODE, STUB_OFFSET, execute
+        from oracle.armv8m.pilot import thumb_branch
+        from oracle.armv8m.spec import Call, PAGE
+
+        # Save LR, call the stub, return its modeled r3 residue through r0.
+        body = bytes.fromhex("00b5") + thumb_branch(CODE + 2, CODE + STUB_OFFSET, link=True)
+        body += bytes.fromhex("184600bd")
+        call = Call("linked_callee", ())
+        observed, _ = execute(body, bytes(PAGE), (), 0x25, calls=(call,),
+                              call_registers=(("linked_callee", ((3, 1),)),))
+        self.assertEqual(observed.result, 1)
+        with self.assertRaisesRegex(ValueError, "outside caller-scratch"):
+            execute(body, bytes(PAGE), (), 0x25, calls=(call,),
+                    call_registers=(("linked_callee", ((5, 1),)),))
+
     @unittest.skipUnless(find_spec("unicorn"), "the encoding execution regression needs Unicorn")
     def test_thumb_gate_rejects_bx_before_final_it_slot(self):
         from struct import pack
