@@ -1,0 +1,127 @@
+{
+ "audits": {
+  "mesh-shard1-20261206T231355": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "libble_mesh_out": true,
+   "link_owners": {
+    "linked_ledger_bodies": 807,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "mesh-shard2-20261206T231649": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "libble_mesh_out": true,
+   "link_owners": {
+    "linked_ledger_bodies": 807,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "mesh-shard3-20261206T231936": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "libble_mesh_out": true,
+   "link_owners": {
+    "linked_ledger_bodies": 807,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "mesh-shard4-20261206T232306": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "libble_mesh_out": true,
+   "link_owners": {
+    "linked_ledger_bodies": 807,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  }
+ },
+ "uninstrumented_parity": {
+  "_doc": "Five paired rounds of the same workload on uninstrumented archive-out source images (coordinator ruling): lost = acknowledged OnOff messages (of 100) without a reply in time.",
+  "rounds": [
+   {
+    "round": "plain-20261206T225703",
+    "scenarios": {
+     "removed": {
+      "lost": 5,
+      "outcome": "passed"
+     },
+     "retail": {
+      "lost": 2,
+      "outcome": "passed"
+     }
+    },
+    "source_image": "4f1fb1213658756b7af3a9a4aa935b969670915c2628d71a534cadfb3be722e4"
+   },
+   {
+    "round": "uninstrumented-1-20261206T230042",
+    "scenarios": {
+     "removed": {
+      "lost": 1,
+      "outcome": "passed"
+     },
+     "retail": {
+      "lost": 6,
+      "outcome": "passed"
+     }
+    },
+    "source_image": "75911ddd970ed5769dd0738834d296af6daa30c83a0495c41a33e04b9334ee1a"
+   },
+   {
+    "round": "uninstrumented-2-20261206T230333",
+    "scenarios": {
+     "removed": {
+      "lost": 5,
+      "outcome": "passed"
+     },
+     "retail": {
+      "lost": 3,
+      "outcome": "passed"
+     }
+    },
+    "source_image": "75911ddd970ed5769dd0738834d296af6daa30c83a0495c41a33e04b9334ee1a"
+   },
+   {
+    "round": "uninstrumented-3-20261206T230624",
+    "scenarios": {
+     "removed": {
+      "lost": 7,
+      "outcome": "passed"
+     },
+     "retail": {
+      "lost": 1,
+      "outcome": "passed"
+     }
+    },
+    "source_image": "75911ddd970ed5769dd0738834d296af6daa30c83a0495c41a33e04b9334ee1a"
+   },
+   {
+    "round": "uninstrumented-4-20261206T230916",
+    "scenarios": {
+     "removed": {
+      "lost": 1,
+      "outcome": "passed"
+     },
+     "retail": {
+      "lost": 4,
+      "outcome": "passed"
+     }
+    },
+    "source_image": "75911ddd970ed5769dd0738834d296af6daa30c83a0495c41a33e04b9334ee1a"
+   }
+  ]
+ }
+}

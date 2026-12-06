@@ -253,7 +253,8 @@ def collect(entries, root=ROOT, dates=None):
         outcome, run = directory / "outcome.json", directory / "run.json"
         if not (outcome.is_file() and run.is_file()):
             continue
-        if json.loads(outcome.read_text())["scenarios"].get("source", {}).get("outcome") != "passed":
+        # Other targets' rounds (evidence/s3-reach-*) have their own outcome format: not C3 rounds.
+        if json.loads(outcome.read_text()).get("scenarios", {}).get("source", {}).get("outcome") != "passed":
             continue
         image = json.loads(run.read_text())["images"]["source"]
         workload = str(directory.relative_to(fixtures)).replace("/rounds/", "/")
@@ -272,7 +273,7 @@ def collect(entries, root=ROOT, dates=None):
         outcome = directory / "outcome.json"
         result = "reached; run outcome not recorded"
         if outcome.is_file():
-            if json.loads(outcome.read_text())["scenarios"].get("source", {}).get("outcome") != "passed":
+            if json.loads(outcome.read_text()).get("scenarios", {}).get("source", {}).get("outcome") != "passed":
                 continue
             result = "pass"
         path = str(audit.relative_to(root))

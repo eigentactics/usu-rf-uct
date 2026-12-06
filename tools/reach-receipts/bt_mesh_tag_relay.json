@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "bt_mesh_tag_relay",
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "tag.c.o",
+  "section": ".text.bt_mesh_tag_relay",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "7b338cd6ded0650bacc4e949bc7a216263bf73b4ca35ebcc95997b6b6a626fdf",
+   "caller": "bt_mesh_net_adv_xmit_update",
+   "site": null,
+   "workload": "c3-reach-05/mesh-shard1-20261206T231355",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-05/mesh-shard1-20261206T231355/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

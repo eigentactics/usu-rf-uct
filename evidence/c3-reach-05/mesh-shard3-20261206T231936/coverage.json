@@ -1,0 +1,32 @@
+{
+ "elf_sha256": "f8dfcf8a4df18cc7da6cdad2d7aae087ccab84f0c97412081f44d8d3ae70c9ea",
+ "probe": {
+  "functions": 3,
+  "overflow": 0
+ },
+ "reached": 3,
+ "reached_bodies": [
+  {
+   "caller": "model_send",
+   "coverage": "candidate",
+   "key": "bt_mesh_choose_better_security_cred",
+   "member": "access.c.o"
+  },
+  {
+   "caller": "send_confirm",
+   "coverage": "candidate",
+   "key": "bt_mesh_prov_conf_key_epa",
+   "member": "crypto.c.o"
+  },
+  {
+   "caller": "bt_mesh_net_adv_xmit_update",
+   "coverage": "candidate",
+   "key": "bt_mesh_tag_friendship",
+   "member": "tag.c.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 3
+ },
+ "schema": "c3-reach-coverage/1"
+}

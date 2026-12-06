@@ -28,7 +28,7 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 83 have committed raw per-body grading receipts, while 8,238 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 1,641 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,680 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 83 have committed raw per-body grading receipts, while 8,238 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 1,659 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,662 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 548 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 325 `candidate`, 520 `strong`, 28 `partial`, 223 `whole`; 419 link in the default selectable Rust firmware and 223 have Rust-specific board caller receipts. |
 | ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 364 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 239 `candidate` (290 `strong`, 73 `fixture-held`; 3 more revoked). See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 20 `fixture-held`, 175 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
@@ -55,9 +55,9 @@ build. The ledger marks them with `runs_from: rom`.
 | libbttestmode | 217 | 0 | 217 | 199 | 18 | 0 | 394 / 451 |
 | libbtdm_app | 1,515 | 389 | 1,126 | 1,191 | 324 | 0 | 5,352 / 6,262 |
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 4,296 / 6,342 |
-| libble_mesh | 1,302 | 0 | 1,302 | 1,170 | 94 | 38 | 7,049 / 7,353 |
+| libble_mesh | 1,302 | 18 | 1,284 | 1,170 | 94 | 38 | 7,049 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 196 | 9 | 0 | 655 / 668 |
-| **Total** | **8,321** | **1,641** | **6,680** | **6,706** | **1,521** | **82** | |
+| **Total** | **8,321** | **1,659** | **6,662** | **6,706** | **1,521** | **82** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
