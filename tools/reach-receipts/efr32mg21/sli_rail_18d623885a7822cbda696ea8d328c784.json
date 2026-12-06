@@ -1,0 +1,24 @@
+{
+  "schema": "efr32mg21-reach-receipt/1",
+  "ledger_key": "sli_rail_18d623885a7822cbda696ea8d328c784",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_rac.o",
+    "section": ".text.sli_rail_18d623885a7822cbda696ea8d328c784",
+    "offset": 0
+  },
+  "observations": [
+    {
+      "method": "trace",
+      "image_sha256": "cca862ce0c3fcfe225e86681af801bb0061240ac511ac535c286c9396d8ca33d",
+      "caller": "sli_rail_4316ca4fc8f26ef86197e5e28c021e83",
+      "site": "0x32c4e",
+      "workload": "styrbar-thread-http/channel-25-thread-startup",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/efr32mg21/radio-control-ab.md"
+    }
+  ],
+  "observations_total": 1
+}

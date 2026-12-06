@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "RAIL_GetTxPower",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rail_tx.o",
+    "section": ".text.RAIL_GetTxPower",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/radio-read-tx-level.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "27e1e1415d4560daa26c844865764fb6bef66d566b9131894b6edc44e10cdd3c",
+    "closure_sha256": "0e380a1df9c6277d2c2296eafcad38b60811cbab6dd2c0b0e82438e70d3ac989"
+  },
+  "oracle": {
+    "family": "radio-read-tx-level",
+    "oracle_files_sha256": "5aee84b91dc4f4ec1e1ab3fbd86defecfde0eb70a4bd72755ab55aa3d72db296"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 12,
+    "held": false,
+    "unclassified_survivors": 0
+  },
+  "mutation_sweep": {
+    "tried": 32,
+    "caught": 32,
+    "survivors": 0,
+    "unreviewed_survivors": 0
+  },
+  "outcome": "accepted",
+  "evidence_strength": "strong",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}

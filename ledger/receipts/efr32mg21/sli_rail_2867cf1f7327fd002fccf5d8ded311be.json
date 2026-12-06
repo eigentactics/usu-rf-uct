@@ -1,0 +1,47 @@
+{
+  "schema": "usu-grade-receipt/1",
+  "target": "efr32mg21",
+  "ledger_key": "sli_rail_2867cf1f7327fd002fccf5d8ded311be",
+  "body": {
+    "archive": "librail_module_efr32xg21_gcc_release.a",
+    "archive_sha256": "cd6749676cf7e047996e5d966a5e93fe6ee2ab04a6e3238b6e4bff8a0558942a",
+    "member": "rfhal_protimer.o",
+    "section": ".text.sli_rail_2867cf1f7327fd002fccf5d8ded311be",
+    "offset": 0
+  },
+  "source": {
+    "path": "targets/efr32mg21/src/radio-enable-protimer-irq.c",
+    "kind": "oracle-author-pilot",
+    "sha256": "253a9b1f2125abceac964e042727008a7058140e1adb8a65f293194add962967",
+    "closure_sha256": "3aaac63426c40ace0ba9d90839ba9a82ee77ebe50dcbb35b3e88599cb1ca0881"
+  },
+  "oracle": {
+    "family": "radio-enable-protimer-irq",
+    "oracle_files_sha256": "5aee84b91dc4f4ec1e1ab3fbd86defecfde0eb70a4bd72755ab55aa3d72db296"
+  },
+  "engines": {
+    "used": [
+      "unicorn"
+    ],
+    "dual_engine": false,
+    "identities": {
+      "unicorn": "Unicorn 2.1.4 Arm M33"
+    }
+  },
+  "fixture": {
+    "cases": 2,
+    "held": true,
+    "unclassified_survivors": 18
+  },
+  "mutation_sweep": {
+    "tried": 224,
+    "caught": 206,
+    "survivors": 18,
+    "unreviewed_survivors": 18
+  },
+  "outcome": "accepted",
+  "evidence_strength": "fixture-held",
+  "branch_coverage": "0/0",
+  "coverage": "whole",
+  "date": "2026-12-06"
+}
