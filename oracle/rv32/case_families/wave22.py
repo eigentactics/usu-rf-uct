@@ -54,6 +54,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 payload[position] = 0x80
                 yield case((element,), [(element, bytes([0, length]) + payload)])
         return
+    if name == "clear_bss_queue":
+        first, second = arena + 0x1000, arena + 0x1100
+        yield case((), [*osi_base, (ic + 304, pack("<II", 0, ic + 304)),
+                        (arena + 0x3344, pack("<H", 7))])
+        yield case((), [*osi_base, (ic + 304, pack("<II", first, second)),
+                        (first, pack("<I", second) + bytes(92)),
+                        (second, bytes(96)), (arena + 0x3344, pack("<H", 2))])
+        return
     if name == "scan_get_apnum":
         for count in (0, 1, 2, 255, 256, 0x7fff, 0xffff):
             yield case((), [(arena + 0x3344, pack("<H", count))])

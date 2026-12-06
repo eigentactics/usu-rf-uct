@@ -2706,7 +2706,7 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         body = Path(work) / member
         body.write_bytes(subprocess.check_output(["ar", "p", arch_path, member]))
-        sec_name = (".text.chm_phy_change_channel.constprop.0" if name == "chm_phy_change_channel"
+        sec_name = (".text.chm_phy_change_channel.constprop.0" if name in ("chm_phy_change_channel", "chm_phy_change_channel.constprop.0")
                     else ".text.scan_set_global_scan_times.constprop.0" if name == "scan_set_global_scan_times"
                     else ".text.scan_parse_owe_opclass_chan.constprop.0.isra.0" if name == "scan_parse_owe_opclass_chan"
                     else ".wifi0iram.61" if name == "wifi_softap_cur_max_ap_bss_num"

@@ -364,3 +364,8 @@ targets/esp32c3/baseline/main/rate_helpers/hal_set_extern_coex_gpio.c
 targets/esp32c3/baseline/main/rate_helpers/ic_set_extern_coex.c
 targets/esp32c3/baseline/main/rate_helpers/phy_acquire_grant_protect.c
 targets/esp32c3/baseline/main/rate_helpers/phy_release_grant_protect.c
+# Added 2026-12-06 (libphy writer batch 1): blind Claude writer sources.
+oracle/xtensa/oracle/candidates/phy/bt_track_pll_cap.c
+oracle/xtensa/oracle/candidates/phy/phy_get_tsens_value.c
+oracle/xtensa/oracle/candidates/phy/ram_tsens_temp_read.c
+oracle/xtensa/oracle/candidates/phy/tsens_dac_to_index.c

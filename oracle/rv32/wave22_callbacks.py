@@ -93,6 +93,7 @@ CALLBACKS = (
     "scan_start_handler",
     "wifi_set_rx_policy",
     "clear_bss_queue",
+    "free_bss_info",
     "scan_inter_channel_timeout_process",
     "wifi_get_macaddr",
     "ieee80211_send_probereq",
@@ -432,7 +433,7 @@ def observe(machine, name, arena, cpu, rv):
                   "wifi_set_rx_policy", "scan_inter_channel_timeout_process",
                   "pm_offchan_execute_ready_cb", "scan_flush_all_tx_buf",
                   "ieee80211_regdomain_chan_in_range", "pm_on_coex_schm_status_config",
-                  "check_bss_queue", "cnx_rc_search", "osi_lock_cb", "osi_unlock_cb",
+                  "check_bss_queue", "cnx_rc_search", "free_bss_info", "osi_lock_cb", "osi_unlock_cb",
                   "scan_add_owe_channel", "scan_check_hidden", "ieee80211_parse_wpa",
                   "ieee80211_parse_wapi", "ieee80211_cipher_name", "cnx_get_authtype_strength",
                   "cnx_check_bssid_in_blacklist"):
