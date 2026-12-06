@@ -21,17 +21,32 @@ RECEIPTS = ROOT / "ledger/receipts/efr32mg21"
 
 
 class Ledger(unittest.TestCase):
-    def test_pins_and_source_hashes(self):
+    def check_pins_and_source_hashes(self, ledger, root=ROOT):
         pins = ROOT / "sdk/efr32mg21-archives.sha256"
         archives = {Path(path).name: digest for line in pins.read_text().splitlines()
                     if line and not line.startswith("#") for digest, path in [line.split()]}
-        ledger = json.loads(LEDGER.read_text())
-        for row in (*ledger["entries"].values(), *ledger["data_entries"].values()):
-            self.assertEqual(row["archive_sha256"], archives[row["archive"]])
-            source = ROOT / row["source"]
-            self.assertEqual(row["source_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+        for name, row in (*ledger["entries"].items(), *ledger["data_entries"].items()):
+            self.assertEqual(row["archive_sha256"], archives[row["archive"]], f"{name}: archive_sha256")
+            source = root / row["source"]
+            self.assertEqual(row["source_sha256"], hashlib.sha256(source.read_bytes()).hexdigest(),
+                             f"{name}: source_sha256")
             closure = f"{source.name} {row['source_sha256']}\n".encode()
-            self.assertEqual(row["source_closure_sha256"], hashlib.sha256(closure).hexdigest())
+            self.assertEqual(row["source_closure_sha256"], hashlib.sha256(closure).hexdigest(),
+                             f"{name}: source_closure_sha256")
+
+    def test_pins_and_source_hashes(self):
+        self.check_pins_and_source_hashes(json.loads(LEDGER.read_text()))
+
+    def test_changed_data_source_fails_ledger_hash_check(self):
+        name = "ieee802154_2p4_coherent_channels"
+        row = json.loads(LEDGER.read_text())["data_entries"][name]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / row["source"]
+            source.parent.mkdir(parents=True)
+            source.write_bytes((ROOT / row["source"]).read_bytes() + b"\n/* changed */\n")
+            with self.assertRaisesRegex(AssertionError, f"{name}: source_sha256"):
+                self.check_pins_and_source_hashes({"entries": {}, "data_entries": {name: row}}, root)
 
     def test_mutation_survivors_hold_the_fixtures(self):
         rows = json.loads(LEDGER.read_text())["entries"]
@@ -133,6 +148,7 @@ class SimplicityParity(unittest.TestCase):
             report = self.command("stage-channel-config", temp)
             self.assertIn("24 matching descriptor bytes, 2 matching relocations", report)
             self.assertIn("72 matching entry bytes, 6 matching relocations", report)
+            self.assertIn("10 matching shared metadata bytes", report)
             expected = data_signature(read_member(retail, MEMBER))
             staged = read_member(Path(temp) / CONFIG, MEMBER)
             actual = data_signature(staged)
@@ -171,6 +187,20 @@ class SimplicityParity(unittest.TestCase):
                                                                  "ieee802154_2p4_antdiv_11_25_modemConfig"))
             with self.assertRaisesRegex(ValueError, "relocations"):
                 stage(pinned, sdk, output, entries_source=source)
+            self.assertFalse((output / CONFIG).exists())
+
+    def test_shared_metadata_rejects_wrong_stack_info(self):
+        from oracle.armv8m.coherent_descriptor import METADATA_SOURCE, stage
+        from oracle.armv8m.objects import CONFIG, archives
+
+        sdk = os.environ["SIMPLICITY_SDK_PATH"]
+        pinned = archives(sdk)
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            source = output / METADATA_SOURCE.name
+            source.write_text(METADATA_SOURCE.read_text().replace(".phy_id = 0", ".phy_id = 1"))
+            with self.assertRaisesRegex(ValueError, "allocated bytes"):
+                stage(pinned, sdk, output, metadata_source=source)
             self.assertFalse((output / CONFIG).exists())
 
 

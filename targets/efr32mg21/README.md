@@ -56,15 +56,15 @@ The audit checks that the four PA sections belong to the staged replacement
 and that both relinks match the supplied binary byte for byte. Use the
 generated Makefile and toolchain from the same build. The relink runs offline.
 
-To verify the coherent 2.4 GHz descriptor and entries, use the same configuration archive
+To verify the coherent 2.4 GHz config and shared metadata, use the same configuration archive
 dry run and reference image with `relink-channel-config` and a separate output
-directory. The stage compiles both objects against the SDK headers and puts
-them in their original `rail_config.o` section slots. It verifies that both
-objects own their sections in the partial link and restores the local bindings
-of the entries' attribute and stack-information dependencies. It then compares
-the full member's allocated section order, payloads, relocations and exports
-and audits the member in the firmware map. Both firmware relinks must match
-the reference.
+directory. Staging compiles the descriptor, entries, attributes and stack info
+against the SDK headers and puts them in their original `rail_config.o` section
+slots. It preserves the section symbols used by retained channel arrays, verifies
+ownership in the partial link and restores the two metadata symbols' local bindings.
+It then compares the full member's allocated section order, payloads, relocations
+and exports and audits the member in the firmware map. Both firmware relinks
+must match the reference.
 
 For the channel accessor, capture the dry run with `-W` set to the pinned
 driver archive (`librail_module_efr32xg21_gcc_release.a`). Run `relink-channel`
@@ -99,9 +99,9 @@ replacement. The control binary must match the reference.
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,
   exports and relocation targets. The C replacements cover the descriptor's
-  24 bytes and two relocations and the entry array's 72 bytes and six relocations.
-  The modem tables, attributes and stack information they reference come from
-  the pinned member.
+  24 bytes and two relocations, the entry array's 72 bytes and six relocations,
+  and 10 bytes of shared channel attributes and stack information. The modem
+  tables they reference come from the pinned member.
 - The leaf engine runs with explicit code and RAM mappings. Callee stubs,
   radio MMIO models, independent engine comparison and ROM attribution
   are future work. EFR32xG21 radio sequencer payloads remain separate
