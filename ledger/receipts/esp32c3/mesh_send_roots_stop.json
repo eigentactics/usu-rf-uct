@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_parent.o",
+  "offset": 0,
+  "section": ".text.mesh_send_roots_stop"
+ },
+ "branch_coverage": "2/4",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_send_roots_stop",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_send_roots_stop.c",
+  "published_sha256": "9d1b0bade5c357c5b41ef406e0b5234639de09ee71710bf395a012706919c7ce",
+  "sha256": "01e45c7ecd33368c15634060ba20c23af24d7befc476a96b509f282eeedd33d6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

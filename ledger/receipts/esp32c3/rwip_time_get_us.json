@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rwip_driver.o",
+  "offset": 0,
+  "section": ".iram1.6"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rwip_time_get_us",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rwip_time_get_us.c",
+  "published_sha256": "bb195ca6cad04c14d1a57c6da2ccef9cc7a12d9a4d5df7a12c0cea9b1bacd14d",
+  "sha256": "083c4beb3a256cf06cbe731e08aee400f8d060b46ac58c0fbe27d26649d30d6b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

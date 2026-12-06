@@ -1,0 +1,14 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#include <stdint.h>
+
+extern void **r_plf_funcs_p;
+
+uint32_t btdm_controller_get_sleep_mode(void)
+{
+    typedef const uint8_t *(*get_config_fn)(void);
+    get_config_fn get_config = (get_config_fn)r_plf_funcs_p[14];
+    return get_config()[14];
+}

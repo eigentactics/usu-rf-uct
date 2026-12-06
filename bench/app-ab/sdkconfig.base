@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Settings every app-ab image shares (retail and ours alike), layered under the app's own
+# sdkconfig.defaults and then C3_APP_SDKCONFIG. They match the rig boards' provisioning:
+# USB-Serial-JTAG console, 4 MB flash and the project's partition table (2.5 MB factory app,
+# NVS at 0x9000), which the rig flashes only the app against. PHY calibration data is not
+# stored, so both images run a full calibration on every boot, as the diagnostic does.
+CONFIG_IDF_TARGET="esp32c3"
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+# CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE is not set
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

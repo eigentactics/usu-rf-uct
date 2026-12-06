@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_is_wpa3_compatible_mode_enabled"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_is_wpa3_compatible_mode_enabled",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_is_wpa3_compatible_mode_enabled.c",
+  "published_sha256": "95575e2ef874d1f4a30b7d99a9db5cca1a05af6fd3e26370fc47f58119f410d2",
+  "sha256": "ba146385e92afdb90f8387ba2225d09bd69dd135ec30cf19dad18c23369ca6ae"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

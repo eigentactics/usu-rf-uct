@@ -1,0 +1,11 @@
+# Pinned inputs for build.sh (ESP-IDF v6.1.1; paths relative to $IDF_PATH, ROM ELF relative to esp-rom-elfs/20260528).
+038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f  components/esp_phy/lib/esp32s3/libphy.a
+4e41ca6e20760f240bdb8e06a64def407c82947efdd48a3ff6b1881021421dc0  components/esp_coex/lib/esp32s3/libcoexist.a
+4d60de87cad0fa9519d68e0e40778a68dc61af040853fd0b5c45efa2a010ee94  components/esp_phy/lib/esp32s3/libbtbb.a
+53335f169bf48555d524c3eed180c7a5b4161b1cf4ce08abde12a8e9a8c0fd27  components/esp_phy/lib/esp32s3/libbttestmode.a
+d3e3b808dd21f62c94841c4fffc0e33b6a04a0c0e5357b9a6e8675a1cd107324  components/esp_phy/lib/esp32s3/librftest.a
+513488f088f7806c5a815580fd00e189265962a8824091b1e60618b7f345d0c1  components/bt/controller/lib_esp32c3_family/esp32s3/libbtdm_app.a
+065c30fc564ccb2935d04c6ca351cacb6258056cbf4cb29f44cce2f2df80cdb6  components/esp_wifi/lib/esp32s3/libmesh.a
+04b3b2179877d3fe496c1371758d99b0bb0ea4e4a47369b8ba79160b2a1150c4  components/esp_wifi/lib/esp32s3/libnet80211.a
+4408e504e4c0721d59f4fa733ed4cf0219c718ef787fea00fd8adfdc45fcebe6  components/esp_wifi/lib/esp32s3/libpp.a
+c0ce0f338d1de1bdc6efbef1591779a2a42c1ab7d759d3c6ae8ae63a7dd34cfd  rom:esp32s3_rev0_rom.elf

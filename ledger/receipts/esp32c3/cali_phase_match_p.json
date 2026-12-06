@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbttestmode.a",
+  "archive_sha256": "3a5e0bdac0b8951497472ab0de1e49c382e40a3088f8445934cd2b3cda19f7b7",
+  "member": "bt_rw_v9.o",
+  "offset": 0,
+  "section": ".text.cali_phase_match_p"
+ },
+ "branch_coverage": "3/21",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "cali_phase_match_p",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/cali_phase_match_p.c",
+  "published_sha256": "ae1507500f72df51eaba8a3bd02c6a6af82897880d91a58f4145df739cff7fd8",
+  "sha256": "a1d71d1e87931c6e018bfcea0f12db1f82d6fd1a14b2672a6cbd29ccb205e64f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

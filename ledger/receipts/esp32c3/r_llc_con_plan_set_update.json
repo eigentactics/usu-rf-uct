@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_con_upd.o",
+  "offset": 0,
+  "section": ".text.r_llc_con_plan_set_update"
+ },
+ "branch_coverage": "10/12",
+ "coverage": "candidate",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 20,
+  "digest": "baa4650abfc907489c852cb6325f4a8105651cc7604831412660c4c49c761598"
+ },
+ "historical": false,
+ "ledger_key": "r_llc_con_plan_set_update",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "341ca09c63b4042e427650394c88c0b816343cc7161ad66da5fd2562b620ff7f",
+  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_con_plan_set_update.c",
+  "published_sha256": "ecf2e3951eebd26cfedc2693946d33fdc044bbc4b17d2465b9aa5b5be076a614",
+  "sha256": "4380c37b3504e91986a0a3e07a98ef58200181a4bf7e2123e8a2518c39ce5d5a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

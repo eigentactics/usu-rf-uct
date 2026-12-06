@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_tx_gain.o",
+  "offset": 0,
+  "section": ".text.ram1_wifi_set_tx_gain"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ram1_wifi_set_tx_gain",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ram1_wifi_set_tx_gain.c",
+  "published_sha256": "da9275da5acff6061b67fe343b1e1a69d3911216395091c3c260781417c3a807",
+  "sha256": "a28de229a510395cc8b68d1b8e027e5969db8afaa12b0067f2746870831dad52"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

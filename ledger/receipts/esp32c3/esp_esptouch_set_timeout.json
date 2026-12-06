@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_sniffer.o",
+  "offset": 0,
+  "section": ".text.esp_esptouch_set_timeout"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_esptouch_set_timeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_esptouch_set_timeout.c",
+  "published_sha256": "e57c2aa009af9dc0f82f56d17aa6543c18a221e38ba941719f291533151e5f28",
+  "sha256": "3d89a4a0bc9e0f0329508fccd2c69ac1e031046e5e2d38b5134d547336ba1c2b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

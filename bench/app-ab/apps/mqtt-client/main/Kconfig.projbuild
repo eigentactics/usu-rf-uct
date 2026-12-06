@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "MQTT client"
+    config APP_MQTT_PORT
+        int "mosquitto port on the rig host"
+        default 1883
+    config APP_MQTT_PERIOD_MS
+        int "Upstream publish period (one message per QoS level each period)"
+        default 100
+    config APP_MQTT_PAYLOAD
+        int "Upstream payload length in bytes"
+        default 160
+endmenu

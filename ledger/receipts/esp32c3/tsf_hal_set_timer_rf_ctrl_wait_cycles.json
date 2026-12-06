@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".text.tsf_hal_set_timer_rf_ctrl_wait_cycles"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "tsf_hal_set_timer_rf_ctrl_wait_cycles",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_timer_rf_ctrl_wait_cycles.c",
+  "published_sha256": "f27186badb93e381b4a8dbec555c9b6f4a6200f3b595bcc06edf3342d9306e26",
+  "sha256": "e69ac6303502cb8266800305df2d85c3efc0c6745d22b3e7e885b62183d0e5e0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

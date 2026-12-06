@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_is_in_wifi_slice_threshold"
+ },
+ "branch_coverage": "11/11",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_is_in_wifi_slice_threshold",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_is_in_wifi_slice_threshold.c",
+  "published_sha256": "cb4aefe872064e2e441d22ebcd524fedd2cac363cd8e835de4fd78075da1a2aa",
+  "sha256": "d5c34b357207ba8b4715ea52b8e92c7dcf0e75908dd214fa4299fec5400fd8cc"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

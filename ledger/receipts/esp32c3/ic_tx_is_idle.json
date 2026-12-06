@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_tx_is_idle"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_tx_is_idle",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_tx_is_idle.c",
+  "published_sha256": "f7fbbf77e9567d8fa1e57cf257c317519170c4615fe9d0e5f885b687d6e8c977",
+  "sha256": "df2c67ef0b90dae645a072efcea48080720d0214d78c7d86661674d707527e3f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

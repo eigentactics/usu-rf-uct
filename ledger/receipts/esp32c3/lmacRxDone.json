@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".text.lmacRxDone"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "lmacRxDone",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/lmacRxDone.c",
+  "published_sha256": "a3bd1caf03ee6e2da743b1c89abbfd6d47b98c14771fbbd805ed5063f05e9ea5",
+  "sha256": "bd009ea46838ec88bff729a33b35eb4141ac8ba3c2af7f0a146aeedef6cc1d63"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

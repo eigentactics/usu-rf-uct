@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_init.o",
+  "offset": 12,
+  "section": ".text.phy_rfcal_data_sub"
+ },
+ "branch_coverage": "6/6",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "f02c976c6df2db4c84c04265efadddef2e5f9c6645dcc2b72540ae0aeb4e750b",
+  "cases": 63,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 1,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "phy_rfcal_data_sub",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 18,
+    "survivors": 0,
+    "tried": 18
+   },
+   "instruction": {
+    "caught": 31,
+    "survivors": 2,
+    "tried": 33
+   },
+   "literal": {
+    "caught": 96,
+    "survivors": 0,
+    "tried": 96
+   }
+  },
+  "caught": 145,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 1,
+   "outside-domain": 0
+  },
+  "survivors": 2,
+  "tried": 147,
+  "unreviewed_survivors": 1
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "5fb4bd21c0429102eb349873630c5c1a9bddbc43d32117f36120b73c363ac62b",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "370fcd7998e2341f309ba3f7df8a7fef78766de3211ffc07b10e9548fb5090ba",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/phy_rfcal_data_sub.c",
+  "sha256": "d63fd4020f18d4f47ab84d1095ab3ad57dd5245d34b1b4cbc309c51d8d927101"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

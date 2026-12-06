@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
+  "member": "df.c.o",
+  "offset": 0,
+  "section": ".text.power_up_monitor_timeout"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_mesh_lc::power_up_monitor_timeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/power_up_monitor_timeout.c",
+  "published_sha256": "f0bc0a232f4606322c04f857f79b5596cc65092b0e95ab40dbc1bc530dfe0ca0",
+  "sha256": "f1deca68b582184219a8b20d633d56b4efa4953aebef626cb4621ed5e1c13a19"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

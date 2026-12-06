@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Ledger bodies with graded C sources that no integration block compiled, so the
+# reconstructed firmware still linked their retail code when referenced.
+# Format: <symbol> <source relative to the repository root>; symbol "-" = source only
+esp_wifi_internal_get_fix_rate targets/esp32c3/candidates/parallel-rate/esp_wifi_internal_get_fix_rate.c
+esp_wifi_sta_get_negotiated_phymode_local targets/esp32c3/candidates/parallel-rate/esp_wifi_sta_get_negotiated_phymode_local.c
+ftm_map_bw_param_to_phybw targets/esp32c3/candidates/parallel-rate/ftm_map_bw_param_to_phybw.c
+ieee80211_add_ie_vendor_esp_freq_annon targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_ie_vendor_esp_freq_annon.c
+ieee80211_add_ie_vendor_esp_mesh_group targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_ie_vendor_esp_mesh_group.c
+ieee80211_add_ie_vendor_esp_now_head targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_ie_vendor_esp_now_head.c
+ieee80211_add_ie_vendor_esp_now targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_ie_vendor_esp_now.c
+ieee80211_add_ie_vendor_esp_simple_pair targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_ie_vendor_esp_simple_pair.c
+ieee80211_add_ie_vendor_esp_ssid targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_ie_vendor_esp_ssid.c
+ieee80211_ccmp_encrypt targets/esp32c3/baseline/main/rate_helpers/ieee80211_ccmp_encrypt.c
+ieee80211_find_ext_elem targets/esp32c3/baseline/main/rate_helpers/ieee80211_find_ext_elem.c
+ieee80211_find_ext_ie targets/esp32c3/baseline/main/rate_helpers/ieee80211_find_ext_ie.c
+ieee80211_find_ie_match targets/esp32c3/baseline/main/rate_helpers/ieee80211_find_ie_match.c
+ieee80211_iserp_rateset targets/esp32c3/candidates/parallel-rate/ieee80211_iserp_rateset.c
+ieee80211_psq_cleanup targets/esp32c3/baseline/main/rate_helpers/ieee80211_psq_cleanup.c
+ieee80211_psq_take_tail targets/esp32c3/baseline/main/rate_helpers/ieee80211_psq_take_tail.c
+ieee80211_recv_action_unregister targets/esp32c3/baseline/main/rate_helpers/ieee80211_recv_action_unregister.c
+ieee80211_regdomain_get_country_info oracle/rv32/candidates/ieee80211_regdomain_get_country_info.c
+ieee80211_regdomain_max_tx_power oracle/rv32/candidates/ieee80211_regdomain_max_tx_power.c
+ieee80211_rfid_locp_recv_close oracle/rv32/candidates/ieee80211_rfid_locp_recv_close.c
+ieee80211_rfid_locp_recv_open oracle/rv32/candidates/ieee80211_rfid_locp_recv_open.c
+ieee80211_send_action_unregister targets/esp32c3/baseline/main/rate_helpers/ieee80211_send_action_unregister.c
+ieee80211_set_user_sup_rate targets/esp32c3/candidates/parallel-rate/ieee80211_set_user_sup_rate.c
+ieee80211_wme_initparams oracle/rv32/candidates/ieee80211_wme_initparams.c
+phymode2str targets/esp32c3/candidates/parallel-rate/phymode2str.c
+register_ieee80211_rfid_locp_recv_cb oracle/rv32/candidates/register_ieee80211_rfid_locp_recv_cb.c
+scan_set_home_chan_dwell_time oracle/rv32/candidates/scan_set_home_chan_dwell_time.c
+scan_set_max_offchan_duration oracle/rv32/candidates/scan_set_max_offchan_duration.c
+unregister_ieee80211_rfid_locp_recv_cb oracle/rv32/candidates/unregister_ieee80211_rfid_locp_recv_cb.c
+wifi_nvs_get_low_rate_enable oracle/rv32/candidates/wifi_nvs_get_low_rate_enable.c
+wifi_nvs_get_sta_listen_interval oracle/rv32/candidates/wifi_nvs_get_sta_listen_interval.c
+wifi_nvs_set_sta_listen_interval oracle/rv32/candidates/wifi_nvs_set_sta_listen_interval.c
+wifi_nvs_validate_phymode oracle/rv32/candidates/wifi_nvs_validate_phymode.c
+wifi_recycle_rx_pkt targets/esp32c3/baseline/main/rate_helpers/wifi_recycle_rx_pkt.c
+- targets/esp32c3/baseline/main/rate_helpers/ieee80211_crypto_cipher_data.c
+- oracle/rv32/candidates/sms4_encap.c
+- oracle/rv32/candidates/sms4_decap.c
+- oracle/rv32/candidates/gcmp_encap.c
+- oracle/rv32/candidates/gcmp_decap.c

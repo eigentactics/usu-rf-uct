@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_route.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_combine_multi_redundant_ack"
+ },
+ "branch_coverage": "4/13",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_combine_multi_redundant_ack",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_combine_multi_redundant_ack.c",
+  "published_sha256": "b39c01724bc4c05606c8dcdc97d8c30c27695dbc92a0144b9af535be5469ed63",
+  "sha256": "213630237e2e3b60ee21cbaa19e89dd0e5e614a61d8ecac3a93283bd4f3374e6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

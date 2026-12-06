@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "coexist_scheme.o",
+  "offset": 0,
+  "section": ".text.coex_wifi_channel_get"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "coex_wifi_channel_get",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_channel_get.c",
+  "published_sha256": "80607e4a6eab249c6096ffe42464404377e5069b395fadd7edd341e48dd7e25e",
+  "sha256": "2465d63dc8c315682eb1b3d7e77901a5c568f70bbe349092ad794e5443e76912"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

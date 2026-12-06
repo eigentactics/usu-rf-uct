@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_set_lpclk_cycle_time"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_set_lpclk_cycle_time",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_set_lpclk_cycle_time.c",
+  "published_sha256": "85ef003209d7a78b42e32da81fcf1d32f7df272c0a374188ef700e10f944bdcc",
+  "sha256": "d233a3b3b166601ebecf38eddd2d8b3b778da5473f4dbfb951fc6bd2cd0c230f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

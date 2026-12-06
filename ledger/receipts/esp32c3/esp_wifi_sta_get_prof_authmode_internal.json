@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_sta_get_prof_authmode_internal"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_sta_get_prof_authmode_internal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_sta_get_prof_authmode_internal.c",
+  "published_sha256": "2b8fde519e601c2d70218fc06c05052303f2c6fbc72135020ddbc6c9c171444b",
+  "sha256": "6575a2f598d155f8643f28fe3379a002b63ec3173866c6e98ce66876f37ef0d4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

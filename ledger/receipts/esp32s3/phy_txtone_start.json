@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_feature.o",
+  "offset": 32,
+  "section": ".text.phy_txtone_start"
+ },
+ "branch_coverage": "0/0",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "15eb3edbfb1835f96677b9abd2d08f85a5bd6ff03c663d424b420a5fe8b0861b",
+  "cases": 62,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 30,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "phy_txtone_start",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 55,
+    "survivors": 4,
+    "tried": 59
+   },
+   "instruction": {
+    "caught": 69,
+    "survivors": 4,
+    "tried": 73
+   },
+   "literal": {
+    "caught": 138,
+    "survivors": 25,
+    "tried": 163
+   }
+  },
+  "caught": 262,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 3,
+   "outside-domain": 0
+  },
+  "survivors": 33,
+  "tried": 295,
+  "unreviewed_survivors": 30
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "abf5f5cc387d500a39038dd8b7b15e47962ed1a5f6655acf93c9811b5fa1c714",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "3f8768aae0a23d4670d9b113c899e87cfca05ef10d3cc03eec486f3d59e8de79",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/phy_txtone_start.c",
+  "sha256": "8d270ccb6af0a3041fdc4507fc3dfaeda727c78642e32ed92c5822d63bef6e3d"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

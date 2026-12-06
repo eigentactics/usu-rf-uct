@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_infra_if_second.c.obj",
+  "offset": 0,
+  "section": ".text.second_netif_ra_send"
+ },
+ "branch_coverage": "9/9",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "second_netif_ra_send",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/second_netif_ra_send.c",
+  "published_sha256": "58d351c28029bfb76f28b1f0044126465467f4d6242fe1b030a881bc4c1c78a8",
+  "sha256": "69820e1c699d02013b6ed23e73c52d57cc425121c6738c576aa9e5b2a43d112f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

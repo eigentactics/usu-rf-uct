@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.wifi_deinit_in_caller_task"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_deinit_in_caller_task",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_deinit_in_caller_task.c",
+  "published_sha256": "2c7f3c40480e9832b6c35c9fa857cd3ef4e8ecf3bc5ab9aef39c347956c6f113",
+  "sha256": "a9ea15d017b6b3a1112d4f49d8e3f46969028739579f7ef73639de33a526016f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

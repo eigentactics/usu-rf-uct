@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_disconnect.o",
+  "offset": 0,
+  "section": ".text.r_llc_hci_disconnected_dis"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 14,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "r_llc_hci_disconnected_dis",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e91c01aa90af00e76dcc1398521504d7e87b7f7cad9c0d93b80fe3ad353b977d",
+  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_disconnected_dis.c",
+  "published_sha256": "4c5833669e6687cd793475de93523740fb9272c0e8c3d2ba85209e6a70aeabf0",
+  "sha256": "7db9dc0454db96d4b57a38746ca54fba850bcd9a0fbcd6c96a543d920559bea4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

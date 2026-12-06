@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
+  "member": "df_srv.c.o",
+  "offset": 0,
+  "section": ".text.wanted_lanes_get"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_mesh_lc::wanted_lanes_get",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/wanted_lanes_get.c",
+  "published_sha256": "fce8b22cde8c95dccecf4c5f22863f614d14d5409bb1d53aaf43feac431906c8",
+  "sha256": "a7e7eaa3342280211a1a9066683395c55db0971ba47d74f7859e9b34e83bc37d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

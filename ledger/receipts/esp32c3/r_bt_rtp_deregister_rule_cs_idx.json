@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_txpwr.o",
+  "offset": 0,
+  "section": ".text.r_bt_rtp_deregister_rule_cs_idx"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "r_bt_rtp_deregister_rule_cs_idx",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_bt_rtp_deregister_rule_cs_idx.c",
+  "published_sha256": "c2c2dfb77eb297597d4eb0664335529b5eff075bc3e40f338956eae2b109424a",
+  "sha256": "87afa14d15e838b1cd1a014cb631106f7dfe231f77bc8ed505bf2c64b5c25b51"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

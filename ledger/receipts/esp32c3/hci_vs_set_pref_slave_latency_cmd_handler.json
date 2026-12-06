@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_hci.o",
+  "offset": 0,
+  "section": ".text.hci_vs_set_pref_slave_latency_cmd_handler"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hci_vs_set_pref_slave_latency_cmd_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hci_vs_set_pref_slave_latency_cmd_handler.c",
+  "published_sha256": "e9125218aafa6adda6d64e151594235d998ad4f0ccc90182ac5d91f279fd47cd",
+  "sha256": "98775baf0ee7a3fb89c085933c1706b0c30819e5e36e5fe034af4774d0d98ae7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

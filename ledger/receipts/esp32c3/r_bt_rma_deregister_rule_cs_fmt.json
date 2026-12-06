@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_multi_antena.o",
+  "offset": 0,
+  "section": ".text.r_bt_rma_deregister_rule_cs_fmt"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 16,
+  "digest": "5c033634aa02da9d79cd85e525bb3870f4bd5767e4ad1cf9487301681fa52796"
+ },
+ "historical": false,
+ "ledger_key": "r_bt_rma_deregister_rule_cs_fmt",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "639602f908a173348640f6addf00bcbd4aaf792746719558341cae2edc5bbb03",
+  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_bt_rma_deregister_rule_cs_fmt.c",
+  "published_sha256": "11483c13dc3879e7b5911179c4afc7c7c0532fd2881d7f24d0959dc48c9428e2",
+  "sha256": "add580b31443a834d877255e118fa48487299b9d2238f6460b24e7f4653d1a50"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

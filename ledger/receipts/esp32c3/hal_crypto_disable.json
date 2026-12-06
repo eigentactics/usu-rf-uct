@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_crypto.o",
+  "offset": 0,
+  "section": ".text.hal_crypto_disable"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_crypto_disable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_crypto_disable.c",
+  "published_sha256": "a187f858e9968dbd657d55ff7ca100230e6be758a251c436073a31f2f6e7c001",
+  "sha256": "c7114331cba8abf4dd8f71d577a16213fdfab9de6a9a33ce5a20f8ce538c85a0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

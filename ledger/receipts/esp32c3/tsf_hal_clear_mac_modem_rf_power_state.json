@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".text.tsf_hal_clear_mac_modem_rf_power_state"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "tsf_hal_clear_mac_modem_rf_power_state",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_clear_mac_modem_rf_power_state.c",
+  "published_sha256": "42c379cb4db7e281238196422b7c2331c93d8288df254599ecbbc3f99586d59c",
+  "sha256": "c55692683043ebe3ef76a9b5688c4cfda959d000ce7bf14061de215c62ac18d2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

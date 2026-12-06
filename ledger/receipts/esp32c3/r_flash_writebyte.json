@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "flash.o",
+  "offset": 0,
+  "section": ".text.r_flash_writebyte"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "r_flash_writebyte",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "98ab3c43df2049ff576ad113a3605f213fc06a2a559ae84bdeaa6b1c49ba105d",
+  "recorded_in_commit": "c5af16dc09fd3aa4b4a7f2a936f8e5d0a53e0a0f"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_flash_writebyte.c",
+  "published_sha256": "aff3fc0cf9fdce0933e4ab3b701fe1d5390b6ab00e5bac33e7f90ce948d455ed",
+  "sha256": "618948be882d16bf9e3f6fb9d9a877f2d0260c1a7e93b1ff8389a0a1e9cb509f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

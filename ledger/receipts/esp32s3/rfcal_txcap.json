@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_tx_cal.o",
+  "offset": 32,
+  "section": ".text.rfcal_txcap"
+ },
+ "branch_coverage": "22/22",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
+   "libunicorn.so.2": "8c7b2223f9fa243c",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "ed967cb2c8f72e836f3521b2d4e99bcf39e2bc83dcd982302574b18f56737337",
+  "cases": 748,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 14,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "rfcal_txcap",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 240,
+    "survivors": 0,
+    "tried": 240
+   },
+   "immediate": {
+    "caught": 102,
+    "survivors": 6,
+    "tried": 108
+   },
+   "instruction": {
+    "caught": 115,
+    "survivors": 8,
+    "tried": 123
+   },
+   "literal": {
+    "caught": 96,
+    "survivors": 0,
+    "tried": 96
+   }
+  },
+  "caught": 553,
+  "survivor_approval": "none",
+  "survivor_classes": {
+   "equivalent": 0,
+   "outside-domain": 0
+  },
+  "survivors": 14,
+  "tried": 567,
+  "unreviewed_survivors": 14
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "dec3706712a6e8e005a6de849ed91882136f49ecc28b59477e2ab10b81088014",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "761d5e272a122b97fbcd194d0c6550c65171b02229634b2f90d7b50a8246a04b",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/rfcal_txcap.c",
+  "sha256": "e69c247339772c3a779238f888ea3832479add6cb90f687da8255427441d3f8f"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

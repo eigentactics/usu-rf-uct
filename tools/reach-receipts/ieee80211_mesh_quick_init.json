@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ieee80211_mesh_quick_init",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_mesh_quick.o",
+  "section": ".text.ieee80211_mesh_quick_init",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "d3ad22b76c557378d31539f044ca4815dfde509aae44fde4bdbff572387cd863",
+   "caller": "wifi_mesh_ie_init_progress",
+   "site": null,
+   "workload": "candidates-03/p11-mesh-20261130T003505-5e8edb/01.1",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/candidates-03/p11-mesh-20261130T003505-5e8edb/01.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "d3ad22b76c557378d31539f044ca4815dfde509aae44fde4bdbff572387cd863",
+   "caller": "wifi_mesh_ie_init_progress",
+   "site": null,
+   "workload": "candidates-03/p11-mesh-20261130T003505-5e8edb/02.1",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/candidates-03/p11-mesh-20261130T003505-5e8edb/02.1/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}

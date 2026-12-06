@@ -1,0 +1,173 @@
+{
+ "_doc": "Archive-level milestones (lane area-archive-out.md). status 'out': the archive is left out of the link in every image that linked it (tools/archive-out/archive_out.cmake), and the check scripts default to leaving it out (archives.py out-list); C3_ARCHIVE_IN=<name> brings one back for debugging only and verify_tip refuses it. Keys equal sdk/c3-radio-archives.sha256 (test_archive_out.py).",
+ "archives": {
+  "libbtdm_app.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-08",
+   "method": "identity",
+   "built_from": "dfe322db"
+  },
+  "libbtdm_app_flash.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "ble-flash"
+   ],
+   "evidence": "evidence/archive-out-09",
+   "method": "board",
+   "built_from": "a2df7bfa",
+   "note": "27 retail strings provided in C as graded data rows; identity with the archive linked; paired BLE GATT board runs 6/6 on p6"
+  },
+  "libble_mesh.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "ble-mesh",
+    "ble-mesh-prov"
+   ],
+   "evidence": "evidence/archive-out-12",
+   "method": "identity",
+   "built_from": "56ceae3d"
+  },
+  "log_compressed/libble_mesh.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "ble-mesh-lc"
+   ],
+   "evidence": "evidence/archive-out-13",
+   "method": "identity",
+   "built_from": "56ceae3d"
+  },
+  "libcoexist.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "ble-flash",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-02",
+   "method": "identity",
+   "built_from": "89899d71"
+  },
+  "libbtbb.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "ble-flash",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-04",
+   "method": "identity",
+   "built_from": "ff915764"
+  },
+  "libbttestmode.a": {
+   "status": "not-pursued",
+   "since": "2026-12-01",
+   "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
+  },
+  "libphy.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "ble-flash",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-05",
+   "method": "identity",
+   "built_from": "7870225e"
+  },
+  "librftest.a": {
+   "status": "not-pursued",
+   "since": "2026-12-01",
+   "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
+  },
+  "libcore.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "ble-flash",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-03",
+   "method": "identity",
+   "built_from": "ff915764"
+  },
+  "libespnow.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "espnow-pair",
+    "wifi-peer"
+   ],
+   "evidence": "evidence/archive-out-10",
+   "method": "identity",
+   "built_from": "56ceae3d"
+  },
+  "libmesh.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi-peer"
+   ],
+   "evidence": "evidence/archive-out-11",
+   "method": "identity",
+   "built_from": "28f4a986"
+  },
+  "libnet80211.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "ble-flash",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-07",
+   "method": "identity",
+   "built_from": "2b50aa22"
+  },
+  "libpp.a": {
+   "status": "out",
+   "since": "2026-12-01",
+   "images": [
+    "wifi",
+    "ble",
+    "ble-flash",
+    "coex-station"
+   ],
+   "evidence": "evidence/archive-out-06",
+   "method": "identity",
+   "built_from": "ff915764"
+  },
+  "libsmartconfig.a": {
+   "status": "not-pursued",
+   "since": "2026-12-01",
+   "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
+  },
+  "libwapi.a": {
+   "status": "hardware-blocked",
+   "since": "2026-12-01",
+   "note": "needs a WAPI AP (owner: hardware-blocked, not pursued)"
+  },
+  "libopenthread_br.a": {
+   "status": "hardware-blocked",
+   "since": "2026-12-01",
+   "note": "needs an 802.15.4 RCP (owner: hardware-blocked, not pursued)"
+  }
+ }
+}

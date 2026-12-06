@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "coex_schm.o",
+  "offset": 0,
+  "section": ".text.coex_schm_wakeup_flag_get"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_flash::coex_schm_wakeup_flag_get",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_wakeup_flag_get.c",
+  "published_sha256": "d49372583aaa03da05edb7c5625bf41b7eb446a4b1df3a79c9989c328e8f40d0",
+  "sha256": "83f2f78f9fddc88aa9e213ee7a5731c7d647a378ab6a19de000693a1c96a9ea2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

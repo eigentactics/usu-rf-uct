@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".text.hal_disable_softap_tsf"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_disable_softap_tsf",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_disable_softap_tsf.c",
+  "published_sha256": "0c369b7ff503fa55a16d93eedbb472b8e9a4b78df0bc76b10524e1f3b0064bb1",
+  "sha256": "18781d2bcee813f17d2a170c99c8dd365eb76180a0d8e709b2e23f78660df612"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

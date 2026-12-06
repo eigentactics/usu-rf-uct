@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-C3 Prime — Bluetooth Controller &amp; Mesh Architecture Explainer</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --good: #15803d;
+    --good-bg: #f0fdf4;
+    --good-border: #bbf7d0;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --bad-border: #fecaca;
+    --code-bg: #f1f5f9;
+    --pre-bg: #0f172a;
+    --pre-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b; --border: #273449;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-soft: #172554;
+      --good: #4ade80; --good-bg: #052e16; --good-border: #166534;
+      --warn: #fbbf24; --warn-bg: #2e1f05; --warn-border: #854d0e;
+      --bad: #f87171; --bad-bg: #2c0b0e; --bad-border: #7f1d1d;
+      --code-bg: #1e293b; --pre-bg: #020617; --pre-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b; --border: #273449;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-soft: #172554;
+    --good: #4ade80; --good-bg: #052e16; --good-border: #166534;
+    --warn: #fbbf24; --warn-bg: #2e1f05; --warn-border: #854d0e;
+    --bad: #f87171; --bad-bg: #2c0b0e; --bad-border: #7f1d1d;
+    --code-bg: #1e293b; --pre-bg: #020617; --pre-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem;
+  }
+  h1 { margin: 0 0 0.35rem; font-size: 1.75rem; line-height: 1.2; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  button.theme-btn {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; font-size: 0.85rem;
+    box-shadow: var(--shadow); white-space: nowrap;
+  }
+  h2 { margin: 2.25rem 0 0.75rem; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin: 1rem 0 1.5rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.9rem 1rem; box-shadow: var(--shadow);
+  }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.45rem; font-weight: 700; margin: 0.15rem 0; }
+  .card .s { font-size: 0.82rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--surface); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-alt); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  code { background: var(--code-bg); padding: 0.12rem 0.35rem; border-radius: 4px; font-size: 0.86em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: var(--pre-bg); color: var(--pre-text); padding: 1rem 1.15rem; border-radius: 10px; overflow-x: auto; font-size: 0.84rem; line-height: 1.45; }
+  .pill { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; border: 1px solid transparent; }
+  .good { background: var(--good-bg); color: var(--good); border-color: var(--good-border); }
+  .warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .bad  { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+  .callout {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 0.85rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 0.93rem;
+  }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.3rem 0; }
+  .callout.warnbox { background: var(--warn-bg); border-left-color: var(--warn); }
+  .foot { color: var(--muted); font-size: 0.85rem; margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .tbl-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ESP32-C3 Bluetooth Controller &amp; BLE Mesh Architecture</h1>
+      <p class="subtitle">How the 5 reconstructed Bluetooth archives work (4,608 ledger bodies, 55.4% of the 8,321 in ESP32-C3 Prime), what verification caught, and candid confidence ratings per subsystem. Numbers from the ledger at main <code>d22a1f75</code> (2026-11-29), computed by <code>tools/bt_explainer_stats.py</code>.</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">Toggle theme</button>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="k">Bluetooth scope</div>
+      <div class="v">4,608 bodies</div>
+      <div class="s">5 archives (2 ledger spellings of libbtdm_app, 2 builds of libble_mesh)</div>
+    </div>
+    <div class="card">
+      <div class="k">libbtdm_app.a</div>
+      <div class="v">75.9% / 72.8%</div>
+      <div class="s">branches, 1,175 + 340 bodies · 1,168 strong</div>
+    </div>
+    <div class="card">
+      <div class="k">libbtdm_app_flash.a</div>
+      <div class="v">58.5%</div>
+      <div class="s">3,707/6,342 branches (29.0% before today's searches) · 899 strong</div>
+    </div>
+    <div class="card">
+      <div class="k">libble_mesh.a (×2)</div>
+      <div class="v">95.3% / 95.2%</div>
+      <div class="s">branches · emulator only: <strong>not in any firmware build</strong></div>
+    </div>
+  </div>
+
+  <h2>1. The Stack at a Glance</h2>
+  <p>ESP32-C3 is a BLE-only (Bluetooth 5.0 LE, no Classic BR/EDR) RISC-V SoC built around a <strong>CEVA RivieraWaves RW-BLE 5.x</strong> baseband IP core, patched and wrapped by Espressif for ESP-IDF v6.1.1. Almost half of the controller logic lives in mask ROM; the prebuilt archives supply RAM/flash patches, vendor HCI commands, coexistence hooks, hardware baseband bring-up, and BLE Mesh v1.1.</p>
+
+<pre>
++-----------------------------------------------------------------------------+
+|  ESP-IDF Host (NimBLE / Bluedroid)  +  BLE Mesh v1.1 (libble_mesh.a, 651×2) |
+|    • Directed Forwarding (df.c.o), Remote Provisioning (rpr_*.c.o),         |
+|      BLOB Transfer (mbt_*.c.o), Private Beacons, Subnet Bridging            |
++------------------------------------+----------------------------------------+
+                                     | VHCI / H4TL (r_vhci_*, r_h4tl_*)
+                                     v
++-----------------------------------------------------------------------------+
+|  HCI Layer (hci_*.o, vshci_task.o) — in libbtdm_app.a / libbtdm_app_flash.a |
+|    • Command unpack/dispatch, ACL/event packing, Espressif vendor QA cmds   |
++------------------------------------+----------------------------------------+
+                                     | KE messages (r_ke_msg_*, TASK_LLM/LLC)
+                                     v
++------------------------------------+----------------------------------------+
+|  LLM (Link Layer Manager)          |  LLC (Link Layer Control, per-link)    |
+|    • Adv sets, scan/init state,    |    • LLCP state machines: enc, PHY,    |
+|      dup filter, RPA/white list    |      con_upd, DLE, ping, ch_map        |
++------------------------------------+----------------------------------------+
+                                     | LLD activity APIs (r_lld_*_start/stop)
+                                     v
++-----------------------------------------------------------------------------+
+|  LLD (Link Layer Driver)  +  RW Scheduler (sch_arb, sch_plan, sch_prog,     |
+|                                            sch_slice, sch_alarm)            |
+|    • Advertising, Scan, Init, Sync, Per-Adv, Connection, Test activities    |
+|    • Builds Exchange Table + Control Structures + TX/RX descriptors         |
++------------------------------------+----------------------------------------+
+                                     | Exchange Memory (0x3fcb0000 via
+                                     | r_plf_funcs_p[188/4]) &amp; MMIO 0x60031000
+                                     v
++------------------------------------+----------------------------------------+
+|  BLE Baseband &amp; Coex (libbtbb.a, 35 bodies)  |  RF Test Mode                |
+|    • BB init, modem/coex PTI regs,           |  (libbttestmode.a, 217)      |
+|      sleep clock sync, AES/timer MMIO        |  • Direct RF/PHY test cases  |
++-----------------------------------------------------------------------------+
+</pre>
+
+  <h2>2. Why There Are Two Controller Archives: <code>libbtdm_app.a</code> vs <code>libbtdm_app_flash.a</code></h2>
+  <p>This is the single most important architectural quirk of the ESP32-C3 Bluetooth stack:</p>
+  <ul>
+    <li><strong><code>libbtdm_app.a</code> (1,515 bodies: 1,175 + 340 under the <code>components/bt/...</code> spelling)</strong> is the default IRAM/ROM-table build. Nearly every cross-module call goes indirectly through five global function-pointer tables populated at boot from ROM/patch tables:
+      <code>r_ip_funcs_p</code> (LLD/LLC/LLM/HCI/SCH internal IP slots),
+      <code>r_modules_funcs_p</code> (KE/CO/AES/NVDS/ECC/PTI module slots),
+      <code>r_osi_funcs_p</code> (FreeRTOS / interrupt / RNG / critical-section hooks),
+      <code>r_plf_funcs_p</code> (platform config <code>+56</code>, assert <code>+8/+12/+16</code>, exchange-memory mapper <code>+188</code>),
+      and <code>bt_rf_coex_hooks_p</code> (Wi-Fi/BLE coexistence callbacks).
+      Espressif layers bugfixes onto mask ROM by registering <code>*_hack</code> and <code>*_eco</code> replacements into those tables at init time.</li>
+    <li><strong><code>libbtdm_app_flash.a</code> (1,539 bodies)</strong> is the flash-linked variant (<code>CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY</code>). Many functions that use indirect <code>r_ip_funcs_p</code>/<code>r_modules_funcs_p</code> slots in <code>libbtdm_app.a</code> instead emit <em>direct</em> RV32 <code>auipc+jalr</code> calls, sometimes to a <em>different</em> function (a <code>_hack</code> variant, or an inlined getter), and it includes extra flash-only helpers such as <code>ble_log_async_*</code> and <code>rwip_aes_encrypt_sync</code>.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Why this matters for the C:</strong> a C body shared by both builds (<code>rate_helpers/NAME.c</code>) that calls through a ROM-table slot is right for the IRAM build and can be wrong for the flash build. Bugs #45 and #46 were this class: in the flash build slot 2212 is <code>r_lld_scan_start_eco</code>, not <code>r_llm_le_scan_duplicate_opt_get</code>, and slot 1512 is ROM's un-hacked check, not <code>r_llc_con_upd_param_in_range_hack</code>. <code>tools/flash_slot_audit.py</code> now compiles every flash body as the flash build does and compares each slot it reads with the retail call site (<a href="fixtures/flash-slot-audit/README.md">flash-slot-audit</a>). It found two more oracle-visible sites (<code>r_flash_identify</code>, <code>r_lld_scan_process_pkt_rx_ext_adv</code>), both now flash copies.
+  </div>
+
+  <div class="callout">
+    <strong>Verification insight (in-arena <code>ret_by_cb</code>):</strong> The RV32 differential harness compares the 16 KiB <code>ARENA</code> (<code>0x400000..0x404000</code>) byte-for-byte. Early fixtures pointed <code>ke_malloc</code> and exchange memory outside <code>ARENA</code>, which hid all struct/descriptor writes. Per-callback <code>ret_by_cb</code> results pointing them into <code>ARENA</code> lifted the top controller bodies from <strong>1–7% to 69–78% mutation kill rates</strong>. This morning's case searches (<a href="fixtures/search-btflash/README.md">search-btflash</a>, <a href="fixtures/search-btapp/README.md">search-btapp</a>) use the same mechanism: retail is the only oracle that chooses a case, under a written input domain (no forged pointers, ids and lengths in range, assert exits rejected).
+  </div>
+
+  <h2>3. Subsystem Inventory &amp; Candid Confidence Ratings</h2>
+  <p>Branch coverage is the ledger's <code>branch_coverage</code> summed per archive: retail conditional-branch sites reached both ways, over all sites. Strength is the ledger's <code>evidence_strength</code> (<code>strong</code> = every branch both ways). Every body passes its verifier in normal mode; the mutation column is older than this morning's searches.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Archive / Layer</th>
+        <th>Bodies</th>
+        <th>Branch Coverage</th>
+        <th>Strength</th>
+        <th>Mutation Kill</th>
+        <th>Confidence</th>
+        <th>Candid Assessment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>libbtbb.a</code></strong><br>Baseband bring-up &amp; clock/PTI</td>
+        <td>35</td>
+        <td>11/11 (100.0%)</td>
+        <td>35 strong</td>
+        <td><strong>93.3%</strong><br>(1,042/1,117, strict survey 11-28)</td>
+        <td><span class="pill good">High</span></td>
+        <td>Small, self-contained MMIO register programming. Every branch and nearly every arithmetic/constant mutant is killed.</td>
+      </tr>
+      <tr>
+        <td><strong><code>libbtdm_app.a</code></strong><br>BLE Controller (HCI/LLM/LLC/LLD/SCH), IRAM build</td>
+        <td>1,175 + 340</td>
+        <td>3,236/4,261 (<strong>75.94%</strong>)<br>1,457/2,001 (<strong>72.81%</strong>, <code>components/bt/...</code>)</td>
+        <td>930 + 238 strong<br>245 + 102 partial</td>
+        <td><strong>50.5%</strong> baseline (11-28)<br>top 18 lifted to 62–78%</td>
+        <td><span class="pill warn">Medium-High</span></td>
+        <td>Up from 71.98% / 68.27% after a strict-domain search round (+260 outcomes on 97 bodies, no divergence under the strict rules). 1,569 exempt sites remain (143 assert exits, 761 never executed, 665 one-way). The big bodies (<code>btdm_controller_init</code> 2/56, <code>r_lld_scan_start</code> 13/54) need hand fixtures. Not re-surveyed for mutation kills since the searches.</td>
+      </tr>
+      <tr>
+        <td><strong><code>libbtdm_app_flash.a</code></strong><br>Flash-linked BLE Controller</td>
+        <td>1,539</td>
+        <td>3,707/6,342 (<strong>58.45%</strong>)</td>
+        <td>899 strong<br>588 partial<br>52 none</td>
+        <td><strong>34.3%</strong> (25,407/74,116)<br><em>surveyed at 23.9% coverage; stale</em></td>
+        <td><span class="pill warn">Medium</span></td>
+        <td>From 23.9% at Milestone 46 to 58.45%: lane A's 100%-instruction fixtures (M47–M53) plus two case-search passes (1,520 searched cases, then structure seeds). Three C bugs (#45–#47) and two slot-audit sites were all flash-only. <strong>239 entries carry an <code>integration_risk</code>:</strong> they call through <code>r_modules_funcs_p</code>, which no flash member sets up, and fail when the oracle models the table unset. Only a board run settles those. The mutation survey predates the coverage doubling; a resurvey is queued (lane C).</td>
+      </tr>
+      <tr>
+        <td><strong><code>libble_mesh.a</code> (×2)</strong><br>BLE Mesh v1.1 (std + log_compressed)</td>
+        <td>651 + 651</td>
+        <td>3,505/3,677 (<strong>95.32%</strong> std)<br>3,500/3,676 (<strong>95.21%</strong> lc)</td>
+        <td>576 / 573 strong<br>19 none each</td>
+        <td>Not yet surveyed</td>
+        <td><span class="pill good">High</span> emulator<br><span class="pill bad">None</span> firmware</td>
+        <td>From 25.5% (11-28) to 90.1% by lane A's CmpLog search and hand fixtures, then to 95.3% by this morning's strict search (<code>bt_mesh_directed_forwarding_ctl_recv</code> 146 → 192/238), with 21 C bugs caught on the way. <strong>But no build enables <code>CONFIG_BLE_MESH_V11_SUPPORT</code>, so the mesh C has never been compiled into firmware</strong>: all of this is emulator evidence, with no link, placement or on-air check. Also: <code>verify_ble_mesh.py</code> has no hard coverage/exemption gate, and 120 std / 93 lc bodies fail <code>C3_STRICT_LOGS=1</code> (empty C log format strings).</td>
+      </tr>
+      <tr>
+        <td><strong><code>libbttestmode.a</code></strong><br>RF/PHY Direct Test Mode</td>
+        <td>217</td>
+        <td>192/451 (42.57%)</td>
+        <td>159 strong<br>58 partial</td>
+        <td><strong>48.8%</strong><br>(4,833/9,899, 11-28)</td>
+        <td><span class="pill warn">Medium</span></td>
+        <td>Factory/RF test-mode routines; unchanged since Milestone 46. Lowest operational priority after the real controller and Mesh paths; no workload reaches it.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>4. Graded Is Not Built: This Morning's Integration Bug</h2>
+  <div class="callout warnbox">
+    <strong>Four flash fixes were graded but never shipped.</strong> Until <code>3ffa5ed6</code>, <code>integration.cmake</code> compiled the shared <code>rate_helpers/NAME.c</code> for four <code>libbtdm_app_flash.a</code> bodies while the ledger and the emulator graded the fixed <code>btdm_flash_helpers/NAME.c</code>: <code>f_lld_adv_rep_ind_handler_hack</code> (#45), <code>ll_connection_param_rsp_handler</code> (#46), <code>r_lld_init_process_pkt_rx_adv_ext_ind</code> (#47) and <code>f_hci_le_set_ext_scan_rsp_data_cmd_handler</code>. #45 and #47 were live in the flash firmware; #46 was masked on the board only because the table shim's slot holds the <code>_hack</code>.
+  </div>
+  <p><code>tools/graded_built_audit.py</code> now checks, for every ledger entry with a source, that the defining object in the built ELF (found through <code>.debug_aranges</code>, since the linker map cannot tell two <code>NAME.c</code> copies apart) comes from that source. On a removed-flash build of <code>1d184879</code> (just before the fix) it reports exactly <strong>4 mismatches</strong> and exits 1; on main it reports 0 for the Wi-Fi image, the BLE IRAM build and the BLE flash build, and its <code>--static</code> mode runs in the unit suite. <code>check-wifi-workloads.sh</code> and <code>check-ble-workload.sh</code> require it to pass (<a href="fixtures/graded-built-01/README.md">graded-built-01</a>).</p>
+  <p>The same audit lists what no build compiles at all: <strong>all 1,302 libble_mesh entries</strong>, and 7 option-gated Wi-Fi scan-path entries in the BLE builds.</p>
+
+  <h2>5. Hardware Evidence</h2>
+  <table>
+    <thead><tr><th>Run</th><th>What it showed</th><th>Weight</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="fixtures/ble-board/rounds-8019237/outcome.json">ble-board/rounds-8019237</a><br>$RIG_HOST_2, before <code>3ffa5ed6</code></td>
+        <td>Two alternating retail-flash / removed-flash rounds: all four scenarios passed controller init, advertising, connect, GATT read, write, verify and disconnect. The reconstructed IRAM controller had passed the same workload earlier (<a href="ble-workload.md">ble-workload.md</a>).</td>
+        <td><span class="pill warn">Partial</span> The flash image linked the shared <code>rate_helpers/</code> copies of the four bodies above, so it did not contain the graded flash code.</td>
+      </tr>
+      <tr>
+        <td><a href="fixtures/ble-gate-01/README.md">ble-gate-01</a><br>$BUILD_HOST, main <code>6c4d8eaf</code></td>
+        <td>The first board check of the flash build with the fixes. Every scenario, <strong>retail included</strong>, reached <code>advertising</code>, then the host saw no advertiser in 30 s; a plain scan on $BUILD_HOST's adapter finds 0 devices.</td>
+        <td><span class="pill bad">Inconclusive</span> A rig fault, not a firmware result. The current flash build is not confirmed on hardware.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>No hardware run has exercised BLE Mesh (it is not built), <code>libbttestmode.a</code>, or the 239 flash entries' <code>r_modules_funcs_p</code> paths specifically. The BLE workload is a single advertise/connect/GATT echo, so most controller branches it reaches are the common ones.</p>
+
+  <h2>6. Real Bugs Caught by Differential Verification</h2>
+  <p>Lane A's log numbers <strong>47 bugs</strong> (#1–#47) in previously accepted C; the lane C brief reserves numbers through #48 and starts new ones at #49. This morning's searches and audits in Claude's lane found <strong>4 more C divergences</strong> and the integration bug above, recorded in the fixture READMEs without lane A numbers.</p>
+  <ul>
+    <li><strong>19 numbered + 2 new in <code>libble_mesh.a</code></strong>:
+      swapped switch cases <code>2/3</code> in <code>path_state.c</code>; inverted <code>use_uuid ? 1U : 2U</code> in <code>bt_mesh_rpr_srv_recv_link_ack.c</code>; double <code>bt_mesh_ext_config_get()</code> loops in <code>bt_mesh_determine_block_status.c</code> and <code>bt_mesh_send_block.c</code>; jump-to-<code>.rodata</code> crash in <code>bt_mesh_cancel_blob_receive.c</code>; five protocol bugs in <code>bt_mesh_directed_forwarding_ctl_recv.c</code> (inverted <code>dst</code>/<code>rx_addr</code>, wrong cred filter, <code>sub</code> for <code>disc</code>, spurious <code>break;</code>, <code>/1000</code> for <code>/100</code>); missing <code>dep_mutex</code> arg in <code>forwarding_table_add.c</code>; spurious free in <code>bt_mesh_rpr_srv_extended_scan.c</code>; missing args in <code>bt_mesh_is_directed_path_needed.c</code> &amp; <code>subnet_bridge_status.c</code>; stale <code>rem_len</code> in <code>blob_transfer_status.c</code>; uninitialized <code>lc19_bits</code> in <code>blob_transfer_start.c</code>; OOM leak + wrong bearer check in <code>add_forwarding_table_entry.c</code>; <code>act[i]</code> for <code>&amp;act[i]</code> in <code>get_active_blob_receiver.c</code> (#43); empty NVS keys in <code>bt_mesh_clear_directed_forwarding_table_data.c</code> (#44).
+      <em>New:</em> the forwarding-number staleness test in <code>bt_mesh_directed_forwarding_ctl_recv</code> was symmetric where retail uses serial-number wraparound (found by searched case 195, reviewed by lane A); and the log_compressed <code>rpr_ext_scan_start</code> copied the standard build's inlined call instead of retail's tail call.</li>
+    <li><strong>21 numbered + 2 new in <code>libbtdm_app.a</code> &amp; <code>libbtdm_app_flash.a</code></strong>:
+      <code>r_hci_send_2_controller.c</code> dropped per-connection HCI commands into <code>assert_warn(1230)</code>; <code>r_lld_sync_sched.c</code> issued a spurious third <code>read_clock()</code>; <code>r_lld_scan_try_sched_hack.c</code> confused <code>lld_scan_env</code> with exchange memory; 8 stale-register argument-forwarding bugs in <code>libbtdm_app.a</code>; 6 missing-argument ABI bugs in <code>libbtdm_app_flash.a</code> plus a crash passing a RAM pointer for an EM index in <code>f_lld_per_adv_rx_end_ind_handler_hack.c</code> (#34);
+      <strong>#45</strong> <code>f_lld_adv_rep_ind_handler_hack</code> called flash slot 2212 (<code>r_lld_scan_start_eco</code>) on every duplicate-filtered scan report; <strong>#46</strong> <code>ll_connection_param_rsp_handler</code> called ROM's un-hacked range check; <strong>#47</strong> <code>r_lld_init_process_pkt_rx_adv_ext_ind</code> never stored the AuxPtr to <code>init_rx_aux_data</code>.
+      <em>New (flash-slot audit):</em> <code>r_flash_identify</code> called <code>r_writebyte</code> through a slot where retail inlines the store, and <code>r_lld_scan_process_pkt_rx_ext_adv</code> called rx hooks retail flash does not have. The audit argues each gave the same firmware result (the flash hook is a no-op, the byte writer is one store), but each fails its new case on the old C.</li>
+    <li><strong>7 numbered in non-basic-Wi-Fi radio archives (<code>libwapi.a</code>, <code>libsmartconfig.a</code>, <code>libmesh.a</code>)</strong>:
+      <code>wapi_process_packet_type.c</code> (wrong return on ignored stype + missing <code>pn</code> arg); <code>KISS_Deal_with_ht20.c</code> (AirKiss CRC over <code>seq</code> instead of <code>z</code>); <code>sc_get_ssid_passwd.c</code> (inverted packing comparisons); <code>TOUCH_Init_glob.c</code> / <code>sc_sniffer_cb.c</code> arity fixes; <code>esp_mesh_remove_children.c</code> and <code>esp_mesh_nwk_redundant_route.c</code> (missing args).</li>
+  </ul>
+  <div class="callout">
+    <strong>Hidden-check example:</strong> <code>ll_connection_param_rsp_handler</code> passed all ten generic cases, because <code>r_llc_proc_id_get</code> returned 0 and the body exited at its first test. A searched case that only sets that callee's result to 5 (the connection-parameter procedure is running) reaches the call after <code>r_llc_proc_get</code> and exposes the wrong callee (#46).
+  </div>
+
+  <h2>7. Key Open Risks &amp; Next Milestones</h2>
+  <ul>
+    <li><strong>Build BLE Mesh into firmware.</strong> 95% emulator coverage says nothing about linking, placement, or behaviour on air. A mesh build variant (with <code>CONFIG_BLE_MESH_V11_SUPPORT</code>), a <code>graded_built_audit</code> pass on it, and a mesh workload are needed before the mesh C counts as more than emulator-verified.</li>
+    <li><strong>Re-run the BLE board check on a working rig.</strong> Run the <code>ble-gate-01</code> images on $RIG_HOST_2 (its <code>hci0</code> is the documented BLE peer), or fix $BUILD_HOST's adapter. Until then the fixed flash build has no hardware confirmation, and the 239 <code>r_modules_funcs_p</code>-risk entries remain open.</li>
+    <li><strong>Hand fixtures for the big controller bodies.</strong> Search has run out where a well-formed structure must sit behind an environment pointer: <code>btdm_controller_init</code> (IRAM build 2/56), <code>r_lld_scan_start</code>, <code>r_lld_init_start</code> and <code>r_lld_per_adv_start</code> (stop at scheduling asserts), <code>r_lld_adv_pkt_rx_connect_ind_hack</code> (needs a full CONNECT_IND PDU).</li>
+    <li><strong>Mesh verifier gate and mutation survey.</strong> Add the hard coverage/exemption gate to <code>verify_ble_mesh.py</code> that <code>verify.py</code> has, fix the empty log strings behind the strict-log failures, and run a first mutation survey; resurvey <code>libbtdm_app_flash.a</code> now that its coverage has doubled.</li>
+  </ul>
+
+  <p class="foot">Sources: <a href="replacements.json">replacements.json</a> (via <code>python3 -B tools/bt_explainer_stats.py</code>), <a href="lanes/bluetooth-log.md">lanes/bluetooth-log.md</a>, <a href="fixtures/search-btflash/README.md">search-btflash</a>, <a href="fixtures/flash-slot-audit/README.md">flash-slot-audit</a>, <a href="fixtures/search-btapp/README.md">search-btapp</a>, <a href="fixtures/graded-built-01/README.md">graded-built-01</a>, <a href="fixtures/ble-gate-01/README.md">ble-gate-01</a>, <a href="ble-workload.md">ble-workload.md</a>. Mutation kill rates are from lane A's strict surveys of 2026-11-28/29 and were not recomputed.</p>
+</div>
+<script>
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  btn.addEventListener('click', () => {
+    const cur = root.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  });
+</script>
+</body>
+</html>

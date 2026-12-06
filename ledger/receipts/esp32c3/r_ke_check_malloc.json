@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "ke_mem.o",
+  "offset": 0,
+  "section": ".text.r_ke_check_malloc"
+ },
+ "branch_coverage": "12/13",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "r_ke_check_malloc",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_ke_check_malloc.c",
+  "published_sha256": "608afbb237d32d909bdc539dcb60183789c952b7a3044eb8c6fde4c3b7d45edc",
+  "sha256": "21d3a502bebfe25a8511df0958c7a7451cc4449ffa64252d9f8d594e4a00cbf6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

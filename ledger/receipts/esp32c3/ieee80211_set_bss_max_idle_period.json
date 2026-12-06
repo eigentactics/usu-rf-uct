@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_sta.o",
+  "offset": 0,
+  "section": ".text.ieee80211_set_bss_max_idle_period"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ieee80211_set_bss_max_idle_period",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_set_bss_max_idle_period.c",
+  "published_sha256": "f41f30519ce17fadf6cdabf414b1433a676f8d1391f97f3bccaad1c64780db38",
+  "sha256": "34b4ba0f0ca8e1d15c463caeae35631ed187b967fb4c43d4bed29ca71ce7fb46"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

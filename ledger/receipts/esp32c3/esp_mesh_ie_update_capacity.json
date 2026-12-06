@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_route.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_ie_update_capacity"
+ },
+ "branch_coverage": "11/13",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_ie_update_capacity",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_ie_update_capacity.c",
+  "published_sha256": "71ad807c87c7e5f6584f2f96b07ddb78989efd49c6a2991466522cd23fedf762",
+  "sha256": "18bdf8cc344681c64eafe2efc27b296e3726813e2aa198eef5dd7427d6d406db"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_disable_keep_alive_timer"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_disable_keep_alive_timer",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_disable_keep_alive_timer.c",
+  "published_sha256": "1438bb942ead534f7b542e60ac6cb913f2e60d1ab241785798036dd47a924e20",
+  "sha256": "c5ba51080be2e03017e8036bddf2964696f2d34ba7f4ab1a86fe6b0626245df1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

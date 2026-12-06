@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "co_utils.o",
+  "offset": 0,
+  "section": ".text.r_co_util_pack"
+ },
+ "branch_coverage": "27/29",
+ "coverage": "whole",
+ "date": "2026-12-01",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 54,
+  "digest": "e2865463a6ed9cb62991c3d8a7986cc077e3b5039db71d477aa90ed0618f4798"
+ },
+ "historical": false,
+ "ledger_key": "r_co_util_pack",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "f0d0cd9c6d080f02038ff281eded6f293f0b19eb98cec60cae65eaf382c780e6",
+  "recorded_in_commit": "9062c9e3ecb8886a2e7e68115ab156bc8dacffbd"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_co_util_pack.c",
+  "published_sha256": "c124c442b47c8d7fd4124938b293c5148e8bcbdead644352dcd009835193ca1a",
+  "sha256": "0b885a687a93035237ec8599bd4769a681855e110a42f3bbe66ccff0e4b99f4e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

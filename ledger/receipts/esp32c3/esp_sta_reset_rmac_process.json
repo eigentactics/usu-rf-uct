@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.esp_sta_reset_rmac_process"
+ },
+ "branch_coverage": "10/10",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_sta_reset_rmac_process",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_sta_reset_rmac_process.c",
+  "published_sha256": "df0f6c125cd02551d65ee6f5fd8bf4c5199651b72d2923ed2d5889a63c87bb1f",
+  "sha256": "e87f9bb8b4579b782c5dbdd9975224560d6b5d8ee3ea4a56d736ce34a098b2e6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

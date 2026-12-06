@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".wifiextrairam.57"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_on_data_tx",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_on_data_tx.c",
+  "published_sha256": "7a6a418916302dad467462945a41c023a56709653f7a6bcf0374524ffa1a83d2",
+  "sha256": "96cea50d0f3347be98e9595db6b17fb4fe7e20ec885acaa8c890a32ff6633c4a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

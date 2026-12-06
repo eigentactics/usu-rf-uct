@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "rate_control.o",
+  "offset": 0,
+  "section": ".text.RC_GetAckTime"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "RC_GetAckTime",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/RC_GetAckTime.c",
+  "published_sha256": "a685985df2ec4b962046bc79762892150b7c4360e006d2aba63b827739715722",
+  "sha256": "c1d62a969f1cdc59e12001224e1aaddf2c836effb0a123e8bcc0fdfcaa3fff86"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

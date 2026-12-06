@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_set_mac_modem_tbtt_auto_period_interval"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_set_mac_modem_tbtt_auto_period_interval",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_set_mac_modem_tbtt_auto_period_interval.c",
+  "published_sha256": "7df7dcc9e59cd04f95f179f722d2586b29fbfe731f19f898c5dd17f134413dd4",
+  "sha256": "a482a350cca7446aa31d801415d51f060465ff97da8ea3f3a26de214fe4ebae9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

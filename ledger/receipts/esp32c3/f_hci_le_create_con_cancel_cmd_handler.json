@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llm_init.o",
+  "offset": 0,
+  "section": ".text.f_hci_le_create_con_cancel_cmd_handler"
+ },
+ "branch_coverage": "6/9",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "f_hci_le_create_con_cancel_cmd_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/f_hci_le_create_con_cancel_cmd_handler.c",
+  "published_sha256": "19468000ea51f7e890d82b524b43b66c7dc5dae11aeb4571fe6c1f38cf0dab86",
+  "sha256": "3180d78e0254fddf1727af7e308edd1e8f87c807083477ec07f125ddeffaa681"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

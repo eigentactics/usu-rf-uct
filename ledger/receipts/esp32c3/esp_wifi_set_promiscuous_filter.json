@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_set_promiscuous_filter"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_set_promiscuous_filter",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_set_promiscuous_filter.c",
+  "published_sha256": "108c3da3451dff786ce25ca11087e8d108e29d4af8f605503f1217bbd231081a",
+  "sha256": "35ab6e7d52a564b8c4e51e298689a239d28522aad7d8c54c5ec84ca42b619156"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

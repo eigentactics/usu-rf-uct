@@ -1,0 +1,23 @@
+{
+  "rigs": [
+    {
+      "name": "p11",
+      "port": "/dev/serial/by-id/<your-board>",
+      "interface": "wlp4s0",
+      "sniffer": "wlx020000000007",
+      "channel": 11,
+      "ssid": "C3-Explore-Test",
+      "bssid": "02:43:33:45:58:01",
+      "probe_ssid": "C3-Explore-Probe",
+      "chip": "esp32c3",
+      "owe": {
+        "interface": "wlx020000000008",
+        "open_ssid": "C3-Explore-OWE-Open",
+        "open_bssid": "02:43:33:45:58:11",
+        "ssid": "C3-Explore-OWE",
+        "bssid": "02:43:33:45:58:12"
+      },
+      "python": "$HOME owner/.espressif/python_env/idf6.1_py3.12_env/bin/python"
+    }
+  ]
+}

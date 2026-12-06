@@ -1,0 +1,54 @@
+usu-rf-uct
+Copyright (C) 2026 Bethany Long <bethanylong.x90@gmail.com>
+
+This repository is distributed under two licences, chosen per area. Each source file
+states its licence in an SPDX-License-Identifier header; JSON and other files that
+cannot carry a comment follow the area they sit in, as listed below, and are declared
+machine-readably in REUSE.toml.
+
+1. Palladium Rule Public License v1.0 (LICENSE; SPDX: LicenseRef-Palladium-Rule-1.0)
+   Code and documents that are unambiguously this project's own:
+   - oracle/ (RV32 and Xtensa differential oracles, xtemu, case search, prover rules,
+     fixtures written in Python), except C sources compiled as candidates;
+   - tools/ (build, link and data audits, regression and mutation tooling, ledger tooling,
+     tests, the privacy checker), except C sources;
+   - bench/ (A/B harness and analysis scripts), except firmware sources and IDF project files;
+   - sdk/ scripts and lists; Python and shell scripts and documents under targets/;
+   - docs/, README.md, ledger/ (the ledgers record our grading results).
+
+2. Apache License 2.0 (LICENSE-APACHE-2.0; SPDX: Apache-2.0)
+   - The reconstructed radio-stack C: targets/esp32c3/baseline/, targets/esp32c3/candidates/,
+     targets/esp32s3/overrides/, and the C candidate bodies under oracle/rv32/candidates/,
+     oracle/xtensa/oracle/candidates/ and oracle/xtensa/oracle-proto/demo/. They reproduce
+     the behaviour, interfaces and, in places, the log strings of Espressif's Apache-2.0
+     prebuilt libraries, so they stay under that licence.
+   - Firmware apps, ESP-IDF project files (CMakeLists.txt, sdkconfig defaults, Kconfig,
+     linker fragments, partition tables) and other C sources outside targets/, many of which
+     began from ESP-IDF examples or mix origins.
+
+Espressif notices
+-----------------
+ESP-IDF and its prebuilt radio libraries (components/esp_wifi/lib, components/esp_phy/lib,
+components/esp_coex/lib, components/bt/controller/lib_esp32c3_family,
+components/bt/esp_ble_mesh/lib, components/openthread/lib) are
+Copyright (C) Espressif Systems (Shanghai) CO LTD (2015-2023, per component README) and are provided under the
+Apache License 2.0 ("These binary libraries are provided under the same license as the
+parent esp-idf project ... (The license text refers to this as "Object" form.)").
+
+This repository does not redistribute those libraries. It contains derivative works of them:
+- the files listed in NOTICE.d/espressif-derived.txt, which transcribe retail RV32
+  instruction sequences or embed retail data tables, plus
+  targets/esp32s3/esp32s3.rom.noromwifi.ld, derived from ESP-IDF's generated
+  esp32s3.rom.ld. Each carries "SPDX-FileCopyrightText: Espressif Systems (Shanghai) CO LTD"
+  and states that it was modified;
+- reconstructed C bodies that carry Espressif's log-format strings verbatim, needed for
+  behavioural equivalence.
+Retail data objects, case pools and catalogs that would copy Espressif bytes are not
+included: targets/esp32c3/gen/regen-data.py and oracle/regenerate-cases.py produce them
+from the user's own ESP-IDF checkout.
+
+Third-party runtime dependency (not included)
+---------------------------------------------
+The oracles import the Unicorn engine's Python binding at run time (GPL-2.0); the Xtensa
+cross-check uses a fork of Unicorn with Xtensa support. Neither is part of this
+repository; users install them separately.

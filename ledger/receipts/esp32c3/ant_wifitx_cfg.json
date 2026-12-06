@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_feature.o",
+  "offset": 0,
+  "section": ".text.ant_wifitx_cfg"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ant_wifitx_cfg",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ant_wifitx_cfg.c",
+  "published_sha256": "472596c07c017fd8c5c9c4e1cbfcd0c040ee00600a8ebd9cf2559bbbc6030337",
+  "sha256": "59b2410b977b2e8771c45d983c5aa44cc629c4c3c864b313402cc88a4155210f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

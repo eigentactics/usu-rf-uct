@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Build outputs
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+__pycache__/
+*.pyc
+# Local evidence, packets, captures and SDK-derived output never belong in Git
+/local/
+# Retail data transcribed from your own SDK by targets/esp32c3/gen/regen-data.py
+/targets/esp32c3/gen/data/
+# Generated oracle case pools (oracle/regenerate-cases.py)
+/oracle/rv32/*_cases/**/*.json
+/oracle/rv32/btdm_flash_cases/held/
+/oracle/rv32/wave58_cases.json
+/oracle/rv32/calleeargs_*.json
+/oracle/xtensa/oracle/families/searched/
+/oracle/xtensa/oracle/s3-catalog.json
+/targets/esp32s3/phy-map/phy_map.json
+/tools/rom-survey/*.json

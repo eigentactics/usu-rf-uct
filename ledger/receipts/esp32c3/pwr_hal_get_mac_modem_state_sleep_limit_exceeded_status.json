@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status.c",
+  "published_sha256": "0d0fdbf88486bfd7417a78f612958d9e0be1083a6c9ba7efe7b523a34661cb12",
+  "sha256": "9604b4fb4295ac2865bc4a52304453a9e1f9d6d87ad979c87a95b72c1d09e1e4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

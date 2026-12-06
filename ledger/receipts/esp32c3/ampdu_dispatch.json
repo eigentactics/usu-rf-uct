@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ht.o",
+  "offset": 0,
+  "section": ".wifirxiram.36"
+ },
+ "branch_coverage": "1/3",
+ "coverage": "whole",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "ampdu_dispatch",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ampdu_dispatch.c",
+  "published_sha256": "0592cfa57e9cb985fd8806a0cded614547a149191b0acd899a5c0c47b28a93f5",
+  "sha256": "1f9e5e76afb32dc3ec7e6b3493aef8fbed3c13a860203c16bf1dfff18b69b4c1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

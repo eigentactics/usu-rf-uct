@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_disconnected_sleep"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_disconnected_sleep",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_disconnected_sleep.c",
+  "published_sha256": "e435d6a8618c404d968945f87cc1cfc6a3998ece26d118f71c1623bfdf471748",
+  "sha256": "7cd191b6dd43f74d3f1dfa7fa70cbc3a65eeb39723d20a71676dd399277af5d7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

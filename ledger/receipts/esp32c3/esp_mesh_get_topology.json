@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_get_topology"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_get_topology",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_topology.c",
+  "published_sha256": "df0ce81c0cca63a3d510182a25609155d4473bfd84095de197b38c5c8eec4655",
+  "sha256": "b3fc88b6ec5dccd6214c1c7904accd838cf5d07bc27895057bd084b4f14ba9a5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

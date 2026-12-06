@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".text.esp_ble_switch_phy_coded"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_flash::esp_ble_switch_phy_coded",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_ble_switch_phy_coded.c",
+  "published_sha256": "d2969dabd1e1797575bfd775b76c4ede3e4d200351d441ecb4dbde8b6f609bae",
+  "sha256": "a3e4531ddc7b07949c20f61a8d206911c10a47f401287910c4252e745a2f2fa8"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_border_router.c.obj",
+  "offset": 0,
+  "section": ".text.esp_openthread_border_ephemeralkey_callback"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_openthread_border_ephemeralkey_callback",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_openthread_border_ephemeralkey_callback.c",
+  "published_sha256": "e9299d931e20bbfc630c94626187ad26a490f2c0cb5430df82fc04a53b882c8c",
+  "sha256": "b90bb1eaf2d0a7ce8966d8ed775e3a2c9b242e355ae3ed55b9d3a832d5172af8"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

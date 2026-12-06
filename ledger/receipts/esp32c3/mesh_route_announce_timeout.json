@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_parent.o",
+  "offset": 0,
+  "section": ".text.mesh_route_announce_timeout"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "mesh_route_announce_timeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_route_announce_timeout.c",
+  "published_sha256": "4bd60bee3c00141aed0966bc75b453e4e37328107705dfe4f97eda85cbd73d0d",
+  "sha256": "a2f3df8787ebbfadf024b3246093bdf3395175588ad74dc30141101370e21e6c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

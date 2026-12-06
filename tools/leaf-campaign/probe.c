@@ -1,0 +1,1383 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#include <inttypes.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "esp_attr.h"
+#include "esp_check.h"
+#include "esp_event.h"
+#include "esp_random.h"
+#include "esp_wifi.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+// Only the submitted translation units are compiled with -finstrument-functions.
+// Read linker addresses as data without assuming a common function signature.
+#define TRACE_SYMBOL(name) extern const char address_##name[] __asm__(#name);
+#include "rate-symbols.inc"
+#undef TRACE_SYMBOL
+
+static struct {
+    const char *name;
+    const void *function;
+    uintptr_t return_address;
+} trace[] = {
+#define TRACE_SYMBOL(name) {#name, address_##name, 0},
+#include "rate-symbols.inc"
+#undef TRACE_SYMBOL
+    {NULL, NULL, 0},
+};
+
+// Bodies whose distinct callers are all wanted, not only the last one (rate-watch.inc,
+// from C3_TRACE_ALL_CALLERS): up to WATCH_CALLERS distinct return addresses each, in
+// first-seen order, and a count of further distinct ones that did not fit.
+#define WATCH_CALLERS 6u
+#define WATCH_SYMBOL(name) extern const char watch_address_##name[] __asm__(#name);
+#include "rate-watch.inc"
+#undef WATCH_SYMBOL
+static DRAM_ATTR struct {
+    const char *name;
+    const void *function;
+    uintptr_t callers[WATCH_CALLERS];
+    uint32_t more;
+} watch[] = {
+#define WATCH_SYMBOL(name) {#name, watch_address_##name, {0}, 0},
+#include "rate-watch.inc"
+#undef WATCH_SYMBOL
+    {NULL, NULL, {0}, 0},
+};
+
+// Called only when a traced body's caller differs from the last one recorded.
+static IRAM_ATTR void watch_caller(const void *function, uintptr_t caller)
+{
+    for (size_t w = 0; watch[w].name; w++) {
+        if (watch[w].function != function) {
+            continue;
+        }
+        unsigned long mstatus;
+        __asm__ volatile("csrrci %0, mstatus, 8" : "=r"(mstatus));
+        size_t k = 0;
+        while (k < WATCH_CALLERS && watch[w].callers[k] != 0 && watch[w].callers[k] != caller) {
+            k++;
+        }
+        if (k == WATCH_CALLERS) {
+            watch[w].more++;
+        } else if (watch[w].callers[k] == 0) {
+            watch[w].callers[k] = caller;
+        }
+        __asm__ volatile("csrw mstatus, %0" ::"r"(mstatus));
+        return;
+    }
+}
+
+#ifdef C3_COVERAGE
+// Every instrumented reconstruction records its first caller here. Instrumented
+// code also runs from ISRs and with the flash cache disabled, so the hook and
+// table live in IRAM/DRAM and claim slots with interrupts masked. The hook must
+// stay cheap on the RX path: each slot caches the function's trace[] index so
+// the linear trace scan runs once per function, not once per call.
+#define COVER_SLOTS 2048u
+static DRAM_ATTR struct {
+    uintptr_t function;
+    uintptr_t caller;
+    int32_t trace_index;
+} cover[COVER_SLOTS];
+static DRAM_ATTR uint32_t cover_overflow;
+
+static IRAM_ATTR int32_t trace_index_of(uintptr_t function)
+{
+    for (size_t i = 0; trace[i].name; i++) {
+        if ((uintptr_t)trace[i].function == function) {
+            return (int32_t)i;
+        }
+    }
+    return -1;
+}
+
+IRAM_ATTR void __cyg_profile_func_enter(void *function_ptr, void *caller_ptr)
+{
+    uintptr_t function = (uintptr_t)function_ptr, caller = (uintptr_t)caller_ptr;
+    uint32_t slot = (uint32_t)(function >> 1) * 2654435761u;
+    for (uint32_t probe = 0; probe < COVER_SLOTS; probe++, slot++) {
+        slot &= COVER_SLOTS - 1;
+        uintptr_t seen = __atomic_load_n(&cover[slot].function, __ATOMIC_ACQUIRE);
+        if (seen == 0) {
+            int32_t index = trace_index_of(function);
+            unsigned long mstatus;
+            __asm__ volatile("csrrci %0, mstatus, 8" : "=r"(mstatus));
+            if (cover[slot].function == 0) {
+                cover[slot].caller = caller;
+                cover[slot].trace_index = index;
+                __atomic_store_n(&cover[slot].function, function, __ATOMIC_RELEASE);
+            }
+            __asm__ volatile("csrw mstatus, %0" ::"r"(mstatus));
+            seen = cover[slot].function;
+        }
+        if (seen == function) {
+            int32_t index = cover[slot].trace_index;
+            if (index >= 0) {
+                if (__atomic_exchange_n(&trace[index].return_address, caller, __ATOMIC_RELAXED) != caller) {
+                    watch_caller(trace[index].function, caller);
+                }
+            }
+            return;
+        }
+    }
+    cover_overflow++;
+}
+#else
+IRAM_ATTR void __cyg_profile_func_enter(void *function, void *caller)
+{
+    for (size_t i = 0; trace[i].name; i++) {
+        if (trace[i].function == function) {
+            if (__atomic_exchange_n(&trace[i].return_address, (uintptr_t)caller, __ATOMIC_RELAXED) !=
+                (uintptr_t)caller) {
+                watch_caller(function, (uintptr_t)caller);
+            }
+            break;
+        }
+    }
+}
+#endif
+
+IRAM_ATTR void __cyg_profile_func_exit(void *function, void *caller)
+{
+    (void)function;
+    (void)caller;
+}
+
+static volatile bool sta_connected;
+
+static void on_sta_connected(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)id; (void)data;
+    sta_connected = true;
+}
+
+#ifdef C3_CANDIDATE2_WORKLOADS
+static volatile int sta_disconnect_reason;
+static void on_sta_disconnected(void *arg, esp_event_base_t base, int32_t id, void *data);
+static bool wait_flag(volatile bool *flag, unsigned tenths);
+#endif
+
+#ifdef C3_CANDIDATE_WORKLOADS
+// Candidate-reach steps (evidence/candidates-01): ordinary public IDF APIs that a
+// normal app calls, so the coverage build can show real callers reaching the C bodies.
+// Every "CAND" line is deterministic and compared retail against source
+// (tools/verify-candidate-workloads.py); "CANDINFO" lines carry RF-dependent counts.
+// Radio rules: receive-only sniffing; every transmission (vendor-IE probe requests, one
+// action frame, one ESP-NOW frame, one raw probe request) stays on C3_SCAN_CHANNEL,
+// addressed to the rig's own AP or carrying the rig's own SSID, at the rig's TX cap.
+#include "esp_now.h"
+#include "esp_private/wifi.h"
+
+static volatile unsigned cand_rx_frames;
+static esp_err_t cand_sta_rxcb(void *buffer, uint16_t len, void *eb)
+{
+    (void)buffer; (void)len;
+    cand_rx_frames++;
+    esp_wifi_internal_free_rx_buffer(eb);
+    return ESP_OK;
+}
+
+#define CAND_CHECK(call, what) do { esp_err_t cand_err = (call); \
+        printf("CAND %s err=0x%x\n", what, (unsigned)cand_err); \
+        ESP_RETURN_ON_ERROR(cand_err, "cand", "%s", what); } while (0)
+
+static volatile unsigned cand_promisc_frames;
+static void cand_promisc_cb(void *buf, wifi_promiscuous_pkt_type_t type)
+{
+    (void)buf; (void)type;
+    cand_promisc_frames++;
+}
+
+static volatile unsigned cand_vendor_ies;
+static void cand_vendor_ie_cb(void *ctx, wifi_vendor_ie_type_t type, const uint8_t sa[6],
+                              const vendor_ie_data_t *vnd_ie, int rssi)
+{
+    (void)ctx; (void)type; (void)sa; (void)vnd_ie; (void)rssi;
+    cand_vendor_ies++;
+}
+
+static volatile bool cand_now_sent;
+static void cand_now_send_cb(const esp_now_send_info_t *tx_info, esp_now_send_status_t status)
+{
+    (void)tx_info; (void)status;
+    cand_now_sent = true;
+}
+
+static volatile bool cand_raw_done;
+static void cand_raw_tx_cb(const esp_80211_tx_info_t *tx_info)
+{
+    (void)tx_info;
+    cand_raw_done = true;
+}
+
+static volatile bool cand_roc_done;
+static void cand_roc_done_cb(uint32_t context, uint8_t op_id, wifi_roc_done_status_t status)
+{
+    (void)context; (void)op_id; (void)status;
+    cand_roc_done = true;
+}
+
+static int cand_action_rx_cb(uint8_t *hdr, uint8_t *payload, size_t len, uint8_t channel)
+{
+    (void)hdr; (void)payload; (void)len; (void)channel;
+    return 0;
+}
+
+static esp_err_t cand_scan(const char *what, const wifi_scan_config_t *scan, const uint8_t bssid[6])
+{
+    CAND_CHECK(esp_wifi_scan_start(scan, true), what);
+    uint16_t number = 0;
+    ESP_RETURN_ON_ERROR(esp_wifi_scan_get_ap_num(&number), "cand", "ap num");
+    int found = 0;
+    wifi_ap_record_t record;
+    // Drain one record at a time (esp_wifi_scan_get_ap_record) rather than in bulk.
+    while (esp_wifi_scan_get_ap_record(&record) == ESP_OK) {
+        found |= memcmp(record.bssid, bssid, 6) == 0;
+    }
+    ESP_RETURN_ON_ERROR(esp_wifi_clear_ap_list(), "cand", "clear ap list");
+    printf("CAND %s found=%d\n", what, found);
+    printf("CANDINFO %s records=%u\n", what, number);
+    ESP_RETURN_ON_FALSE(found, ESP_FAIL, "cand", "%s: controlled AP missing", what);
+    return ESP_OK;
+}
+
+// While associated to the rig AP in station mode.
+static esp_err_t cand_sta_workloads(const wifi_config_t *station)
+{
+    const uint8_t *bssid = station->sta.bssid;
+    // Scan parameters: read and write back the defaults (scan_set_* setters).
+    wifi_scan_default_params_t params;
+    CAND_CHECK(esp_wifi_get_scan_parameters(&params), "get scan parameters");
+    printf("CAND scan parameters active=%u-%u passive=%u home=%u offchan=%u\n",
+           (unsigned)params.scan_time.active.min, (unsigned)params.scan_time.active.max,
+           (unsigned)params.scan_time.passive, params.home_chan_dwell_time, params.max_offchan_duration_ms);
+    CAND_CHECK(esp_wifi_set_scan_parameters(&params), "set scan parameters");
+
+    // Vendor IE in probe requests plus the vendor IE receive callback.
+    static const uint8_t vendor_ie[] = {WIFI_VENDOR_IE_ELEMENT_ID, 7, 0x02, 0x43, 0x33, 0x01, 'c', 'a', 'n'};
+    CAND_CHECK(esp_wifi_set_vendor_ie_cb(cand_vendor_ie_cb, NULL), "vendor ie cb");
+    CAND_CHECK(esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_PROBE_REQ, WIFI_VND_IE_ID_0, vendor_ie),
+               "vendor ie probe req on");
+    wifi_scan_config_t scan = {.channel = C3_SCAN_CHANNEL, .scan_type = WIFI_SCAN_TYPE_ACTIVE,
+                               .ssid = (uint8_t *)station->sta.ssid, .show_hidden = true};
+    ESP_RETURN_ON_ERROR(cand_scan("ssid scan", &scan, bssid), "cand", "ssid scan");
+    CAND_CHECK(esp_wifi_set_vendor_ie(false, WIFI_VND_IE_TYPE_PROBE_REQ, WIFI_VND_IE_ID_0, vendor_ie),
+               "vendor ie probe req off");
+    CAND_CHECK(esp_wifi_set_vendor_ie_cb(NULL, NULL), "vendor ie cb off");
+    printf("CANDINFO vendor ies=%u\n", cand_vendor_ies);
+
+    // Passive scans receive only: the home channel, then every channel.
+    scan = (wifi_scan_config_t){.channel = C3_SCAN_CHANNEL, .scan_type = WIFI_SCAN_TYPE_PASSIVE,
+                                .scan_time.passive = 150};
+    ESP_RETURN_ON_ERROR(cand_scan("passive home scan", &scan, bssid), "cand", "passive scan");
+    scan = (wifi_scan_config_t){.scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120,
+                                .home_chan_dwell_time = 60};
+    ESP_RETURN_ON_ERROR(cand_scan("passive all-channel scan", &scan, bssid), "cand", "all-channel scan");
+    // An asynchronous scan stopped early.
+    scan = (wifi_scan_config_t){.channel = C3_SCAN_CHANNEL, .scan_type = WIFI_SCAN_TYPE_PASSIVE,
+                                .scan_time.passive = 1500};
+    CAND_CHECK(esp_wifi_scan_start(&scan, false), "async scan");
+    vTaskDelay(pdMS_TO_TICKS(200));
+    CAND_CHECK(esp_wifi_scan_stop(), "scan stop");
+    vTaskDelay(pdMS_TO_TICKS(200));
+    esp_wifi_clear_ap_list();
+
+    // Station getters and small setters.
+    int rssi = 0;
+    CAND_CHECK(esp_wifi_sta_get_rssi(&rssi), "sta rssi");
+    printf("CAND tsf nonzero=%d\n", esp_wifi_get_tsf_time(WIFI_IF_STA) != 0);
+    CAND_CHECK(esp_wifi_set_rssi_threshold(-95), "rssi threshold");
+    CAND_CHECK(esp_wifi_set_inactive_time(WIFI_IF_STA, 12), "set inactive time");
+    uint16_t inactive = 0;
+    CAND_CHECK(esp_wifi_get_inactive_time(WIFI_IF_STA, &inactive), "get inactive time");
+    printf("CAND inactive=%u\n", inactive);
+    CAND_CHECK(esp_wifi_set_dynamic_cs(true), "dynamic cs on");
+    vTaskDelay(pdMS_TO_TICKS(300));
+    CAND_CHECK(esp_wifi_set_dynamic_cs(false), "dynamic cs off");
+    uint32_t mask = 0;
+    CAND_CHECK(esp_wifi_get_event_mask(&mask), "get event mask");
+    CAND_CHECK(esp_wifi_set_event_mask(mask), "set event mask");
+    int8_t power = 0;
+    CAND_CHECK(esp_wifi_get_max_tx_power(&power), "get max tx power");
+    // Lower only (quarter dBm): never above the rig cap compiled into phy_init_data.
+    CAND_CHECK(esp_wifi_set_max_tx_power(power > 36 ? 36 : power), "set max tx power");
+    int8_t lowered = 0;
+    CAND_CHECK(esp_wifi_get_max_tx_power(&lowered), "get lowered tx power");
+    printf("CAND max tx power=%d lowered=%d\n", power, lowered);
+
+    // Power save: maximum modem sleep, then the force-wakeup pair.
+    CAND_CHECK(esp_wifi_set_ps(WIFI_PS_MAX_MODEM), "ps max modem");
+    vTaskDelay(pdMS_TO_TICKS(1500));
+    CAND_CHECK(esp_wifi_force_wakeup_acquire(), "force wakeup acquire");
+    vTaskDelay(pdMS_TO_TICKS(100));
+    CAND_CHECK(esp_wifi_force_wakeup_release(), "force wakeup release");
+    CAND_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "ps none");
+
+    // Promiscuous receive while associated: management and data, receive only.
+    wifi_promiscuous_filter_t filter = {.filter_mask = WIFI_PROMIS_FILTER_MASK_MGMT | WIFI_PROMIS_FILTER_MASK_DATA};
+    wifi_promiscuous_filter_t ctrl = {.filter_mask = WIFI_PROMIS_CTRL_FILTER_MASK_ACK};
+    CAND_CHECK(esp_wifi_set_promiscuous_rx_cb(cand_promisc_cb), "promiscuous cb");
+    CAND_CHECK(esp_wifi_set_promiscuous_filter(&filter), "promiscuous filter");
+    CAND_CHECK(esp_wifi_set_promiscuous_ctrl_filter(&ctrl), "promiscuous ctrl filter");
+    CAND_CHECK(esp_wifi_set_promiscuous(true), "promiscuous on");
+    bool on = false;
+    CAND_CHECK(esp_wifi_get_promiscuous(&on), "get promiscuous");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    CAND_CHECK(esp_wifi_set_promiscuous(false), "promiscuous off");
+    printf("CAND promiscuous on=%d heard=%d\n", on, cand_promisc_frames > 0);
+    printf("CANDINFO promiscuous frames=%u\n", cand_promisc_frames);
+
+    // Remain on the home channel, then one vendor action frame to the rig AP on that channel.
+    cand_roc_done = false;
+    wifi_roc_req_t roc = {.ifx = WIFI_IF_STA, .type = WIFI_ROC_REQ, .channel = C3_SCAN_CHANNEL,
+                          .wait_time_ms = 100, .rx_cb = cand_action_rx_cb, .done_cb = cand_roc_done_cb};
+    CAND_CHECK(esp_wifi_remain_on_channel(&roc), "remain on channel");
+    for (unsigned i = 0; i < 20 && !cand_roc_done; i++) {
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    printf("CAND roc done=%d\n", cand_roc_done);
+    static const uint8_t action_body[] = {127, 0x02, 0x43, 0x33, 0x01, 'c', 'a', 'n', 'd'};
+    wifi_action_tx_req_t *action = calloc(1, sizeof *action + sizeof action_body);
+    ESP_RETURN_ON_FALSE(action, ESP_ERR_NO_MEM, "cand", "action alloc");
+    action->ifx = WIFI_IF_STA;
+    memcpy(action->dest_mac, bssid, 6);
+    memcpy(action->bssid, bssid, 6);
+    action->type = WIFI_OFFCHAN_TX_REQ;
+    action->channel = C3_SCAN_CHANNEL;
+    action->wait_time_ms = 50;
+    action->rx_cb = cand_action_rx_cb;
+    action->data_len = sizeof action_body;
+    memcpy(action->data, action_body, sizeof action_body);
+    esp_err_t action_err = esp_wifi_action_tx_req(action);
+    free(action);
+    printf("CAND action tx err=0x%x\n", (unsigned)action_err);
+    ESP_RETURN_ON_ERROR(action_err, "cand", "action tx");
+    vTaskDelay(pdMS_TO_TICKS(300));
+
+    // ESP-NOW: one unencrypted frame to the rig AP on the home channel.
+    cand_now_sent = false;
+    CAND_CHECK(esp_now_init(), "espnow init");
+    CAND_CHECK(esp_now_register_send_cb(cand_now_send_cb), "espnow send cb");
+    esp_now_peer_info_t peer = {.channel = 0, .ifidx = WIFI_IF_STA, .encrypt = false};
+    memcpy(peer.peer_addr, bssid, 6);
+    CAND_CHECK(esp_now_add_peer(&peer), "espnow add peer");
+    esp_now_peer_num_t peers;
+    CAND_CHECK(esp_now_get_peer_num(&peers), "espnow peer num");
+    static const uint8_t now_body[] = "c3-candidates";
+    CAND_CHECK(esp_now_send(bssid, now_body, sizeof now_body), "espnow send");
+    for (unsigned i = 0; i < 20 && !cand_now_sent; i++) {
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    CAND_CHECK(esp_now_del_peer(bssid), "espnow del peer");
+    CAND_CHECK(esp_now_deinit(), "espnow deinit");
+    printf("CAND espnow peers=%d sent=%d\n", peers.total_num, cand_now_sent);
+
+    // One raw probe request for the rig's own SSID (esp_wifi_80211_tx), on the home channel.
+    uint8_t mac[6];
+    CAND_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "sta mac");
+    uint8_t frame[24 + 2 + 32 + 6] = {0x40, 0x00, 0, 0, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+    memcpy(frame + 10, mac, 6);
+    memcpy(frame + 16, bssid, 6);
+    size_t ssid_len = strlen((const char *)station->sta.ssid);
+    frame[24] = 0;
+    frame[25] = ssid_len;
+    memcpy(frame + 26, station->sta.ssid, ssid_len);
+    static const uint8_t rates[] = {1, 4, 0x82, 0x84, 0x8b, 0x96};
+    memcpy(frame + 26 + ssid_len, rates, sizeof rates);
+    cand_raw_done = false;
+    CAND_CHECK(esp_wifi_register_80211_tx_cb(cand_raw_tx_cb), "raw tx cb");
+    CAND_CHECK(esp_wifi_80211_tx(WIFI_IF_STA, frame, 26 + ssid_len + sizeof rates, true), "raw tx");
+    for (unsigned i = 0; i < 20 && !cand_raw_done; i++) {
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    CAND_CHECK(esp_wifi_register_80211_tx_cb(NULL), "raw tx cb off");
+    printf("CAND raw tx done=%d\n", cand_raw_done);
+
+    // Country: the same channel set under an explicit code, then back to the default "01".
+    CAND_CHECK(esp_wifi_set_country_code("US", false), "country US");
+    char cc[3] = {0};
+    CAND_CHECK(esp_wifi_get_country_code(cc), "get country US");
+    CAND_CHECK(esp_wifi_set_country_code("01", false), "country 01");
+    printf("CAND country set=%.2s\n", cc);
+
+    // The data receive hook esp_netif installs (esp_wifi_internal_reg_rxcb), for one second.
+    CAND_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, cand_sta_rxcb), "sta rxcb");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    CAND_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, NULL), "sta rxcb off");
+    printf("CANDINFO sta rx frames=%u\n", cand_rx_frames);
+
+    // A remain-on-channel request cancelled early.
+    cand_roc_done = false;
+    roc.wait_time_ms = 1000;
+    CAND_CHECK(esp_wifi_remain_on_channel(&roc), "long remain on channel");
+    vTaskDelay(pdMS_TO_TICKS(100));
+    roc.type = WIFI_ROC_CANCEL;
+    CAND_CHECK(esp_wifi_remain_on_channel(&roc), "cancel remain on channel");
+    for (unsigned i = 0; i < 30 && !cand_roc_done; i++) {
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    printf("CAND roc cancel done=%d\n", cand_roc_done);
+    vTaskDelay(pdMS_TO_TICKS(300));
+    puts("CAND sta workloads passed");
+    return ESP_OK;
+}
+
+#ifdef C3_CANDIDATE2_WORKLOADS
+// Second candidate batch (evidence/candidates-02). "CANDHOST <action> peer=<mac>"
+// lines ask capture-passive-pair.py's HostActions for a host-side step on the rig's own AP:
+// AP-to-board data, a DELBA, an SA Query, a BSS transition request, a broadcast deauth. The
+// board then waits a fixed time, so retail and source print the same CAND lines whatever the
+// host did; counts that depend on the air go on CANDINFO lines.
+// Radio rules: the board's data frames go to the rig AP only, on C3_SCAN_CHANNEL, at the
+// rig's TX cap, through the ordinary esp_netif TX entry points.
+static volatile unsigned cand2_refs, cand2_frees;
+static void cand2_buf_ref(void *netstack_buf)
+{
+    (void)netstack_buf;
+    cand2_refs++;
+}
+
+static void cand2_buf_free(void *netstack_buf)
+{
+    (void)netstack_buf;
+    cand2_frees++;
+}
+
+static void cand2_host(const char *action, const uint8_t mac[6])
+{
+    printf("CANDHOST %s peer=%02x:%02x:%02x:%02x:%02x:%02x\n", action,
+           mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+}
+
+static volatile unsigned cand2_roc_actions;
+static int cand2_roc_rx_cb(uint8_t *hdr, uint8_t *payload, size_t len, uint8_t channel)
+{
+    (void)hdr; (void)payload; (void)len; (void)channel;
+    cand2_roc_actions++;
+    return 0;
+}
+
+// Data frames to the rig AP (local experimental EtherType 0x88b5), at most `count`, paced
+// so the TX queue never runs dry or overflows for long.
+static unsigned cand2_uplink(const uint8_t ap[6], const uint8_t mac[6], unsigned count, unsigned ms)
+{
+    static uint8_t frame[14 + 1000];
+    memcpy(frame, ap, 6);
+    memcpy(frame + 6, mac, 6);
+    frame[12] = 0x88;
+    frame[13] = 0xb5;
+    memcpy(frame + 14, "c3-candidates-02", 16);
+    unsigned sent = 0;
+    TickType_t start = xTaskGetTickCount();
+    while (sent < count && xTaskGetTickCount() - start < pdMS_TO_TICKS(ms)) {
+        if (esp_wifi_internal_tx(WIFI_IF_STA, frame, sizeof frame) == ESP_OK) {
+            sent++;
+            if (sent % 8 == 0) {
+                vTaskDelay(1);
+            }
+        } else {
+            vTaskDelay(2);
+        }
+    }
+    return sent;
+}
+
+static bool cand2_wait_disconnect(unsigned tenths)
+{
+    for (unsigned i = 0; i < tenths && sta_disconnect_reason < 0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    return sta_disconnect_reason >= 0;
+}
+
+static esp_err_t cand2_sta_workloads(const wifi_config_t *station)
+{
+    const uint8_t *ap = station->sta.bssid;
+    uint8_t mac[6];
+    CAND_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "cand2 sta mac");
+
+    // esp_netif's zero-copy TX: register the netstack buffer callbacks, send by reference.
+    static uint8_t by_ref[14 + 64];
+    memcpy(by_ref, ap, 6);
+    memcpy(by_ref + 6, mac, 6);
+    by_ref[12] = 0x88;
+    by_ref[13] = 0xb5;
+    CAND_CHECK(esp_wifi_internal_reg_netstack_buf_cb(cand2_buf_ref, cand2_buf_free), "netstack buf cb");
+    unsigned by_ref_ok = 0;
+    for (unsigned i = 0; i < 4; i++) {
+        by_ref_ok += esp_wifi_internal_tx_by_ref(WIFI_IF_STA, by_ref, sizeof by_ref, by_ref) == ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+    vTaskDelay(pdMS_TO_TICKS(300));
+    printf("CAND tx by ref sent=%u\n", by_ref_ok);
+    printf("CANDINFO tx by ref refs=%u frees=%u\n", cand2_refs, cand2_frees);
+
+    // A-MPDU both ways: board-to-AP data starts the board's TX block-ack session (ADDBA
+    // request, response, BAR); AP-to-board data makes the AP's mac80211 open one towards
+    // the board (ADDBA request received, RX reorder, BAR received).
+    CAND_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, cand_sta_rxcb), "cand2 rxcb");
+    cand_rx_frames = 0;
+    unsigned up1 = cand2_uplink(ap, mac, 1500, 2500);
+    cand2_host("traffic", mac);  // the host sends for 4 s
+    unsigned up2 = cand2_uplink(ap, mac, 2000, 4500);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    printf("CANDINFO ampdu uplink=%u+%u downlink rx=%u\n", up1, up2, cand_rx_frames);
+    cand2_host("agg", mac);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    // The AP tears its TX session down (DELBA to the board), then more data reopens it.
+    cand2_host("delba", mac);
+    vTaskDelay(pdMS_TO_TICKS(800));
+    cand2_host("traffic", mac);
+    unsigned up3 = cand2_uplink(ap, mac, 600, 4500);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    printf("CANDINFO ampdu second uplink=%u downlink rx=%u\n", up3, cand_rx_frames);
+    // Idle so the board's own sessions age out (ieee80211_ampdu_age_handle, DELBA sent).
+    vTaskDelay(pdMS_TO_TICKS(6000));
+    CAND_CHECK(esp_wifi_internal_reg_rxcb(WIFI_IF_STA, NULL), "cand2 rxcb off");
+    puts("CAND ampdu traffic done");
+
+    // Action frames from the AP: a BSS transition request and (PMF profiles) an SA Query,
+    // once while associated and once during a remain-on-channel with an action RX callback.
+    cand2_host("bss-tm", mac);
+    vTaskDelay(pdMS_TO_TICKS(800));
+    cand2_host("sa-query", mac);
+    vTaskDelay(pdMS_TO_TICKS(800));
+    cand_roc_done = false;
+    cand2_roc_actions = 0;
+    wifi_roc_req_t roc = {.ifx = WIFI_IF_STA, .type = WIFI_ROC_REQ, .channel = C3_SCAN_CHANNEL,
+                          .wait_time_ms = 1500, .rx_cb = cand2_roc_rx_cb, .done_cb = cand_roc_done_cb};
+    CAND_CHECK(esp_wifi_remain_on_channel(&roc), "cand2 remain on channel");
+    vTaskDelay(pdMS_TO_TICKS(100));
+    cand2_host("sa-query", mac);
+    cand2_host("bss-tm", mac);
+    for (unsigned i = 0; i < 40 && !cand_roc_done; i++) {
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+    printf("CAND cand2 roc done=%d\n", cand_roc_done);
+    printf("CANDINFO roc action frames=%u\n", cand2_roc_actions);
+    vTaskDelay(pdMS_TO_TICKS(300));
+
+#if defined(C3_AP_SECURITY_WPA3_TRANSITION_PMF) || defined(C3_AP_SECURITY_WPA3_SAE) || defined(C3_AP_SECURITY_OWE)
+    // A BIP-protected broadcast deauthentication from the rig's own AP, then reconnect.
+    sta_disconnect_reason = -1;
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, on_sta_disconnected, NULL),
+                        "cand2", "disconnected handler");
+    cand2_host("bcast-deauth", mac);
+    bool dropped = cand2_wait_disconnect(40);
+    printf("CANDINFO bcast deauth disconnected=%d reason=%d\n", dropped, sta_disconnect_reason);
+    if (!dropped) {
+        CAND_CHECK(esp_wifi_disconnect(), "cand2 disconnect");
+        cand2_wait_disconnect(50);
+    }
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, on_sta_disconnected);
+    sta_connected = false;
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, on_sta_connected, NULL),
+                        "cand2", "connected handler");
+    CAND_CHECK(esp_wifi_connect(), "cand2 reconnect");
+    bool connected = wait_flag(&sta_connected, 150);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, on_sta_connected);
+    printf("CAND cand2 reconnected=%d\n", connected);
+    ESP_RETURN_ON_FALSE(connected, ESP_FAIL, "cand2", "no reconnect after the broadcast deauth");
+    vTaskDelay(pdMS_TO_TICKS(500));
+#endif
+    puts("CAND cand2 sta workloads passed");
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_CANDIDATE3_WORKLOADS
+#include "freertos/queue.h"
+// Third candidate batch (evidence/candidates-03): steps that need a peer. A second
+// C3 board running fixtures/candidates-03/peer answers ESP-NOW and is an FTM responder; the
+// wpa2-hostapd rig AP profile (security_ap.py) adds WPS PBC, a PEAP EAP server and channel
+// switch announcements, driven by CANDHOST lines. CAND lines stay deterministic; anything
+// that depends on the air goes on CANDINFO lines.
+// Radio rules: the board talks only to the rig AP and the peer's locally administered MACs,
+// on C3_SCAN_CHANNEL (CSA: the rig AP's announced second rig channel), at the rig's TX cap.
+// WPS scans are held to the rig channel with a one-channel manual country.
+static void cand3_host(const char *action, const uint8_t mac[6])
+{
+    printf("CANDHOST %s peer=%02x:%02x:%02x:%02x:%02x:%02x\n", action,
+           mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+}
+
+#if defined(C3_PEER_STA_MAC_BYTES)
+static const uint8_t cand3_peer[6] = {C3_PEER_STA_MAC_BYTES};
+static const uint8_t cand3_pmk[16] = "c3-cand3-pmk-01";
+static const uint8_t cand3_lmk[16] = "c3-cand3-lmk-01";
+static QueueHandle_t cand3_inbox;
+typedef struct {
+    int len;
+    char text[32];
+} cand3_message_t;
+
+static void cand3_now_recv(const esp_now_recv_info_t *info, const uint8_t *data, int len)
+{
+    if (memcmp(info->src_addr, cand3_peer, 6) != 0 || len <= 0) {
+        return;
+    }
+    cand3_message_t message = {.len = len < 31 ? len : 31};
+    memcpy(message.text, data, message.len);
+    xQueueSend(cand3_inbox, &message, 0);
+}
+
+// Send `text` to the peer and wait for `text`-ack; up to three tries (the air can drop one).
+static int cand3_now_exchange(const char *text)
+{
+    char want[40];
+    snprintf(want, sizeof want, "%s-ack", text);
+    for (unsigned attempt = 0; attempt < 3; attempt++) {
+        cand_now_sent = false;
+        if (esp_now_send(cand3_peer, (const uint8_t *)text, strlen(text) + 1) != ESP_OK) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+            continue;
+        }
+        cand3_message_t message;
+        TickType_t start = xTaskGetTickCount();
+        while (xTaskGetTickCount() - start < pdMS_TO_TICKS(700)) {
+            if (xQueueReceive(cand3_inbox, &message, pdMS_TO_TICKS(50)) == pdTRUE) {
+                message.text[message.len] = 0;
+                if (strcmp(message.text, want) == 0) {
+                    printf("CANDINFO espnow %s attempts=%u\n", text, attempt + 1);
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+static esp_err_t cand3_espnow(void)
+{
+    cand3_inbox = xQueueCreate(8, sizeof(cand3_message_t));
+    ESP_RETURN_ON_FALSE(cand3_inbox, ESP_ERR_NO_MEM, "cand3", "inbox");
+    CAND_CHECK(esp_now_init(), "cand3 espnow init");
+    CAND_CHECK(esp_now_register_recv_cb(cand3_now_recv), "cand3 espnow recv cb");
+    CAND_CHECK(esp_now_register_send_cb(cand_now_send_cb), "cand3 espnow send cb");
+    CAND_CHECK(esp_now_set_pmk(cand3_pmk), "cand3 espnow pmk");
+    esp_now_peer_info_t peer = {.channel = 0, .ifidx = WIFI_IF_STA, .encrypt = false};
+    memcpy(peer.peer_addr, cand3_peer, 6);
+    CAND_CHECK(esp_now_add_peer(&peer), "cand3 espnow add peer");
+    int hello = cand3_now_exchange("c3n hello");
+    int encrypt = cand3_now_exchange("c3n encrypt");
+    // The peer now holds this board as an encrypted peer; do the same here.
+    peer.encrypt = true;
+    memcpy(peer.lmk, cand3_lmk, 16);
+    CAND_CHECK(esp_now_mod_peer(&peer), "cand3 espnow encrypt peer");
+    esp_now_peer_num_t peers;
+    CAND_CHECK(esp_now_get_peer_num(&peers), "cand3 espnow peer num");
+    vTaskDelay(pdMS_TO_TICKS(100));
+    int secret = cand3_now_exchange("c3n secret");
+    int bye = cand3_now_exchange("c3n bye");
+    CAND_CHECK(esp_now_del_peer(cand3_peer), "cand3 espnow del peer");
+    CAND_CHECK(esp_now_unregister_recv_cb(), "cand3 espnow recv cb off");
+    CAND_CHECK(esp_now_deinit(), "cand3 espnow deinit");
+    vQueueDelete(cand3_inbox);
+    printf("CAND espnow peer hello=%d encrypt=%d secret=%d bye=%d encrypted peers=%d\n", hello, encrypt,
+           secret, bye, peers.encrypt_num);
+    ESP_RETURN_ON_FALSE(hello && secret, ESP_FAIL, "cand3", "the ESP-NOW peer did not answer");
+    return ESP_OK;
+}
+#endif
+
+#if defined(C3_PEER_AP_MAC_BYTES) && defined(CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT)
+static volatile bool cand3_ftm_done;
+static wifi_event_ftm_report_t cand3_ftm_report;
+static void cand3_on_ftm(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)id;
+    cand3_ftm_report = *(const wifi_event_ftm_report_t *)data;
+    cand3_ftm_done = true;
+}
+
+// One FTM session with the peer's responder SoftAP on the home channel: complete, then one
+// ended early by the initiator.
+static esp_err_t cand3_ftm(void)
+{
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_FTM_REPORT, cand3_on_ftm, NULL),
+                        "cand3", "ftm handler");
+    wifi_ftm_initiator_cfg_t cfg = {.resp_mac = {C3_PEER_AP_MAC_BYTES}, .channel = C3_SCAN_CHANNEL,
+                                    .frm_count = 16, .burst_period = 2};
+    int sessions = 0, success = 0;
+    for (unsigned attempt = 0; attempt < 3 && !success; attempt++) {
+        cand3_ftm_done = false;
+        CAND_CHECK(esp_wifi_ftm_initiate_session(&cfg), "cand3 ftm initiate");
+        for (unsigned i = 0; i < 80 && !cand3_ftm_done; i++) {
+            vTaskDelay(pdMS_TO_TICKS(100));
+        }
+        sessions += cand3_ftm_done;
+        success = cand3_ftm_done && cand3_ftm_report.status == FTM_STATUS_SUCCESS;
+        printf("CANDINFO ftm attempt=%u done=%d status=%d rtt_est=%" PRIu32 " dist_cm=%" PRIu32 " entries=%u\n",
+               attempt + 1, cand3_ftm_done, cand3_ftm_report.status, cand3_ftm_report.rtt_est,
+               cand3_ftm_report.dist_est, cand3_ftm_report.ftm_report_num_entries);
+        if (cand3_ftm_done && cand3_ftm_report.ftm_report_num_entries) {
+            uint8_t entries = cand3_ftm_report.ftm_report_num_entries;
+            wifi_ftm_report_entry_t *report = calloc(entries, sizeof *report);
+            if (report) {
+                printf("CANDINFO ftm get report err=0x%x\n", (unsigned)esp_wifi_ftm_get_report(report, entries));
+                free(report);
+            }
+        }
+        if (!cand3_ftm_done) {
+            esp_wifi_ftm_end_session();
+            vTaskDelay(pdMS_TO_TICKS(300));
+        }
+    }
+    printf("CAND ftm session success=%d\n", success);
+    // A second session the initiator ends early.
+    cand3_ftm_done = false;
+    cfg.frm_count = 32;
+    cfg.burst_period = 10;
+    CAND_CHECK(esp_wifi_ftm_initiate_session(&cfg), "cand3 ftm initiate again");
+    vTaskDelay(pdMS_TO_TICKS(150));
+    esp_err_t ended = esp_wifi_ftm_end_session();
+    for (unsigned i = 0; i < 30 && !cand3_ftm_done; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CANDINFO ftm end session err=0x%x done=%d status=%d\n", (unsigned)ended, cand3_ftm_done,
+           cand3_ftm_report.status);
+    vTaskDelay(pdMS_TO_TICKS(300));
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_FTM_REPORT, cand3_on_ftm);
+    puts("CAND ftm done");
+    ESP_RETURN_ON_FALSE(success, ESP_FAIL, "cand3", "no FTM session with the peer");
+    return ESP_OK;
+}
+#endif
+
+#if defined(C3_AP_SECURITY_WPA2_HOSTAPD)
+#include "esp_wps.h"
+#include "esp_eap_client.h"
+
+static bool cand3_wait_connected(const wifi_config_t *station, unsigned tenths)
+{
+    wifi_ap_record_t record;
+    for (unsigned i = 0; i < tenths; i++) {
+        if (esp_wifi_sta_get_ap_info(&record) == ESP_OK && sta_connected &&
+                memcmp(record.bssid, station->sta.bssid, 6) == 0) {
+            return true;
+        }
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    return false;
+}
+
+static void cand3_on_connected(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    sta_connected = id == WIFI_EVENT_STA_CONNECTED;
+}
+
+static void cand3_disconnect(void)
+{
+    esp_wifi_disconnect();
+    for (unsigned i = 0; i < 50 && sta_connected; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    vTaskDelay(pdMS_TO_TICKS(300));
+}
+
+// Back on the rig AP with the build's own PSK configuration.
+static esp_err_t cand3_reconnect(const wifi_config_t *station, const char *what)
+{
+    wifi_config_t config = *station;
+    CAND_CHECK(esp_wifi_set_config(WIFI_IF_STA, &config), what);
+    sta_connected = false;
+    esp_wifi_connect();
+    bool connected = cand3_wait_connected(station, 200);
+    printf("CAND %s connected=%d\n", what, connected);
+    ESP_RETURN_ON_FALSE(connected, ESP_FAIL, "cand3", "%s: no connection", what);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    return ESP_OK;
+}
+
+static volatile int cand3_wps_event = -1;
+static void cand3_on_wps(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)data;
+    cand3_wps_event = id;
+}
+
+// CSA from the rig AP: hostapd announces its second rig channel, the board follows, then back.
+static uint8_t cand3_channel(void)
+{
+    uint8_t primary = 0;
+    wifi_second_chan_t secondary;
+    esp_wifi_get_channel(&primary, &secondary);
+    return primary;
+}
+
+static esp_err_t cand3_csa(const wifi_config_t *station, const uint8_t mac[6])
+{
+    const uint8_t other = C3_SCAN_CHANNEL == 6 ? 1 : 6;
+    cand3_host("csa", mac);
+    bool moved = false;
+    for (unsigned i = 0; i < 100 && !moved; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        moved = cand3_channel() == other;
+    }
+    printf("CAND csa followed=%d\n", moved);
+    vTaskDelay(pdMS_TO_TICKS(1500));
+    cand3_host("csa-back", mac);
+    bool back = false;
+    for (unsigned i = 0; i < 100 && !back; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        back = cand3_channel() == C3_SCAN_CHANNEL;
+    }
+    printf("CAND csa returned=%d\n", back);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    wifi_ap_record_t record;
+    bool associated = esp_wifi_sta_get_ap_info(&record) == ESP_OK && sta_connected;
+    printf("CANDINFO csa still associated=%d\n", associated);
+    if (!associated) {
+        ESP_RETURN_ON_ERROR(cand3_reconnect(station, "csa reconnect"), "cand3", "csa reconnect");
+    }
+    ESP_RETURN_ON_FALSE(moved && back, ESP_FAIL, "cand3", "the board did not follow the CSA");
+    return ESP_OK;
+}
+
+// WPS push button with hostapd's internal registrar, scans held to the rig channel.
+static esp_err_t cand3_wps(const wifi_config_t *station, const uint8_t mac[6])
+{
+    wifi_country_t saved;
+    CAND_CHECK(esp_wifi_get_country(&saved), "cand3 get country");
+    wifi_country_t one = {.cc = "01", .schan = C3_SCAN_CHANNEL, .nchan = 1, .policy = WIFI_COUNTRY_POLICY_MANUAL};
+    CAND_CHECK(esp_wifi_set_country(&one), "cand3 one-channel country");
+    cand3_disconnect();
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_SUCCESS, cand3_on_wps, NULL), "cand3", "wps");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_FAILED, cand3_on_wps, NULL), "cand3", "wps");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_TIMEOUT, cand3_on_wps, NULL), "cand3", "wps");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_PBC_OVERLAP, cand3_on_wps, NULL), "cand3", "wps");
+    cand3_host("wps-pbc", mac);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    esp_wps_config_t config = WPS_CONFIG_INIT_DEFAULT(WPS_TYPE_PBC);
+    cand3_wps_event = -1;
+    CAND_CHECK(esp_wifi_wps_enable(&config), "cand3 wps enable");
+    CAND_CHECK(esp_wifi_wps_start(), "cand3 wps start");
+    for (unsigned i = 0; i < 450 && cand3_wps_event < 0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    int event = cand3_wps_event;
+    CAND_CHECK(esp_wifi_wps_disable(), "cand3 wps disable");
+    printf("CAND wps success=%d\n", event == WIFI_EVENT_STA_WPS_ER_SUCCESS);
+    printf("CANDINFO wps event=%d\n", event);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_SUCCESS, cand3_on_wps);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_FAILED, cand3_on_wps);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_TIMEOUT, cand3_on_wps);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_WPS_ER_PBC_OVERLAP, cand3_on_wps);
+    cand3_host("wps-cancel", mac);
+    // The credentials WPS delivered are the rig's own SSID and PSK. The stack may already be
+    // joining with them (its connected event can come before or after this point), so wait for
+    // that first and only ask for a connection if none came.
+    if (event == WIFI_EVENT_STA_WPS_ER_SUCCESS) {
+        bool connected = cand3_wait_connected(station, 50);
+        if (!connected) {
+            esp_wifi_connect();
+            connected = cand3_wait_connected(station, 150);
+        }
+        printf("CAND wps credential connected=%d\n", connected);
+        cand3_disconnect();
+    }
+    CAND_CHECK(esp_wifi_set_country(&saved), "cand3 restore country");
+    ESP_RETURN_ON_ERROR(cand3_reconnect(station, "wps reconnect"), "cand3", "wps reconnect");
+    ESP_RETURN_ON_FALSE(event == WIFI_EVENT_STA_WPS_ER_SUCCESS, ESP_FAIL, "cand3", "WPS did not succeed");
+    return ESP_OK;
+}
+
+// PEAP-MSCHAPv2 to hostapd's internal EAP server on the same BSS (WPA-PSK and WPA-EAP AKMs).
+static esp_err_t cand3_enterprise(const wifi_config_t *station)
+{
+    static const char identity[] = "anonymous", user[] = "c3cand3", password[] = "c3cand3eap01";
+    cand3_disconnect();
+    CAND_CHECK(esp_eap_client_set_identity((const unsigned char *)identity, strlen(identity)), "cand3 eap identity");
+    CAND_CHECK(esp_eap_client_set_username((const unsigned char *)user, strlen(user)), "cand3 eap username");
+    CAND_CHECK(esp_eap_client_set_password((const unsigned char *)password, strlen(password)), "cand3 eap password");
+    CAND_CHECK(esp_eap_client_set_disable_time_check(true), "cand3 eap time check");
+    wifi_config_t config = *station;
+    memset(config.sta.password, 0, sizeof config.sta.password);
+    config.sta.threshold.authmode = WIFI_AUTH_WPA2_ENTERPRISE;
+    CAND_CHECK(esp_wifi_set_config(WIFI_IF_STA, &config), "cand3 eap config");
+    CAND_CHECK(esp_wifi_sta_enterprise_enable(), "cand3 enterprise enable");
+    sta_connected = false;
+    esp_wifi_connect();
+    bool connected = cand3_wait_connected(station, 250);
+    printf("CAND enterprise connected=%d\n", connected);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    cand3_disconnect();
+    CAND_CHECK(esp_wifi_sta_enterprise_disable(), "cand3 enterprise disable");
+    esp_eap_client_clear_identity();
+    esp_eap_client_clear_username();
+    esp_eap_client_clear_password();
+    ESP_RETURN_ON_ERROR(cand3_reconnect(station, "enterprise reconnect"), "cand3", "enterprise reconnect");
+    ESP_RETURN_ON_FALSE(connected, ESP_FAIL, "cand3", "no PEAP connection");
+    return ESP_OK;
+}
+#endif
+
+#if defined(C3_PEER_MESH)
+#include "esp_mesh.h"
+// ESP-WIFI-MESH with the peer board running fixtures/candidates-03/peer as a mesh node: this
+// board is the fixed root (its router is the rig AP), the peer joins as a layer-2 child, and
+// data goes both ways. Mesh ID, channel and mesh SoftAP stay on the rig channel; the mesh
+// SoftAP takes only mesh children (no non-mesh stations) and no channel switch is allowed.
+static const uint8_t cand3_mesh_id[6] = {0x02, 0x43, 0x33, 0x45, 0x58, 0x30};
+static volatile bool cand3_mesh_parent, cand3_mesh_child;
+static uint8_t cand3_mesh_child_mac[6];
+static void cand3_on_mesh(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base;
+    if (id == MESH_EVENT_PARENT_CONNECTED) {
+        cand3_mesh_parent = true;
+    } else if (id == MESH_EVENT_CHILD_CONNECTED) {
+        memcpy(cand3_mesh_child_mac, ((const mesh_event_child_connected_t *)data)->mac, 6);
+        cand3_mesh_child = true;
+    } else if (id == MESH_EVENT_CHILD_DISCONNECTED) {
+        cand3_mesh_child = false;
+    }
+}
+
+// Wait up to `tenths` for a message starting with `want` from the child.
+static bool cand3_mesh_expect(const char *want, unsigned tenths)
+{
+    static uint8_t buffer[64];
+    for (unsigned i = 0; i < tenths; i++) {
+        mesh_addr_t from;
+        mesh_data_t data = {.data = buffer, .size = sizeof buffer - 1};
+        int flag = 0;
+        if (esp_mesh_recv(&from, &data, 100, &flag, NULL, 0) == ESP_OK) {
+            buffer[data.size < sizeof buffer ? data.size : sizeof buffer - 1] = 0;
+            if (strncmp((const char *)buffer, want, strlen(want)) == 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+static esp_err_t cand3_mesh_body(const wifi_config_t *station);
+static const wifi_config_t *cand3_mesh_station;
+static volatile esp_err_t cand3_mesh_status;
+static volatile bool cand3_mesh_finished;
+static void cand3_mesh_task(void *arg)
+{
+    (void)arg;
+    cand3_mesh_status = cand3_mesh_body(cand3_mesh_station);
+    cand3_mesh_finished = true;
+    vTaskDelete(NULL);
+}
+
+// esp_mesh_stop() needs more stack than the diagnostic's 4 KiB main task has (both images
+// overflow it), so the mesh phase runs in its own task.
+static esp_err_t cand3_mesh(const wifi_config_t *station)
+{
+    cand3_mesh_station = station;
+    cand3_mesh_finished = false;
+    ESP_RETURN_ON_FALSE(xTaskCreate(cand3_mesh_task, "cand3_mesh", 8192, NULL, 5, NULL) == pdPASS, ESP_ERR_NO_MEM,
+                        "cand3", "mesh task");
+    for (unsigned i = 0; i < 1500 && !cand3_mesh_finished; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    ESP_RETURN_ON_FALSE(cand3_mesh_finished, ESP_ERR_TIMEOUT, "cand3", "mesh task did not finish");
+    return cand3_mesh_status;
+}
+
+static esp_err_t cand3_mesh_body(const wifi_config_t *station)
+{
+    esp_wifi_disconnect();
+    vTaskDelay(pdMS_TO_TICKS(500));
+    CAND_CHECK(esp_mesh_init(), "cand3 mesh init");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, cand3_on_mesh, NULL), "cand3", "mesh");
+    CAND_CHECK(esp_mesh_set_type(MESH_ROOT), "cand3 mesh root");
+    CAND_CHECK(esp_mesh_fix_root(true), "cand3 mesh fix root");
+    CAND_CHECK(esp_mesh_set_max_layer(2), "cand3 mesh max layer");
+    CAND_CHECK(esp_mesh_disable_ps(), "cand3 mesh ps off");
+    CAND_CHECK(esp_mesh_set_ap_assoc_expire(10), "cand3 mesh assoc expire");
+    mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
+    memcpy(cfg.mesh_id.addr, cand3_mesh_id, 6);
+    cfg.channel = C3_SCAN_CHANNEL;
+    cfg.router.ssid_len = strlen((const char *)station->sta.ssid);
+    memcpy(cfg.router.ssid, station->sta.ssid, cfg.router.ssid_len);
+    memcpy(cfg.router.password, station->sta.password, sizeof cfg.router.password);
+    CAND_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK), "cand3 mesh ap authmode");
+    cfg.mesh_ap.max_connection = 1;
+    cfg.mesh_ap.nonmesh_max_connection = 0;
+    memcpy(cfg.mesh_ap.password, "c3cand3mesh01", 13);
+    CAND_CHECK(esp_mesh_set_config(&cfg), "cand3 mesh config");
+    cand3_mesh_parent = cand3_mesh_child = false;
+    CAND_CHECK(esp_mesh_start(), "cand3 mesh start");
+    CAND_CHECK(esp_wifi_set_max_tx_power(C3_MESH_TX_QDBM), "cand3 mesh tx power");
+    for (unsigned i = 0; i < 300 && !cand3_mesh_parent; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CAND mesh root connected=%d root=%d\n", cand3_mesh_parent, esp_mesh_is_root());
+    for (unsigned i = 0; i < 600 && !cand3_mesh_child; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CAND mesh child joined=%d\n", cand3_mesh_child);
+    bool up = cand3_mesh_child && cand3_mesh_expect("c3m up", 100);
+    unsigned pongs = 0;
+    for (unsigned n = 0; n < 4 && cand3_mesh_child; n++) {
+        char text[24];
+        snprintf(text, sizeof text, "c3m ping %u", n);
+        mesh_addr_t to;
+        memcpy(to.addr, cand3_mesh_child_mac, 6);
+        mesh_data_t data = {.data = (uint8_t *)text, .size = strlen(text) + 1, .proto = MESH_PROTO_BIN,
+                            .tos = MESH_TOS_P2P};
+        if (esp_mesh_send(&to, &data, MESH_DATA_P2P, NULL, 0) == ESP_OK) {
+            snprintf(text, sizeof text, "c3m pong %u", n);
+            pongs += cand3_mesh_expect(text, 30);
+        }
+    }
+    bool joined = cand3_mesh_child;  // esp_mesh_stop() disconnects the child
+    int table = esp_mesh_get_routing_table_size();
+    printf("CAND mesh data up=%d pongs=%d routing=%d\n", up, pongs > 0, table);
+    printf("CANDINFO mesh pongs=%u layer=%d\n", pongs, esp_mesh_get_layer());
+    CAND_CHECK(esp_mesh_stop(), "cand3 mesh stop");
+    esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, cand3_on_mesh);
+    CAND_CHECK(esp_mesh_deinit(), "cand3 mesh deinit");
+    ESP_RETURN_ON_FALSE(joined && pongs, ESP_FAIL, "cand3", "no mesh exchange with the peer");
+    return ESP_OK;
+}
+#endif
+
+static esp_err_t cand3_sta_workloads(const wifi_config_t *station)
+{
+    uint8_t mac[6];
+    CAND_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "cand3 sta mac");
+    (void)mac;
+#if defined(C3_PEER_STA_MAC_BYTES)
+    ESP_RETURN_ON_ERROR(cand3_espnow(), "cand3", "espnow");
+#endif
+#if defined(C3_PEER_AP_MAC_BYTES) && defined(CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT)
+    ESP_RETURN_ON_ERROR(cand3_ftm(), "cand3", "ftm");
+#endif
+#if defined(C3_AP_SECURITY_WPA2_HOSTAPD)
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, cand3_on_connected, NULL), "cand3", "c");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, cand3_on_connected, NULL), "cand3", "d");
+    sta_connected = true;
+    esp_err_t status = cand3_csa(station, mac);
+    if (status == ESP_OK) {
+        status = cand3_wps(station, mac);
+    }
+    if (status == ESP_OK) {
+        status = cand3_enterprise(station);
+    }
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, cand3_on_connected);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, cand3_on_connected);
+    ESP_RETURN_ON_ERROR(status, "cand3", "hostapd steps");
+#endif
+#if defined(C3_PEER_MESH)
+    // Last: the mesh takes the radio over; the SoftAP phase restarts Wi-Fi in AP mode after it.
+    ESP_RETURN_ON_ERROR(cand3_mesh(station), "cand3", "mesh");
+#endif
+    puts("CAND cand3 sta workloads passed");
+    return ESP_OK;
+}
+#endif
+
+// SoftAP with the host station joined.
+static esp_err_t cand_ap_workloads(void)
+{
+    static const uint8_t vendor_ie[] = {WIFI_VENDOR_IE_ELEMENT_ID, 7, 0x02, 0x43, 0x33, 0x02, 'c', 'a', 'n'};
+    CAND_CHECK(esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_BEACON, WIFI_VND_IE_ID_0, vendor_ie), "beacon ie on");
+    CAND_CHECK(esp_wifi_set_vendor_ie(true, WIFI_VND_IE_TYPE_PROBE_RESP, WIFI_VND_IE_ID_1, vendor_ie),
+               "probe resp ie on");
+    vTaskDelay(pdMS_TO_TICKS(600));
+    CAND_CHECK(esp_wifi_set_vendor_ie(false, WIFI_VND_IE_TYPE_BEACON, WIFI_VND_IE_ID_0, vendor_ie), "beacon ie off");
+    CAND_CHECK(esp_wifi_set_vendor_ie(false, WIFI_VND_IE_TYPE_PROBE_RESP, WIFI_VND_IE_ID_1, vendor_ie),
+               "probe resp ie off");
+    uint16_t inactive = 0;
+    CAND_CHECK(esp_wifi_set_inactive_time(WIFI_IF_AP, 30), "ap set inactive time");
+    CAND_CHECK(esp_wifi_get_inactive_time(WIFI_IF_AP, &inactive), "ap get inactive time");
+    printf("CAND ap tsf nonzero=%d inactive=%u\n", esp_wifi_get_tsf_time(WIFI_IF_AP) != 0, inactive);
+    cand_promisc_frames = 0;
+    CAND_CHECK(esp_wifi_set_promiscuous(true), "ap promiscuous on");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    CAND_CHECK(esp_wifi_set_promiscuous(false), "ap promiscuous off");
+    printf("CANDINFO ap promiscuous frames=%u\n", cand_promisc_frames);
+    puts("CAND ap workloads passed");
+    return ESP_OK;
+}
+#endif
+
+#ifdef C3_EXTRA_WORKLOADS
+static volatile int sta_disconnect_reason = -1;
+
+static void on_sta_disconnected(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg; (void)base; (void)id;
+    sta_disconnect_reason = ((const wifi_event_sta_disconnected_t *)data)->reason;
+}
+
+static bool wait_flag(volatile bool *flag, unsigned tenths)
+{
+    for (unsigned i = 0; i < tenths && !*flag; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    return *flag;
+}
+
+// Extra STA paths while associated. Every line printed is deterministic so the
+// retail and source serial logs can be compared line for line.
+static esp_err_t sta_extra_workloads(const wifi_config_t *station)
+{
+    wifi_mode_t mode;
+    uint8_t protocol = 0, primary = 0;
+    wifi_bandwidth_t bandwidth;
+    wifi_second_chan_t secondary = 0;  // esp_wifi_get_channel() writes only the low byte
+    wifi_country_t country;
+    wifi_ps_type_t ps;
+    wifi_config_t current;
+    uint16_t aid = 0;
+    uint16_t inactive = 0;
+    wifi_phy_mode_t phymode;
+    ESP_RETURN_ON_ERROR(esp_wifi_get_mode(&mode), "extra", "mode");
+    ESP_RETURN_ON_ERROR(esp_wifi_get_protocol(WIFI_IF_STA, &protocol), "extra", "protocol");
+    ESP_RETURN_ON_ERROR(esp_wifi_get_bandwidth(WIFI_IF_STA, &bandwidth), "extra", "bandwidth");
+    ESP_RETURN_ON_ERROR(esp_wifi_get_channel(&primary, &secondary), "extra", "channel");
+    ESP_RETURN_ON_ERROR(esp_wifi_get_country(&country), "extra", "country");
+    ESP_RETURN_ON_ERROR(esp_wifi_get_config(WIFI_IF_STA, &current), "extra", "config");
+    ESP_RETURN_ON_ERROR(esp_wifi_sta_get_aid(&aid), "extra", "aid");
+    ESP_RETURN_ON_ERROR(esp_wifi_get_inactive_time(WIFI_IF_STA, &inactive), "extra", "inactive");
+    ESP_RETURN_ON_ERROR(esp_wifi_sta_get_negotiated_phymode(&phymode), "extra", "phymode");
+    printf("RATE extra getters mode=%d protocol=0x%x bw=%d channel=%u/%d cc=%.2s schan=%u nchan=%u "
+           "policy=%d ssid_match=%d bssid_set=%d aid=%u inactive=%u phymode=%d\n",
+           mode, protocol, bandwidth, primary, secondary, country.cc, country.schan, country.nchan,
+           country.policy, strcmp((const char *)current.sta.ssid, (const char *)station->sta.ssid) == 0,
+           current.sta.bssid_set, aid, inactive, phymode);
+
+    ESP_RETURN_ON_ERROR(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "extra", "ps on");
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    ESP_RETURN_ON_ERROR(esp_wifi_get_ps(&ps), "extra", "ps get");
+    ESP_RETURN_ON_ERROR(esp_wifi_set_ps(WIFI_PS_NONE), "extra", "ps off");
+    printf("RATE extra power save passed ps=%d\n", ps);
+
+    // Background active scan while associated: off-channel and return-home paths.
+    wifi_scan_config_t scan = {
+        .channel = C3_SCAN_CHANNEL,
+        .scan_type = WIFI_SCAN_TYPE_ACTIVE,
+    };
+    ESP_RETURN_ON_ERROR(esp_wifi_scan_start(&scan, true), "extra", "scan");
+    uint16_t count = 16;
+    wifi_ap_record_t records[16];
+    ESP_RETURN_ON_ERROR(esp_wifi_scan_get_ap_records(&count, records), "extra", "scan records");
+    int found = 0;
+    for (unsigned i = 0; i < count; i++) {
+        found |= memcmp(records[i].bssid, station->sta.bssid, 6) == 0;
+    }
+    ESP_RETURN_ON_FALSE(found, ESP_FAIL, "extra", "controlled AP missing from the background scan");
+    puts("RATE extra background scan passed found=1");
+
+    sta_disconnect_reason = -1;
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, on_sta_disconnected, NULL),
+                        "extra", "disconnected handler");
+    ESP_RETURN_ON_ERROR(esp_wifi_disconnect(), "extra", "disconnect");
+    for (unsigned i = 0; i < 50 && sta_disconnect_reason < 0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, on_sta_disconnected);
+    ESP_RETURN_ON_FALSE(sta_disconnect_reason >= 0, ESP_FAIL, "extra", "no disconnected event");
+    printf("RATE extra disconnect passed reason=%d\n", sta_disconnect_reason);
+
+    sta_connected = false;
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, on_sta_connected, NULL),
+                        "extra", "connected handler");
+    ESP_RETURN_ON_ERROR(esp_wifi_connect(), "extra", "reconnect");
+    bool connected = wait_flag(&sta_connected, 100);
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, on_sta_connected);
+    ESP_RETURN_ON_FALSE(connected, ESP_FAIL, "extra", "no reconnect");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    puts("RATE extra reconnect passed");
+#ifdef C3_CANDIDATE_WORKLOADS
+    ESP_RETURN_ON_ERROR(cand_sta_workloads(station), "extra", "candidate STA workloads");
+#endif
+#ifdef C3_CANDIDATE2_WORKLOADS
+    ESP_RETURN_ON_ERROR(cand2_sta_workloads(station), "extra", "candidate-02 STA workloads");
+#endif
+#ifdef C3_CANDIDATE3_WORKLOADS
+    ESP_RETURN_ON_ERROR(cand3_sta_workloads(station), "extra", "candidate-03 STA workloads");
+#endif
+    return ESP_OK;
+}
+#endif
+
+static esp_err_t rate_probe_body(void)
+{
+    // capture-passive-pair owns this isolated, address-pinned AP. Its network
+    // has no IPv4 or IPv6 connectivity. All C3 configuration is in RAM.
+    wifi_config_t station = {
+        .sta = {
+            .ssid = C3_AP_SSID,
+            .bssid_set = true,
+            .bssid = {C3_AP_BSSID_BYTES},
+            .channel = C3_SCAN_CHANNEL,
+        },
+    };
+#ifndef C3_AP_SECURITY_OWE  // OWE takes no passphrase
+    if (sizeof C3_AP_PSK > 1) {
+        // The host AP runs WPA2-CCMP with this build-time PSK (C3_AP_PSK).
+        memcpy(station.sta.password, C3_AP_PSK, sizeof C3_AP_PSK);
+        station.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
+    }
+#endif
+    // Opt-in hostapd profiles (tools/security_ap.py): every one requires PMF.
+#if defined(C3_AP_SECURITY_WPA3_TRANSITION_PMF) || defined(C3_AP_SECURITY_WPA3_SAE) || defined(C3_AP_SECURITY_OWE)
+    station.sta.pmf_cfg.required = true;
+    station.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+#endif
+#if defined(C3_AP_SECURITY_WPA3_SAE)
+    station.sta.threshold.authmode = WIFI_AUTH_WPA3_PSK;
+#elif defined(C3_AP_SECURITY_OWE)
+    station.sta.threshold.authmode = WIFI_AUTH_OWE;
+    station.sta.owe_enabled = 1;  // without it the stack refuses an OWE-only threshold
+#endif
+#if defined(C3_AP_SECURITY_WPA3_TRANSITION_PMF)
+    puts("RATE ap security=wpa3-transition-pmf");
+#elif defined(C3_AP_SECURITY_WPA3_SAE)
+    puts("RATE ap security=wpa3-sae");
+#elif defined(C3_AP_SECURITY_OWE)
+    puts("RATE ap security=owe");
+#endif
+    ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "rates", "storage");
+    ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_STA, &station), "rates", "STA config");
+    // esp_wifi_sta_get_ap_info() already succeeds in the auth state, so wait for
+    // the connected event: after association, and after the 4-way handshake on WPA2.
+    sta_connected = false;
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, on_sta_connected, NULL),
+                        "rates", "connected handler");
+    ESP_RETURN_ON_ERROR(esp_wifi_connect(), "rates", "associate");
+    for (unsigned i = 0; i < 100 && !sta_connected; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, on_sta_connected);
+    ESP_RETURN_ON_FALSE(sta_connected, ESP_FAIL, "rates", "no connected event from the controlled AP");
+    vTaskDelay(pdMS_TO_TICKS(500));  // let post-association traffic (ADDBA, keys) settle
+    wifi_ap_record_t record;
+    esp_err_t status = esp_wifi_sta_get_ap_info(&record);
+    ESP_RETURN_ON_ERROR(status, "rates", "waiting for the controlled AP");
+    ESP_RETURN_ON_FALSE(memcmp(record.bssid, station.sta.bssid, 6) == 0, ESP_FAIL, "rates", "wrong AP");
+    puts("RATE controlled association passed");
+#ifdef C3_EXTRA_WORKLOADS
+    ESP_RETURN_ON_ERROR(sta_extra_workloads(&station), "rates", "extra STA workloads");
+#endif
+
+    // Construct beacons in the retail AP path. The diagnostic starts a private
+    // hidden AP briefly, with credentials generated for this boot.
+    wifi_config_t access_point = {
+        .ap = {
+            .ssid = C3_PROBE_SSID,
+            .channel = C3_SCAN_CHANNEL,
+            .authmode = WIFI_AUTH_WPA2_PSK,
+            .ssid_hidden = true,
+            .max_connection = 1,
+        },
+    };
+#if defined(C3_AP_SECURITY_WPA3_TRANSITION_PMF)
+    access_point.ap.pmf_cfg.required = true;  // the host joins with PMF required
+#elif defined(C3_AP_SECURITY_WPA3_SAE)
+    access_point.ap.authmode = WIFI_AUTH_WPA3_PSK;  // the host joins with SAE
+    access_point.ap.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
+    access_point.ap.pmf_cfg.required = true;
+#endif
+    if (sizeof C3_PROBE_PSK > 1) {
+        // The host joins this SoftAP in the client phase, so its PSK is fixed at build time.
+        memcpy(access_point.ap.password, C3_PROBE_PSK, sizeof C3_PROBE_PSK);
+    } else {
+        for (unsigned i = 0; i < 4; i++) {
+            snprintf((char *)access_point.ap.password + 8 * i, 9, "%08" PRIx32, esp_random());
+        }
+    }
+    ESP_RETURN_ON_ERROR(esp_wifi_stop(), "rates", "stop station");
+    ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_AP), "rates", "AP mode");
+    ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &access_point), "rates", "AP config");
+    ESP_RETURN_ON_ERROR(esp_wifi_start(), "rates", "AP start");
+    vTaskDelay(pdMS_TO_TICKS(400));
+    puts("RATE beacon workload passed");
+    // Request an ordinary channel change while this diagnostic owns the AP.
+    access_point.ap.channel = C3_SCAN_CHANNEL == 11 ? 10 : C3_SCAN_CHANNEL + 1;
+    access_point.ap.csa_count = 3;
+    ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &access_point), "rates", "switch AP channel");
+    vTaskDelay(pdMS_TO_TICKS(750));
+    uint8_t primary;
+    wifi_second_chan_t secondary;
+    ESP_RETURN_ON_ERROR(esp_wifi_get_channel(&primary, &secondary), "rates", "read AP channel");
+    ESP_RETURN_ON_FALSE(primary == access_point.ap.channel, ESP_FAIL, "rates", "AP channel mismatch");
+    printf("RATE AP changed channel from %u to %u\n", C3_SCAN_CHANNEL, primary);
+#ifdef C3_SOFTAP_CLIENT
+    // The host now leaves its own AP and joins this SoftAP as a WPA2 station.
+    printf("RATE softap ready channel=%u\n", primary);
+    wifi_sta_list_t stations = {0};
+    for (unsigned i = 0; i < 900 && stations.num == 0; i++) {  // up to 90 s for the host to join
+        vTaskDelay(pdMS_TO_TICKS(100));
+        ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "rates", "station list");
+    }
+    ESP_RETURN_ON_FALSE(stations.num == 1, ESP_FAIL, "rates", "no station joined the SoftAP");
+    // Give the 4-way handshake and a few data frames time to complete.
+    vTaskDelay(pdMS_TO_TICKS(4000));
+    ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "rates", "station list");
+    ESP_RETURN_ON_FALSE(stations.num == 1, ESP_FAIL, "rates", "station left the SoftAP");
+    printf("RATE softap client passed rssi=%d\n", stations.sta[0].rssi);
+#ifdef C3_CANDIDATE_WORKLOADS
+    ESP_RETURN_ON_ERROR(cand_ap_workloads(), "rates", "candidate SoftAP workloads");
+#endif
+#ifdef C3_EXTRA_WORKLOADS
+    uint16_t station_aid = 0;
+    ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_aid(stations.sta[0].mac, &station_aid), "extra", "station aid");
+    ESP_RETURN_ON_ERROR(esp_wifi_deauth_sta(station_aid), "extra", "deauth");
+    bool left = false;
+    for (unsigned i = 0; i < 50 && !left; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "extra", "station list");
+        left = stations.num == 0;
+    }
+    ESP_RETURN_ON_FALSE(left, ESP_FAIL, "extra", "station not removed by deauth");
+    printf("RATE extra softap deauth passed aid=%u\n", station_aid);
+#endif
+#endif
+    for (size_t i = 0; trace[i].name; i++) {
+        printf("RATE caller %s return=0x%" PRIxPTR "\n", trace[i].name,
+               __atomic_load_n(&trace[i].return_address, __ATOMIC_RELAXED));
+    }
+    for (size_t w = 0; watch[w].name; w++) {
+        printf("RATE callers %s returns=", watch[w].name);
+        for (size_t k = 0; k < WATCH_CALLERS && watch[w].callers[k]; k++) {
+            printf("%s0x%" PRIxPTR, k ? "," : "", watch[w].callers[k]);
+        }
+        printf(" more=%" PRIu32 "\n", watch[w].more);
+    }
+    return ESP_OK;
+}
+
+esp_err_t rate_probe(void)
+{
+    esp_err_t status = rate_probe_body();
+#ifdef C3_CANDIDATE_WORKLOADS
+    if (status == ESP_OK) {
+        // Teardown inside the coverage window: restore defaults, stop and deinit. The
+        // diagnostic's own stop/deinit afterwards then return "not init" in both images.
+        printf("CAND restore err=0x%x\n", (unsigned)esp_wifi_restore());
+        printf("CAND final stop err=0x%x\n", (unsigned)esp_wifi_stop());
+        printf("CAND deinit err=0x%x\n", (unsigned)esp_wifi_deinit());
+    }
+#endif
+#ifdef C3_COVERAGE
+    // Dumped on failure too, so a failing run still shows which code it reached.
+    unsigned covered = 0;
+    for (size_t i = 0; i < COVER_SLOTS; i++) {
+        if (cover[i].function) {
+            printf("COVER fn=0x%08" PRIxPTR " caller=0x%08" PRIxPTR "\n", cover[i].function, cover[i].caller);
+            covered++;
+        }
+    }
+    printf("COVER done functions=%u overflow=%" PRIu32 "\n", covered, cover_overflow);
+#endif
+    return status;
+}

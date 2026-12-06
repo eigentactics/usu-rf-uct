@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_esptouch.o",
+  "offset": 0,
+  "section": ".text.TOUCH_Find_sync_ht20_end.constprop.0"
+ },
+ "branch_coverage": "10/24",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "TOUCH_Find_sync_ht20_end.constprop.0",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht20_end.constprop.0.c",
+  "published_sha256": "e47f21976066370db4ccdb6018dd627c49090e83f6bb92495f02145a7b866b86",
+  "sha256": "bd274f7adb8aece76d8f221739169022ed2bcdfb0b5d2a7ad9109038fb7e32e8"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

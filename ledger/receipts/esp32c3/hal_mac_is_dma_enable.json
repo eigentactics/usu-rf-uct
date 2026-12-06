@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_mac.o",
+  "offset": 0,
+  "section": ".iram1.13"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_mac_is_dma_enable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_mac_is_dma_enable.c",
+  "published_sha256": "7153abce7a470911c769752a02b7db8aaf6afe7f95227268458777d2f11a4db5",
+  "sha256": "d302db17d942622a2e2fef75c95372c048ab8cbad8085c602f5ebc482e6a927c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_coexist_hook.o",
+  "offset": 0,
+  "section": ".text.coex_hook_calc_aux_adv_dur"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "coex_hook_calc_aux_adv_dur",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/coex_hook_calc_aux_adv_dur.c",
+  "published_sha256": "7b2edbf487751c67c9d956dcba71bef7a20921ea76a83ae5e5a975a3ec143d2d",
+  "sha256": "8cf1cc3cc2b9b679c67c3c719281c6096bfc760ca158cb59439a547b24855fa4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

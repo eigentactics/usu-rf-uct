@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_disarm_sta_connection_timer_internal"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_disarm_sta_connection_timer_internal",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_disarm_sta_connection_timer_internal.c",
+  "published_sha256": "91c9ffdc1dd71e904a7e65fc87482c4f04950764758d291bfd477f99a0b98b6b",
+  "sha256": "6f7c676d890a3d4cc322a88f9defb0297e6868b9347e922c470c6525833f3278"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_rfid.o",
+  "offset": 0,
+  "section": ".text.register_ieee80211_rfid_locp_recv_cb"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "register_ieee80211_rfid_locp_recv_cb",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "oracle/rv32/candidates/register_ieee80211_rfid_locp_recv_cb.c",
+  "published_sha256": "1963793c9f80b493a8819eb91e94c9e7dd476427af1abd14dd3383c6be345823",
+  "sha256": "00345fa814df1bc963331fc1dab4cc380257736fe9bfb8dffe161aa75cc04ec9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

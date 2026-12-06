@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_discovery.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZL27get_mdns_num_ipv6_addressesP14mdns_ip_addr_s"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZL27get_mdns_num_ipv6_addressesP14mdns_ip_addr_s",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZL27get_mdns_num_ipv6_addressesP14mdns_ip_addr_s.c",
+  "published_sha256": "948f0d878d196c26989b65272c37adf8cd35704940b0a50327d6325673493ae2",
+  "sha256": "27ace477fb5f488e327d95522d772f0f441e8e8a28b90157db37357ed2dfb229"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_update_light_sleep_default_params"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_update_light_sleep_default_params",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_update_light_sleep_default_params.c",
+  "published_sha256": "53b3e3654b4efe8751066ea8c0fda380e6e84a46885c4fcb76e2228b21c28925",
+  "sha256": "f87d878b52bedaf4587c6c7a104fe6cb5f6e950ee2769b69206db11e45fbe19d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pp_debug.o",
+  "offset": 0,
+  "section": ".text.wifi_gpio_debug_max_event_get"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_gpio_debug_max_event_get",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_gpio_debug_max_event_get.c",
+  "published_sha256": "404d29a3ac9f4d8ca6cf90ce1ab62d2491183d8529ecd07e6eb5e9c856a1c681",
+  "sha256": "6453d1a62491b0b1a5fa1de0a15ffa1ee93dde8a07a8f25fc1b5cfbf8edbcc43"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

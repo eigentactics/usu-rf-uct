@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_disconnected_stop"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_disconnected_stop",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_disconnected_stop.c",
+  "published_sha256": "a34e97d2b4e7145a871e07b96d0fe7d6bddf513a9e62f1a8a4cf8bcc1d12475c",
+  "sha256": "ee9366ec28537601a5cf81c53db4114dc7f798f9cee160391c7ab51eb0b1f949"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

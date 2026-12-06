@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_wifi.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_wifi_recv_cb"
+ },
+ "branch_coverage": "40/72",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_wifi_recv_cb",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_wifi_recv_cb.c",
+  "published_sha256": "bc5d347b174cf3b4a5ee298ff70de22cdb21963da4fd319a5d47ceafb1040aea",
+  "sha256": "52f8e4ff3221ff23e3b40db16f7bc7d11fb27ace12183df963f356e99aa200d5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

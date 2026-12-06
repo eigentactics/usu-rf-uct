@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm_coex.o",
+  "offset": 0,
+  "section": ".text.pm_coex_update_wifi_time_slice_state"
+ },
+ "branch_coverage": "11/11",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_coex_update_wifi_time_slice_state",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_coex_update_wifi_time_slice_state.c",
+  "published_sha256": "1e32033e35438a65830883d7032b4acefef7e8523c09de240e8cc3a7552a4f15",
+  "sha256": "4c7079c9ad70c6aebe3123313a6c0607f84c59ae2f866d3031aea8d79aef41ba"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

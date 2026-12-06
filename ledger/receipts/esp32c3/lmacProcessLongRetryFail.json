@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".text.lmacProcessLongRetryFail"
+ },
+ "branch_coverage": "17/17",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "lmacProcessLongRetryFail",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessLongRetryFail.c",
+  "published_sha256": "2c2b3381059001bc7a429ec960cf4f7ea3079243230b99d0681805ff2f11f994",
+  "sha256": "ff7345c5cb4d7146b00cb1a3c30bd271a5a0c7d6bb0e7356f1069a723c29eb8f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "Coex station"
+    config APP_WIFI_SSID
+        string "AP SSID"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "AP passphrase (WPA2-PSK or WPA3-SAE)"
+        default ""
+    choice APP_BLE_MODE
+        prompt "BLE load beside Wi-Fi"
+        default APP_BLE_ADV
+        config APP_BLE_ADV
+            bool "connectable undirected advertising, 100 ms interval"
+        config APP_BLE_SCAN
+            bool "passive scanning, 100 ms interval, 50 ms window (50% duty), no duplicate filter"
+        config APP_BLE_NONE
+            bool "none (BLE controller initialised, radio idle)"
+    endchoice
+    config APP_BLE_COUNTER_PERIOD_MS
+        int "Period of the APP ble counter line"
+        default 2000
+    config APP_PHY_HOOKS
+        bool "PHY A/B hooks: HT20, boot marks, calibration report, /phy, /txpower, /reboot"
+        default n
+endmenu

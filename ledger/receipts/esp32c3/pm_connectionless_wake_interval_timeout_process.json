@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".wifislpiram.42"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_connectionless_wake_interval_timeout_process",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_connectionless_wake_interval_timeout_process.c",
+  "published_sha256": "2842a580f56621aab603da04af75e960d1f98c43c3db8f8cb4d4149230cd64f0",
+  "sha256": "507f8f12d13b0e4ac47f42a18e57e181da0ad8107731e9593f05ff0c1d831f55"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

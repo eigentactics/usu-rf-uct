@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_llc_rem_dl_upd_proc",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_dl_upd.o",
+  "section": ".text.r_llc_rem_dl_upd_proc",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "8910b2b91a47c829995230e804be78fdb64e85e6cc9d289f12753aa08f39aa4e",
+   "caller": "ll_length_req_handler",
+   "site": null,
+   "workload": "romov-cov-02/c3s1-cov1of2",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-02/reached-bt-healthy.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "bee7edf949b8bfefc80c5d741fef38850530a359b0eca2b8b7915267d3d11255",
+   "caller": "ll_length_req_handler",
+   "site": null,
+   "workload": "romov-cov-04/fixed-half-1of2",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 2
+}

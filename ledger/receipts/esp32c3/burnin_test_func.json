@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "librftest.a",
+  "archive_sha256": "2502788b25b8e52d71fdb52ebad4f73ae91a2af949d7444d92010c07ca0dd6b0",
+  "member": "wifi.o",
+  "offset": 0,
+  "section": ".text.burnin_test_func"
+ },
+ "branch_coverage": "9/10",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "burnin_test_func",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/burnin_test_func.c",
+  "published_sha256": "2fbfeae65fbf92bab3538482f3b5fcede6357b1e4adf0d08b22eeadeddd30e2f",
+  "sha256": "eca16754d268341585e0da3fb6245b8ad67a8a28af5e0d2d83a7f56b94dbf07c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

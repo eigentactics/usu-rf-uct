@@ -1,0 +1,1685 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Scope and case data for the first shared RV32 scan and channel fixtures."""
+
+from itertools import product
+from struct import pack
+
+import chm_callbacks
+import scan_lock
+import wave5_callbacks
+import wave6_callbacks
+import wave7_callbacks
+import wave8_callbacks
+import wave9_callbacks
+import wave10_callbacks
+import wave11_callbacks
+
+
+from catalog import TARGETS
+
+
+WORDS = (0, 1, 120, 360, 1500, 0x80FF0012, 0xFFFFFFFF)
+BYTES = (0, 1, 14, 30, 150, 255)
+
+
+def country_cases(name, arena, nvs, ic, case):
+    station = arena + 0x1800
+    network = arena + 0x2400
+    if name == "ieee80211_add_countryie":
+        frm = arena + 0x2c00
+        profiles = ((0, 0, 0, 0), (0, station, 5, network), (1, station, 5, network))
+        for (policy, sta, state, link), cc, peer_cc in product(
+                profiles, (b"01 ", b"US ", b"JP "), (b"01 ", b"DE ")):
+            yield case((frm,), [
+                (frm, b"\xaa" * 16),
+                (nvs + 1028, pack("<3sBBBHI", cc, 1, 11, 20, 0, policy)),
+                (ic + 16, pack("<I", sta)), (station + 152, pack("<I", state)),
+                (station + 228, pack("<I", link)),
+                (network + 684, pack("<3sBBBHI", peer_cc, 1, 13, 17, 0, 1)),
+            ])
+        return
+    if name == "ieee80211_is_40mhz_valid_bw":
+        reg_tbl = arena + 0x3400
+        reg_data = arena + 0x3500
+        # 3-byte entries: [c0, c1, idx], terminated by '#'
+        table_bytes = b"US\x00JP\x01DE\x02#"
+        # 10-byte regulatory_data records: [nrules, 0, s0, e0, bw0_lo, bw0_hi, s1, e1, bw1_lo, bw1_hi]
+        data_bytes = (
+            pack("<BBBBHBBH", 2, 0, 1, 11, 2, 12, 13, 1) +
+            pack("<BBBBHBBH", 2, 0, 1, 11, 1, 12, 13, 2) +
+            pack("<BBBBHBBH", 1, 0, 1, 13, 2, 0, 0, 0)
+        )
+        for cc, chan in product((b"US ", b"JP ", b"DE ", b"ZZ "), (1, 6, 11, 12, 13, 14)):
+            yield case((chan,), [
+                (reg_tbl, table_bytes), (reg_data, data_bytes),
+                (nvs + 1028, pack("<3sBBBHI", cc, 1, 11, 20, 0, 1)),
+                (ic + 16, pack("<I", 0)),
+            ])
+        return
+    if name == "get_channel_max_bandwidth":
+        rd = arena + 0x2c00
+        # rd NULL case
+        yield case((6, 0), [(nvs + 1028, pack("<3sBBBHI", b"US ", 1, 11, 20, 0, 1)), (ic + 16, pack("<I", 0))])
+        # Non-null rd with 2 rules: [2..5] -> bw 1, [6..11] -> bw 2 (and fallback min_chan=1, 3, 7, 13)
+        rd_bytes = pack("<BBBBHBBH", 2, 0, 2, 5, 1, 6, 11, 2)
+        for min_ch, chan in product((1, 3, 7, 13), (1, 2, 5, 6, 11, 12, 14)):
+            yield case((chan, rd), [
+                (rd, rd_bytes),
+                (nvs + 1028, pack("<3sBBBHI", b"US ", min_ch, 11, 20, 0, 1)),
+                (ic + 16, pack("<I", 0)),
+            ])
+        return
+    profiles = ((0, 0, 0, 0), (0, station, 4, network), (0, station, 5, 0),
+                (0, station, 5, network), (1, station, 5, network))
+    for (policy, sta, state, link), (first, count), (peer_first, peer_count), band in product(
+            profiles, ((0, 0), (1, 11), (6, 6), (14, 1)), ((0, 0), (6, 6), (11, 1)), (1, 2)):
+        args = (band,) if TARGETS[name][2] != "void" else ()
+        yield case(args, [(nvs + 1028, pack("<3sBBBHI", b"US ", first, count, 20, 0, policy)),
+                          (ic + 16, pack("<I", sta)), (station + 152, pack("<I", state)),
+                          (station + 228, pack("<I", link)),
+                          (network + 684, pack("<3sBBBHI", b"US ", peer_first, peer_count, 17, 0, 1))])
+
+
+def _w57_llm_acad(arena, w57, attach):
+    """r_llm_scan_sync_acad_{attach,detach}(sync_idx[, ...]): the index is
+    checked against byte 13 of the platform config (plf slot 56), then the
+    sync activity at p_llm_env->sync[idx] (68-byte entries, +8) must be in
+    state 15 at +64."""
+    env, tab = arena + 0x3480, arena + 0x3500
+    rows = bytearray(68 * 3)
+    rows[64] = 15            # sync 0 active
+    rows[68 + 64] = 7        # sync 1 in another state
+    rows[2 * 68 + 64] = 15   # sync 2 active
+    # plf slot 56 returns ENV_BUF in this family, whose byte 13 is 0x54
+    # (the pointer fill), so index 100 is the out-of-range case.
+    writes = [(arena + w57.LAYOUT["p_llm_env"][1], pack("<I", env)),
+              (env, pack("<III", 0, 0, tab)), (tab, bytes(rows))]
+    extra = (0x5a, 0x1234) if attach else ()
+    return [((idx, *extra), writes) for idx in (0, 1, 2, 100)]
+
+
+_W58_EXTRA = None
+
+
+def w58_extra_cases():
+    global _W58_EXTRA
+    if _W58_EXTRA is None:
+        import json
+        from pathlib import Path
+        path = Path(__file__).resolve().parent / "wave58_cases.json"
+        _W58_EXTRA = json.loads(path.read_text()) if path.exists() else {}
+    return _W58_EXTRA
+
+
+W57_EXTRA = {
+    "r_llm_scan_sync_acad_attach": lambda a, w: _w57_llm_acad(a, w, True),
+    "r_llm_scan_sync_acad_detach": lambda a, w: _w57_llm_acad(a, w, False),
+}
+
+
+class CaseMemory(bytes):
+    """Arena bytes of a case, plus writes to fixture memory outside the arena.
+
+    `overlay` lists (address, data) pairs that the verifier's Machine.run applies
+    after its per-family fill of the out-of-arena fixture regions (libbtdm_app:
+    the big-BSS block at 0x410000, ENV_BUF and the 0x3fcX0000 RAM block), so a
+    searched case can set controller state that lives there. `ret_by_cb` maps
+    callback names to per-callback return values (or lists of per-call values).
+    Plain bytes carry none."""
+    overlay = ()
+    ret_by_cb = None
+    fill_by_cb = None
+    mmio_reads = None
+
+
+def searched_cases(directory, name, base):
+    """Searched cases (case_search.py) stored in <directory>/<name>.json, applied as
+    sparse byte diffs to their base case (and optional out-of-arena overlays)."""
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parent / directory / f"{name}.json"
+    if not path.is_file():
+        return
+    for entry in json.loads(path.read_text())["cases"]:
+        memory = bytearray(base[entry["base"]][1])
+        for offset, data in entry["diff"]:
+            chunk = bytes.fromhex(data)
+            memory[offset:offset + len(chunk)] = chunk
+        if entry.get("beyond_domain"):
+            import domain_label
+            memory = domain_label.label(CaseMemory(memory), entry["beyond_domain"])
+            if entry.get("overlay"):
+                memory.overlay = tuple((address, bytes.fromhex(data)) for address, data in entry["overlay"])
+            if entry.get("ret_by_cb"):
+                memory.ret_by_cb = entry["ret_by_cb"]
+            yield tuple(entry["args"]), memory
+        elif entry.get("overlay") or entry.get("ret_by_cb"):
+            memory = CaseMemory(memory)
+            if entry.get("overlay"):
+                memory.overlay = tuple((address, bytes.fromhex(data)) for address, data in entry["overlay"])
+            if entry.get("ret_by_cb"):
+                memory.ret_by_cb = entry["ret_by_cb"]
+            yield tuple(entry["args"]), memory
+        else:
+            yield tuple(entry["args"]), bytes(memory)
+
+
+def mesh_extra_cases(name, base):
+    """Searched libmesh cases (mesh_cases.py) applied as byte diffs to their base case."""
+    yield from searched_cases("mesh_cases", name, base)
+
+
+def sc_extra_cases(name, base):
+    """Searched libsmartconfig cases (sc_cases.py) applied as byte diffs to their base case."""
+    yield from searched_cases("sc_cases", name, base)
+
+
+# libbtdm_app families whose generic cases are followed by searched cases in btdm_cases/.
+BTDM_SEARCH_FAMILIES = ("wave53", "wave54", "wave55", "wave56", "wave57")
+# libphy (wave43/wave44), librftest (wave52), libpp and libcoexist searched-case directories.
+PHY_SEARCH_DIRS = {"wave43": "phy_cases", "wave44": "phy_cases", "wave52": "rftest_cases",
+                   # libpp (wave31, wave39..42) and libcoexist (wave45)
+                   **dict.fromkeys(("wave31", "wave39", "wave40", "wave41", "wave42"), "pp_cases"),
+                   "wave45": "coex_cases"}
+
+
+def phy_bufs(family, arena):
+    """The six 0x180-byte argument buffers of the wave43/wave44 libphy fixtures.
+
+    They start at arena + 0x1000, but wave44's RET_MAP (RET_SLOT_BASE 0x400980, one word for
+    each of its 454 callbacks) ends at arena + 0x1098 and the cases write the RET slots after
+    the buffers, so wave44's bufs[0] would hold stub return values. wave44's bufs[0] is
+    therefore at arena + 0x3700, after phy_hooks' block (0x3400..0x36a4) and clear of every
+    other wave43/wave44 fixture region. wave43's RET_MAP ends at 0x400e98: unchanged."""
+    bufs = [arena + 0x1000 + 0x180 * i for i in range(6)]
+    if family == "wave44":
+        bufs[0] = arena + 0x3700
+    return bufs
+
+
+FALLTHROUGH = object()  # a family block ran off its end: continue to the generic default
+
+
+def _relabel(gen, fn):
+    """Yield fn(case) for each case of gen; return gen's return value (FALLTHROUGH or None)."""
+    while True:
+        try:
+            item = next(gen)
+        except StopIteration as stop:
+            return stop.value
+        yield fn(item)
+
+
+def _w49_domain(item):
+    """Label a wave49 case beyond-domain when it leaves the OS adapter or its log slot NULL."""
+    import domain_label
+    import wave49_callbacks
+    args, memory = item
+    if wave49_callbacks.adapter_cleared(memory) and not domain_label.reason_of(memory):
+        return args, domain_label.label(memory, wave49_callbacks.BEYOND_OSI)
+    return item
+
+
+def _family_cases(fam, *args):
+    import importlib
+    return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
+
+
+def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    _, _, params, family, _ = TARGETS[name]
+    base_only = base_only or mesh_base_only
+    if family in BTDM_SEARCH_FAMILIES and not base_only:
+        # libbtdm_app: the generic cases, then the searched cases in btdm_cases/<name>.json
+        # (case_search.py), replayed in their search order.
+        base = list(cases(name, arena, nvs, ic, case, base_only=True))
+        yield from base
+        yield from searched_cases("btdm_cases", name, base)
+        if family == "wave53":
+            # libbttestmode hand cases (bttm_cases/<name>.py), appended last.
+            import bttm_cases
+            yield from bttm_cases.cases(name, base)
+        # Hand fixtures (btdm_app_fixtures/<name>.py), after every stored case.
+        import btdm_app_fixtures
+        yield from btdm_app_fixtures.cases(name, base)
+        # BLE controller world-model cases (btdm_world.py), appended last.
+        from btdm_world import iram_cases
+        yield from iram_cases(name, family)
+        return
+    if family in PHY_SEARCH_DIRS and not base_only:
+        # libphy / librftest / libpp / libcoexist: the generic cases, then the searched
+        # cases in PHY_SEARCH_DIRS[family]/<name>.json (case_search.py), in search order.
+        base = list(cases(name, arena, nvs, ic, case, base_only=True))
+        yield from base
+        yield from searched_cases(PHY_SEARCH_DIRS[family], name, base)
+        return
+    if family in ("wave49", "wave50", "wave51") and not base_only:
+        # libsmartconfig: searched cases in sc_cases/<name>.json (sc_cases.py).
+        # libmesh: the twelve generic cases, then the searched cases in mesh_cases/<name>.json
+        # (sparse diffs against a base case; see mesh_cases.py), replayed in their search order.
+        base = list(cases(name, arena, nvs, ic, case, base_only=True))
+        yield from base
+        if family == "wave49":
+            yield from map(_w49_domain, sc_extra_cases(name, base))
+        else:
+            yield from mesh_extra_cases(name, base)
+            # Topology, root and PS state in domain for the bodies that read it (mesh_state_cases.py).
+            import mesh_state_cases
+            yield from mesh_state_cases.cases(name, family, base, arena)
+        return
+    if family == "scan_beacon":
+        result = yield from _family_cases("scan_beacon", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "country":
+        result = yield from _family_cases("country", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "regdomain":
+        result = yield from _family_cases("regdomain", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "phy":
+        result = yield from _family_cases("phy", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "regdomain_cb":
+        result = yield from _family_cases("regdomain_cb", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "chm_cb":
+        result = yield from _family_cases("chm_cb", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave5":
+        result = yield from _family_cases("wave5", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave6":
+        result = yield from _family_cases("wave6", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave7":
+        result = yield from _family_cases("wave7", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave8":
+        result = yield from _family_cases("wave8", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave9":
+        result = yield from _family_cases("wave9", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave10":
+        result = yield from _family_cases("wave10", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave11":
+        result = yield from _family_cases("wave11", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave12":
+        result = yield from _family_cases("wave12", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave13":
+        result = yield from _family_cases("wave13", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave14":
+        result = yield from _family_cases("wave14", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave15":
+        result = yield from _family_cases("wave15", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave16":
+        result = yield from _family_cases("wave16", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave17":
+        result = yield from _family_cases("wave17", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave18":
+        result = yield from _family_cases("wave18", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "scan_lock":
+        result = yield from _family_cases("scan_lock", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "nvs":
+        result = yield from _family_cases("nvs", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave19":
+        result = yield from _family_cases("wave19", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave20":
+        result = yield from _family_cases("wave20", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave21":
+        result = yield from _family_cases("wave21", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave22":
+        result = yield from _family_cases("wave22", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave26":
+        result = yield from _family_cases("wave26", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave27":
+        result = yield from _family_cases("wave27", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave28":
+        result = yield from _family_cases("wave28", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave25":
+        result = yield from _family_cases("wave25", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave24":
+        result = yield from _family_cases("wave24", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave23":
+        result = yield from _family_cases("wave23", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "ic":
+        result = yield from _family_cases("ic", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "ht":
+        result = yield from _family_cases("ht", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave29":
+        result = yield from _family_cases("wave29", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave30":
+        result = yield from _family_cases("wave30", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave31":
+        result = yield from _family_cases("wave31", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave39":
+        result = yield from _family_cases("wave39", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave40":
+        result = yield from _family_cases("wave40", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave41":
+        result = yield from _family_cases("wave41", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave42":
+        result = yield from _family_cases("wave42", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family in ("wave43", "wave44"):
+        if family == "wave44":
+            import wave44_callbacks as w43
+        else:
+            import wave43_callbacks as w43
+        phy_param = arena + 0x2000
+        g_phyfuns_ptr = arena + 0x2400
+        phyfuns_tbl = arena + 0x2800
+        bufs = phy_bufs(family, arena)
+        pf_writes = [(g_phyfuns_ptr, pack("<I", phyfuns_tbl))]
+        for slot in range(0, 560, 4):
+            pf_writes.append((phyfuns_tbl + slot, pack("<I", w43.ADDR_MAP[f"phyfun_slot_{slot}"])))
+        phy_base = [
+            *pf_writes,
+            (phy_param, b"\x00" * 844),
+            (arena + 0x2410, pack("<I", phy_param)),       # phy_param_rom
+            (arena + 0x2414, pack("<HH", 0x009b, 0x0163)), # wifi_ht20, wifi_ht40
+            (arena + 0x2420, b"\x00" * 40),                # phy_version_str
+            (arena + 0x2460, b"\x01" * 42),                # chip7_phy_init_ctrl
+            *[(b, b"\x00" * 0x180) for b in bufs],
+        ]
+        ptr_map = {
+            "phy_ftm_delay_cal": (0,),
+            "gen_rx_gain_table": (0, 2, 3, 4),
+            "get_iq_value": (0,),
+            "get_dc_value": (0,),
+            "bt_chan_pwr_interp": (0,),
+            "wr_rx_gain_mem": (2, 3, 4, 7, 5),
+            "rom_set_tx_gain_mem": (2, 3, 4, 5),
+            # a0 is the channel (rom1_get_chan_target_power passes its own a0, the 1..14
+            # loop index; the body compares it and adds it to the table): an integer.
+            "rom1_get_rate_fcc_index": (1, 2, 3),
+            "rom1_get_chan_target_power": (2, 3, 5, 6),
+            "rom2_get_tx_gain_value1": (1, 2, 3, 4, 5, 6),
+            "rom1_bt_get_tx_gain_new": (0, 6, 7, 3, 4, 5),
+            "rom1_wifi_get_tx_gain": (2, 5, 8, 9, 10, 11, 1, 6, 7),
+            "rxiq_get_mis": (1,),
+            "rxiq_cover_mg_mp": (1, 2),
+            "rfcal_rxiq": (3,),
+            "pbus_rx_dco_cal": (1,),
+            "rxdc_est_min_new": (2,),
+            "pbus_rx_dco_cal_1step_new": (3, 4, 5),
+            "set_rx_gain_cal_iq": (2,),
+            "rx_chan_dc_sort": (0, 1),
+            "set_rx_gain_cal_dc": (3, 4, 5, 6),
+            "txdc_cal_v70": (0,),
+            "txiq_get_mis_pwr": (3, 4),
+            "txiq_cover": (2,),
+            "rfcal_txiq": (2, 1),
+            "rfcal_txcap": (3,),
+            "rfcal_pwrctrl": (1, 4),
+            "tx_pwctrl_init_cal": (1, 2, 3),
+            "bt_txpwr_freq": (0,),
+            "write_rfpll_sdm": (0,),
+            # a2 is the frequency offset added to freq_mhz * 1000 (0 from get_rf_freq_init,
+            # phy_set_freq / set_rf_freq_offset pass their own via set_rfpll_freq): an integer.
+            "rfpll_set_freq": (3,),
+            "correct_rfpll_offset": (2,),
+            "get_sar_sig_ref": (1, 2),
+            "rom1_wifi_tx_dig_gain": (0,),
+            "phy_get_txpwr_param": (1, 3),
+            "freq_get_i2c_data": (0, 1, 2, 3, 4, 5, 6, 8),
+            "freq_i2c_write_set": (0, 1, 2, 3, 4, 5, 6, 8),
+            "get_rf_freq_cap": (3, 2),
+            "phy_get_cca_cnt": (0,),
+            "phy_get_mac_addr": (0,),
+            "phy_rfcal_data_check": (1,),
+            "phy_rfcal_data_check_value": (1,),
+            # a1 is the caller's zero/nonzero copy mode, not another data pointer.
+            "phy_rfcal_data_sub": (0,),
+            "phy_set_mac_data": (0,),
+            "phy_txpwr_backoff": (0,),
+            # register_chipv7_phy(init_data, cal_data, cal_mode): both pointers
+            # (NULL init_data is phy_hook_cases/register_chipv7_phy.py).
+            "register_chipv7_phy": (0, 1),
+            "register_chipv7_phy_init_param": (0,),
+            "rf_cal_data_recovery": (0,),
+            "rom_bt_tx_dig_gain": (0,),
+            "rom_phy_dig_reg_backup": (1,),
+            "rom_phy_freq_mem_backup": (1,),
+            "rom_set_txcap_reg": (0,),
+            "wr_rf_freq_mem": (1,),
+            # arity-crossarchive-01 (phy lane): pointer parameters retail reads and its callers
+            # pass addresses for (phy/prototype-changes.json). Indices added to an existing
+            # entry go last, so the earlier pointers keep their buffers.
+            "phy_freq_mem_backup": (1,),
+            "phy_dig_reg_backup": (1,),
+            "rf_cal_data_backup": (0,),
+            "get_fm_sar_dout": (0, 1),
+            "set_rfpll_freq": (3,),
+            "rom_phy_param_addr": (0,),
+            "set_rx_gain_param": (2,),
+        }
+        ptrs = ptr_map.get(name, ())
+        nargs = 0 if params == "void" else len(params.split(","))
+        for idx_c, (v0, v1, v2, v3, mmio_seed, p_fill, ret_v) in enumerate((
+            (0, 0, 0, 0, 0x00000000, 0x00, 0),
+            (1, 1, 1, 1, 0x00000001, 0x01, 1),
+            (2, 2, 0, 0, 0xffffffff, 0x02, 2),
+            (3, 0, 1, 1, 0x00010001, 0x03, 0),
+            (4, 1, 2, 0, 0x55555555, 0x04, 1),
+            (5, 3, 4, 2, 0xaaaaaaaa, 0x10, 0xffffffff),
+            (10, 2, 1, 0, 0x80000000, 0x7f, 10),
+            (0xffffffff, 0, 0, 0, 0x000000ff, 0xff, 0),
+            (0, 1, 0, 1, 0x12345678, 0x00, 1),
+            (1, 0, 1, 0, 0x00031000, 0xff, 0),
+            (6, 6, 6, 0, 0x0000000f, 0x05, 3),
+            (14, 1, 0, 0, 0x0000ffff, 0x0a, 5),
+            (0xfffffffe, 0xffffffff, 0xfffffff0, 0, 0x7fffffff, 0x80, 0xfffffffe),
+            (0xffffffe0, 0xffffffc0, 0xffffff80, 1, 0x00ff00ff, 0x20, 0xffffff00),
+            (20, 32, 64, 128, 0x0f0f0f0f, 0x40, 200),
+            (50, 100, 200, 255, 0xf0f0f0f0, 0xc0, 500),
+            (8, 12, 16, 24, 0x00080008, 0x15, 0x1000),
+            (7, 9, 11, 13, 0x07000000, 0x33, 0xfffffc00),
+            (15, 31, 63, 127, 0x01000000, 0x55, 0x00000040),
+            (0x80, 0x40, 0x20, 0x10, 0x00100000, 0xaa, 0xffffff80),
+            (11, 16, 17, 120, 0x00010400, 0x11, 0xfffffe78),
+            (0xfffffff1, 0xffffffe1, 0xfffffe78, 0xfffffe81, 0x00050000, 0x10, 25),
+            (0, 1, 2, 3, 0x00010000, 0x00, 125),
+            (1, 2, 3, 4, 0x00050000, 0x01, 0xffffffe0),
+            (2, 0, 0, 1, 0x00000400, 0x11, 0x00000002),
+            (3, 1, 2, 0, 0x00000002, 0x22, 0xfffffe00),
+            (16, 17, 18, 19, 0x80010000, 0x33, 0x00000100),
+            (0xffffffc0, 0x40, 0xffffff90, 0x70, 0x00070000, 0x77, 0xffffff90),
+            (32, 64, 96, 128, 0x00045000, 0x88, 0x00000080),
+            (255, 254, 128, 127, 0x00020000, 0x99, 0xfffffff0),
+            (64, 0x400, 0, 1, 0x00000002, 0x11, 200),
+            (21, 0, 0, 0, 0x00000000, 0x00, 0xffffff80),
+            (100, 0, 0, 0, 0x00000002, 0x01, 0x00000001),
+            (0, 1, 0, 0, 0x00000400, 0x11, 0xffffff00),
+            (0, 0xffffffff, 0, 0, 0x00000000, 0x10, 0x00000200),
+            (22, 23, 17, 16, 0x00000002, 0x11, 0xfffffe70),
+            (0, 0, 0, 0, 0x00000002, 17, 0x00000011),
+            (70, 0, 0, 0, 0x00000000, 0x11, 0x00000040),
+            (85, 0, 0, 0, 0x00000002, 0x11, 0xffffffc0),
+            (0xff, 0xff, 0xff, 0xff, 0xffffffff, 0x01, 0x00000000),
+        )):
+            if name == "get_tone_sar_dout":
+                v0 = v0 & 7
+            if name in ("rfcal_pwrctrl", "rom_set_tx_gain_mem", "set_rx_gain_cal_dc", "wr_rx_gain_mem"):
+                v0, v1, v2, v3 = v0 & 3, v1 & 3, v2 & 3, v3 & 3
+            if name == "rom_set_tx_gain_mem":
+                ret_v = ret_v & 3
+            if name in ("tsens_dac_cal1", "rom2_tsens_read_init1"):
+                v1 = v1 & 3
+            if name == "ram_iq_est_enable":
+                v0 = v0 & 15
+                if idx_c < 20:
+                    mmio_seed = (mmio_seed & ~(0x7f << 12)) | ((idx_c % 4) << 12)
+            raw_list = [v0, v1, v2, v3, idx_c & 7, (idx_c + 1) & 7, (idx_c + 2) & 7, (idx_c + 3) & 7, idx_c & 1, 0, 0, 0, idx_c & 3]
+            if name == "set_rx_gain_cal_dc":
+                raw_list[7] = idx_c & 3
+            for bi, p_idx in enumerate(ptrs):
+                if p_idx < len(raw_list):
+                    raw_list[p_idx] = bufs[bi % len(bufs)] + 0x20
+            w56_ptr_all = ['ble_txpwr_lvl_range_get', 'bt_controller_txpwr_index_2_level', 'bt_controller_txpwr_level_2_index', 'btdm_hli_funcs_register', 'lld_le_pkt_err_get', 'lld_priv_rpa_res', 'llm_adv_is_in_duplicate_scan_duplicate_exceptional_list', 'r_bt_rf_coex_cfg_set', 'r_bt_rtp_apply_rule_cs_fmt', 'r_bt_rtp_deregister_rule_cs_fmt', 'r_bt_rtp_register_rule_cs_fmt', 'r_flash_identify', 'r_flash_read', 'r_flash_write', 'r_lld_aa_gen', 'r_lld_cca_con_evt_start_handle', 'r_lld_ch_map_set', 'r_lld_con_activity_act_offset_compute', 'r_lld_con_enc_key_load', 'r_lld_con_evt_canceled_cbk_eco', 'r_lld_con_evt_canceled_cbk_hack', 'r_lld_con_evt_sd_evt_time_get', 'r_lld_con_rx_channel_assess_hack', 'r_lld_con_rx_link_info_check', 'r_lld_con_rx_llcp_check', 'r_lld_con_start_hook', 'r_lld_core_init', 'r_lld_ext_scan_dynamic_pti_process', 'r_lld_ext_scan_dynamic_pti_process_eco', 'r_lld_per_adv_list_add', 'r_lld_res_list_add', 'r_lld_rpa_renew_evt_start_cbk', 'r_lld_scan_evt_start_cbk_eco', 'r_lld_scan_params_update', 'r_lld_scan_process_pkt_rx_adv_rep_hack', 'r_lld_scan_process_pkt_rx_aux_adv_ind', 'r_lld_scan_process_pkt_rx_aux_chain_ind', 'r_lld_scan_process_pkt_rx_aux_scan_rsp', 'r_lld_scan_process_pkt_rx_legacy_adv', 'r_lld_scan_sync_info_unpack', 'r_lld_white_list_add', 'r_llm_init', 'r_llm_le_features_get_hack', 'r_llm_update_duplicate_scan_exceptional_list', 'r_rwip_aes_encrypt', 'r_rwip_driver_init', 'r_sch_prog_rx_isr', 'r_sch_prog_tx_isr', 'r_sdk_config_set_opts', 'rtp_pwr_tbl_desc_init', 'rwip_aes_encrypt_sync', 'sdk_config_set_opts_ext']
+            if name in w56_ptr_all:
+                raw_list[0:6] = [bufs[0], bufs[1], bufs[2], bufs[3], bufs[4], bufs[5]]
+            raw_args = tuple(raw_list[:nargs])
+            if idx_c < 14 or name in ("wr_rx_gain_mem", "rom_set_tx_gain_mem"):
+                pp_bytes = bytearray([p_fill] * 844)
+                buf_bytes = [bytes([p_fill]) * 0x180 for _ in bufs]
+                ret_writes = [(w43.RET_MAP[cb], pack("<I", ret_v)) for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+            else:
+                pp_bytes = bytearray(((i * 37 + idx_c * 53 + p_fill) & 0xff) for i in range(844))
+                buf_bytes = [bytes(((i * 29 + idx_c * 41 + bi * 17 + p_fill) & 0xff) for i in range(0x180)) for bi in range(len(bufs))]
+                ret_writes = [
+                    (w43.RET_MAP[cb], pack("<I", (ret_v + (ci * 13 if (idx_c & 1) else -ci * 7)) & 0xffffffff))
+                    for ci, cb in enumerate(w43.CALLBACKS)
+                    if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))
+                ]
+            if name == "set_rx_gain_param":
+                pp_bytes[288:292] = pack("<I", 0x400 if (idx_c & 1) else 0)
+            if name == "set_rx_gain_table":
+                pp_bytes[162] = 17 if (idx_c & 1) else 0
+            if name == "rom1_txpwr_cal_track":
+                pp_bytes[516] = (1, 16, 0)[idx_c % 3]
+            if name == "phy_param_track_tot":
+                pp_bytes[156] = 1 if (idx_c & 1) else 0
+                pp_bytes[157] = 1 if (idx_c & 2) else 0
+                pp_bytes[534] = 1 if (idx_c & 4) else 0
+            if name == "ram2_rfpll_cap_track":
+                pp_bytes[797] = 1 if (idx_c & 1) else 0
+                pp_bytes[159] = 1 if (idx_c & 2) else 0
+            if name == "rxdc_est_min_new":
+                pp_bytes[838:840] = pack("<H", 1 if (idx_c & 1) else 0)
+                pp_bytes[840] = 1 if (idx_c & 2) else 0
+            if name == "pbus_rx_dco_cal":
+                ret_writes = [
+                    (addr, pack("<I", ((idx_c % 6) << 6) | (idx_c & 0x3f)) if addr == w43.RET_MAP["phyfun_slot_464"] else val)
+                    for addr, val in ret_writes
+                ]
+            yield case(raw_args, [
+                *phy_base,
+                (arena + 0x890, pack("<I", mmio_seed)),
+                (phy_param, bytes(pp_bytes)),
+                *[(b, bb) for b, bb in zip(bufs, buf_bytes)],
+                *ret_writes,
+            ])
+        if name == "wr_rx_gain_mem":
+            # The generic cases pass limit = (idx_c + 2) & 7 and a small
+            # integer as alternate_words, so the generate path (which starts
+            # at entry 48, the sum of the first five group widths) and the
+            # alternate-table read (bank 0, entry >= 48) never run.  These
+            # cases follow the two retail callers instead:
+            #   chip_v7_set_chan_misc: (0, 1, gain8, pp+744, pp+776, pp+540,
+            #                           pp[502] + 1, 0)
+            #   set_rx_gain_table:     (bank, 0, gain, pp+708 or pp+744,
+            #                           pp+776, pp+540, pp[501|502] + 1, table)
+            # with limits around the group boundaries (48..57 and past the
+            # last group), phy_param[498] in 3..10 so the alternate index
+            # 3 * pp[498] - 8 + group stays inside phy_param, varied trim
+            # halfwords at 336/338, and packed tables whose high bytes follow
+            # the gain table with runs and mismatches.  Every g_phyFuns slot-44
+            # write (word0, word1, index) is recorded.
+            gain8 = bytes((0xa0, 0x84, 0x8e, 0xe6, 0xee, 0xd0, 0xd4, 0xf2))
+            limits = (0, 1, 2, 20, 47, 48, 49, 50, 53, 54, 55, 56, 57, 58, 60, 64, 72, 80)
+            for k in range(40):
+                generate = 1 if k < 22 else 0
+                bank = 0 if generate or (k & 1) else 1
+                limit = limits[k % len(limits)] if generate else limits[(k * 5) % len(limits)]
+                pp_bytes = bytearray(((i * 73 + k * 31 + (i >> 3) * 5) ^ (k * 0x45)) & 0xff for i in range(844))
+                pp_bytes[498] = 3 + (k % 8)
+                pp_bytes[336:340] = pack("<HH", (0x1234 * (k + 1)) & 0xffff, (0xfedc ^ (k * 0x0f1f)) & 0xffff)
+                gains = bytearray(gain8 if (generate and k % 3) else
+                                  bytes(((0x31 * (k + j) + j * 0x47) & 0xff) | 0x01 for j in range(8)))
+                gains += bytes(((0x5b * j + k) & 0xff) for j in range(24))
+                # packed halfwords: runs of gains[g] in the high byte with
+                # varied low bytes (bits 3..8 popcounts 0..6), and an
+                # occasional mismatch that advances the group early.
+                hw, g, run = [], 0, 0
+                for e in range(96):
+                    run_len = 2 + ((k + g * 3) % 9)
+                    if run >= run_len:
+                        g, run = g + 1, 0
+                    hi = gains[min(g, 31)]
+                    if (e * 7 + k) % 23 == 0:
+                        hi ^= 0x40
+                    lo = (e * 0x3b + k * 0x11 + (0xf8 if e % 5 == 0 else 0)) & 0xff
+                    hw.append((hi << 8) | lo)
+                    run += 1
+                table = b"".join(pack("<H", h) for h in hw)
+                gain_ptr = bufs[0] + 0x20
+                packed_ptr = 0 if generate else bufs[1] + 0x20
+                primary_ptr = phy_param + (744 if (bank == 0) else 708)
+                if k % 4 == 3:
+                    primary_ptr = bufs[2] + 0x20
+                args = (bank, generate, gain_ptr, primary_ptr, phy_param + 776,
+                        phy_param + 540, limit, packed_ptr)
+                rets = [(w43.RET_MAP[cb], pack("<I", (0x9e3779b1 * (k + 1) + ci) & 0xffffffff))
+                        for ci, cb in enumerate(w43.CALLBACKS)
+                        if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                yield case(args, [
+                    *phy_base,
+                    (arena + 0x890, pack("<I", 0x13579bdf * (k + 1) & 0xffffffff)),
+                    (phy_param, bytes(pp_bytes)),
+                    (bufs[0] + 0x20, bytes(gains)),
+                    (bufs[1] + 0x20, table),
+                    (bufs[2] + 0x20, bytes(((j * 0x6d + k * 0x29) & 0xff) for j in range(0x100))),
+                    *rets,
+                ])
+            # Long generate runs.  After entry 57 the body stays in group 7
+            # and step keeps rising, so code_bytes[2 * (step / 6)] walks on
+            # past local.codes into local.widths and local.starts (even
+            # offsets only, up to 42 of the 44-byte struct for limit 179;
+            # limit is phy_param[502] + 1, any byte value is ABI-reachable).
+            for k, limit in enumerate((90, 124, 130, 179)):
+                pp_bytes = bytearray(((i * 59 + k * 17) ^ 0x5a) & 0xff for i in range(844))
+                pp_bytes[498] = 4 + k
+                rets = [(w43.RET_MAP[cb], pack("<I", (0x7f4a7c15 * (k + 3) + ci) & 0xffffffff))
+                        for ci, cb in enumerate(w43.CALLBACKS)
+                        if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                yield case((0, 1, bufs[0] + 0x20, phy_param + 744, phy_param + 776,
+                            phy_param + 540, limit, 0), [
+                    *phy_base,
+                    (phy_param, bytes(pp_bytes)),
+                    (bufs[0] + 0x20, gain8),
+                    *rets,
+                ])
+        if name == "set_rx_gain_table":
+            # phy_param[241] = scratch[11 + (u8)(8 - gain_arg)]: gain_arg picks
+            # one byte of the stack tables (the two constant words, the
+            # nine-byte gain1 copy and the four 15-byte gain_data copies), so
+            # each table byte becomes observable in phy_param.  Only indices
+            # that land on initialised scratch bytes are used.  Bit 0x200 of
+            # phy_param[288] selects the table-generation path (clear) or the
+            # register-only path (set).  Further cases drive the
+            # phy_param[836] window [0x80, 0xfa) for gen_rx_gain_table's
+            # length, the gen_rx_gain_table clamp at 79, the phy_param[502]
+            # clamp at 76 in 0x6001c13c, and the phy_param[840] test with
+            # neighbouring bytes of the opposite value.
+            def srgt_case(gain_arg, pp_set=(), gen_ret=0x10, seed=0x12345678, freq=0x985):
+                pp = bytearray(844)
+                for off, val in pp_set:
+                    pp[off] = val
+                rets = [(w43.RET_MAP[cb], pack("<I", (gen_ret if cb == "gen_rx_gain_table" else 0x21) & 0xffffffff))
+                        for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                return case((freq, gain_arg & 0xffffffff), [
+                    *phy_base,
+                    (arena + 0x890, pack("<I", seed)),
+                    (phy_param, bytes(pp)),
+                    *rets,
+                ])
+            indices = [*range(1, 18), *range(21, 36), *range(37, 52), *range(53, 68), *range(69, 84)]
+            for k, idx in enumerate(indices):
+                skip = 0x02 if (k & 1) else 0x00
+                yield srgt_case(8 - idx, ((289, skip), (536, 2 if (k & 2) else 0)), gen_ret=k)
+            for k, adj in enumerate((0x00, 0x7f, 0x80, 0x81, 0xf9, 0xfa, 0xfb, 0xff)):
+                yield srgt_case(k & 7, ((836, adj), (536, 2 if (k & 1) else 0)), gen_ret=0x20 + k)
+            for k, ret in enumerate((0, 1, 77, 78, 79, 80, 81, 0xff, 0x100, 0xffffffff)):
+                yield srgt_case(k & 7, ((836, 0x90 if (k & 1) else 0x10), (840, 1)), gen_ret=ret,
+                                freq=(2412, 2437, 2484)[k % 3])
+            for k, cnt in enumerate((0, 1, 74, 75, 76, 77, 78, 0x7f, 0x80, 0xff)):
+                yield srgt_case(k & 7, ((289, 0x02), (501, (cnt * 7 + 3) & 0xff), (502, cnt), (840, k & 1)),
+                                seed=(0x00000000, 0xffffffff, 0x5a5aa5a5)[k % 3])
+            for k, (b839, b840, b841) in enumerate(((1, 0, 1), (0, 1, 0), (0xff, 0, 0xff), (0, 0x80, 0))):
+                yield srgt_case(3, ((289, 0x02 if (k & 1) else 0), (501, 0x31), (502, 0x47),
+                                    (839, b839), (840, b840), (841, b841)), gen_ret=0x2a)
+        if name == "get_max_power":
+            # Signed max over phy_param[244..257].  Each case plants a unique
+            # maximum at one position (including the first element, 244, and
+            # the last, 257) or a larger decoy just outside the window (242,
+            # 243, 258, 259), over uniform negative, zero or positive window
+            # backgrounds.
+            for k, (pos, top, bg) in enumerate((
+                (244, 0x40, 0x10), (244, 0x05, 0xf0), (244, 0x81, 0x80),
+                (245, 0x7f, 0x00), (250, 0x01, 0xff), (257, 0x7f, 0x80),
+                (243, 0x7f, 0x10), (243, 0x7f, 0xf0), (258, 0x7f, 0x10),
+                (258, 0x7f, 0xf0), (242, 0x7f, 0x81), (259, 0x7f, 0xc0),
+            )):
+                pp_bytes = bytearray(((i * 11 + k * 7) & 0x0f) ^ bg for i in range(844))
+                pp_bytes[244:258] = bytes([bg]) * 14
+                pp_bytes[pos] = top
+                yield case((), [*phy_base, (phy_param, bytes(pp_bytes))])
+        if name == "rx_chan_dc_sort":
+            # Three interleaved lanes of 14 tag bytes (stride 3) and 14 x 3
+            # sample words.  Tags mix 0, 1 and 2 so each lane has slots to
+            # skip (tag 1), candidates (tag 1 or 2, depending on whether any
+            # tag 1 has been seen so far) and ties at equal distance, which
+            # the |dst - src| model of slot 256 (wave43_callbacks.ABS_MODEL_TARGETS)
+            # makes observable.
+            samples, tags = bufs[0] + 0x20, bufs[1] + 0x20
+            for k in range(24):
+                tag_bytes = bytes(((i * 7 + k * 5 + (i * i + k) // 3) % 3) if (k % 6) else (2 if (i + k) % 4 else 0)
+                                  for i in range(42))
+                if k % 8 == 7:
+                    tag_bytes = bytes(1 if i % 3 == 0 else b for i, b in enumerate(tag_bytes))
+                sample_words = b"".join(pack("<I", (0x9e3779b1 * (i + 1) + k * 0x01234567) & 0xffffffff) for i in range(42))
+                rets = [(w43.RET_MAP[cb], pack("<I", k)) for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                yield case((samples, tags), [
+                    *phy_base,
+                    *rets,
+                    (samples, sample_words),
+                    (tags, tag_bytes),
+                ])
+        if name == "ram2_rfpll_cap_correct":
+            # PLL status is bits 3:2 of the slot-428 read.  Sequences drive the
+            # initial status and each trial: 1->0 (+2), 0->2 (-6), 2->0 (-4),
+            # no transition within ten attempts (restore), a late transition,
+            # and the post-correction status read both zero and non-zero.
+            # Retail cap reads are chosen so the correction is positive,
+            # negative (16-bit wrap) or zero.
+            seqs = (
+                (1, 0, 0), (1, 0, 1), (0, 2, 0), (0, 2, 3), (2, 0, 0),
+                (2, 0, 2), (1, 1, 1), (0, 0, 0), (2, 2, 2), (3, 3, 3),
+                (1, 1, 1, 0, 0), (0, 0, 0, 0, 0, 0, 2, 0), (2, 3, 1, 0, 0),
+                (2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0), (1, 3, 0, 0), (0, 1, 2, 0),
+            )
+            caps = ((0x100, 0x105), (0x10, 0xfff0), (0x1ff, 0x1ff), (0x8001, 0x7ff0))
+            for si, seq in enumerate(seqs):
+                for ci, (cap_raw, limit_ret) in enumerate(caps[: 3 + (si & 1)]):
+                    log_enabled = (si + ci) & 1
+                    use_saved = 1 if ci == 1 else 0
+                    pp_bytes = bytearray(844)
+                    pp_bytes[801] = 1 if (si & 2) else 0
+                    pp_bytes[802:804] = pack("<H", 0x1234 + si)
+                    rets = {cb: 0 for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))}
+                    rets["rom2_read_pll_cap"] = cap_raw
+                    rets["phyfun_slot_40"] = limit_ret + (0 if ci == 2 else si)
+                    rets["phyfun_slot_428"] = (seq[0] << 2) | 0x3
+                    yield case((log_enabled, use_saved), [
+                        *phy_base,
+                        (phy_param, bytes(pp_bytes)),
+                        *[(w43.RET_MAP[cb], pack("<I", v & 0xffffffff)) for cb, v in rets.items()],
+                        (w43.STATUS_SEQ, pack("<II", 0, len(seq))
+                         + b"".join(pack("<I", (st << 2) | (0x3 if k & 1 else 0x30)) for k, st in enumerate(seq))),
+                    ])
+        if name == "pbus_rx_dco_cal_1step_new":
+            # (mode, path, est_arg, codes, samples, status).  g_phyFuns slot
+            # 464 (pbus read) supplies both the channel mask (low six bits,
+            # whose popcount sets the single-path threshold and shift) and
+            # the saved register compared with 436.  Slot 256 (the magnitude
+            # helper) returns the constant `mag` in every call, so each case
+            # puts that magnitude on one side of the threshold, the 49 and 9
+            # cut-offs.  rxdc_est_min_new is a recording stub: on the single
+            # path (path == 1) the samples buffer (I, Q, quality) is constant
+            # over the iterations, and on the dual path the stack estimates
+            # stay zero.  Cases put I/Q signs and sizes against the shift,
+            # quality at 45/46, codes near and outside [0, 511] (the final
+            # clamp after an immediate convergence), masks of every popcount
+            # including bit 5, and saved at 436/437.
+            codes_p, samples_p, status_p = bufs[0] + 0x20, bufs[1] + 0x20, bufs[2] + 0x20
+
+            def dco_case(mode, path, mask, mag, ci, cq, s0, s1, s2, lim=3):
+                rets = {cb: 0 for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))}
+                rets["phyfun_slot_464"] = mask
+                rets["phyfun_slot_256"] = mag
+                rets["phyfun_slot_40"] = lim
+                rets["phyfun_slot_460"] = 0x5a0 + (mask & 0xff)
+                return case((mode, path, 0x77, codes_p, samples_p, status_p), [
+                    *phy_base,
+                    *[(w43.RET_MAP[cb], pack("<I", v & 0xffffffff)) for cb, v in rets.items()],
+                    (codes_p, pack("<hh", ci, cq)),
+                    (samples_p, pack("<III", s0 & 0xffffffff, s1 & 0xffffffff, s2 & 0xffffffff)),
+                    (status_p, b"\xa5"),
+                ])
+
+            # Masks with popcount 0..6, bit 5 alone, bits 6-7 only (ignored)
+            # and a value above 8 bits.
+            for mask in (0x00, 0x01, 0x03, 0x07, 0x0f, 0x3e, 0x3f, 0x20, 0xc0, 0x1e5, 0x2a, 0x30):
+                cnt = bin(mask & 0x3f).count("1")
+                th = cnt - 1 if cnt > 2 else 1
+                for k, (mag, s0, s1, s2) in enumerate((
+                    (th, 13, -7, 45), (th - 1, 13, -7, 45), (th + 1, -200, 150, 46),
+                    (th, 37, -37, 30), (th + 1, 37, 5, 44), (th - 1, -1, 1, 46),
+                    (th, 0, 0, 45), (th + 1, 0x101, -0x99, 0x80000000),
+                    (49, 3, -3, 45), (50, 3, -3, 45), (th - 1, 0, -5, 10), (th, -255, 255, 46),
+                    (th + 1, -37, 5, 46), (th + 1, 5, -37, 46),
+                )):
+                    ci, cq = ((256, 100), (3, 508), (510, 1), (0, 511), (40, 300), (200, 200))[(k + cnt) % 6]
+                    yield dco_case(k % 3, 1, mask, mag, ci, cq, s0, s1, s2)
+            # Immediate convergence leaves the incoming codes for the final
+            # clamp: below zero, at 0/511, just above 511, and large.
+            for mode, path in ((0, 1), (1, 1), (0, 0), (1, 0), (2, 2), (0, 0xffffffff)):
+                for ci, cq in ((-1, 512), (512, -1), (0, 511), (511, 0), (-32768, 32767), (600, -300), (1, 510)):
+                    yield dco_case(mode, path, 0x07, 0, ci, cq, 0, 0, 45)
+            # Dual path: saved register around 436 (gating the slot-40 step
+            # limit) and magnitudes around the mode threshold (1 or 6) and
+            # the 9 and 49 cut-offs.  Above the threshold with saved > 436
+            # the limited step (slot-40 return) moves the codes.
+            for saved in (435, 436, 437, 438, 0x1ff, 0x101b4, 0xffffffff):
+                for mode, mag in ((0, 0), (1, 5), (3, 6), (1, 7), (0, 1), (0, 2), (1, 9), (0, 10), (2, 50)):
+                    yield dco_case(mode, 0, saved, mag, 100 + mode, 400 - mode, 0, 0, 0, lim=saved & 7)
+        if name == "rom_i2c_sar2_init_code":
+            # Retail consumes the incoming a0 (the SAR2 initial code) despite
+            # the void declaration: g_phyFuns slot 444 (i2c_write_mask) gets
+            # code >> 8 in a5 and slot 436 (i2c_write) gets code & 0xff in a3.
+            # wave44_callbacks records all six and four argument registers of
+            # those calls for this target only (TARGET_ARITY), so both writes
+            # are observed.  Codes
+            # cover zero, single bits around the 8-bit split, all-ones and
+            # values whose high part exceeds 8 bits (retail does not mask it).
+            for ci, code in enumerate((
+                0x00000000, 0x00000001, 0x00000080, 0x000000ff, 0x00000100,
+                0x00000155, 0x000002aa, 0x000003ff, 0x00001234, 0x0000fe01,
+                0x00012345, 0x80000000, 0xffffffff, 0xdeadbeef, 0x7f7f7f7f,
+                0x00000c3a,
+            )):
+                rets = [(w43.RET_MAP[cb], pack("<I", (0x1000 + ci * 0x11) & 0xffffffff))
+                        for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                yield case((code,), [*phy_base, *rets])
+        if name == "rom_noise_check_loop":
+            # raw = MMIO 0x6001c050 & 1023 (the plain seed, MMIO_SEED_REGS)
+            # against the [621, 683] window and the [-392, -352] clamp of
+            # raw - 1024; phy_param[504] (previous) below, equal to and
+            # above the target, around the previous - 16 step and with odd
+            # values for the signed /4 rounding; phy_param[356] (old
+            # setting) within +-3/4/5 of the new setting, phy_param[171]
+            # (adjust) on and off around new >= -383, and mode 255 / apply
+            # on and off.  g_phyFuns slot 140 (set_noise_floor) returns a
+            # per-case value so the returned result is observable.
+            def _rncl_model(raw, prev):
+                target = min(max(raw - 1024, -392), -352)
+                if prev < target:
+                    return int((target + 3 * prev - 2) / 4)
+                if prev > target:
+                    return prev - 12 if target < prev - 16 else int((3 * target + prev - 2) / 4)
+                return prev
+            def _rncl_case(k, raw, prev, old, adjust, mode, apply):
+                pp_bytes = bytearray(((i * 23 + k * 13) & 0xff) for i in range(844))
+                pp_bytes[504:506] = pack("<h", prev)
+                pp_bytes[356:358] = pack("<h", old)
+                pp_bytes[171] = adjust
+                rets = [(w43.RET_MAP[cb], pack("<I", (0x5000 + k * 7) & 0xffffffff))
+                        for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                seed = (0x12345000 + k * 0x400) & ~1023 | raw
+                return case((mode, apply), [
+                    *phy_base,
+                    *rets,
+                    (arena + 0x890, pack("<I", seed & 0xffffffff)),
+                    (phy_param, bytes(pp_bytes)),
+                ])
+            k = 0
+            raws = (620, 621, 622, 631, 632, 633, 650, 671, 672, 673, 682, 683, 684, 100, 1023)
+            deltas = (-100, -17, -16, -15, -5, -2, -1, 0, 1, 2, 3, 5, 15, 16, 17, 18, 100)
+            olds = (-5, -4, -3, 0, 3, 4, 5)
+            for raw in raws:
+                target = min(max(raw - 1024, -392), -352)
+                for delta in deltas:
+                    prev = target + delta
+                    new = _rncl_model(raw, prev)
+                    adjust = (0, 0, 1, 0, 0, 7)[k % 6]
+                    eff = (new - 384) // 2 if (adjust and new >= -383) else new
+                    mode = 255 if k % 4 == 1 else (0, 254, 256, 1)[k % 4]
+                    apply = 0 if k % 5 == 3 else 1
+                    yield _rncl_case(k, raw, prev, eff + olds[k % 7], adjust, mode, apply)
+                    k += 1
+            # adjust on with the new setting at -385..-381 (around >= -383,
+            # and odd for the (new - 384) / 2 rounding), previous == target
+            # so phy_param[504] is unchanged.
+            for new in (-385, -384, -383, -382, -381):
+                for adjust, old, mode in ((1, new, 255), (1, new + 40, 0), (0, new, 255), (0, new + 5, 0)):
+                    yield _rncl_case(k, new + 1024, new, old, adjust, mode, 1)
+                    k += 1
+        if name == "phy_ftm_delay_cal":
+            # The tone power is the third word phyfun_slot_268 stores
+            # (wave43_callbacks.FTM_SEQ_TARGETS); retail compares it, signed,
+            # with 48 and 41 on each of two passes: > 48 resets bb (pass 0) or
+            # raises atten to 48 (pass 1), 42..48 ends the loop, <= 41 sets
+            # atten 12 (pass 0) or bb 48 (pass 1).  Sequences sit on both
+            # sides of each boundary.  The four phy_delay_cal_phase returns
+            # (80 and 64 MHz, for bb 0 and 32) are binary32 pairs with
+            # phase80 below (+2*pi) and above phase64, chosen so a one-ulp
+            # change of any of the four float constants changes a cycle.
+            powers = (
+                (49, 49), (48,), (42,), (41, 41), (49, 48), (41, 42),
+                (41, 49), (49, 41), (100, 0), (0xfffffffb, 0x80000000),
+                (0x7fffffff, 42), (49, 42),
+            )
+            phases = (
+                (0x3fb85ccf, 0x409702a1, 0xbb74bc8c, 0x3ee1aa72),
+                (0x40dc46c1, 0x4048a903, 0x405683b3, 0x3fc9a7d7),
+                (0xbbfa4cf7, 0x40a7632d, 0x40490fdb, 0x40490fdb),
+            )
+            for k, pw in enumerate(powers):
+                for debug in (0, 1):
+                    ph = phases[(k + debug) % len(phases)]
+                    rets = [(w43.RET_MAP[cb], pack("<I", (0x2000 + k * 0x35 + debug) & 0xffffffff))
+                            for cb in w43.CALLBACKS if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                    yield case((bufs[0] + 0x20, debug), [
+                        *phy_base,
+                        (arena + 0x890, pack("<I", (0x12345678 * (k + 1)) & 0xffffffff)),
+                        *rets,
+                        (w43.FTM_SEQ, pack("<II", 0, len(pw)) + b"".join(pack("<I", v) for v in pw)),
+                        (w43.FTM_SEQ + 0x40, pack("<II", 0, len(ph)) + b"".join(pack("<I", v) for v in ph)),
+                    ])
+        if name == "rf_cal_level_check":
+            # The shared cases never plant phy_param[162] in {16, 17}: 16 takes
+            # the 163/164 stores only, 17 also writes the 344..352, 744..788
+            # and 540..704 tables and ORs 0x001c4400 into word 288.  Levels
+            # either side (15, 18), zero and 0xff take the early return.
+            # Backgrounds: zeros, all-ones and an index pattern, so a store
+            # one byte or word outside a table, or a wrong OR mask, shows.
+            for k, (level, bg) in enumerate((
+                (16, 0), (17, 0), (16, 1), (17, 1), (17, 2), (16, 2),
+                (15, 2), (18, 2), (0, 1), (0xff, 2), (17, 3), (16, 3),
+            )):
+                if bg == 0:
+                    pp_bytes = bytearray(844)
+                elif bg == 1:
+                    pp_bytes = bytearray(b"\xff" * 844)
+                else:
+                    pp_bytes = bytearray(((i * 37 + k * 53 + 0x5a) & 0xff) for i in range(844))
+                if bg == 3:
+                    pp_bytes[288:292] = pack("<I", 0xffe3bbff)
+                pp_bytes[162] = level
+                yield case((0x1000 + k, k, 2, 3, 4, 5, 6), [*phy_base, (phy_param, bytes(pp_bytes))])
+        if name == "freq_i2c_write_set":
+            # (nibbles, pair_lo, pair_hi, selector_b, data_b, selector_a,
+            # data_a, count, enables): eight byte arrays and a count.  The only
+            # caller, freq_i2c_data_write, passes count 10; the shared cases
+            # stop at 7.  Every loop runs while (uint8_t)i < count, so the ABI
+            # domain is count 0..255 (256 and above never terminate in
+            # retail).  Counts reach the second and third nibble/selector
+            # groups (i >> 3 == 1, >= 2), every pair register (i >> 1 in 0..8
+            # and the default past 8), enable bits past 31 (i & 31) and the
+            # 5-bit count field in 0x6000e0c4 (count >= 32).  Arrays are eight
+            # distinct regions; selector bytes mix values 0..15 (groups 0..3
+            # of the byte-write switch, both bit-4 states via the rest) with
+            # full bytes, enables mix 1 with 0, 3, 0x81 and 0xff, and the
+            # MMIO seeds include the uniform 0 / ~0 fills.
+            regions = [bufs[k] + 0x20 for k in range(6)] + [bufs[0] + 0xc0, bufs[1] + 0xc0]
+            counts = (0, 1, 2, 7, 8, 9, 10, 10, 15, 16, 17, 18, 19, 20, 24, 31, 32, 33, 40, 63, 64, 100, 200, 255)
+            seeds = (0x00000000, 0xffffffff, 0x12345678, 0xa5a5a5a5, 0x0f0f0f0f, 0x80000001)
+            for ci, count in enumerate(counts):
+                st = (ci * 0x9e3779b1 + 0x7f4a7c15) & 0xffffffff
+                def rnd():
+                    nonlocal st
+                    st = (st * 1103515245 + 12345) & 0xffffffff
+                    return st >> 16
+                arrays = []
+                for k in range(8):
+                    if k in (3, 5):    # selectors
+                        data = bytes((rnd() & 15) if rnd() & 3 else (rnd() & 0xff) for _ in range(0xa0))
+                    elif k == 7:       # enables
+                        data = bytes((1, 0, 1, 3, 0x81, 1, 0xff, 1)[rnd() & 7] for _ in range(0xa0))
+                    else:
+                        data = bytes(rnd() & 0xff for _ in range(0xa0))
+                    arrays.append(data)
+                # enables is argument 8 (stack); count is argument 7.
+                args = (*regions[:7], count, regions[7])
+                yield case(args, [
+                    *phy_base,
+                    (arena + 0x890, pack("<I", seeds[ci % len(seeds)])),
+                    *[(r, d) for r, d in zip(regions, arrays)],
+                ])
+        if name == "rfpll_set_freq":
+            # rfpll_set_freq(freq_mhz, xtal_sel, offset, out[3]).  Retail callers:
+            # get_rf_freq_init passes 2400 + k for its sweep with offset 0;
+            # set_rfpll_freq (from get_rf_freq_cap, get_rf_freq_init with
+            # 2400/2437/2464, phy_set_freq and set_rf_freq_offset) passes
+            # phy_param[243] as xtal_sel and its caller's signed offset.  The
+            # shared cases pass small integers as the frequency, so only the
+            # sub-MHz quotients were exercised.  Here: Wi-Fi/BT channel centres
+            # and the sweep ends, every xtal_sel byte that hits the 3-entry
+            # table (1..3) or the default 40 (0, 4, 0xff), and signed offsets
+            # (0, +/-1, +/-50, +/-127/128, +/-1000, +/-32767) that move each
+            # output byte's quotient and remainder.
+            out = bufs[0] + 0x20
+            freqs = (2400, 2402, 2412, 2417, 2437, 2442, 2462, 2472, 2480, 2484, 2463, 2485)
+            xtals = (1, 2, 3, 0, 4, 0xff)
+            offsets = (0, 1, -1, 50, -50, 127, -128, 1000, -1000, 32767, -32768, 0)
+            for k, freq in enumerate(freqs):
+                for xi, xtal in enumerate(xtals):
+                    off = offsets[(k + xi * 5) % len(offsets)]
+                    yield case((freq, xtal, off & 0xffffffff, out), [
+                        *phy_base,
+                        (out, bytes(((k * 0x35 + xi * 0x1b + j) & 0xff) for j in range(4))),
+                    ])
+        if name == "rom1_get_rate_fcc_index":
+            # rom1_get_rate_fcc_index(rate, out, table, extra) reads only
+            # memory: table[rate - 1], table[rate + 13], table[rate + 27] and
+            # extra[rate - 3] when (u8)(rate - 3) <= 8, else extra[0] for
+            # rate <= 2 and extra[8] otherwise; each byte is clamped to 82 and
+            # stored to out[0..3].  The shared cases pass buffer addresses as
+            # the rate, so only the extra[8] path was reached.  Rates cover
+            # 0..14 (both ends of each range), u8 wrap (259, 0x102) and huge
+            # values; table and extra bytes are distinct per offset (so a wrong
+            # offset reads a different value), and planted bytes 81/82/83/0xff
+            # at the read positions (83 at every one in some case) probe the clamp.
+            out, extra, table = bufs[0] + 0x20, bufs[1] + 0x10, bufs[3] + 0x10
+            rates = (0, 1, 2, 3, 4, 5, 8, 10, 11, 12, 13, 14, 20, 255, 258, 259, 0x102, 267, 268, 0xffffffff)
+            for k, rate in enumerate(rates):
+                for variant in range(4):
+                    data = [bytearray(((i * 7 + bi * 23 + k + variant * 11) % 80) for i in range(0x180))
+                            for bi in range(len(bufs))]
+                    if variant:
+                        plant = ((81, 82, 83, 0xff), (83, 0xff, 81, 82), (82, 83, 0xff, 83))[variant - 1]
+                        t = table - bufs[3]
+                        for off, val in zip((-1, 13, 27), plant):
+                            pos = (t + rate + off) & 0xffffffff
+                            if pos < 0x180:
+                                data[3][pos] = val
+                        if ((rate - 3) & 0xff) <= 8:
+                            epos = extra - bufs[1] + rate - 3  # full rate, not the u8 test value
+                        else:
+                            epos = extra - bufs[1] + (0 if rate <= 2 else 8)
+                        data[1][epos] = plant[3]
+                    yield case((rate, out, table, extra), [
+                        *phy_base,
+                        *[(b, bytes(bb)) for b, bb in zip(bufs, data)],
+                    ])
+        if name == "rfcal_pwrctrl":
+            # Closed-loop cases.  Each attempt averages two get_power_db reads,
+            # measured = (sext16(p1 + p2) + 4) >> 3, error = measured - target
+            # (clamped to +/-24).  The shared cases return one constant, so
+            # the error never changes between attempts; here get_power_db
+            # follows a per-call sequence (wave43_callbacks.SEQ_CALLEE_TARGETS)
+            # built from a list of desired errors (count 1, so every pair
+            # belongs to the one target).  The errors walk through: zero on
+            # the first and a later attempt, -1 after +1, the +/-2 and +/-3
+            # step band, the +/-24 clamps and +/-25, ten attempts without
+            # convergence, and the attenuation limits 0 and 100 (raw exactly
+            # 0/100, below 0 and above 100, with errors of both signs).
+            # Multi-entry cases exercise the target-difference correction
+            # (step 20/21, byte wrap), the result clamp at -24/-25 and the
+            # byte-wrapped entry count.
+            tgts, results = bufs[0] + 0x20, bufs[1] + 0x20
+            scenarios = (
+                # (count, targets, att_base, attenuation, debug, errors)
+                (1, (40,), 0, 50, 0, (0, 0)),
+                (1, (40,), 0, 50, 1, (0, 5, 0)),
+                (1, (40,), 0, 50, 0, (3, 1, -1, 7)),
+                (1, (40,), 10, 50, 1, (1, -1, 7)),
+                (1, (40,), 10, 50, 0, (-1, 1, -1, 9)),
+                (1, (40,), 10, 50, 0, (1, 0, 9)),
+                (1, (60,), 0, 50, 1, (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)),
+                (1, (60,), 0, 50, 0, (-2, -2, -2, -2, -2, -2, -2, -2, -2, -2)),
+                (1, (60,), 0, 50, 0, (3, 3, 3, 3, 3, 3, 3, 3, 3, 3)),
+                (1, (60,), 0, 50, 1, (-3, -3, -3, -3, -3, -3, -3, -3, -3, -3)),
+                (1, (60,), 0, 50, 0, (5, 6, 7, 4, 5, 6, 7, 4, 5, 6)),
+                (1, (100,), 0, 50, 1, (24, 3, 0, 0)),
+                (1, (100,), 0, 50, 0, (25, 30, 5, 0, 0)),
+                (1, (100,), 0, 50, 0, (-24, -3, 0, 0)),
+                (1, (100,), 0, 50, 1, (-25, -40, -5, 0, 0)),
+                (1, (100,), 0, 50, 0, (23, -23, 4, -4, 0, 0)),
+                (1, (30,), 0, 0, 0, (-5, -5)),
+                (1, (30,), 0, 0, 1, (5, -5, -5)),
+                (1, (30,), 0, 1, 0, (-4, -4, -4)),
+                (1, (30,), 0, 2, 0, (-8, -8, -8)),
+                (1, (30,), 0, 100, 0, (5, 5)),
+                (1, (30,), 0, 100, 1, (-5, 5, 5)),
+                (1, (30,), 0, 99, 0, (4, 4, 4)),
+                (1, (30,), 0, 98, 0, (8, 8, 8)),
+                (1, (30,), 0, 150, 0, (6, 6)),
+                (1, (30,), 0, 0xfffffff6, 0, (-6, -6)),
+                (1, (30,), 0, 0x10032, 0, (1, 0, 0)),
+                (1, (30,), 0, 0, 0, (0, 0, 0)),
+                (1, (30,), 0, 100, 0, (0, 0, 0)),
+                (1, (30,), 0, 0, 0, (2, 0, 0)),
+                (1, (30,), 0, 100, 0, (-2, 0, 0)),
+                (1, (30,), 74, 50, 0, (0, 0)),
+                (1, (30,), 75, 50, 0, (0, 0)),
+                (1, (30,), 76, 50, 1, (0, 0)),
+                (1, (30,), 0xff, 50, 0, (0, 0)),
+                (2, (30, 51), 0, 50, 0, (0, 0, 0, 0)),
+                (2, (30, 50), 0, 50, 1, (0, 0, 0, 0)),
+                (2, (30, 52), 0, 50, 0, (0, 0, 0, 0)),
+                (2, (51, 30), 0, 50, 0, (0, 0, 0, 0)),
+                (2, (230, 30), 0, 50, 0, (0, 0, 0, 0)),
+                (2, (30, 230), 0, 50, 0, (0, 0, 0, 0)),
+                (3, (40, 41, 39), 20, 50, 1, (3, -1, 1, 0, 2, -2, -3, 0, 0)),
+                (3, (10, 200, 90), 60, 20, 0, (6, -6, 0, 0, 24, -24, 0, 0)),
+                (0x101, (40, 60), 0, 50, 0, (0, 0, 0, 0)),
+                (0x80000001, (40, 60), 0, 50, 0, (0, 0, 0, 0)),
+                (0x81, (40,), 0, 50, 0, (0, 0)),
+                (0, (40,), 0, 50, 0, (0, 0)),
+                (1, (100,), 0, 50, 1, (23, -23, 4, -4, 0, 0)),
+                (1, (30,), 0, 100, 0, (1, 0, 0)),
+                (1, (30,), 0, 100, 1, (1, 1, 0)),
+                (1, (30,), 0, 0, 0, (-1, 0, 0)),
+                (2, (30, 49), 0, 50, 1, ((0, 0), (0, 0))),
+                (2, (30, 50), 0, 50, 0, ((0, 0), (0, 0))),
+                (2, (30, 51), 0, 50, 1, ((0, 0), (0, 0))),
+                (2, (30, 52), 0, 60, 0, ((0, 0), (0, 0))),
+                (2, (60, 40), 0, 50, 0, ((0, 0), (0, 0))),
+                (2, (30, 250), 0, 50, 1, ((0, 0), (0, 0))),
+                (3, (40, 41, 39), 20, 50, 1, ((3, -1, 1, 0), (2, -2, 0), (-3, 1, -1))),
+                (3, (10, 200, 90), 60, 20, 0, ((6, -6, 0), (24, -24, 0), (25, 3, 0))),
+            )
+            def _sx8(v):
+                return ((v & 0xff) ^ 0x80) - 0x80
+
+            def _sx16(v):
+                return ((v & 0xffff) ^ 0x8000) - 0x8000
+
+            def _pairs(count, tv, att, errors):
+                # Desired (pre-clamp) errors per entry, entries taken from the
+                # last index down as retail does; a model of the attempt loop
+                # says how many reads each entry consumes, so each entry's
+                # reads are relative to its own target.
+                out = []
+                last = (count - 1) & 0xffffffff
+                corr = 0
+                i = _sx8(last)
+                while i >= 0 and len(out) < 64:
+                    t = tv[i] if i < len(tv) else (((i * 13) % 3) + tv[-1])
+                    if last <= 0x7fffffff and i < last:
+                        corr = t - (tv[i + 1] if i + 1 < len(tv) else (((i + 1) * 13) % 3) + tv[-1])
+                    errs = errors[min(i, len(errors) - 1)]
+                    prev = 2
+                    for k in range(10):
+                        e = errs[min(k, len(errs) - 1)]
+                        out.append(t + e)
+                        step = min(_sx8(-corr), 20)
+                        raw = _sx16(att - step)
+                        att = 0 if raw < 0 else 100 if raw > 100 else raw
+                        e = max(-24, min(24, e))
+                        if (e == 0 and k) or (e == -1 and prev == 1) or prev == 0:
+                            break
+                        if raw <= 0 and e < 0:
+                            att = 0; break
+                        if raw >= 100 and e > 0:
+                            att = 100; break
+                        corr = (1 if e > 0 else -1) if -2 <= e <= 2 else e - (e // 4)
+                        prev = e
+                    i -= 1
+                return out[:32]
+
+            for si, (count, tv, att_base, att, debug, errors) in enumerate(scenarios):
+                if not isinstance(errors[0], tuple):
+                    errors = (errors,)
+                seq = []
+                for k, m in enumerate(_pairs(count, tv, att, errors)):
+                    total = 8 * m - 4 + ((si + 3 * k) % 8)
+                    first = (total * (k + 2)) // (k + 5) - 0x30 * (k & 1)
+                    seq += [first & 0xffffffff, (total - first) & 0xffffffff]
+                tbytes = bytes(tv) + bytes(((i * 13 + si) % 3) + tv[-1] for i in range(140 - len(tv)))
+                rets = [(w43.RET_MAP[cb], pack("<I", (0x40 + si * 3 + ci) & 0xffffffff))
+                        for ci, cb in enumerate(w43.CALLBACKS) if not cb.startswith(("__", "atan", "phy_printf", "sprintf"))]
+                yield case((si & 3, tgts, count, att_base, results, 5 + si, att, debug), [
+                    *phy_base,
+                    *rets,
+                    (tgts, tbytes),
+                    (w43.STATUS_SEQ, pack("<II", 0, len(seq)) + b"".join(pack("<I", v) for v in seq)),
+                ])
+        # Cases that use the opt-in per-call hooks (phy_hooks.py), one module per
+        # function in phy_hook_cases/; appended last so earlier case indices (the
+        # base indices of searched cases) are unchanged.
+        import phy_hook_cases
+        yield from phy_hook_cases.cases(name, dict(
+            w43=w43, case=case, arena=arena, phy_param=phy_param, bufs=bufs, phy_base=phy_base,
+            params=params))
+        return
+    if family == "wave45":
+        result = yield from _family_cases("wave45", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave58":
+        result = yield from _family_cases("wave58", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave57":
+        result = yield from _family_cases("wave57", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave56":
+        result = yield from _family_cases("wave56", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave55":
+        result = yield from _family_cases("wave55", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave54":
+        result = yield from _family_cases("wave54", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave53":
+        result = yield from _family_cases("wave53", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave52":
+        result = yield from _family_cases("wave52", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave51":
+        result = yield from _family_cases("wave51", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave50":
+        result = yield from _family_cases("wave50", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave49":
+        result = yield from _relabel(_family_cases("wave49", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only),
+                                     _w49_domain)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave48":
+        result = yield from _family_cases("wave48", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave47":
+        result = yield from _family_cases("wave47", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "wave46":
+        result = yield from _family_cases("wave46", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    if family == "scan_timing":
+        result = yield from _family_cases("scan_timing", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
+        if result is not FALLTHROUGH:
+            return
+    slot = arena + (0x824 if family == "scan" else 0x828)
+    widths = {"void": (), "uint8_t": (BYTES,), "uint32_t": (WORDS,),
+              "uint32_t, uint32_t": (WORDS, WORDS)}
+    for offset, initial, args in product((0x1000, 0x1800), WORDS, tuple(product(*widths[params]))):
+        obj = arena + offset
+        yield case(args, [(slot, pack("<I", obj)), (obj, pack("<I", initial))])
+
+
+# libsmartconfig.a (wave49) branch fixtures. The shared wave49 cases keep every
+# pointer global non-NULL and every allocator successful, so the NULL-global,
+# allocation-failure, missing-OSI and missing-log-hook edges, and the value
+# ranges of the small getters, need their own states. Each scenario is a dict:
+# "null" names globals forced to NULL, "fail" makes the OSI allocators return
+# NULL, "osi" 1 clears g_osi_funcs_p and 2 clears its log hook (slot 332).
+# Scenarios cycle over the twelve shared cases. Every case that leaves the adapter or
+# its log slot NULL (the "osi" states here and in the tuples below) is labelled
+# beyond_domain: "NULL OSI adapter / log slot: esp_wifi_init installs both" by
+# _w49_domain, so it runs and compares but its branch outcomes do not count.
+_W49_ALLOC_SCENARIOS = {
+    **{n: ({}, {"null": (g,)}, {"null": (g,), "fail": 1}, {"osi": 2},
+           {"null": (g,), "fail": 1, "osi": 2}, {"osi": 1})
+       for n, g in (("KISS_Init_guide_glob", "pAKGuideGlob"), ("KISS_Init_Glob_Trans", "pAkTrans"),
+                    ("KISS_Init_Glob_Diret", "pAkDiret"), ("TOUCH_Init_glob", "pTouchGlob"))},
+    **{n: ({}, {"null": (g,)}, {"null": (g,), "osi": 1})
+       for n, g in (("KISS_Free_guide_glob", "pAKGuideGlob"), ("KISS_Free_Glob_Trans", "pAkTrans"),
+                    ("KISS_Free_Glob_Diret", "pAkDiret"), ("TOUCH_Free_glob", "pTouchGlob"))},
+    # A failed second allocation with pETGuideGlob set dereferences NULL in
+    # retail (sw zero,12(a0)), so that state is left out.
+    "TOUCH_Init_guide_glob": ({}, {"null": ("pETGuideGlob",)}, {"null": ("pCHListHead",)},
+                              {"null": ("pETGuideGlob", "pCHListHead")},
+                              {"null": ("pETGuideGlob",), "fail": 1},
+                              {"null": ("pETGuideGlob", "pCHListHead"), "fail": 1}),
+    "TOUCH_v2_init_glob": ({}, {"null": ("psni_info",)}, {"null": ("g_config_data",)},
+                           {"null": ("psni_info", "g_config_data")}, {"null": ("psni_info",), "fail": 1},
+                           {"null": ("g_config_data",), "fail": 1},
+                           {"null": ("psni_info", "g_config_data"), "fail": 1},
+                           {"null": ("g_config_data",), "fail": 1, "osi": 2},
+                           {"null": ("psni_info",), "fail": 1, "osi": 2}),
+    "TOUCH_v2_free_glob": ({}, {"null": ("psni_info",)}, {"null": ("g_config_data",)},
+                           {"null": ("psni_info", "g_config_data")},
+                           {"null": ("psni_info", "g_config_data"), "osi": 1}),
+}
+
+# sc_get_data_score(first, second, unused, upper, lower, index), entry at
+# g_config_data + 20 * index: (first, second, upper, lower, index, entry u16
+# reference at +12, entry base byte at +7). Covers delta 0 and > 999, the
+# reference delta 0 and > 999, lower >= upper, every score_level step and both
+# outcomes of penalty >= base.
+_W49_DATA_SCORE = (
+    (7, 7, 10, 2, 0, 3, 50),            # delta 0
+    (0, 1000, 10, 2, 1, 3, 50),         # delta 1000
+    (10, 20, 10, 2, 2, 20, 50),         # reference delta 0
+    (2010, 2020, 10, 2, 3, 20, 50),     # reference delta 2000
+    (10, 20, 5, 5, 0, 15, 50),          # lower == upper
+    (10, 20, 5, 9, 1, 15, 50),          # lower > upper
+    (19, 20, 3, 2, 2, 15, 5),           # adjusted 0 -> penalty 0
+    (19, 20, 4, 2, 3, 15, 5),           # adjusted 1 -> penalty 2
+    (18, 20, 5, 2, 0, 15, 8),           # adjusted 3 -> penalty 8 >= base 8
+    (10, 20, 2, 0, 1, 15, 100),         # adjusted 10 -> penalty 30
+    (15, 20, 5, 2, 2, 15, 100),         # adjusted 6 -> penalty 16
+    (0, 30, 3, 1, 3, 15, 40),           # adjusted 30 -> penalty 40 >= base 40
+    (0, 41, 3, 2, 0, 15, 200),          # adjusted 40 -> penalty 40
+    (0, 42, 3, 2, 1, 15, 200),          # adjusted 41 -> penalty 100
+    (0, 900, 0x10003, 2, 2, 15, 50),    # 16-bit wrap of upper - lower
+    (0x7000, 0x7100, 9, 1, 3, 0x7050, 120),
+    (0xfff0, 0x10005, 7, 1, 0, 1, 255),
+)
+_W49_DATA_LEN = (0, 1, 8, 311, 312, 1000, 0xffffffff, 303, 0, 50, 312, 311)
+# sc_get_encode_len config bytes at +0xa37, a38, a39, a3b, a3c, a3d, a3f,
+# a40, a41, a42, af4 of g_config_data: cached length, the no-config fallback,
+# the af4 (1, 2) shortcut and each zero/non-zero choice of a3c, a42, a40.
+_W49_ENCODE_LEN = (
+    (0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+    (5, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1),
+    (0, 1, 0, 0, 0, 13, 7, 0, 0, 0, 1),
+    (0, 1, 0, 0, 0, 13, 7, 1, 0, 0, 2),
+    (0, 1, 0, 11, 1, 0, 20, 1, 30, 1, 0),
+    (0, 1, 0, 11, 1, 0, 20, 0, 30, 0, 0),
+    (0, 1, 0, 11, 0, 0, 20, 1, 30, 0, 0),
+    (0, 1, 0, 11, 0, 0, 20, 0, 30, 1, 0),
+    (0, 1, 0, 255, 1, 0, 255, 1, 255, 1, 0),
+    (0, 1, 0, 255, 0, 255, 255, 0, 255, 0, 3),
+    (0, 2, 0, 32, 1, 64, 33, 1, 1, 0, 0),
+    (0, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+    (0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 1, 0x40, 0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 1, 0, 3, 0, 200, 4, 0, 5, 1, 2),
+)
+_W49_CHANNEL_CB = (
+    (0, 0, 0, 0, 1, 6, 1, 6, 6), (1, 3, 1, 0, 1, 6, 1, 6, 6), (1, 3, 0, 0xffffffff, 1, 6, 1, 6, 6),
+    (1, 0, 0, 0, 1, 6, 1, 6, 6), (1, 0, 0, 0, 0, 6, 1, 6, 6), (1, 0, 0, 0, 1, 5, 1, 6, 6),
+    (1, 1, 0, 0, 1, 6, 1, 6, 6), (1, 1, 0, 0, 1, 6, 0, 6, 6), (1, 1, 0, 0, 1, 6, 1, 7, 6),
+    (1, 2, 0, 0, 1, 6, 1, 6, 6), (1, 2, 0, 0, 1, 5, 1, 6, 6), (1, 2, 0, 0, 0, 6, 1, 6, 6),
+    (1, 2, 0, 0, 0, 6, 0, 6, 6), (1, 2, 0, 0, 0, 6, 1, 3, 6), (1, 4, 0, 0, 1, 6, 1, 6, 6),
+    (1, 3, 0, 0, 1, 6, 1, 6, 6), (2, 1, 9, 5, 1, 11, 1, 11, 11),
+)
+_W49_PACK_CB = (
+    (1, 0, 0, 0, 2, 0), (0, 3, 0, 0, 2, 0), (0, 0, 1, 0, 2, 0), (0, 0, 1, 1, 2, 0), (0, 0, 1, 2, 2, 0),
+    (0, 0, 0, 0, 3, 1), (0, 2, 0, 0, 3, 0), (0, 1, 0, 0, 3, 1), (0, 1, 0, 0, 2, 0), (0, 2, 0, 0, 2, 0),
+    (0, 0, 0, 0, 2, 0), (0, 4, 0, 0, 2, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 3, 0), (0, 5, 1, 0xffffffff, 3, 1),
+)
+# smartconfig_get_status: (SnifGlob word 20 type, bytes 17, 18, 25,
+# pTouchGlob words 0 and 4, pAKGuideGlob bytes 31 and 32, pAkDiret byte 0,
+# pAkTrans word 0), covering each ESP-Touch and AirKiss outcome.
+_W49_SC_STATUS = (
+    (0, 0, 0, 0, 0, 0, 0, 0, 0, 0), (0, 1, 1, 0, 0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0, 0, 0, 0, 0),
+    (0, 1, 0, 1, 0, 0, 0, 0, 0, 0), (0, 1, 0, 1, 1, 0, 0, 0, 0, 0), (0, 1, 0, 1, 0, 2, 0, 0, 0, 0),
+    (0, 1, 0, 1, 5, 3, 0, 0, 0, 0), (0, 1, 0, 1, 0x100, 0x1ff, 0, 0, 0, 0), (0, 1, 0, 1, 0x200, 0x100, 0, 0, 0, 0),
+    (1, 0, 0, 0, 0, 0, 0, 0, 0, 0), (1, 1, 1, 0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 0, 0, 0, 0, 0, 0, 0),
+    (1, 1, 0, 1, 0, 0, 1, 0, 0, 0), (1, 1, 0, 1, 0, 0, 1, 0, 3, 0), (1, 1, 0, 1, 0, 0, 0, 1, 0, 4),
+    (1, 1, 0, 1, 0, 0, 1, 1, 2, 1), (1, 1, 0, 1, 0, 0, 1, 0, 6, 0), (1, 1, 0, 1, 0, 0, 1, 0, 7, 0),
+    (1, 1, 0, 1, 0, 0, 0, 1, 0, 0x105), (1, 1, 0, 1, 0, 0, 2, 2, 9, 9), (2, 1, 0, 1, 0, 0, 0, 0, 0, 0),
+    (0xffffffff, 1, 0, 1, 0, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 1, 1, 1, 6), (0, 2, 2, 1, 2, 1, 0, 0, 0, 0),
+)
+
+
+def _w49_branch_overrides(name, idx_c, arena, w49, bufs, osi_ptr, osi_tbl, raw_args):
+    """Yield (args, extra memory writes) variants of one shared wave49 case."""
+    if name in _W49_ALLOC_SCENARIOS:
+        scen = _W49_ALLOC_SCENARIOS[name]
+        sc = scen[idx_c % len(scen)]
+        writes = [(arena + w49.LAYOUT[g][1], pack("<I", 0)) for g in sc.get("null", ())]
+        if sc.get("fail"):
+            writes += [(w49.RET_MAP[s], pack("<I", 0)) for s in ("osi_slot_360", "osi_slot_368", "osi_slot_372")]
+        if sc.get("osi") == 1:
+            writes.append((osi_ptr, pack("<I", 0)))
+        elif sc.get("osi") == 2:
+            writes.append((osi_tbl + 332, pack("<I", 0)))
+        yield raw_args, writes
+    elif name == "sc_get_data_score":
+        for first, second, upper, lower, index, ref, base in _W49_DATA_SCORE[idx_c::12]:
+            entry = bufs[4] + 20 * index
+            yield ((first, second, 0x5a5a0000 | idx_c, upper, lower, index),
+                   [(entry + 7, bytes([base])), (entry + 12, pack("<H", ref))])
+    elif name == "sc_get_data_len":
+        yield raw_args, [(w49.RET_MAP["sc_get_encode_len"], pack("<I", _W49_DATA_LEN[idx_c]))]
+    elif name == "sc_get_apinfo":
+        # Sentinel head bufs[4] -> bufs[5] -> bufs[3] -> NULL; key in bufs[0].
+        key = bytes([0x24, 0x0a, 0xc4, idx_c, 0x10, 0x20])
+        other = bytes([0x24, 0x0a, 0xc4, idx_c, 0x10, 0x21])
+        shape = idx_c % 4  # 0 empty, 1 no match, 2 match second, 3 match first
+        yield raw_args, [
+            (bufs[0], key),
+            (bufs[4] + 88, pack("<I", bufs[5] if shape else 0)),
+            (bufs[5], key if shape == 3 else other), (bufs[5] + 88, pack("<I", bufs[3])),
+            (bufs[3], key if shape == 2 else other[:5] + b"\x22"), (bufs[3] + 88, pack("<I", 0)),
+        ]
+    elif name == "sc_get_apinfo_by_ssid":
+        # Same list shape as sc_get_apinfo; strcmp(entry + 51, ssid).
+        ssid = b"ssid-%d\0" % idx_c
+        shape = idx_c % 4
+        yield raw_args, [
+            (bufs[0], ssid),
+            (bufs[4] + 88, pack("<I", bufs[5] if shape else 0)),
+            (bufs[5] + 51, ssid if shape == 3 else b"other\0"), (bufs[5] + 88, pack("<I", bufs[3])),
+            (bufs[3] + 51, ssid if shape == 2 else ssid[:-2] + b"\0"), (bufs[3] + 88, pack("<I", 0)),
+        ]
+    elif name == "sc_data_frame":
+        # Bit 6 selects a data frame, then (len >> 6) < 16.
+        values = (0, 0x40, 0x3c0, 0x440, 0x80, 0x7c0, 0xffffffff, 0x3ff, 0x400, 0x43f, 0x1040, 0x3f)
+        yield (values[idx_c],), []
+    elif name == "sc_zero_ssid":
+        # 33 bytes: all zero, or the first non-zero byte at 0, 16 or 32.
+        nz = (None, 0, 16, 32)[idx_c % 4]
+        ssid = bytearray(33)
+        if nz is not None:
+            ssid[nz] = 0x41 + idx_c
+        yield raw_args, [(raw_args[0], bytes(ssid))]
+    elif name == "sc_os_get_time_ms":
+        base = arena + w49.LAYOUT["sc_v2_fixed_delta"][1]
+        yield raw_args, [(base, pack("<I", 0))] if idx_c % 2 == 0 else []
+    elif name == "esp_esptouch_set_timeout_local":
+        values = (0, 14, 15, 16, 255, 0xffffffff, 1, 15, 100, 14, 0x80000000, 16)
+        yield (values[idx_c],), []
+    elif name == "TOUCH_Free_guide_glob":
+        yield raw_args, [(arena + w49.LAYOUT["pETGuideGlob"][1], pack("<I", 0))] if idx_c % 2 else []
+    elif name == "KISS_Find_channel":
+        # The group BSSID at frame + 52 (trans), else at frame + 64 (direct).
+        bssid = bytes([0x24, 0x0a, 0xc4, 0x00, idx_c, 0x5a])
+        shape = idx_c % 3  # 0 neither, 1 at +52, 2 at +64
+        writes = [(arena + w49.LAYOUT["AK_Group_bssid"][1], bssid)]
+        writes.append((raw_args[0] + 52, bssid if shape == 1 else bssid[:5] + b"\x00"))
+        writes.append((raw_args[0] + 64, bssid if shape == 2 else bssid[:5] + b"\x01"))
+        yield raw_args, writes
+    elif name == "sc_get_status":
+        flags = ((0, 0), (1, 0), (1, 1), (0, 1), (1, 2), (2, 1))[idx_c % 6]
+        yield raw_args, [(arena + w49.LAYOUT["SnifGlob"][1] + 17, bytes(flags))]
+    elif name == "KISS_Deal_with":
+        # KISS_Deal_with(frame, type): RSSI frame[0] >= -84, type 2, then the
+        # group BSSID at frame + 52 picks pAkTrans, else pAkDiret.
+        rssi, kind, match = ((-84, 2, 1), (-85, 2, 1), (0, 2, 0), (-20, 1, 1), (-84, 2, 0), (127, 3, 0),
+                             (-128, 2, 1), (-50, 2, 1), (-1, 0, 1), (10, 2, 0), (-84, 0xffffffff, 1), (-60, 2, 1))[idx_c]
+        bssid = bytes([0x24, 0x0a, 0xc4, 0x01, idx_c, 0x5a])
+        yield (raw_args[0], kind), [
+            (arena + w49.LAYOUT["AK_Group_bssid"][1], bssid),
+            (raw_args[0], pack("<b", rssi)),
+            (raw_args[0] + 52, bssid if match else bssid[:5] + b"\x00"),
+        ]
+    elif name == "ht40_lock_channel":
+        # (channel, filter, stored count, stored filter matches)
+        channel, filt, count, same = ((0, 3, 0, 0), (15, 3, 0, 0), (1, 3, 0, 0), (14, 4, 1, 1), (7, 5, 1, 0),
+                                      (7, 5, 2, 0), (3, 6, 5, 1), (0x101, 2, 1, 1), (9, 0x107, 1, 0),
+                                      (13, 1, 0xff, 1), (2, 0, 3, 0), (0xffffffff, 1, 0, 0))[idx_c]
+        idx = channel & 0xff if channel < 0x1000 else 0
+        yield (channel, filt), [
+            (arena + w49.LAYOUT["ht40_channel"][1], bytes(15)),
+            (arena + w49.LAYOUT["ht40_channel_filter"][1], bytes(15)),
+            (arena + w49.LAYOUT["ht40_channel"][1] + idx, bytes([count])),
+            (arena + w49.LAYOUT["ht40_channel_filter"][1] + idx, bytes([filt & 0xff if same else (filt + 1) & 0xff])),
+        ]
+    elif name in ("sc_ciper_type_transfer", "sc_dec_to_bin"):
+        values = (0, 1, 5, 6, 255, 0xffffffff, 3, 2, 7, 0x80000000, 4, 6)
+        osi = (0, 0, 0, 0, 1, 2, 0, 0, 2, 1, 0, 0)[idx_c]
+        writes = [(osi_ptr, pack("<I", 0))] if osi == 1 else [(osi_tbl + 332, pack("<I", 0))] if osi == 2 else []
+        yield (values[idx_c],), writes
+    elif name == "sc_smartconfig_restart_local":
+        # get_delay_restart_flag() returns the shared ret_v: 0 on even cases.
+        osi = {4: 1, 6: 2}.get(idx_c, 0)
+        writes = [(osi_ptr, pack("<I", 0))] if osi == 1 else [(osi_tbl + 332, pack("<I", 0))] if osi == 2 else []
+        yield raw_args, writes
+    elif name == "sc_init_sniffer_glob":
+        # A failed first allocation faults at sw zero,88(a0) in retail, so
+        # only the NULL and non-NULL pAPListHead states are exercised.
+        yield raw_args, [(arena + w49.LAYOUT["pAPListHead"][1], pack("<I", 0))] if idx_c % 2 else []
+    elif name == "sc_start_frame":
+        # sc_start_frame(len) with the config bytes at +0xa37 (start offset)
+        # and +0xa39 (encoded length) of g_config_data (bufs[4]).
+        length, start, enc = ((1048, 0, 0), (1071 + 5, 5, 0), (1071 + 5, 6, 0), (1073, 0, 0), (1110, 0, 0),
+                              (1111, 0, 0), (1072, 0, 0), (1080, 0, 0x40), (1071 + 8, 0, 0x40), (1100, 0, 0x18),
+                              (0x10000 + 1080, 0, 0), (0, 0, 0))[idx_c]
+        yield (length,), [(bufs[4] + 0xa37, bytes([start, 0, enc]))]
+    elif name == "sc_set_key":
+        key, length, osi = ((1, 16, 0), (0, 16, 0), (1, 15, 0), (1, 32, 0), (0, 0, 1), (1, 17, 2),
+                            (1, 16, 0), (0, 16, 2), (1, 0xffffffff, 0), (1, 0x10, 0), (0, 3, 0), (1, 1, 1))[idx_c]
+        writes = [(osi_ptr, pack("<I", 0))] if osi == 1 else [(osi_tbl + 332, pack("<I", 0))] if osi == 2 else []
+        yield (raw_args[0] if key else 0, length), writes
+    elif name == "sc_pack_handle":
+        # SnifGlob[16] == 1 skips; length = word 44 & 0xfff, minus 4 for a
+        # protected (word 4 bit 27) type-3 frame, must lie in 127..1200.
+        busy, length, prot, kind = ((1, 200, 0, 0), (0, 200, 0, 0), (0, 126, 0, 0), (0, 127, 0, 0),
+                                    (0, 1200, 0, 0), (0, 1201, 0, 0), (0, 1204, 1, 3), (0, 1205, 1, 3),
+                                    (0, 130, 1, 2), (0, 0xfff, 0, 3), (0, 131, 1, 3), (0, 400, 0, 3))[idx_c]
+        frame = raw_args[0]
+        yield (frame, kind), [
+            (arena + w49.LAYOUT["SnifGlob"][1] + 16, bytes([busy])),
+            (frame + 4, pack("<I", (prot << 27) | 0x01230000)),
+            (frame + 44, pack("<I", 0xabcde000 | length)),
+        ]
+    elif name == "sc_add_bss":
+        # NULL bss, failed allocation (with and without the log hook),
+        # g_SC_Select 3 with auth byte 1 or not, other selectors.
+        null, fail, osi, select, auth = ((1, 0, 0, 0, 0), (0, 1, 0, 0, 0), (0, 1, 2, 0, 0), (0, 0, 0, 3, 1),
+                                         (0, 0, 0, 3, 0), (0, 0, 0, 2, 1), (0, 0, 0, 3, 2), (0, 0, 0, 0, 1),
+                                         (0, 0, 0, 3, 1), (0, 1, 0, 3, 1), (0, 0, 0, 1, 0), (0, 0, 0, 3, 0))[idx_c]
+        writes = [(arena + w49.LAYOUT["g_SC_Select"][1], pack("<I", select)),
+                  (raw_args[0] + 43, bytes([(idx_c * 7) % 40])), (raw_args[0] + 46, bytes([auth]))]
+        if fail:
+            writes += [(w49.RET_MAP[s], pack("<I", 0)) for s in ("osi_slot_360", "osi_slot_368", "osi_slot_372")]
+        if osi == 2:
+            writes.append((osi_tbl + 332, pack("<I", 0)))
+        yield (0 if null else raw_args[0],), writes
+    elif name == "sc_system_init_done":
+        # SnifGlob[16] == 1 returns at once; the scan calls return ret_v
+        # (non-zero on odd cases), where the log hook is then cleared/missing.
+        writes = [(arena + w49.LAYOUT["SnifGlob"][1] + 16, bytes([1 if idx_c in (0, 6) else 0]))]
+        if idx_c == 3:
+            writes.append((osi_ptr, pack("<I", 0)))
+        elif idx_c == 5:
+            writes.append((osi_tbl + 332, pack("<I", 0)))
+        yield raw_args, writes
+    elif name == "sc_sniffer_cb":
+        # psni_info[0] == 1 enables the lock timer; sc_recv_callback() in
+        # 2..5 restarts it, else more than 5000 ms since sc_v2_lock_start
+        # switches channel (logging when the hook exists).
+        mode, ret, start, now, osi = ((1, 2, 100, 0, 0), (1, 5, 100, 0, 0), (1, 1, 100, 5100, 0),
+                                      (1, 6, 100, 5101, 0), (1, 0, 100, 5101, 1), (1, 0, 100, 5101, 2),
+                                      (0, 3, 0, 0, 0), (2, 6, 100, 9000, 0), (1, 0xffffffff, 7, 7, 0),
+                                      (1, 9, 0xfffff000, 1000, 0), (1, 6, 100, 5100, 0), (1, 4, 0, 0, 0))[idx_c]
+        writes = [(bufs[4], bytes([mode])), (w49.RET_MAP["sc_recv_callback"], pack("<I", ret)),
+                  (arena + w49.LAYOUT["sc_v2_lock_start"][1], pack("<I", start)),
+                  (w49.RET_MAP["sc_os_get_time_ms"], pack("<I", now))]
+        if osi == 1:
+            writes.append((osi_ptr, pack("<I", 0)))
+        elif osi == 2:
+            writes.append((osi_tbl + 332, pack("<I", 0)))
+        yield raw_args, writes
+    elif name == "sc_try_to_replace_same_pos":
+        # (group, index, value, data length, {position: u16 entry}): entries
+        # at g_config_data + 1248 * group + 40 + 4 * position, scanned from
+        # index % 8 in steps of 8 up to the data length.
+        group, index, value, length, marks = (
+            (1, 3, 7, 40, {3: 5, 11: 5, 19: 7}), (0, 3, 7, 40, {3: 5, 11: 5, 19: 7}),
+            (1, 3, 7, 40, {3: 5, 11: 5}), (1, 3, 7, 40, {3: 5, 19: 7}), (0, 3, 7, 40, {3: 5}),
+            (1, 5, 7, 4, {5: 7}), (1, 11, 9, 30, {3: 6, 11: 6, 27: 9}), (0, 11, 9, 30, {3: 6, 11: 6, 27: 9}),
+            (1, 2, 2, 2, {2: 2}), (1, 0, 4, 48, {0: 4, 8: 4, 16: 4}), (0, 7, 1, 7, {7: 1}),
+            (1, 9, 0, 33, {1: 3, 9: 3, 17: 0}))[idx_c]
+        base = bufs[4] + 1248 * group + 40
+        table = bytearray()
+        for pos in range(49):
+            table += pack("<HH", marks.get(pos, 1000 + pos), 0)
+        yield (group, index, value), [(base, bytes(table)), (w49.RET_MAP["sc_get_data_len"], pack("<I", length))]
+    elif name == "sc_get_encode_len":
+        # Config bytes of g_config_data (bufs[4]) the length formula reads.
+        offs = (0xa37, 0xa38, 0xa39, 0xa3b, 0xa3c, 0xa3d, 0xa3f, 0xa40, 0xa41, 0xa42, 0xaf4)
+        for row in _W49_ENCODE_LEN[idx_c::12]:
+            yield raw_args, [(bufs[4] + off, bytes([val])) for off, val in zip(offs, row)]
+    elif name == "smartconfig_get_status":
+        sg = arena + w49.LAYOUT["SnifGlob"][1]
+        for kind, b17, b18, b25, t0, t1, g31, g32, d0, tr0 in _W49_SC_STATUS[idx_c::12]:
+            yield raw_args, [
+                (sg + 17, bytes([b17, b18])), (sg + 20, pack("<I", kind)), (sg + 25, bytes([b25])),
+                (arena + w49.LAYOUT["pTouchGlob"][1], pack("<I", bufs[0])), (bufs[0], pack("<II", t0, t1)),
+                (arena + w49.LAYOUT["pAKGuideGlob"][1], pack("<I", bufs[1])), (bufs[1] + 31, bytes([g31, g32])),
+                (arena + w49.LAYOUT["pAkDiret"][1], pack("<I", bufs[2])), (bufs[2], bytes([d0])),
+                (arena + w49.LAYOUT["pAkTrans"][1], pack("<I", bufs[3])), (bufs[3], pack("<I", tr0)),
+            ]
+    elif name == "sc_listen_next_channel":
+        # (next channel, 64-bit channel mask with a bit in 1..14,
+        # g_SC_Select, psni_info[0], g_channel_timer_init); the
+        # esp_wifi_set_channel stub returns ret_v.
+        nxt, mask, select, sni, timer = ((1, 1 << 1, 0, 0, 1), (14, 1 << 14, 3, 1, 1), (15, 1 << 3, 3, 0, 1),
+                                         (0, 1 << 5, 3, 0, 0), (7, (1 << 2) | (1 << 9), 1, 1, 1),
+                                         (200, 1 << 13, 3, 2, 0), (3, 0xffffffff00007ffe, 0, 0, 0),
+                                         (12, (1 << 1) | (1 << 40), 3, 1, 1), (2, 1 << 2, 2, 1, 1),
+                                         (9, 1 << 4, 3, 0, 2), (5, 1 << 6, 0, 0, 1), (14, 1 << 1, 3, 1, 0))[idx_c]
+        sg = arena + w49.LAYOUT["SnifGlob"][1]
+        yield raw_args, [
+            (sg, bytes([nxt])), (sg + 8, pack("<Q", mask)),
+            (arena + w49.LAYOUT["g_SC_Select"][1], pack("<I", select)),
+            (arena + w49.LAYOUT["psni_info"][1], pack("<I", bufs[0])), (bufs[0], bytes([sni])),
+            (arena + w49.LAYOUT["g_channel_timer_init"][1], bytes([timer])),
+        ]
+    elif name == "esp_smartconfig_get_rvd_data":
+        # (g_SC_Select, NULL buffer, requested length, stored length at
+        # g_config_data + 0xa41, OSI mode); the data is at + 0xaac.
+        select, null, length, stored, osi = ((3, 0, 10, 20, 0), (3, 0, 20, 10, 0), (3, 0, 10, 10, 0),
+                                             (3, 1, 10, 20, 0), (0, 0, 10, 20, 0), (1, 0, 10, 20, 1),
+                                             (2, 0, 10, 20, 2), (3, 0, 5, 30, 1), (3, 0, 5, 30, 2),
+                                             (3, 0, 0, 0, 0), (3, 0, 0xffffffff, 64, 0), (3, 0, 1, 0, 0))[idx_c]
+        writes = [(arena + w49.LAYOUT["g_SC_Select"][1], pack("<I", select)), (bufs[4] + 0xa41, bytes([stored])),
+                  (bufs[4] + 0xaac, bytes((0x30 + i) & 0xff for i in range(65)))]
+        if osi == 1:
+            writes.append((osi_ptr, pack("<I", 0)))
+        elif osi == 2:
+            writes.append((osi_tbl + 332, pack("<I", 0)))
+        yield (0 if null else bufs[0], length), writes
+    elif name == "sc_decode_data.part.0":
+        # (block, group, direct_last, position of a cleared valid flag or
+        # None); entries at g_config_data + 4 * (312 * block + index) + 40
+        # for index group * 8 - 7 .. group * 8.
+        block, group, direct, hole = ((0, 1, 0, None), (0, 1, 1, None), (1, 2, 0, None), (1, 2, 1, None),
+                                      (0, 3, 0, 20), (0, 3, 1, 17), (0, 0, 0, None), (1, 1, 1, 8),
+                                      (0, 2, 1, 9), (1, 3, 0, None), (0, 1, 0, 1), (1, 3, 1, None))[idx_c]
+        table = bytearray()
+        for index in range(32):
+            value = (index * 0x2d + idx_c * 0x13 + 0x15) & 0xffff
+            table += pack("<HBB", value, 0 if index == hole else 1 + (index & 3), 0x77)
+        yield (block, group, bufs[0], direct), [(bufs[4] + 1248 * block + 40, bytes(table)), (bufs[0], bytes(16))]
+    elif name == "sc_channel_timer_cb_local":
+        # (g_channel_timer_init, g_SC_Select, psni_info[0],
+        # sc_listen_next_channel() result, pETGuideGlob bytes 25 and 24,
+        # pAKGuideGlob bytes 28 and 26, SnifGlob[1] current channel).
+        sg = arena + w49.LAYOUT["SnifGlob"][1]
+        for timer, select, sni, lnc, et25, et24, ak28, ak26, cur in _W49_CHANNEL_CB[idx_c::12]:
+            yield raw_args, [
+                (arena + w49.LAYOUT["g_channel_timer_init"][1], bytes([timer])),
+                (arena + w49.LAYOUT["g_SC_Select"][1], pack("<I", select)),
+                (arena + w49.LAYOUT["psni_info"][1], pack("<I", bufs[0])), (bufs[0], bytes([sni])),
+                (w49.RET_MAP["sc_listen_next_channel"], pack("<I", lnc)),
+                (arena + w49.LAYOUT["pETGuideGlob"][1], pack("<I", bufs[1])), (bufs[1] + 24, bytes([et24, et25])),
+                (arena + w49.LAYOUT["pAKGuideGlob"][1], pack("<I", bufs[2])), (bufs[2] + 26, bytes([ak26, 0, ak28])),
+                (sg + 1, bytes([cur])),
+            ]
+    elif name == "sc_PackCallback":
+        # (SnifGlob[16] busy, g_SC_Select, SnifGlob[25] locked, SnifGlob word
+        # 20 locked type, frame type, protected bit in frame word 4).
+        sg = arena + w49.LAYOUT["SnifGlob"][1]
+        for busy, select, locked, ltype, kind, prot in _W49_PACK_CB[idx_c::12]:
+            frame = bufs[0]
+            yield (frame, kind), [
+                (sg + 16, bytes([busy])), (sg + 25, bytes([locked])), (sg + 20, pack("<I", ltype)),
+                (arena + w49.LAYOUT["g_SC_Select"][1], pack("<I", select)),
+                (frame + 4, pack("<I", (prot << 27) | 0x00110000)), (frame + 44, pack("<I", 0x5a5a5000 | (idx_c + 130))),
+            ]
+    else:
+        yield raw_args, []

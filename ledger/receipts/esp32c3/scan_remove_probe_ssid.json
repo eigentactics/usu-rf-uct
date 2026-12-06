@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_scan.o",
+  "offset": 0,
+  "section": ".text.scan_remove_probe_ssid"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "scan_remove_probe_ssid",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/scan_remove_probe_ssid.c",
+  "published_sha256": "6bcfae78e00976fad538249b05720663f4b53d68c35c0c471cbcd49f5827b997",
+  "sha256": "a5bcd041f71475b8dffd3b445f7f0665a9647911bf72191f3565d2fa7b861d2d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

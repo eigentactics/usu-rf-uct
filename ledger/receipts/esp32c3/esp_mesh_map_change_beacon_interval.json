@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_map_change_beacon_interval"
+ },
+ "branch_coverage": "5/6",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_map_change_beacon_interval",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_map_change_beacon_interval.c",
+  "published_sha256": "dedfe7c6741b7dc498e00464cf407e8a9b1748bdbd397340b9ff7f3668c09069",
+  "sha256": "95434442fd1cd93d0144dea1d52e990639364fc3347a6b6faa2c4add09cd2d5a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

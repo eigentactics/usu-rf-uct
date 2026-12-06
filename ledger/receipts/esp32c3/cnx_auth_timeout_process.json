@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "wl_cnx.o",
+  "offset": 0,
+  "section": ".text.cnx_auth_timeout_process"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "cnx_auth_timeout_process",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/cnx_auth_timeout_process.c",
+  "published_sha256": "f67044b23c07dcb5eee698913952247d225c91c59b1f6d40159f75a0e91e13af",
+  "sha256": "c4159e9971adf46a58996ba1894ef5947fb6ed5aa3bcb9f9b3de60f05702f885"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

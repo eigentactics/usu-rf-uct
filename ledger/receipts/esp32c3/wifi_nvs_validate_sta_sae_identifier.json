@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_nvs.o",
+  "offset": 0,
+  "section": ".text.wifi_nvs_validate_sta_sae_identifier"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_nvs_validate_sta_sae_identifier",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_nvs_validate_sta_sae_identifier.c",
+  "published_sha256": "59fa2017d507abc4e7c1bce9afa5a8111b70d61e0de881005dea4fa818a761c2",
+  "sha256": "058ec83dad8452bd85615878d067df981a46d219fd27237196e6f7ca173e560e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

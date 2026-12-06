@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "librftest.a",
+  "archive_sha256": "2502788b25b8e52d71fdb52ebad4f73ae91a2af949d7444d92010c07ca0dd6b0",
+  "member": "bb_common.o",
+  "offset": 0,
+  "section": ".text.do_rx_poll"
+ },
+ "branch_coverage": "49/50",
+ "coverage": "candidate",
+ "date": "2026-11-29",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 36,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "do_rx_poll",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "f94c73eba004b7715a688415043e3794743654b3ad8379a5a9a9d8658356d0e8",
+  "recorded_in_commit": "a1ae882d6f1bcd7fa289fb68e508bbe29bf06de8"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/do_rx_poll.c",
+  "published_sha256": "60cfeb32d10e6112ebe8d11166f5479e5f60193d0950e3a2df4734d4010e1da9",
+  "sha256": "8db6e235eedd435bbcd17d9d2ffa6490a8e1c3c6df696c168d0e5f15ffc31d81"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

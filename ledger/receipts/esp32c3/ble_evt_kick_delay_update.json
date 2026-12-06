@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "sch_prog.o",
+  "offset": 0,
+  "section": ".iram1.3"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_evt_kick_delay_update",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ble_evt_kick_delay_update.c",
+  "published_sha256": "e9f0898fc3b6ce63886b359fa33ec740350c74f5894662c441f32dc7710b305a",
+  "sha256": "7a2baf4fba558ce0ca7c8557f76ef8e1175fda30a3deb9a695c2ba2ad484cfb4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

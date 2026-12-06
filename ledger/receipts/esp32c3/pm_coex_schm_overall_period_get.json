@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm_coex.o",
+  "offset": 0,
+  "section": ".wifislprxiram.4"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_coex_schm_overall_period_get",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_coex_schm_overall_period_get.c",
+  "published_sha256": "887688c5c1ab1d55197a7932b78a40621d6bb79df1fa519b675023ceefc1e295",
+  "sha256": "f5424e34d2feb0a388191dc20d9a5432b235d4b2612435d01054b5bfd7ccc422"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

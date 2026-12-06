@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_rx_gain.o",
+  "offset": 56,
+  "section": ".text.set_rx_gain_param"
+ },
+ "branch_coverage": "8/8",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
+   "libunicorn.so.2": "8c7b2223f9fa243c",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "605bc6a3f893ea20dc5ca66aa3c2a1ce4fe9fa041308228b9a40b634eef5a0e1",
+  "cases": 148,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 13,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "set_rx_gain_param",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 133,
+    "survivors": 6,
+    "tried": 139
+   },
+   "instruction": {
+    "caught": 177,
+    "survivors": 7,
+    "tried": 184
+   },
+   "literal": {
+    "caught": 390,
+    "survivors": 0,
+    "tried": 390
+   }
+  },
+  "caught": 700,
+  "survivor_approval": "none",
+  "survivor_classes": {
+   "equivalent": 0,
+   "outside-domain": 0
+  },
+  "survivors": 13,
+  "tried": 713,
+  "unreviewed_survivors": 13
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "ff1025149c2feaee5128f7b7aafba5c1fa0019d786931ca412b903d90ad4b20c",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "367c841d97e841dedcc887a0d8bfba13a33d884ea59397fcae672248361e3034",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/set_rx_gain_param.c",
+  "sha256": "f816c2683793b1e00d6e475356194c8d52175c3e6da1b98064a12c33097dbbf1"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

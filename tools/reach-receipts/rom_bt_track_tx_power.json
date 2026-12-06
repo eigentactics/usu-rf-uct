@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "rom_bt_track_tx_power",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_track.o",
+  "section": ".text.rom_bt_track_tx_power",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe",
+   "caller": "phy_param_track_tot",
+   "site": null,
+   "workload": "romov-coex-02/coex-ctables-r1",
+   "result": "pass",
+   "date": "2026-12-01",
+   "evidence": "evidence/romov-coex-02/reached-p6-coex-c.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe",
+   "caller": "phy_param_track_tot",
+   "site": null,
+   "workload": "romov-coex-02/coex-ctables-r2",
+   "result": "pass",
+   "date": "2026-12-01",
+   "evidence": "evidence/romov-coex-02/reached-p6-coex-c.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "0ec934ca228bdd630dd9c719b949b5eaf6157eefeba005a382400f2034ad39cd",
+   "caller": "phy_param_track_tot",
+   "site": null,
+   "workload": "romov-coex-02/coex-romtables-r1",
+   "result": "pass",
+   "date": "2026-12-01",
+   "evidence": "evidence/romov-coex-02/reached-p6-coex-rom.json"
+  }
+ ],
+ "observations_total": 4
+}

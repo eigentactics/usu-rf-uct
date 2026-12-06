@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-C3 Mask ROM Architecture — Survey &amp; Call-Graph Explainer</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --good: #15803d;
+    --good-bg: #f0fdf4;
+    --good-border: #bbf7d0;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --bad-border: #fecaca;
+    --code-bg: #f1f5f9;
+    --pre-bg: #0f172a;
+    --pre-text: #e2e8f0;
+    --bar-bg: #e2e8f0;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b; --border: #273449;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-soft: #172554;
+      --good: #4ade80; --good-bg: #052e16; --good-border: #166534;
+      --warn: #fbbf24; --warn-bg: #2e1f05; --warn-border: #854d0e;
+      --bad: #f87171; --bad-bg: #2c0b0e; --bad-border: #7f1d1d;
+      --code-bg: #1e293b; --pre-bg: #020617; --pre-text: #e2e8f0; --bar-bg: #1e293b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b; --border: #273449;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-soft: #172554;
+    --good: #4ade80; --good-bg: #052e16; --good-border: #166534;
+    --warn: #fbbf24; --warn-bg: #2e1f05; --warn-border: #854d0e;
+    --bad: #f87171; --bad-bg: #2c0b0e; --bad-border: #7f1d1d;
+    --code-bg: #1e293b; --pre-bg: #020617; --pre-text: #e2e8f0; --bar-bg: #1e293b;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem;
+  }
+  h1 { margin: 0 0 0.35rem; font-size: 1.75rem; line-height: 1.2; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  button.theme-btn {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; font-size: 0.85rem;
+    box-shadow: var(--shadow); white-space: nowrap;
+  }
+  h2 { margin: 2.25rem 0 0.75rem; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  h3 { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.85rem; margin: 1rem 0 1.5rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.9rem 1rem; box-shadow: var(--shadow);
+  }
+  .card .k { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .card .v { font-size: 1.45rem; font-weight: 700; margin: 0.15rem 0; }
+  .card .s { font-size: 0.82rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--surface); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); font-size: 0.88rem; }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-alt); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  tr.tot td { font-weight: 700; background: var(--surface-alt); }
+  code { background: var(--code-bg); padding: 0.12rem 0.35rem; border-radius: 4px; font-size: 0.85em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: var(--pre-bg); color: var(--pre-text); padding: 1rem 1.15rem; border-radius: 10px; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; }
+  .pill { display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid transparent; }
+  .good { background: var(--good-bg); color: var(--good); border-color: var(--good-border); }
+  .warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .bad  { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+  .callout {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    padding: 0.85rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 0.93rem;
+  }
+  .callout.warnbox { background: var(--warn-bg); border-left-color: var(--warn); }
+  .bar-track { background: var(--bar-bg); border-radius: 999px; height: 8px; width: 100%; min-width: 72px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { background: var(--accent); height: 100%; border-radius: 999px; }
+  .bar-fill.radio { background: var(--good); }
+  .tbl-wrap { overflow-x: auto; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.3rem 0; }
+  .foot { color: var(--muted); font-size: 0.85rem; margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ESP32-C3 Mask ROM Architecture</h1>
+      <p class="subtitle">Primary-source analysis of <code>esp32c3_rev3_rom.elf</code> (<code>ESP-ROM:esp32c3-api1-20210207</code>, <code>_rom_eco_version=3</code>) vs <code>rev0</code> and <code>rev101</code> (ECO7), ESP-IDF v6.1.1 linker scripts, and linked Wi-Fi &amp; BLE firmware images. Generated by <code>tools/rom-survey/generate_rom_*.py</code>.</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">Toggle theme</button>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="k">Mask ROM (rev3)</div>
+      <div class="v">2,040 funcs</div>
+      <div class="s">357,504 B function <code>.text</code> (365,968 B w/ 1,803 trampolines) + 24,716 B <code>.rodata</code></div>
+    </div>
+    <div class="card">
+      <div class="k">Radio Share of ROM</div>
+      <div class="v">69.5%</div>
+      <div class="s">1,296 funcs (248,480 B): BLE 54.5%, Wi-Fi PP 8.2%, PHY 4.2%, net80211 2.4%, Coex 0.3%</div>
+    </div>
+    <div class="card">
+      <div class="k">Closed Subgraphs</div>
+      <div class="v">1,640 funcs</div>
+      <div class="s">80.4% of ROM (<strong>97.2% of radio ROM</strong>, 245 KB) has 0 ROM-internal direct callers</div>
+    </div>
+    <div class="card">
+      <div class="k">Permanent RAM Tax</div>
+      <div class="v">4,000 B</div>
+      <div class="s"><code>0x3fcdf060..0x3fce0000</code> (reducible to 2,312 B if BT ROM RAM is released)</div>
+    </div>
+  </div>
+
+  <div class="callout warnbox">
+    <strong>Key project takeaway:</strong> Even though ESP32-C3 Prime links <strong>0 retail blob code bytes</strong>, <code>esp32c3.rom.ld</code> hard-binds (<code>=</code>, not <code>PROVIDE</code>) ~100 Wi-Fi <code>pp</code>/<code>lmac</code>/<code>net80211</code>/<code>coex</code> functions into ROM (<code>ppTask</code>, <code>lmacRxDone</code>, <code>ieee80211_crypto_encap</code>, <code>coex_core_request</code>, …). Both retail and reconstructed Wi-Fi builds execute <strong>235–238 ROM functions directly</strong> plus <strong>274 more via live RAM tables</strong>. Replacing all non-BLE radio ROM would cost only <strong>~51.5 KiB</strong> of flash/IRAM.
+  </div>
+
+  <h2>1. ROM / RAM / Flash Call Architecture</h2>
+  <p>The ESP32-C3 mask ROM is designed as a <strong>table-dispatched microkernel</strong> for its radio stacks. Rather than calling sibling functions directly, ROM BLE, Wi-Fi, PHY, and Coexistence functions make <strong>3,988 resolved indirect calls</strong> through RAM-resident function-pointer tables (vs only <strong>1,162 direct ROM-internal edges</strong>). All public ROM entry points pass through 1,803 4-byte <code>j</code> trampolines in <code>.fixed.text</code> (<code>0x40000018..0x40001cff</code>) so addresses survive ECO respins.</p>
+
+<pre>
++----------------------------------------------------------------------------------+
+|  FLASH (0x42000000) &amp; IRAM (0x40380000) — ESP-IDF v6.1.1 + Reconstructed C       |
+|   • Wi-Fi: wdev_funcs_init(), net80211_funcs_init(), coex_rom_osi_funcs_init()   |
+|   • PHY:   phy_get_romfunc_addr() patches 28/174 slots of g_phyFuns_instance     |
+|   • BLE:   btdm_controller_init() copies r_{ip,modules,plf}_funcs_ro to heap     |
+|   • Sys:   esp_libc_init() -&gt; syscall_table_ptr; esp_flash_init_os_functions()   |
++---------------------+-----------------------------------+------------------------+
+                      | Direct calls via .ld              ^ Indirect calls out of
+                      | (235-238 Wi-Fi, 149-153 BLE IRAM, | ROM through RAM tables
+                      |  94 BLE Flash-only)               | (3,988 table-slot sites)
+                      v                                   |
++---------------------------------------------------------+------------------------+
+|  RAM RESERVED BY ROM (0x3FCDF060 .. 0x3FCE0000, 4,000 B permanent)               |
+|   • 0x3fcdf300  g_phyFuns_instance (696 B, 174 slots: 146 ROM / 28 patched)      |
+|   • 0x3fcdf83c  coexist_funcs*     (12 slots: 10 ROM / 2 IRAM+Flash)             |
+|   • 0x3fcdf86c  net80211_funcs*    (47 slots: 25 ROM / 20 IRAM+Flash)            |
+|   • 0x3fcdf958  pp_wdev_funcs*     (196 slots: 93 ROM / 100 IRAM+Flash)          |
+|   • 0x3fcdff80  r_plf/mod/ip_funcs_p (947 slots: 753 ROM / 119 IRAM+Flash)       |
+|   • 0x3fcdff84  r_osi_funcs_p*, g_osi_funcs_p*, g_coa_funcs_p*, syscall_table*   |
+|   • 0x3fcdffd4  rom_cache_internal_table_ptr, esp_flash_api_funcs, ets_ops_table |
++---------------------+-----------------------------------+------------------------+
+                      | Unpacked at reset by _init()      ^
+                      | (unpackloop 0x40059200 / clear)   | Table-slot dispatch
+                      v                                   |
++---------------------------------------------------------+------------------------+
+|  MASK ROM (0x40000000 .. 0x40059590, 365,968 B exec + 24,716 B .rodata)          |
+|   • .fixed.text  0x40000000  7,552 B  _start, _rom_eco_version, 1,803 __call_*   |
+|   • .init.text   0x40001d80    460 B  _interrupt_handler, _init (unpack/clear)   |
+|   • .bt_text     0x40001f4c 224,928 B BLE controller (195 KB), newlib, miniz, gcc|
+|   • .text        0x40038dec 133,028 B PHY, Wi-Fi PP/net80211, Coex, ETS, Flash,  |
+|                                       Crypto, eFuse, UART, Cache, GPIO, libgcc   |
++----------------------------------------------------------------------------------+
+</pre>
+
+  <h2>2. Subsystem Inventory (<code>rev3</code>)</h2>
+  <p>Because the ROM ELF ships with zero <code>FILE</code> symbols, functions are assigned deterministically by ELF section, contiguous link-order address band, and symbol prefix in <code>generate_rom_functions.py</code>. Green bars mark the five radio subsystems (69.5% of `.text`).</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Subsystem</th>
+          <th class="num">Funcs</th>
+          <th class="num">.text (B)</th>
+          <th>Share</th>
+          <th class="num">Closed</th>
+          <th class="num">ROM-Only</th>
+          <th class="num">Wi-Fi</th>
+          <th class="num">BLE</th>
+          <th class="num">BLE-Flash</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ble_controller</code></td><td class="num">870</td><td class="num">194,798</td><td>54.5%<div class="bar-track"><div class="bar-fill radio" style="width:100%"></div></div></td><td class="num">846</td><td class="num">17</td><td class="num">0</td><td class="num">60</td><td class="num">0</td></tr>
+        <tr><td><code>libgcc</code></td><td class="num">90</td><td class="num">32,422</td><td>9.1%<div class="bar-track"><div class="bar-fill" style="width:17%"></div></div></td><td class="num">64</td><td class="num">11</td><td class="num">27</td><td class="num">18</td><td class="num">18</td></tr>
+        <tr><td><code>wifi_pp_lmac</code></td><td class="num">187</td><td class="num">29,202</td><td>8.2%<div class="bar-track"><div class="bar-fill radio" style="width:15%"></div></div></td><td class="num">178</td><td class="num">5</td><td class="num">100</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td><code>spi_flash</code></td><td class="num">167</td><td class="num">17,598</td><td>4.9%<div class="bar-track"><div class="bar-fill" style="width:9%"></div></div></td><td class="num">94</td><td class="num">73</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>phy_rf</code></td><td class="num">176</td><td class="num">14,900</td><td>4.2%<div class="bar-track"><div class="bar-fill radio" style="width:8%"></div></div></td><td class="num">175</td><td class="num">0</td><td class="num">30</td><td class="num">29</td><td class="num">29</td></tr>
+        <tr><td><code>miniz</code></td><td class="num">20</td><td class="num">12,042</td><td>3.4%<div class="bar-track"><div class="bar-fill" style="width:6%"></div></div></td><td class="num">12</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td><code>newlib_stdio_stdlib</code></td><td class="num">52</td><td class="num">8,852</td><td>2.5%<div class="bar-track"><div class="bar-fill" style="width:5%"></div></div></td><td class="num">30</td><td class="num">22</td><td class="num">3</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr><td><code>wifi_net80211</code></td><td class="num">39</td><td class="num">8,622</td><td>2.4%<div class="bar-track"><div class="bar-fill radio" style="width:5%"></div></div></td><td class="num">39</td><td class="num">0</td><td class="num">27</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>ets_sys_and_boot</code></td><td class="num">60</td><td class="num">5,682</td><td>1.6%<div class="bar-track"><div class="bar-fill" style="width:3%"></div></div></td><td class="num">14</td><td class="num">41</td><td class="num">7</td><td class="num">6</td><td class="num">6</td></tr>
+        <tr><td><code>crypto_and_secboot</code></td><td class="num">39</td><td class="num">5,018</td><td>1.4%<div class="bar-track"><div class="bar-fill" style="width:3%"></div></div></td><td class="num">14</td><td class="num">25</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>efuse</code></td><td class="num">37</td><td class="num">4,222</td><td>1.2%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">13</td><td class="num">22</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+        <tr><td><code>uart_usb_serial_loader</code></td><td class="num">39</td><td class="num">4,196</td><td>1.2%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">6</td><td class="num">31</td><td class="num">2</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td><code>boot_and_vectors</code></td><td class="num">26</td><td class="num">4,028</td><td>1.1%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">2</td><td class="num">24</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>tjpgd</code></td><td class="num">4</td><td class="num">3,548</td><td>1.0%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>libc_string_ctype</code></td><td class="num">58</td><td class="num">3,190</td><td>0.9%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">44</td><td class="num">12</td><td class="num">6</td><td class="num">4</td><td class="num">4</td></tr>
+        <tr><td><code>cache_mmu</code></td><td class="num">56</td><td class="num">3,122</td><td>0.9%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">39</td><td class="num">10</td><td class="num">9</td><td class="num">9</td><td class="num">9</td></tr>
+        <tr><td><code>gpio</code></td><td class="num">23</td><td class="num">2,960</td><td>0.8%<div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></td><td class="num">4</td><td class="num">17</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>coexist</code></td><td class="num">24</td><td class="num">958</td><td>0.3%<div class="bar-track"><div class="bar-fill radio" style="width:1%"></div></div></td><td class="num">22</td><td class="num">2</td><td class="num">15</td><td class="num">11</td><td class="num">11</td></tr>
+        <tr><td><code>newlib_stubs_and_heap</code></td><td class="num">46</td><td class="num">804</td><td>0.2%<div class="bar-track"><div class="bar-fill" style="width:1%"></div></div></td><td class="num">30</td><td class="num">16</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td><code>riscv_intc</code> / <code>rtc</code> / <code>crc_md5</code></td><td class="num">27</td><td class="num">1,340</td><td>0.4%<div class="bar-track"><div class="bar-fill" style="width:1%"></div></div></td><td class="num">12</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td></tr>
+        <tr class="tot"><td>TOTAL</td><td class="num">2,040</td><td class="num">357,504</td><td>100%</td><td class="num">1,640</td><td class="num">347</td><td class="num">239</td><td class="num">153</td><td class="num">94</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Patch &amp; Function Tables (18 Tables)</h2>
+  <p>Full slot-by-slot records live in <code>rom_tables.json</code>. Below are the major RAM-resident tables that ROM code calls through:</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Table / Pointer</th>
+          <th>RAM Address</th>
+          <th class="num">Slots</th>
+          <th>Filled / Patched By</th>
+          <th>Retail Split (ROM / Patched / Null)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>g_phyFuns_instance</code> (<code>rom_phyFuns</code>)</td><td><code>0x3fcdf300</code></td><td class="num">174</td><td>ROM <code>_init</code> → <code>phy_get_romfunc_addr()</code></td><td><strong>146 ROM</strong> / <span class="pill warn">28 patched (rev3)</span></td></tr>
+        <tr><td><code>r_ip_funcs_p</code></td><td><code>0x3fcdff8c</code></td><td class="num">633</td><td><code>btdm_controller_init()</code> ← <code>r_ip_funcs_ro</code></td><td><strong>496 ROM</strong> / 20 IRAM / 46 Flash / 71 null</td></tr>
+        <tr><td><code>r_modules_funcs_p</code></td><td><code>0x3fcdff88</code></td><td class="num">244</td><td><code>btdm_controller_init()</code> ← <code>r_modules_funcs_ro</code></td><td><strong>215 ROM</strong> / 3 IRAM / 22 Flash / 4 null</td></tr>
+        <tr><td><code>r_plf_funcs_p</code></td><td><code>0x3fcdff80</code></td><td class="num">70</td><td><code>btdm_controller_init()</code> ← <code>r_plf_funcs_ro</code></td><td><strong>42 ROM</strong> / 9 IRAM / 19 Flash</td></tr>
+        <tr><td><code>pp_wdev_funcs</code></td><td><code>0x3fcdf958</code></td><td class="num">196</td><td><code>wdev_funcs_init()</code> (live in Wi-Fi!)</td><td><strong>93 ROM</strong> / 44 IRAM / 56 Flash / 3 null</td></tr>
+        <tr><td><code>net80211_funcs</code></td><td><code>0x3fcdf86c</code></td><td class="num">47</td><td><code>net80211_funcs_init()</code> (live in Wi-Fi!)</td><td><strong>25 ROM</strong> / 6 IRAM / 14 Flash / 2 other</td></tr>
+        <tr><td><code>coexist_funcs</code></td><td><code>0x3fcdf83c</code></td><td class="num">12</td><td><code>coex_rom_osi_funcs_init()</code> (live!)</td><td><strong>10 ROM</strong> / 1 IRAM / 1 Flash</td></tr>
+        <tr><td><code>r_osi_funcs_p</code>, <code>g_osi_funcs_p</code>, <code>g_coa_funcs_p</code></td><td><code>0x3fcdff84</code> / <code>f954</code> / <code>f838</code></td><td class="num">ext</td><td>IDF OS-adapter registration at init</td><td>All IDF / FreeRTOS wrappers</td></tr>
+        <tr><td><code>r_hli_funcs_p</code>, <code>r_h4tl_eif_p</code>, <code>bt_rf_coex_hooks_p</code></td><td><code>0x3fcdff90</code> / <code>ff94</code> / <code>ffc8</code></td><td class="num">ext</td><td><code>libbtdm_app.a</code> init hooks</td><td>All IRAM / Flash callbacks</td></tr>
+        <tr><td><code>rom_cache_internal_table_ptr</code></td><td><code>0x3fcdffd4</code></td><td class="num">15</td><td>ROM <code>_init</code> (unpatched on C3)</td><td><strong>15 ROM</strong> / 0 patched</td></tr>
+        <tr><td><code>esp_flash_api_funcs</code></td><td><code>0x3fcdffe4</code></td><td class="num">3</td><td>ROM <code>_init</code> → <code>esp_flash_init_os_functions()</code></td><td><strong>1 ROM</strong> / 2 patched</td></tr>
+        <tr><td><code>syscall_table_ptr</code></td><td><code>0x3fcdffe0</code></td><td class="num">42</td><td><code>esp_libc_init()</code> (<code>newlib_init.c:137</code>)</td><td>All IDF newlib/lock syscalls</td></tr>
+        <tr><td><code>ets_ops_table_ptr</code> &amp; <code>g_flash_guard_ops</code></td><td><code>0x3fcdfffc</code> / <code>fff8</code></td><td class="num">1 / 11</td><td>ROM <code>_init</code> + <code>spi_flash_guard_set()</code></td><td><code>ets_delay_us</code> unpatched on C3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Closed Subgraphs &amp; Replacement Cost</h2>
+  <p>A ROM function with <strong>0 ROM-internal direct callers</strong> is completely replaceable without touching ROM text (redirect its linker symbol and/or RAM table slot). Only <strong>347 functions (52,078 B)</strong> are ROM-internal-only (mostly boot, SPI flash, eFuse, and serial loader).</p>
+  <div class="grid">
+    <div class="card">
+      <div class="k">BLE Controller</div>
+      <div class="v">193.5 KiB</div>
+      <div class="s">846/870 closed (97.2%) — already proven by <code>libbtdm_app_flash.a</code> (0 BLE ROM calls)</div>
+    </div>
+    <div class="card">
+      <div class="k">Wi-Fi PP / LMAC</div>
+      <div class="v">27.1 KiB</div>
+      <div class="s">178/187 closed (95.2%) — 100 called directly today via <code>esp32c3.rom.ld</code></div>
+    </div>
+    <div class="card">
+      <div class="k">PHY / RF</div>
+      <div class="v">14.9 KiB</div>
+      <div class="s">175/176 closed (99.4%) — 0 ROM-internal-only; 146 live in <code>g_phyFuns_instance</code></div>
+    </div>
+    <div class="card">
+      <div class="k">net80211 + Coexist</div>
+      <div class="v">9.5 KiB</div>
+      <div class="s">39/39 net80211 (100%) + 22/24 coexist (91.7%) closed</div>
+    </div>
+  </div>
+
+  <h2>5. Silicon Revisions &amp; SRAM Footprint</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>ROM ELF</th><th><code>_rom_eco_version</code></th><th>Banner String</th><th>Compiler</th><th class="num">Funcs</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>esp32c3_rev0_rom.elf</code></td><td><code>0</code></td><td><code>esp32c3-20200918</code></td><td>GCC 8.2.0</td><td class="num">1,968</td><td>Original tapeout (ECO0–ECO2)</td></tr>
+        <tr><td><code>esp32c3_rev3_rom.elf</code></td><td><code>3</code></td><td><code>esp32c3-api1-20210207</code></td><td>GCC 8.2.0</td><td class="num">2,040</td><td><strong>Rig boards (silicon v0.4 / ECO4)</strong> — direct boot + BLE refactor + ECO3 scripts</td></tr>
+        <tr><td><code>esp32c3_rev101_rom.elf</code></td><td><code>7</code></td><td><code>esp32c3-eco7-20230720</code></td><td>GCC 8.2.0 + 8.4.0</td><td class="num">2,100</td><td>Rev v1.1 — deletes 21 overridden PHY ROM funcs to add 109 BLE ECO7 hooks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<pre>
+400 KiB Internal SRAM (DRAM 0x3FC7C000 .. 0x3FCE0000; IRAM +0x00700000)
++-----------------------------------------------------------------------------+
+| 0x3FC7C000..0x3FC80000 |  16,384 B | Fixed L1 ICache (hardware)             |
+| 0x3FC80000..0x3FCCE710 | 321,296 B | App static IRAM + DRAM + heap          |
+| 0x3FCCE710..0x3FCDF060 |  67,920 B | Bootloader / ROM stack / .bss_ets      |
+|                        |           |   -&gt; RECLAIMED into heap at RTOS boot  |
+| 0x3FCDF060..0x3FCE0000 |   4,000 B | PERMANENT ROM RESERVED AREA            |
+|                        |           |   (1,688 B BTDM reclaimable if no BT)  |
++-----------------------------------------------------------------------------+
+</pre>
+
+  <h2>6. Evidence Confidence Ratings</h2>
+  <ul>
+    <li><span class="pill good">High</span> <strong>Rig ROM identity (<code>rev3</code>), ELF inventory, revision diffs, RAM layout, direct call graph:</strong> verified directly from <code>readelf</code>/<code>objdump</code> on all three ROM ELFs, IDF linker scripts, and rig serial logs (<code>ESP-ROM:esp32c3-api1-20210207</code>).</li>
+    <li><span class="pill good">High</span> <strong>Patch table layouts &amp; live Wi-Fi/BLE ROM reachability:</strong> verified directly from <code>libbtdm_app.a</code> relocations, <code>esp32c3_rev3_rom.elf</code> <code>.data_phyrom</code>, reconstructed table initializers, and disassembly of linked Wi-Fi &amp; BLE ELFs.</li>
+    <li><span class="pill warn">Medium</span> <strong>Indirect call-site attribution (3,988 table-slot vs 1,032 dynamic):</strong> the linear register tracker preserves callee-saved <code>s0..s11</code> across calls and filters <code>.rodata</code> switch tables, but does not perform full inter-procedural dataflow on struct-member callbacks (e.g. <code>rwip_rf</code> / <code>ke_task</code> handlers), which appear in the 1,032 dynamic count.</li>
+  </ul>
+
+  <div class="foot">
+    ESP32-C3 Prime ROM Survey · Branch <code>rom-survey</code> · See <code>docs/rom-survey.md</code>, <code>rom_functions.json</code>, and <code>rom_tables.json</code>.
+  </div>
+</div>
+<script>
+  (function () {
+    const btn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    btn.addEventListener('click', function () {
+      const dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+  })();
+</script>
+</body>
+</html>

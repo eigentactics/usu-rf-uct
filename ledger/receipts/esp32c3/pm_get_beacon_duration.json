@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_get_beacon_duration"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_get_beacon_duration",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_get_beacon_duration.c",
+  "published_sha256": "9d0c8e1bc2118fb4dae4c2d3fbe9416f4dfe3e448beb2bae1dfeb28b49a82925",
+  "sha256": "e8830acf091c2c151c3cfcc68410a1121070b31b6cfa5d0cf1b144377cbba1c1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

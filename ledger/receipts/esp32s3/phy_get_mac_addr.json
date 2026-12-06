@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_init.o",
+  "offset": 4,
+  "section": ".text.phy_get_mac_addr"
+ },
+ "branch_coverage": "0/0",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "survivors-pending",
+ "fixture": {
+  "case_set_sha256": "98bfa409d06fd1a9fff18cb7738eb9fc0303451759c5f9e316dae13c01e8b7a1",
+  "cases": 50,
+  "digest": null,
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "phy_get_mac_addr",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 27,
+    "survivors": 0,
+    "tried": 27
+   },
+   "instruction": {
+    "caught": 31,
+    "survivors": 1,
+    "tried": 32
+   },
+   "literal": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   }
+  },
+  "caught": 58,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 1,
+   "outside-domain": 0
+  },
+  "survivors": 1,
+  "tried": 59,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "3629360360999decb005ddd55219faa91e99fdce388e0e7829dab05a4a4ca37e",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "6bf0bd68a961d6899cba4f3cddf1f68175a6886bab63f74dbf01e906cc6852fd",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/phy_get_mac_addr.c",
+  "sha256": "b062b968c038b98e95b4a6845353729f42b8ba04d92fbf9d4c438eaa0178a9d0"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

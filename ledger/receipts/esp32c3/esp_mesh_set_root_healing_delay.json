@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_set_root_healing_delay"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_set_root_healing_delay",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_root_healing_delay.c",
+  "published_sha256": "2d90b859bca443fc508700ee8a7e048019a5b0eceab73ec5d08b8b855672ec65",
+  "sha256": "a1697e795071a166d8e0f7f9812906a8fc7e8370b470a43b91a3ae03f18f972c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

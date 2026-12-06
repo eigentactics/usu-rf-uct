@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_internal_crypto_funcs_md5_check"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_internal_crypto_funcs_md5_check",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_crypto_funcs_md5_check.c",
+  "published_sha256": "a98b1ee97d481f895093b986a8087bdee30cdc4bde09aef3906abf5364dbe5bc",
+  "sha256": "dcb75f8721fe636e2184b87c497e0615b475c3b86e6dc2bbcc8576886599a891"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

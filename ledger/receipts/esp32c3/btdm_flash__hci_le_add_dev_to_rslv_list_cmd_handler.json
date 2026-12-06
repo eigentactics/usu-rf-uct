@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "llm_hci.o",
+  "offset": 0,
+  "section": ".text.hci_le_add_dev_to_rslv_list_cmd_handler"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_flash::hci_le_add_dev_to_rslv_list_cmd_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/hci_le_add_dev_to_rslv_list_cmd_handler.c",
+  "published_sha256": "2365d4ddba080084830e6d50802a2375d8a7b98e9bb64b043f85e75db22057fd",
+  "sha256": "72c1cd0f1d9750abde25ac72aa4d6ee9f13351f94c0e3be21e0fb8ed1a68c47e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

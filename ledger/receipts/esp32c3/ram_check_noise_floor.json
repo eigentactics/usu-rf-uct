@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_reg.o",
+  "offset": 0,
+  "section": ".text.ram_check_noise_floor"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ram_check_noise_floor",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ram_check_noise_floor.c",
+  "published_sha256": "4e494e0be2328c3af61de67cb70d70956b36fab36446d25cfe6c2235be6c0a55",
+  "sha256": "f559e633a5a4faebf613e5a4a012a49e7be11c97b8aa21c71cec60384328ba65"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

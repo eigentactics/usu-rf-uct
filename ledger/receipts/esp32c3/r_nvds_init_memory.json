@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "nvds.o",
+  "offset": 0,
+  "section": ".text.r_nvds_init_memory"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "r_nvds_init_memory",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_nvds_init_memory.c",
+  "published_sha256": "361dbdc4c17a70f7a0fc20fe2106c1114f5c960177d8d71a08c7d158f3ff1ea8",
+  "sha256": "eae29b1c382e7829d51bbdd7d3edc90cfeebf2dfb73a53739648de7734faf6e8"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

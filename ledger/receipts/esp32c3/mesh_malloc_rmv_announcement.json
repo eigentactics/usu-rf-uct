@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_route.o",
+  "offset": 0,
+  "section": ".text.mesh_malloc_rmv_announcement"
+ },
+ "branch_coverage": "4/6",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_malloc_rmv_announcement",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_malloc_rmv_announcement.c",
+  "published_sha256": "536774bcebbd7eb99b1c8467c6b929990dff8fdbfc0ffb3d0388f3c72b223e90",
+  "sha256": "292cebf84e241bb1499bbe9c94a3a2bad68b6ab000ba61d2ca8a9f4d8720fad9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

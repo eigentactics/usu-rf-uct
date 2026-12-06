@@ -1,0 +1,19 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#include <stdint.h>
+
+extern void *bt_rf_coex_cfg_p;
+
+typedef uint32_t coex_word_t __attribute__((__may_alias__));
+
+uint32_t r_bt_rf_coex_sync_scan_dynamic_pti_en_get(void)
+{
+    const unsigned char *cfg = bt_rf_coex_cfg_p;
+
+    if (!cfg)
+        return 0;
+
+    return *(const coex_word_t *)(cfg + 64) != 0;
+}

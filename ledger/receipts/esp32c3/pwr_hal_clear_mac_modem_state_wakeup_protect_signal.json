@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_clear_mac_modem_state_wakeup_protect_signal"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_clear_mac_modem_state_wakeup_protect_signal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_clear_mac_modem_state_wakeup_protect_signal.c",
+  "published_sha256": "eda51d7e0532bbaccbfbbb3d3cdb33aca1c265b8f46f888824dfa8a8c3c9eb1e",
+  "sha256": "ad567c3387a426ba820bca5bd1a2acc1ab52a698ca732dc2753baab7d1ef306c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

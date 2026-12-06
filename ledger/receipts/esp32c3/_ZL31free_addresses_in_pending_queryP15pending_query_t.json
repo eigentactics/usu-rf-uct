@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_discovery.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZL31free_addresses_in_pending_queryP15pending_query_t"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZL31free_addresses_in_pending_queryP15pending_query_t",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZL31free_addresses_in_pending_queryP15pending_query_t.c",
+  "published_sha256": "70efa218283527ee20d47fcf7f33f05cc4026499c73d5c86969d29cb63691c0d",
+  "sha256": "26b1f02d0d1296a73f48cfc885994927c446a1517fb2575f25801c97e9d21bb7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

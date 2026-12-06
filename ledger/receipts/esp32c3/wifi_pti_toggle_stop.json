@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbttestmode.a",
+  "archive_sha256": "3a5e0bdac0b8951497472ab0de1e49c382e40a3088f8445934cd2b3cda19f7b7",
+  "member": "bt_rw_le_testmode_v9.o",
+  "offset": 0,
+  "section": ".text.wifi_pti_toggle_stop"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_pti_toggle_stop",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_pti_toggle_stop.c",
+  "published_sha256": "8895cc85fb335955639533ee71105f0985b0315b2fc03085fbd69a10cb8c7685",
+  "sha256": "aa446ae37d4df4fe5b72523eaa8c5a41b0402fd1fc8989f4b9d8bc0d71117e14"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

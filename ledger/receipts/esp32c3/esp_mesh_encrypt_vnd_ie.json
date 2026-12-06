@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_encrypt_vnd_ie"
+ },
+ "branch_coverage": "4/5",
+ "coverage": "candidate",
+ "date": "2026-12-01",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 17,
+  "digest": "547740b3c80a61c7bfd9fb8c086cff88b81a66f49914cb2bd186cdc3a73b7853"
+ },
+ "historical": false,
+ "ledger_key": "esp_mesh_encrypt_vnd_ie",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "cddb4688aca89ad319dba82dc189f91fe40a979ba3d3ee0e9a2c71aa0b5ec125",
+  "recorded_in_commit": "9062c9e3ecb8886a2e7e68115ab156bc8dacffbd"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_encrypt_vnd_ie.c",
+  "published_sha256": "e6f31611533a00cb885990eda3fedee7fb630f5c3c18bcdfe7645cfe8e43a7bb",
+  "sha256": "ab69c8ebe31ab19730ef7934cde003101cc6871ee8dc50cec76f4ff964cbe0fa"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

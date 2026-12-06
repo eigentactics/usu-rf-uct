@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".text.btdm_disable_adv_delay"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_disable_adv_delay",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_disable_adv_delay.c",
+  "published_sha256": "a0697f5160d3d8ee4b856607cd9ce47413dc3b0df9f32dd266ad9ee48a0f0fe6",
+  "sha256": "7d2fe51b7c9aec0bada89c0ea0781e6c16d7d1081f3f12a1d510f7d108f8c327"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

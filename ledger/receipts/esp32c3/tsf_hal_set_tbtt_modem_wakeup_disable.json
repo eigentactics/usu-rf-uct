@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".wifislpiram.25"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "tsf_hal_set_tbtt_modem_wakeup_disable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_tbtt_modem_wakeup_disable.c",
+  "published_sha256": "01768725f81a8a6b1d8945d4323d1bb0ffbc3662b5bdf66afaddec27070f5533",
+  "sha256": "2092a2a23f459c1738473db94cfe2a194905eccb5221d1cfcd069d234efc8bf7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

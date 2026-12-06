@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_tx_gain.o",
+  "offset": 64,
+  "section": ".text.ram_wifi_set_tx_gain"
+ },
+ "branch_coverage": "4/4",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
+   "libunicorn.so.2": "8c7b2223f9fa243c",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "4d2f3fac512df9ae3e0d313b23913eb91cdee7b107ee142c8ee8d57ed0362f6e",
+  "cases": 64,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 6,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "ram_wifi_set_tx_gain",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 81,
+    "survivors": 7,
+    "tried": 88
+   },
+   "instruction": {
+    "caught": 120,
+    "survivors": 0,
+    "tried": 120
+   },
+   "literal": {
+    "caught": 480,
+    "survivors": 0,
+    "tried": 480
+   }
+  },
+  "caught": 681,
+  "survivor_approval": "approved",
+  "survivor_classes": {
+   "equivalent": 1,
+   "outside-domain": 0
+  },
+  "survivors": 7,
+  "tried": 688,
+  "unreviewed_survivors": 6
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "1140a25b39be839783cce3ea6880db57f5d5260a0ef2c0df3aa177101df930fc",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "3e1c8d4d2c2f7f97bb2b46d366e12805683ef8ece836fed44c3533504d83d77d",
+  "kind": "coordinator-smoke",
+  "path": "oracle/xtensa/oracle/candidates/phy/ram_wifi_set_tx_gain.c",
+  "sha256": "4a7af0902dd4a6ba647834fc490a07d980f1b0cf71cb6eb0c07f0b49f0718615"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

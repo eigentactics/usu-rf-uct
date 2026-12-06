@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "espnow-pair"
+config APP_ESPNOW_CHANNEL
+    int "ESP-NOW channel"
+    range 1 13
+    default 6
+endmenu

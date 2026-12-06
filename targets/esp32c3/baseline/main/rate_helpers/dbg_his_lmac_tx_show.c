@@ -1,0 +1,7 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+void dbg_his_lmac_tx_show(void)
+{
+}

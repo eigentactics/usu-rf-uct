@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Tier 1: the C3 coverage table in README.md is a recount of ledger/esp32c3.json."""
+import collections
+import json
+import re
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def recount():
+    rows = collections.defaultdict(collections.Counter)
+    for entry in json.loads((REPO / "ledger/esp32c3.json").read_text())["entries"].values():
+        r = rows[Path(entry.get("archive", "libnet80211.a")).name[:-2]]
+        r["bodies"] += 1
+        r[entry["coverage"]] += 1
+        r[str(entry.get("evidence_strength"))] += 1
+        if "/" in str(entry.get("branch_coverage", "")):
+            both, total = map(int, entry["branch_coverage"].split("/"))
+            r["both"] += both
+            r["sites"] += total
+    return rows
+
+
+def num(text):
+    return int(text.strip("* ").replace(",", ""))
+
+
+class ReadmeFigures(unittest.TestCase):
+    def test_coverage_table_matches_the_ledger(self):
+        rows = recount()
+        text = (REPO / "README.md").read_text()
+        table = re.findall(r"(?m)^\| (lib\w+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) / ([\d,]+) \|$", text)
+        self.assertEqual({t[0] for t in table}, set(rows))
+        for name, *cells in table:
+            r = rows[name]
+            self.assertEqual([num(c) for c in cells],
+                             [r["bodies"], r["whole"], r["candidate"], r["strong"], r["partial"], r["none"], r["both"], r["sites"]], name)
+        total = re.search(r"(?m)^\| \*\*Total\*\* \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", text)
+        self.assertEqual([num(c) for c in total.groups()],
+                         [sum(r["bodies"] for r in rows.values()), sum(r["whole"] for r in rows.values()),
+                          sum(r["candidate"] for r in rows.values())])
+
+    def test_status_row_states_the_ledger_counts(self):
+        rows = recount()
+        whole = sum(r["whole"] for r in rows.values())
+        candidate = sum(r["candidate"] for r in rows.values())
+        status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-C3 |"))
+        self.assertIn(f"{whole:,} are `whole`", status)
+        self.assertIn(f"{candidate:,} are `candidate`", status)
+
+    def test_status_row_states_the_receipt_counts(self):
+        receipts = [json.loads(p.read_text()) for p in (REPO / "ledger/receipts/esp32c3").glob("*.json")]
+        historical = sum(bool(r.get("historical")) for r in receipts)
+        status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-C3 |"))
+        self.assertIn(f"{len(receipts) - historical:,} have committed raw per-body grading receipts", status)
+        self.assertIn(f"{historical:,} are explicitly marked historical", status)
+
+
+class S3Figures(unittest.TestCase):
+    STRENGTHS = ("strong", "survivors-pending", "provisional", "fixture-held")
+
+    def recount(self):
+        rows = collections.defaultdict(collections.Counter)
+        for entry in json.loads((REPO / "ledger/esp32s3.json").read_text())["entries"].values():
+            if "revoked" in entry:
+                continue
+            r = rows[Path(entry["archive"]).name[:-2]]
+            r["entries"] += 1
+            r[entry["evidence_strength"]] += 1
+            r["whole"] += entry["coverage"] == "whole"
+        return rows
+
+    def test_s3_table_matches_the_ledger(self):
+        rows = self.recount()
+        text = (REPO / "README.md").read_text()
+        section = text[text.index("### Evidence (ESP32-S3"):]
+        table = re.findall(r"(?m)^\| (lib\w+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", section)
+        self.assertEqual({t[0] for t in table}, set(rows))
+        for name, *cells in table:
+            r = rows[name]
+            self.assertEqual([int(c) for c in cells], [r["entries"], *(r[s] for s in self.STRENGTHS), r["whole"]], name)
+        self.assertEqual(sum(sum(r[s] for s in self.STRENGTHS) for r in rows.values()),
+                         sum(r["entries"] for r in rows.values()), "a strength the table does not show")
+        total = re.search(r"(?m)^\| \*\*Total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|", section)
+        self.assertEqual([int(x) for x in total.groups()], [sum(r["entries"] for r in rows.values()),
+                                                            sum(r["strong"] for r in rows.values())])
+
+    def test_s3_status_row(self):
+        rows = self.recount()
+        status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-S3 |"))
+        n = sum(r["entries"] for r in rows.values())
+        self.assertIn(f"all {n} S3 ledger entries are `candidate`", status)
+        self.assertIn(f"{sum(r['strong'] for r in rows.values())} `strong`", status)
+        self.assertIn(f"{sum(r['fixture-held'] for r in rows.values())} `fixture-held`", status)
+
+
+if __name__ == "__main__":
+    unittest.main()

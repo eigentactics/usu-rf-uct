@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "HTTPS client"
+    config APP_TLS_PORT
+        int "HTTPS port of tls_server.py on the rig host"
+        default 8443
+    config APP_TLS_SMALL
+        int "GET /blob?kb=1 requests, each on a new TLS connection"
+        default 20
+    config APP_TLS_BIG
+        int "GET /blob?kb=256 requests, each on a new TLS connection"
+        default 5
+    config APP_TLS_UPLOAD
+        int "POST /upload?kb=64 requests, each on a new TLS connection"
+        default 5
+    config APP_TLS_KEEPALIVE
+        int "GET /blob?kb=16 requests on one kept-alive TLS connection"
+        default 20
+endmenu

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_coex.o",
+  "offset": 0,
+  "section": ".wifirxiram.2"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_clear_rx_beacon_pti",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_clear_rx_beacon_pti.c",
+  "published_sha256": "8ccfad337c493043a6464e69c5a0115a1945faa24dec5a64578dfb1655166ff6",
+  "sha256": "a5295db378777a34a2d7a2b4915ed87befacda777e27ea4fceb84ea3a45685e1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

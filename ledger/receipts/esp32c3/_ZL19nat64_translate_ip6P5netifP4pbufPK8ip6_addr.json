@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "nat64_netif.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZL19nat64_translate_ip6P5netifP4pbufPK8ip6_addr"
+ },
+ "branch_coverage": "16/16",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZL19nat64_translate_ip6P5netifP4pbufPK8ip6_addr",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZL19nat64_translate_ip6P5netifP4pbufPK8ip6_addr.c",
+  "published_sha256": "06819ae5e4ab3717ced4f1040cca5369a6b6aec120e9881cce0188f352e8e91b",
+  "sha256": "931e65d6daf139579b6f5c07548de58d6ec9861ae6f22ec9e2f4fa11931ebf5d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

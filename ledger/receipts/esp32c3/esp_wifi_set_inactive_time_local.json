@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_set_inactive_time_local"
+ },
+ "branch_coverage": "8/8",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_set_inactive_time_local",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_set_inactive_time_local.c",
+  "published_sha256": "c6d723b1e5e20ba2ab92cb3331c541028d5238ba3eb4460f8fdf8889184572ef",
+  "sha256": "dd7c2ca4711e382bb87ebf289deb6a4da1d0ef0c4e8566e2d05b40d2f1372d2d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

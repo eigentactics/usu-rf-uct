@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Metadata for the Python tooling. This repository is not an installable package; the pins are
+# the same as requirements.txt / requirements-optional.txt (tools/test_dependency_pins.py checks
+# that they agree), so either `pip install -r requirements.txt` or `uv pip install -r pyproject.toml`
+# gives the tested set.
+[project]
+name = "usu-rf-uct-tools"
+version = "0.0.0"
+description = "Oracles, build and audit tooling for the usu-rf-uct radio-stack reimplementations"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "pyelftools==0.33",
+    "pyserial==3.5",
+    "unicorn==2.1.4",
+]
+
+[project.optional-dependencies]
+bench = [
+    "bleak==3.1.0",
+    "paho-mqtt==2.2.0",
+    'numpy==2.2.6 ; python_version < "3.11"',
+    'numpy==2.3.5 ; python_version >= "3.11"',
+]

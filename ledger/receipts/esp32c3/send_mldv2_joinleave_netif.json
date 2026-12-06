@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_multicast_router.c.obj",
+  "offset": 0,
+  "section": ".text.send_mldv2_joinleave_netif"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "send_mldv2_joinleave_netif",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/send_mldv2_joinleave_netif.c",
+  "published_sha256": "bc0fb891a973acdfc2e53c5a0c974964c2b180d57704c2b3807faf17358dde7b",
+  "sha256": "67abfdbc78f33300e4b7ee73d6a1db0cd682a3e1b5d7cb487cf1a4a1768e208a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

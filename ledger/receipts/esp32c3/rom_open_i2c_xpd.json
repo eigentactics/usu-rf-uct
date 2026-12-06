@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_reg.o",
+  "offset": 892,
+  "section": ".iram1"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rom_open_i2c_xpd",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rom_open_i2c_xpd.c",
+  "published_sha256": "8a2d2fdaf91bf07a663ab56316900ebb1245a11789ad195567a0c2e81e8badb1",
+  "sha256": "0da64d7279965ff001c9b9c681689b4dc9211bd5eec267a61e7b89166553acd4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "wl_offchan.o",
+  "offset": 0,
+  "section": ".text.offchan_recv_action"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "offchan_recv_action",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/offchan_recv_action.c",
+  "published_sha256": "e1cf1685a0dfc3154497a49341b4a6992e70558b5cdfab0dbc6482bd13bbb1e3",
+  "sha256": "c91d10e8486c1f857b18d1289f100181a25411cb552f058ce7ea95a00621219d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

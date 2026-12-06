@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "coexist_api.o",
+  "offset": 0,
+  "section": ".text.esp_coex_status_bit_set"
+ },
+ "branch_coverage": "8/8",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_coex_status_bit_set",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_status_bit_set.c",
+  "published_sha256": "3983f89e7b55252a752ae1157b7812ce294701f764c1876cb11e6b09969bb877",
+  "sha256": "78e642086bfc43a73117216c6a53857b21f220cae1aa27172ae3a99baac89269"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

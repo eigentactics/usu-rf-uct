@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_ht40.o",
+  "offset": 0,
+  "section": ".text.sc_ht40_get_qos_auth_group_info"
+ },
+ "branch_coverage": "14/18",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "sc_ht40_get_qos_auth_group_info",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/sc_ht40_get_qos_auth_group_info.c",
+  "published_sha256": "1720821c2fcb72f8a15b207219ce46d5ca1dfb9f102303e721a3cc32cca6f459",
+  "sha256": "6869bd76891b6fa670bff61c526052f52ab7045e405539fe411ebca2bf6a66af"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

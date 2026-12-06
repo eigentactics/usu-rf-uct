@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "df_proxy.c.o",
+  "offset": 0,
+  "section": ".text.bt_mesh_directed_proxy_server_connected"
+ },
+ "branch_coverage": "6/6",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "bt_mesh_directed_proxy_server_connected",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_directed_proxy_server_connected.c",
+  "published_sha256": "d13cf66e4a9311749566a6d12c851cad1b7c9b9c510e6f71fa901bf1a918470b",
+  "sha256": "57d6b58eeb804b127042ab06a03201baf7e0e9aad96ca1188aaee81b3e17aa6d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

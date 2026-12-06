@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.ieee80211_register_wapi_cb"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ieee80211_register_wapi_cb",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_register_wapi_cb.c",
+  "published_sha256": "b58425fdc2ca4913ad273e2953caf98bc126b2f55fda7006c2f6d0a47d203b58",
+  "sha256": "57e43d8d759fc94393352cda945c146d1b583c9ed88050b370e40fb3cd234886"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

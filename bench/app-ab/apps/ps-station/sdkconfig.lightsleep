@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Light-sleep variant, for an externally powered board with NO USB data connection (the power
+# referee's rig). Apply with C3_APP_SDKCONFIG (concatenate with the rig file). Automatic light
+# sleep powers down the USB-Serial-JTAG peripheral: on a USB-attached rig the board drops off the
+# bus (2026-12-03, k1a: "can't set config #1, error -71"; recovered by re-authorizing the USB
+# device and reflashing). The console moves to UART0 (GPIO21 TX / GPIO20 RX on the C3).
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=n
+# Power referee: a continuous event stream for bench/power-trace/calibrate.py, on a fast
+# console (the UART adapter must do 921600; referee_capture.py --baud 921600).
+CONFIG_APP_PWREV_DUMP_MS=500
+CONFIG_APP_PWR_TX_EVENTS=1
+CONFIG_ESP_CONSOLE_UART_CUSTOM=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600

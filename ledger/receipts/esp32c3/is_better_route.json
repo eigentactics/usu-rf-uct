@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_route_table.c.obj",
+  "offset": 0,
+  "section": ".text.is_better_route"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "is_better_route",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/is_better_route.c",
+  "published_sha256": "b4d00666fac41ee60d0557d142ceb4da6f51d5041c080d9739ed4d957f79a355",
+  "sha256": "6b8f6c23f78c44f51994f65c8d91134bc0209bcda08a0f9233a1fe2f7cf2ea7c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

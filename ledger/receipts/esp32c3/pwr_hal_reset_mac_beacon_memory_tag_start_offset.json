@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_reset_mac_beacon_memory_tag_start_offset"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_reset_mac_beacon_memory_tag_start_offset",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_reset_mac_beacon_memory_tag_start_offset.c",
+  "published_sha256": "5a8d83caaa0a7a25af30b85fe2ee6522417fe0d708b3641f08b124e4e17a4517",
+  "sha256": "3e6a1f3b12a0751ebda0884e0ebb6a730e7c3fde45e930980c0b0b8b5dec098e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

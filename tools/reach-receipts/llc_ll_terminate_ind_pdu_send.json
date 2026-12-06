@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "llc_ll_terminate_ind_pdu_send",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_disconnect.o",
+  "section": ".text.llc_ll_terminate_ind_pdu_send",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "76870303351fc206ab995505fbafe792ef65c9f8b773a5e3ad87ffd8001e1b21",
+   "caller": "r_llc_disconnect_proc_continue",
+   "site": null,
+   "workload": "romov-cov-04/shard-8of16",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 1
+}

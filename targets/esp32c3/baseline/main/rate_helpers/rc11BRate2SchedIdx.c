@@ -1,0 +1,19 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#include <stdint.h>
+
+uint8_t rc11BRate2SchedIdx(uint8_t rate)
+{
+    static const uint8_t sched_idx[43] = {
+        /*  0–7  */ 3, 2, 1, 0, 0xff, 2, 1, 0,
+        /*  8–15 */ 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        /* 16–23 */ 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        /* 24–31 */ 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        /* 32–39 */ 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+        /* 40–42 */ 0xff, 5, 4
+    };
+
+    return rate < sizeof sched_idx ? sched_idx[rate] : UINT8_MAX;
+}

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Layered after sdkconfig.ble-mesh for the mesh-prov variants: ESP-IDF v6.1.1
+# examples/bluetooth/esp_ble_mesh/provisioner (its sdkconfig.defaults and .esp32c3) on the same
+# NimBLE host, built from tools/ble-mesh-prov/cycles.patch (C3_BLE_MESH_MAIN). The stock
+# example leaves BLE_MESH_NODE and the Generic Server off.
+# CONFIG_BLE_MESH_NODE is not set
+CONFIG_BLE_MESH_PROVISIONER=y
+CONFIG_BLE_MESH_CFG_CLI=y
+CONFIG_BLE_MESH_GENERIC_ONOFF_CLI=y
+# CONFIG_BLE_MESH_GENERIC_SERVER is not set

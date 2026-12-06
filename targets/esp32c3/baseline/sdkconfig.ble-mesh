@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Layered after sdkconfig.defaults for the BLE mesh workload (C3_BLE_WORKLOAD=ON, C3_BLE_MESH=ON):
+# ESP-IDF v6.1.1 examples/bluetooth/esp_ble_mesh/onoff_models/onoff_server, its sdkconfig.defaults
+# and sdkconfig.defaults.esp32c3, on the NimBLE host (its sdkconfig.ci.nimble host choice, without
+# that file's low-power and settings options). The project's partition table replaces the example's
+# single-app-large one. Wi-Fi is linked but never started.
+# CONFIG_BT_CONTROLLER_ONLY is not set
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_BLE_50_FEATURES_SUPPORTED=n
+CONFIG_BT_BLE_42_FEATURES_SUPPORTED=y
+CONFIG_BT_CTRL_SCAN_DUPL_TYPE_DATA_DEVICE=y
+CONFIG_BT_CTRL_BLE_MESH_SCAN_DUPL_EN=y
+CONFIG_BLE_MESH=y
+CONFIG_BLE_MESH_NODE=y
+CONFIG_BLE_MESH_PB_GATT=y
+CONFIG_BLE_MESH_TX_SEG_MSG_COUNT=10
+CONFIG_BLE_MESH_RX_SEG_MSG_COUNT=10
+CONFIG_BLE_MESH_GENERIC_SERVER=y

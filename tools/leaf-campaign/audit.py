@@ -1,0 +1,240 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Verify the combined diagnostic's C ownership and original callers for rate helpers."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import subprocess
+
+from integration_targets import MEMBERS
+from packet import sdk_archive, tool
+
+getter = runpy.run_path(str(Path(__file__).resolve().parents[1] / "audit-getter-link.py"))
+linked_owner = getter["linked_owner"]
+object_sections = getter["object_sections"]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def audit(build, names, log=None, extra_source_callers=(), helpers=None):
+    """helpers maps a traced C helper (no registry member of its own) to the retail local
+    symbol it replaces, e.g. scan_add_ssid -> scan_add_ssid.isra.0."""
+    helpers = dict(helpers or {})
+    elf = build / "c3_diagnostic.elf"
+    source_map = (build / "c3_diagnostic.map").read_text().split(
+        "Linker script and memory map\n", 1)[1].split("Cross Reference Table\n", 1)[0]
+    loaded = set(re.findall(r"^LOAD (.*[/\\]libnet80211\.a)$", source_map, re.M))
+    stock = sdk_archive()
+    if loaded:
+        selected, = loaded
+        selected = (build / selected).resolve()
+        if selected == stock or digest(selected) == digest(stock):
+            raise ValueError("the final link still selects the unmodified retail archive")
+    else:
+        # Archive-out (tools/archive-out/archive_out.cmake): libnet80211.a is not on the link
+        # line, so no retail body can be linked from it (blob_bytes.py --require-out proves the map).
+        selected = None
+    defined = re.findall(r"^([0-9a-f]+)\s+[TtWw]\s+(\S+)$",
+                         subprocess.check_output([tool("nm"), "--defined-only", elf], text=True), re.M)
+    addresses = {name: int(addr, 16) for addr, name in defined}
+    definitions = {}
+    for _, name in defined:
+        definitions[name] = definitions.get(name, 0) + 1
+    sections = {member: (object_sections(stock, member),
+                         object_sections(selected, member, allow_missing=True) if selected else {})
+                for member in {MEMBERS[name] for name in names}}
+    source_symbols = set(names) | set(helpers) | set(extra_source_callers)
+    traced = list(names) + [name for name in helpers if name not in names]
+    callers = {name: {} for name in traced}
+    dump = subprocess.check_output([tool("objdump"), "-d", elf], text=True)
+    caller = None
+    return_sites = {}
+    indirect_return_sites = {}
+    # Traced functions whose start address the code takes (e.g. libmesh's function table that
+    # hostap_recv_mgmt.c's recv_assoc calls is_esp_mesh_assoc through).
+    address_taken = set()
+    for line in dump.splitlines():
+        if match := re.fullmatch(r"[0-9a-f]+ <(.+)>:", line):
+            caller = match[1]
+        # A direct call beyond jal's +-1 MiB stays auipc+jalr after relaxation; objdump
+        # annotates the jalr with its target. Treat that like jal (large coverage images
+        # push retail callers out of jal range).
+        long_call = re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jalr)\s+-?\d+\(ra\)\s+# ([0-9a-f]+) <([^+>]+)>$", line)
+        if (taken := re.search(r"\s(?:addi|lui|auipc|li|mv)\s.*# ([0-9a-f]+) <([^+>]+)>$", line)) and \
+                taken[2] in callers and int(taken[1], 16) == addresses.get(taken[2]):
+            address_taken.add(taken[2])
+        if not long_call and (match := re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+jalr\b", line)):
+            pc = int(match[1], 16)
+            indirect_return_sites[pc + len(match[2]) // 2] = (caller, pc)
+        if match := long_call or re.match(r"^\s*([0-9a-f]+):\s+([0-9a-f]+)\s+(jal|j)\s+([0-9a-f]+) <([^+>]+)>$", line):
+            callee = match[5]
+            pc = int(match[1], 16)
+            if match[3] in ("jal", "jalr"):
+                return_sites[pc + len(match[2]) // 2] = (caller, callee, pc)
+            if callee in callers and int(match[4], 16) == addresses[callee]:
+                owner = linked_owner(source_map, ".text." + caller, addresses[caller])
+                retail = owner.endswith((".o)", ".obj)")) and any(lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(", "libesp_wifi.a("))
+                replacement = (
+                    owner.endswith("/libmain.a(" + caller + ".c.obj)")
+                    or (caller in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)"))
+                )
+                if retail or replacement:
+                    callers[callee][pc] = (caller, pc + len(match[2]) // 2 if match[3] in ("jal", "jalr") else None)
+    application_sha256 = digest(build / "c3_diagnostic.bin")
+    observed = {}
+    observed_all = {}
+    if log:
+        run = json.loads((log.parent / "run.json").read_text())
+        if run["images"]["source"] != application_sha256:
+            raise ValueError("board capture used a different source image")
+        serial = log.read_text(errors="replace").splitlines()
+        for expected in ("RATE controlled association passed", "RATE beacon workload passed",
+                         "=== diagnostic finished without test errors ==="):
+            if expected not in serial:
+                raise ValueError(f"missing completion marker {expected!r}")
+        for line in serial:
+            if match := re.fullmatch(r"RATE caller (\w+) return=0x([0-9a-f]+)", line):
+                if match[1] in observed:
+                    raise ValueError(f"duplicate observation for {match[1]}")
+                observed[match[1]] = int(match[2], 16)
+            if match := re.fullmatch(r"RATE callers (\w+) returns=((?:0x[0-9a-f]+,?)*) more=(\d+)", line):
+                if match[1] in observed_all:
+                    raise ValueError(f"duplicate caller list for {match[1]}")
+                observed_all[match[1]] = ([int(r, 16) for r in match[2].split(",") if r], int(match[3]))
+        if set(observed) != set(traced):
+            raise ValueError("serial trace symbol set differs from the requested functions")
+    def attribute(name, ret):
+        """Attribute one on-board return address to a linked call of name in this ELF."""
+        parent, direct_callee, call_pc = return_sites.get(ret, (None, None, None))
+        if direct_callee == name and call_pc in callers[name]:
+            return dict(observed_caller=parent, call_address=hex(call_pc))
+        # A tail transfer preserves the caller's caller return address.
+        # The directly called function must own a linked tail to this body.
+        tails = [pc for pc, (origin, nxt) in callers[name].items()
+                 if origin == direct_callee and nxt is None]
+        if len(tails) == 1:
+            return dict(observed_caller=direct_callee, call_address=hex(tails[0]),
+                        observed_upstream_caller=parent, upstream_call_address=hex(call_pc))
+        if direct_callee is None and ret in indirect_return_sites and any(
+                nxt is None for _, nxt in callers[name].values()):
+            up_parent, up_pc = indirect_return_sites[ret]
+            return dict(observed_caller=up_parent, observed_upstream_caller=up_parent,
+                        upstream_call_address=hex(up_pc))
+        # An indirect call (jalr through a function table) from a retail function or a trusted
+        # C caller, to a body whose address the image takes.
+        if direct_callee is None and ret in indirect_return_sites and name in address_taken:
+            up_parent, up_pc = indirect_return_sites[ret]
+            owner = linked_owner(source_map, ".text." + up_parent, addresses[up_parent]) \
+                if up_parent in addresses else ""
+            retail = owner.endswith((".o)", ".obj)")) and any(
+                lib in owner for lib in ("libnet80211.a(", "libwpa_supplicant.a(", "libpp.a(", "libcore.a(",
+                                         "libesp_wifi.a(", "libmesh.a("))
+            replacement = up_parent in extra_source_callers and "/libmain.a(" in owner and owner.endswith(".c.obj)")
+            if retail or replacement:
+                return dict(observed_caller=up_parent, call_address=hex(up_pc), indirect=True)
+        raise ValueError(f"{name}: cannot attribute observed return address {ret:#x}")
+
+    results = {}
+    for name in traced:
+        section = ".text." + name
+        if name in helpers:
+            # No member edit of its own: the retail clone must simply be gone from the link.
+            member = None
+            retail_symbol = helpers[name] or name
+            if definitions.get(retail_symbol, 0) != (retail_symbol == name):
+                raise ValueError(f"retail {retail_symbol} is still linked beside C {name}")
+        else:
+            member = MEMBERS[name]
+            original, replaced = sections[member]
+            if not original.get(section) or section in replaced:
+                raise ValueError(f"{member} did not lose {section}")
+        address = addresses[name]
+        owner = linked_owner(source_map, section, address)
+        if not owner.endswith("/libmain.a(" + name + ".c.obj)") or name + "_retail" in addresses:
+            raise ValueError(f"unexpected final owner or surviving retail alias for {name}")
+        origins = {origin for origin, _ in callers[name].values()}
+        # The composed setup_rates replaces the only immediate retail caller
+        # of is_support_rate. Verify there is still a path from retail into it.
+        ancestors = set(origins)
+        pending = list(origins.intersection(traced))
+        while pending:
+            parent = pending.pop()
+            upstream = {origin for origin, _ in callers[parent].values()} - ancestors
+            pending.extend(upstream.intersection(traced))
+            ancestors.update(upstream)
+        if not ancestors.difference(source_symbols) and not ancestors.intersection(extra_source_callers):
+            raise ValueError(f"no linked path from retail to {name}")
+        record = dict(member=member or f"(helper replacing retail {helpers[name] or name})", source_object=owner, source_address=hex(address),
+                      retail_callers=sorted(origins.difference(source_symbols)))
+        if origins.intersection(source_symbols):
+            record["source_callers"] = sorted(origins.intersection(source_symbols))
+        if log and observed[name]:
+            record.update(attribute(name, observed[name]))
+            record["observed_return_address"] = hex(observed[name])
+        elif log:
+            record["observed_caller"] = None
+        if log and name in observed_all:
+            returns, more = observed_all[name]
+            if observed[name] and observed[name] not in returns and not more:
+                raise ValueError(f"{name}: last caller {observed[name]:#x} missing from its caller list")
+            record["observed_callers"] = [dict(attribute(name, ret), observed_return_address=hex(ret))
+                                          for ret in returns]
+            record["unrecorded_distinct_callers"] = more
+        results[name] = record
+    return dict(elf_sha256=digest(elf), application_sha256=application_sha256,
+                retail_archive_sha256=digest(stock), linked_archive_sha256=digest(selected) if selected else None, functions=results)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("build", type=Path)
+    parser.add_argument("symbols", nargs="+", choices=MEMBERS)
+    parser.add_argument("--serial", type=Path, help="also check on-board return addresses against final call sites")
+    parser.add_argument("--retain-observations", type=Path, help="require bodies reached in a previous caller audit")
+    parser.add_argument("--not-reached", action="append", default=[],
+                        help="a retained body this workload provably skips (exempt from --retain-observations)")
+    parser.add_argument("--source-caller", action="append", default=[],
+                        help="source caller covered by a separate link audit")
+    parser.add_argument("--helper", action="append", default=[], metavar="NAME[=RETAIL_SYMBOL]",
+                        help="traced C helper with no registry member, and the retail local symbol it replaces "
+                             "(default: the same name, which must then be defined exactly once)")
+    parser.add_argument("--require-reached", action="append", default=[], metavar="NAME[=CALLER,...]",
+                        help="fail unless the board observed NAME, from at least one of the listed linked callers")
+    args = parser.parse_args()
+    helpers = {name: retail or None for name, _, retail in (item.partition("=") for item in args.helper)}
+    if args.require_reached and not args.serial:
+        parser.error("--require-reached requires --serial")
+    if args.retain_observations and not args.serial:
+        parser.error("--retain-observations requires --serial")
+    result = audit(args.build, args.symbols, args.serial, args.source_caller, helpers)
+    for requirement in args.require_reached:
+        name, _, wanted = requirement.partition("=")
+        row = result["functions"].get(name)
+        if row is None:
+            parser.error(f"--require-reached {name}: not a traced body")
+        seen = {entry["observed_caller"] for entry in row.get("observed_callers", [])} | {row["observed_caller"]}
+        seen.discard(None)
+        if not seen:
+            parser.error(f"required body {name} was not reached on the board")
+        if wanted and not seen & set(wanted.split(",")):
+            parser.error(f"required body {name} reached only from {sorted(seen)}, not {wanted}")
+    if args.retain_observations:
+        prior = json.loads(args.retain_observations.read_bytes())
+        if prior["retail_archive_sha256"] != result["retail_archive_sha256"]:
+            parser.error("reference audit belongs to a different retail archive")
+        required = {name for name, row in prior["functions"].items() if row["observed_caller"]}
+        required -= set(args.not_reached)
+        reached = {name for name, row in result["functions"].items() if row["observed_caller"]}
+        if required - reached:
+            parser.error("lost caller observations: " + ", ".join(sorted(required - reached)))
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

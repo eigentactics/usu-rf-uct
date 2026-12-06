@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text.mesh_get_vnd_roots_len"
+ },
+ "branch_coverage": "3/4",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_get_vnd_roots_len",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_get_vnd_roots_len.c",
+  "published_sha256": "74fbd7b91be70bf78fc0b95152685bef746dd5c35f63aecb40b68330dda989b6",
+  "sha256": "b85e6130c8d3de101a44b623ad581746cd1f7f52c32c9c9348b1c358637fa6d5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

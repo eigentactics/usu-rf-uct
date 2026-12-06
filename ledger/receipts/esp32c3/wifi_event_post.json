@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.wifi_event_post"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_event_post",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_event_post.c",
+  "published_sha256": "42651925feaecea20d862f6de851bb7b17571462d53de80cf0fe86a19fe29656",
+  "sha256": "0b791c22833ce80c0e9a8587c119547a32a3cd352708d62954bff0619606f1a0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

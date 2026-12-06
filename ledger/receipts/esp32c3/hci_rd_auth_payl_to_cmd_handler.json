@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_le_ping.o",
+  "offset": 0,
+  "section": ".text.hci_rd_auth_payl_to_cmd_handler"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hci_rd_auth_payl_to_cmd_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hci_rd_auth_payl_to_cmd_handler.c",
+  "published_sha256": "712837e258eedefec2573c3ff20d8eb04c909fa4b21c892a16a5cf20f40874a6",
+  "sha256": "6123647ebd620d0d607205eae7c3771e3b23cb12818e1cabd999da7a849868db"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

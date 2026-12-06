@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Beyond-domain case labels and their branch accounting, shared by verify.py and verify_ble_mesh.py.
+
+A fixture case may lie outside a body's real input domain (for example a NULL OS adapter,
+which esp_wifi_init always installs) and still be worth running: it shows that the C's own
+guards match retail. Such a case carries a label, `beyond_domain`, whose value is the
+reason. One rule applies in every verifier:
+
+- a labelled case runs and is compared exactly like any other case; a mismatch fails;
+- its branch outcomes never count toward branch coverage, and it is never the negative
+  control;
+- the receipt lists the labelled cases and the branch sites whose missing outcome only
+  labelled cases reached, with the reason. Those sites stay one-way; no exemption is
+  needed or added for them.
+
+How a case carries the label:
+- generated cases: `label(memory, reason)` returns the case memory with the label set
+  (memory stays the same bytes, so case streams and retail observations do not change);
+- stored cases (JSON): the entry key "beyond_domain": "<reason>".
+"""
+
+KEY = "beyond_domain"
+
+
+class LabelledMemory(bytes):
+    """Case arena bytes that carry a beyond-domain label (and no other case extras)."""
+    overlay = ()
+    ret_by_cb = None
+    fill_by_cb = None
+
+
+def label(memory, reason):
+    """The same case memory, labelled beyond-domain for `reason`."""
+    if not reason:
+        raise ValueError("a beyond-domain label needs a reason")
+    cls = LabelledMemory if type(memory) in (bytes, bytearray) else type(memory)
+    out = cls(memory)
+    out.__dict__.update(getattr(memory, "__dict__", {}))
+    setattr(out, KEY, reason)
+    return out
+
+
+def reason_of(case):
+    """The label's reason for a case's memory object or stored JSON entry, else None."""
+    if isinstance(case, dict):
+        return case.get(KEY) or None
+    return getattr(case, KEY, None) or None
+
+
+class Accounting:
+    """Keeps labelled cases' branch outcomes out of a Machine's `edges` (pc -> set of
+    successors). Call `before(edges)` ahead of a labelled run and `after(index, reason,
+    edges)` once it has been compared: it returns the edges to keep (the snapshot) and
+    remembers the outcomes the labelled case added."""
+
+    def __init__(self):
+        self.cases = []        # [(case index, reason)]
+        self.extra = {}        # pc -> {successor: reason} reached only by labelled cases
+
+    @staticmethod
+    def before(edges):
+        return {pc: set(t) for pc, t in edges.items()}
+
+    def after(self, index, reason, edges, snapshot):
+        self.cases.append((index, reason))
+        for pc, targets in edges.items():
+            for t in targets - snapshot.get(pc, set()):
+                self.extra.setdefault(pc, {}).setdefault(t, reason)
+        return snapshot
+
+    def completes(self, pc, edges):
+        """True when the in-domain outcomes at pc plus the labelled ones are both outcomes."""
+        return len(edges.get(pc, set()) | set(self.extra.get(pc, {}))) == 2
+
+    def receipt(self, entry, edges):
+        """Receipt fields: the labelled cases, and every site left one-way in-domain whose
+        other outcome only labelled cases reached (with their reasons)."""
+        sites = {}
+        for pc, targets in sorted(self.extra.items()):
+            missing = {t: r for t, r in targets.items() if t not in edges.get(pc, set())}
+            if missing and len(edges.get(pc, set())) != 2:
+                sites[hex(pc - entry)] = {
+                    "outcomes": sorted(hex(t - entry) for t in missing),
+                    "reasons": sorted(set(missing.values())),
+                }
+        return {
+            "beyond_domain_cases": [{"case": i, "reason": r} for i, r in self.cases],
+            "beyond_domain_sites": sites,
+        }

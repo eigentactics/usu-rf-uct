@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pp.o",
+  "offset": 0,
+  "section": ".text.pp_register_michael_mic_failure_cb"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pp_register_michael_mic_failure_cb",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pp_register_michael_mic_failure_cb.c",
+  "published_sha256": "5067157133664ee3eeeb4d90398d5b112ce4fc7cc18fdfedcc384567b0d31397",
+  "sha256": "cc22c360bcccf50ae9db477bd809d0f505cc70be4164cb35c3df02554d28a5f1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

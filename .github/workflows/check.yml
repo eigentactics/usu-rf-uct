@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Tiers 1 and 2 of tools/check.sh (docs/RELEASE.md). Tiers 3 and 4 need generated oracle data,
+# boards and unpublished evidence and are not run here.
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tier1:
+    name: tier 1 (hermetic, Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pinned Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: tools/check.sh 1
+        env:
+          PYTHON: python
+        run: tools/check.sh 1
+
+  tier2:
+    name: tier 2 (ESP-IDF v6.1.1 builds and audits)
+    runs-on: ubuntu-24.04
+    needs: tier1
+    env:
+      IDF_DIR: ${{ github.workspace }}/../esp-idf
+      IDF_TOOLS_PATH: ${{ github.workspace }}/../.espressif
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.2"
+      - name: Cache ESP-IDF and its tools (keyed on sdk/esp-idf.lock)
+        id: idf-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.IDF_DIR }}
+            ${{ env.IDF_TOOLS_PATH }}
+          key: esp-idf-${{ runner.os }}-${{ hashFiles('sdk/esp-idf.lock') }}-esp32c3-esp32s3
+      - name: Fetch ESP-IDF at the pinned commits and verify every radio archive
+        run: sdk/fetch-and-verify.sh --fetch "$IDF_DIR"
+      - name: Install the ESP-IDF toolchains
+        if: steps.idf-cache.outputs.cache-hit != 'true'
+        run: '"$IDF_DIR/install.sh" esp32c3,esp32s3'
+      - name: tools/check.sh 2
+        run: |
+          . "$IDF_DIR/export.sh"
+          tools/check.sh 2

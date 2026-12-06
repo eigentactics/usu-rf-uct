@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "trc.o",
+  "offset": 0,
+  "section": ".text.rcClearCurSched"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "date": "2026-11-29",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 4,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "rcClearCurSched",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "c5fde063ae52b66ee7d9c5bede16fa6418d661efb156cd10d5c1171f9f1721a9",
+  "recorded_in_commit": "d6493ed850e1a680350a61267e749a7be0368f74"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rcClearCurSched.c",
+  "published_sha256": "49779981ffcf855368ef1f83ae09509afd4285d05079b8c265a9c7bd448e8af5",
+  "sha256": "cee92aa50ef4543aa59cb74a53e748d25709438373fc8d3e816c788a6795ef71"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

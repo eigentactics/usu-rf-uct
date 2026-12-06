@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "llc_chmap_upd.o",
+  "offset": 0,
+  "section": ".text.ll_channel_map_ind_handler_hack"
+ },
+ "branch_coverage": "6/7",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "btdm_flash::ll_channel_map_ind_handler_hack",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/ll_channel_map_ind_handler_hack.c",
+  "published_sha256": "807c04461df4e6a3b571de94cec130acff3b15507188d0ead6b47bed3057f2b2",
+  "sha256": "ca9a5964b48237674c3c5f6aa6cdf8c384d9fd04df9bb4c19a6e291b231c9825"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

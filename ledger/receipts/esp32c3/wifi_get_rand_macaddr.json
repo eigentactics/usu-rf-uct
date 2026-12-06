@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.wifi_get_rand_macaddr"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_get_rand_macaddr",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_get_rand_macaddr.c",
+  "published_sha256": "b87c9ead3df20651c1434ee1862506eef667f037927c29c9a17708492c348f1a",
+  "sha256": "89e70a4511218bc2c5f7a39c3fa366ab9f2f66bb940e18a5b5e7fa2c621b2743"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_vshci_init",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "vshci.o",
+  "section": ".text.r_vshci_init",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "bee7edf949b8bfefc80c5d741fef38850530a359b0eca2b8b7915267d3d11255",
+   "caller": "r_rwip_init",
+   "site": null,
+   "workload": "romov-cov-04/fixed-half-1of2",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 1
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.wifi_hw_stop"
+ },
+ "branch_coverage": "6/8",
+ "coverage": "whole",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "wifi_hw_stop",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_hw_stop.c",
+  "published_sha256": "2d9f1573c8a4a1949b3c2fdc1f38e0cc825cd0763e2b3ca54f58145de402d9db",
+  "sha256": "2901d98aa6d1109cb6d9910d7142b987058cf2cb94408102c7660f414f5f9b6d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

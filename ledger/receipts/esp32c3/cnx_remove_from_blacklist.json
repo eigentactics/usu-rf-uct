@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "wl_cnx.o",
+  "offset": 0,
+  "section": ".text.cnx_remove_from_blacklist"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "cnx_remove_from_blacklist",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/cnx_remove_from_blacklist.c",
+  "published_sha256": "64fb927312c56242dbd6392b4fb3ea2ab219c8e5ca8c404267fd4b9d0d3c52cd",
+  "sha256": "a2c83856b9d14edce692089b7ea2cf7549b64bbcf827467e8b76017772a74abf"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

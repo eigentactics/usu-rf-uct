@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "trc.o",
+  "offset": 0,
+  "section": ".text.rcAmpduLowerRate"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rcAmpduLowerRate",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rcAmpduLowerRate.c",
+  "published_sha256": "cab88eafb9f9bf7dd21656bc4a1c5e2f35c5b9e91feb9e5c6f5a1d47d9400ef7",
+  "sha256": "2b36a69fba66415b2e752bd285dec29348378758ac348444f874582470aa73bc"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

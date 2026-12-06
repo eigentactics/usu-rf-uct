@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ieee80211w_get_active_igtk_key_id",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "section": ".text.ieee80211w_get_active_igtk_key_id",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "413f6ee800f1f93e6abf3089564c7c5f7fe493b306632ab82d33b6b9cc1abbfe",
+   "caller": "sta_bip_check",
+   "site": null,
+   "workload": "candidates-02/owe-k6b-20261129T222400-10cb71/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/candidates-02/owe-k6b-20261129T222400-10cb71/rounds/01.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "413f6ee800f1f93e6abf3089564c7c5f7fe493b306632ab82d33b6b9cc1abbfe",
+   "caller": "sta_bip_check",
+   "site": null,
+   "workload": "candidates-02/owe-k6b-20261129T222400-10cb71/02.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/candidates-02/owe-k6b-20261129T222400-10cb71/rounds/02.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "85afa00b351383c934e8c4b5cc6bce91003f1df6afba5aa7089fbb2cc91e5799",
+   "caller": "sta_bip_check",
+   "site": null,
+   "workload": "candidates-02/pmf-k6b-20261129T220241-85baac/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/candidates-02/pmf-k6b-20261129T220241-85baac/rounds/01.1/coverage.json"
+  }
+ ],
+ "observations_total": 16
+}

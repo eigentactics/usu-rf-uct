@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_ampdu.o",
+  "offset": 0,
+  "section": ".text.hal_agreement_del_rx_ba"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_agreement_del_rx_ba",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_agreement_del_rx_ba.c",
+  "published_sha256": "c88de26084f3162746200c40330e90baef30401193d95d71ddf77d8f4a28bc12",
+  "sha256": "645996d3b406c95e81757025a72a4815e8acb6af581c1683d8fdd82fdad1464f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

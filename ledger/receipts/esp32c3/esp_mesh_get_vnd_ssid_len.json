@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_get_vnd_ssid_len"
+ },
+ "branch_coverage": "2/5",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_get_vnd_ssid_len",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_vnd_ssid_len.c",
+  "published_sha256": "5260d2f647acadfcd76192767e8d81acf603344d4802666f6101e5da73bcb1f8",
+  "sha256": "98656f3c95ff546cf061307bc21dccd3b28db0472364622120be88106dcc69d2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

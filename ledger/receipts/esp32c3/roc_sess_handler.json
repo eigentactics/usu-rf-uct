@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "wl_offchan.o",
+  "offset": 0,
+  "section": ".text.roc_sess_handler"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "roc_sess_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/roc_sess_handler.c",
+  "published_sha256": "38df667dd127939ef7d44a6e4551484888f9a0ba6c08231679e4941b5cf5391e",
+  "sha256": "7efd635623f3648b7107d64edbbadddbede111a667fc67301493a03398e1e951"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

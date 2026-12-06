@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.wifi_hw_mode_switch"
+ },
+ "branch_coverage": "16/16",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_hw_mode_switch",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_hw_mode_switch.c",
+  "published_sha256": "0f8019efe0020db89332cd5f22874a4662f7f6b4f2324cc1cf91cfe374bb79fc",
+  "sha256": "9c03027b8aa27211d7f5970ce128febe9c8e63d39a55572673d834a31b2d936e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

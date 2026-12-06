@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_deinit_internal"
+ },
+ "branch_coverage": "8/8",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_deinit_internal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_deinit_internal.c",
+  "published_sha256": "d8c495b1a0a5f6b07201dde31786f21f71bd682940815a0e0273abd0fe548505",
+  "sha256": "3d6faf64d5ca38debbe029dbce79532bee77d18c371100d84396e753d1079402"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

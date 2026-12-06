@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_get_xon_qsize"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_get_xon_qsize",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_xon_qsize.c",
+  "published_sha256": "110514b0b216c1026eb87a4c1ef0d5f01e901d13ec25243999eab7e5c47865e5",
+  "sha256": "8397830b0f8c7caf4018e153b13724ea6fffc07046380d1ba456e7471686f28e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

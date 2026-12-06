@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_reg.o",
+  "offset": 1390,
+  "section": ".iram1"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rom1_disable_wifi_agc",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rom1_disable_wifi_agc.c",
+  "published_sha256": "f93a9a204941822aca95f7f781a4ae585c6581f91ce1e3e68fe0891878d439ab",
+  "sha256": "5f3b64b3c07913317680e25bab7c3145352fce66d138163460ab8f97ac305cc7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

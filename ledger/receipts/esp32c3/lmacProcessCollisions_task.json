@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".text.lmacProcessCollisions_task"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "lmacProcessCollisions_task",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessCollisions_task.c",
+  "published_sha256": "25f4bbe7685a08ccd17a463fbf848f3128f73957ff6ca4804741cb7daf225f0c",
+  "sha256": "32db33c705f8f00d0353dff17dec0e7895d19f1d2ad67cddade83b1cc119e68e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

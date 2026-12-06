@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbttestmode.a",
+  "archive_sha256": "3a5e0bdac0b8951497472ab0de1e49c382e40a3088f8445934cd2b3cda19f7b7",
+  "member": "bt_rw_le_testmode_v9.o",
+  "offset": 0,
+  "section": ".text.t0_toggle_force_wifi_v2"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "t0_toggle_force_wifi_v2",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/t0_toggle_force_wifi_v2.c",
+  "published_sha256": "75f1961fd3bdecccece3332fd4736bb3ca0b42ea15db7ef54487723f4b3ea28f",
+  "sha256": "d10a679ec49a5c31f1e5d01d555f6bc29959c19dc883a319465b4d0ca2a52b5e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

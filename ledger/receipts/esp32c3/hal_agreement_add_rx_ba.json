@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_ampdu.o",
+  "offset": 0,
+  "section": ".text.hal_agreement_add_rx_ba"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "date": "2026-11-29",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 2,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "hal_agreement_add_rx_ba",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "10355b654736501be6075d91855d08df4ede56defade2f8d86cae4275608503e",
+  "recorded_in_commit": "03072ce9595579a8f7fdc0da416fc383a11fd433"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_agreement_add_rx_ba.c",
+  "published_sha256": "fb81766f8ed363b3cf4a1540e51d68a04be06d6f18e2868886fb39b10a120ed8",
+  "sha256": "085ab342b50223b5740660066b7b6d6c76330e8aedd72e8ade5b08e87d5270b2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

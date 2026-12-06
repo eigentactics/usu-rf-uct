@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".wifiextrairam.5"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_set_beacon_filter_broadcast_wakeup_enable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_set_beacon_filter_broadcast_wakeup_enable.c",
+  "published_sha256": "351a2a2b16ca109540b66b94421caadffa526c32e886b824e07f7406696bf5fa",
+  "sha256": "55ba006df2a5b940a1f2ea7def79eabec1ac5e86dd1f7894e9186b22341ce735"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

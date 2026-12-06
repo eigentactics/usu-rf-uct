@@ -1,0 +1,21 @@
+{
+ "_doc": "ROM-table references in btdm_flash ledger C whose slot graded_built_audit.py --static flash cannot const-evaluate (tools/rom_table_slots.py; fixtures/ledger-truth-04/empty-slot.md). The audit fails on a reference not listed here or on more of one than its count; when the total drops it asks for this file to be regenerated with --write-slot-baseline. Never add an entry by hand to silence a finding.",
+ "unresolved_count": 3,
+ "unresolved": [
+  {
+   "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_init.c",
+   "expression": "opaque: __asm__ volatile ( \"\" : \"\" (result) : [table] \"\" (&r_ip_funcs_p) : \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\" )",
+   "count": 1
+  },
+  {
+   "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_init.c",
+   "expression": "opaque: __asm__ volatile ( \"\" : : [table] \"\" (&r_ip_funcs_p), [event_mask] \"\" (default_event_mask), [le_mask] \"\" (default_le_event_mask) : \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"",
+   "count": 1
+  },
+  {
+   "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_start_eco_hack.c",
+   "expression": "opaque: __asm__ volatile ( \"\" : \"\"(a0), \"\"(a1), \"\"(a2), [update] \"\"(update) : [plf] \"\"(r_plf_funcs_p), [id] \"\"(id) : \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\",",
+   "count": 1
+  }
+ ]
+}

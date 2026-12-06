@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".wifislpiram.13"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "tsf_hal_set_modem_wakeup_early_time",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_modem_wakeup_early_time.c",
+  "published_sha256": "b1e142aa4e7568e781f34f1c03dd7f0e4aa760a8bdc56ce059181e4139d96c83",
+  "sha256": "618ebdc9315515ec9a7fe33735525e072025520354bc1abb7081c8b161e6844a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

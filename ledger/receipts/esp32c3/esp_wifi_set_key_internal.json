@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_set_key_internal"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_set_key_internal",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_set_key_internal.c",
+  "published_sha256": "239aabc3b3a02817bb842e46cd6b9d5128c05397b9ede3d2062d5fab737c0119",
+  "sha256": "181be110c1b2e72ea52e088967936ffe514e952a55cc7485b02ea93e27e3090a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

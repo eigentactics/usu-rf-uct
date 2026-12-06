@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.wifi_deauth_sta_process"
+ },
+ "branch_coverage": "14/14",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_deauth_sta_process",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_deauth_sta_process.c",
+  "published_sha256": "0412f230607f41d2cf530f9e3bd31a606899fcb196736ecb307b03d72f4b2647",
+  "sha256": "8e75df901dddf31894f3bdaa57f0b7db8a1287bdd962a107f579230bd625a36e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

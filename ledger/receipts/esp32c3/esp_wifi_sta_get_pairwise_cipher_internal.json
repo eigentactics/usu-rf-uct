@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_sta_get_pairwise_cipher_internal"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_sta_get_pairwise_cipher_internal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_sta_get_pairwise_cipher_internal.c",
+  "published_sha256": "2e396431b540fb6343bd197b2b9cc156909c694b41fd87dd5dc614448ea9a961",
+  "sha256": "a324b62596b6ad0a31d04b6ddcb7b1ece2045e0a28a8b2b393a4f0171c96b498"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

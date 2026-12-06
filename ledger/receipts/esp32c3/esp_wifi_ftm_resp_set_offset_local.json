@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_ftm_resp_set_offset_local"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_ftm_resp_set_offset_local",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_ftm_resp_set_offset_local.c",
+  "published_sha256": "5aceb17672b7fd8d366662dbcdb506add86387c2028939bf48c1208d6b7aad5e",
+  "sha256": "acf95b77ca2068f37f161e06eb75fb88985d5093dce7e05ce629267cc41575da"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

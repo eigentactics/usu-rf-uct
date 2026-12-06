@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libespnow.a",
+  "archive_sha256": "5e12275896a7d56ca2cef900ad8a0a8a6dc8a0279c58bf4a7bf55f996620c226",
+  "member": "manatick.o",
+  "offset": 0,
+  "section": ".text.mt_set_peer_rate_config"
+ },
+ "branch_coverage": "38/52",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mt_set_peer_rate_config",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c",
+  "published_sha256": "68f60ca5e9e3583c5188e5d3f3490123719c0dc77cb64cf3b852c28700283aca",
+  "sha256": "ad56f3edead5337d661514b00c38cd16ff91a90c3b32457380a56002428156eb"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

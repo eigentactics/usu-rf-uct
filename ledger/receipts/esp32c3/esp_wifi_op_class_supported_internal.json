@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_op_class_supported_internal"
+ },
+ "branch_coverage": "34/37",
+ "coverage": "candidate",
+ "date": "2026-11-26",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 23,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "esp_wifi_op_class_supported_internal",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "311cf1e451b971127bba1d44e7efac33ef918981c1a08f3cc6cde1ee78a6abdc",
+  "recorded_in_commit": "99e991913459c8ba09b1744821d1a7cb17a32caa"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_op_class_supported_internal.c",
+  "published_sha256": "1a5fff3dd148dccac27e8fffb108e66ac2bbe97f0e61fc59369161fbcef2dfbd",
+  "sha256": "6a52d0d5f6d7a36f326b11216b84bb6b7330b48e2cef386b32170cd7418da921"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

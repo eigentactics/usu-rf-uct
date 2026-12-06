@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Layered after sdkconfig.defaults for the BLE board workload (C3_BLE_WORKLOAD=ON).
+# NimBLE host on the C3 controller; Wi-Fi is linked but never started.
+# CONFIG_BT_CONTROLLER_ONLY is not set
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_SECURITY_ENABLE=n
+CONFIG_BT_NIMBLE_NVS_PERSIST=n
+CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y
+CONFIG_BT_NIMBLE_SVC_GAP_DEVICE_NAME="C3P-BLE"

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".wifislprxiram.64"
+ },
+ "branch_coverage": "3/4",
+ "coverage": "whole",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "wifi_rf_phy_disable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_rf_phy_disable.c",
+  "published_sha256": "cd7c59f063a6b9232da7ceef40c871a995ae621044c895bd6d9bd5a8e9014e08",
+  "sha256": "8bd90884683fd92223f96bd6aa65d98fb0ca131955c43afb180c95da1297ab7a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

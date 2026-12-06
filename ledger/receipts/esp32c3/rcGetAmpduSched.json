@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "trc.o",
+  "offset": 0,
+  "section": ".text.rcGetAmpduSched"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "whole",
+ "date": "2026-11-29",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 5,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "rcGetAmpduSched",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "c5fde063ae52b66ee7d9c5bede16fa6418d661efb156cd10d5c1171f9f1721a9",
+  "recorded_in_commit": "d6493ed850e1a680350a61267e749a7be0368f74"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rcGetAmpduSched.c",
+  "published_sha256": "bd8ee81eabb1a4e7053dc0fb521727a42a561f427a63bd1a9e2579de2ba4905c",
+  "sha256": "680f421b066a512a8071ef595554128d617393dadd26fa449a01e0c04c3bb3bf"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

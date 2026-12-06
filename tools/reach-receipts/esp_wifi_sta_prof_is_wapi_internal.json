@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "esp_wifi_sta_prof_is_wapi_internal",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "section": ".text.esp_wifi_sta_prof_is_wapi_internal",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d",
+   "caller": "wpa_config_profile",
+   "site": null,
+   "workload": "rom-override-01/coverage-2/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/rom-override-01/coverage-2/rounds/01.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d",
+   "caller": "wpa_config_profile",
+   "site": null,
+   "workload": "rom-override-01/coverage-2/02.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/rom-override-01/coverage-2/rounds/02.1/coverage.json"
+  },
+  {
+   "method": "trace",
+   "image_sha256": "821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d",
+   "caller": "wpa_config_profile",
+   "site": "0x420548c6",
+   "workload": "rom-override-01/coverage-2/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/rom-override-01/coverage-2/rounds/01.1/link-audit.json"
+  }
+ ],
+ "observations_total": 51
+}

@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "App A/B common (round 5)"
+    config APP_WIFI_SSID
+        string "AP SSID"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "AP passphrase (WPA2-PSK or WPA3-SAE)"
+        default ""
+    config APP_HOST_IP
+        string "Rig host address on the AP's network (servers, broker)"
+        default "10.42.0.1"
+    choice APP_WIFI_PS
+        prompt "Station power save"
+        default APP_WIFI_PS_MIN_MODEM
+        config APP_WIFI_PS_MIN_MODEM
+            bool "minimum modem sleep (ESP-IDF default)"
+        config APP_WIFI_PS_NONE
+            bool "none"
+    endchoice
+endmenu

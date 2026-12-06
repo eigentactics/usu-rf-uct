@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_rx_enable_bssid_check"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_rx_enable_bssid_check",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_rx_enable_bssid_check.c",
+  "published_sha256": "9336f518d6647b0a79e2225fc4d1ea1be9bacebdab90708ae7c3c14d19b522fb",
+  "sha256": "5ee23ac11ab88e23a75bb857ee372b44b85e970e9304f0f28833f5f6d18c154c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

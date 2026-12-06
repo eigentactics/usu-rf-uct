@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_ieee80211.o",
+  "offset": 0,
+  "section": ".text.sc_get_apinfo_by_ssid"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "sc_get_apinfo_by_ssid",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/sc_get_apinfo_by_ssid.c",
+  "published_sha256": "59fe1b16b2590288e4b88174c907f7cf25e33c889309ec778e5af1146225ee8d",
+  "sha256": "1e25f744438368e6ee187608ea4af17686414635c6ef5dac171d210133a54db1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

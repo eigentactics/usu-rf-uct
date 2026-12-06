@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_hci.o",
+  "offset": 0,
+  "section": ".text.llc_hci_command_handler_wrapper"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 14,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "llc_hci_command_handler_wrapper",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "ae96dcced32a79eb46da0e4cf5e00a0a3db8e3039f51bf409cbbb60fcc5f294d",
+  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/llc_hci_command_handler_wrapper.c",
+  "published_sha256": "8a1b2ccfd17d0ad80867c59aa68caf96fda1289c985794ff74d426522556cedf",
+  "sha256": "8be741430c23f42ed56d2d5c4bce0e3cf9f05026f5ba60429914b47ac5b52e85"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

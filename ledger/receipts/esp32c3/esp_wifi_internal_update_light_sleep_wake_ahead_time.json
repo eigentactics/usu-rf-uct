@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".wifislpiram.60"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_internal_update_light_sleep_wake_ahead_time",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_update_light_sleep_wake_ahead_time.c",
+  "published_sha256": "fc87b2ac0d34b442f770c06fb4301f8785f2b68216ff049d8206f0ceecc867e2",
+  "sha256": "0692990448950b0f0ca5f9f57ed593c2aa34200256cc4e8fe5d4b13deda7ab53"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

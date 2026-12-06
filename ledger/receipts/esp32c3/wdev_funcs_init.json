@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "wdev.o",
+  "offset": 0,
+  "section": ".text.wdev_funcs_init"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wdev_funcs_init",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wdev_funcs_init.c",
+  "published_sha256": "527ce5f052ef4da2fce059adfb6521ca7a9852b195c1fd4319e348db8b139c32",
+  "sha256": "30e5ed5ca8d0b5ce7465709eb5ed1f7a49f2b20647afe2a3b8a15db4c48d2182"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

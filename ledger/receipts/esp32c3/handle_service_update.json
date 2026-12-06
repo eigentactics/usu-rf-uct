@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_srp_server.c.obj",
+  "offset": 0,
+  "section": ".text.handle_service_update"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "handle_service_update",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/handle_service_update.c",
+  "published_sha256": "94d170fe1e5aeb17b4baeb7aaa5380ce1e35b683758db4fc9333f78e6a771c49",
+  "sha256": "e58bf0555602e786b4e303352417499f2eea5104398255b83374693588b9aca5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

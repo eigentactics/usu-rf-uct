@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "mbt_cli.c.o",
+  "offset": 0,
+  "section": ".text.determine_transfer_status_timeout"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "determine_transfer_status_timeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/determine_transfer_status_timeout.c",
+  "published_sha256": "b3a0ea7be11577ba69bf2fee5a16a8a5e1218e76fa92adbd3b9252c3e8e9bb8d",
+  "sha256": "8a0e5afa2b5fb1f37b3034ede071f3729d2a56139195cf2253f56b54c3078a39"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

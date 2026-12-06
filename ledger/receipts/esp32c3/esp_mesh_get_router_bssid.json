@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_get_router_bssid"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_get_router_bssid",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_router_bssid.c",
+  "published_sha256": "1e7bccaad2622774088dcd7d6ab6342404ebb8fc584f48c3b2d934e1ac8963fa",
+  "sha256": "c538c7dc4700ab43f8e8c1277143f0be59f2ef417d97ec00b81d12a0a512fe04"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

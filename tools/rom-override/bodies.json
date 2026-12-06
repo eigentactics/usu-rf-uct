@@ -1,0 +1,1962 @@
+{
+ "generated_by": "tools/rom-override/rom_override.py bodies",
+ "count": 172,
+ "bodies": [
+  {
+   "symbol": "GetAccess",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".wifi0iram.7",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/GetAccess.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015c8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "RC_GetBlockAckTime",
+   "archive": "libpp.a",
+   "member": "rate_control.o",
+   "section": ".text.RC_GetBlockAckTime",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/RC_GetBlockAckTime.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015b4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/TRC_AMPDU_PER_DOWN_THRESHOLD.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001790",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.TRC_AMPDU_PER_UP_THRESHOLD",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/TRC_AMPDU_PER_UP_THRESHOLD.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001794",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "TRC_PER_IS_GOOD",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.TRC_PER_IS_GOOD",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/TRC_PER_IS_GOOD.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017a4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ampdu_dispatch",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ht.o",
+   "section": ".wifirxiram.36",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ampdu_dispatch.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001824",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ampdu_dispatch_all",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ht.o",
+   "section": ".wifirxiram.40",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ampdu_dispatch_all.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001828",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ampdu_dispatch_as_many_as_possible",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ht.o",
+   "section": ".wifirxiram.38",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ampdu_dispatch_as_many_as_possible.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000182c",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ampdu_dispatch_movement",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ht.o",
+   "section": ".text.ampdu_dispatch_movement",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ampdu_dispatch_movement.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001830",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ampdu_dispatch_upto",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ht.o",
+   "section": ".wifirxiram.42",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ampdu_dispatch_upto.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001834",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "chip726_phyrom_version_num",
+   "archive": "libphy.a",
+   "member": "phy_rom.o",
+   "section": ".text.chip726_phyrom_version_num",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/chip726_phyrom_version_num.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c34",
+   "table_init": []
+  },
+  {
+   "symbol": "chm_is_at_home_channel",
+   "archive": "libnet80211.a",
+   "member": "wl_chm.o",
+   "section": ".wifi0iram.12",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/chm_is_at_home_channel.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001838",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "coex_bt_release",
+   "archive": "libcoexist.a",
+   "member": "coexist_api.o",
+   "section": ".iram1.11",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_bt_release.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018b0",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_bt_request",
+   "archive": "libcoexist.a",
+   "member": "coexist_api.o",
+   "section": ".iram1.10",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_bt_request.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018b4",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_core_pti_get",
+   "archive": "libcoexist.a",
+   "member": "coexist_core.o",
+   "section": ".coexiram.3",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_pti_get.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018c0",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_core_release",
+   "archive": "libcoexist.a",
+   "member": "coexist_core.o",
+   "section": ".iram1.6",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_release.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018c4",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_core_request",
+   "archive": "libcoexist.a",
+   "member": "coexist_core.o",
+   "section": ".iram1.5",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_request.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018c8",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_core_status_get",
+   "archive": "libcoexist.a",
+   "member": "coexist_core.o",
+   "section": ".coexiram.9",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_status_get.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018cc",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_event_duration_get",
+   "archive": "libcoexist.a",
+   "member": "coexist_api.o",
+   "section": ".text.coex_event_duration_get",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_event_duration_get.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018d4",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_hw_timer_disable",
+   "archive": "libcoexist.a",
+   "member": "coexist_hw.o",
+   "section": ".coexiram.3",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_hw_timer_disable.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018d8",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_hw_timer_enable",
+   "archive": "libcoexist.a",
+   "member": "coexist_hw.o",
+   "section": ".coexiram.2",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_hw_timer_enable.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018dc",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_hw_timer_set",
+   "archive": "libcoexist.a",
+   "member": "coexist_hw.o",
+   "section": ".coexiram.1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_hw_timer_set.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018e0",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_schm_interval_set",
+   "archive": "libcoexist.a",
+   "member": "coexist_scheme.o",
+   "section": ".coexiram.5",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_interval_set.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018e4",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_schm_lock",
+   "archive": "libcoexist.a",
+   "member": "coexist_scheme.o",
+   "section": ".coexiram.1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_lock.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018e8",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_schm_unlock",
+   "archive": "libcoexist.a",
+   "member": "coexist_scheme.o",
+   "section": ".coexiram.2",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_unlock.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018ec",
+   "table_init": []
+  },
+  {
+   "symbol": "coex_wifi_release",
+   "archive": "libcoexist.a",
+   "member": "coexist_api.o",
+   "section": ".coexiram.9",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_release.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018f4",
+   "table_init": []
+  },
+  {
+   "symbol": "config_is_cache_tx_buf_enabled",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ioctl.o",
+   "section": ".text.config_is_cache_tx_buf_enabled",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/config_is_cache_tx_buf_enabled.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000180c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "esp_crc8",
+   "archive": "librftest.a",
+   "member": "rf_test.o",
+   "section": ".text.esp_crc8",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/esp_crc8.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40000640",
+   "table_init": []
+  },
+  {
+   "symbol": "hal_mac_is_dma_enable",
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "section": ".iram1.13",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/hal_mac_is_dma_enable.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017ec",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "hal_mac_is_low_rate_enabled",
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "section": ".wifi0iram.9",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/hal_mac_is_low_rate_enabled.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015cc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "hal_mac_tx_get_blockack",
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "section": ".wifi0iram.7",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/hal_mac_tx_get_blockack.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015d0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ic_ebuf_alloc",
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "section": ".text.ic_ebuf_alloc",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ic_ebuf_alloc.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001880",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ic_ebuf_recycle_rx",
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "section": ".text.ic_ebuf_recycle_rx",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ic_ebuf_recycle_rx.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001844",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ic_ebuf_recycle_tx",
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "section": ".text.ic_ebuf_recycle_tx",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ic_ebuf_recycle_tx.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001848",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ic_get_trc",
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "section": ".text.ic_get_trc",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ic_get_trc.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015d8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ic_interface_enabled",
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "section": ".wifislprxiram.2",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ic_interface_enabled.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015e4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ic_reset_rx_ba",
+   "archive": "libpp.a",
+   "member": "if_hwctrl.o",
+   "section": ".text.ic_reset_rx_ba",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ic_reset_rx_ba.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000184c",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_align_eb",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".wifiextrairam.18",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_align_eb.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001850",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_ampdu_start_age_timer",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ht.o",
+   "section": ".text.ieee80211_ampdu_start_age_timer",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_ampdu_start_age_timer.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001858",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_copy_eb_header",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".text.ieee80211_copy_eb_header",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_copy_eb_header.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001888",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_crypto_encap",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_crypto.o",
+   "section": ".text.ieee80211_crypto_encap",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_crypto_encap.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001898",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_gettid",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_proto.o",
+   "section": ".text.ieee80211_gettid",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_gettid.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001b34",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_is_tx_allowed",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".wifi0iram.38",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_tx_allowed.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001860",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_output_pending_eb",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".text.ieee80211_output_pending_eb",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_output_pending_eb.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001864",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_recycle_cache_eb",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".text.ieee80211_recycle_cache_eb",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_recycle_cache_eb.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000188c",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_search_node",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".text.ieee80211_search_node",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_search_node.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001890",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_set_tx_desc",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".wifiextrairam.64",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_set_tx_desc.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000186c",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "ieee80211_set_tx_pti",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".wifiextrairam.19",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_set_tx_pti.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018a4",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "is_lmac_idle",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".wifi0iram.28",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/is_lmac_idle.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015e8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacDiscardAgedMSDU",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".wifi0iram.8",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacDiscardAgedMSDU.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015f0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacIsIdle",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacIsIdle",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacIsIdle.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400015fc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacIsLongFrame",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacIsLongFrame",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacIsLongFrame.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001600",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacPostTxComplete",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".iram1.14",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacPostTxComplete.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001608",
+   "table_init": []
+  },
+  {
+   "symbol": "lmacProcessAllTxTimeout",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".iram1.13",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessAllTxTimeout.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000160c",
+   "table_init": []
+  },
+  {
+   "symbol": "lmacProcessCollisions",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".iram1.12",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessCollisions.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001610",
+   "table_init": []
+  },
+  {
+   "symbol": "lmacProcessRxSucData",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".iram1.15",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessRxSucData.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001614",
+   "table_init": []
+  },
+  {
+   "symbol": "lmacReachLongLimit",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacReachLongLimit",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacReachLongLimit.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001618",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacReachShortLimit",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacReachShortLimit",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacReachShortLimit.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000161c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacRecycleMPDU",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".wifi0iram.9",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacRecycleMPDU.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001620",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacReleaseTxopQueue",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacReleaseTxopQueue",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacReleaseTxopQueue.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016f0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacRequestTxopQueue",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacRequestTxopQueue",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacRequestTxopQueue.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016ec",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "lmacRxDone",
+   "archive": "libpp.a",
+   "member": "lmac.o",
+   "section": ".text.lmacRxDone",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/lmacRxDone.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001624",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "mac_tx_set_duration",
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "section": ".text.mac_tx_set_duration",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/mac_tx_set_duration.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001634",
+   "table_init": []
+  },
+  {
+   "symbol": "mac_tx_set_plcp0",
+   "archive": "libpp.a",
+   "member": "hal_mac.o",
+   "section": ".text.mac_tx_set_plcp0",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/mac_tx_set_plcp0.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000163c",
+   "table_init": []
+  },
+  {
+   "symbol": "mac_tx_set_plcp2",
+   "archive": "libpp.a",
+   "member": "hal_mac_tx.o",
+   "section": ".text.mac_tx_set_plcp2",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/mac_tx_set_plcp2.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001644",
+   "table_init": []
+  },
+  {
+   "symbol": "pm_allow_tx",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".text.pm_allow_tx",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_allow_tx.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000181c",
+   "table_init": []
+  },
+  {
+   "symbol": "pm_disable_dream_timer",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifislpiram.18",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_disable_dream_timer.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000164c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_disable_sleep_delay_timer",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifislprxiram.20",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_disable_sleep_delay_timer.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001650",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_enable_sleep_delay_timer",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".text.pm_enable_sleep_delay_timer",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_enable_sleep_delay_timer.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001664",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_is_waked",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifislprxiram.2",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_is_waked.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001674",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_local_tsf_process",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifislpiram.35",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_local_tsf_process.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001668",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_mac_sleep",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".text.pm_mac_sleep",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_mac_sleep.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000165c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_mac_wakeup",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".text.pm_mac_wakeup",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_mac_wakeup.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001658",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_on_data_rx",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifirxiram.56",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_on_data_rx.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001680",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_on_tbtt",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifislprxiram.52",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_on_tbtt.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001684",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pm_sleep_for",
+   "archive": "libpp.a",
+   "member": "pm.o",
+   "section": ".wifislprxiram.3",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pm_sleep_for.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000169c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppAMPDU2Normal",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.40",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppAMPDU2Normal.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016a4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppCalFrameTimes",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.70",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppCalFrameTimes.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016ac",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppCalSubFrameLength",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.34",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppCalSubFrameLength.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016b0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppCheckTxAMPDUlength",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".text.ppCheckTxAMPDUlength",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppCheckTxAMPDUlength.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016b8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppDequeueRxq_Locked",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifislprxiram.51",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppDequeueRxq_Locked.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016bc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppDequeueTxDone_Locked",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.49",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppDequeueTxDone_Locked.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001800",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppDequeueTxQ",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".text.ppDequeueTxQ",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppDequeueTxQ.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016c0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppDisableQueue",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".text.ppDisableQueue",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppDisableQueue.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001818",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppEmptyDelimiterLength",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.35",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppEmptyDelimiterLength.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016c4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppEnqueueRxq",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifislprxiram.50",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppEnqueueRxq.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016c8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppEnqueueTxDone",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.47",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppEnqueueTxDone.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016cc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppGetTxQFirstAvail_Locked",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".text.ppGetTxQFirstAvail_Locked",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppGetTxQFirstAvail_Locked.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016d0",
+   "table_init": []
+  },
+  {
+   "symbol": "ppGetTxframe",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.59",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppGetTxframe.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016d4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppProcTxCallback",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.18",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppProcTxCallback.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001b30",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppProcessRxPktHdr",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifirxiram.5",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppProcessRxPktHdr.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016e0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppProcessWaitingQueue",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.64",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppProcessWaitingQueue.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001814",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppRecordBarRRC",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".text.ppRecordBarRRC",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppRecordBarRRC.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016e8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppRecycleAmpdu",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.72",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppRecycleAmpdu.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016f4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppRecycleRxPkt",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.15",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppRecycleRxPkt.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016f8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppResortTxAMPDU",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.44",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppResortTxAMPDU.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400016fc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppResumeTxAMPDU",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.33",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppResumeTxAMPDU.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001700",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppSearchTxQueue",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.62",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppSearchTxQueue.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001710",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppSearchTxframe",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.60",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppSearchTxframe.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001714",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppSelectNextQueue",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.61",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppSelectNextQueue.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001718",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppSubFromAMPDU",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.37",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppSubFromAMPDU.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000171c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppTask",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.8",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppTask.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001720",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppTxProtoProc",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.10",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppTxProtoProc.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001728",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "ppTxqUpdateBitmap",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifiextrairam.43",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/ppTxqUpdateBitmap.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000172c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pp_hdrsize",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifislpiram.4",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pp_hdrsize.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001734",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "pp_process_hmac_waiting_txq",
+   "archive": "libpp.a",
+   "member": "pp.o",
+   "section": ".wifi0iram.6",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/pp_process_hmac_waiting_txq.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000173c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcAmpduLowerRate",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcAmpduLowerRate",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcAmpduLowerRate.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001750",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcClearCurAMPDUSched",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcClearCurAMPDUSched",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcClearCurAMPDUSched.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001758",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcClearCurSched",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcClearCurSched",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcClearCurSched.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000175c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcClearCurStat",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcClearCurStat",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcClearCurStat.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001760",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcGetAmpduSched",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcGetAmpduSched",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcGetAmpduSched.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001740",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcLowerSched",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcLowerSched",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcLowerSched.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001768",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcSetTxAmpduLimit",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcSetTxAmpduLimit",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcSetTxAmpduLimit.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000176c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcUpSched",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcUpSched",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcUpSched.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001784",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcUpdateAckSnr",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rcUpdateAckSnr",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcUpdateAckSnr.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001774",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rcUpdateRxDone",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".wifirxiram.8",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rcUpdateRxDone.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001744",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rc_get_trc",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".wifirxiram.20",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rc_get_trc.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001748",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rc_get_trc_by_index",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rc_get_trc_by_index",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rc_get_trc_by_index.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000174c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rom_agc_reg_init",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_agc_reg_init.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001a54",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_bb_reg_init",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_bb_reg_init.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001a58",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_bt_filter_reg",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_bt_filter_reg.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001bd8",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_bt_track_tx_power",
+   "archive": "libphy.a",
+   "member": "phy_track.o",
+   "section": ".text.rom_bt_track_tx_power",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_bt_track_tx_power.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c28",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_bt_tx_dig_gain",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_bt_tx_dig_gain.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001bb4",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_i2c_sar2_init_code",
+   "archive": "libphy.a",
+   "member": "phy_i2c.o",
+   "section": ".text.rom_i2c_sar2_init_code",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_i2c_sar2_init_code.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001be0",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_index_to_txbbgain",
+   "archive": "libphy.a",
+   "member": "phy_tx_gain.o",
+   "section": ".text.rom_index_to_txbbgain",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_index_to_txbbgain.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001964",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_noise_check_loop",
+   "archive": "libphy.a",
+   "member": "phy_rx_cal.o",
+   "section": ".text.rom_noise_check_loop",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_noise_check_loop.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c14",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_open_i2c_xpd",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_open_i2c_xpd.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001af8",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_pbus_xpd_tx_on",
+   "archive": "libphy.a",
+   "member": "phy_pbus.o",
+   "section": ".text.rom_pbus_xpd_tx_on",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_pbus_xpd_tx_on.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x400019b0",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_ant_init",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_ant_init.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c24",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_bbpll_cal",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_bbpll_cal.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001bdc",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_dig_reg_backup",
+   "archive": "libphy.a",
+   "member": "phy_feature.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_dig_reg_backup.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c30",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_freq_mem_backup",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_freq_mem_backup.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c20",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_param_addr",
+   "archive": "libphy.a",
+   "member": "phy_rom.o",
+   "section": ".text.rom_phy_param_addr",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_param_addr.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001be4",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_reg_init",
+   "archive": "libphy.a",
+   "member": "phy_init.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_reg_init.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001be8",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_xpd_rf",
+   "archive": "libphy.a",
+   "member": "phy_init.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_xpd_rf.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001a78",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_phy_xpd_tsens",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".text.rom_phy_xpd_tsens",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_xpd_tsens.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c1c",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_set_chan_reg",
+   "archive": "libphy.a",
+   "member": "phy_basic.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_set_chan_reg.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001bec",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_set_tx_dig_gain",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_set_tx_dig_gain.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x400019f0",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_set_tx_gain_mem",
+   "archive": "libphy.a",
+   "member": "phy_tx_gain.o",
+   "section": ".text.rom_set_tx_gain_mem",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_set_tx_gain_mem.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001bb0",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_set_txcap_reg",
+   "archive": "libphy.a",
+   "member": "phy_i2c.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_set_txcap_reg.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x400019f4",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_tsens_code_read",
+   "archive": "libphy.a",
+   "member": "phy_tsens.o",
+   "section": ".text.rom_tsens_code_read",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_tsens_code_read.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001b04",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_txbbgain_to_index",
+   "archive": "libphy.a",
+   "member": "phy_tx_gain.o",
+   "section": ".text.rom_txbbgain_to_index",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_txbbgain_to_index.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001a0c",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_wifi_agc_sat_gain",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_wifi_agc_sat_gain.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001bd0",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_wifi_track_tx_power",
+   "archive": "libphy.a",
+   "member": "phy_track.o",
+   "section": ".text.rom_wifi_track_tx_power",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_wifi_track_tx_power.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001c2c",
+   "table_init": []
+  },
+  {
+   "symbol": "rom_write_txrate_power_offset",
+   "archive": "libphy.a",
+   "member": "phy_reg.o",
+   "section": ".iram1",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rom_write_txrate_power_offset.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001a8c",
+   "table_init": []
+  },
+  {
+   "symbol": "rssi_margin",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rssi_margin",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rssi_margin.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001788",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "rx11NRate2AMPDULimit",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.rx11NRate2AMPDULimit",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/rx11NRate2AMPDULimit.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000178c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "trcAmpduSetState",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.trcAmpduSetState",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/trcAmpduSetState.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017b0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "trc_SetTxAmpduState",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.trc_SetTxAmpduState",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/trc_SetTxAmpduState.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017a8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "trc_calc_duration",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.trc_calc_duration",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/trc_calc_duration.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001798",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "trc_isTxAmpduOperational",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".wifi0iram.15",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/trc_isTxAmpduOperational.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000179c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "trc_onAmpduOp",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".text.trc_onAmpduOp",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/trc_onAmpduOp.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017a0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "trc_tid_isTxAmpduOperational",
+   "archive": "libpp.a",
+   "member": "trc.o",
+   "section": ".wifi0iram.16",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/trc_tid_isTxAmpduOperational.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017ac",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wDevCheckBlockError",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifislprxiram.45",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wDevCheckBlockError.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x400017b4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wDev_DiscardFrame",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifislpiram.20",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wDev_DiscardFrame.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017bc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wDev_GetNoiseFloor",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifiorslpiram.21",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wDev_GetNoiseFloor.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017c0",
+   "table_init": []
+  },
+  {
+   "symbol": "wDev_IndicateAmpdu",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifirxiram.19",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wDev_IndicateAmpdu.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017c4",
+   "table_init": []
+  },
+  {
+   "symbol": "wdevProcessRxSucDataAll",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifislprxiram.24",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdevProcessRxSucDataAll.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017f8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_bank_load",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.4",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_bank_load.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017d0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_bank_store",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.3",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_bank_store.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017cc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_csi_len_align",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifislpiram.14",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_csi_len_align.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017fc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_is_data_in_rxlist",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".iram1.12",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_is_data_in_rxlist.c",
+   "rom_script": "esp32c3.rom.eco3.ld",
+   "rom_address": "0x40001b2c",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_mac_reg_load",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.5",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_mac_reg_load.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017d4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_mac_reg_store",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.6",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_mac_reg_store.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017d8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_mac_sleep",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.13",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_mac_sleep.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017e8",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_mac_special_reg_load",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.7",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_mac_special_reg_load.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017dc",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_mac_special_reg_store",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.8",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_mac_special_reg_store.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017e0",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wdev_mac_wakeup",
+   "archive": "libpp.a",
+   "member": "wdev.o",
+   "section": ".wifi0iram.11",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_mac_wakeup.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400017e4",
+   "table_init": [
+    "pp_wdev_funcs"
+   ]
+  },
+  {
+   "symbol": "wifi_get_macaddr",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ioctl.o",
+   "section": ".text.wifi_get_macaddr",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_get_macaddr.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001874",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "wifi_is_started",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_output.o",
+   "section": ".text.wifi_is_started",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_is_started.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x400018a8",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "wifi_rf_phy_disable",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ioctl.o",
+   "section": ".wifislprxiram.64",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_rf_phy_disable.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x40001878",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  },
+  {
+   "symbol": "wifi_rf_phy_enable",
+   "archive": "libnet80211.a",
+   "member": "ieee80211_ioctl.o",
+   "section": ".wifislprxiram.62",
+   "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_rf_phy_enable.c",
+   "rom_script": "esp32c3.rom.ld",
+   "rom_address": "0x4000187c",
+   "table_init": [
+    "net80211_funcs"
+   ]
+  }
+ ]
+}

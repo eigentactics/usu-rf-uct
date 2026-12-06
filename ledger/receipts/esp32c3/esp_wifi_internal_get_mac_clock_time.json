@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_internal_get_mac_clock_time"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_internal_get_mac_clock_time",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_get_mac_clock_time.c",
+  "published_sha256": "f26c9279733694965cefb0d4a650cd6a6c88c32c3b2fc42fd394f7ead1a9ab94",
+  "sha256": "886a50ab44db0f53fb336097ed3ad484f11e69c56f2e592a34b93b5b34477860"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

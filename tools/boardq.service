@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# System unit for the board queue runner on a rig host; boardq-install.sh fills in
+# @USER@, @HOME@ and @UID@. A system unit (not a user unit) gets the account's current
+# groups, such as dialout for the serial ports, each time it starts. XDG_RUNTIME_DIR is
+# set so its board and AP locks are the same files that ssh sessions use.
+[Unit]
+Description=ESP32-C3 board queue runner
+After=network-online.target NetworkManager.service
+
+[Service]
+User=@USER@
+Environment=XDG_RUNTIME_DIR=/run/user/@UID@
+ExecStart=/usr/bin/python3 -B @HOME@/.local/share/c3-boardq/tool/current/tools/boardq.py serve
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

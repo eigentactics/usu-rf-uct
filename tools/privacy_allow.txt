@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Exceptions to tools/privacy_check.py: <path glob>\t<CATEGORY or *>\t<line regex>\t<reason>
+tools/privacy_rules.py	*	.	the rule definitions themselves (category words and regexes, no private values)
+tools/privacy_check.py	*	.	documents the categories
+tools/privacy_scrub.py	*	.	documents the replacements
+tools/privacy_allow.txt	*	.	this file
+targets/esp32c3/baseline/main/diagnostic.c	RADIO-CAPTURE	frame_hex=	firmware code that prints beacons it hears; the printed output is never committed
+oracle/xtensa/oracle-proto/torture/torture*.c	DATA-TABLE	.*	public SHA-256 round constants and our own test vectors, not vendor data
+bench/power-trace/power_trace/power_trace.c	DATA-TABLE	.*	numeric lines are comments describing 802.11 rate timings
+oracle/rv32/case_families/wave42.py	HEX-BLOB	pm_cfg_retail	Espressif-attributed fixture bytes (listed in NOTICE.d/espressif-derived.txt)
+targets/esp32c3/baseline/main/rate_helpers/cnx_auth_done.c	CREDENTIAL	"WPA2?-PSK"	auth-mode name strings, not a key
+tools/test_arity_followups.py	CREDENTIAL	"r_lld_con_enc_key_load": "uint32_t	a function name and its argument types
+bench/rf-debug/README.md	LOCATION	Calibrate it against neighbour APs	method description; no third-party data is included

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".text.lmacEndRetryAMPDUFail"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "lmacEndRetryAMPDUFail",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/lmacEndRetryAMPDUFail.c",
+  "published_sha256": "7b24145dcea5d21908bbe6ac44c17580c0b725000b48aa67146ea7e409996623",
+  "sha256": "24d64147c3d29efc1d3a0f115e1e939ac11a8b9b92288532ea497b8e6bb795e7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

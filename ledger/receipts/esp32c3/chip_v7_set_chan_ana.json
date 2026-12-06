@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_rfpll.o",
+  "offset": 0,
+  "section": ".text.chip_v7_set_chan_ana"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "chip_v7_set_chan_ana",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/chip_v7_set_chan_ana.c",
+  "published_sha256": "62f36ec25f69ef2b77c4dd87dbb370e1effe19af23fb4d5ea39a41067c8e2661",
+  "sha256": "31888959f5e156a0457314ea01491f14effd54da44d245d605d42d69360b1930"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

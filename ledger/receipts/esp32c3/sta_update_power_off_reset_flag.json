@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_sta.o",
+  "offset": 0,
+  "section": ".text.sta_update_power_off_reset_flag"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "sta_update_power_off_reset_flag",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/sta_update_power_off_reset_flag.c",
+  "published_sha256": "0ce8ead1ebb189c69f5f43d2bcc55e1a48b305b44f63924839c094c3de1cef49",
+  "sha256": "59f0b100ff6b3a643b67702d38d113483f3a7e45f8612beb21424c381eb0d879"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

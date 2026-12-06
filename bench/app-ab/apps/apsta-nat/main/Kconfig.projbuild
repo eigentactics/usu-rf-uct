@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "AP+STA NAT"
+    config APP_SOFTAP_SSID
+        string "SoftAP SSID"
+        default "usu-apsta"
+    config APP_SOFTAP_PASSWORD
+        string "SoftAP WPA2-PSK passphrase"
+        default ""
+    config APP_SOFTAP_CHANNEL
+        int "SoftAP channel (the station's AP channel; the radio follows the station anyway)"
+        default 6
+    config APP_APSTA_STATS
+        bool "Diagnostic: print esp_wifi_statis_dump after 3 auth timeouts and after the IP"
+        default n
+endmenu

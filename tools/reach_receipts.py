@@ -1,0 +1,586 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Reach receipts: a ledger entry is "whole" only with board evidence that a real caller reached its C.
+
+AGENTS.md defines whole coverage: a real caller reaches the C on a board workload. A static
+address reference, a link, or an RV32 oracle pass alone makes a body a candidate. This tool
+makes that rule mechanical (ledger-reach-01, 2026-12-05):
+
+  collect   read every committed board observation of a reconstructed body running and attribute
+            it to a ledger key. Sources (all under evidence/, nothing else counts):
+              coverage   C3_COVERAGE first-caller records (coverage_report.py) in a round whose
+                         source image passed (ROUND/coverage.json beside outcome.json/run.json);
+              trace      the trace probe's on-board return address, attributed by
+                         leaf-campaign/audit.py to a linked call site of the entry's own source
+                         object (any link-audit.json with observed_caller);
+              override   C3_COVERAGE reach in a ROM-override image (rom_override.REACHED files),
+                         for the runs whose image SHA-256 the fixture records (OVERRIDE_RUNS).
+            A bare caller address counts only inside the C3 mask ROM (0x40000000-0x4005ffff).
+  classify  sort every "whole" entry: (a) reach shown (at least one observation above);
+            (b) the evidence says reach was not shown (linked only, ROM-bound, stub, not linked);
+            (c) unclear (no observation, and the evidence does not say why). Writes
+            evidence/ledger-reach-01/classification.json.
+  apply     write one receipt per class (a) entry to tools/reach-receipts/ and point the entry's
+            "reach_receipt" at it; demote (b) and (c) to coverage "candidate" (fail closed) with a
+            candidate_class, candidate_reason, candidate_evidence and a dated "demoted" note.
+            No other field changes; "evidence" is never touched.
+  check     the ledger invariant (exit 1 on any violation): every "whole" entry names a
+            reach_receipt that exists, matches its body identity, holds at least one complete
+            observation, and passes the privacy scan; every receipt belongs to a whole entry.
+
+    python3 -B tools/reach_receipts.py classify
+    python3 -B tools/reach_receipts.py apply      # classify, write receipts, demote
+    python3 -B tools/reach_receipts.py check [--without-evidence]
+    python3 -B tools/reach_receipts.py notes      # date-qualify stale 'reach not shown' notes of whole entries
+
+Receipt schema (c3-reach-receipt/1), privacy-safe by construction (no serial ports, SSIDs,
+BSSIDs, MACs, host names, IPs or local paths; check() scans for them anyway):
+
+  {"schema": "c3-reach-receipt/1", "ledger_key": KEY,
+   "body": {"archive": NAME, "archive_sha256": HEX64, "member": M, "section": S, "offset": N},
+   "observations": [{"method": "coverage|trace|override|behavioural",
+                     "image_sha256": HEX64,        # the flashed application image (.bin)
+                     "caller": NAME | "0x4..." ,   # ROM addresses only as bare hex
+                     "site": "0x..." | null,       # call site, when the method records one
+                     "workload": ID,               # fixture-relative run id
+                     "result": "pass" | "reached; run outcome not recorded",
+                     "date": "YYYY-MM-DD",
+                     "evidence": "evidence/..."}],
+   "observations_total": N}
+"""
+import argparse
+import collections
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LEDGER = ROOT / "ledger/esp32c3.json"
+FIXTURES = ROOT / "evidence"
+RECEIPTS = ROOT / "tools/reach-receipts"
+CLASSIFICATION = ROOT / "evidence/ledger-reach-01/classification.json"
+CLASSIFICATION_REL = "evidence/ledger-reach-01/classification.json"
+SCHEMA = "c3-reach-receipt/1"
+TODAY = "2026-12-05"
+MAX_OBSERVATIONS = 3
+NET80211_SHA = "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290"
+
+# Candidate classes this tool assigns (test_candidates_04 accepts them beside candidates-04's).
+CLASSES = {
+    "linked-reach-unshown": "b",      # an image linked this C; no board run showed a caller reaching it
+    "rom-bound": "b",                 # a normal link runs the mask-ROM copy; no override run showed this C reached
+    "stub-bound": "b",                # the name is bound to 0: neither C nor ROM runs
+    "not-linked-reach-unshown": "b",  # the cited board image did not link this C
+    "reach-unclear": "c",             # linkage unknown or unrecorded, and no board observation
+}
+
+# ROM-override reach files (rom_override.REACHED) and, per run label (the "caller_LABEL" key),
+# the flashed image's SHA-256, workload id and outcome as the fixture's README records them.
+# A run whose image hash the fixture does not record yields no observation (fail closed):
+# romov-board-01/reached-p6-restarts.json is such a file.
+OVERRIDE_RUNS = {
+    "evidence/rom-override-01/reached.json": {
+        "r1": ("821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d", "rom-override-01/coverage-2/01.1", "pass"),
+        "r2": ("821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d", "rom-override-01/coverage-2/02.1", "pass"),
+    },
+    "evidence/romov-cov-01/reached.json": {
+        "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
+        "http-sae": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-sae", "pass"),
+        "ctl-cov-r1": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/control-cov-r1", "pass"),
+        "ctl-cov-r2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/control-cov-r2", "pass"),
+        "ctl-covc-r1": ("99ec2d88c18440e641def71e3c11629e616713a096bd04704799c12b4d18fded", "romov-cov-01/control-covc-r1", "pass"),
+        "ctl-covc-r2": ("99ec2d88c18440e641def71e3c11629e616713a096bd04704799c12b4d18fded", "romov-cov-01/control-covc-r2", "pass"),
+    },
+    "evidence/romov-cov-02/reached-bt-healthy.json": {
+        "c3s1": ("8910b2b91a47c829995230e804be78fdb64e85e6cc9d289f12753aa08f39aa4e", "romov-cov-02/c3s1-cov1of2", "pass"),
+    },
+    "evidence/romov-cov-04/reached-bt-union.json": {
+        "fixed1of2": ("bee7edf949b8bfefc80c5d741fef38850530a359b0eca2b8b7915267d3d11255", "romov-cov-04/fixed-half-1of2", "pass"),
+        "c2of8": ("4ff8095be039d127a9314dd3d90644b556047c6d3529687db8db488997cb16eb", "romov-cov-04/shard-2of8", "pass"),
+        "c4of8": ("ade9962e40da278e1f2a6143f9504c5fb6c934c283558ce682f0b0ee5590491d", "romov-cov-04/shard-4of8", "pass"),
+        "c6of8": ("8a5259da389f8e8fe25263bda5cc184575b5a9f0891d567664314d0c31abb865", "romov-cov-04/shard-6of8", "pass"),
+        "c8of16": ("76870303351fc206ab995505fbafe792ef65c9f8b773a5e3ad87ffd8001e1b21", "romov-cov-04/shard-8of16", "pass"),
+        "c16of16": ("af30d60ddfe7e89fb0ccda4de830de7a78b70f1a8aff507a8b2cfaf31ef7f04c", "romov-cov-04/shard-16of16", "pass"),
+    },
+    "evidence/romov-board-01/reached-k6b-modem-ba.json": {
+        "k6br1": ("1fca975bea0358d7c18b94f95623739c0516e559b893a62fb412ff3a1795d27c", "romov-board-01/modem-ba-r1", "pass"),
+        "k6br2": ("1fca975bea0358d7c18b94f95623739c0516e559b893a62fb412ff3a1795d27c", "romov-board-01/modem-ba-r2", "pass"),
+    },
+    "evidence/romov-board-01/reached-k6b-modem-ba-c.json": {
+        "k6bcr1": ("7d84e4c5199e0bd1473f997e8f7eb634da2e80bcf2b4c1439c2632f00f1840f8", "romov-board-01/modem-ba-ctables-r1", "pass"),
+        "k6bcr2": ("7d84e4c5199e0bd1473f997e8f7eb634da2e80bcf2b4c1439c2632f00f1840f8", "romov-board-01/modem-ba-ctables-r2", "pass"),
+    },
+    "evidence/romov-board-01/reached-p6-restarts.json": {},  # image hash not recorded
+    "evidence/romov-coex-02/reached-p6-coex-rom.json": {
+        "coexr1": ("0ec934ca228bdd630dd9c719b949b5eaf6157eefeba005a382400f2034ad39cd", "romov-coex-02/coex-romtables-r1", "pass"),
+        "coexr2": ("0ec934ca228bdd630dd9c719b949b5eaf6157eefeba005a382400f2034ad39cd", "romov-coex-02/coex-romtables-r2", "pass"),
+    },
+    "evidence/romov-coex-02/reached-p6-coex-c.json": {
+        "coexcr1": ("bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe", "romov-coex-02/coex-ctables-r1", "pass"),
+        "coexcr2": ("bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe", "romov-coex-02/coex-ctables-r2", "pass"),
+    },
+}
+# Fail-then-pass on hardware: only a call of this C can change the outcome (rom-override-02, Bug #57).
+BEHAVIOURAL = {
+    "evidence/rom-override-02/bt-reached.json": (
+        "88af45293513310fd1f1a4d6fd8d26b017b53580c12b82780af23b1adc59535c", "rom-override-02/ble-board/run-10", "pass"),
+}
+
+# Note phrases that say what the evidence established (claims_audit.py, rom_override.py, candidates-04).
+LINKED_ONLY = re.compile(r"linked this C \(reach not shown\)|board reach not shown")
+NOT_LINKED = re.compile(r"ran an image that does not link this body")
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+METHODS = ("coverage", "trace", "override", "behavioural")
+OBS_KEYS = {"method", "image_sha256", "caller", "site", "workload", "result", "date", "evidence"}
+# Privacy: what a receipt must never carry (MACs, IPv4, serial ids, home or local paths, SSID/BSSID
+# fields, host names of the lab's machines).
+PRIVATE = [
+    ("MAC", re.compile(r"(?<![0-9A-Fa-f:])[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}(?![0-9A-Fa-f:])")),
+    ("IP", re.compile(r"(?<![\d.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\d.])")),
+    ("SERIAL", re.compile(r"/dev/|usb-Espressif|by-id")),
+    ("PATH", re.compile(r"(?:^|[\s\"'])(?:/|~/)|/home/|/Users/|(?:^|[\s\"'/])local/")),
+    ("RADIO", re.compile(r"(?i)\b(?:ssid|bssid|psk|passphrase|wlx[0-9a-f]{6,}|wlp\d|hci\d)\b")),
+    ("HOST", re.compile(r"\$(?:RIG_HOST|BUILD_HOST|DEV_HOST|HOST_)\w*|(?i:\btestq\b)")),
+]
+
+
+def rel(path):
+    return str(Path(path).resolve().relative_to(ROOT))
+
+
+def rom_caller(caller):
+    return caller.startswith("0x") and 0x40000000 <= int(caller, 16) < 0x40060000
+
+
+def valid_caller(caller):
+    return bool(caller) and (not caller.startswith("0x") or rom_caller(caller))
+
+
+def source_object(entry):
+    return Path(entry["source"]).name + ".obj" if entry.get("source") else None
+
+
+def archive_of(entry):
+    name = entry.get("archive") or "libnet80211.a"
+    name = "log_compressed/" + Path(name).name if "log_compressed/" in name else Path(name).name
+    return name, entry.get("archive_sha256") or NET80211_SHA
+
+
+def body_identity(entry):
+    name, sha = archive_of(entry)
+    return {"archive": name, "archive_sha256": sha, "member": entry["member"],
+            "section": entry["section"], "offset": entry["offset"]}
+
+
+def receipt_name(key):
+    return re.sub(r"[^A-Za-z0-9._-]", "_", key.replace("::", "__").replace("@", "_at_")) + ".json"
+
+
+def added_dates(root=ROOT):
+    """{repo path: YYYY-MM-DD the file was first committed} for fixture files."""
+    out = {}
+    text = subprocess.run(["git", "-C", str(root), "log", "--diff-filter=A", "--name-only", "--format=@%cs",
+                           "--", "evidence"], capture_output=True, text=True, check=True).stdout
+    date = None
+    for line in text.splitlines():
+        if line.startswith("@"):
+            date = line[1:]
+        elif line.strip():
+            out[line.strip()] = date  # log is newest first: the last write is the first commit
+    return out
+
+
+def job_date(path, fallback):
+    m = re.search(r"(20\d{2})(\d{2})(\d{2})T\d{6}", str(path))
+    return f"{m[1]}-{m[2]}-{m[3]}" if m else fallback
+
+
+def observation(method, image, caller, site, workload, result, date, evidence):
+    return {"method": method, "image_sha256": image, "caller": caller, "site": site, "workload": workload,
+            "result": result, "date": date, "evidence": evidence}
+
+
+STATIC_DEF = re.compile(r"^static\b[^;{=()]*?\b([A-Za-z_]\w*)\s*\(", re.M)
+
+
+def ambiguous_keys(entries, root=ROOT):
+    """Ledger keys whose symbol name a probe could confuse with another body: a second ledger key of
+    the same family and name (NAME and NAME@member), or a static function of that name in another
+    source file. coverage_report.py and romov_reach.py attribute by name, so their records for these
+    keys do not count (ledger-reach-01 found `timer_stop` (a static in ap_try_sa_query_process.c)
+    credited to libbttestmode's timer_stop, and the wl_offchan.o copy's reach credited to
+    offchan_in_progress@lmac.o). The trace method checks the source object and is not affected."""
+    by_symbol = collections.defaultdict(set)
+    for key in entries:
+        family = key.split("::")[0] if "::" in key else ""
+        by_symbol[(family, key.split("::")[-1].split("@")[0])].add(key)
+    out = {key for keys in by_symbol.values() if len(keys) > 1 for key in keys}
+    statics = collections.defaultdict(set)
+    for path in (Path(root) / "targets/esp32c3/baseline/main").rglob("*.c"):
+        for m in STATIC_DEF.finditer(path.read_text(errors="replace")):
+            statics[m.group(1)].add(str(path.relative_to(root)))
+    for key, entry in entries.items():
+        symbol = key.split("::")[-1].split("@")[0]
+        if statics.get(symbol, set()) - {entry.get("source")}:
+            out.add(key)
+    return out
+
+
+def collect(entries, root=ROOT, dates=None):
+    """{ledger key: [observation]} from every committed board observation (see module doc)."""
+    fixtures = Path(root) / "evidence"
+    dates = added_dates(root) if dates is None else dates
+    found = collections.defaultdict(list)
+    seen = set()
+    ambiguous = ambiguous_keys(entries, root)
+
+    def add(key, obs):
+        if obs["method"] in ("coverage", "override") and key in ambiguous:
+            return
+        ident = (key, obs["method"], obs["workload"], obs["caller"])
+        if ident not in seen:
+            seen.add(ident)
+            found[key].append(obs)
+
+    # coverage: ROUND/coverage.json where the source image passed
+    for cov in sorted(fixtures.rglob("coverage.json")):
+        directory = cov.parent
+        outcome, run = directory / "outcome.json", directory / "run.json"
+        if not (outcome.is_file() and run.is_file()):
+            continue
+        if json.loads(outcome.read_text())["scenarios"].get("source", {}).get("outcome") != "passed":
+            continue
+        image = json.loads(run.read_text())["images"]["source"]
+        workload = str(directory.relative_to(fixtures)).replace("/rounds/", "/")
+        path = str(cov.relative_to(root))
+        for row in json.loads(cov.read_text()).get("reached_bodies", []):
+            key, caller = row["key"], row.get("caller") or ""
+            if key in entries and entries[key]["member"] == row["member"] and valid_caller(caller):
+                add(key, observation("coverage", image, caller, None, workload, "pass",
+                                     job_date(directory, dates.get(path)), path))
+    # trace: link-audit observed callers on the entry's own source object
+    for audit in sorted(fixtures.rglob("link-audit.json")):
+        data = json.loads(audit.read_text())
+        if not isinstance(data, dict) or not data.get("application_sha256"):
+            continue
+        directory = audit.parent
+        outcome = directory / "outcome.json"
+        result = "reached; run outcome not recorded"
+        if outcome.is_file():
+            if json.loads(outcome.read_text())["scenarios"].get("source", {}).get("outcome") != "passed":
+                continue
+            result = "pass"
+        path = str(audit.relative_to(root))
+        workload = str(directory.relative_to(fixtures)).replace("/rounds/", "/")
+        for name, row in (data.get("functions") or {}).items():
+            entry = entries.get(name)
+            if not entry or entry["member"] != row.get("member"):
+                continue
+            obj = source_object(entry)
+            if not obj or not (row.get("source_object") or "").endswith(f"({obj})"):
+                continue
+            calls = [row] + list(row.get("observed_callers") or [])
+            for call in calls:
+                caller = call.get("observed_caller") or ""
+                if valid_caller(caller):
+                    add(name, observation("trace", data["application_sha256"], caller, call.get("call_address"),
+                                          workload, result, job_date(directory, dates.get(path)), path))
+    # override: ROM-override coverage runs whose images the fixtures record
+    sys.path.insert(0, str(Path(root) / "tools"))
+    sys.path.insert(0, str(Path(root) / "tools/rom-override"))
+    try:
+        import graded_built_audit
+        import rom_override
+    finally:
+        sys.path.pop(0)
+        sys.path.pop(0)
+    keys = {(symbol, family): key for key, symbol, family, _ in graded_built_audit.ledger_entries(Path(root) / "ledger/esp32c3.json")}
+    for path, family in rom_override.REACHED.items():
+        report = json.loads((Path(root) / path).read_text())
+        if path in BEHAVIOURAL:
+            image, workload, result = BEHAVIOURAL[path]
+            for symbol, row in report.items():
+                key = keys.get((symbol, family))
+                if key and (symbol, family) not in rom_override.HISTORICAL_REACHED:
+                    add(key, observation("behavioural", image, row["caller"], None, workload, result,
+                                         dates.get(path), path))
+            continue
+        runs = OVERRIDE_RUNS[path]
+        for symbol, row in report.get("reached", report).items():
+            key = keys.get((symbol, family))
+            if not key or (symbol, family) in rom_override.HISTORICAL_REACHED:
+                continue
+            for label, caller in row.items():
+                if not label.startswith("caller_") or label[len("caller_"):] not in runs:
+                    continue
+                image, workload, result = runs[label[len("caller_"):]]
+                if valid_caller(caller):
+                    add(key, observation("override", image, caller, None, workload, result, dates.get(path), path))
+    return found
+
+
+def text_of(entry):
+    return entry.get("notes", "") + " || " + entry.get("contract", "")
+
+
+def classify_entry(entry, observations):
+    """('a', None) | ('b'|'c', candidate_class, reason)."""
+    if observations:
+        return "a", None, None
+    text = text_of(entry)
+    if entry.get("runs_from") == "rom":
+        return "b", "rom-bound", ("a normal link runs the mask-ROM copy, and no ROM-override board run with a "
+                                  "recorded image hash showed this C reached from a real caller")
+    if entry.get("runs_from") == "stub":
+        return "b", "stub-bound", "the name is bound to 0 in this configuration: neither this C nor ROM runs"
+    if LINKED_ONLY.search(text):
+        return "b", "linked-reach-unshown", ("an image linked this C, but no committed board observation "
+                                             "(coverage, trace probe or override run) shows a caller reaching it")
+    if NOT_LINKED.search(text):
+        return "b", "not-linked-reach-unshown", ("the cited board run ran an image that does not link this body, "
+                                                 "and no committed board observation shows it reached")
+    return "c", "reach-unclear", ("no committed board observation shows a caller reaching this C, and the "
+                                  "evidence does not establish linkage (failed closed)")
+
+
+def classify(ledger, found):
+    rows = {}
+    for key, entry in ledger["entries"].items():
+        if entry["coverage"] != "whole":
+            continue
+        klass, cclass, reason = classify_entry(entry, found.get(key))
+        rows[key] = {"class": klass, "candidate_class": cclass, "reason": reason,
+                     "evidence": entry.get("evidence"),
+                     "observations": len(found.get(key, ())),
+                     "methods": sorted({o["method"] for o in found.get(key, ())})}
+    return rows
+
+
+# A whole entry's notes must not still say what was true before its reach was attributed.
+STALE_REACH_NOTE = re.compile(r"(?i)\b(?:board )?reach (?:was )?not shown\b")
+
+
+def reconcile_notes(ledger, receipts_root=ROOT, today=TODAY):
+    """Date-qualify a stale "board reach not shown" in each whole entry's notes and say what showed reach.
+
+    Only entries that are whole with a reach receipt are touched; the old sentence is kept, qualified with
+    the date of the evidence it came from (the first date in the note's fixture), and the receipt's first
+    observation is named. Returns the keys changed."""
+    changed = []
+    for key, entry in ledger["entries"].items():
+        notes = entry.get("notes") or ""
+        if entry["coverage"] != "whole" or not entry.get("reach_receipt") or not STALE_REACH_NOTE.search(notes):
+            continue
+        receipt = json.loads((Path(receipts_root) / entry["reach_receipt"]).read_text())
+        obs = receipt["observations"][0]
+        source = re.match(r"\s*([\w.-]+):", notes)
+        since = fixture_date(source.group(1)) if source else None
+        when = (f"as of {source.group(1)}" + (f" ({since})" if since else "")) if source else "at the time"
+        notes = STALE_REACH_NOTE.sub(f"board reach was not yet shown {when}", notes)
+        entry["notes"] = (notes.rstrip() + f" {today} ledger-reach-01: the {obs['method']} observation already recorded in "
+                          f"{obs['workload']} ({obs['date']}, caller {obs['caller']}) was attributed to this entry; "
+                          f"whole with reach receipt {entry['reach_receipt']}.")
+        changed.append(key)
+    return changed
+
+
+def fixture_date(name):
+    """The commit date that added evidence/NAME, or None."""
+    out = subprocess.run(["git", "-C", str(ROOT), "log", "--diff-filter=A", "--format=%cs", "--", f"evidence/{name}"],
+                         capture_output=True, text=True)
+    dates = out.stdout.split()
+    return dates[-1] if out.returncode == 0 and dates else None
+
+
+def make_receipt(key, entry, observations):
+    rank = {m: i for i, m in enumerate(METHODS)}
+    obs = sorted(observations, key=lambda o: (rank.get(o["method"], len(rank)), o["result"] != "pass",
+                                              o["date"] or "", o["workload"], o["caller"]))
+    return {"schema": SCHEMA, "ledger_key": key, "body": body_identity(entry),
+            "observations": obs[:MAX_OBSERVATIONS], "observations_total": len(obs)}
+
+
+def apply(ledger, rows, found, receipts=RECEIPTS, today=TODAY):
+    receipts = Path(receipts)
+    receipts.mkdir(parents=True, exist_ok=True)
+    names = {}
+    counts = collections.Counter()
+    for key, row in rows.items():
+        entry = ledger["entries"][key]
+        if row["class"] == "a":
+            name = receipt_name(key)
+            if name in names and names[name] != key:
+                raise SystemExit(f"receipt name collision: {key} and {names[name]}")
+            names[name] = key
+            (receipts / name).write_text(json.dumps(make_receipt(key, entry, found[key]), indent=1) + "\n")
+            entry["reach_receipt"] = f"tools/reach-receipts/{name}"
+            counts["receipts"] += 1
+        else:
+            entry["coverage"] = "candidate"
+            entry["candidate_class"] = row["candidate_class"]
+            entry["candidate_reason"] = row["reason"]
+            entry["candidate_evidence"] = CLASSIFICATION_REL
+            entry["demoted"] = (f"{today} ledger-reach-01: whole -> candidate (class {row['class']}): "
+                                "no reach receipt; whole needs a board run showing a real caller reaching this C")
+            entry.pop("reach_receipt", None)
+            counts[f"demoted {row['candidate_class']}"] += 1
+    # receipts of entries that are no longer whole go away
+    for path in receipts.glob("*.json"):
+        if path.name not in names and not any(e.get("reach_receipt", "").endswith("/" + path.name)
+                                              for e in ledger["entries"].values() if e["coverage"] == "whole"):
+            path.unlink()
+            counts["stale receipts removed"] += 1
+    return counts
+
+
+def demote(entry, candidate_class, reason, today=None, evidence=CLASSIFICATION_REL, by="ledger-reach-01"):
+    """Demote one whole entry that lacks reach evidence (used by claims_audit --apply)."""
+    today = today or __import__("datetime").date.today().isoformat()
+    entry["coverage"] = "candidate"
+    entry["candidate_class"] = candidate_class
+    entry["candidate_reason"] = reason
+    entry["candidate_evidence"] = evidence
+    entry["demoted"] = f"{today} {by}: whole -> candidate: {reason}"
+    entry.pop("reach_receipt", None)
+
+
+def privacy_findings(text):
+    found = [name for name, pattern in PRIVATE if pattern.search(text)]
+    import importlib.util  # public tree: lab host names are checked by digest (tools/privacy_rules.py)
+    spec = importlib.util.spec_from_file_location("privacy_rules", Path(__file__).resolve().parent / "privacy_rules.py")
+    rules = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rules)
+    if "HOST" not in found and any(rules.deny_hits(line) for line in text.splitlines()):
+        found.append("HOST")
+    return found
+
+
+def receipt_problems(key, entry, receipt, root=ROOT, evidence_files=True):
+    problems = []
+    if receipt.get("schema") != SCHEMA:
+        problems.append("schema")
+    if receipt.get("ledger_key") != key:
+        problems.append(f"ledger_key {receipt.get('ledger_key')!r}")
+    if receipt.get("body") != body_identity(entry):
+        problems.append("body identity differs from the ledger entry")
+    observations = receipt.get("observations") or []
+    if not observations:
+        problems.append("no observation")
+    for i, obs in enumerate(observations):
+        if set(obs) != OBS_KEYS:
+            problems.append(f"observation {i}: keys {sorted(set(obs) ^ OBS_KEYS)}")
+            continue
+        if obs["method"] not in METHODS:
+            problems.append(f"observation {i}: method {obs['method']!r}")
+        if not HEX64.match(obs["image_sha256"] or ""):
+            problems.append(f"observation {i}: image_sha256")
+        if not valid_caller(obs["caller"] or ""):
+            problems.append(f"observation {i}: caller")
+        if not obs["workload"] or not obs["result"]:
+            problems.append(f"observation {i}: workload/result")
+        if not DATE.match(obs["date"] or ""):
+            problems.append(f"observation {i}: date")
+        if not (obs["evidence"] or "").startswith("evidence/") or \
+                evidence_files and not (Path(root) / obs["evidence"]).is_file():
+            problems.append(f"observation {i}: evidence {obs['evidence']!r}")
+    problems += [f"privacy: {p}" for p in privacy_findings(json.dumps(receipt))]
+    return problems
+
+
+def check(ledger, root=ROOT, evidence_files=True):
+    """[(key, problem)]: the whole-needs-a-reach-receipt invariant over a parsed ledger.
+
+    evidence_files=False (check --without-evidence) is for trees that do not carry the evidence
+    archive (the public tree): each observation's evidence path must still have the right form,
+    but the file itself is not required. Everything else is checked the same way."""
+    violations = []
+    referenced = set()
+    receipts = Path(root) / "tools/reach-receipts"
+    for key, entry in ledger["entries"].items():
+        if entry["coverage"] != "whole":
+            if entry.get("reach_receipt"):
+                if entry["coverage"] == "unverified" and entry.get("prior_coverage") == "whole":
+                    referenced.add(Path(entry["reach_receipt"]).name)  # kept for its restore
+                else:
+                    violations.append((key, f"coverage {entry['coverage']} but names a reach_receipt"))
+            continue
+        if STALE_REACH_NOTE.search(entry.get("notes") or ""):
+            violations.append((key, "whole, but its notes still say reach was not shown (reach_receipts.py notes)"))
+        path = entry.get("reach_receipt")
+        if not path:
+            violations.append((key, "whole without reach_receipt"))
+            continue
+        file = Path(root) / path
+        if not path.startswith("tools/reach-receipts/") or not file.is_file():
+            violations.append((key, f"reach_receipt {path} missing"))
+            continue
+        referenced.add(file.name)
+        try:
+            receipt = json.loads(file.read_text())
+        except ValueError:
+            violations.append((key, f"{path}: not JSON"))
+            continue
+        violations += [(key, f"{path}: {p}") for p in receipt_problems(key, entry, receipt, root, evidence_files)]
+    if receipts.is_dir():
+        for file in receipts.glob("*.json"):
+            if file.name not in referenced:
+                violations.append((file.name, "receipt not referenced by any whole entry"))
+    return violations
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=("classify", "apply", "check", "notes"))
+    parser.add_argument("--without-evidence", action="store_true",
+                        help="check: the evidence archive is absent; check evidence paths by form only")
+    args = parser.parse_args(argv)
+    ledger = json.loads(LEDGER.read_text())
+    if args.command == "check":
+        violations = check(ledger, evidence_files=not args.without_evidence)
+        for key, problem in violations[:40]:
+            print(f"  {key}: {problem}")
+        counts = collections.Counter(e["coverage"] for e in ledger["entries"].values())
+        print(f"reach invariant: {len(violations)} violation(s); coverage " +
+              ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+        return 1 if violations else 0
+    if args.command == "notes":
+        changed = reconcile_notes(ledger)
+        if changed:
+            LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        print(f"notes reconciled: {len(changed)}", *changed)
+        return 0
+    found = collect(ledger["entries"])
+    rows = classify(ledger, found)
+    summary = collections.Counter(r["class"] for r in rows.values())
+    by_class = collections.Counter((r["class"], r["candidate_class"]) for r in rows.values())
+    print("whole entries:", len(rows), dict(sorted(summary.items())))
+    for (k, c), n in sorted(by_class.items(), key=lambda t: (t[0][0], str(t[0][1]))):
+        print(f"  ({k}) {c or 'reach shown'}: {n}")
+    if args.command == "classify":
+        return 0
+    CLASSIFICATION.parent.mkdir(parents=True, exist_ok=True)
+    # A later run classifies only what is whole then; earlier demotions keep their rows.
+    merged = json.loads(CLASSIFICATION.read_text())["entries"] if CLASSIFICATION.is_file() else {}
+    merged.update(rows)
+    total = collections.Counter(r["class"] for r in merged.values())
+    by_merged = collections.Counter(str(r["candidate_class"] or "reach shown") for r in merged.values())
+    CLASSIFICATION.write_text(json.dumps({
+        "_doc": "ledger-reach-01 (2026-12-05): every entry that was coverage 'whole' at main 92109d57c, sorted by "
+                "the board reach its committed evidence shows (tools/reach_receipts.py classify). Class a keeps "
+                "'whole' with a reach receipt; b and c were demoted to 'candidate'.",
+        "summary": {"a": total["a"], "b": total["b"], "c": total["c"]},
+        "by_candidate_class": dict(sorted(by_merged.items())),
+        "entries": merged}, indent=1, sort_keys=True) + "\n")
+    counts = apply(ledger, rows, found)
+    LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+    print("applied:", dict(counts))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

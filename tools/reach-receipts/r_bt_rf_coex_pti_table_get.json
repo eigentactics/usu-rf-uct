@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_bt_rf_coex_pti_table_get",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_coexist.o",
+  "section": ".text.r_bt_rf_coex_pti_table_get",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "af30d60ddfe7e89fb0ccda4de830de7a78b70f1a8aff507a8b2cfaf31ef7f04c",
+   "caller": "r_rwip_wlcoex_set",
+   "site": null,
+   "workload": "romov-cov-04/shard-16of16",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 1
+}

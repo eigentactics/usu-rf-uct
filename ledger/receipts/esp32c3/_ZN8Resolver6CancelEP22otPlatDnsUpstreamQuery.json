@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_dns_upstream_resolver.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZN8Resolver6CancelEP22otPlatDnsUpstreamQuery"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZN8Resolver6CancelEP22otPlatDnsUpstreamQuery",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZN8Resolver6CancelEP22otPlatDnsUpstreamQuery.c",
+  "published_sha256": "cf3a18c1db3b210840f6c087cabffd6ba095a98ac06eeb9aaca503fdeefb6450",
+  "sha256": "0ba9a69c1e26c4fe7093f68cca4ef87bb48f89e129120b9643ca8366c5fa031b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_schedule.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_send_block_deinit"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_send_block_deinit",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_send_block_deinit.c",
+  "published_sha256": "38f7dbecbc955dc7920183c65f488740ab7901109d053d36399359b479b06bd4",
+  "sha256": "ef8630d092b4d0c4836921858733403c62d689cc33b9e137be96441389a87c0a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

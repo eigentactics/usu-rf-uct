@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "ble_log_async_output.o",
+  "offset": 0,
+  "section": ".text.ble_log_async_task_func"
+ },
+ "branch_coverage": "0/1",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "btdm_flash::ble_log_async_task_func",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/ble_log_async_task_func.c",
+  "published_sha256": "b915de50c9cc809c0aca2d797e2223c635acc63f7d858beae28f208dd1d03a8b",
+  "sha256": "a55a787d584e69c94b391978fd33e0e30c0b50accf8a8debec21affaf8c5d54d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

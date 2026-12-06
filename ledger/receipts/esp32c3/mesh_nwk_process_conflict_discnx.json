@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_parent.o",
+  "offset": 0,
+  "section": ".text.mesh_nwk_process_conflict_discnx"
+ },
+ "branch_coverage": "1/2",
+ "coverage": "candidate",
+ "date": "2026-12-01",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 12,
+  "digest": "42f70d2c0024e86afe6990942a63e548ea86818f8f71ba1b59111d84be84fb13"
+ },
+ "historical": false,
+ "ledger_key": "mesh_nwk_process_conflict_discnx",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7a4146c3b3640e9d4d850ad611ad12de62ee0e7c1f2aee100eef6e8afe92cc23",
+  "recorded_in_commit": "e451a208f95553450c1141f57d03ca8585a59974"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_process_conflict_discnx.c",
+  "published_sha256": "89a143c6d6fe8bc7af9377b4a33a76411ac3b0ccf743506b2c4e53ce2c68fcfb",
+  "sha256": "2b411674cc8a22fc2de9ed55296100bee98b2ca3b46076b19798d4f0a9dac421"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

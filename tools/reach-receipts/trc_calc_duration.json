@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "trc_calc_duration",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "trc.o",
+  "section": ".text.trc_calc_duration",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed",
+   "caller": "rcUpdateRate",
+   "site": null,
+   "workload": "romov-cov-01/control-cov-r1",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-01/reached.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed",
+   "caller": "rcUpdateRate",
+   "site": null,
+   "workload": "romov-cov-01/control-cov-r2",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-01/reached.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "99ec2d88c18440e641def71e3c11629e616713a096bd04704799c12b4d18fded",
+   "caller": "rcUpdateRate",
+   "site": null,
+   "workload": "romov-cov-01/control-covc-r1",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-01/reached.json"
+  }
+ ],
+ "observations_total": 14
+}

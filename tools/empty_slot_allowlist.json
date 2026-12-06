@@ -1,0 +1,4 @@
+{
+ "_doc": "Constant ROM-table references graded_built_audit.py --static flash accepts although btdm_flash_rom_tables.c leaves the slot empty. Each entry: {\"source\", \"table\", \"offset\" (bytes), \"reason\"}; an entry without a written reason, or that matches no empty slot, fails the audit. Starts empty (rulings #1307, #1309).",
+ "entries": []
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "librftest.a",
+  "archive_sha256": "2502788b25b8e52d71fdb52ebad4f73ae91a2af949d7444d92010c07ca0dd6b0",
+  "member": "rf_test.o",
+  "offset": 0,
+  "section": ".text.esp_chg_freqoff"
+ },
+ "branch_coverage": "6/6",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_chg_freqoff",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_chg_freqoff.c",
+  "published_sha256": "d09e17969316463dbaef5efffc539b40beb58180a8ea3691e1836417f3ba1895",
+  "sha256": "4fbdcc36ed60cc0961c10887f0b00fbcea619ef87ac0076d0717d5ef460f566b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

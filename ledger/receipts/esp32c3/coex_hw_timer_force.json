@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "coexist_hw.o",
+  "offset": 0,
+  "section": ".text.coex_hw_timer_force"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "coex_hw_timer_force",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/coex_hw_timer_force.c",
+  "published_sha256": "1c3ac5a340a6e7be9c7792ebc7cd434aade15702bed38b8d989689c6c31af368",
+  "sha256": "22deddb9e3a3a781ed7b3e4ac65ba5c38ac81cb1da8e19c16d9d7b0a690f7801"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

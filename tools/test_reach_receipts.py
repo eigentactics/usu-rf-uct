@@ -1,0 +1,202 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""reach_receipts.py: "whole" needs a reach receipt (board evidence of a real caller reaching the C).
+
+The repository ledger must satisfy the invariant; the unit cases show that each realistic way of
+breaking it (a link-only "whole", a receipt for another body, a receipt carrying private data, an
+unresolved caller) is caught.
+"""
+import _needs  # noqa: E402  (public tree: tier skips, tools/_needs.py)
+_needs.guard_module(__name__)
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+try:
+    import ledger_sync
+    import reach_receipts as rr
+finally:
+    sys.path.pop(0)
+
+ENTRY = {"member": "ieee80211_scan.o", "section": ".text.foo", "offset": 0, "source": "targets/esp32c3/baseline/main/foo.c",
+         "coverage": "whole", "contract": "", "evidence": "evidence/x/link-audit.json"}
+
+
+def observation(**over):
+    obs = {"method": "coverage", "image_sha256": "ab" * 32, "caller": "scan_parse_beacon", "site": None,
+           "workload": "candidates-01/p1-20261129T205903-d10b15/02.1", "result": "pass", "date": "2026-11-29",
+           "evidence": "evidence/ev.json"}
+    obs.update(over)
+    return obs
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "tools/reach-receipts").mkdir(parents=True)
+        (self.root / "evidence").mkdir(parents=True)
+        (self.root / "evidence/ev.json").write_text("{}")
+        self.ledger = {"entries": {"foo": dict(ENTRY, reach_receipt="tools/reach-receipts/foo.json")}}
+        self.write(rr.make_receipt("foo", ENTRY, [observation()]))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, receipt, name="foo.json"):
+        (self.root / "tools/reach-receipts" / name).write_text(json.dumps(receipt))
+
+    def problems(self):
+        return [p for _, p in rr.check(self.ledger, self.root)]
+
+
+class Invariant(Fixture):
+    def test_valid_receipt_passes(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_link_only_whole_is_rejected(self):
+        del self.ledger["entries"]["foo"]["reach_receipt"]
+        self.assertIn("whole without reach_receipt", self.problems())
+
+    def test_missing_receipt_file(self):
+        (self.root / "tools/reach-receipts/foo.json").unlink()
+        self.assertTrue(any("missing" in p for p in self.problems()))
+
+    def test_receipt_for_another_body(self):
+        other = dict(ENTRY, member="ieee80211_ioctl.o")
+        self.write(rr.make_receipt("foo", other, [observation()]))
+        self.assertTrue(any("body identity" in p for p in self.problems()))
+        self.write(rr.make_receipt("bar", ENTRY, [observation()]))
+        self.assertTrue(any("ledger_key" in p for p in self.problems()))
+
+    def test_empty_or_incomplete_observations(self):
+        self.write(rr.make_receipt("foo", ENTRY, []))
+        self.assertIn("foo.json: no observation", " ".join(self.problems()))
+        for bad in ({"image_sha256": "1234"}, {"date": "yesterday"}, {"caller": ""},
+                    {"caller": "0x3fc80000"},  # unresolved non-ROM address: not a caller
+                    {"evidence": "evidence/gone.json"}, {"method": "static-reference"}):
+            self.write(rr.make_receipt("foo", ENTRY, [observation(**bad)]))
+            self.assertTrue(self.problems(), bad)
+
+    def test_without_evidence_checks_the_evidence_path_by_form_only(self):
+        # the public tree ships receipts and ledger but not evidence/
+        self.write(rr.make_receipt("foo", ENTRY, [observation(evidence="evidence/gone.json")]))
+        self.assertTrue(self.problems())
+        self.assertEqual([p for _, p in rr.check(self.ledger, self.root, evidence_files=False)], [])
+        self.write(rr.make_receipt("foo", ENTRY, [observation(evidence="local/run.json")]))
+        self.assertTrue([p for _, p in rr.check(self.ledger, self.root, evidence_files=False)])
+
+    def test_whole_entry_whose_notes_say_reach_not_shown_fails(self):
+        for note in ("x: linked; board reach not shown.", "reach not shown", "Board reach was not shown on hardware."):
+            self.ledger["entries"]["foo"]["notes"] = note
+            self.assertTrue(any("notes still say reach was not shown" in p for p in self.problems()), note)
+        self.ledger["entries"]["foo"]["coverage"] = "candidate"
+        del self.ledger["entries"]["foo"]["reach_receipt"]
+        self.assertFalse(any("notes still say" in p for p in self.problems()))   # true of a candidate
+
+    def test_notes_are_date_qualified_and_name_the_observation(self):
+        self.ledger["entries"]["foo"]["notes"] = "candidates-04: linked; board reach not shown."
+        self.assertEqual(rr.reconcile_notes(self.ledger, self.root), ["foo"])
+        notes = self.ledger["entries"]["foo"]["notes"]
+        self.assertIn("board reach was not yet shown as of candidates-04", notes)
+        self.assertIn("was attributed to this entry; whole with reach receipt tools/reach-receipts/foo.json", notes)
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(rr.reconcile_notes(self.ledger, self.root), [])        # idempotent
+
+    def test_rom_caller_address_is_accepted(self):
+        self.write(rr.make_receipt("foo", ENTRY, [observation(caller="0x400458fc")]))
+        self.assertEqual(self.problems(), [])
+
+    def test_private_data_is_rejected(self):
+        for leak in ("02:43:33:50:52:01", "10.0.1.20", "/srv/x.log", "/dev/serial/by-id/<your-board>",
+                     "local/cumulative-check/removed/c3_diagnostic.elf", "$RIG_HOST_2", "ssid C3-Test"):
+            self.write(rr.make_receipt("foo", ENTRY, [observation(workload=leak)]))
+            self.assertTrue(any(p.startswith("foo.json: privacy") or "privacy" in p for p in self.problems()), leak)
+
+    def test_receipt_on_a_candidate_and_orphans(self):
+        self.ledger["entries"]["foo"]["coverage"] = "candidate"
+        self.assertTrue(any("names a reach_receipt" in p for p in self.problems()))
+        # unverified with prior whole keeps its receipt for the restore
+        self.ledger["entries"]["foo"].update(coverage="unverified", prior_coverage="whole")
+        self.assertEqual(self.problems(), [])
+        del self.ledger["entries"]["foo"]["reach_receipt"]
+        self.assertIn("receipt not referenced by any whole entry", self.problems())
+
+
+class Classification(unittest.TestCase):
+    def test_classes(self):
+        self.assertEqual(rr.classify_entry(ENTRY, [observation()])[0], "a")
+        linked = dict(ENTRY, notes="the paired ESP32-C3 board run (capture-X) linked this C (reach not shown).")
+        self.assertEqual(rr.classify_entry(linked, [])[:2], ("b", "linked-reach-unshown"))
+        self.assertEqual(rr.classify_entry(dict(ENTRY, notes="board reach not shown."), [])[:2],
+                         ("b", "linked-reach-unshown"))
+        self.assertEqual(rr.classify_entry(dict(ENTRY, runs_from="rom"), [])[:2], ("b", "rom-bound"))
+        self.assertEqual(rr.classify_entry(dict(ENTRY, runs_from="stub"), [])[:2], ("b", "stub-bound"))
+        self.assertEqual(rr.classify_entry(dict(ENTRY, notes="... ran an image that does not link this body"), [])[:2],
+                         ("b", "not-linked-reach-unshown"))
+        # prose that sounds like reach is not evidence: no observation, fail closed
+        self.assertEqual(rr.classify_entry(dict(ENTRY, notes="paired ESP32-C3 board verified"), [])[:2],
+                         ("c", "reach-unclear"))
+
+    def test_apply_demotes_without_touching_evidence(self):
+        ledger = {"entries": {"foo": dict(ENTRY), "bar": dict(ENTRY, section=".text.bar")}}
+        found = {"foo": [observation()]}
+        rows = rr.classify(ledger, found)
+        with tempfile.TemporaryDirectory() as tmp:
+            before = copy.deepcopy(ledger)
+            counts = rr.apply(ledger, rows, found, receipts=tmp, today="2026-12-05")
+            self.assertEqual(counts["receipts"], 1)
+            self.assertTrue((Path(tmp) / "foo.json").is_file())
+        bar = ledger["entries"]["bar"]
+        self.assertEqual((bar["coverage"], bar["candidate_class"]), ("candidate", "reach-unclear"))
+        self.assertTrue(bar["demoted"].startswith("2026-12-05 ledger-reach-01: whole -> candidate"))
+        for key in ("foo", "bar"):
+            for field, value in before["entries"][key].items():
+                if field != "coverage":
+                    self.assertEqual(ledger["entries"][key][field], value, (key, field))
+
+
+class LedgerSync(unittest.TestCase):
+    def test_oracle_pass_does_not_restore_whole_without_receipt(self):
+        ledger = {"entries": {"a": dict(ENTRY, coverage="unverified", prior_coverage="whole", unverified_reason="x"),
+                              "b": dict(ENTRY, coverage="unverified", prior_coverage="whole", unverified_reason="x",
+                                        reach_receipt="tools/reach-receipts/b.json")}}
+        ledger_sync.sync(ledger, {"a": ("passed", None, None), "b": ("passed", None, None)})
+        self.assertEqual(ledger["entries"]["a"]["coverage"], "candidate")
+        self.assertEqual(ledger["entries"]["a"]["candidate_class"], "reach-unclear")
+        self.assertEqual(ledger["entries"]["b"]["coverage"], "whole")
+
+
+class RepositoryLedger(unittest.TestCase):
+    def test_every_whole_entry_has_a_valid_reach_receipt(self):
+        ledger = json.loads(rr.LEDGER.read_text())
+        self.assertEqual(rr.check(ledger), [])
+        self.assertTrue(any(e["coverage"] == "whole" for e in ledger["entries"].values()))
+
+    def test_every_whole_entry_has_a_valid_reach_receipt_without_evidence(self):
+        # what tools/check.sh runs in the public tree (reach_receipts.py check --without-evidence)
+        self.assertEqual(rr.main(["check", "--without-evidence"]), 0)
+
+    def test_receipts_match_the_committed_evidence(self):
+        """Each receipt's observations are still found by collect() over the committed fixtures."""
+        ledger = json.loads(rr.LEDGER.read_text())
+        found = rr.collect(ledger["entries"])
+        for key, entry in ledger["entries"].items():
+            if entry["coverage"] != "whole":
+                continue
+            receipt = json.loads((ROOT / entry["reach_receipt"]).read_text())
+            live = {json.dumps(o, sort_keys=True) for o in found.get(key, ())}
+            for obs in receipt["observations"]:
+                self.assertIn(json.dumps(obs, sort_keys=True), live, key)
+
+
+_needs.apply(globals())
+
+
+if __name__ == "__main__":
+    unittest.main()

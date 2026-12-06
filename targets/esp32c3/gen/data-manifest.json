@@ -1,0 +1,3714 @@
+{
+ "about": "Inputs for targets/esp32c3/gen/regen-data.py: which retail data objects each generated C file transcribes (names and sections only; the bytes come from your SDK).",
+ "files": [
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_brc_srv.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "brc_srv.c.o",
+   "objects": [
+    {
+     "symbol": "brc_server_lock"
+    },
+    {
+     "symbol": "brc_srv"
+    },
+    {
+     "symbol": "bt_mesh_brc_srv_cb"
+    },
+    {
+     "symbol": "bt_mesh_brc_srv_op"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_cm_data.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "cm_data.c.o",
+   "objects": [
+    {
+     "symbol": "comp_0"
+    },
+    {
+     "symbol": "comp_1"
+    },
+    {
+     "symbol": "comp_128"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_df.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "df.c.o",
+   "objects": [
+    {
+     "symbol": "fsm_list"
+    },
+    {
+     "symbol": "fsm_mutex"
+    },
+    {
+     "symbol": "dep_node_update_send_cb"
+    },
+    {
+     "symbol": "path_cfm_send_cb"
+    },
+    {
+     "symbol": "path_echo_reply_send_cb"
+    },
+    {
+     "symbol": "path_echo_req_send_cb"
+    },
+    {
+     "symbol": "path_reply_send_cb"
+    },
+    {
+     "symbol": "path_req_send_cb"
+    },
+    {
+     "symbol": "path_req_solic_send_cb"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_df_srv.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "df_srv.c.o",
+   "objects": [
+    {
+     "symbol": "df_srv"
+    },
+    {
+     "symbol": "bt_mesh_df_srv_cb"
+    },
+    {
+     "symbol": "bt_mesh_df_srv_op"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_init.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "init.c.o",
+   "objects": [
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_BEACON",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_BEACON",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_BLE",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_BLE",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_DATA",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_DATA",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_FRIEND",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_FRIEND",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_PROV",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_PROV",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_PROXY_SOLIC",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_PROXY_SOLIC",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_RELAY_DATA",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_RELAY_DATA",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_TYPES_NUM",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_TYPES_NUM",
+     "offset": 0
+    },
+    {
+     "local": "__meshlib_var_BLE_MESH_ADV_URI",
+     "section": ".sdata.__meshlib_var_BLE_MESH_ADV_URI",
+     "offset": 0
+    },
+    {
+     "symbol": "bt_mesh_v11_commit_str"
+    },
+    {
+     "symbol": "mesh_ext_config"
+    },
+    {
+     "symbol": "mesh_ext_funcs"
+    }
+   ],
+   "aliases": [],
+   "weak": [
+    "__meshlib_var_BLE_MESH_ADV_BEACON",
+    "__meshlib_var_BLE_MESH_ADV_BLE",
+    "__meshlib_var_BLE_MESH_ADV_DATA",
+    "__meshlib_var_BLE_MESH_ADV_FRIEND",
+    "__meshlib_var_BLE_MESH_ADV_PROV",
+    "__meshlib_var_BLE_MESH_ADV_PROXY_SOLIC",
+    "__meshlib_var_BLE_MESH_ADV_RELAY_DATA",
+    "__meshlib_var_BLE_MESH_ADV_TYPES_NUM",
+    "__meshlib_var_BLE_MESH_ADV_URI"
+   ],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_odp_srv.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "odp_srv.c.o",
+   "objects": [
+    {
+     "symbol": "odp_srv"
+    },
+    {
+     "symbol": "bt_mesh_odp_srv_cb"
+    },
+    {
+     "symbol": "bt_mesh_odp_srv_op"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/ble_mesh/ble_mesh_data_prb_srv.c",
+   "archive": "components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a",
+   "member": "prb_srv.c.o",
+   "objects": [
+    {
+     "symbol": "prb_srv"
+    },
+    {
+     "symbol": "bt_mesh_prb_srv_cb"
+    },
+    {
+     "symbol": "bt_mesh_prb_srv_op"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "ble_mesh::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_arch_main.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "arch_main.o",
+   "objects": [
+    {
+     "symbol": "g_ble_con_interval_min"
+    },
+    {
+     "symbol": "pll_track_state"
+    },
+    {
+     "local": "w57_arch_main_CSWTCH_532",
+     "section": ".rodata.CSWTCH.532",
+     "offset": 0
+    },
+    {
+     "symbol": "s_btdm_state"
+    },
+    {
+     "local": "w57_arch_main_counter_0",
+     "section": ".bss.counter.0",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_coex_schm.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "coex_schm.o",
+   "objects": [
+    {
+     "symbol": "coex_schm_btdm_env"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_flash.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "flash.o",
+   "objects": [
+    {
+     "symbol": "vflash_mem"
+    },
+    {
+     "symbol": "flash_env"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_hci_msg.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "hci_msg.o",
+   "objects": [
+    {
+     "symbol": "hci_cmd_desc_tab_vs_esp_eco"
+    },
+    {
+     "symbol": "hci_evt_le_desc_tab_esp"
+    },
+    {
+     "symbol": "hci_evt_le_desc_tab"
+    },
+    {
+     "symbol": "hci_evt_desc_tab"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_vs"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_le"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_stat_par"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_info_par"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_ctrl_bb"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_lk_ctrl"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_vs_esp_hack"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_hl_itf.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "hl_itf.o",
+   "objects": [
+    {
+     "symbol": "s_hli_null_funcs"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_intc.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "intc.o",
+   "objects": [
+    {
+     "symbol": "bt_bb_intr_handle"
+    },
+    {
+     "symbol": "rwble_intr_handle"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_ip_funcs.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "ip_funcs.o",
+   "objects": [
+    {
+     "symbol": "r_cca_funcs_ro"
+    },
+    {
+     "symbol": "r_ip_funcs_ro"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_llc_hci.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llc_hci.o",
+   "objects": [
+    {
+     "symbol": "ble_acl_data_tx_cb"
+    },
+    {
+     "symbol": "ble_acl_data_rx_cb"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_llc_llcp.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llc_llcp.o",
+   "objects": [
+    {
+     "symbol": "llc_enc_state"
+    },
+    {
+     "symbol": "llcp_pdu_handler"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_lld.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "lld.o",
+   "objects": [
+    {
+     "symbol": "lld_wl_res_list"
+    },
+    {
+     "symbol": "lld_rpa_res_list"
+    },
+    {
+     "symbol": "lld_le_pkt_env"
+    },
+    {
+     "local": "w56_lld_first_boot",
+     "section": ".data.first_boot.0",
+     "offset": 0
+    },
+    {
+     "symbol": "aux_chan_idx"
+    },
+    {
+     "symbol": "fixed_chan_idx"
+    },
+    {
+     "symbol": "lld_pkt_record_en"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_lld_adv.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "lld_adv.o",
+   "objects": [
+    {
+     "symbol": "adv_scan_rsp_data_need_to_set"
+    },
+    {
+     "symbol": "adv_adv_data_need_to_set"
+    },
+    {
+     "symbol": "g_ble_ext_config"
+    },
+    {
+     "symbol": "g_direct_adv_use_peer_rpa_addr"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_lld_con.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "lld_con.o",
+   "objects": [
+    {
+     "symbol": "lld_con_cntl_pkt_info"
+    },
+    {
+     "symbol": "con_evt_func_cb"
+    },
+    {
+     "symbol": "lld_con_fake_rx"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_lld_per_adv.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "lld_per_adv.o",
+   "objects": [
+    {
+     "symbol": "periodic_adv_data_need_to_set"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_lld_scan.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "lld_scan.o",
+   "objects": [
+    {
+     "symbol": "lld_scan_evt_end_reason"
+    },
+    {
+     "symbol": "scan_anchor_point"
+    },
+    {
+     "symbol": "scan_skip_count"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_llm.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llm.o",
+   "objects": [
+    {
+     "symbol": "llm_local_le_feats_42"
+    },
+    {
+     "symbol": "p_le_scan_duplicate_option"
+    },
+    {
+     "symbol": "le_default_evt_mask"
+    },
+    {
+     "symbol": "llm_csa"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_llm_hci.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llm_hci.o",
+   "objects": [
+    {
+     "symbol": "llm_hci_command_handler_tab"
+    },
+    {
+     "symbol": "llm_local_le_states"
+    },
+    {
+     "symbol": "llm_hci_command_handler_tab_ro"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_llm_scan.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llm_scan.o",
+   "objects": [
+    {
+     "symbol": "llm_sync_cancel_cc_act_id"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_modules_funcs.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "modules_funcs.o",
+   "objects": [
+    {
+     "symbol": "r_modules_funcs_ro"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_nvds.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "nvds.o",
+   "objects": [
+    {
+     "symbol": "nvds_magic_number"
+    },
+    {
+     "symbol": "nvds_env"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_plf_funcs.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "plf_funcs.o",
+   "objects": [
+    {
+     "symbol": "r_plf_funcs_ro"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rf_coexist.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "rf_coexist.o",
+   "objects": [
+    {
+     "symbol": "s_coex_dynamic_pti_en"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rf_coexist_hook.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "rf_coexist_hook.o",
+   "objects": [
+    {
+     "local": "w57_rf_coexist_hook_CSWTCH_25",
+     "section": ".rodata.CSWTCH.25",
+     "offset": 0
+    },
+    {
+     "symbol": "coex_hook_st_group_tab"
+    },
+    {
+     "symbol": "coex_hook_st_group_to_coex_schm_st_tab"
+    },
+    {
+     "symbol": "coex_hook_wifi_sleep_flag"
+    },
+    {
+     "symbol": "coex_hook_act_id_map"
+    },
+    {
+     "symbol": "s_ble_st_group_map"
+    },
+    {
+     "symbol": "bt_rf_coex_hooks"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rf_txpwr.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "rf_txpwr.o",
+   "objects": [
+    {
+     "symbol": "g_rf_pwr_tbl_desc"
+    },
+    {
+     "symbol": "cs_bt_pwr_tbl_lvl2idx_fpga"
+    },
+    {
+     "symbol": "cs_bt_pwr_tbl_idx2dbm_fpga"
+    },
+    {
+     "symbol": "cs_bt_pwr_tbl_idx2dbm_chip"
+    },
+    {
+     "symbol": "cs_rf_pwr_tbl_chip"
+    },
+    {
+     "symbol": "cs_rf_pwr_tbl_fpga"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rom_override.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "sdk_config.o",
+   "objects": [
+    {
+     "symbol": "sdk_cfg_opts"
+    }
+   ],
+   "aliases": [],
+   "header": "C3_ROM_OVERRIDE_BT only (tools/fixtures/rom-override-02): retail data of\n * libbtdm_app.a(sdk_config.o) that only ROM-bound bodies use. r_sdk_config_get_opts and\n * r_sdk_config_set_opts are the blob's only users of its static sdk_cfg_opts (36 bytes of\n * .bss); retail runs both from ROM (esp32c3.rom.bt_funcs.ld), which uses ROM's own copy, so the\n * retail link drops the blob's and btdm_data_sdk_config.c does not define it. The override links\n * the C for both, which needs the blob's storage.",
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rom_override_llc_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llc_task.o",
+   "objects": [
+    {
+     "symbol": "llc_msg_handler_tab"
+    }
+   ],
+   "aliases": [],
+   "header": "C3_ROM_OVERRIDE_BT only (tools/fixtures/ledger-truth-01): retail runs this member's getter from ROM, so the retail link drops the blob's static; the override links the C getter, which needs it.",
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rom_override_llm_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "llm_task.o",
+   "objects": [
+    {
+     "symbol": "llm_msg_handler_tab"
+    }
+   ],
+   "aliases": [],
+   "header": "C3_ROM_OVERRIDE_BT only (tools/fixtures/ledger-truth-01): retail runs this member's getter from ROM, so the retail link drops the blob's static; the override links the C getter, which needs it.",
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rom_override_misc.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "misc.o",
+   "objects": [
+    {
+     "symbol": "misc_msg_handler_tab"
+    }
+   ],
+   "aliases": [],
+   "header": "C3_ROM_OVERRIDE_BT only (tools/fixtures/ledger-truth-01): retail runs this member's getter from ROM, so the retail link drops the blob's static; the override links the C getter, which needs it.",
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rom_override_sdk_config_hl.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "sdk_config_hl.o",
+   "objects": [
+    {
+     "symbol": "sdk_cfg_hl_d_opts"
+    }
+   ],
+   "aliases": [],
+   "header": "C3_ROM_OVERRIDE_BT only (tools/fixtures/ledger-truth-01): retail runs this member's getter from ROM, so the retail link drops the blob's static; the override links the C getter, which needs it.",
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rwble.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "rwble.o",
+   "objects": [
+    {
+     "symbol": "ble_isr_state"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rwip.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "rwip.o",
+   "objects": [
+    {
+     "symbol": "g_waking_sleeping_sem"
+    },
+    {
+     "symbol": "rwip_rst_state"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_rwip_driver.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "rwip_driver.o",
+   "objects": [
+    {
+     "local": "w56_rwip_enc_in_buf",
+     "section": ".bss.enc_in_buf.0",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_sch_prog.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "sch_prog.o",
+   "objects": [
+    {
+     "symbol": "sch_prog_state"
+    },
+    {
+     "symbol": "kick_delay"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_sdk_config.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "sdk_config.o",
+   "objects": [
+    {
+     "symbol": "sdk_cfg_priv_opts_extend"
+    },
+    {
+     "symbol": "s_rw_use_irq_fifo"
+    },
+    {
+     "symbol": "sdk_cfg_mask"
+    },
+    {
+     "symbol": "sdk_cfg_opts_ext"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "task.o",
+   "objects": [
+    {
+     "symbol": "btdm_ol_task_env"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm/btdm_data_vshci_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "member": "vshci_task.o",
+   "objects": [
+    {
+     "symbol": "r_vs_funcs"
+    },
+    {
+     "symbol": "hci_command_handler_tab_esp_hack"
+    },
+    {
+     "symbol": "r_vs_funcs_p"
+    }
+   ],
+   "aliases": [],
+   "key_prefix": "btdm::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_arch_main.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "arch_main.o",
+   "objects": [
+    {
+     "symbol": "g_ble_con_interval_min"
+    },
+    {
+     "symbol": "pll_track_state"
+    },
+    {
+     "local": "w59_arch_main_CSWTCH_304",
+     "section": ".rodata.CSWTCH.304",
+     "offset": 0
+    },
+    {
+     "symbol": "s_btdm_state"
+    },
+    {
+     "local": "w57_arch_main_counter_0",
+     "section": ".bss.counter.0",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LANCHOR5",
+     "section": ".bss.bb_agc_mem_addr",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LANCHOR4",
+     "section": ".bss.bb_mem_addr",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LANCHOR3",
+     "section": ".bss.lc_mem_addr",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC0",
+     "section": ".rodata.btdm_controller_get_compile_version.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC1",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC2",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 44
+    },
+    {
+     "local": "w59_arch_main_LC3",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 88
+    },
+    {
+     "local": "w59_arch_main_LC4",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 144
+    },
+    {
+     "local": "w59_arch_main_LC5",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 200
+    },
+    {
+     "local": "w59_arch_main_LC6",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 244
+    },
+    {
+     "local": "w59_arch_main_LC7",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 288
+    },
+    {
+     "local": "w59_arch_main_LC8",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 340
+    },
+    {
+     "local": "w59_arch_main_LC9",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 392
+    },
+    {
+     "local": "w59_arch_main_LC10",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 444
+    },
+    {
+     "local": "w59_arch_main_LC11",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 504
+    },
+    {
+     "local": "w59_arch_main_LC12",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 564
+    },
+    {
+     "local": "w59_arch_main_LC13",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 628
+    },
+    {
+     "local": "w59_arch_main_LC14",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 704
+    },
+    {
+     "local": "w59_arch_main_LC15",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 776
+    },
+    {
+     "local": "w59_arch_main_LC16",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 860
+    },
+    {
+     "local": "w59_arch_main_LC17",
+     "section": ".rodata.rw_em_show.str1.4",
+     "offset": 924
+    },
+    {
+     "local": "w59_arch_main_LC18",
+     "section": ".rodata.btdm_rom_ref_init.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC19",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC20",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 24
+    },
+    {
+     "local": "w59_arch_main_LC21",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 72
+    },
+    {
+     "local": "w59_arch_main_LC22",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 108
+    },
+    {
+     "local": "w59_arch_main_LC23",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 152
+    },
+    {
+     "local": "w59_arch_main_LC24",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 184
+    },
+    {
+     "local": "w59_arch_main_LC25",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 220
+    },
+    {
+     "local": "w59_arch_main_LC26",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 292
+    },
+    {
+     "local": "w59_arch_main_LC27",
+     "section": ".rodata.btdm_controller_init.str1.4",
+     "offset": 324
+    },
+    {
+     "local": "w59_arch_main_LC28",
+     "section": ".rodata.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC29",
+     "section": ".rodata.rw_pre_main.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_arch_main_LC30",
+     "section": ".rodata.btdm_controller_task.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_arch_main_LANCHOR1=w59_arch_main_CSWTCH_304",
+    "w59_arch_main_LANCHOR2=g_ble_con_interval_min",
+    "w59_arch_main_LANCHOR6=s_btdm_state",
+    "w59_arch_main_LANCHOR7=w57_arch_main_counter_0",
+    "w59_arch_main_LANCHOR0=pll_track_state",
+    "bb_agc_mem_addr=w59_arch_main_LANCHOR5",
+    "bb_mem_addr=w59_arch_main_LANCHOR4",
+    "lc_mem_addr=w59_arch_main_LANCHOR3"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_ble_log.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "ble_log.o",
+   "objects": [
+    {
+     "symbol": "ble_log_async_env"
+    },
+    {
+     "symbol": "ble_log_env"
+    },
+    {
+     "local": "w59_ble_log_LANCHOR0",
+     "section": ".bss.str.0",
+     "offset": 0
+    },
+    {
+     "local": "w59_ble_log_LANCHOR1",
+     "section": ".rodata.hex.1",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_ble_log_LANCHOR2=ble_log_env",
+    "w59_ble_log_str_0=w59_ble_log_LANCHOR0",
+    "w59_ble_log_hex_1=w59_ble_log_LANCHOR1"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_coex_schm.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "coex_schm.o",
+   "objects": [
+    {
+     "symbol": "coex_schm_btdm_env"
+    },
+    {
+     "local": "w59_coex_schm_LC0",
+     "section": ".rodata.coex_schm_process_in_active.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_coex_schm_LANCHOR0=coex_schm_btdm_env"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_flash.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "flash.o",
+   "objects": [
+    {
+     "symbol": "vflash_mem"
+    },
+    {
+     "symbol": "flash_env"
+    }
+   ],
+   "aliases": [
+    "w59_flash_LANCHOR0=flash_env",
+    "w59_flash_LANCHOR1=vflash_mem"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_hci_msg.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "hci_msg.o",
+   "objects": [
+    {
+     "local": "w59_hci_msg_LC0",
+     "section": ".rodata.hci_le_ext_create_con_cmd_upk.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_hci_msg_LC1",
+     "section": ".rodata.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_hci_msg_LC2",
+     "section": ".rodata.str1.4",
+     "offset": 4
+    },
+    {
+     "local": "w59_hci_msg_LC3",
+     "section": ".rodata.str1.4",
+     "offset": 8
+    },
+    {
+     "local": "w59_hci_msg_LC4",
+     "section": ".rodata.str1.4",
+     "offset": 12
+    },
+    {
+     "local": "w59_hci_msg_LC5",
+     "section": ".rodata.str1.4",
+     "offset": 16
+    },
+    {
+     "local": "w59_hci_msg_LC6",
+     "section": ".rodata.str1.4",
+     "offset": 24
+    },
+    {
+     "local": "w59_hci_msg_LC26",
+     "section": ".rodata.str1.4",
+     "offset": 204
+    },
+    {
+     "local": "w59_hci_msg_LC42",
+     "section": ".rodata.str1.4",
+     "offset": 320
+    },
+    {
+     "local": "w59_hci_msg_LC22",
+     "section": ".rodata.str1.4",
+     "offset": 164
+    },
+    {
+     "local": "w59_hci_msg_LC56",
+     "section": ".rodata.str1.4",
+     "offset": 424
+    },
+    {
+     "local": "w59_hci_msg_LC44",
+     "section": ".rodata.str1.4",
+     "offset": 328
+    },
+    {
+     "local": "w59_hci_msg_LC19",
+     "section": ".rodata.str1.4",
+     "offset": 144
+    },
+    {
+     "local": "w59_hci_msg_LC60",
+     "section": ".rodata.str1.4",
+     "offset": 448
+    },
+    {
+     "local": "w59_hci_msg_LC61",
+     "section": ".rodata.str1.4",
+     "offset": 456
+    },
+    {
+     "local": "w59_hci_msg_LC27",
+     "section": ".rodata.str1.4",
+     "offset": 208
+    },
+    {
+     "local": "w59_hci_msg_LC33",
+     "section": ".rodata.str1.4",
+     "offset": 260
+    },
+    {
+     "local": "w59_hci_msg_LC24",
+     "section": ".rodata.str1.4",
+     "offset": 176
+    },
+    {
+     "local": "w59_hci_msg_LC25",
+     "section": ".rodata.str1.4",
+     "offset": 196
+    },
+    {
+     "local": "w59_hci_msg_LC28",
+     "section": ".rodata.str1.4",
+     "offset": 212
+    },
+    {
+     "local": "w59_hci_msg_LC29",
+     "section": ".rodata.str1.4",
+     "offset": 216
+    },
+    {
+     "local": "w59_hci_msg_LC30",
+     "section": ".rodata.str1.4",
+     "offset": 228
+    },
+    {
+     "local": "w59_hci_msg_LC31",
+     "section": ".rodata.str1.4",
+     "offset": 236
+    },
+    {
+     "local": "w59_hci_msg_LC32",
+     "section": ".rodata.str1.4",
+     "offset": 244
+    },
+    {
+     "local": "w59_hci_msg_LC34",
+     "section": ".rodata.str1.4",
+     "offset": 264
+    },
+    {
+     "local": "w59_hci_msg_LC35",
+     "section": ".rodata.str1.4",
+     "offset": 272
+    },
+    {
+     "local": "w59_hci_msg_LC36",
+     "section": ".rodata.str1.4",
+     "offset": 276
+    },
+    {
+     "local": "w59_hci_msg_LC37",
+     "section": ".rodata.str1.4",
+     "offset": 284
+    },
+    {
+     "local": "w59_hci_msg_LC38",
+     "section": ".rodata.str1.4",
+     "offset": 292
+    },
+    {
+     "local": "w59_hci_msg_LC39",
+     "section": ".rodata.str1.4",
+     "offset": 300
+    },
+    {
+     "local": "w59_hci_msg_LC40",
+     "section": ".rodata.str1.4",
+     "offset": 308
+    },
+    {
+     "local": "w59_hci_msg_LC41",
+     "section": ".rodata.str1.4",
+     "offset": 316
+    },
+    {
+     "local": "w59_hci_msg_LC43",
+     "section": ".rodata.str1.4",
+     "offset": 324
+    },
+    {
+     "local": "w59_hci_msg_LC45",
+     "section": ".rodata.str1.4",
+     "offset": 332
+    },
+    {
+     "local": "w59_hci_msg_LC46",
+     "section": ".rodata.str1.4",
+     "offset": 336
+    },
+    {
+     "local": "w59_hci_msg_LC47",
+     "section": ".rodata.str1.4",
+     "offset": 348
+    },
+    {
+     "local": "w59_hci_msg_LC48",
+     "section": ".rodata.str1.4",
+     "offset": 356
+    },
+    {
+     "local": "w59_hci_msg_LC49",
+     "section": ".rodata.str1.4",
+     "offset": 364
+    },
+    {
+     "local": "w59_hci_msg_LC50",
+     "section": ".rodata.str1.4",
+     "offset": 372
+    },
+    {
+     "local": "w59_hci_msg_LC51",
+     "section": ".rodata.str1.4",
+     "offset": 380
+    },
+    {
+     "local": "w59_hci_msg_LC52",
+     "section": ".rodata.str1.4",
+     "offset": 388
+    },
+    {
+     "local": "w59_hci_msg_LC53",
+     "section": ".rodata.str1.4",
+     "offset": 396
+    },
+    {
+     "local": "w59_hci_msg_LC54",
+     "section": ".rodata.str1.4",
+     "offset": 404
+    },
+    {
+     "local": "w59_hci_msg_LC55",
+     "section": ".rodata.str1.4",
+     "offset": 416
+    },
+    {
+     "local": "w59_hci_msg_LC57",
+     "section": ".rodata.str1.4",
+     "offset": 432
+    },
+    {
+     "local": "w59_hci_msg_LC58",
+     "section": ".rodata.str1.4",
+     "offset": 440
+    },
+    {
+     "local": "w59_hci_msg_LC59",
+     "section": ".rodata.str1.4",
+     "offset": 444
+    },
+    {
+     "local": "w59_hci_msg_LC23",
+     "section": ".rodata.str1.4",
+     "offset": 168
+    },
+    {
+     "local": "w59_hci_msg_LC8",
+     "section": ".rodata.str1.4",
+     "offset": 36
+    },
+    {
+     "local": "w59_hci_msg_LC9",
+     "section": ".rodata.str1.4",
+     "offset": 48
+    },
+    {
+     "local": "w59_hci_msg_LC10",
+     "section": ".rodata.str1.4",
+     "offset": 56
+    },
+    {
+     "local": "w59_hci_msg_LC11",
+     "section": ".rodata.str1.4",
+     "offset": 64
+    },
+    {
+     "local": "w59_hci_msg_LC12",
+     "section": ".rodata.str1.4",
+     "offset": 72
+    },
+    {
+     "local": "w59_hci_msg_LC13",
+     "section": ".rodata.str1.4",
+     "offset": 80
+    },
+    {
+     "local": "w59_hci_msg_LC14",
+     "section": ".rodata.str1.4",
+     "offset": 96
+    },
+    {
+     "local": "w59_hci_msg_LC15",
+     "section": ".rodata.str1.4",
+     "offset": 104
+    },
+    {
+     "local": "w59_hci_msg_LC16",
+     "section": ".rodata.str1.4",
+     "offset": 112
+    },
+    {
+     "local": "w59_hci_msg_LC17",
+     "section": ".rodata.str1.4",
+     "offset": 120
+    },
+    {
+     "local": "w59_hci_msg_LC18",
+     "section": ".rodata.str1.4",
+     "offset": 132
+    },
+    {
+     "local": "w59_hci_msg_LC20",
+     "section": ".rodata.str1.4",
+     "offset": 148
+    },
+    {
+     "local": "w59_hci_msg_LC21",
+     "section": ".rodata.str1.4",
+     "offset": 156
+    },
+    {
+     "local": "w59_hci_msg_LC7",
+     "section": ".rodata.str1.4",
+     "offset": 32
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_vs_esp_eco"
+    },
+    {
+     "symbol": "hci_evt_le_desc_tab_esp"
+    },
+    {
+     "symbol": "hci_evt_le_desc_tab"
+    },
+    {
+     "symbol": "hci_evt_desc_tab"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_ctrl_bb_flash"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_info_par"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_le_flash"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_lk_ctrl"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_stat_par"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_vs"
+    },
+    {
+     "symbol": "hci_cmd_desc_root_tab_flash"
+    },
+    {
+     "symbol": "hci_evt_le_desc_tab_flash"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_le"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_ctrl_bb"
+    },
+    {
+     "symbol": "hci_cmd_desc_tab_vs_esp_hack"
+    }
+   ],
+   "aliases": [
+    "w59_hci_msg_LANCHOR1=hci_cmd_desc_root_tab_flash",
+    "w59_hci_msg_LANCHOR2=hci_evt_desc_tab",
+    "w59_hci_msg_LANCHOR4=hci_evt_le_desc_tab_esp",
+    "w59_hci_msg_LANCHOR3=hci_evt_le_desc_tab_flash",
+    "w59_hci_msg_LANCHOR0=hci_cmd_desc_tab_vs_esp_hack"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_hl_itf.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "hl_itf.o",
+   "objects": [
+    {
+     "symbol": "s_hli_null_funcs"
+    },
+    {
+     "local": "w59_hl_itf_LC0",
+     "section": ".rodata.btdm_hli_funcs_register.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_hl_itf_LC1",
+     "section": ".rodata.btdm_hli_funcs_register.str1.4",
+     "offset": 28
+    },
+    {
+     "local": "w59_hl_itf_LC2",
+     "section": ".rodata.btdm_hli_funcs_register.str1.4",
+     "offset": 60
+    }
+   ],
+   "aliases": [
+    "w59_hl_itf_LANCHOR0=s_hli_null_funcs"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_intc.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "intc.o",
+   "objects": [
+    {
+     "symbol": "bt_bb_intr_handle"
+    },
+    {
+     "symbol": "rwble_intr_handle"
+    },
+    {
+     "local": "w59_intc_LC0",
+     "section": ".rodata.r_bt_bb_isr_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_intc_LANCHOR1=bt_bb_intr_handle",
+    "w59_intc_LANCHOR0=rwble_intr_handle"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llc_hci.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_hci.o",
+   "objects": [
+    {
+     "symbol": "ble_acl_data_tx_cb"
+    },
+    {
+     "symbol": "ble_acl_data_rx_cb"
+    },
+    {
+     "local": "w59_llc_hci_LC0",
+     "section": ".rodata.hci_acl_data_handler.str1.4",
+     "offset": 0
+    },
+    {
+     "symbol": "llc_hci_command_handler_tab"
+    }
+   ],
+   "aliases": [
+    "w59_llc_hci_LANCHOR2=llc_hci_command_handler_tab",
+    "w59_llc_hci_LANCHOR0=ble_acl_data_rx_cb",
+    "w59_llc_hci_LANCHOR1=ble_acl_data_tx_cb"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llc_llcp.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_llcp.o",
+   "objects": [
+    {
+     "symbol": "llc_enc_state"
+    },
+    {
+     "local": "w59_llc_llcp_LC0",
+     "section": ".rodata.r_llc_llcp_tx_check_hack.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_llc_llcp_LC1",
+     "section": ".rodata.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_llc_llcp_LC2",
+     "section": ".rodata.str1.4",
+     "offset": 8
+    },
+    {
+     "local": "w59_llc_llcp_LC3",
+     "section": ".rodata.str1.4",
+     "offset": 16
+    },
+    {
+     "local": "w59_llc_llcp_LC4",
+     "section": ".rodata.str1.4",
+     "offset": 20
+    },
+    {
+     "local": "w59_llc_llcp_LC5",
+     "section": ".rodata.str1.4",
+     "offset": 32
+    },
+    {
+     "local": "w59_llc_llcp_LC6",
+     "section": ".rodata.str1.4",
+     "offset": 40
+    },
+    {
+     "local": "w59_llc_llcp_LC7",
+     "section": ".rodata.str1.4",
+     "offset": 44
+    },
+    {
+     "local": "w59_llc_llcp_LC8",
+     "section": ".rodata.str1.4",
+     "offset": 48
+    },
+    {
+     "local": "w59_llc_llcp_LC9",
+     "section": ".rodata.str1.4",
+     "offset": 56
+    },
+    {
+     "local": "w59_llc_llcp_LC10",
+     "section": ".rodata.str1.4",
+     "offset": 72
+    },
+    {
+     "local": "w59_llc_llcp_LC11",
+     "section": ".rodata.str1.4",
+     "offset": 76
+    },
+    {
+     "local": "w59_llc_llcp_LC12",
+     "section": ".rodata.str1.4",
+     "offset": 84
+    },
+    {
+     "symbol": "llcp_pdu_handler"
+    }
+   ],
+   "aliases": [
+    "w59_llc_llcp_LANCHOR1=llcp_pdu_handler",
+    "w59_llc_llcp_LANCHOR0=llc_enc_state"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llc_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_task.o",
+   "objects": [
+    {
+     "symbol": "llc_msg_handler_tab"
+    },
+    {
+     "symbol": "TASK_DESC_LLC_FLASH"
+    }
+   ],
+   "aliases": [
+    "w59_llc_task_LANCHOR0=llc_msg_handler_tab"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld.o",
+   "objects": [
+    {
+     "symbol": "lld_wl_res_list"
+    },
+    {
+     "symbol": "lld_rpa_res_list"
+    },
+    {
+     "symbol": "lld_le_pkt_env"
+    },
+    {
+     "local": "w59_lld_LANCHOR7",
+     "section": ".rodata",
+     "offset": 0
+    },
+    {
+     "local": "w56_lld_first_boot",
+     "section": ".data.first_boot.0",
+     "offset": 0
+    },
+    {
+     "symbol": "aux_chan_idx"
+    },
+    {
+     "symbol": "fixed_chan_idx"
+    },
+    {
+     "symbol": "lld_pkt_record_en"
+    },
+    {
+     "local": "w59_lld_LC0",
+     "section": ".rodata.r_lld_rpa_renew_instant_cbk.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_LC1",
+     "section": ".rodata.r_lld_core_init.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_LC3",
+     "section": ".rodata.r_lld_update_rxbuf.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_LC4",
+     "section": ".rodata.r_lld_update_rxbuf.str1.4",
+     "offset": 36
+    },
+    {
+     "local": "w59_lld_LC5",
+     "section": ".rodata.r_lld_update_rxbuf_isr.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_LC6",
+     "section": ".rodata.lld_update_rxbuf_handler.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_lld_LANCHOR6=w56_lld_first_boot",
+    "w59_lld_LANCHOR5=aux_chan_idx",
+    "w59_lld_LANCHOR4=fixed_chan_idx",
+    "w59_lld_LANCHOR2=lld_le_pkt_env",
+    "w59_lld_LANCHOR1=lld_pkt_record_en",
+    "w59_lld_LANCHOR0=lld_rpa_res_list",
+    "w59_lld_LANCHOR3=lld_wl_res_list"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld_adv.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_adv.o",
+   "objects": [
+    {
+     "symbol": "adv_scan_rsp_data_need_to_set"
+    },
+    {
+     "symbol": "adv_adv_data_need_to_set"
+    },
+    {
+     "symbol": "g_ble_ext_config"
+    },
+    {
+     "symbol": "g_direct_adv_use_peer_rpa_addr"
+    },
+    {
+     "local": "w59_lld_adv_LC0",
+     "section": ".rodata.r_lld_adv_aux_evt_canceled_cbk.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_adv_LC1",
+     "section": ".rodata.r_lld_adv_ext_pkt_prepare_set_hack.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_adv_LC2",
+     "section": ".rodata.r_lld_adv_adv_data_set.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_adv_LC3",
+     "section": ".rodata.r_lld_adv_adv_data_set.str1.4",
+     "offset": 32
+    },
+    {
+     "local": "w59_lld_adv_LC4",
+     "section": ".rodata.r_lld_adv_scan_rsp_data_set.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_adv_LC5",
+     "section": ".rodata.r_lld_adv_start_init_evt_param.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_adv_LC6",
+     "section": ".rodata.r_lld_adv_start_set_cs.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_adv_LC7",
+     "section": ".rodata.r_lld_adv_coex_check_ext_adv_synced.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_lld_adv_LANCHOR1=g_direct_adv_use_peer_rpa_addr",
+    "w59_lld_adv_LANCHOR2=adv_adv_data_need_to_set",
+    "w59_lld_adv_LANCHOR3=adv_scan_rsp_data_need_to_set",
+    "w59_lld_adv_LANCHOR0=g_ble_ext_config"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld_cca.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_cca.o",
+   "objects": [
+    {
+     "symbol": "p_lld_cca"
+    },
+    {
+     "symbol": "ble_2_rf_chan_tab"
+    },
+    {
+     "symbol": "rf_2_ble_chan_tab"
+    },
+    {
+     "local": "w59_lld_cca_LC0",
+     "section": ".rodata.r_lld_cca_busy_mode_handle.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_lld_cca_LANCHOR1=ble_2_rf_chan_tab",
+    "w59_lld_cca_LANCHOR2=rf_2_ble_chan_tab",
+    "w59_lld_cca_LANCHOR0=p_lld_cca"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld_con.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_con.o",
+   "objects": [
+    {
+     "symbol": "lld_con_cntl_pkt_info"
+    },
+    {
+     "symbol": "con_evt_func_cb"
+    },
+    {
+     "local": "w59_lld_con___c_1",
+     "section": ".dram1.2",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_con___c_0",
+     "section": ".dram1.3",
+     "offset": 0
+    },
+    {
+     "symbol": "lld_con_fake_rx"
+    },
+    {
+     "local": "w59_lld_con_LC0",
+     "section": ".rodata.r_lld_conn_dynamic_pti_process_hack.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_con_LC1",
+     "section": ".rodata.r_lld_con_tx_prog_new_packet_coex.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_con_LC2",
+     "section": ".rodata.r_lld_con_start.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_lld_con_LANCHOR0=con_evt_func_cb",
+    "w59_lld_con_LANCHOR3=w59_lld_con___c_1",
+    "w59_lld_con_LANCHOR4=w59_lld_con___c_0",
+    "w59_lld_con_LANCHOR1=lld_con_cntl_pkt_info",
+    "w59_lld_con_LANCHOR2=lld_con_fake_rx"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld_init.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_init.o",
+   "objects": [
+    {
+     "symbol": "g_initor_evt_end_abort"
+    },
+    {
+     "symbol": "g_initor_evt_end_type_check"
+    },
+    {
+     "symbol": "init_rx_aux_data"
+    },
+    {
+     "local": "w59_lld_init_LC0",
+     "section": ".rodata.r_lld_init_start_hook.part.0.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_init_LC2",
+     "section": ".rodata.r_lld_init_start.str1.4",
+     "offset": 124
+    },
+    {
+     "local": "w59_lld_init_LC1",
+     "section": ".rodata.r_lld_init_start.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_lld_init_LANCHOR0=g_initor_evt_end_type_check",
+    "w59_lld_init_LANCHOR2=g_initor_evt_end_abort",
+    "w59_lld_init_LANCHOR1=init_rx_aux_data"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld_per_adv.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_per_adv.o",
+   "objects": [
+    {
+     "symbol": "periodic_adv_data_need_to_set"
+    },
+    {
+     "local": "w59_lld_per_adv_LC0",
+     "section": ".rodata.r_lld_per_adv_sched_hack.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_per_adv_LC1",
+     "section": ".rodata.r_lld_per_adv_ext_pkt_prepare.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_per_adv_LC2",
+     "section": ".rodata.r_lld_per_adv_start.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_lld_per_adv_LANCHOR0=periodic_adv_data_need_to_set"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_lld_scan.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_scan.o",
+   "objects": [
+    {
+     "symbol": "lld_scan_evt_end_reason"
+    },
+    {
+     "symbol": "scan_anchor_point"
+    },
+    {
+     "symbol": "scan_skip_count"
+    },
+    {
+     "local": "w59_lld_scan_LANCHOR1",
+     "section": ".rodata.scan_chan_tab",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_scan_LC0",
+     "section": ".rodata.r_lld_scan_start_hook.part.0.isra.0.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_scan_LC1",
+     "section": ".rodata.r_lld_scan_start.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_lld_scan_LC2",
+     "section": ".rodata.r_lld_scan_start.str1.4",
+     "offset": 120
+    }
+   ],
+   "aliases": [
+    "w59_lld_scan_LANCHOR2=lld_scan_evt_end_reason",
+    "w59_lld_scan_LANCHOR0=scan_anchor_point",
+    "w59_lld_scan_LANCHOR3=scan_skip_count",
+    "scan_chan_tab=w59_lld_scan_LANCHOR1"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llm.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llm.o",
+   "objects": [
+    {
+     "symbol": "llm_local_le_feats_42"
+    },
+    {
+     "symbol": "p_le_scan_duplicate_option"
+    },
+    {
+     "symbol": "le_default_evt_mask"
+    },
+    {
+     "symbol": "llm_csa"
+    },
+    {
+     "local": "w59_llm_LC0",
+     "section": ".rodata.r_llm_ch_map_update.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_llm_LANCHOR2=le_default_evt_mask",
+    "w59_llm_LANCHOR1=llm_local_le_feats_42",
+    "w59_llm_LANCHOR3=llm_csa",
+    "w59_llm_LANCHOR0=p_le_scan_duplicate_option"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llm_hci.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llm_hci.o",
+   "objects": [
+    {
+     "symbol": "llm_hci_command_handler_tab"
+    },
+    {
+     "symbol": "llm_local_le_states"
+    },
+    {
+     "local": "w59_llm_hci_LC0",
+     "section": ".rodata.hci_host_nb_cmp_pkts_cmd_handler.str1.4",
+     "offset": 0
+    },
+    {
+     "symbol": "llm_hci_command_handler_tab_ro"
+    }
+   ],
+   "aliases": [
+    "w59_llm_hci_LANCHOR2=llm_hci_command_handler_tab_ro",
+    "w59_llm_hci_LANCHOR0=llm_local_le_states",
+    "w59_llm_hci_LANCHOR1=llm_hci_command_handler_tab"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llm_scan.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llm_scan.o",
+   "objects": [
+    {
+     "symbol": "llm_sync_cancel_cc_act_id"
+    },
+    {
+     "local": "w59_llm_scan_LC0",
+     "section": ".rodata.llm_util_check_mesh_adv_report_list.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_llm_scan_LC1",
+     "section": ".rodata.r_llm_env_adv_dup_filt_init.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_llm_scan_LANCHOR0=llm_sync_cancel_cc_act_id"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_llm_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llm_task.o",
+   "objects": [
+    {
+     "local": "w59_llm_task_LC0",
+     "section": ".rodata.llm_rpa_renew_to_handler.str1.4",
+     "offset": 0
+    },
+    {
+     "symbol": "llm_msg_handler_tab"
+    },
+    {
+     "symbol": "TASK_DESC_LLM_FLASH"
+    }
+   ],
+   "aliases": [
+    "w59_llm_task_LANCHOR0=llm_msg_handler_tab"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_misc.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "misc.o",
+   "objects": [
+    {
+     "local": "w59_misc_LC0",
+     "section": ".rodata.r_misc_free_em_buf_in_isr.str1.4",
+     "offset": 0
+    },
+    {
+     "symbol": "misc_msg_handler_tab"
+    },
+    {
+     "symbol": "TASK_DESC_MISC"
+    },
+    {
+     "symbol": "TASK_DESC_MISC_FLASH"
+    }
+   ],
+   "aliases": [
+    "w59_misc_LANCHOR1=TASK_DESC_MISC_FLASH",
+    "w59_misc_LANCHOR0=misc_msg_handler_tab"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_nvds.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "nvds.o",
+   "objects": [
+    {
+     "symbol": "nvds_magic_number"
+    },
+    {
+     "symbol": "nvds_env"
+    },
+    {
+     "local": "w59_nvds_LANCHOR2",
+     "section": ".bss.nvds_temp_buf",
+     "offset": 0
+    },
+    {
+     "local": "w59_nvds_LC0",
+     "section": ".rodata.r_nvds_read.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_nvds_LC1",
+     "section": ".rodata.r_nvds_init.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_nvds_LANCHOR1=nvds_magic_number",
+    "w59_nvds_LANCHOR0=nvds_env",
+    "nvds_temp_buf=w59_nvds_LANCHOR2"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_rf_coexist.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "rf_coexist.o",
+   "objects": [
+    {
+     "symbol": "conn_dynamic_pti_param_rom"
+    },
+    {
+     "symbol": "conn_phy_coded_max_data_time_param_rom"
+    },
+    {
+     "symbol": "ext_adv_dynamic_pti_param_rom"
+    },
+    {
+     "symbol": "ext_scan_dynamic_param_rom"
+    },
+    {
+     "symbol": "legacy_adv_dynamic_pti_param_rom"
+    },
+    {
+     "symbol": "per_adv_dynamic_pti_param_rom"
+    },
+    {
+     "symbol": "sync_scan_dynamic_param_rom"
+    },
+    {
+     "symbol": "s_coex_dynamic_pti_en"
+    },
+    {
+     "symbol": "bt_rf_coex_cfg_rom"
+    }
+   ],
+   "aliases": [
+    "w59_rf_coexist_LANCHOR1=bt_rf_coex_cfg_rom",
+    "w59_rf_coexist_LANCHOR0=s_coex_dynamic_pti_en"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_rf_coexist_hook.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "rf_coexist_hook.o",
+   "objects": [
+    {
+     "local": "w59_rf_coexist_hook_CSWTCH_22",
+     "section": ".rodata.CSWTCH.22",
+     "offset": 0
+    },
+    {
+     "symbol": "coex_hook_st_group_tab"
+    },
+    {
+     "symbol": "coex_hook_st_group_to_coex_schm_st_tab"
+    },
+    {
+     "symbol": "coex_hook_wifi_sleep_flag"
+    },
+    {
+     "symbol": "coex_hook_act_id_map"
+    },
+    {
+     "symbol": "s_ble_st_group_map"
+    },
+    {
+     "local": "w59_rf_coexist_hook_LC1",
+     "section": ".rodata.bt_rf_coex_hook_st_param_set.str1.4",
+     "offset": 56
+    },
+    {
+     "local": "w59_rf_coexist_hook_LC2",
+     "section": ".rodata.bt_rf_coex_hook_st_param_set.str1.4",
+     "offset": 80
+    },
+    {
+     "local": "w59_rf_coexist_hook_LC0",
+     "section": ".rodata.bt_rf_coex_hook_st_param_set.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_rf_coexist_hook_LC3",
+     "section": ".rodata.bt_rf_coex_hook_st_param_set.str1.4",
+     "offset": 88
+    },
+    {
+     "symbol": "bt_rf_coex_hooks"
+    }
+   ],
+   "aliases": [
+    "w59_rf_coexist_hook_LANCHOR4=w59_rf_coexist_hook_CSWTCH_22",
+    "w59_rf_coexist_hook_LANCHOR5=coex_hook_st_group_tab",
+    "w59_rf_coexist_hook_LANCHOR1=coex_hook_st_group_to_coex_schm_st_tab",
+    "w59_rf_coexist_hook_LANCHOR6=bt_rf_coex_hooks",
+    "w59_rf_coexist_hook_LANCHOR3=coex_hook_wifi_sleep_flag",
+    "w59_rf_coexist_hook_LANCHOR2=coex_hook_act_id_map",
+    "w59_rf_coexist_hook_LANCHOR0=s_ble_st_group_map"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_rf_txpwr.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "rf_txpwr.o",
+   "objects": [
+    {
+     "symbol": "g_rf_pwr_tbl_desc"
+    },
+    {
+     "symbol": "cs_bt_pwr_tbl_lvl2idx_fpga"
+    },
+    {
+     "symbol": "cs_bt_pwr_tbl_idx2dbm_fpga"
+    },
+    {
+     "symbol": "cs_bt_pwr_tbl_idx2dbm_chip"
+    },
+    {
+     "local": "w59_rf_txpwr_LANCHOR2",
+     "section": ".rodata.cs_bt_pwr_tbl_idx2lvl_fpga",
+     "offset": 0
+    },
+    {
+     "local": "w59_rf_txpwr_LC0",
+     "section": ".rodata.bt_controller_txpwr_level_2_index.str1.4",
+     "offset": 0
+    },
+    {
+     "symbol": "cs_rf_pwr_tbl_chip"
+    },
+    {
+     "symbol": "cs_rf_pwr_tbl_fpga"
+    }
+   ],
+   "aliases": [
+    "w59_rf_txpwr_LANCHOR1=cs_bt_pwr_tbl_lvl2idx_fpga",
+    "w59_rf_txpwr_LANCHOR3=cs_rf_pwr_tbl_chip",
+    "w59_rf_txpwr_LANCHOR4=cs_rf_pwr_tbl_fpga",
+    "w59_rf_txpwr_LANCHOR0=g_rf_pwr_tbl_desc",
+    "cs_bt_pwr_tbl_idx2lvl_fpga=w59_rf_txpwr_LANCHOR2"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_rwble.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "rwble.o",
+   "objects": [
+    {
+     "symbol": "ble_isr_state"
+    },
+    {
+     "local": "w59_rwble___c_5",
+     "section": ".dram1.1",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwble___c_4",
+     "section": ".dram1.2",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwble___c_3",
+     "section": ".dram1.3",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwble___c_2",
+     "section": ".dram1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwble___c_1",
+     "section": ".dram1.5",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwble___c_0",
+     "section": ".dram1.6",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwble_LC0",
+     "section": ".rodata.r_rwble_isr_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_rwble_LANCHOR1=w59_rwble___c_5",
+    "w59_rwble_LANCHOR2=w59_rwble___c_4",
+    "w59_rwble_LANCHOR3=w59_rwble___c_3",
+    "w59_rwble_LANCHOR4=w59_rwble___c_2",
+    "w59_rwble_LANCHOR5=w59_rwble___c_1",
+    "w59_rwble_LANCHOR6=w59_rwble___c_0",
+    "w59_rwble_LANCHOR0=ble_isr_state"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_rwip.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "rwip.o",
+   "objects": [
+    {
+     "symbol": "g_waking_sleeping_sem"
+    },
+    {
+     "symbol": "rwip_rst_state"
+    },
+    {
+     "local": "w59_rwip_LC0",
+     "section": ".rodata.r_rwip_assert_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_rwip_LANCHOR1=g_waking_sleeping_sem",
+    "w59_rwip_LANCHOR0=rwip_rst_state"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_rwip_driver.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "rwip_driver.o",
+   "objects": [
+    {
+     "local": "w56_rwip_enc_in_buf",
+     "section": ".bss.enc_in_buf.0",
+     "offset": 0
+    },
+    {
+     "local": "w59_rwip_driver_LC0",
+     "section": ".rodata.r_rwip_lpcycles_2_hus.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_rwip_driver_LANCHOR0=w56_rwip_enc_in_buf"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_sch_prog.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "sch_prog.o",
+   "objects": [
+    {
+     "symbol": "sch_prog_state"
+    },
+    {
+     "local": "w59_sch_prog___c_1",
+     "section": ".dram1.2",
+     "offset": 0
+    },
+    {
+     "local": "w59_sch_prog___c_0",
+     "section": ".dram1.3",
+     "offset": 0
+    },
+    {
+     "symbol": "kick_delay"
+    },
+    {
+     "local": "w59_sch_prog_LC0",
+     "section": ".rodata.r_sch_prog_end_isr_handler.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_sch_prog_LC1",
+     "section": ".rodata.r_sch_prog_ble_push_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_sch_prog_LANCHOR1=sch_prog_state",
+    "w59_sch_prog_LANCHOR2=w59_sch_prog___c_1",
+    "w59_sch_prog_LANCHOR3=w59_sch_prog___c_0",
+    "w59_sch_prog_LANCHOR0=kick_delay"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_sdk_config.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "sdk_config.o",
+   "objects": [
+    {
+     "symbol": "sdk_cfg_priv_opts_extend"
+    },
+    {
+     "symbol": "s_rw_use_irq_fifo"
+    },
+    {
+     "symbol": "sdk_cfg_mask"
+    },
+    {
+     "symbol": "sdk_cfg_opts"
+    },
+    {
+     "symbol": "sdk_cfg_opts_ext"
+    }
+   ],
+   "aliases": [
+    "w59_sdk_config_LANCHOR1=s_rw_use_irq_fifo",
+    "w59_sdk_config_LANCHOR0=sdk_cfg_priv_opts_extend",
+    "w59_sdk_config_LANCHOR2=sdk_cfg_mask",
+    "w59_sdk_config_LANCHOR4=sdk_cfg_opts",
+    "w59_sdk_config_LANCHOR3=sdk_cfg_opts_ext"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_sdk_config_hl.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "sdk_config_hl.o",
+   "objects": [
+    {
+     "symbol": "sdk_cfg_hl_d_opts"
+    }
+   ],
+   "aliases": [
+    "w59_sdk_config_hl_LANCHOR0=sdk_cfg_hl_d_opts"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "task.o",
+   "objects": [
+    {
+     "symbol": "btdm_ol_task_env"
+    },
+    {
+     "local": "w59_task_LC0",
+     "section": ".rodata.r_btdm_task_post_impl.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_task_LC1",
+     "section": ".rodata.r_btdm_task_post_from_isr_impl.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_task_LANCHOR0=btdm_ol_task_env"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_data_vshci_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "vshci_task.o",
+   "objects": [
+    {
+     "symbol": "r_vs_funcs"
+    },
+    {
+     "symbol": "vshci_msg_handler_tab"
+    },
+    {
+     "symbol": "TASK_DESC_VSHCI_FLASH"
+    },
+    {
+     "symbol": "hci_command_handler_tab_esp_hack"
+    },
+    {
+     "symbol": "r_vs_funcs_p"
+    },
+    {
+     "local": "w59_vshci_task_LANCHOR1",
+     "section": ".rodata.ble_ext_funcs_list",
+     "offset": 0
+    }
+   ],
+   "aliases": [
+    "w59_vshci_task_LANCHOR0=hci_command_handler_tab_esp_hack",
+    "w59_vshci_task_LANCHOR2=r_vs_funcs_p",
+    "ble_ext_funcs_list=w59_vshci_task_LANCHOR1"
+   ],
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_ble_util_buf.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "ble_util_buf.o",
+   "objects": [
+    {
+     "local": "w59_ble_util_buf_LC0",
+     "section": ".rodata.r_ble_util_buf_set_rx_buf_nb.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(ble_util_buf.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_emi.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "emi.o",
+   "objects": [
+    {
+     "local": "w59_emi_LC0",
+     "section": ".rodata.r_emi_em_base_deinit.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_emi_LC16",
+     "section": ".rodata.r_emi_alloc_em_mapping_by_offset.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_emi_LC17",
+     "section": ".rodata.r_emi_alloc_em_mapping_by_offset.str1.4",
+     "offset": 48
+    },
+    {
+     "local": "w59_emi_LC18",
+     "section": ".rodata.r_emi_free_em_mapping_by_offset.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_emi_LC19",
+     "section": ".rodata.r_emi_free_em_mapping_by_offset.str1.4",
+     "offset": 40
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(emi.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_hci.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "hci.o",
+   "objects": [
+    {
+     "local": "w59_hci_LC0",
+     "section": ".rodata.r_hci_send_2_host.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(hci.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_hci_tl.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "hci_tl.o",
+   "objects": [
+    {
+     "local": "w59_hci_tl_LC0",
+     "section": ".rodata.r_hci_ble_adv_report_tx_check.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_hci_tl_LC1",
+     "section": ".rodata.r_hci_cmd_reject.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_hci_tl_LC2",
+     "section": ".rodata.r_hci_cmd_reject.str1.4",
+     "offset": 4
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(hci_tl.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_ke_event.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "ke_event.o",
+   "objects": [
+    {
+     "local": "w59_ke_event_LC0",
+     "section": ".rodata.r_ke_event_callback_set.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(ke_event.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_ke_mem.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "ke_mem.o",
+   "objects": [
+    {
+     "local": "w59_ke_mem_LC0",
+     "section": ".rodata.r_ke_check_malloc.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(ke_mem.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_ke_task.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "ke_task.o",
+   "objects": [
+    {
+     "local": "w59_ke_task_LC0",
+     "section": ".rodata.r_ke_handler_search.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(ke_task.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llc.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc.o",
+   "objects": [
+    {
+     "local": "w59_llc_LC0",
+     "section": ".rodata.r_llc_start.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llc.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llc_chmap_upd.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_chmap_upd.o",
+   "objects": [
+    {
+     "local": "w59_llc_chmap_upd_LC0",
+     "section": ".rodata.r_llc_rem_ch_map_proc_continue.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_llc_chmap_upd_LC1",
+     "section": ".rodata.ll_channel_map_ind_handler_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llc_chmap_upd.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llc_con_upd.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_con_upd.o",
+   "objects": [
+    {
+     "local": "w59_llc_con_upd_LC0",
+     "section": ".rodata.lld_con_estab_ind_handler_hack.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_llc_con_upd_LC1",
+     "section": ".rodata.ll_connection_update_ind_handler_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llc_con_upd.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llc_disconnect.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_disconnect.o",
+   "objects": [
+    {
+     "local": "w59_llc_disconnect_LC0",
+     "section": ".rodata.lld_disc_ind_handler.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llc_disconnect.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llc_encrypt.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_encrypt.o",
+   "objects": [
+    {
+     "local": "w59_llc_encrypt_LC0",
+     "section": ".rodata.r_llc_loc_encrypt_proc_continue.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llc_encrypt.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llc_phy_upd.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llc_phy_upd.o",
+   "objects": [
+    {
+     "local": "w59_llc_phy_upd_LC0",
+     "section": ".rodata.r_llc_hci_le_phy_upd_cmp_evt_send.str1.4",
+     "offset": 0
+    },
+    {
+     "local": "w59_llc_phy_upd_LC1",
+     "section": ".rodata.f_ll_phy_update_ind_handler.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llc_phy_upd.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_lld_sync.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_sync.o",
+   "objects": [
+    {
+     "local": "w59_lld_sync_LC0",
+     "section": ".rodata.r_lld_sync_scan_dynamic_pti_process.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(lld_sync.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_lld_test.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "lld_test.o",
+   "objects": [
+    {
+     "local": "w59_lld_test_LC0",
+     "section": ".rodata.r_lld_test_evt_canceled_cbk.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(lld_test.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llm_adv.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llm_adv.o",
+   "objects": [
+    {
+     "local": "w59_llm_adv_LC0",
+     "section": ".rodata.lld_adv_end_ind_handler_hack.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llm_adv.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_llm_init.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "llm_init.o",
+   "objects": [
+    {
+     "local": "w59_llm_init_LC0",
+     "section": ".rodata.lld_init_end_ind_pre_handler.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(llm_init.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/btdm_flash/btdm_flash_strings_sch_arb.c",
+   "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "member": "sch_arb.o",
+   "objects": [
+    {
+     "local": "w59_sch_arb_LC0",
+     "section": ".rodata.r_sch_arb_insert.str1.4",
+     "offset": 0
+    }
+   ],
+   "aliases": [],
+   "header": "Retail string literals of libbtdm_app_flash.a(sch_arb.o) that the reconstructed flash controller reaches by the w59_* anchor names (assert source files, log formats), transcribed by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-09).",
+   "key_prefix": "btdm_flash::"
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libcoexist_coexist_api.c",
+   "archive": "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "member": "coexist_api.o",
+   "objects": [
+    {
+     "symbol": "g_coex_basic_md5"
+    },
+    {
+     "symbol": "g_coex_i154_funcs_md5"
+    },
+    {
+     "symbol": "g_coex_adapter_funcs_md5"
+    },
+    {
+     "symbol": "libcoexist_reversion_remote"
+    },
+    {
+     "symbol": "libcoexist_reversion_git"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libcoexist_coexist_core.c",
+   "archive": "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "member": "coexist_core.o",
+   "objects": [
+    {
+     "symbol": "coex_pti_tab"
+    },
+    {
+     "symbol": "coex_env"
+    },
+    {
+     "symbol": "g_coex_param"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libcoexist_coexist_scheme.c",
+   "archive": "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "member": "coexist_scheme.o",
+   "objects": [
+    {
+     "symbol": "coex_schm_all_default"
+    },
+    {
+     "symbol": "coex_schm_external_coex_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_external_coex_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_external_coex_wifi_default"
+    },
+    {
+     "symbol": "coex_schm_bt_idle_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_page_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_inq_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_a2dp_paused_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_a2dp_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_sniff_sco_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_conn_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_piscan_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_default_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_bt_idle_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_a2dp_paused_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_a2dp_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_page_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_inq_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_sniff_sco_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_conn_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_piscan_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_default_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_bt_idle_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_page_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_inq_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_a2dp_paused_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_a2dp_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_sniff_sco_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_conn_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_piscan_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_bt_default_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_a2dp_paused_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_a2dp_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_sniff_sco_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_conn_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_piscan_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_default_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_a2dp_paused_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_a2dp_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_sniff_sco_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_conn_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_piscan_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_default_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_a2dp_paused_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_a2dp_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_sniff_sco_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_conn_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_piscan_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_config_bt_default_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_a2dp_paused_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_a2dp_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_sniff_sco_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_conn_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_piscan_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_default_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_a2dp_paused_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_a2dp_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_sniff_sco_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_conn_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_piscan_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_default_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_a2dp_paused_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_a2dp_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_sniff_sco_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_conn_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_piscan_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_traffic_bt_default_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_a2dp_paused_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_a2dp_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_sniff_sco_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_conn_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_piscan_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_default_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_a2dp_paused_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_a2dp_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_sniff_sco_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_conn_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_piscan_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_default_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_a2dp_paused_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_a2dp_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_sniff_sco_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_conn_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_piscan_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_mesh_standby_bt_default_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_idle_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_idle_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_idle_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_a2dp_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_default_wifi_scan"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_default_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_a2dp_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_default_wifi_conn"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_a2dp_wifi_connecting"
+    },
+    {
+     "symbol": "coex_schm_env"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_a2dp_wifi_default"
+    },
+    {
+     "symbol": "coex_schm_ble_default_bt_idle_wifi_default"
+    },
+    {
+     "symbol": "coex_schm_ble_idle_bt_idle_wifi_default"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libespnow_espnow.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "member": "espnow.o",
+   "objects": [
+    {
+     "symbol": "g_espnow_lock"
+    },
+    {
+     "symbol": "libespnow_reversion_git"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libespnow_manatick.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "member": "manatick.o",
+   "objects": [
+    {
+     "symbol": "g_espnow_user_oui"
+    },
+    {
+     "symbol": "g_mt_version"
+    },
+    {
+     "symbol": "g_mt"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh.o",
+   "objects": [
+    {
+     "symbol": "g_is_mesh_started"
+    },
+    {
+     "symbol": "g_is_root_fixed"
+    },
+    {
+     "symbol": "g_is_standalone_sta"
+    },
+    {
+     "symbol": "g_mesh_ann_interval"
+    },
+    {
+     "symbol": "g_mesh_cfg_attemps"
+    },
+    {
+     "symbol": "g_mesh_cfg_switch_parent"
+    },
+    {
+     "symbol": "g_mesh_cfg_vote_percent"
+    },
+    {
+     "symbol": "g_mesh_chain"
+    },
+    {
+     "symbol": "g_mesh_ext_cfg"
+    },
+    {
+     "symbol": "g_mesh_ie"
+    },
+    {
+     "symbol": "g_mesh_manual_nwk"
+    },
+    {
+     "symbol": "g_mesh_max_layer"
+    },
+    {
+     "symbol": "g_mesh_passive_scan_time"
+    },
+    {
+     "symbol": "g_mesh_root_healing_delay"
+    },
+    {
+     "symbol": "g_mesh_rt_capacity"
+    },
+    {
+     "symbol": "g_mesh_self_map_addr"
+    },
+    {
+     "symbol": "g_mesh_self_sta_addr"
+    },
+    {
+     "symbol": "g_mesh_stop_event_group"
+    },
+    {
+     "symbol": "g_mesh_xon_cfg_qsize"
+    },
+    {
+     "symbol": "mesh_ioctl_sem"
+    },
+    {
+     "symbol": "mesh_myself_mbox"
+    },
+    {
+     "symbol": "mesh_tcpip_mbox"
+    },
+    {
+     "symbol": "mesh_xmit_state_mbox"
+    },
+    {
+     "symbol": "s_mesh_send_mutex"
+    },
+    {
+     "symbol": "s_mesh_stop_mutex"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_config.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_config.o",
+   "objects": [
+    {
+     "symbol": "g_mesh_nvs_settings"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_config.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_io.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_io.o",
+   "objects": [
+    {
+     "symbol": "g_mesh_stop_reconnection"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_io.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_parent.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_parent.o",
+   "objects": [
+    {
+     "symbol": "g_is_wifi_connected"
+    },
+    {
+     "symbol": "g_is_wifi_connecting"
+    },
+    {
+     "symbol": "g_is_wifi_disconnecting"
+    },
+    {
+     "symbol": "g_mesh_conn"
+    },
+    {
+     "symbol": "g_mesh_current_parent"
+    },
+    {
+     "symbol": "g_mesh_ext_vote_state"
+    },
+    {
+     "symbol": "g_mesh_rmv_opt"
+    },
+    {
+     "symbol": "mesh_conn_mutex"
+    },
+    {
+     "symbol": "s_mesh_beacon_interval"
+    },
+    {
+     "symbol": "s_mesh_running_channel"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_parent.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_quick.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_quick.o",
+   "objects": [
+    {
+     "symbol": "g_mesh_monitor_parent_beacon_count"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_quick.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_route.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_route.o",
+   "objects": [
+    {
+     "symbol": "mesh_multi_recv_ack"
+    },
+    {
+     "symbol": "mesh_multi_send_ack"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_route.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_schedule.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_schedule.o",
+   "objects": [
+    {
+     "symbol": "g_mesh_packet_lifetime"
+    },
+    {
+     "symbol": "mesh_conn_leave"
+    },
+    {
+     "symbol": "mesh_self_xonseq"
+    },
+    {
+     "symbol": "mesh_xon"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_schedule.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_sleep.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_sleep.o",
+   "objects": [
+    {
+     "symbol": "g_mesh_dfs_compensation_ms"
+    },
+    {
+     "symbol": "mesh_ps_keep_cnx"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_sleep.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libmesh_mesh_timer.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "member": "mesh_timer.o",
+   "objects": [
+    {
+     "symbol": "mesh_timer_info"
+    }
+   ],
+   "aliases": [],
+   "header": "Retail data of libmesh.a(mesh_timer.o) that the reconstructed ESP-WIFI-MESH C reaches by extern, transcribed from the pinned archive by tools/gen-data-c.py and graded by tools/data_verify.py (fixtures/archive-out-11)."
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211.o",
+   "objects": [
+    {
+     "symbol": "g_ic"
+    },
+    {
+     "symbol": "ieee80211_ethbroadcast"
+    },
+    {
+     "symbol": "ieee80211_opcap"
+    },
+    {
+     "symbol": "libnet80211_reversion_remote"
+    },
+    {
+     "symbol": "libnet80211_reversion_git"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_crypto.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_crypto.o",
+   "objects": [
+    {
+     "symbol": "wpa_crypto_funcs"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_crypto_ccmp.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_crypto_ccmp.o",
+   "objects": [
+    {
+     "symbol": "ccmp"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_crypto_tkip.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_crypto_tkip.o",
+   "objects": [
+    {
+     "symbol": "tkip"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_crypto_wep.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_crypto_wep.o",
+   "objects": [
+    {
+     "symbol": "wep"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_hostap.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_hostap.o",
+   "objects": [
+    {
+     "symbol": "ApFreqCalTimer"
+    },
+    {
+     "symbol": "APRecvBcnStartTick"
+    },
+    {
+     "symbol": "g_assoc_mac_list"
+    },
+    {
+     "symbol": "g_auth_mac_list"
+    },
+    {
+     "symbol": "g_sa_query_mac_list"
+    },
+    {
+     "symbol": "g_deauth_mac_list"
+    },
+    {
+     "symbol": "ap_rxcb"
+    },
+    {
+     "symbol": "g_beacon_idx"
+    },
+    {
+     "symbol": "g_beacon_eb"
+    },
+    {
+     "symbol": "TmpSTAAPCloseAP"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_mesh_quick.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_mesh_quick.o",
+   "objects": [
+    {
+     "symbol": "esp_mesh_ps_duty"
+    },
+    {
+     "symbol": "esp_mesh_quick_funcs"
+    },
+    {
+     "symbol": "g_mesh_topology"
+    },
+    {
+     "symbol": "esp_mesh_appie"
+    },
+    {
+     "symbol": "g_mesh_self_organized"
+    },
+    {
+     "symbol": "g_mesh_is_root"
+    },
+    {
+     "symbol": "g_mesh_init_ps_type"
+    },
+    {
+     "symbol": "g_mesh_is_started"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_nvs.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_nvs.o",
+   "objects": [
+    {
+     "symbol": "s_wifi_nvs"
+    },
+    {
+     "symbol": "g_wifi_nvs"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_proto.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_proto.o",
+   "objects": [
+    {
+     "symbol": "g_wifi_improve_contention_ability"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_ieee80211_scan.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "ieee80211_scan.o",
+   "objects": [
+    {
+     "symbol": "connect_scan_flag"
+    },
+    {
+     "symbol": "scannum"
+    },
+    {
+     "symbol": "app_scan_params"
+    },
+    {
+     "symbol": "gScanStruct"
+    },
+    {
+     "local": "s_current_channel_duration",
+     "section": ".bss.s_current_channel_duration",
+     "offset": 0
+    },
+    {
+     "local": "s_current_max_scan_duration",
+     "section": ".bss.s_current_max_scan_duration",
+     "offset": 0
+    },
+    {
+     "local": "s_current_scan_duration",
+     "section": ".bss.s_current_scan_duration",
+     "offset": 0
+    },
+    {
+     "local": "s_max_scan_duration",
+     "section": ".data.s_max_scan_duration",
+     "offset": 0
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_wl_chm.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "wl_chm.o",
+   "objects": [
+    {
+     "symbol": "gChmCxt"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libnet80211_wl_offchan.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "member": "wl_offchan.o",
+   "objects": [
+    {
+     "symbol": "offchan_tx_progress_in"
+    },
+    {
+     "symbol": "g_offchan_packet_lifetime"
+    },
+    {
+     "symbol": "g_offchan_ctx"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libphy_phy_analog_cal.c",
+   "archive": "components/esp_phy/lib/esp32c3/libphy.a",
+   "member": "phy_analog_cal.o",
+   "objects": [
+    {
+     "symbol": "wifi_ht40"
+    },
+    {
+     "symbol": "wifi_ht20"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libphy_phy_debug.c",
+   "archive": "components/esp_phy/lib/esp32c3/libphy.a",
+   "member": "phy_debug.o",
+   "objects": [
+    {
+     "symbol": "phy_version_str"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libphy_phy_init.c",
+   "archive": "components/esp_phy/lib/esp32c3/libphy.a",
+   "member": "phy_init.o",
+   "objects": [
+    {
+     "symbol": "g_phyFuns"
+    },
+    {
+     "symbol": "phy_param"
+    },
+    {
+     "symbol": "chip7_phy_init_ctrl"
+    }
+   ],
+   "aliases": []
+  }
+ ]
+}

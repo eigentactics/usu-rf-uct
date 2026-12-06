@@ -1,0 +1,342 @@
+{
+ "generated_by": "tools/rom-override/rom_override.py bodies",
+ "count": 56,
+ "bodies": [
+  {
+   "key": "btdm_flash::f_nvds_del",
+   "symbol": "f_nvds_del",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::f_nvds_get",
+   "symbol": "f_nvds_get",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::f_nvds_put",
+   "symbol": "f_nvds_put",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::lld_acl_rx_ind_handler",
+   "symbol": "lld_acl_rx_ind_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::lld_adv_rep_ind_handler",
+   "symbol": "lld_adv_rep_ind_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::lld_con_estab_ind_handler",
+   "symbol": "lld_con_estab_ind_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::lld_scan_end_ind_handler",
+   "symbol": "lld_scan_end_ind_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::llm_rpa_renew_to_handler",
+   "symbol": "llm_rpa_renew_to_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::llm_scan_period_to_handler",
+   "symbol": "llm_scan_period_to_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::r_ble_sw_cca_check_isr",
+   "symbol": "r_ble_sw_cca_check_isr",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_cca_init",
+   "symbol": "r_cca_init",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_flash_env_deinit",
+   "symbol": "r_flash_env_deinit",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::r_flash_env_init",
+   "symbol": "r_flash_env_init",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::r_flash_init",
+   "symbol": "r_flash_init",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_alloc",
+   "symbol": "r_lld_cca_alloc",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_bb_sync_found_handle",
+   "symbol": "r_lld_cca_bb_sync_found_handle",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_con_evt_end_handle",
+   "symbol": "r_lld_cca_con_evt_end_handle",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_con_evt_start_handle",
+   "symbol": "r_lld_cca_con_evt_start_handle",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_data_reset",
+   "symbol": "r_lld_cca_data_reset",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_free",
+   "symbol": "r_lld_cca_free",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_sw_alloc",
+   "symbol": "r_lld_cca_sw_alloc",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_sw_free",
+   "symbol": "r_lld_cca_sw_free",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_cca_sw_init",
+   "symbol": "r_lld_cca_sw_init",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_hw_cca_end_isr",
+   "symbol": "r_lld_hw_cca_end_isr",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_hw_cca_evt_handler",
+   "symbol": "r_lld_hw_cca_evt_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_hw_cca_isr_eco",
+   "symbol": "r_lld_hw_cca_isr_eco",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_lld_sw_cca_evt_handler",
+   "symbol": "r_lld_sw_cca_evt_handler",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "btdm_flash::r_nvds_init",
+   "symbol": "r_nvds_init",
+   "family": "btdm_flash",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "f_nvds_del",
+   "symbol": "f_nvds_del",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "f_nvds_get",
+   "symbol": "f_nvds_get",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "f_nvds_put",
+   "symbol": "f_nvds_put",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "lld_acl_rx_ind_handler",
+   "symbol": "lld_acl_rx_ind_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "lld_adv_rep_ind_handler",
+   "symbol": "lld_adv_rep_ind_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "lld_con_estab_ind_handler",
+   "symbol": "lld_con_estab_ind_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "lld_scan_end_ind_handler",
+   "symbol": "lld_scan_end_ind_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "llm_rpa_renew_to_handler",
+   "symbol": "llm_rpa_renew_to_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "llm_scan_period_to_handler",
+   "symbol": "llm_scan_period_to_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "r_ble_sw_cca_check_isr",
+   "symbol": "r_ble_sw_cca_check_isr",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_cca_init",
+   "symbol": "r_cca_init",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_flash_env_deinit",
+   "symbol": "r_flash_env_deinit",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "r_flash_env_init",
+   "symbol": "r_flash_env_init",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "r_flash_init",
+   "symbol": "r_flash_init",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  },
+  {
+   "key": "r_lld_cca_alloc",
+   "symbol": "r_lld_cca_alloc",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_bb_sync_found_handle",
+   "symbol": "r_lld_cca_bb_sync_found_handle",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_con_evt_end_handle",
+   "symbol": "r_lld_cca_con_evt_end_handle",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_con_evt_start_handle",
+   "symbol": "r_lld_cca_con_evt_start_handle",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_data_reset",
+   "symbol": "r_lld_cca_data_reset",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_free",
+   "symbol": "r_lld_cca_free",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_sw_alloc",
+   "symbol": "r_lld_cca_sw_alloc",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_sw_free",
+   "symbol": "r_lld_cca_sw_free",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_cca_sw_init",
+   "symbol": "r_lld_cca_sw_init",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_hw_cca_end_isr",
+   "symbol": "r_lld_hw_cca_end_isr",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_hw_cca_evt_handler",
+   "symbol": "r_lld_hw_cca_evt_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_hw_cca_isr_eco",
+   "symbol": "r_lld_hw_cca_isr_eco",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_lld_sw_cca_evt_handler",
+   "symbol": "r_lld_sw_cca_evt_handler",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_cca.ld"
+  },
+  {
+   "key": "r_nvds_init",
+   "symbol": "r_nvds_init",
+   "family": "btdm",
+   "rom_script": "esp32c3.rom.ble_test.ld"
+  }
+ ]
+}

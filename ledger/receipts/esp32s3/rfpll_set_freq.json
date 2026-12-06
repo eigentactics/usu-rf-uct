@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_rfpll.o",
+  "offset": 4,
+  "section": ".text.rfpll_set_freq"
+ },
+ "branch_coverage": "2/2",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "survivors-pending",
+ "fixture": {
+  "case_set_sha256": "ae79c94dcc07e38847f0e51915a97577a8376c802da8f9ea210e8b2fb5a32e01",
+  "cases": 47,
+  "digest": null,
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "rfpll_set_freq",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 29,
+    "survivors": 1,
+    "tried": 30
+   },
+   "instruction": {
+    "caught": 50,
+    "survivors": 0,
+    "tried": 50
+   },
+   "literal": {
+    "caught": 32,
+    "survivors": 1,
+    "tried": 33
+   }
+  },
+  "caught": 111,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 1,
+   "outside-domain": 1
+  },
+  "survivors": 2,
+  "tried": 113,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "cc5a098a4ae0c89b82c01919b3298eb1b78b1e9878fa5ef83e116c325e87505e",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "5546ea7d6672ced241ee2b26d92f19196a4d9a760913adceeff6f9f7f9ffbc50",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/rfpll_set_freq.c",
+  "sha256": "5c30d1cb4bbc7970fcfa8b6fc433a4239d9c220355a5af844a800248109dea33"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

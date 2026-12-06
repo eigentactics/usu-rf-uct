@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_connectionless_module_set_wake_interval"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_connectionless_module_set_wake_interval",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_connectionless_module_set_wake_interval.c",
+  "published_sha256": "9646676766ba77b50698b01c1c5b6c2988a024c8f1e8ef8b11f5734db434f796",
+  "sha256": "a9890ac52e209b4e5ffd26c8cef2d8193d0199443777f52221aeff9700f75e93"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

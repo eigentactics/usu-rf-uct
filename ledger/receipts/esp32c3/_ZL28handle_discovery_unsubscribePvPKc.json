@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_discovery.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZL28handle_discovery_unsubscribePvPKc"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZL28handle_discovery_unsubscribePvPKc",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZL28handle_discovery_unsubscribePvPKc.c",
+  "published_sha256": "2cbfb6bada979c0f78ebc80788b527efd4fe225323f8d4e9f36145a062e26024",
+  "sha256": "5339b492a5195b128384b02749f9c41550cee5305b153006e4e3bf7dadf599e9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

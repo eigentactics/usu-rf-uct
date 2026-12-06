@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_get_idle_wait_time"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_get_idle_wait_time",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_get_idle_wait_time.c",
+  "published_sha256": "3a640992f651ad906c1a0acb5ac050af9dcaebe6f8675909974e54477fada2d2",
+  "sha256": "9d178df934ad1254f5020b82dedfa5a280b4b62299deca2690b763e6f0836701"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

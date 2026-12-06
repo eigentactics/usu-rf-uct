@@ -1,0 +1,872 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-C3 Wi-Fi Architecture</title>
+<meta name="description" content="What each reconstructed ESP32-C3 Wi-Fi library (net80211, pp, phy, coexist, core) does, how they fit together, and how well the project understands each one.">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --fg: #1e1e21;
+  --muted: #5d5c63;
+  --rule: #d8d4cc;
+  --code-bg: #eeebe4;
+  --accent: #2a55b8;
+  --inf-bg: #fbefc6;
+  --inf-fg: #5f4600;
+  --st-bg: #dcefdf;
+  --st-fg: #1f5a2c;
+  --me-bg: #e4e8f6;
+  --me-fg: #2c3c78;
+  --un-bg: #f3dfdf;
+  --un-fg: #7a2626;
+  --c-app: #ecebe7;
+  --c-net: #dbe6fb;
+  --c-pp: #dcefe1;
+  --c-phy: #f8e3d4;
+  --c-coex: #ece1f5;
+  --c-ext: #f1efe9;
+  --c-hw: #e2e0db;
+  --c-os: #f6eed2;
+  --c-sub: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151618;
+    --fg: #e5e3de;
+    --muted: #a3a19b;
+    --rule: #393a3e;
+    --code-bg: #24252a;
+    --accent: #8fb0ff;
+    --inf-bg: #3d3214;
+    --inf-fg: #f1d68a;
+    --st-bg: #1d3522;
+    --st-fg: #a6dfb1;
+    --me-bg: #232b48;
+    --me-fg: #b8c6f5;
+    --un-bg: #3e2222;
+    --un-fg: #f1b3b3;
+    --c-app: #2a2a2d;
+    --c-net: #1f2b44;
+    --c-pp: #1c3424;
+    --c-phy: #3e2a1d;
+    --c-coex: #33263f;
+    --c-ext: #26262a;
+    --c-hw: #2e2d2b;
+    --c-os: #3a3320;
+    --c-sub: #1b1c1f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151618; --fg: #e5e3de; --muted: #a3a19b; --rule: #393a3e;
+  --code-bg: #24252a; --accent: #8fb0ff; --inf-bg: #3d3214; --inf-fg: #f1d68a;
+  --st-bg: #1d3522; --st-fg: #a6dfb1; --me-bg: #232b48; --me-fg: #b8c6f5;
+  --un-bg: #3e2222; --un-fg: #f1b3b3; --c-app: #2a2a2d; --c-net: #1f2b44;
+  --c-pp: #1c3424; --c-phy: #3e2a1d; --c-coex: #33263f; --c-ext: #26262a;
+  --c-hw: #2e2d2b; --c-os: #3a3320; --c-sub: #1b1c1f;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.layout { max-width: 76rem; margin: 0 auto; padding: 0 16px; }
+main { max-width: 75ch; min-width: 0; }
+nav.toc { font-size: 0.9rem; border-bottom: 1px solid var(--rule); padding: 1rem 0; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; }
+nav.toc li { margin: 0.15rem 0; }
+nav.toc ol ol { padding-left: 1rem; font-size: 0.85rem; }
+nav.toc a { color: var(--fg); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+nav.toc .toc-title { font-weight: 600; margin: 0 0 0.4rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.75rem; }
+@media (min-width: 1100px) {
+  .layout { display: grid; grid-template-columns: 15rem minmax(0, 75ch); gap: 3rem; }
+  nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; border-bottom: 0; padding: 2rem 0; }
+}
+header.page { padding: 2rem 0 0.5rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.4rem; }
+h2 { font-size: 1.4rem; margin: 2.8rem 0 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.1rem; margin: 1.8rem 0 0.4rem; }
+h4 { font-size: 1rem; margin: 1.2rem 0 0.3rem; }
+p, ul, ol, table, figure { margin: 0.6rem 0 0.9rem; }
+li { margin: 0.2rem 0; }
+a { color: var(--accent); }
+code { font: 0.86em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 0.88rem; margin: 0; }
+.src { color: var(--muted); font-size: 0.85rem; border-left: 3px solid var(--rule); padding-left: 0.7rem; }
+.src code { font-size: 0.82em; }
+.inf { display: inline-block; font-size: 0.72rem; line-height: 1.3; font-weight: 600; letter-spacing: 0.02em; background: var(--inf-bg); color: var(--inf-fg); border-radius: 3px; padding: 0 0.35em; vertical-align: 0.08em; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 3px; padding: 0.05em 0.45em; margin-right: 0.3em; }
+.tag.st { background: var(--st-bg); color: var(--st-fg); }
+.tag.me { background: var(--me-bg); color: var(--me-fg); }
+.tag.un { background: var(--un-bg); color: var(--un-fg); }
+.understand { border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 1rem 0.6rem; margin: 1rem 0 1.4rem; }
+.understand h4 { margin-top: 0.6rem; }
+.understand ul { padding-left: 1.1rem; }
+.legend { border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 1rem; font-size: 0.9rem; }
+.legend p { margin: 0.3rem 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+figure { margin: 1.2rem 0 1.4rem; }
+figure svg { display: block; width: 100%; height: auto; color: var(--fg); }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+ol.steps > li { margin: 0.45rem 0; }
+dl.gloss dt { font-weight: 600; margin-top: 0.6rem; }
+dl.gloss dd { margin: 0.1rem 0 0 1.2rem; }
+/* SVG styling: all colours come from the CSS variables above. */
+svg text { fill: currentColor; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg .t-sm { font-size: 10.5px; }
+svg .t-md { font-size: 12px; }
+svg .t-lg { font-size: 13.5px; font-weight: 600; }
+svg .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+svg .muted { fill: var(--muted); }
+svg .box { stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1; }
+svg .sub { fill: var(--c-sub); stroke: currentColor; stroke-opacity: 0.3; stroke-width: 1; }
+svg .f-app { fill: var(--c-app); }
+svg .f-net { fill: var(--c-net); }
+svg .f-pp { fill: var(--c-pp); }
+svg .f-phy { fill: var(--c-phy); }
+svg .f-coex { fill: var(--c-coex); }
+svg .f-ext { fill: var(--c-ext); }
+svg .f-hw { fill: var(--c-hw); }
+svg .f-os { fill: var(--c-os); }
+svg .dash { stroke-dasharray: 4 3; fill: none; }
+svg .line { stroke: currentColor; stroke-width: 1.2; fill: none; }
+svg .line-soft { stroke: currentColor; stroke-opacity: 0.5; stroke-width: 1; fill: none; }
+svg .life { stroke: currentColor; stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 4; }
+svg .ah { fill: currentColor; }
+svg .phase { fill: var(--code-bg); }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#overview">Overview</a>
+      <ol>
+        <li><a href="#wifi-task">The Wi-Fi task</a></li>
+        <li><a href="#boundaries">Interfaces between the pieces</a></li>
+      </ol>
+    </li>
+    <li><a href="#net80211">libnet80211</a></li>
+    <li><a href="#pp">libpp</a></li>
+    <li><a href="#phy">libphy</a></li>
+    <li><a href="#coexist">libcoexist</a></li>
+    <li><a href="#core">libcore</a></li>
+    <li><a href="#flows">Walkthroughs</a>
+      <ol>
+        <li><a href="#flow-scan">Scan</a></li>
+        <li><a href="#flow-connect">STA connect</a></li>
+        <li><a href="#flow-tx">TX data path</a></li>
+        <li><a href="#flow-rx">RX path and A-MPDU reorder</a></li>
+        <li><a href="#flow-rate">Rate control</a></li>
+        <li><a href="#flow-ps">Power save</a></li>
+        <li><a href="#flow-coex">Wi-Fi/BT coexistence</a></li>
+      </ol>
+    </li>
+    <li><a href="#gaps">Known gaps and open questions</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="page">
+  <h1>ESP32-C3 Wi-Fi architecture</h1>
+  <p class="meta">How the five reconstructed radio archives fit together, for the ESP32-C3 Prime project.</p>
+  <p class="meta">Last generated from commit <code>39ebae5</code>.</p>
+</header>
+
+<div class="legend">
+  <p><strong>How to read this page.</strong> Every specific claim comes from the reconstructed C under <code>targets/esp32c3/baseline/main/rate_helpers/</code>, its shared headers, the project notes, or ESP-IDF v6.1.1. Each section ends with a grey line naming its sources. Header paths are relative to <code>rate_helpers/</code>, so <code>pp/lmac.h</code> means <code>targets/esp32c3/baseline/main/rate_helpers/pp/lmac.h</code>.</p>
+  <p>Where the page goes beyond what the code shows, it says “appears to” or “probably”, or adds an <span class="inf">inference</span> marker. Understanding is graded three ways: <span class="tag st">structural</span> means named and refactored, <span class="tag me">mechanical-only</span> means we know what the code does to memory and registers but not why, and <span class="tag un">unexplored</span> means nobody has looked yet.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="overview">1. Overview</h2>
+
+<p>ESP-IDF ships the ESP32-C3 Wi-Fi driver as prebuilt archives. The project has rebuilt the five that a Wi-Fi image needs as C, and the Wi-Fi image now links no retail Wi-Fi code.</p>
+<ul>
+  <li><strong><code>libnet80211.a</code></strong> (1,222 bodies) is the upper MAC. It holds the public <code>esp_wifi_*</code> API, the MLME, the scan engine, the station connection manager, the SoftAP, frame construction and parsing, HT and block-ack sessions, and the glue to <code>wpa_supplicant</code>.</li>
+  <li><strong><code>libpp.a</code></strong> (920) is the lower MAC and the driver runtime. It runs the Wi-Fi task, the software TX queues, the LMAC transmit state machine, rate control, power save, frame-buffer pools, RX DMA and the MAC register HAL.</li>
+  <li><strong><code>libphy.a</code></strong> (293) runs the radio. It initialises and calibrates the RF and baseband, tunes the PLL to a channel, and talks to the analog blocks over the internal I2C bus.</li>
+  <li><strong><code>libcoexist.a</code></strong> (96) shares the single 2.4 GHz radio with Bluetooth LE. It runs time-slice schemes and per-event hardware request timers.</li>
+  <li><strong><code>libcore.a</code></strong> (4) is a small NVS helper.</li>
+</ul>
+<p>Everything above <code>libpp</code> runs on one FreeRTOS task, named <code>"wifi"</code>, and reaches the operating system only through a jump table that ESP-IDF provides.</p>
+
+<figure>
+<svg viewBox="0 0 720 520" role="img" aria-labelledby="layer-title layer-desc">
+  <title id="layer-title">Wi-Fi software layers on the ESP32-C3</title>
+  <desc id="layer-desc">The application and esp_netif call the esp_wifi API in libnet80211, which posts requests to the Wi-Fi task. libnet80211 sits on libpp, which drives the MAC hardware. libphy sits beside libpp and drives the RF and analog blocks. libcoexist arbitrates the radio with Bluetooth LE. wpa_supplicant is an ESP-IDF component outside the archives, connected through callback tables. All libraries reach FreeRTOS through the OS adapter table.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ah"/></marker>
+  </defs>
+
+  <!-- OS adapter band -->
+  <rect x="10" y="118" width="100" height="302" rx="6" class="box f-os"/>
+  <text x="60" y="140" text-anchor="middle" class="t-lg">OS adapter</text>
+  <text x="60" y="158" text-anchor="middle" class="t-mono">g_osi_funcs_p</text>
+  <text x="60" y="176" text-anchor="middle" class="t-sm">wifi_osi_funcs</text>
+  <text x="60" y="190" text-anchor="middle" class="t-sm">(120 slots)</text>
+  <text x="60" y="214" text-anchor="middle" class="t-sm muted">filled by IDF</text>
+  <text x="60" y="228" text-anchor="middle" class="t-sm muted">esp_adapter.c:</text>
+  <text x="60" y="242" text-anchor="middle" class="t-mono muted" style="font-size:9px">g_wifi_osi_funcs</text>
+  <text x="60" y="270" text-anchor="middle" class="t-sm">tasks, queues,</text>
+  <text x="60" y="284" text-anchor="middle" class="t-sm">mutexes, timers,</text>
+  <text x="60" y="298" text-anchor="middle" class="t-sm">heap, NVS, events,</text>
+  <text x="60" y="312" text-anchor="middle" class="t-sm">phy on/off, coex</text>
+  <text x="60" y="326" text-anchor="middle" class="t-sm">request/release</text>
+  <text x="60" y="360" text-anchor="middle" class="t-sm muted">→ FreeRTOS,</text>
+  <text x="60" y="374" text-anchor="middle" class="t-sm muted">esp_timer, nvs,</text>
+  <text x="60" y="388" text-anchor="middle" class="t-sm muted">esp_event</text>
+
+  <!-- App -->
+  <rect x="125" y="10" width="395" height="40" rx="6" class="box f-app"/>
+  <text x="322" y="35" text-anchor="middle" class="t-md">Application · esp_netif / lwIP · default event loop</text>
+
+  <!-- API row -->
+  <rect x="125" y="64" width="395" height="40" rx="6" class="box f-net"/>
+  <text x="322" y="82" text-anchor="middle" class="t-md"><tspan font-weight="600">esp_wifi_* API</tspan> (ieee80211_api.o)</text>
+  <text x="322" y="97" text-anchor="middle" class="t-sm muted">request → ieee80211_ioctl() → pp_post(6) → Wi-Fi task</text>
+  <path d="M322,50 L322,63" class="line" marker-end="url(#arr)"/>
+
+  <!-- net80211 -->
+  <rect x="125" y="118" width="395" height="150" rx="6" class="box f-net"/>
+  <text x="137" y="137" class="t-lg">libnet80211 — upper MAC</text>
+  <rect x="137" y="146" width="118" height="50" rx="4" class="sub"/>
+  <text x="196" y="166" text-anchor="middle" class="t-md">MLME · STA</text>
+  <text x="196" y="182" text-anchor="middle" class="t-sm muted">sta, hostap</text>
+  <rect x="264" y="146" width="118" height="50" rx="4" class="sub"/>
+  <text x="323" y="166" text-anchor="middle" class="t-md">Connection mgr</text>
+  <text x="323" y="182" text-anchor="middle" class="t-sm muted">wl_cnx (g_cnxMgr)</text>
+  <rect x="391" y="146" width="118" height="50" rx="4" class="sub"/>
+  <text x="450" y="166" text-anchor="middle" class="t-md">Scan · channel</text>
+  <text x="450" y="182" text-anchor="middle" class="t-sm muted">scan, wl_chm</text>
+  <rect x="137" y="204" width="118" height="50" rx="4" class="sub"/>
+  <text x="196" y="224" text-anchor="middle" class="t-md">Output · input</text>
+  <text x="196" y="240" text-anchor="middle" class="t-sm muted">frames, crypto, HT/BA</text>
+  <rect x="264" y="204" width="118" height="50" rx="4" class="sub"/>
+  <text x="323" y="224" text-anchor="middle" class="t-md">Supplicant glue</text>
+  <text x="323" y="240" text-anchor="middle" class="t-sm muted">esp_wifi_*_internal</text>
+  <rect x="391" y="204" width="118" height="50" rx="4" class="sub"/>
+  <text x="450" y="224" text-anchor="middle" class="t-md">Config · timers</text>
+  <text x="450" y="240" text-anchor="middle" class="t-sm muted">ioctl, nvs, regdomain</text>
+  <path d="M322,104 L322,117" class="line" marker-end="url(#arr)"/>
+
+  <!-- boundary label -->
+  <text x="322" y="284" text-anchor="middle" class="t-sm muted">ic_* calls · pp_post() · registered callbacks · net80211_funcs table</text>
+  <path d="M145,268 L145,291" class="line" marker-end="url(#arr)"/>
+  <path d="M500,291 L500,268" class="line" marker-end="url(#arr)"/>
+
+  <!-- pp -->
+  <rect x="125" y="292" width="395" height="128" rx="6" class="box f-pp"/>
+  <text x="137" y="311" class="t-lg">libpp — lower MAC and Wi-Fi task</text>
+  <rect x="137" y="320" width="90" height="40" rx="4" class="sub"/>
+  <text x="182" y="337" text-anchor="middle" class="t-md">ppTask</text>
+  <text x="182" y="351" text-anchor="middle" class="t-sm muted">event loop</text>
+  <rect x="233" y="320" width="90" height="40" rx="4" class="sub"/>
+  <text x="278" y="337" text-anchor="middle" class="t-md">TX queues</text>
+  <text x="278" y="351" text-anchor="middle" class="t-sm muted">pp.o, A-MPDU</text>
+  <rect x="329" y="320" width="85" height="40" rx="4" class="sub"/>
+  <text x="371" y="337" text-anchor="middle" class="t-md">lmac</text>
+  <text x="371" y="351" text-anchor="middle" class="t-sm muted">EDCA, retry</text>
+  <rect x="420" y="320" width="89" height="40" rx="4" class="sub"/>
+  <text x="464" y="337" text-anchor="middle" class="t-md">trc</text>
+  <text x="464" y="351" text-anchor="middle" class="t-sm muted">rate control</text>
+  <rect x="137" y="368" width="90" height="40" rx="4" class="sub"/>
+  <text x="182" y="385" text-anchor="middle" class="t-md">pm</text>
+  <text x="182" y="399" text-anchor="middle" class="t-sm muted">power save</text>
+  <rect x="233" y="368" width="90" height="40" rx="4" class="sub"/>
+  <text x="278" y="385" text-anchor="middle" class="t-md">esf_buf</text>
+  <text x="278" y="399" text-anchor="middle" class="t-sm muted">buffer pools</text>
+  <rect x="329" y="368" width="85" height="40" rx="4" class="sub"/>
+  <text x="371" y="385" text-anchor="middle" class="t-md">wdev</text>
+  <text x="371" y="399" text-anchor="middle" class="t-sm muted">RX DMA, ISR</text>
+  <rect x="420" y="368" width="89" height="40" rx="4" class="sub"/>
+  <text x="464" y="385" text-anchor="middle" class="t-md">hal_*</text>
+  <text x="464" y="399" text-anchor="middle" class="t-sm muted">MAC, TSF regs</text>
+
+  <!-- MAC hardware -->
+  <rect x="125" y="436" width="395" height="44" rx="6" class="box f-hw"/>
+  <text x="322" y="455" text-anchor="middle" class="t-md"><tspan font-weight="600">Wi-Fi MAC hardware</tspan>  0x6003_3000–0x6003_5fff</text>
+  <text x="322" y="471" text-anchor="middle" class="t-sm muted">TX queues, PLCP, BA bitmaps, TSF/TBTT, RX descriptor ring (lldesc)</text>
+  <path d="M322,420 L322,435" class="line" marker-end="url(#arr)"/>
+
+  <!-- supplicant -->
+  <rect x="535" y="64" width="175" height="92" rx="6" class="box f-ext dash"/>
+  <text x="622" y="84" text-anchor="middle" class="t-lg">wpa_supplicant</text>
+  <text x="622" y="100" text-anchor="middle" class="t-sm muted">ESP-IDF component,</text>
+  <text x="622" y="113" text-anchor="middle" class="t-sm muted">outside the archives</text>
+  <text x="622" y="131" text-anchor="middle" class="t-mono">g_ic.wpa_cb ← wpa_funcs</text>
+  <text x="622" y="145" text-anchor="middle" class="t-mono">→ esp_wifi_*_internal()</text>
+  <path d="M534,200 L520,200" class="line" marker-end="url(#arr)"/>
+  <path d="M600,156 L600,200 L534,200" class="line-soft"/>
+
+  <!-- libcore -->
+  <rect x="535" y="214" width="175" height="54" rx="6" class="box f-ext"/>
+  <text x="622" y="236" text-anchor="middle" class="t-lg">libcore</text>
+  <text x="622" y="254" text-anchor="middle" class="t-sm muted">misc_nvs: WPS type/status</text>
+
+  <!-- coexist -->
+  <rect x="535" y="292" width="175" height="74" rx="6" class="box f-coex"/>
+  <text x="622" y="311" text-anchor="middle" class="t-lg">libcoexist</text>
+  <text x="622" y="327" text-anchor="middle" class="t-sm">arbitrates the radio with BLE</text>
+  <text x="622" y="341" text-anchor="middle" class="t-sm muted">schemes, phases, PTI,</text>
+  <text x="622" y="354" text-anchor="middle" class="t-sm muted">hw request timers</text>
+  <path d="M520,330 L534,330" class="line" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+  <!-- phy -->
+  <rect x="535" y="376" width="175" height="104" rx="6" class="box f-phy"/>
+  <text x="622" y="396" text-anchor="middle" class="t-lg">libphy</text>
+  <text x="622" y="412" text-anchor="middle" class="t-sm">RF/baseband init, calibration,</text>
+  <text x="622" y="426" text-anchor="middle" class="t-sm">channel tuning, TX power</text>
+  <text x="622" y="444" text-anchor="middle" class="t-sm muted">regi2c → analog blocks</text>
+  <text x="622" y="458" text-anchor="middle" class="t-sm muted">(BBPLL, ULP, SAR, …)</text>
+  <text x="622" y="472" text-anchor="middle" class="t-mono muted">g_phyFuns (ROM table)</text>
+  <path d="M520,400 L534,400" class="line" marker-end="url(#arr)"/>
+
+  <!-- OS adapter connectors -->
+  <path d="M110,190 L124,190" class="line-soft" marker-end="url(#arr)"/>
+  <path d="M110,350 L124,350" class="line-soft" marker-end="url(#arr)"/>
+
+  <text x="10" y="505" class="t-sm muted">Solid boxes are the five reconstructed archives (libnet80211, libpp, libphy, libcoexist, libcore). The dashed box is ESP-IDF source.</text>
+</svg>
+<figcaption>Figure 1. Layering. The labels on the boxes are member objects or headers that appear in the code, and the arrows show call direction. The layout itself is a simplification. For example, <code>libnet80211</code> also calls <code>libphy</code> and <code>libcoexist</code> entry points through the OS adapter.</figcaption>
+</figure>
+
+<h3 id="wifi-task">The Wi-Fi task</h3>
+<p>The single most useful thing to know is that almost all Wi-Fi work runs serially in one loop, <code>ppTask</code> (<code>pp.o</code>). <code>pp_create_task</code> creates it under the name <code>"wifi"</code>, which is probably the task the IDF docs call the “Wi-Fi task”. It blocks on <code>xphyQueue</code> and dispatches on 8-byte <code>{signal, argument}</code> messages that <code>pp_post()</code> enqueues. Interrupt handlers, the public API and timers all communicate with the stack this way.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th class="num">Signal</th><th>Handler in <code>ppTask</code></th><th>Who posts it</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0–4</td><td><code>ppProcessTxQ(ac)</code></td><td><code>ppTxPkt</code>, <code>lmacTxFrame</code> (per access category)</td></tr>
+    <tr><td class="num">5</td><td><code>g_net80211_tx_func</code> = <code>ieee80211_output_process</code></td><td><code>ieee80211_post_hmac_tx</code></td></tr>
+    <tr><td class="num">6</td><td><code>g_config_func</code> = <code>ieee80211_ioctl_process</code></td><td><code>ieee80211_ioctl</code> (<code>PP_SIG_IOCTL</code>)</td></tr>
+    <tr><td class="num">7</td><td><code>g_timer_func</code> = <code>ieee80211_timer_do_process</code></td><td><code>ieee80211_timer_process</code></td></tr>
+    <tr><td class="num">8</td><td><code>pp_timer_do_process</code></td><td><code>pp_timer_process</code> (pm timers)</td></tr>
+    <tr><td class="num">14</td><td>logs <code>"wifi assert: %d"</code> and spins</td><td><code>wDev_ProcessFiq</code> on MAC event bit 21 (argument 1)</td></tr>
+    <tr><td class="num">16</td><td><code>ppProcTxDone</code></td><td><code>lmacTxDone</code></td></tr>
+    <tr><td class="num">17</td><td><code>ppRxPkt</code></td><td><code>lmacRxDone</code></td></tr>
+    <tr><td class="num">18</td><td><code>ppResortTxAMPDU</code></td><td>not traced; <code>lmacEndFrameExchangeSequence</code> also calls it directly</td></tr>
+    <tr><td class="num">22–24</td><td><code>lmacProcessTxTimeout</code>, <code>lmacProcessTxComplete</code>, <code>lmacProcessCollisions_task</code></td><td>MAC ISR (<code>wDev_ProcessFiq</code>)</td></tr>
+    <tr><td class="num">25</td><td><code>wdevProcessRxSucDataAll</code></td><td><code>lmacProcessRxSucData</code> (ISR)</td></tr>
+    <tr><td class="num">26, 27, 29</td><td><code>pm_on_tbtt</code>, <code>pm_on_tsf_timer</code>, <code>pm_on_beacon_rx</code></td><td><code>wdev_process_tbtt</code> etc.</td></tr>
+  </tbody>
+</table></div>
+<p>The three function pointers for signals 5–7 are registered by <code>libnet80211</code> at init: <code>ieee80211_output_init</code>, <code>ieee80211_ioctl_init</code> and <code>wifi_hmac_init</code> call the <code>ic_register_*_cb</code> wrappers. So a <code>libnet80211</code> timer callback does no work in timer context. It calls <code>ieee80211_timer_process</code>, which posts an 8-byte <code>{type, arg}</code> message, and <code>ieee80211_timer_do_process</code> later dispatches it through <code>g_timer_info</code> (28 entries; IDs in <code>net80211/timer.h</code>).</p>
+<p class="src">Sources: <code>ppTask.c</code>, <code>pp_post.c</code>, <code>pp_create_task.c</code>, <code>pp_register_*_cb.c</code>, <code>ieee80211_ioctl.c</code>, <code>ieee80211_timer_process.c</code>, <code>net80211/timer.h</code>, <code>net80211/ioctl.h</code>.</p>
+
+<h3 id="boundaries">Interfaces between the pieces</h3>
+<ul>
+  <li><strong>OS adapter.</strong> <code>g_osi_funcs_p</code> points at a <code>struct wifi_osi_funcs</code> with 120 slots, version <code>0x00000009</code>. ESP-IDF builds the table as <code>g_wifi_osi_funcs</code> in <code>components/esp_wifi/esp32c3/esp_adapter.c</code> and passes it in through <code>wifi_init_config_t.osi_funcs</code>. <code>esp_wifi_init_internal</code> stores it with <code>wifi_osi_funcs_register</code>. It covers tasks, queues, locks, timers, heap, NVS, <code>_event_post</code>, PHY enable/disable and the coexistence hooks. In the IDF adapter the coexistence wrappers are no-ops unless <code>CONFIG_SW_COEXIST_ENABLE</code> or <code>CONFIG_EXTERNAL_COEX_ENABLE</code> is set.</li>
+  <li><strong>Supplicant.</strong> <code>wpa_supplicant</code> registers a <code>struct wpa_funcs</code> with <code>esp_wifi_register_wpa_cb_internal</code>, kept in <code>g_ic.wpa_cb</code>. Its slots include <code>wpa_sta_connect</code>, <code>wpa_sta_rx_eapol</code> and <code>wpa_sta_connected_cb</code>. Enterprise and WPS have their own tables, <code>g_ic.wpa2_cb</code> and <code>g_ic.wps_cb</code>. In the other direction, the supplicant calls <code>esp_wifi_*_internal</code> functions in <code>ieee80211_supplicant.o</code>, and sends EAPOL through <code>esp_wifi_internal_tx</code> like any data.</li>
+  <li><strong>net80211 → pp.</strong> Mostly plain calls into <code>if_hwctrl.o</code>'s <code>ic_*</code> layer (<code>ic_set_vif</code>, <code>ic_set_key</code>, <code>ic_ebuf_alloc</code>, …) plus <code>pp_post</code>.</li>
+  <li><strong>pp → net80211.</strong> Registered callbacks: the signal 5–7 pointers above, the RX callbacks <code>sta_rx_cb</code>/<code>ap_rx_cb</code> in <code>pTxRx->rx_cb[0..1]</code>, and TX-done callbacks in <code>tx_cb[]</code>. <code>net80211_funcs_init</code> also fills a 220-byte table, <code>net80211_funcs</code>, with pointers such as <code>sta_input</code> and <code>ieee80211_ampdu_reorder</code>.</li>
+  <li><strong>ROM.</strong> <code>net80211_funcs</code>, <code>pp_wdev_funcs</code>, <code>g_osi_funcs_p</code>, <code>wDevCtrl_ptr</code>, <code>our_instances_ptr</code> and <code>g_coa_funcs_p</code> have fixed addresses in <code>esp32c3.rom.ld</code>. That file also has <code>rom_pp</code>, <code>rom_net80211</code>, <code>rom_coexist</code> and <code>rom_phy</code> function groups, some entries commented out. So the mask ROM probably carries Wi-Fi code that calls back through these tables <span class="inf">inference</span>.</li>
+</ul>
+<p class="src">Sources: <code>net80211/osi_funcs.h</code>, <code>net80211/wpa_funcs.h</code>, <code>wifi_osi_funcs_register.c</code>, <code>esp_wifi_init_internal.c</code>, <code>net80211_funcs_init.c</code>, <code>pp/pp.h</code>, <code>pp/wdev.h</code>; IDF <code>esp_adapter.c</code>, <code>esp_wpa_main.c</code>, <code>esp_wpas_glue.c</code>, <code>esp32c3.rom.ld</code>.</p>
+
+<!-- ================================================================ -->
+<h2 id="net80211">2. libnet80211: the upper MAC</h2>
+
+<p>The code descends from FreeBSD <code>net80211</code>. The log strings and many names use FreeBSD vocabulary (<code>ieee80211com</code>, <code>rap</code>, <code>rxa_*</code>, <code>txa_*</code>, <code>iv_flags_ht</code>), and Espressif has added a lot of its own on top. The library owns all 802.11 protocol state above the queues.</p>
+
+<h3>Members</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Member</th><th class="num">Bodies</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>ieee80211_api.o</code></td><td class="num">229</td><td>Public <code>esp_wifi_*</code> wrappers that queue requests via <code>ieee80211_ioctl</code>; <code>wifi_event_post</code>.</td></tr>
+    <tr><td><code>ieee80211_ioctl.o</code></td><td class="num">190</td><td>The <code>*_process</code> handlers run on the Wi-Fi task (init, start, connect, config, scan, mode, MAC).</td></tr>
+    <tr><td><code>ieee80211_supplicant.o</code></td><td class="num">121</td><td><code>esp_wifi_*_internal</code> functions called by <code>wpa_supplicant</code>; key install.</td></tr>
+    <tr><td><code>ieee80211_output.o</code></td><td class="num">82</td><td>Frame construction and TX (<code>esp_wifi_internal_tx</code>, <code>ieee80211_output_process</code>, <code>ieee80211_send_mgmt</code>).</td></tr>
+    <tr><td><code>wl_cnx.o</code></td><td class="num">82</td><td>Connection manager: candidates, blacklist, handoff, connect timers, OBSS, CSA, node table.</td></tr>
+    <tr><td><code>ieee80211_scan.o</code></td><td class="num">61</td><td>Scan engine: channel walk, probes, beacon intake, result queue.</td></tr>
+    <tr><td><code>ieee80211_ht.o</code></td><td class="num">55</td><td>HT elements, ADDBA/DELBA, RX reorder.</td></tr>
+    <tr><td><code>ieee80211_ftm.o</code></td><td class="num">52</td><td>802.11mc Fine Timing Measurement.</td></tr>
+    <tr><td><code>ieee80211_sta.o</code></td><td class="num">42</td><td>Station RX dispatch, auth handlers, <code>ieee80211_sta_new_state</code>, SA Query.</td></tr>
+    <tr><td><code>ieee80211_hostap.o</code></td><td class="num">35</td><td>SoftAP RX, admission lists, beacons, inactivity.</td></tr>
+    <tr><td>8 mid-sized members</td><td class="num">186</td><td>Timers, NVS, <code>g_ic</code> attach and mode switch, channel manager (<code>wl_chm</code>), element parsers (<code>ieee80211_input</code>), regdomain, SoftAP PS queues (<code>ieee80211_power</code>), off-channel (<code>wl_offchan</code>).</td></tr>
+    <tr><td>16 small members</td><td class="num">87</td><td>Vendor IEs and actions, WME, phy-mode strings, cipher wrappers, mesh-quick, rfid, debug.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Key data structures</h3>
+<ul>
+  <li><strong><code>g_ic</code></strong>: <code>struct ieee80211com</code>, 0x2f8 bytes (<code>net80211/ic.h</code>), the root object, shared with <code>libpp</code> and the supplicant. Among other things it holds pointers to <code>g_cnxMgr</code> and <code>g_scan</code>, the interfaces <code>sta_vif</code>/<code>ap_vif</code>, the scan result queue <code>scan_ap_list</code> (+0x130), 25 key slots, IE slots, the supplicant callback tables, and the negotiated <code>sta_security</code> profile (+0x1fc).</li>
+  <li><strong>VAP</strong>: <code>struct net80211_vap</code>, 580 bytes (<code>net80211/vap.h</code>), one per interface. STA and SoftAP share the layout. It holds the MLME timers, the connection state (<code>enum net80211_state</code>: init, scan, auth, assoc, cac, run, csa, sleep), the joined AP <code>bss</code> for a STA or a 16-slot station table for a SoftAP, <code>connect_status</code>, the channel pair, HT capabilities and the rate set.</li>
+  <li><strong>Node</strong>: <code>struct net80211_node</code>, 1,008 bytes (<code>net80211/node.h</code>), one peer. It is the joined AP for a STA, an associated station for the SoftAP, a broadcast node, or a scanned BSS candidate. It holds the address, flags, rates, RSSI, channel, per-TID sequence numbers, the SoftAP PS queue, key indexes, HT capabilities, per-TID <code>tx_ampdu</code>/<code>rx_ampdu</code> state, a copy of the security profile at +0x29c, PMF and SA Query state, and the SSID.</li>
+  <li><strong>Scan state</strong> (<code>net80211/scan.h</code>). <code>gScanStruct</code> (0x11c bytes) is published as <code>g_scan</code> and holds the scan type bits, the inter-channel and return-home timers, dwell times, <code>done_cb</code>/<code>done_arg</code>, <code>ss_state</code> bits (RUNNING, ON_CHANNEL, MATCHED, CHAN_PENDING), the channel list, two probe SSID slots, a three-slot SSID→channel history and <code>scan_id</code>. Each result is a 96-byte <code>struct net80211_scan_bss</code> linked into <code>g_ic.scan_ap_list</code>, sorted by descending RSSI under <code>g_wifi_global_lock</code>. <code>scannum</code> counts them.</li>
+  <li><strong>Connection manager</strong>: <code>g_cnxMgr</code>, 4,104 bytes. It is still a byte array accessed by raw offset, with no header. The candidate entries it manages (“rc”, as in <code>cnx_add_rc</code> and <code>cnx_choose_rc</code>) are node records. <code>cnx_do_handoff</code> reads the candidate's BSSID at +4 and its security profile at +668 (0x29c), which matches <code>node.h</code>.</li>
+  <li><strong>Channel manager</strong>: <code>*g_chm</code>, <code>struct chm_state</code> (<code>net80211/chm.h</code>). It holds the active <code>chm_op</code> (channel, min/max duration, start and end callbacks), a priority lock, home and current channel, and a 14-entry channel table.</li>
+  <li><strong>Configuration</strong>: <code>*g_wifi_nvs</code>, 1,484 bytes (<code>net80211/nvs.h</code>), the RAM cache of NVS items such as <code>sta.ssid</code>, <code>sta.pswd</code>, <code>sta.apinfo</code>, <code>sta.scan_method</code> and the SoftAP items. <code>net80211/config.h</code> mirrors IDF's <code>wifi_config_t</code> and the NVS item IDs.</li>
+  <li><strong>Frame buffers as net80211 sees them</strong> (<code>net80211/ebuf.h</code>). A 48-byte <code>struct net80211_ebuf</code> with a DMA descriptor (<code>lldesc_t</code> layout), lengths, a queue link, a <code>trc</code> pointer, and at +0x2c either RX control words or a 36-byte <code>struct net80211_txdesc</code>, of which only the fields with single-purpose writers are named.</li>
+  <li><strong>HT and block-ack</strong> (<code>net80211/ht.h</code>). <code>struct ieee80211_rx_ampdu</code> (40 bytes, “rap”) holds the reorder window (<code>rxa_start</code>, <code>rxa_wnd</code>, the <code>rxa_eb</code> slots) and the hardware BA index. <code>struct ieee80211_tx_ampdu</code> (120 bytes) holds the ADDBA timer, flags, TID, start sequence and window.</li>
+  <li><strong>Crypto</strong> (<code>net80211/crypto.h</code>). <code>struct net80211_key</code> holds replay PNs, the TX PN and a pointer to a 24-byte <code>struct net80211_cipher</code> with encap/decap functions.</li>
+  <li><strong>Request</strong> (<code>net80211/ioctl.h</code>). The 24-byte ioctl request carries a handler at +4, arguments, the result at +12 and a wait semaphore at +16.</li>
+</ul>
+
+<h3>Main entry points and callbacks</h3>
+<ul>
+  <li>Downward from the application: <code>esp_wifi_init_internal</code>, <code>esp_wifi_set_mode</code>, <code>esp_wifi_start</code>, <code>esp_wifi_scan_start</code>, <code>esp_wifi_connect_internal</code>, <code>esp_wifi_set_config</code>, <code>esp_wifi_set_ps</code>, and so on. Each marshals a request onto the Wi-Fi task.</li>
+  <li>From the network stack: <code>esp_wifi_internal_tx</code> → <code>ieee80211_output_do</code>.</li>
+  <li>From <code>libpp</code> on RX: <code>sta_rx_cb</code> → <code>sta_input(g_ic.sta_vif, …)</code> and <code>ap_rx_cb</code> → <code>hostap_input</code>, registered by <code>wifi_create_sta</code>/<code>wifi_create_softap</code> through <code>ic_register_rx_cb(cb, 0 or 1)</code>.</li>
+  <li>Upward: <code>wifi_event_post(id, data, len)</code> raises <code>WIFI_EVENT_*</code>. For example, <code>scan_done</code> posts SCAN_DONE, <code>cnx_auth_done</code> posts event 4 (STA_CONNECTED), and <code>cnx_do_handoff</code> posts event 5 (STA_DISCONNECTED). Received data goes up through <code>sta_rxcb</code>, the stack's RX callback.</li>
+  <li>To and from the supplicant: see <a href="#boundaries">interfaces</a>.</li>
+</ul>
+<p class="src">Sources: <code>net80211/{ic,vap,node,scan,chm,ebuf,ht,crypto,nvs,config,ioctl,timer,wpa_funcs}.h</code>, <code>wl_cnx_data.c</code>, <code>ieee80211_cnx_attach.c</code>, <code>cnx_do_handoff.c</code>, <code>wifi_create_sta.c</code>, <code>sta_rx_cb.c</code>, <code>scan_done.c</code>, <code>cnx_auth_done.c</code>; <code>tools/radio-archive-brief.md</code> §2; member counts from <code>ledger/esp32c3.json</code>.</p>
+
+<div class="understand">
+<h4>How well we understand it</h4>
+<p>Ledger test-evidence grade: 1,112 bodies <em>strong</em>, 98 <em>partial</em>, 3 <em>unmeasured</em>, and 9 with no grade recorded. All 1,210 graded bodies pass against retail, both normally and with strict log comparison.</p>
+<ul>
+  <li><span class="tag st">structural</span> Most of the <code>g_ic</code>, VAP, node, scan, chm, NVS, ioctl, FTM, HT and crypto layouts are named and pinned with <code>_Static_assert</code>, each field citing its evidence. The scan engine is complete typed C, and round 3 refactored the ioctl, input, scan, NVS, FTM, HT and crypto clusters. As a rough measure, a grep finds 147 sources that still index <code>g_ic</code> by byte, against 277 that use typed fields.</li>
+  <li><span class="tag me">mechanical-only</span> <code>g_cnxMgr</code> has no header, and all 32 source files that touch it use raw offsets. <code>cnx_auth_done</code>, <code>cnx_do_handoff</code> and <code>sta_rx_eapol</code> still address <code>g_ic</code> by byte; for example, <code>g_ic + 436</code> is <code>wpa_cb</code>. <code>ieee80211_parse_beacon</code>, the partial HT bodies, <code>scan_profile_check</code> and the vendor-IE members are untyped. Several <code>dot11_authmode</code> values are only partly understood, and large node ranges are unnamed (for example +0x15f to +0x244).</li>
+  <li><span class="tag un">unexplored</span> As named structure: mesh-quick, rfid, ESP-NOW vendor actions, and most of <code>g_ic</code>'s reserved gaps, which <code>scan_done</code> still writes as <code>g_ic.reserved_2f5[1]</code>. On hardware, HANDOFF lists eviction of a controlled BSS, equal RSSI, allocation failure, mesh, WPS, HT 20/40, channel mismatch and malformed OWE elements as host-fixture-only.</li>
+</ul>
+<p class="src">Sources: <code>HANDOFF.md</code> “Start here”, “Wi-Fi refactor round 3” and “Fixture clusters, round 1”; <code>ledger/esp32c3.json</code> <code>evidence_strength</code>; a grep of <code>rate_helpers/*.c</code>.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="pp">3. libpp: the lower MAC and driver runtime</h2>
+
+<p><code>libpp</code> turns 802.11 frames into hardware transmissions and back. It owns the Wi-Fi task, the frame-buffer pools, 16 software TX queues mapped onto five LMAC access categories, the EDCA and retry machinery, A-MPDU assembly and block-ack bookkeeping, rate control, station power save, RX DMA, and the register-level HAL for the MAC, TSF and power blocks.</p>
+
+<h3>Members</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Member</th><th class="num">Bodies</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>pm.o</code></td><td class="num">165</td><td>Station power save: TBTT and beacon handling, TIM/DTIM, PM null frames, sleep and wake, keep-alive, beacon monitor.</td></tr>
+    <tr><td><code>pp.o</code></td><td class="num">112</td><td><code>ppTask</code>, <code>pp_post</code>, TX queues, A-MPDU assembly and resort, TX-done and RX dispatch.</td></tr>
+    <tr><td><code>if_hwctrl.o</code></td><td class="num">107</td><td>The <code>ic_*</code> layer that <code>libnet80211</code> calls: interfaces, keys, BA sessions, buffers, sniffer, fixed rates, task creation.</td></tr>
+    <tr><td><code>hal_tsf.o</code></td><td class="num">80</td><td>TSF counters and TBTT timers, wake-ahead times, TSF timer targets.</td></tr>
+    <tr><td><code>trc.o</code></td><td class="num">74</td><td>Rate control: per-connection <code>struct trc</code>, schedule tables, PER tracking, A-MPDU rate state.</td></tr>
+    <tr><td><code>wdev.o</code></td><td class="num">69</td><td>MAC interrupt service (<code>wDev_ProcessFiq</code>), RX descriptor ring, RX success processing, MAC sleep register save and restore.</td></tr>
+    <tr><td><code>lmac.o</code></td><td class="num">60</td><td>Per-AC transmit: <code>lmacTxFrame</code>, completion, short/long retry failure, MSDU lifetime, TXOP queues.</td></tr>
+    <tr><td><code>hal_mac.o</code></td><td class="num">57</td><td>MAC registers: BSSID filters, RX DMA control, TX queue PLCP/EDCA, block-ack readout.</td></tr>
+    <tr><td><code>hal_pwr.o</code></td><td class="num">55</td><td>Power-block registers (<code>pwr_hal_*</code>: beacon-miss counters, beacon filter abort, modem state). The earlier archive brief records it as unused by a plain Wi-Fi build.</td></tr>
+    <tr><td><code>pm_beacon_offset.o</code></td><td class="num">32</td><td>Learns the AP's beacon timing offset; can post <code>WIFI_EVENT_STA_BEACON_OFFSET_UNSTABLE</code>.</td></tr>
+    <tr><td>smaller (11 members)</td><td class="num">109</td><td><code>pp_debug</code>, <code>pp_timer</code>, <code>esf_buf</code> (pools), <code>hal_mac_tx</code>, <code>pm_coex</code>, <code>hal_crypto</code>, <code>hal_coex</code>, <code>rate_control</code>, <code>hal_ampdu</code>, <code>hal_mac_rx</code>, <code>hal_sniffer</code>.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Key data structures</h3>
+<ul>
+  <li><strong><code>TxRxCxt</code></strong>: <code>struct pp_txrx</code>, 0x3c0 bytes, reached through <code>pTxRx</code> (<code>pp/pp.h</code>). It holds 16 <code>struct pp_txq</code> (48 bytes each), a prebuilt BAR frame per AC, per-interface wait queues, the TX-done and RX queues, and the registered TX and RX callbacks. Each <code>pp_txq</code> holds its frame list, its key (TID, peer, interface), BA start and bitmap, and the aggregate under assembly. Queues 0–2 are reserved.</li>
+  <li><strong><code>struct esf_buf</code></strong> (<code>pp/esf_buf.h</code>) is the buffer header behind net80211's “ebuf”. It points at a data descriptor (<code>struct pp_lldesc</code>), the destination's <code>trc</code>, and a 36-byte <code>struct esf_txdesc</code>. Descriptor word 0 carries flags such as <code>ESF_TXDESC_PREFIXED</code> (bit 18), <code>LMAC_TXDESC_BAR</code> (bit 19) and <code>LMAC_TXDESC_AMPDU</code> (bit 22). Other words hold the retry counters, software queue, rate index, ACK SNR, TX status, timestamp and retry schedule. The pools are <code>g_eb_list_desc[]</code>.</li>
+  <li><strong><code>lmacConfMib</code></strong> (48 bytes, <code>pp/lmac.h</code>) holds the MSDU lifetimes: {1536, 1024} TU for A-MPDU members and {1024, 512} otherwise. It also holds the retry limits (32/32) and the RTS threshold (2,346). <code>struct lmac_ac</code> holds per-AC contention parameters, the current frame and the AC state.</li>
+  <li><strong>Rate control</strong> (<code>pp/trc.h</code>). There is a 136-byte <code>struct trc</code> per connection, in <code>g_per_conn_trc[19]</code>: 17 connections plus STA and AP defaults. It holds SNR averages, PER statistics, the probe interval, the current schedule and its table, and A-MPDU state. The schedule tables (<code>rc11BSchedTbl[6]</code>, <code>rc11GSchedTbl[13]</code>, <code>rc11NSchedTbl[14]</code>, P2P and LoRa variants) are arrays of 12-byte <code>struct rc_sched</code>: four (rate, count) tries, a retry limit, a PER threshold and a probing flag.</li>
+  <li><strong>Power save</strong> (<code>pp/pm.h</code>). <code>g_pm</code> (0x248 bytes) holds the state (WAKE, DREAM, SLEEP), AID, DTIM period, beacon and listen interval, sleep type, TBTT bookkeeping, null-frame flags, coexistence slice state and the pm timers. <code>g_pm_cfg</code> (0x4c bytes) holds tunables such as the 220 µs TBTT wake-ahead.</li>
+  <li><strong><code>wDevCtrl</code></strong> (56 bytes, <code>pp/wdev.h</code>) holds the RX descriptor list, key-entry masks, current channel, RSSI offset and noise floor. The ROM also gets its address. <code>if_ctrl[4]</code> (<code>pp/if_hwctrl.h</code>) has one 10-byte entry per MAC interface: 0 STA, 1 SoftAP, 3 sniffer.</li>
+  <li><strong>Register maps</strong> (<code>pp/mac_regs.h</code>, <code>pp/hal_mac.h</code>, <code>pp/hal_tsf.h</code>). These names are the project's own, because ESP-IDF has no Wi-Fi MAC register definitions for the C3. Each is named after the single accessor that touches it, such as <code>WIFI_MAC_CLOCK_REG</code> <code>0x60035000</code> (free-running µs clock), the BSSID filters at <code>0x60033000</code>, RX DMA at <code>0x60033084</code>, and the TSF block at <code>0x6003500c</code>.</li>
+</ul>
+
+<h3>Main entry points and callbacks</h3>
+<ul>
+  <li>From <code>libnet80211</code>: <code>ppTxPkt</code> (via <code>ieee80211_output_process</code>), the <code>ic_*</code> functions, <code>pp_post</code>, <code>ppRegisterRxCallback</code>/<code>ppRegisterTxCallback</code>, <code>pm_start</code>/<code>pm_stop</code>, <code>pm_set_sleep_type</code>, <code>rc_enable_trc</code> (through <code>ic_set_trc</code>).</li>
+  <li>From hardware: <code>wDev_ProcessFiq</code> (MAC interrupt). It reads <code>hal_mac_interrupt_get_event</code> and <code>hal_pwr_interrupt_get_event</code>, then posts TX-complete, collision, timeout, RX, TBTT and TSF-timer work to <code>ppTask</code>.</li>
+  <li>Upward: the RX callbacks, TX-done callbacks (the <code>esp_wifi_internal_tx_done_cb_t</code> argument comes from <code>tx_status</code>), and coexistence requests through <code>_coex_wifi_request</code>.</li>
+</ul>
+<p class="src">Sources: <code>pp/{pp,esf_buf,lmac,trc,pm,wdev,if_hwctrl,mac_regs,hal_mac,hal_tsf,rate_control,timer}.h</code>, <code>ppTask.c</code>, <code>wDev_ProcessFiq.c</code>, <code>tools/radio-archive-brief.md</code> (hal_pwr note).</p>
+
+<div class="understand">
+<h4>How well we understand it</h4>
+<p>Ledger grade: 892 <em>strong</em>, 28 <em>partial</em>.</p>
+<ul>
+  <li><span class="tag st">structural</span> The <code>pp.o</code> queue model, <code>esf_buf</code> pools, <code>lmacConfMib</code>, the LMAC retry and completion paths, <code>trc</code> rate control, and the <code>g_pm</code> power-save state are named in headers, mostly with evidence from logs and accessors. Round 3 mapped the LMAC TX paths and the PM beacon/filter cluster. The four-way naming conflicts were resolved in <code>a817b49</code>; for example, TX word 0 bit 22 is now only <code>LMAC_TXDESC_AMPDU</code>.</li>
+  <li><span class="tag me">mechanical-only</span> The HAL members (<code>hal_mac</code>, <code>hal_tsf</code>, <code>hal_pwr</code>, <code>hal_coex</code>, <code>hal_sniffer</code>). The registers have names, but the names only describe what the accessor does, not documented hardware semantics. <code>hal_mac_tx.o</code>, <code>esf_buf.o</code> and the rest of <code>pp.o</code> are still mostly raw offsets (partial evidence). <code>TxRxCxt</code>, <code>lmacConfMib</code> and <code>g_pm</code> keep several <code>reserved_*</code> fields that are written but never read in <code>libpp</code>. No libpp or libnet80211 store sets bit 22 on an aggregate's first transmission, so it is unknown where first-pass MPDUs get it.</li>
+  <li><span class="tag un">unexplored</span> What the ROM does with <code>wDevCtrl</code>, <code>pp_wdev_funcs</code> and <code>our_instances_ptr</code>. The deeper semantics of many <code>pwr_hal_*</code> bits are unknown.</li>
+</ul>
+<p class="src">Sources: <code>HANDOFF.md</code> round 3 “Remaining raw-offset work” and “Naming conflicts”, “Fixture clusters, round 1”; <code>pp/lmac.h</code> (bit 22 note); <code>ledger/esp32c3.json</code>.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="phy">4. libphy: the radio</h2>
+
+<p><code>libphy</code> brings up and maintains the RF and baseband. It calibrates, or restores calibration data that ESP-IDF saved to NVS, programs the gain tables, tunes the RF PLL for each channel, and tracks temperature and TX power. It reaches the analog blocks through the internal “regi2c” bus.</p>
+
+<h3>Members</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Member</th><th class="num">Bodies</th><th>Role (from function names and call graph)</th></tr></thead>
+  <tbody>
+    <tr><td><code>phy_reg.o</code></td><td class="num">37</td><td>Register init (<code>rom_agc_reg_init</code>, <code>rom_bb_reg_init</code>), AGC, noise floor, IQ registers.</td></tr>
+    <tr><td><code>phy_feature.o</code></td><td class="num">31</td><td>Antennas, max power, rates, TX power backoff.</td></tr>
+    <tr><td><code>phy_api.o</code></td><td class="num">28</td><td>Entry points such as <code>phy_change_channel</code>, <code>phy_wakeup_init</code>, <code>phy_close_rf</code>, <code>phy_get_rssi</code>.</td></tr>
+    <tr><td><code>phy_rfpll.o</code></td><td class="num">20</td><td>Channel tuning (<code>chip_v7_set_chan</code>, <code>set_chanfreq</code>).</td></tr>
+    <tr><td><code>phy_init.o</code></td><td class="num">19</td><td><code>register_chipv7_phy</code>, <code>rf_init</code>, <code>bb_init</code>, calibration-data check and recovery.</td></tr>
+    <tr><td><code>phy_tx_cal.o</code> / <code>phy_rx_cal.o</code></td><td class="num">19 / 19</td><td>TX and RX DC, IQ and power calibration.</td></tr>
+    <tr><td><code>phy_tx_gain.o</code>, <code>phy_track.o</code>, <code>phy_i2c.o</code>, <code>phy_hw_freq.o</code></td><td class="num">16 / 16 / 15 / 14</td><td>TX gain, periodic tracking, regi2c access, frequency memory.</td></tr>
+    <tr><td>smaller (8 members)</td><td class="num">59</td><td>Debug, power detector, temperature sensor, RX gain, RC calibration, PBUS.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Key data structures</h3>
+<ul>
+  <li><strong><code>phy_param</code></strong> (844 bytes, <code>phy/phy_param.h</code>) is the calibration image. <code>phy_rfcal_data_sub</code> copies it byte for byte to and from IDF's <code>esp_phy_calibration_data_t</code> at offsets 12–855, and <code>phy_rfcal_data_check</code> keeps a checksum at 856. This is the RF calibration data ESP-IDF stores in NVS. Named fields include the temperature code, ULP and SAR codes, and the BBPLL registers saved for wakeup.</li>
+  <li><strong><code>g_phyFuns</code></strong> (<code>phy/phy_funcs.h</code>). <code>phy_get_romfunc_addr</code> points it at the ROM's function table, <code>phy_get_romfuncs()</code>, then overwrites fixed slots with RAM or newer implementations. Only the patched slots and the four regi2c slots have names. The table is at least 656 bytes; its full size is unknown.</li>
+  <li><strong>Registers</strong> (<code>phy/regs.h</code>). Only addresses that ESP-IDF names: FE, RTC_CNTL, EFUSE, NRX, BB, SYSCON, SARADC, SYSTEM. The AGC and BT/TX/RX baseband banks at <code>0x6001c000</code>–<code>0x6001cbff</code>, and <code>0x60011000</code>/<code>0x60011800</code>, have no <code>soc/</code> definitions and stay numeric.</li>
+</ul>
+
+<h3>Entry points and flow</h3>
+<ol class="steps">
+  <li>IDF's <code>components/esp_phy/src/phy_init.c</code> calls <code>register_chipv7_phy(init_data, cal_data, mode)</code>.</li>
+  <li><code>register_chipv7_phy</code> calls <code>phy_get_romfunc_addr</code>, <code>register_chipv7_phy_init_param</code>, <code>rf_init</code>, <code>bb_init</code>, <code>phy_rfcal_data_check</code> and <code>rf_cal_data_backup</code>/<code>rf_cal_data_recovery</code>.
+    <ul>
+      <li><code>rf_init</code> brings up regi2c (<code>rom1_phy_i2c_init1</code>, <code>phy_i2c_init2</code>), sets the BBPLL and runs its calibration (<code>i2c_bbpll_set</code>, <code>rom_phy_bbpll_cal</code>), does RC calibration (<code>rc_cal</code>) and initialises the hardware frequency path.</li>
+      <li><code>bb_init</code> initialises registers (<code>rom_phy_reg_init</code>), RX gain tables, TX DC/IQ and power-control calibration, the power detector and the first channel (<code>chip_v7_set_chan</code>).</li>
+    </ul>
+  </li>
+  <li>Waking after sleep, IDF calls <code>phy_wakeup_init</code> → <code>ram1_phy_wakeup_init</code>, which re-inits regi2c, recalibrates the BBPLL, re-inits registers and restores the channel. Sleeping, it calls <code>phy_close_rf</code>.</li>
+  <li>On a channel change, the channel manager's <code>chm_phy_change_channel</code> brackets <code>phy_change_channel</code> → <code>set_chanfreq</code> → <code>chip_v7_set_chan</code> with <code>pm_wake_up</code>/<code>ic_mac_deinit</code> and <code>ic_mac_init</code>/<code>pm_wake_done</code>.</li>
+  <li>Over time, <code>phy_param_track_tot</code> reads the temperature sensor and runs PLL-cap, RF-cal and TX-power tracking. <code>pm_noise_check</code> calls <code>noise_check_loop</code>.</li>
+</ol>
+<p class="src">Sources: <code>phy/{phy_param,phy_funcs,regs}.h</code> and the <code>.c</code> file of each function named above; IDF <code>esp_phy/src/phy_init.c</code>.</p>
+
+<div class="understand">
+<h4>How well we understand it</h4>
+<p>Ledger grade: 223 <em>strong</em>, 70 <em>partial</em>. The partial share is the highest of the five.</p>
+<ul>
+  <li><span class="tag st">structural</span> The calibration image boundary (<code>phy_param</code> pinned against <code>esp_phy_calibration_data_t</code>), the regi2c call convention and block IDs (from <code>esp_rom_regi2c.h</code>), the IDF-named registers, and the top-level init/wakeup/channel call graph. Round 3 replaced the naked-asm shims with plain C where the code was identical.</li>
+  <li><span class="tag me">mechanical-only</span> Nearly all of the calibration and tracking arithmetic. The C reproduces register and analog writes exactly, but most of <code>phy_param</code> is <code>reserved_*</code>, the AGC/BB/FE banks have no names, and most <code>g_phyFuns</code> slots are unnamed with unpinned prototypes. The round-3 brief asks for codegen-identical edits only for PHY and MMIO code.</li>
+  <li><span class="tag un">unexplored</span> What most calibration steps measure and why, the RF test and BT-side gain paths beyond their names, and the ROM half of the PHY (<code>rom_phy</code> group).</li>
+</ul>
+<p class="src">Sources: <code>HANDOFF.md</code> round 3; <code>tools/wifi-refactor-brief.md</code> (“PHY, coexistence and hardware/MMIO code: prefer codegen-identical edits”); <code>phy/phy_param.h</code>, <code>phy/phy_funcs.h</code>.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="coexist">5. libcoexist: sharing the radio</h2>
+
+<p>The C3 has one 2.4 GHz RF path, shared by Wi-Fi and Bluetooth LE. The IDF coexistence guide describes time-division multiplexing: a period is split into Wi-Fi and BLE slices, requests inside a module's own slice get higher priority, and the proportions depend on the Wi-Fi and Bluetooth status. In the code, that design takes two forms. <em>Schemes</em> are tables of phases that a timer steps through, invoking a Wi-Fi or BT callback at each phase. <em>Requests</em> are per-event hardware timers that carry a priority (PTI).</p>
+
+<h3>Members</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Member</th><th class="num">Bodies</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>coexist_api.o</code></td><td class="num">27</td><td>API: <code>coex_init</code>, <code>coex_enable</code>, <code>coex_wifi_request</code>/<code>release</code>, <code>esp_coex_status_bit_set</code>, <code>esp_coex_adapter_register</code>.</td></tr>
+    <tr><td><code>coexist_scheme.o</code></td><td class="num">26</td><td>Scheme selection and phase stepping (<code>coex_schm_status_change</code>, <code>coex_schm_change_phase</code>).</td></tr>
+    <tr><td><code>coexist_core.o</code></td><td class="num">15</td><td>Request core, PTI table, event durations.</td></tr>
+    <tr><td><code>coexist_hw.o</code></td><td class="num">7</td><td>Hardware request timers.</td></tr>
+    <tr><td><code>external_coex.o</code>, <code>hal_external_coexist.o</code></td><td class="num">6 / 6</td><td>External (GPIO-wired) coexistence.</td></tr>
+    <tr><td><code>coexist_dbg.o</code>, <code>coexist_param.o</code></td><td class="num">6 / 3</td><td>Debug output; ROM data and table init.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Key data structures</h3>
+<ul>
+  <li><strong><code>g_coa_funcs_p</code></strong>: the coexistence OS adapter, IDF's <code>coex_adapter_funcs_t</code>, version 2, magic <code>0xDEADBEAF</code>. It is registered from <code>g_coex_adapter_funcs</code> in <code>esp_coex/esp32c3/esp_coex_adapter.c</code>.</li>
+  <li><strong><code>coex_env</code></strong> (16 bytes) holds the core lock and status. <code>coex_pti_tab[43]</code> holds the PTI per event 0–42. <code>g_coex_param.event_duration[5]</code> holds the durations for events 4, 7, 9, 39 and 40, which <code>pp/pp.h</code> names BEACON, MGMT_DISCONNECT, NULL_DATA, PROBE_REQ and OTHER_TX.</li>
+  <li><strong><code>coex_schm_env</code></strong> (64 bytes) holds the current scheme, phase index, per-radio status bits, the interval, the phase timer, and the Wi-Fi and BT phase callbacks.</li>
+  <li><strong>Scheme tables</strong> <code>coex_schm_*</code> are laid out as <code>{phase_num, period, phase[]}</code>, with each phase <code>{duration_ratio, wifi, bt[2]}</code>. <code>coex_schm_status_change</code> picks one from arrays indexed by the Wi-Fi mode (scan, connecting, conn) and the Bluetooth or BLE-mesh mode. Table names such as <code>bt_a2dp_wifi_conn</code> and <code>ble_mesh_traffic_bt_conn_wifi_scan</code> are in the code. Classic-BT tables exist even though the C3 has no classic BT controller. Presumably the scheme code is shared across chips <span class="inf">inference</span>.</li>
+  <li><strong>Hardware</strong> (<code>coexist/coexist.h</code>). The request timers are at <code>0x600350a8 + 8·idx</code>, and each control word holds an enable bit (31), a BT bit (30), a force bit (28), a 4-bit PTI (27:24) and a 24-bit duration. External-coex control and PTI registers sit in the same block.</li>
+</ul>
+<p class="src">Sources: <code>coexist/coexist.h</code>, <code>coex_core_request.c</code>, <code>coex_schm_change_phase.c</code>, <code>coex_schm_status_change.c</code>; IDF <code>docs/en/api-guides/coexist.rst</code>, <code>esp_coex/include/private/esp_coexist_internal.h</code> (PTI = “coexistence event priority”), <code>esp_wifi/esp32c3/esp_adapter.c</code>.</p>
+
+<div class="understand">
+<h4>How well we understand it</h4>
+<p>Ledger grade: 75 <em>strong</em>, 21 <em>partial</em>. The earlier archive brief notes that the diagnostic plain-Wi-Fi image linked no <code>libcoexist</code> code, and that coexistence only appears when BT or coex is enabled. The IDF adapter matches this, because its coex wrappers compile to no-ops otherwise.</p>
+<ul>
+  <li><span class="tag st">structural</span> The adapter table, <code>coex_env</code>, <code>coex_schm_env</code>, the scheme-table shape, the requester and event model, and the hardware timer word are named from IDF headers and accessors.</li>
+  <li><span class="tag me">mechanical-only</span> <code>coex_schm_change_phase</code> still indexes <code>coex_schm_env</code> as bytes and keeps a naked trampoline that forwards <code>a0</code>. The table <em>contents</em> (phase durations and which side owns each phase) are reproduced data, not interpreted policy.</li>
+  <li><span class="tag un">unexplored</span> The BLE controller side of arbitration, outside these archives, and the real board behaviour of coexistence. None of the current board workloads enable BT.</li>
+</ul>
+<p class="src">Sources: <code>tools/radio-archive-brief.md</code> §1; <code>ledger/esp32c3.json</code>; <code>coex_schm_change_phase.c</code>.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="core">6. libcore: misc NVS</h2>
+<p><code>misc_nvs.o</code> has four bodies: <code>misc_nvs_init</code>, <code>misc_nvs_load</code>, <code>misc_nvs_restore</code> and <code>misc_nvs_deinit</code>. <code>misc_nvs_load</code> allocates a 60-byte <code>struct misc_nvs</code> with <code>_malloc_internal</code>, published as <code>g_misc_nvs</code>, and opens the NVS namespace <code>"misc"</code> read-write. The named fields are <code>wps_type</code> (+4), <code>wps_status</code> (+8) and the NVS handle. The rest of <code>libnet80211</code> uses the WPS pair as a mode switch. When <code>wps_type</code> is non-zero and <code>wps_status</code> is 2, <code>sta_rx_eapol</code> hands EAPOL frames to the WPS callback table instead of the supplicant, and <code>cnx_sta_associated</code> starts a 20 s connect timer instead of the 4-way-handshake timer. What status value 2 means is not recorded. It is probably “WPS in progress” <span class="inf">inference</span>.</p>
+<div class="understand">
+<h4>How well we understand it</h4>
+<p><span class="tag st">structural</span> All four bodies are <em>strong</em> and use the shared header. <span class="tag un">unexplored</span> The 44 reserved bytes in the middle of <code>struct misc_nvs</code>.</p>
+</div>
+<p class="src">Sources: <code>core/misc_nvs.h</code>, <code>sta_rx_eapol.c</code>, <code>cnx_sta_associated.c</code>.</p>
+
+<!-- ================================================================ -->
+<h2 id="flows">7. Walkthroughs</h2>
+<p>Each walkthrough follows the reconstructed code. Function names are real, and the order is the call order in the sources cited. Steps marked <span class="inf">inference</span> fill in intent that the code does not state.</p>
+
+<h3 id="flow-scan">7.1 A scan: <code>esp_wifi_scan_start</code> to <code>WIFI_EVENT_SCAN_DONE</code></h3>
+<ol class="steps">
+  <li><strong>API.</strong> <code>esp_wifi_scan_start</code> checks init state and the channel (<code>ieee80211_regdomain_check_channel</code>), copies the <code>wifi_scan_config_t</code> into a request, updates the scan ID and calls <code>ieee80211_ioctl</code> with handler <code>wifi_scan_start_process</code>. The request reaches the Wi-Fi task as <code>pp_post(6)</code> and runs under <code>ieee80211_ioctl_process</code>.</li>
+  <li><strong>Handler.</strong> <code>wifi_scan_start_process</code> may switch to a random MAC, then calls <code>ieee80211_sta_scan</code> → <code>cnx_sta_scan_cmd</code>. That turns the config into <code>g_scan</code> state (type bits <code>NET80211_SCAN_T_PASSIVE</code>/<code>_DES_CHAN</code>/<code>_CHAN_BITMAP</code>, channel list, probe SSID, BSSID filter, dwell times, <code>show_hidden</code>) and calls <code>scan_start(type, priority, done_cb, arg)</code>.</li>
+  <li><strong>Take the channel.</strong> <code>scan_start</code> calls <code>chm_acquire_lock(priority, scan_done, 0)</code>. The lock fails (returns 3) when the current holder's priority value is lower than the requester's; otherwise the holder's operation is cancelled. It records the callback, sets <code>ss_state = RUNNING</code> and asks power management to go off-channel: <code>scan_pm_offchan(scan_start_handler)</code>.</li>
+  <li><strong>Start.</strong> <code>scan_start_handler</code> sets RX filter policy 3, clears the old result queue (<code>clear_bss_queue</code>), logs <code>"start scan: type=0x%x, …"</code> and, if the connection manager allows it, calls <code>scan_next_channel</code>.</li>
+  <li><strong>Each channel.</strong> <code>scan_next_channel</code> checks the next channel against the regulatory domain, chooses active or passive (<code>ieee80211_regdomain_is_active_scan</code>), and calls <code>chm_start_op(chan, min, max, scan_op_start, scan_op_end, …)</code>. <code>chm_change_channel</code> retunes the MAC and PHY (<a href="#phy">§4</a>), arms the min and max timers, and calls <code>scan_op_start</code>. On an active channel that sends probes (<code>scan_send_probe</code> → <code>ieee80211_send_probereq</code>) for each probe slot: a specific SSID, or the wildcard.</li>
+  <li><strong>Hear beacons and probe responses</strong> on the RX path (<a href="#flow-rx">§7.4</a>). <code>sta_recv_mgmt</code> calls <code>ieee80211_parse_beacon</code> to index the elements, then <code>scan_parse_beacon</code>. That filters hidden SSIDs, channel, BSSID and OWE transition, then calls <code>scan_add_ssid</code> → <code>scan_add_ssid_do</code>. That allocates a 96-byte <code>net80211_scan_bss</code>, classifies auth mode and ciphers (partly through the supplicant's <code>wpa_parse_wpa_ie</code>) and links it into <code>g_ic.scan_ap_list</code> in RSSI order. For connection scans, <code>scan_profile_check</code> applies the profile, and matches become candidate nodes (<code>cnx_bss_alloc</code>, <code>cnx_update_bss</code>, <code>cnx_add_rc</code>) and set <code>SS_MATCHED</code>.</li>
+  <li><strong>Dwell ends.</strong> The channel manager calls <code>chm_end_op</code> → <code>scan_op_end</code>.
+    <ul>
+      <li>Under <code>WIFI_FAST_SCAN</code> a connection scan stops at the first match (<code>"find first mathched ssid, scan done"</code>).</li>
+      <li>If the station is associated or a SoftAP runs and the off-channel budget is spent, it goes home (<code>chm_return_home_channel</code>, <code>pm_on_channel</code>) for <code>home_chan_dwell_time</code> via <code>oper_chan_timer</code>. Coexistence can reshape that window.</li>
+      <li>Otherwise it moves to the next channel.</li>
+    </ul>
+    The timer callbacks (<code>scan_inter_channel_timeout</code>, <code>scan_enter_oper_channel</code>) only call <code>ieee80211_timer_process</code>, so their work also runs on the Wi-Fi task.</li>
+  <li><strong>Done.</strong> When the channel list is exhausted, <code>scan_next_channel</code> calls <code>scan_done(0, 0)</code>. <code>scan_done</code> returns home, releases the channel lock, resets <code>g_scan</code>, sets RX policy 4, rebuilds the default channel list and sets bit 7 of <code>scan_id</code>. Internal scans with a <code>done_cb</code> (such as the connect scan) get the callback. Otherwise <code>scan_done</code> restores the MAC and posts <code>WIFI_EVENT_SCAN_DONE</code> with <code>{status, number = scannum, scan_id}</code>. That matches the IDF docs, which say the event is not raised for scans caused by <code>esp_wifi_connect()</code>.</li>
+  <li><strong>Results.</strong> The application reads the records back from <code>g_ic.scan_ap_list</code>. <code>ic.h</code> notes that <code>esp_wifi_scan_get_cur_ap_record</code> pops this queue.</li>
+</ol>
+<p class="src">Sources: the <code>.c</code> file of each function named above (for example <code>scan_start.c</code>, <code>scan_op_end.c</code>, <code>scan_done.c</code>), <code>net80211/scan.h</code>, <code>docs/scan-beacon-fixture.md</code>; IDF <code>wifi-driver/overview.rst</code>.</p>
+
+<h3 id="flow-connect">7.2 STA connect</h3>
+<figure>
+<svg viewBox="0 0 720 800" role="img" aria-labelledby="seq-title seq-desc">
+  <title id="seq-title">Station connect sequence</title>
+  <desc id="seq-desc">Sequence of calls and frames between the application, libnet80211 on the Wi-Fi task, wpa_supplicant, libpp and the MAC, and the access point, from esp_wifi_connect through scan, auth, association, the four-way handshake and WIFI_EVENT_STA_CONNECTED.</desc>
+  <defs>
+    <marker id="sarr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ah"/></marker>
+  </defs>
+  <!-- headers -->
+  <rect x="10" y="8" width="104" height="38" rx="5" class="box f-app"/>
+  <text x="62" y="31" text-anchor="middle" class="t-md">Application</text>
+  <rect x="146" y="8" width="150" height="38" rx="5" class="box f-net"/>
+  <text x="221" y="24" text-anchor="middle" class="t-md">libnet80211</text>
+  <text x="221" y="39" text-anchor="middle" class="t-sm muted">on the Wi-Fi task</text>
+  <rect x="318" y="8" width="120" height="38" rx="5" class="box f-ext dash"/>
+  <text x="378" y="31" text-anchor="middle" class="t-md">wpa_supplicant</text>
+  <rect x="460" y="8" width="110" height="38" rx="5" class="box f-pp"/>
+  <text x="515" y="31" text-anchor="middle" class="t-md">libpp + MAC</text>
+  <rect x="610" y="8" width="100" height="38" rx="5" class="box f-hw"/>
+  <text x="660" y="31" text-anchor="middle" class="t-md">AP</text>
+  <!-- lifelines -->
+  <line x1="62" y1="46" x2="62" y2="790" class="life"/>
+  <line x1="221" y1="46" x2="221" y2="790" class="life"/>
+  <line x1="378" y1="46" x2="378" y2="790" class="life"/>
+  <line x1="515" y1="46" x2="515" y2="790" class="life"/>
+  <line x1="660" y1="46" x2="660" y2="790" class="life"/>
+
+  <!-- 1 -->
+  <line x1="62" y1="72" x2="219" y2="72" class="line" marker-end="url(#sarr)"/>
+  <text x="68" y="66" class="t-sm">1  esp_wifi_connect → wifi_connect_process</text>
+
+  <!-- scan phase -->
+  <rect x="140" y="84" width="575" height="16" class="phase"/>
+  <text x="146" y="96" class="t-sm muted">Scan phase</text>
+  <path d="M221,112 h28 v14 h-26" class="line" marker-end="url(#sarr)"/>
+  <text x="256" y="118" class="t-sm">2  ieee80211_sta_connect → cnx_sta_connect_cmd</text>
+  <text x="256" y="131" class="t-sm muted">   scan_start(…, 2, cnx_start_handoff_cb)</text>
+  <line x1="660" y1="152" x2="223" y2="152" class="line" marker-end="url(#sarr)"/>
+  <text x="290" y="146" class="t-sm">3  beacon / probe resp → scan_parse_beacon → cnx_add_rc</text>
+  <path d="M221,170 h28 v14 h-26" class="line" marker-end="url(#sarr)"/>
+  <text x="256" y="176" class="t-sm">4  scan_done → cnx_start_handoff_cb → cnx_do_handoff</text>
+  <text x="256" y="189" class="t-sm muted">   cnx_choose_rc; profile copied to g_ic.sta_security</text>
+  <line x1="221" y1="208" x2="376" y2="208" class="line" marker-end="url(#sarr)"/>
+  <text x="226" y="202" class="t-sm">5  wpa_cb→wpa_sta_connect(bssid)</text>
+  <line x1="378" y1="232" x2="223" y2="232" class="line" marker-end="url(#sarr)"/>
+  <text x="226" y="247" class="t-sm">6  esp_wifi_sta_connect_internal → cnx_do_handoff_internal</text>
+  <text x="226" y="260" class="t-sm muted">   cnx_connect_to_bss → chm_start_op(cnx_connect_op)</text>
+  <text x="226" y="273" class="t-sm muted">   ieee80211_mlme_connect_bss</text>
+
+  <!-- auth -->
+  <rect x="140" y="284" width="575" height="16" class="phase"/>
+  <text x="146" y="296" class="t-sm muted">Auth phase</text>
+  <line x1="221" y1="322" x2="658" y2="322" class="line" marker-end="url(#sarr)"/>
+  <text x="228" y="316" class="t-sm">7  new_state(AUTH): send_mgmt(0xb0) Authentication; mlme_timer = cnx_auth_timeout</text>
+  <line x1="660" y1="350" x2="223" y2="350" class="line" marker-end="url(#sarr)"/>
+  <text x="290" y="344" class="t-sm">8  Authentication → sta_recv_mgmt → sta_auth_open (or _sae, _shared, _ft)</text>
+
+  <!-- assoc -->
+  <rect x="140" y="362" width="575" height="16" class="phase"/>
+  <text x="146" y="374" class="t-sm muted">Association phase</text>
+  <line x1="221" y1="400" x2="658" y2="400" class="line" marker-end="url(#sarr)"/>
+  <text x="228" y="394" class="t-sm">9  new_state(ASSOC): send_mgmt(0x00) Assoc Request; mlme_timer = cnx_assoc_timeout</text>
+  <line x1="660" y1="428" x2="223" y2="428" class="line" marker-end="url(#sarr)"/>
+  <text x="290" y="422" class="t-sm">10  Assoc Response → sta_recv_assoc (rates, HT, WME)</text>
+  <path d="M221,446 h28 v14 h-26" class="line" marker-end="url(#sarr)"/>
+  <text x="256" y="452" class="t-sm">11  new_state(RUN) → cnx_sta_associated</text>
+  <text x="256" y="465" class="t-sm muted">    ic_set_sta → ic_set_trc (rate control); beacon timer;</text>
+  <text x="256" y="478" class="t-sm muted">    "start 10s connect timer for 4 way handshake"</text>
+
+  <!-- handshake -->
+  <rect x="140" y="490" width="575" height="16" class="phase"/>
+  <text x="146" y="502" class="t-sm muted">4-way handshake (open/WEP go straight to step 17)</text>
+  <line x1="660" y1="530" x2="517" y2="530" class="line" marker-end="url(#sarr)"/>
+  <text x="560" y="524" class="t-sm">EAPOL 1/4</text>
+  <line x1="515" y1="548" x2="223" y2="548" class="line" marker-end="url(#sarr)"/>
+  <text x="258" y="542" class="t-sm">12  sta_rx_cb → sta_input → sta_rx_eapol</text>
+  <line x1="221" y1="570" x2="376" y2="570" class="line" marker-end="url(#sarr)"/>
+  <text x="226" y="584" class="t-sm">13  wpa_cb→wpa_sta_rx_eapol</text>
+  <line x1="378" y1="604" x2="513" y2="604" class="line" marker-end="url(#sarr)"/>
+  <text x="384" y="598" class="t-sm">14  esp_wifi_internal_tx</text>
+  <line x1="515" y1="604" x2="658" y2="604" class="line" marker-end="url(#sarr)"/>
+  <text x="560" y="598" class="t-sm">EAPOL 2/4</text>
+  <line x1="660" y1="628" x2="380" y2="628" class="line-soft" marker-end="url(#sarr)"/>
+  <text x="430" y="622" class="t-sm muted">3/4 in, 4/4 out, by the same path</text>
+  <line x1="378" y1="656" x2="223" y2="656" class="line" marker-end="url(#sarr)"/>
+  <text x="226" y="650" class="t-sm">15  esp_wifi_set_sta_key_internal → ppInstallKey</text>
+  <line x1="378" y1="686" x2="223" y2="686" class="line" marker-end="url(#sarr)"/>
+  <text x="226" y="680" class="t-sm">16  wpa_neg_complete → esp_wifi_auth_done_internal</text>
+
+  <!-- connected -->
+  <rect x="140" y="698" width="575" height="16" class="phase"/>
+  <text x="146" y="710" class="t-sm muted">Connected</text>
+  <path d="M221,726 h28 v14 h-26" class="line" marker-end="url(#sarr)"/>
+  <text x="256" y="732" class="t-sm">17  cnx_auth_done: "connected with %s, aid = %d, …"</text>
+  <text x="256" y="745" class="t-sm muted">    wpa_sta_connected_cb; cnx_sta_pm → pm_start</text>
+  <line x1="219" y1="770" x2="64" y2="770" class="line" marker-end="url(#sarr)"/>
+  <text x="70" y="764" class="t-sm">18  WIFI_EVENT_STA_CONNECTED</text>
+  <text x="226" y="787" class="t-sm muted">    connect_status → 5</text>
+</svg>
+<figcaption>Figure 2. Station connect, WPA2-PSK case. The phase bands follow the IDF station-connecting diagram, and every call name is in the reconstructed code. The supplicant's internal steps are left out.</figcaption>
+</figure>
+<ol class="steps">
+  <li><strong>Request.</strong> <code>esp_wifi_connect_internal</code> → <code>ieee80211_ioctl(wifi_connect_process)</code>. The handler picks the STA MAC from the random-MAC cache if needed and calls <code>ieee80211_sta_connect</code> → <code>cnx_sta_connect_cmd</code>. That starts a scan at priority 2 with <code>cnx_start_handoff_cb</code> as its callback. If the saved BSSID and channel match an existing candidate, it skips the scan (<code>_cnx_start_connect_without_scan</code>).</li>
+  <li><strong>Choose.</strong> <code>scan_done</code> → <code>cnx_start_handoff_cb</code> → <code>cnx_do_handoff</code>. That picks a candidate (<code>cnx_choose_rc</code>), copies its security profile from node +668 into <code>g_ic.sta_security</code>, and calls the supplicant's <code>wpa_sta_connect(bssid)</code>. A refusal blacklists the BSSID and tries the next candidate. With none left, it posts <code>WIFI_EVENT_STA_DISCONNECTED</code> with reason 201, or 205/210/211/212 for blacklist, incompatible, auth-mode-threshold and RSSI-threshold failures.</li>
+  <li><strong>Supplicant round trip.</strong> IDF's <code>wpa_sta_connect</code> configures the profile and BSS, which sets the RSN/WPA IE via <code>esp_wifi_set_appie_internal</code>. It then calls <code>esp_wifi_sta_connect_internal(bssid)</code> → <code>cnx_do_handoff_internal</code> → <code>cnx_connect_to_bss</code>. That takes the channel lock and runs <code>cnx_connect_op</code> on the target channel: old keys are cleared, and <code>ieee80211_mlme_connect_bss</code> enters AUTH.</li>
+  <li><strong>Auth.</strong> <code>ieee80211_sta_new_state(AUTH)</code> sends Authentication (subtype 0xb0) and arms <code>cnx_auth_timeout</code>: 4,000 ms for SAE, otherwise 1,000 ms or a computed value. The reply goes to <code>sta_auth_open</code>, <code>_shared</code>, <code>_sae</code> (which calls the supplicant's <code>wpa3_parse_sae_msg</code>) or <code>_ft</code>.</li>
+  <li><strong>Assoc.</strong> <code>ieee80211_sta_new_state(ASSOC)</code> sends an Association Request (0x00, or Reassociation 0x20 from RUN) and arms <code>cnx_assoc_timeout</code>. <code>sta_recv_assoc</code> sets up rates, HT and WME from the response, or arms <code>assoc_comeback_timer</code> on a temporary refusal.</li>
+  <li><strong>Associated.</strong> <code>ieee80211_sta_new_state(RUN)</code> → <code>cnx_sta_associated</code>. It calls <code>ic_set_sta(1, node)</code>, which enables per-peer rate control through <code>ic_set_trc</code>, and arms the beacon-loss timer for <code>inactive_time</code> seconds.
+    <ul>
+      <li>Open and WEP (<code>dot11_authmode</code> 1 or 2) go straight to <code>cnx_auth_done</code>.</li>
+      <li>Otherwise it arms <code>cnx_handshake_timeout</code>: 10 s for PSK, 1 s or 30 s for Enterprise (authmode 4, 10 or 13, depending on a check through <code>g_ic.wpa2_cb</code>), or 20 s for WPS.</li>
+      <li>WAPI starts the <code>g_ic.wapi_cb</code> handshake instead.</li>
+    </ul>
+  </li>
+  <li><strong>Handshake.</strong> EAPOL arrives via <code>sta_input</code> → <code>sta_rx_eapol</code>, which checks ethertype <code>0x888e</code> (or <code>0x88b4</code> for WAPI) and calls <code>wpa_sta_rx_eapol</code>, the supplicant's <code>wpa_sm_rx_eapol</code>. The supplicant replies through <code>esp_wifi_internal_tx</code> and installs keys with <code>esp_wifi_set_sta_key_internal</code> → <code>ppInstallKey</code>.</li>
+  <li><strong>Connected.</strong> The supplicant's <code>wpa_neg_complete</code> → <code>esp_wifi_auth_done_internal</code> → <code>cnx_auth_done</code>. That logs <code>"connected with %s, aid = %d, …"</code>, prunes the other candidates, records BSSID and channel in the NVS cache, and starts power save (<code>cnx_sta_pm</code> → <code>pm_start</code>). It calls <code>wpa_sta_connected_cb</code>, posts <code>WIFI_EVENT_STA_CONNECTED</code> (id 4), and sets <code>connect_status</code> to 5.</li>
+</ol>
+<p class="src">Sources: the <code>.c</code> file of each function named above (for example <code>cnx_do_handoff.c</code>, <code>ieee80211_sta_new_state.c</code>, <code>cnx_sta_associated.c</code>, <code>sta_rx_eapol.c</code>, <code>cnx_auth_done.c</code>), <code>net80211/ic.h</code>; IDF <code>esp_wpa_main.c</code>, <code>esp_wpas_glue.c</code>, <code>wifi-driver/station-scenarios.rst</code>.</p>
+
+<h3 id="flow-tx">7.3 TX data path</h3>
+<ol class="steps">
+  <li><strong>Entry.</strong> The network stack calls <code>esp_wifi_internal_tx(ifx, buf, len)</code> → <code>ieee80211_output_do</code>. That rejects frames over 1,564 bytes, finds the destination node (<code>ieee80211_search_node</code>), enforces the SoftAP PS-queue limit, and allocates a TX buffer (<code>ieee80211_alloc_tx_buf</code> → <code>ic_ebuf_alloc</code> → <code>esf_buf_alloc</code>). <code>ieee80211_post_hmac_tx</code> appends it to <code>s_tx_cacheq</code> and calls <code>pp_post(5, 0)</code>.</li>
+  <li><strong>Encapsulate</strong> on the Wi-Fi task. <code>ieee80211_output_process</code> classifies the frame (<code>ieee80211_classify</code> writes TID and AC into the descriptor) and applies SoftAP power save. <code>ieee80211_encap_esfbuf</code> builds the 802.11 header and sequence number from <code>node.txseqs[tid]</code>, may start a block-ack session (<code>ieee80211_ampdu_request</code>), encrypts in software where needed, and fills the descriptor (<code>ieee80211_set_tx_desc</code>). It then calls <code>ppTxPkt</code>.</li>
+  <li><strong>Queue.</strong> <code>ppTxPkt</code> picks a retry schedule (<code>rcGetSched</code>), computes frame times, and maps the frame to a software queue by TID, peer and interface (<code>ppMapTxQueue</code>, which also notifies power management). It then posts the frame's AC (signal 0–4).</li>
+  <li><strong>Schedule.</strong> <code>ppProcessTxQ(ac)</code> chooses a frame (<code>ppSearchTxframe</code>, round robin across the AC's queues) and requests airtime from coexistence (<code>pp_coex_tx_request</code>). If the peer's A-MPDU session is operational, it assembles an aggregate within the peer's limits (<code>ppCalTxAMPDULength</code> → <code>ppAssembleAMPDU</code>).</li>
+  <li><strong>Program the hardware.</strong> <code>lmacTxFrame</code> drops aged MSDUs, decides on RTS (<code>lmacIsLongFrame</code>), programs EDCA (<code>hal_mac_tx_config_edca</code>) and the PPDU (<code>lmacSetTxFrame</code>, plus <code>mac_tx_set_htsig</code> for HT), and enables the hardware queue (<code>hal_mac_txq_enable</code>).</li>
+  <li><strong>Complete or retry.</strong> The MAC interrupt posts signal 23, and <code>lmacProcessTxComplete</code> dispatches to success, ACK-timeout, CTS-timeout or error handling. On a failure, <code>lmacProcessShortRetryFail</code>/<code>LongRetryFail</code> increments the retry counters and sets the Retry bit. Under the schedule's limit (<code>rcReachRetryLimit</code>), <code>lmacRetryTxFrame</code> resends at the next schedule rate (<code>rcGetRate</code>). At the limit, or when the MSDU lifetime expires (<code>lmacMSDUAged</code>), the frame is dropped.</li>
+  <li><strong>Aggregates.</strong> <code>lmacEndFrameExchangeSequence</code> reads the block-ack bitmap (<code>hal_mac_tx_get_blockack</code>). <code>ppResortTxAMPDU</code> re-queues un-acked MPDUs, marked <code>LMAC_TXDESC_AMPDU</code>, behind a BlockAckReq, and feeds <code>rcUpdateTxDoneAmpdu2</code>.</li>
+  <li><strong>Done.</strong> <code>lmacTxDone</code> updates rate control for non-aggregate frames (<code>rcUpdateTxDone</code>) and posts signal 16. <code>ppProcTxDone</code> runs the registered TX callbacks, reports <code>tx_status == 1</code> to the <code>esp_wifi_internal_tx_done_cb_t</code>, releases the coexistence request, and recycles the buffer.</li>
+</ol>
+<p class="src">Sources: the <code>.c</code> file of each function named above, <code>pp/lmac.h</code>, <code>pp/esf_buf.h</code>, <code>net80211/ebuf.h</code>.</p>
+
+<h3 id="flow-rx">7.4 RX path and A-MPDU reorder</h3>
+<ol class="steps">
+  <li><strong>Interrupt to task.</strong> <code>wDev_ProcessFiq</code> sees RX success and posts signal 25 (<code>lmacProcessRxSucData</code>). On the task, <code>wdevProcessRxSucDataAll</code> walks the DMA ring up to the hardware's last descriptor. <code>wDev_ProcessRxSucData</code> → <code>wDev_IndicateFrame</code> wraps each frame in an <code>esf_buf</code>, and <code>lmacRxDone</code> queues it and posts signal 17.</li>
+  <li><strong>Protocol hooks.</strong> <code>ppRxPkt</code> → <code>ppRxProtoProc</code> feeds power save (<code>pm_on_beacon_rx</code>, <code>pm_on_data_rx</code>) and rate control (<code>rcUpdateRxDone</code>), and reassembles fragments. It then dispatches by RX status: bit 28 to <code>rx_cb[0]</code> (<code>sta_rx_cb</code>), bit 29 to <code>rx_cb[1]</code> (<code>ap_rx_cb</code>), and MIC failures to <code>s_michael_mic_failure_cb</code>. The two bits are probably per-interface address matches <span class="inf">inference</span>.</li>
+  <li><strong>Station input.</strong> <code>sta_input(g_ic.sta_vif, …)</code> checks duplicates and decrypts (<code>ieee80211_crypto_decap</code>, <code>sta_bip_check</code>). It sends management frames to <code>sta_recv_mgmt</code> and QoS data to <code>ieee80211_ampdu_reorder</code>, then decaps (<code>ieee80211_decap</code>, <code>_decap_amsdu</code>). EAPOL goes to <code>sta_rx_eapol</code> and other data to the stack's <code>sta_rxcb</code>.</li>
+  <li><strong>Reorder.</strong> <code>ieee80211_ampdu_reorder(node, rx)</code> handles only QoS data on TIDs 0–7 with a running RX BA session (<code>rx_ampdu[tid]</code>), and drops fragments. For sequence <code>seq</code> and window start <code>rxa_start</code>:
+    <ul>
+      <li><code>seq == rxa_start</code>: deliver it (<code>ampdu_dispatch</code>, which re-enters <code>sta_input</code>) and release the contiguous run behind it (<code>ampdu_dispatch_as_many_as_possible</code>).</li>
+      <li>Inside the window: park it in <code>rxa_eb[delta]</code>, dropping duplicates. On the first parked frame, start the age timer (<code>ieee80211_ampdu_start_age_timer(300000)</code>).</li>
+      <li>Ahead of the window: slide forward (<code>ampdu_dispatch_upto</code>) and retry.</li>
+      <li>Behind the window: discard, unless the hardware flagged a reset while the session waits for its first frame. Then everything is flushed (<code>ampdu_dispatch_all</code>) and the hardware BA is reset (<code>ic_reset_rx_ba</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Session setup.</strong> An ADDBA request goes to <code>ampdu_rx_start</code>, which allocates the “rap” and a hardware BA slot (<code>ampdu_alloc_rx_ba_index</code>: STA slots 0–1, AP slots 2–7) and programs the agreement through <code>ic_add_rx_ba</code>.</li>
+</ol>
+<p class="src">Sources: the <code>.c</code> file of each function named above, <code>net80211/ht.h</code>, <code>net80211/ic.h</code>, <code>pp/pp.h</code>.</p>
+
+<h3 id="flow-rate">7.5 Rate control adaptation</h3>
+<ol class="steps">
+  <li><strong>Per peer.</strong> At association, <code>ic_set_trc</code> → <code>rc_enable_trc</code> allocates the peer's <code>struct trc</code>. <code>rcUpdatePhyMode</code> then selects the schedule table for the phy mode (11b, 11g, 11n for HT20/HT40, or LoRa), its index bounds and the A-MPDU limits, and resets the SNR averages to 127 (no sample).</li>
+  <li><strong>Per frame.</strong> <code>rcGetSched</code> returns <code>cur_sched</code>, or a fixed-rate schedule under <code>TRC_RC_FIX_RATE</code>. Retries walk its four (rate, count) tries with <code>rcGetRate</code> until <code>rcReachRetryLimit</code>.</li>
+  <li><strong>Feedback.</strong> <code>rcUpdateTxDone</code> accumulates attempts and packets (<code>rcTxUpdatePer</code>) and the ACK SNR. A <code>retry_penalty</code> above 6 lowers the schedule at once.</li>
+  <li><strong>Evaluate.</strong> <code>rcUpdateRate</code> acts after at least 100 completions and 125 ms. It computes <code>per = per_packets·128 / per_attempts</code> and averages it.
+    <ul>
+      <li>A good average (<code>TRC_PER_IS_GOOD</code>) steps up once the probe interval has passed (<code>rcUpSched</code>, which marks the schedule <code>RC_SCHED_PROBING</code>).</li>
+      <li>Below the schedule's threshold, less an SNR margin (<code>rssi_margin</code>), it steps down (<code>rcLowerSched</code>), at most once per 125 ms each way.</li>
+      <li>A failed probe doubles <code>probe_interval</code>, from 500 ms up to about 4 s.</li>
+    </ul>
+    Since the code steps <em>up</em> when the value is good, the quantity behaves like a delivery ratio rather than an error rate, despite its name <span class="inf">inference</span>.</li>
+  <li><strong>Aggregates.</strong> <code>rcUpdateTxDoneAmpdu2</code> tracks the subframe failure ratio and probes or lowers the aggregate rate (<code>rcAmpduLowerRate</code>). At <code>ampdu_floor_idx</code> (5) it stops aggregation (<code>trcStopAmpdu</code>), and <code>trc_onPPTxDone</code> resumes it later. During scans, <code>trc_onScanStart</code> sets the HOLD bits so off-channel SNR samples are ignored.</li>
+</ol>
+<p class="src">Sources: <code>pp/trc.h</code> and the <code>.c</code> file of each function named above.</p>
+
+<h3 id="flow-ps">7.6 Power save: modem sleep and DTIM</h3>
+<p>The IDF docs describe modem sleep for a connected station. RF, PHY and baseband switch off between wake-ups. <code>WIFI_PS_MIN_MODEM</code>, the default, wakes for every DTIM, and <code>WIFI_PS_MAX_MODEM</code> wakes every listen interval. In the code:</p>
+<ol class="steps">
+  <li><strong>Start.</strong> <code>pm_attach</code> defaults to <code>WIFI_PS_MIN_MODEM</code>, and <code>esp_wifi_set_ps</code> ends in <code>pm_set_sleep_type</code>. At connection, <code>cnx_auth_done</code> → <code>cnx_sta_pm</code> → <code>pm_start(WIFI_IF_STA, aid &amp; 0x3fff, bssid)</code>. That sets the beacon interval (102,400 µs by default), programs the beacon-receive time and TSF wakeup, scales the listen interval, computes the next TBTT and arms the active timer. With BSS max idle it also arms a keep-alive timer.</li>
+  <li><strong>TBTT.</strong> The TSF block interrupts <code>tbtt_ahead_time</code> before each beacon: 220 µs by default, or a separate coexistence value. <code>wdev_process_tbtt</code> posts signal 26, and <code>pm_on_tbtt</code> → <code>pm_tbtt_process</code> counts the TBTT, sets <code>awaiting_beacon</code> and wakes if needed.</li>
+  <li><strong>Beacon.</strong> <code>pm_on_beacon_rx</code> → <code>pm_parse_beacon</code> (“DTIM period = %u”, “AP's beacon interval = %u us”) → <code>pm_rx_beacon_process</code> → <code>pm_process_tim</code>. If the TIM or DTIM bits show frames buffered for us, it sets <code>rx_buffered</code> and stays awake, and the more-data bit keeps it set. The beacon also resets the STA beacon-loss timeout.</li>
+  <li><strong>Sleep.</strong> With nothing pending and the active and sleep-delay timers expired, <code>pm_go_to_sleep</code> sends a null frame with the PM bit set (<code>pm_send_nullfunc</code>). When that completes, <code>pm_sleep</code> checks that TX is idle (<code>ppCheckTxIdle</code>) and calls <code>wifi_rf_phy_disable</code>. A failed wake null is resent up to 15 times.</li>
+  <li><strong>DREAM.</strong> <code>pm_dream</code> sets the DREAM state and calls <code>wifi_rf_phy_enable</code>. <code>pm_process_tim</code> can arm the dream timer (<code>pm_enable_dream_timer</code>, period from <code>sleep_wait_broadcast_data_time</code>), whose expiry arms the sleep-delay timer. DREAM therefore appears to be the radio-on idle state that waits for broadcast or buffered data before sleeping <span class="inf">inference</span>.</li>
+  <li><strong>Wake for TX.</strong> While dozing, <code>pm_allow_tx</code> blocks only the PM interface. New TX notifies PM (<code>pm_on_data_tx</code> from <code>ppMapTxQueue</code>), and <code>pm_go_to_wake</code> sends a null with the PM bit clear. Scans, channel changes and off-channel work bracket themselves with <code>pm_wake_up</code>/<code>pm_wake_done</code>, counted in <code>wake_refs</code>, and the sleep paths only proceed while that count is zero.</li>
+</ol>
+<p class="src">Sources: <code>pp/pm.h</code> and the <code>.c</code> file of each function named above; IDF <code>wifi-driver/wifi-performance-and-power-save.rst</code>.</p>
+
+<h3 id="flow-coex">7.7 Wi-Fi/BT coexistence scheduling</h3>
+<ol class="steps">
+  <li><strong>Wiring.</strong> <code>ic_init</code> registers <code>esp_wifi_internal_on_coex_start</code> and, as the Wi-Fi phase callback, <code>esp_wifi_internal_on_coex_schm_phase</code> (<code>_coex_schm_register_cb(0, …)</code>). IDF's <code>esp_coex</code> registers the coex adapter and calls <code>coex_init</code> and <code>coex_enable</code>.</li>
+  <li><strong>Status.</strong> Wi-Fi reports its state as status bits through <code>pm_on_coex_schm_status_config</code> → <code>_coex_schm_status_bit_set</code>/<code>_clear</code>, from scan, connect (status 2 during the handshake) and PM paths. BLE uses <code>esp_coex_status_bit_set</code>. <code>coex_schm_status_change</code> then picks a scheme table from the Wi-Fi mode and the BT/BLE/mesh mode.</li>
+  <li><strong>Phases.</strong> <code>coex_schm_change_phase</code> advances <code>phase_idx</code>, wrapping when the Wi-Fi status allows it, and arms the phase timer for <code>period × interval × duration_ratio</code>. It then calls the Wi-Fi callback if the phase has <code>wifi</code> set, and the BT callback if a <code>bt</code> byte is set. <code>coex_schm_timeout_process</code> moves on when the timer fires.</li>
+  <li><strong>Wi-Fi's reaction.</strong> The phase callback posts <code>wifi_on_coex_schm_phase_process</code> to the Wi-Fi task, which runs <code>pm_coex_schm_process</code>. That updates <code>g_pm.wifi_slice</code> and its deadlines and unblocks TX queues (<code>hal_pm_unblock_txq</code>). The slice ends through <code>pm_coex_slice_wifi_timeout</code>. Scans fit their off-channel dwell to the slice (<code>pm_coex_customized_wifi_time_slice</code>).</li>
+  <li><strong>Per-frame requests.</strong> Each TX asks for airtime. <code>pp_coex_tx_request</code> → <code>_coex_wifi_request(event, latency, duration)</code> → <code>coex_wifi_request</code> → <code>coex_core_request(COEX_REQUESTER_WIFI, …)</code>, which loads and enables a hardware request timer with the event's PTI from <code>coex_pti_tab</code>. <code>pp_coex_tx_release</code> → <code>coex_core_release</code> disables it. The PHY protects its own work with event 42 (<code>phy_acquire_grant_protect</code>). Arbitration between competing requests happens in hardware, which these archives do not show. By the IDF guide's description, priority decides <span class="inf">inference</span>.</li>
+</ol>
+<p class="src">Sources: <code>coexist/coexist.h</code>, <code>pp/pp.h</code> and the <code>.c</code> file of each function named above; IDF <code>coexist.rst</code>, <code>esp_wifi/esp32c3/esp_adapter.c</code>, <code>esp_coex/src/coexist.c</code>.</p>
+
+<!-- ================================================================ -->
+<h2 id="gaps">8. Known gaps and open questions</h2>
+<p>These come from <code>HANDOFF.md</code> (round 3, fixture clusters round 1, and the start-here state) and from the headers' own notes.</p>
+<h3>Structure we cannot yet name</h3>
+<ul>
+  <li><strong><code>g_cnxMgr</code> is still raw offsets.</strong> The 4,104-byte object has no header, and HANDOFF lists a cnx header as the prerequisite.</li>
+  <li><strong>Partial HT and parser bodies.</strong> <code>ieee80211_parse_beacon</code>, the 26 partial HT bodies and <code>scan_profile_check</code> stay raw. Under <code>-Og</code> their load helpers are real calls, so a typed rewrite changes codegen.</li>
+  <li><strong>Vendor IEs.</strong> The vendor-IE members are on the remaining raw-offset list. <code>net80211/vnd_ie.h</code> documents one retail quirk: <code>ieee80211_vnd_ie_set</code> and <code>_size</code> accept type 5, one past the array, and then read <code>g_ic.vnd_ie_cb</code>/<code>vnd_ie_cb_ctx</code> as slot pointers.</li>
+  <li><strong>pp.</strong> <code>hal_mac_tx.o</code>, <code>esf_buf.o</code> and the rest of <code>pp.o</code> are mostly partial evidence and raw.</li>
+  <li><strong>PHY.</strong> The AGC, BB and FE register banks have no <code>soc/</code> names, and most <code>g_phyFuns</code> slots are unnamed, with prototypes not pinned.</li>
+</ul>
+<h3>Semantics we do not know</h3>
+<ul>
+  <li><strong>A-MPDU descriptor bit 22 on the first pass.</strong> Every <code>libpp</code> reader treats word-0 bit 22 (<code>LMAC_TXDESC_AMPDU</code>) as A-MPDU membership. No <code>libpp</code> or <code>libnet80211</code> store sets it on an aggregate's first transmission, so where first-pass MPDUs get it has not been recovered. Possibly hardware or ROM, but that is not shown <span class="inf">inference</span>.</li>
+  <li><strong><code>sta_security.dot11_authmode</code> values.</strong> The value is not the 802.11 algorithm number: for SAE, <code>auth_construct</code> sends algorithm 3 while the byte is 6. Uses of values 1–9 are tabulated in <code>ic.h</code>. Values 1, 2 and 4 match FreeBSD's OPEN, SHARED and AUTO, and 6–9 appear to be Espressif additions. No writer of 1, 4 or 7 has been found, so no enum names are asserted.</li>
+  <li><strong>The TX descriptor.</strong> Only fields with single-purpose writers are named in either view (<code>net80211_txdesc</code>, <code>esf_txdesc</code>).</li>
+  <li><strong>The ROM half.</strong> Which ROM-exported Wi-Fi functions run from ROM in the final image, and what the ROM does with <code>wDevCtrl</code> and the function tables. As far as the notes show, the project's evidence does not cover this.</li>
+  <li><strong>The WPS status value</strong> that switches EAPOL handling (<code>wps_status == 2</code>).</li>
+</ul>
+<h3>Retail quirks reproduced on purpose</h3>
+<ul>
+  <li><code>scan_add_probe_ssid</code>/<code>scan_remove_probe_ssid</code> accept index 2 of two slots.</li>
+  <li><code>scan_update_scan_history</code> writes the SSID NUL one byte late.</li>
+  <li><code>wifi_nvs_compare_cfg_diff</code> copies a missing blob's default from the table entry itself, reading past the 52-byte entry for long items.</li>
+  <li><code>ftm_parse_data</code> uses turnaround and RTT limits of 12,496 and −24,992 ps, not the round numbers an earlier reconstruction used.</li>
+</ul>
+<h3>Not exercised on hardware</h3>
+<p>Host-fixture only, per HANDOFF: eviction of a controlled BSS, equal RSSI, allocation failure, mesh, WPS, HT 20/40, channel mismatch, and malformed OWE elements. Coexistence with an active BLE controller is not part of the board workloads described in the notes.</p>
+<p class="src">Sources: <code>HANDOFF.md</code>; <code>pp/lmac.h</code>; <code>net80211/ic.h</code>; <code>net80211/vnd_ie.h</code>; <code>net80211/ebuf.h</code>; <code>pp/esf_buf.h</code>.</p>
+
+<!-- ================================================================ -->
+<h2 id="glossary">9. Glossary</h2>
+<dl class="gloss">
+  <dt>A-MPDU</dt><dd>Aggregate MPDU: several 802.11 frames in one PHY transmission, acknowledged together by a block ack.</dd>
+  <dt>A-MSDU</dt><dd>Aggregate MSDU: several network packets in one 802.11 frame.</dd>
+  <dt>AC</dt><dd>Access category (voice, video, best effort, background). <code>pp_tid_to_ac</code> maps TIDs to the five LMAC ACs.</dd>
+  <dt>ADDBA / DELBA / BA / BAR</dt><dd>Block-ack setup and teardown frames, the block-ack session, and BlockAckReq. State: <code>ieee80211_rx_ampdu</code> (“rap”), <code>ieee80211_tx_ampdu</code>, <code>bars[]</code>.</dd>
+  <dt>BSS / BSSID</dt><dd>Basic service set, an AP and its stations, and its identifier, the AP's MAC address.</dd>
+  <dt>DTIM</dt><dd>Delivery traffic indication message: every Nth beacon, after which the AP sends buffered group traffic. <code>g_pm.dtim_period</code>.</dd>
+  <dt>EAPOL</dt><dd>EAP over LAN frames (ethertype <code>0x888e</code>), which carry the 4-way handshake. <code>sta_rx_eapol</code>.</dd>
+  <dt>ebuf / esf_buf</dt><dd>The driver's frame buffer: “ebuf” in net80211 logs, <code>struct esf_buf</code> in <code>libpp</code>.</dd>
+  <dt>EDCA</dt><dd>Enhanced distributed channel access: per-AC contention parameters (AIFS, CW, TXOP).</dd>
+  <dt>LMAC</dt><dd>Lower MAC: the timing-critical transmit and retry machinery in <code>lmac.o</code>.</dd>
+  <dt>MLME</dt><dd>MAC sublayer management entity: scan, authenticate, associate, disconnect. Here, mainly <code>ieee80211_sta_new_state</code> and <code>wl_cnx</code>.</dd>
+  <dt>Node</dt><dd>FreeBSD's name for a peer record, <code>struct net80211_node</code>.</dd>
+  <dt>OWE</dt><dd>Opportunistic Wireless Encryption. “OWE transition” pairs an open BSS with a hidden OWE BSS.</dd>
+  <dt>PER</dt><dd>Packet error rate. In <code>trc</code> the field named <code>per</code> is computed as packets per attempt (see <a href="#flow-rate">§7.5</a>).</dd>
+  <dt>PMF</dt><dd>Protected management frames (802.11w): <code>node.pmf_enabled</code>, BIP, SA Query.</dd>
+  <dt>PTA</dt><dd>Packet traffic arbitration, the general term for hardware that grants the radio to Wi-Fi or Bluetooth per packet by priority. The project's sources do not use it. On the C3 the visible mechanism is the coexistence request timers with a per-event PTI.</dd>
+  <dt>PTI</dt><dd>Coexistence event priority, per IDF's <code>esp_coexist_internal.h</code>: <code>coex_pti_tab[]</code>, written into each hardware request timer word.</dd>
+  <dt>regi2c</dt><dd>The internal I2C bus to the analog blocks (BBPLL, ULP, SAR, …). Accessed through the four <code>g_phyFuns</code> regi2c slots.</dd>
+  <dt>SAE</dt><dd>Simultaneous Authentication of Equals, WPA3-Personal's authentication exchange (<code>sta_auth_sae</code>, the supplicant's <code>wpa3_*</code> callbacks).</dd>
+  <dt>STA / SoftAP</dt><dd>Station interface and access-point interface: <code>g_ic.sta_vif</code>, <code>g_ic.ap_vif</code>.</dd>
+  <dt>TBTT</dt><dd>Target beacon transmission time. The TSF block interrupts ahead of it (<code>hal_set_sta_tbtt_ahead_time</code>).</dd>
+  <dt>TID</dt><dd>Traffic identifier 0–15 in the QoS header. TIDs 0–7 can have block-ack state, and index 16 is the non-QoS sequence space.</dd>
+  <dt>TIM</dt><dd>Traffic indication map in beacons: which stations have buffered frames (<code>pm_process_tim</code>; <code>ieee80211_set_tim</code> for the SoftAP).</dd>
+  <dt>TSF</dt><dd>Timing synchronization function: the 64-bit µs timer shared with the AP via beacon timestamps (<code>hal_tsf.o</code>).</dd>
+  <dt>VAP / vif</dt><dd>Virtual interface, <code>struct net80211_vap</code>.</dd>
+  <dt>Wi-Fi task</dt><dd><code>ppTask</code>, the FreeRTOS task <code>"wifi"</code> that executes all work posted with <code>pp_post</code>.</dd>
+</dl>
+
+<p class="meta" style="margin-top:2.5rem; padding-bottom:2rem;">Generated for ESP32-C3 Prime from commit <code>39ebae5</code> and ESP-IDF v6.1.1 documentation. Body counts are from <code>ledger/esp32c3.json</code>.</p>
+</main>
+</div>
+</body>
+</html>

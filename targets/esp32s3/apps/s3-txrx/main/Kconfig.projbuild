@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "s3-txrx boardq rig mode"
+
+    config TXRX_RIG_MODE
+        bool "Run the boardq rig diagnostic instead of the two-board AP/STA test"
+        default n
+        help
+            Scan for the rig's host test AP, associate with it in HT20, hold the link,
+            disconnect, scan again, then print capture-passive-pair.py's status line.
+            rig-build.sh writes these options from the rig's boardq rig-env.
+
+    config TXRX_RIG_NAME
+        string "boardq rig name"
+        depends on TXRX_RIG_MODE
+        default ""
+
+    config TXRX_RIG_SSID
+        string "Rig test AP SSID"
+        depends on TXRX_RIG_MODE
+        default ""
+
+    config TXRX_RIG_BSSID
+        string "Rig test AP BSSID (aa:bb:cc:dd:ee:ff)"
+        depends on TXRX_RIG_MODE
+        default ""
+
+    config TXRX_RIG_CHANNEL
+        int "Rig test AP channel"
+        depends on TXRX_RIG_MODE
+        range 1 13
+        default 1
+
+    config TXRX_RIG_PSK
+        string "Rig test AP WPA2 PSK (empty: open AP)"
+        depends on TXRX_RIG_MODE
+        default ""
+
+endmenu

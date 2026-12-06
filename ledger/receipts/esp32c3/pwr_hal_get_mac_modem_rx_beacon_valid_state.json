@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_get_mac_modem_rx_beacon_valid_state"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_get_mac_modem_rx_beacon_valid_state",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_get_mac_modem_rx_beacon_valid_state.c",
+  "published_sha256": "01e71872bb77ed4307829798d5dbcfa5aaead6678004cc5ca287288075e67fa1",
+  "sha256": "2226482d3cfe784afce20d9a304a1aeee36ed9643ab7b16bd8fec729f0c40690"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_output.o",
+  "offset": 0,
+  "section": ".text.ieee80211_get_nvs_he_dcm_max_constellation_tx"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ieee80211_get_nvs_he_dcm_max_constellation_tx",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_get_nvs_he_dcm_max_constellation_tx.c",
+  "published_sha256": "fc93b7391e4f15aaba68c0756ef67122317fc6c6ff1d90ca1cb3cfbb3f2bfd99",
+  "sha256": "911572d6919834f44adcbc33fab1a88a9c91c5b46475b41bffbaf08f318798ba"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

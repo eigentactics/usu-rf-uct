@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".text.hal_disable_sta_tbtt"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_disable_sta_tbtt",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_disable_sta_tbtt.c",
+  "published_sha256": "59a200caff41977d68d60ebc7fac68e10e0204d409331c629b93a734942bfa2c",
+  "sha256": "09774c548179ca58d623114787e32e18ea6789169cf71c0670ad992d7324d91f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

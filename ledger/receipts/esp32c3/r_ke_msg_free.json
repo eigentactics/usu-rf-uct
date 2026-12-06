@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "ke_msg.o",
+  "offset": 0,
+  "section": ".text.r_ke_msg_free"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "r_ke_msg_free",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "34cf13d54c135f02e5278f1ada5e4acd3e9dec0e013945e283951adb160ef7a1",
+  "recorded_in_commit": "c5af16dc09fd3aa4b4a7f2a936f8e5d0a53e0a0f"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_ke_msg_free.c",
+  "published_sha256": "fbf05dbb56a7a6246bee17b7d1bc62af2c78bf90f8624115ef270b5932c3be7e",
+  "sha256": "a06b7d82ddad10c4adcf36db327c369aac202c23e59d11164b80746508c4d4c9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

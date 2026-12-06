@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".text.lmacProcessTxTimeout"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "lmacProcessTxTimeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessTxTimeout.c",
+  "published_sha256": "40f5b40835617fa5ba4ad10ab491b0905cf4ececfc99f28019ef067e52dee4f9",
+  "sha256": "cc25ec0dc961e2b6307082a62b07892841c5bc47bd0ffc13ac8d7285388c9657"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

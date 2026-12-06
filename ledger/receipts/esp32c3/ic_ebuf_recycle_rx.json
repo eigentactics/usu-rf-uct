@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_ebuf_recycle_rx"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_ebuf_recycle_rx",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_ebuf_recycle_rx.c",
+  "published_sha256": "f494170d6a6f6f048c7abcb8c27703520da6fe1f49b82d403bc710f3d165ab81",
+  "sha256": "b672d7e9625c6dcc2fe367ee1e3e0f5b6317e3de74eb380bf6b30b6f86e1c1bf"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

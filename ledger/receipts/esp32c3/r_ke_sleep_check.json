@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "ke.o",
+  "offset": 0,
+  "section": ".text.r_ke_sleep_check"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "r_ke_sleep_check",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_ke_sleep_check.c",
+  "published_sha256": "6275e1b5fdf981f0b90c5c2c39b7450678377d3bed5eaef1ca3657358e2bd44a",
+  "sha256": "60f660b543f5a3f6b4b8b40bf9065b43857a4aea26c8a10af8a9e004db0d50d2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

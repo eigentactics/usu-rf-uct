@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "librftest.a",
+  "archive_sha256": "2502788b25b8e52d71fdb52ebad4f73ae91a2af949d7444d92010c07ca0dd6b0",
+  "member": "wifi.o",
+  "offset": 0,
+  "section": ".text.Mem_WrByteEn_Test"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "Mem_WrByteEn_Test",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/Mem_WrByteEn_Test.c",
+  "published_sha256": "c7698f117d439b9853a041ffd006bc6c4c214839a8de94b50cd8adfb0d42eed8",
+  "sha256": "cec00ec435b5862fd203755a6cd07ea244eec2f2b93266d1d0e68b2e657d01fc"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

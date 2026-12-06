@@ -1,0 +1,12 @@
+{
+  "model": "nominal-v0",
+  "description": "power_trace's built-in placeholder: ESP32-C3 datasheet ballpark currents, NOT calibrated",
+  "voltage_V": 3.3,
+  "coefficients": {
+    "i_cpu_mA": 20.0,
+    "i_rf_mA": 80.0,
+    "i_ls_mA": 0.13,
+    "q_wake_uC": 0.0,
+    "i_tx_mA": 0.0
+  }
+}

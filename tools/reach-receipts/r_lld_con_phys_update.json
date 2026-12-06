@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_lld_con_phys_update",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_con.o",
+  "section": ".text.r_lld_con_phys_update",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "4ff8095be039d127a9314dd3d90644b556047c6d3529687db8db488997cb16eb",
+   "caller": "r_llc_rem_phy_upd_proc_continue+0x28a (ROM)",
+   "site": null,
+   "workload": "romov-cov-04/shard-2of8",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 1
+}

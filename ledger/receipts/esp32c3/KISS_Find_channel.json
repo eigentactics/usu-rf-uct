@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_airkiss.o",
+  "offset": 0,
+  "section": ".text.KISS_Find_channel"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "KISS_Find_channel",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel.c",
+  "published_sha256": "5b6ceb682adb47ccf5e2c08a55efa5c1393e1de24c4fa86456ac3bedafc965d7",
+  "sha256": "cf36e9655c97f242fa80a782589b18d5c0e8bdbd318679157a283938df561012"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

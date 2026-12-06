@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_pbus.o",
+  "offset": 0,
+  "section": ".text.txcal_debuge_mode"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "txcal_debuge_mode",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/txcal_debuge_mode.c",
+  "published_sha256": "1981f494366c6b085e647d8f175b58cc1c20187326843abc19e395cc7b226c67",
+  "sha256": "e10199f9b9f7e8324333e4ce8486d194920c28a2ab43e7d7f825ce44dfa809c9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

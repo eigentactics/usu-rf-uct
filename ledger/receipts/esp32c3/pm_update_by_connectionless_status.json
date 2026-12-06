@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".wifislpiram.21"
+ },
+ "branch_coverage": "9/9",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_update_by_connectionless_status",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_update_by_connectionless_status.c",
+  "published_sha256": "30dfd77f87af9fe5d86ef39f8897b7714d3f8c228d7a3217a99f0059b27d3557",
+  "sha256": "437e8a46f2ec5d5c0edb68b18b67ec9ebcc6997beac088ab6ef6bccfa27c0ac1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

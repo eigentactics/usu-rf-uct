@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".iram1.3"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_flash::ble_deepsleep_recover_hw_logic",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ble_deepsleep_recover_hw_logic.c",
+  "published_sha256": "bc2e24fa118b82675b4adaee363c2cdbe0b726ff102bf52ea8ae6f8cb516399a",
+  "sha256": "13cbbfdd20f47d5f7fd369796d4e2faf42b718751ad7eb18fc48dbf2ad1875d5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "librftest.a",
+  "archive_sha256": "2502788b25b8e52d71fdb52ebad4f73ae91a2af949d7444d92010c07ca0dd6b0",
+  "member": "mac_common.o",
+  "offset": 0,
+  "section": ".text.fill_tx_frame"
+ },
+ "branch_coverage": "15/15",
+ "coverage": "candidate",
+ "date": "2026-11-29",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 30,
+  "digest": null
+ },
+ "historical": false,
+ "ledger_key": "fill_tx_frame",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "f94c73eba004b7715a688415043e3794743654b3ad8379a5a9a9d8658356d0e8",
+  "recorded_in_commit": "a1ae882d6f1bcd7fa289fb68e508bbe29bf06de8"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/fill_tx_frame.c",
+  "published_sha256": "904321a67bc508110e4e0d76e086bbbad1857c1d6c1cf44395e198af54e334f9",
+  "sha256": "fbad6f3cd139b9089ef6c63c5d197316f15b95b7d273f764e24dc74c6d56b209"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

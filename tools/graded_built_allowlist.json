@@ -1,0 +1,4 @@
+{
+ "_doc": "Ledger entries graded_built_audit.py accepts without a `source` field, each with a written reason (area ledger-truth, item 1). Every other function entry must name the C file it is graded and built from; tools/ledger_sources.py derives and verifies sources. Keep this short; an entry that gains a source must be removed (the audit fails on stale entries).",
+ "entries": {}
+}

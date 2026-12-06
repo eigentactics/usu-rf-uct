@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_analog_cal.o",
+  "offset": 0,
+  "section": ".text.phy_get_sig_phase"
+ },
+ "branch_coverage": "6/6",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "phy_get_sig_phase",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/phy_get_sig_phase.c",
+  "published_sha256": "f493d298f29c9d263d23c59e493fc174ca42742ff7834aca766cde446198abf4",
+  "sha256": "43c1c3ab86b4d467497d74f22ae1d7c0d61e5c17e1253cdb9a7df7667a578a9a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

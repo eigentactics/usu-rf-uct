@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_pwdet.o",
+  "offset": 8,
+  "section": ".text.get_tone_sar_dout"
+ },
+ "branch_coverage": "2/2",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "1c01b5b5b2e93794e2cb3995a13adcf313352dfbd0ea544782022934b9acd0a4",
+  "cases": 46,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 1,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "get_tone_sar_dout",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 15,
+    "survivors": 2,
+    "tried": 17
+   },
+   "instruction": {
+    "caught": 22,
+    "survivors": 0,
+    "tried": 22
+   },
+   "literal": {
+    "caught": 32,
+    "survivors": 0,
+    "tried": 32
+   }
+  },
+  "caught": 69,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 0,
+   "outside-domain": 1
+  },
+  "survivors": 2,
+  "tried": 71,
+  "unreviewed_survivors": 1
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "897634cf0be26036c8672eeae9fa26598be4b6a84aef8c0312855574c5acccd8",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "e1e9693bacd3222c96af821721e8649a5f2885bde07a010dbbd0567f1aab5859",
+  "kind": "coordinator-smoke",
+  "path": "oracle/xtensa/oracle/candidates/phy/get_tone_sar_dout.c",
+  "sha256": "d117af7b6216f74917f7b29534857c9341b75d27054d482c55996d1b1d1be03b"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

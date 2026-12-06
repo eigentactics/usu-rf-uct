@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_mac.o",
+  "offset": 0,
+  "section": ".text.wDev_Mesh_Disable_Tsf"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wDev_Mesh_Disable_Tsf",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wDev_Mesh_Disable_Tsf.c",
+  "published_sha256": "65ff83950df760555d3b6c4fcbc7431037ae83ec3fc4d0a456dea3ca381e9926",
+  "sha256": "385ae861c61de4ad607e5b88f5dd63a83e934a88c2b8c1e1e82f8f7b1391af3d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

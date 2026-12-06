@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "rpr.c.o",
+  "offset": 0,
+  "section": ".text.abort_rpr_srv_pdu_transfer"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "abort_rpr_srv_pdu_transfer",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/abort_rpr_srv_pdu_transfer.c",
+  "published_sha256": "e78774ba1433ebd5df4b072c670e04d4e4e63c828dfb447c278ee9713b6e78c0",
+  "sha256": "ccf2b6ec5f14d6e9b4a36abb78058ecd2ebae627e83fe0bc88c11d79ee31a9e6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

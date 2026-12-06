@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_api.o",
+  "offset": 0,
+  "section": ".text.RFChannelSel"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "RFChannelSel",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/RFChannelSel.c",
+  "published_sha256": "609b95c165e821ba4b4c2eb4715f5d6bc38d84475beb655bbe823eb347a5bc3b",
+  "sha256": "30142ff85d26000bf0d3ebb3d9559519c7b6d89d0ff22a7fd5c5c0ccd251e625"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

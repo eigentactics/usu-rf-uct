@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".text.tsf_hal_set_rx_control_timestamp_use_tsf_enable"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "tsf_hal_set_rx_control_timestamp_use_tsf_enable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_rx_control_timestamp_use_tsf_enable.c",
+  "published_sha256": "cbaae36d2816a43e55cf37bd2f63fdd2e075ef22d4605220d1d4b6f8c3526eb1",
+  "sha256": "7391868eaa257f1beb98bc78023247cd07c350dbb1a727506ef030134290c465"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

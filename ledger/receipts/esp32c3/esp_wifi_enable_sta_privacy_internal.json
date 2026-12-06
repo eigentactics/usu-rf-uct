@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_enable_sta_privacy_internal"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_enable_sta_privacy_internal",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_enable_sta_privacy_internal.c",
+  "published_sha256": "d739b4c53d055d51e4b76cf2fba574a5dc2e50a20f6d22f5c4ffc3cfeb6770a5",
+  "sha256": "38c6f27d5882b9d0603b2a7f045ccd841d484eecafd105c81a783e1ba7d20af5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

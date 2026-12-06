@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_sta_get_negotiated_phymode_local"
+ },
+ "branch_coverage": "10/10",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_sta_get_negotiated_phymode_local",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/candidates/parallel-rate/esp_wifi_sta_get_negotiated_phymode_local.c",
+  "published_sha256": "7c27cdfd1f62fde30f52de1cdb8e285024ae2b6e5d9023244ea89df4fc66d5ab",
+  "sha256": "ebc5d214ce1ee3e47bc23092343641b35b6ad8aa310f575abf8cef6fb7edcc26"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

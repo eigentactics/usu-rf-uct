@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtbb.a",
+  "archive_sha256": "35cc741979cd054b23e6c41addea9d9e2e207e9ea99fcf225652a96ecc35c15c",
+  "member": "bt_bb_v2.o",
+  "offset": 0,
+  "section": ".text.force_coex_timer11_bt_pti_v2"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "force_coex_timer11_bt_pti_v2",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/force_coex_timer11_bt_pti_v2.c",
+  "published_sha256": "5f945a4dfcb5d6f958397dbadef0c3fce27d46c4f2087e121cdb2885284ac42c",
+  "sha256": "57f87b6d17297d1a188c2d0d3c0058f0def266858ef427570084900e0b484c0b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

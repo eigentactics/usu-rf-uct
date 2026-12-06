@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_sta_pmf_enabled"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_sta_pmf_enabled",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_sta_pmf_enabled.c",
+  "published_sha256": "74b8147862290829404a833bae743090c457f721150e53c700db2dc3417dcfaf",
+  "sha256": "81aa277945f7145c854ae275d6d72af5bb98a82161cd0e2f1c326ea55f093a1a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

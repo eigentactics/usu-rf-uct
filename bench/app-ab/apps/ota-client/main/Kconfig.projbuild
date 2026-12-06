@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "OTA client"
+    config APP_OTA_PORT
+        int "HTTPS port of tls_server.py (serving /fw.bin)"
+        default 8443
+    config APP_OTA_CYCLES
+        int "OTA cycles per run (download, verify, reboot into the new image)"
+        default 5
+endmenu

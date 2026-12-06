@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.wifi_wps_start"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_wps_start",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_wps_start.c",
+  "published_sha256": "8ce8ebf0f94d759ae3334b0376f7e47fec3eb5cb31625bb57c3dbf0f9c725ca0",
+  "sha256": "d42dcb95b321c88bba7a4a69f8e31c47b87e58a07b6cab9e20c88bb31a83c6e7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

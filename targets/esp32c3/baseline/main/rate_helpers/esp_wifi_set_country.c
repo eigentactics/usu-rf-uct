@@ -1,0 +1,30 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#include <stddef.h>
+#include "net80211/ioctl.h"
+#include "net80211/osi_funcs.h"
+#include "net80211/regdomain.h"
+
+extern int wifi_set_country(void *);
+
+/* Request: arg2 is the caller's wifi_country_t. */
+int esp_wifi_set_country(const struct wifi_country *country)
+{
+    if (!wifi_init_completed())
+        return ESP_ERR_WIFI_NOT_INIT;
+
+    struct wifi_ioctl_req *req = g_osi_funcs_p->_wifi_zalloc(sizeof *req);
+    if (req == NULL)
+        return ESP_ERR_NO_MEM;
+
+    req->cmd = WIFI_IOCTL_SET_COUNTRY;
+    req->arg.u16 = 0;
+    req->arg.bytes[2] = 0;
+    req->arg2.cptr = country;
+    req->handler = wifi_set_country;
+    req->arg3.u32 = 0;
+
+    return ieee80211_ioctl(req);
+}

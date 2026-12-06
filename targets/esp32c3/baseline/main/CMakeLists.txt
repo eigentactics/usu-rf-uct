@@ -1,0 +1,140 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+if(C3_BLE_WORKLOAD)
+    # BLE board workload (Wi-Fi never started); see ble_diagnostic.c.
+    # The component requirement scan runs without the cache, so it always records the
+    # Wi-Fi diagnostic's requirements; take the BLE ones as link dependencies instead.
+    set(ble_fragments "")
+    if(C3_RATE_HELPERS)
+        set(ble_fragments "btdm_iram.lf")
+        # C3_ROM_OVERRIDE_BT (integration.cmake): the ROM-bound controller bodies' C goes to IRAM too.
+        if(C3_ROM_OVERRIDE AND C3_ROM_OVERRIDE_BT AND (NOT DEFINED C3_ROM_OVERRIDE_IRAM OR C3_ROM_OVERRIDE_IRAM))
+            set(ble_fragments "btdm_iram_rom_override.lf")
+        endif()
+    endif()
+    if(C3_BLE_MESH)
+        # BLE mesh workload: ESP-IDF's own onoff_server example (pinned v6.1.1), unmodified,
+        # with its example_init helper. It links libble_mesh.a, which the removed variants
+        # replace with targets/esp32c3/baseline/main/ble_mesh_helpers (integration.cmake, CONFIG_BLE_MESH_V11_SUPPORT).
+        set(mesh_example "$ENV{IDF_PATH}/examples/bluetooth/esp_ble_mesh")
+        if(C3_BLE_MESH_MAIN)
+            # Another mesh example's main.c on the same stack (the mesh-prov variants: IDF's
+            # provisioner with tools/ble-mesh-prov/cycles.patch, staged by check-ble-workload.sh).
+            idf_component_register(SRCS "${C3_BLE_MESH_MAIN}"
+                                        "${mesh_example}/common_components/example_init/ble_mesh_example_init.c"
+                                   INCLUDE_DIRS "${mesh_example}/common_components/example_init"
+                                   PRIV_REQUIRES bt esp_timer nvs_flash
+                                   LDFRAGMENTS ${ble_fragments})
+            target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
+            return()
+        endif()
+        idf_component_register(SRCS "${mesh_example}/onoff_models/onoff_server/main/main.c"
+                                    "${mesh_example}/onoff_models/onoff_server/main/board.c"
+                                    "${mesh_example}/common_components/example_init/ble_mesh_example_init.c"
+                               INCLUDE_DIRS "${mesh_example}/onoff_models/onoff_server/main"
+                                            "${mesh_example}/common_components/example_init"
+                               PRIV_REQUIRES bt esp_driver_gpio nvs_flash
+                               LDFRAGMENTS ${ble_fragments})
+        target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
+        return()
+    endif()
+    idf_component_register(SRCS "ble_diagnostic.c"
+                           PRIV_REQUIRES bt esp_hw_support nvs_flash
+                           LDFRAGMENTS ${ble_fragments})
+    target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_BLE_VARIANT=\"${C3_BLE_VARIANT}\"")
+    return()
+endif()
+idf_component_register(SRCS "diagnostic.c"
+                       PRIV_REQUIRES app_update efuse esp_driver_uart esp_event esp_hal_uart esp_hw_support
+                                     esp_partition esp_timer esp_wifi openthread spi_flash)
+target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_SCAN_CHANNEL=${C3_SCAN_CHANNEL})
+string(REPLACE ":" ",0x" c3_ap_bssid_bytes "0x${C3_AP_BSSID}")
+target_compile_definitions(${COMPONENT_LIB} PRIVATE
+    "C3_AP_SSID=\"${C3_AP_SSID}\"" "C3_PROBE_SSID=\"${C3_PROBE_SSID}\""
+    "C3_AP_BSSID_BYTES=${c3_ap_bssid_bytes}"
+    "C3_AP_PSK=\"${C3_AP_PSK}\"" "C3_PROBE_PSK=\"${C3_PROBE_PSK}\""
+    $<$<BOOL:${C3_COVERAGE}>:C3_COVERAGE> $<$<BOOL:${C3_SOFTAP_CLIENT}>:C3_SOFTAP_CLIENT> $<$<BOOL:${C3_EXTRA_WORKLOADS}>:C3_EXTRA_WORKLOADS>
+    $<$<BOOL:${C3_CANDIDATE_WORKLOADS}>:C3_CANDIDATE_WORKLOADS>
+    $<$<BOOL:${C3_CANDIDATE2_WORKLOADS}>:C3_CANDIDATE2_WORKLOADS>
+    $<$<BOOL:${C3_CANDIDATE3_WORKLOADS}>:C3_CANDIDATE3_WORKLOADS>)
+if(C3_CANDIDATE3_WORKLOADS)
+    # esp_wps.h and esp_eap_client.h for the wpa2-hostapd steps.
+    target_link_libraries(${COMPONENT_LIB} PRIVATE idf::wpa_supplicant)
+    foreach(name IN ITEMS STA AP)
+        if(C3_PEER_${name}_MAC)
+            string(REPLACE ":" ",0x" bytes "0x${C3_PEER_${name}_MAC}")
+            target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_PEER_${name}_MAC_BYTES=${bytes}")
+        endif()
+    endforeach()
+    if(C3_PEER_MESH)
+        # The mesh SoftAP's TX power in quarter dBm: the build's phy_init cap (default 20 dBm).
+        if(CONFIG_ESP_PHY_MAX_WIFI_TX_POWER)
+            math(EXPR qdbm "${CONFIG_ESP_PHY_MAX_WIFI_TX_POWER} * 4")
+        else()
+            set(qdbm 80)
+        endif()
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_MESH C3_MESH_TX_QDBM=${qdbm})
+    endif()
+endif()
+if(C3_AP_SECURITY)
+    string(REPLACE "-" "_" c3_ap_security "${C3_AP_SECURITY}")
+    string(TOUPPER "${c3_ap_security}" c3_ap_security)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_AP_SECURITY_${c3_ap_security}")
+endif()
+if(C3_SCAN_PROFILES)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_SCAN_PROFILES
+        "C3_OWE_OPEN_SSID=\"${C3_OWE_OPEN_SSID}\"" "C3_OWE_SSID=\"${C3_OWE_SSID}\"")
+endif()
+
+if(C3_API_LINK_SMOKE)
+    target_sources(${COMPONENT_LIB} PRIVATE api_link_smoke.c)
+    target_link_options(${COMPONENT_LIB} INTERFACE "LINKER:--undefined=c3_public_wifi_api")
+endif()
+
+if(C3_REPLACE_SCAN_CHECK_HIDDEN)
+    target_sources(${COMPONENT_LIB} PRIVATE scan_check_hidden.c)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_REPLACE_SCAN_CHECK_HIDDEN)
+endif()
+
+if(C3_REPLACE_CHECK_BSS_QUEUE)
+    target_sources(${COMPONENT_LIB} PRIVATE check_bss_queue.c)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_REPLACE_CHECK_BSS_QUEUE)
+endif()
+
+if(C3_REPLACE_AP_RECORD)
+    target_sources(${COMPONENT_LIB} PRIVATE scan_record.c)
+    if(C3_GETTER_PILOT STREQUAL "removed")
+        target_sources(${COMPONENT_LIB} PRIVATE scan_getter.c)
+    else()
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_COMPARE_AP_RECORD)
+    endif()
+endif()
+
+if(C3_GETTER_PILOT)
+    target_sources(${COMPONENT_LIB} PRIVATE scan_getter_probe.c)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_GETTER_PILOT="${C3_GETTER_PILOT}")
+endif()
+
+foreach(operation IN ITEMS free clear)
+    string(TOUPPER "${operation}" operation_upper)
+    if(C3_${operation_upper}_BSS_PROBE)
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_${operation_upper}_BSS_PROBE)
+    endif()
+    if(C3_${operation_upper}_BSS_SOURCE)
+        # Stage the submitted bytes under a stable object name for the link audit.
+        set(candidate "${CMAKE_CURRENT_BINARY_DIR}/${operation}_bss_candidate.c")
+        configure_file("${C3_${operation_upper}_BSS_SOURCE}" "${candidate}" COPYONLY)
+        target_sources(${COMPONENT_LIB} PRIVATE "${candidate}")
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_REPLACE_${operation_upper}_BSS)
+        target_include_directories(${COMPONENT_LIB} PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
+    endif()
+endforeach()
+
+if(C3_QUEUE_WRAPPERS)
+    target_sources(${COMPONENT_LIB} PRIVATE wifi_get_ap_list_process.c wifi_clear_ap_list_process.c)
+endif()
+
+if(C3_BULK_SCAN_API)
+    target_sources(${COMPONENT_LIB} PRIVATE esp_wifi_scan_get_ap_records.c)
+endif()

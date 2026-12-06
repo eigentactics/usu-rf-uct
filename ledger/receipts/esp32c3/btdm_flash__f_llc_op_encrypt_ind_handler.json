@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "llc_encrypt.o",
+  "offset": 0,
+  "section": ".text.f_llc_op_encrypt_ind_handler"
+ },
+ "branch_coverage": "2/4",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "btdm_flash::f_llc_op_encrypt_ind_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/f_llc_op_encrypt_ind_handler.c",
+  "published_sha256": "a39887d248a5047ca67a16f48b74a4c9b1aeb0562920c0f2e2a41a6fd8f1a44f",
+  "sha256": "736b2d3945f1eca928fb0b03e443e7de5404a00d1914c1e98d758bab5d139944"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

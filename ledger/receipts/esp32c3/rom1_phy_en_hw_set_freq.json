@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_hw_freq.o",
+  "offset": 140,
+  "section": ".iram1"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rom1_phy_en_hw_set_freq",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rom1_phy_en_hw_set_freq.c",
+  "published_sha256": "f196d9bd1f1b61196e6630eef8ae1b1a3c8424965d1c3b396c479f63f118d3ce",
+  "sha256": "b8d553d30032e2767994533953e2de35a6ac09554b742b127cf8dfc50899960c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

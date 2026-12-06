@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_wifi.o",
+  "offset": 0,
+  "section": ".text.mesh_topo_get_ttl"
+ },
+ "branch_coverage": "4/8",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_topo_get_ttl",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_topo_get_ttl.c",
+  "published_sha256": "39d22b7e77008ed4bdfdd158574c6fec8e841df8c5bb308e2b8cc162ca2bcd37",
+  "sha256": "8f61e11cea283ee7b13511d2472b25b9a5c2f5df404068413f04778e652846e2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

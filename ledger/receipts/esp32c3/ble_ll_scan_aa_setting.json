@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_scan.o",
+  "offset": 0,
+  "section": ".text.ble_ll_scan_aa_setting"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_ll_scan_aa_setting",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ble_ll_scan_aa_setting.c",
+  "published_sha256": "cb5427529fa6658572dd114cf5f54133b4f81d03e132e3a1ba4f79daa153fa11",
+  "sha256": "bb6f360066710ea1bbe1b355db45eb47cf29af3a8208f81ace4a3f4b82b4b05c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

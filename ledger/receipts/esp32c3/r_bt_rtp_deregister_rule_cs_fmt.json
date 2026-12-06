@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_txpwr.o",
+  "offset": 0,
+  "section": ".text.r_bt_rtp_deregister_rule_cs_fmt"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 16,
+  "digest": "afd65b14bf02e1ccf4a111242a429058308faabaa0817fe8e8cb77cd9eb06654"
+ },
+ "historical": false,
+ "ledger_key": "r_bt_rtp_deregister_rule_cs_fmt",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "054b3a17543c21582bc5608d6adcd4e467f53f500c53b30214c0fc3146d4d15c",
+  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_bt_rtp_deregister_rule_cs_fmt.c",
+  "published_sha256": "697c6838f139484a433ad7f28661dcae01c8c316582010e7c585ba52b0d8bf30",
+  "sha256": "0426e312232d22d310a1dde0529936dd9818608e8060796080c462d193e62042"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

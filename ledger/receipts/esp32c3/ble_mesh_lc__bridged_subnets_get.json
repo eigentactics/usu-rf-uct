@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
+  "member": "brc_srv.c.o",
+  "offset": 0,
+  "section": ".text.bridged_subnets_get"
+ },
+ "branch_coverage": "14/14",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_mesh_lc::bridged_subnets_get",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bridged_subnets_get.c",
+  "published_sha256": "bd32c7207e59cc1fa66796413132762e604903d567a48347d719734f534383f0",
+  "sha256": "f7b287feb73571c463f241ac670a585895e5b04cb9149f19ae9b30dda84c3393"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Files derived from Espressif ESP-IDF v6.1.1 (Apache-2.0). Each carries an Espressif SPDX header;
+# tools/privacy_check.py fails if one is missing. See NOTICE.
+# Reconstructed bodies that transcribe retail RV32 instruction sequences or embed retail data tables:
+targets/esp32c3/baseline/main/btdm_flash_helpers/r_ble_log_internal_x2.c
+targets/esp32c3/baseline/main/btdm_flash_helpers/r_lld_adv_start_schedule_asap_hack.c
+targets/esp32c3/baseline/main/rate_helpers/coex_core_timer_idx_get.c
+targets/esp32c3/baseline/main/rate_helpers/esf_buf_data.c
+targets/esp32c3/baseline/main/rate_helpers/esp_mesh_create_mbox.c
+targets/esp32c3/baseline/main/rate_helpers/fcc_le_v9_tx_hoope.c
+targets/esp32c3/baseline/main/rate_helpers/force_txon_mode.c
+targets/esp32c3/baseline/main/rate_helpers/gen_rx_gain_table.c
+targets/esp32c3/baseline/main/rate_helpers/hci_le_rd_phy_cmd_handler.c
+targets/esp32c3/baseline/main/rate_helpers/ieee80211_setup_ratetable.c
+targets/esp32c3/baseline/main/rate_helpers/KISS_Init_Glob_Trans.c
+targets/esp32c3/baseline/main/rate_helpers/lmacDisableTransmit.c
+targets/esp32c3/baseline/main/rate_helpers/lmacStopTransmit.c
+targets/esp32c3/baseline/main/rate_helpers/mesh_xon_process_no_wnd.c
+targets/esp32c3/baseline/main/rate_helpers/pm_connectionless_wake_window_timeout_process.c
+targets/esp32c3/baseline/main/rate_helpers/pm_disconnected_wake.c
+targets/esp32c3/baseline/main/rate_helpers/pm_on_sample_beacon.c
+targets/esp32c3/baseline/main/rate_helpers/pm_rx_data_process.c
+targets/esp32c3/baseline/main/rate_helpers/pm_send_probe_stop.c
+targets/esp32c3/baseline/main/rate_helpers/pm_tx_null_data_done_quick_wake_process.c
+targets/esp32c3/baseline/main/rate_helpers/rc11GRate2SchedIdx.c
+targets/esp32c3/baseline/main/rate_helpers/r_llc_rem_encrypt_proc_err_cb.c
+targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_dynamic_pti_process.c
+targets/esp32c3/baseline/main/rate_helpers/r_lld_cca_data_handle_lbt.c
+targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_process_pkt_rx_aux_chain_ind.c
+targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_process_pkt_rx_aux_scan_rsp.c
+targets/esp32c3/baseline/main/rate_helpers/rom2_tsens_read_init1.c
+targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_ccm.c
+targets/esp32c3/baseline/main/rate_helpers/rssi_margin.c
+targets/esp32c3/baseline/main/rate_helpers/r_vhci_flow_on.c
+targets/esp32c3/baseline/main/rate_helpers/rw_bt_v9_rxstat_unpack.c
+targets/esp32c3/baseline/main/rate_helpers/rw_evtv9_cntl_fsm_print.c
+targets/esp32c3/baseline/main/rate_helpers/rw_init_tx_descriptor.c
+targets/esp32c3/baseline/main/rate_helpers/rw_le_pq_adv_evt.c
+targets/esp32c3/baseline/main/rate_helpers/rw_le_rxstat_unpack.c
+targets/esp32c3/baseline/main/rate_helpers/rw_le_v9_adv_init.c
+targets/esp32c3/baseline/main/rate_helpers/rw_le_v9_rxstat_unpack_adv.c
+targets/esp32c3/baseline/main/rate_helpers/second_netif_status_handler.c
+targets/esp32c3/baseline/main/rate_helpers/set_pbus_mem.c
+targets/esp32c3/baseline/main/rate_helpers/set_rx_gain_table.c
+targets/esp32c3/baseline/main/rate_helpers/TOUCH_Init_guide_glob.c
+targets/esp32c3/baseline/main/rate_helpers/trc_data.c
+targets/esp32c3/baseline/main/rate_helpers/tsens_dac_cal1.c
+targets/esp32c3/baseline/main/rate_helpers/tx_ack_test.c
+targets/esp32c3/baseline/main/rate_helpers/txcal_gain_check.c
+targets/esp32c3/baseline/main/rate_helpers/wapi_set_key.c
+targets/esp32c3/baseline/main/rate_helpers/wifi_pti_toggle_service_polling.c
+targets/esp32c3/baseline/main/rate_helpers/wr_rx_gain_mem.c
+# Retail data table in a reconstructed candidate body:
+targets/esp32c3/candidates/parallel-rate/ieee80211_setup_ratetable.c
+# Function-pointer slot tables by name, generated from a dump of the retail controller's ROM tables:
+targets/esp32c3/baseline/main/btdm_flash_rom_tables.c
+# Retail power-management configuration bytes used as an oracle fixture:
+oracle/rv32/case_families/wave42.py
+# ESP-IDF's generated esp32s3.rom.ld with the ROM Wi-Fi entries removed:
+targets/esp32s3/esp32s3.rom.noromwifi.ld

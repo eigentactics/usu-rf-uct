@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_set_wps_type_internal"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_set_wps_type_internal",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_set_wps_type_internal.c",
+  "published_sha256": "50e2ddb7ba5ccaf11664142c5bbe87f6d2dca3860e513bd30a7274354400c4af",
+  "sha256": "395f583b0ed0be34d660cb1637ea57e117c5fa84d9cd271ba57f48e4b04e8d1f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

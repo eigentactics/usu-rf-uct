@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "nat64_netif.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZL20turn_off_nat64_netifPv"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZL20turn_off_nat64_netifPv",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZL20turn_off_nat64_netifPv.c",
+  "published_sha256": "17a379338d4a29282f0ec30c257acb4d28518efbc6a31ee0ded7b81909193072",
+  "sha256": "8127033dcb285b9a872a402fd3fc95d720f33315cd2b797b7579b1b0a8015bda"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

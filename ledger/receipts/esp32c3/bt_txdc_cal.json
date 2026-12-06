@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_tx_cal.o",
+  "offset": 0,
+  "section": ".text.bt_txdc_cal"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "bt_txdc_cal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/bt_txdc_cal.c",
+  "published_sha256": "2d6447ca7f327925b9769333e85b7649a31b5626192b771b9931fccc274084bf",
+  "sha256": "c0577986a3770b8edf1efd95570c0422a5f51fbc83b104ff9e57c587dab0dff0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

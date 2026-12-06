@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llm.o",
+  "offset": 0,
+  "section": ".text.llm_rpa_renew_to_handler_hack"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "llm_rpa_renew_to_handler_hack",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/llm_rpa_renew_to_handler_hack.c",
+  "published_sha256": "37c32f04001d9ed1c337d03300a9e61d14235a50fa2d5ce710a404aaeff85cbb",
+  "sha256": "ebac38c2eafc89c719715af4a4dede5152b1f06940f6982adfb3f418280e34c3"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

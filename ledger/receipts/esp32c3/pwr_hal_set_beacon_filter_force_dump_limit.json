@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_set_beacon_filter_force_dump_limit"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_set_beacon_filter_force_dump_limit",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_set_beacon_filter_force_dump_limit.c",
+  "published_sha256": "b6decc1e8105f3bf8290a248b9cf1e9e442743fba65914751f85809f946da908",
+  "sha256": "5150a6c0b7efb15f2e1b2a7af5325b7847c5237d2544ac674302c2319f9bf37a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

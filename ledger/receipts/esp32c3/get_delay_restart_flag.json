@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_esptouch.o",
+  "offset": 0,
+  "section": ".text.get_delay_restart_flag"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "get_delay_restart_flag",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/get_delay_restart_flag.c",
+  "published_sha256": "80ee8913c6db08d23c0fb8b58b15f6404d793b22670432db3ae4e65f2e6ac911",
+  "sha256": "5bd02c906ec8a565727e41a46cb6272e93cef741d57db60e4424b765bc55f656"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

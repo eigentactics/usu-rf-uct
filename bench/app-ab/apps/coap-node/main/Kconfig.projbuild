@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "CoAP node (app A/B round 6)"
+    config APP_COAP_PORT
+        int "CoAP UDP port (server, and the host server in client mode)"
+        default 5683
+    config APP_COAP_OBS_PERIOD_MS
+        int "/sensor Observe notification period (ms)"
+        default 500
+    config APP_COAP_OBS_CON_EVERY
+        int "Every Nth notification is confirmable (0: all NON)"
+        default 10
+    config APP_COAP_BLOB_KB
+        int "/blob size in KiB (Block2)"
+        range 64 256
+        default 128
+    config APP_COAP_LEISURE_MS
+        int "Multicast response leisure: a random delay in [0, this) before replying"
+        default 1000
+    config APP_COAP_CLIENT
+        bool "Client mode: after the IP, run a CON GET/PUT and Block1 upload plan against the host server"
+        default n
+    config APP_COAP_CLIENT_GETS
+        int "Client: CON GET /hello requests"
+        depends on APP_COAP_CLIENT
+        default 100
+    config APP_COAP_CLIENT_PUTS
+        int "Client: CON PUT /sink requests (64-byte payload)"
+        depends on APP_COAP_CLIENT
+        default 100
+    config APP_COAP_CLIENT_UPLOADS
+        int "Client: Block1 uploads to /upload"
+        depends on APP_COAP_CLIENT
+        default 2
+    config APP_COAP_CLIENT_UPLOAD_KB
+        int "Client: KiB per upload"
+        depends on APP_COAP_CLIENT
+        default 32
+    config APP_COAP_CLIENT_GAP_MS
+        int "Client: pause between requests (ms)"
+        depends on APP_COAP_CLIENT
+        default 50
+    config APP_COAP_CLIENT_START_MS
+        int "Client: delay after the IP before the plan starts (ms)"
+        depends on APP_COAP_CLIENT
+        default 3000
+endmenu

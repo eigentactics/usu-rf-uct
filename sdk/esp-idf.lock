@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# The one ESP-IDF this project reconstructs and builds against. fetch-and-verify.sh reads it.
+# <path in the ESP-IDF tree>  <commit>
+.                                            051e4c4eb20346e043cdd47bc388fde75ff8af63  v6.1.1
+components/esp_wifi/lib                      ec08f0cee472c46e9e9c2c5f8180f74653e8c2dd  esp32-wifi-lib
+components/esp_phy/lib                       20f1db053a0e6cb9f1c09d255c43bf42483041d0  esp-phy-lib
+components/esp_coex/lib                      c758e7b56e0fa22177a0539796e1df59978dc322  esp-coex-lib
+components/bt/controller/lib_esp32c3_family  0a08c4b32f3666003080b662a1a61794da24ff0f  esp32c3-bt-lib
+components/bt/esp_ble_mesh/lib/lib           8b693178d76ec2578abf46aec53c2fb895b63df7  esp-ble-mesh-lib
+components/openthread/lib                    4dd715391cfb2cf4d06825a17294514024e4dc12  esp-thread-lib

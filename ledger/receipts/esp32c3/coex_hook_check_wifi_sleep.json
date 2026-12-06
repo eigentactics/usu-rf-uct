@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_coexist_hook.o",
+  "offset": 0,
+  "section": ".text.coex_hook_check_wifi_sleep"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "coex_hook_check_wifi_sleep",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/coex_hook_check_wifi_sleep.c",
+  "published_sha256": "026bc26ef396855927a2fe6fe3e350edec9f154ee2e6cdb41d40639e00f23c99",
+  "sha256": "b24ce0bc3df5335dcc555724cad0c8ff8d97b061bdd40fd75427b88966185a41"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

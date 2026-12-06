@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pp_timer.o",
+  "offset": 0,
+  "section": ".text.pp_timer_connectionless_wake_interval"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pp_timer_connectionless_wake_interval",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pp_timer_connectionless_wake_interval.c",
+  "published_sha256": "e65ad7f77d16a26781877873cb3444c2f33306b32d993261408cd3fbe4c58adc",
+  "sha256": "26faa3f51fe65cc7159fe859def090104fee24ae770bc48f205687a3d4f58f21"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

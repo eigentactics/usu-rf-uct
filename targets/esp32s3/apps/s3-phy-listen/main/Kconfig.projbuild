@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "s3-phy-listen"
+config APP_LISTEN_MACS
+    string "Transmitter MACs logged per frame (comma-separated)"
+    default "02:00:00:00:00:05,02:00:00:00:00:09"
+config APP_LISTEN_CHANNELS
+    string "Channels to hop across (comma-separated, 1-13, never 11)"
+    default "1,6"
+config APP_LISTEN_DWELL_MS
+    int "Dwell per channel (ms)"
+    range 100 600000
+    default 1000
+endmenu

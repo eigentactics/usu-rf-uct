@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_multicast_router.c.obj",
+  "offset": 0,
+  "section": ".text.esp_openthread_multicast_forwarding_set_enabled"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_openthread_multicast_forwarding_set_enabled",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_openthread_multicast_forwarding_set_enabled.c",
+  "published_sha256": "e508a32715e931b2fd30f058256c6e477b30d2e0691e1ff56f317d887b970f2a",
+  "sha256": "1b7c3f102354be96ffe260cc28e4ee6cffbbbcd995be793b615ffb6db5962f4a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

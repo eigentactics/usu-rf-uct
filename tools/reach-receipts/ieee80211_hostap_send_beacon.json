@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ieee80211_hostap_send_beacon",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_hostap.o",
+  "section": ".text.ieee80211_hostap_send_beacon",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "eb2e6ee3a05bfbe9ec662e83bad011d10010debcaf59caac47b7b7ad9ba3058e",
+   "caller": "timer_process_alarm",
+   "site": null,
+   "workload": "candidates-01/k6b-20261129T211936-db2059/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/candidates-01/k6b-20261129T211936-db2059/01.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "eb2e6ee3a05bfbe9ec662e83bad011d10010debcaf59caac47b7b7ad9ba3058e",
+   "caller": "timer_process_alarm",
+   "site": null,
+   "workload": "candidates-01/k6b-20261129T211936-db2059/02.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/candidates-01/k6b-20261129T211936-db2059/02.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "2caf875fbed76b927ae3b2eaaca02919d202054e6ea693262f74bb68305f25dd",
+   "caller": "timer_process_alarm",
+   "site": null,
+   "workload": "candidates-01/k6b-tip-20261129T213503-8b5cb1/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/candidates-01/k6b-tip-20261129T213503-8b5cb1/01.1/coverage.json"
+  }
+ ],
+ "observations_total": 19
+}

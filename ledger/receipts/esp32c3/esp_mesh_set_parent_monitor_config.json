@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_set_parent_monitor_config"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_set_parent_monitor_config",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_parent_monitor_config.c",
+  "published_sha256": "ddf90bb96d81f3385428be45c314ca7814aaf3f86cf3a399a81e75bd0d94a264",
+  "sha256": "261fb2fa414e7b1df63ca8a9111aea5a8cd0f0aef6dc3d164c82bd31dcebdee2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

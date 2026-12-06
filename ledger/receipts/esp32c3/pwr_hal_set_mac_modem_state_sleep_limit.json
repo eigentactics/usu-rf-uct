@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_pwr.o",
+  "offset": 0,
+  "section": ".text.pwr_hal_set_mac_modem_state_sleep_limit"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pwr_hal_set_mac_modem_state_sleep_limit",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_set_mac_modem_state_sleep_limit.c",
+  "published_sha256": "e533f47d8416ed633145e788ed2c849d34a03f83722ebc9f54e85eff1484403c",
+  "sha256": "d99ef9ec3ee32c0de09e84fffaae9116b505437d0d7ffdd3cf175d0a726f6ed2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

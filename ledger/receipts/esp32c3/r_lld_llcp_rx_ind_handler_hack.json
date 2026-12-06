@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "llc_llcp.o",
+  "offset": 0,
+  "section": ".text.r_lld_llcp_rx_ind_handler_hack"
+ },
+ "branch_coverage": "17/27",
+ "coverage": "candidate",
+ "date": "2026-12-01",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 28,
+  "digest": "83987b841ac6bb4da15cd3bbbe7c8c4b4527cf7d8f6a31757da9c3e15ab4fce3"
+ },
+ "historical": false,
+ "ledger_key": "r_lld_llcp_rx_ind_handler_hack",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "1ca1cc4e80b53e433380270992d22c3bcf1c15308542d43cc560b1f289aafbbd",
+  "recorded_in_commit": "0e1c2ad74cfbcc7edcaeb0f12ed173c054223394"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_llcp_rx_ind_handler_hack.c",
+  "published_sha256": "14fb9bdb2db9079970143eaaaf3499b580fbaa78e9597d96c2f08da3ec601f3a",
+  "sha256": "91ef04c4915db091c8566221151781f61aba8413c6614b819e3c4ea4305b90fb"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_create_wifi_task"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_create_wifi_task",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_create_wifi_task.c",
+  "published_sha256": "220e7b6187220b07379e160312bc55eba80ffc37ac15941c8370c116e86fbd14",
+  "sha256": "b244d6e995eec907e9639f162febb1362e462ad0c229c6e2849be67ce71b2536"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

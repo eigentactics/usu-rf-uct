@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Pre-commit: the privacy and vendor-bytes scan only (fast). Run tools/check.sh for the tiers.
+cd "$(git rev-parse --show-toplevel)"
+exec python3 -B tools/privacy_check.py .

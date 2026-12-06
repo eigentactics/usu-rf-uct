@@ -1,0 +1,4 @@
+{
+ "about": "Function-pointer calls whose pointer type passes fewer registers than the routine in the slot reads (ptrarity.py SHORT). Each entry is reviewed and has a reason; ptrarity.py --check (and tools/test_ptrarity.py) fails on a new SHORT call, a stale entry or a missing reason. Keys: source|function|slot.",
+ "entries": {}
+}

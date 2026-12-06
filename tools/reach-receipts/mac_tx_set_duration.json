@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "mac_tx_set_duration",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_mac.o",
+  "section": ".text.mac_tx_set_duration",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d",
+   "caller": "hal_mac_tx_set_ppdu",
+   "site": null,
+   "workload": "rom-override-01/coverage-2/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/rom-override-01/coverage-2/rounds/01.1/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d",
+   "caller": "hal_mac_tx_set_ppdu",
+   "site": null,
+   "workload": "rom-override-01/coverage-2/02.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/rom-override-01/coverage-2/rounds/02.1/coverage.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d",
+   "caller": "hal_mac_tx_set_ppdu",
+   "site": null,
+   "workload": "rom-override-01/coverage-2/01.1",
+   "result": "pass",
+   "date": "2026-11-29",
+   "evidence": "evidence/rom-override-01/reached.json"
+  }
+ ],
+ "observations_total": 18
+}

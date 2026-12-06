@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "PS station"
+    config APP_WIFI_SSID
+        string "AP SSID"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "AP passphrase (WPA2-PSK or WPA3-SAE)"
+        default ""
+    choice APP_WIFI_PS
+        prompt "Station power save"
+        default APP_WIFI_PS_MIN_MODEM
+        help
+            The ESP-IDF default is minimum modem sleep. NONE keeps the radio awake, which
+            separates power-save behaviour from the rest of the data path in A/B runs.
+        config APP_WIFI_PS_MIN_MODEM
+            bool "minimum modem sleep (ESP-IDF default)"
+        config APP_WIFI_PS_MAX_MODEM
+            bool "maximum modem sleep (sleeps through DTIMs per listen interval)"
+        config APP_WIFI_PS_NONE
+            bool "none"
+    endchoice
+    config APP_LIGHT_SLEEP
+        int "Automatic light sleep with CONFIG_PM_ENABLE (1 on, 0 off: DFS only)"
+        default 1
+        range 0 1
+    config APP_PWR_REPORT_MS
+        int "power_trace summary period (ms)"
+        default 10000
+    config APP_PWREV_DUMP_MS
+        int "Dump the power_trace event ring every N ms (0: never; the referee uses 500)"
+        default 0
+        help
+            power_trace_dump_events() prints the ring (1024 events) as PWREV lines and clears it,
+            so periodic dumps give calibrate.py a continuous event stream. Under a TX load with
+            APP_PWR_TX_EVENTS the ring fills in about 1.5 s; a dump reports overwritten > 0 if
+            it overflowed.
+    config APP_PWR_TX_EVENTS
+        int "Record every TX attempt in the event ring (1 on, 0 off)"
+        default 0
+        range 0 1
+    config APP_SCAN_PERIOD_MS
+        int "Scan period while connected (0: no scans)"
+        default 0
+        help
+            The scan-heavy variant: every period, an all-channel scan, alternating active
+            (30-60 ms per channel) and passive (120 ms per channel), while the load runs.
+endmenu

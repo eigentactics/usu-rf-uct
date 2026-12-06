@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_lld_per_adv_set_tx_power",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_per_adv.o",
+  "section": ".text.r_lld_per_adv_set_tx_power",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "ade9962e40da278e1f2a6143f9504c5fb6c934c283558ce682f0b0ee5590491d",
+   "caller": "r_lld_per_adv_start",
+   "site": null,
+   "workload": "romov-cov-04/shard-4of8",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 1
+}

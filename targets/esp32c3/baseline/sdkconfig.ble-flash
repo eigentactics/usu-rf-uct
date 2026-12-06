@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Layered after sdkconfig.ble: run the whole BLE controller from flash (libbtdm_app_flash.a).
+CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY=y

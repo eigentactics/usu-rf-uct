@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbttestmode.a",
+  "archive_sha256": "3a5e0bdac0b8951497472ab0de1e49c382e40a3088f8445934cd2b3cda19f7b7",
+  "member": "bt_rw_le_pq.o",
+  "offset": 0,
+  "section": ".text.rw_ble_rxptr_init"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rw_ble_rxptr_init",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rw_ble_rxptr_init.c",
+  "published_sha256": "e4d5a2198578c521ff9433958beec144f694c8e6bddb2462ce2e755e4345a2ad",
+  "sha256": "be1560a3673af8811150f035f71fe510bef3fe411b81b54acd3c52564323261b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

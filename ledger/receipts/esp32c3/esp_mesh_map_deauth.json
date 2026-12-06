@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_map_deauth"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_map_deauth",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_map_deauth.c",
+  "published_sha256": "03860a89510555fd9fa7dcb2e3e125fe76e0af4839b52965d7fb891638170bab",
+  "sha256": "398cfc305893c3e7e851f22e628ead430ec1372e08681de6a231360052a6e279"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

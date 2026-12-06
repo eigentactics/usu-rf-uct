@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Build the BLE board workload in four controller variants from one source
+# (targets/esp32c3/baseline/main/ble_diagnostic.c, C3_BLE_WORKLOAD=ON) and audit link ownership:
+#   retail         retail libbtdm_app.a (ROM + IRAM controller)
+#   retail-flash   retail libbtdm_app_flash.a (CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY)
+#   removed        reconstructed libbtdm_app.a (and every other reconstructed archive)
+#   removed-flash  reconstructed libbtdm_app_flash.a
+#   removed-romov  removed, plus C3_ROM_OVERRIDE=ON C3_ROM_OVERRIDE_BT=ON: our C also for the
+#                  bodies retail runs from mask ROM (evidence/rom-override-02); its
+#                  retail comparison build is "retail"
+#   retail-romov   retail, plus C3_ROM_OVERRIDE=ON C3_ROM_OVERRIDE_BT=ON: the retail archives' own
+#                  copies of those bodies (a diagnostic control for removed-romov)
+# and, from ESP-IDF's BLE mesh onoff_server example (C3_BLE_MESH=ON, targets/esp32c3/baseline/sdkconfig.ble-mesh):
+#   mesh-retail    retail libble_mesh.a and libbtdm_app.a
+#   mesh-removed   reconstructed libble_mesh.a (targets/esp32c3/baseline/main/ble_mesh_helpers) and libbtdm_app.a
+#   mesh-lc-retail, mesh-lc-removed   the same with log_compressed/libble_mesh.a
+#                  (CONFIG_BLE_MESH_COMPRESSED_LOG_ENABLE, targets/esp32c3/baseline/sdkconfig.ble-mesh-lc)
+#   mesh-prov-retail, mesh-prov-removed   IDF's provisioner example with
+#                  tools/ble-mesh-prov/cycles.patch (sustained OnOff Set/Get cycles), the peer
+#                  for tools/ble-mesh-pair.py (targets/esp32c3/baseline/sdkconfig.ble-mesh-prov)
+#   mesh-ctrl-only, mesh-lc-ctrl-only   diagnostics: onoff_server (IRAM controller, or flash-only with
+#                  log compression) with every reconstructed archive except libble_mesh.a, which stays
+#                  retail (C3_BLE_MESH_RETAIL); not audited (they link retail mesh code)
+# Usage: tools/check-ble-workload.sh [VARIANT...]   (default: the four GATT variants)
+# C3_COVERAGE=ON (with C3_COVERAGE_ARCHIVES, e.g. "rom-override;rom-override-bt") instruments those
+# sources and links rom-override/app_coverage.c, which prints COVER lines for coverage_report.py.
+# Each reconstructed (*removed*) variant must pass link_owners.py (no ledger body from retail),
+# blob_bytes.py --require-no-code (no retail radio code byte) and placement_audit.py, and then
+# tools/graded_built_audit.py (every linked body built from the ledger's source); exit 1 otherwise.
+# Each also runs tools/bt_regions.py (against the retail build of the same variant when it is
+# built, so list the retail variant first): controller data in retail's ESP-IDF BT regions.
+# Images land in local/ble-check/<variant>/c3_diagnostic.bin; run them on a board with
+# tools/ble-board-pair.py. Wi-Fi builds are untouched (C3_BLE_WORKLOAD defaults OFF).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+out="$PWD/local/ble-check"
+mkdir -p "$out"
+variants=("$@")
+[[ ${#variants[@]} == 0 ]] && variants=(retail retail-flash removed removed-flash)
+registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
+mapfile -t symbols <<< "$registry"
+selection=$(IFS=';'; echo "${symbols[*]}")
+# Archive-out (tools/archive-out/archives.py): every archive marked 'out', plus C3_ARCHIVE_OUT,
+# minus C3_ARCHIVE_IN (debugging only), is left out of the reconstructed variants' link.
+archive_out_default=$(python3 -B tools/archive-out/archives.py out-list)
+failed=()
+for variant in "${variants[@]}"; do
+    build_dir="$out/$variant"
+    defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble"
+    helpers=
+    mesh=OFF
+    mesh_main=
+    mesh_retail=OFF
+    extra=(-D C3_ROM_OVERRIDE=OFF -D C3_ROM_OVERRIDE_BT=OFF)
+    case $variant in
+        retail) ;;
+        retail-romov) extra=(-D C3_ROM_OVERRIDE=ON -D C3_ROM_OVERRIDE_BT=ON) ;;
+        retail-flash) defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-flash" ;;
+        removed) helpers=$selection ;;
+        removed-romov) helpers=$selection; extra=(-D C3_ROM_OVERRIDE=ON -D C3_ROM_OVERRIDE_BT=ON) ;;
+        removed-flash) defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-flash"; helpers=$selection ;;
+        mesh-retail) defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh"; mesh=ON ;;
+        mesh-removed) defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh"; mesh=ON
+                      helpers=$selection ;;
+        mesh-lc-retail) defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh"
+                        defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh-lc"; mesh=ON ;;
+        mesh-lc-removed) defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh"
+                         defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh-lc"; mesh=ON; helpers=$selection ;;
+        mesh-ctrl-only) defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh"; mesh=ON
+                        helpers=$selection; mesh_retail=ON ;;
+        mesh-lc-ctrl-only) defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh"
+                           defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh-lc"; mesh=ON; helpers=$selection; mesh_retail=ON ;;
+        mesh-prov-retail|mesh-prov-removed)
+            defaults="$PWD/targets/esp32c3/baseline/sdkconfig.defaults;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh;$PWD/targets/esp32c3/baseline/sdkconfig.ble-mesh-prov"
+            mesh=ON
+            [[ $variant == *removed ]] && helpers=$selection
+            mesh_main="$out/mesh-prov-src/main.c"
+            mkdir -p "$out/mesh-prov-src"
+            patch -s -o "$mesh_main.new" "$IDF_PATH/examples/bluetooth/esp_ble_mesh/provisioner/main/main.c" \
+                tools/ble-mesh-prov/cycles.patch
+            # Keep the timestamp when unchanged so a rebuild stays incremental.
+            cmp -s "$mesh_main.new" "$mesh_main" && rm "$mesh_main.new" || mv "$mesh_main.new" "$mesh_main" ;;
+        *) echo "unknown variant $variant" >&2; exit 2 ;;
+    esac
+    # Archive-out (tools/archive-out/archive_out.cmake): reconstructed variants only.
+    archive_out=
+    if [[ -n $helpers && $mesh_retail == OFF ]]; then archive_out=$archive_out_default; fi
+    # A fresh sdkconfig each time so the layered defaults always apply.
+    rm -f "$build_dir/sdkconfig"
+    idf.py -C targets/esp32c3/baseline -B "$build_dir" -D "SDKCONFIG=$build_dir/sdkconfig" \
+        -D "SDKCONFIG_DEFAULTS=$defaults" -D C3_BLE_WORKLOAD=ON -D "C3_BLE_VARIANT=$variant" -D "C3_BLE_MESH=$mesh" -D "C3_BLE_MESH_MAIN=$mesh_main" -D "C3_BLE_MESH_RETAIL=$mesh_retail" \
+        -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
+        -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
+        -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" "${extra[@]}" build
+    # The layered defaults must have taken (Kconfig drops an option whose dependency is off).
+    if [[ $variant == mesh* ]] && ! grep -q '^CONFIG_BLE_MESH_V11_SUPPORT=y$' "$build_dir/sdkconfig"; then
+        failed+=("$variant: CONFIG_BLE_MESH_V11_SUPPORT not set, so libble_mesh.a is not linked")
+    fi
+    if [[ $variant == mesh-prov* ]] && ! grep -q '^CONFIG_BLE_MESH_PROVISIONER=y$' "$build_dir/sdkconfig"; then
+        failed+=("$variant: CONFIG_BLE_MESH_PROVISIONER not set")
+    fi
+    if [[ $variant == mesh-lc* ]] && ! grep -q '^CONFIG_BLE_MESH_COMPRESSED_LOG_ENABLE=y$' "$build_dir/sdkconfig"; then
+        failed+=("$variant: CONFIG_BLE_MESH_COMPRESSED_LOG_ENABLE not set, so log_compressed/libble_mesh.a is not linked")
+    fi
+    if [[ -z $helpers || $mesh_retail == ON ]]; then
+        python3 -B tools/link_owners.py "$build_dir" --json "$build_dir/link-owners.json" > /dev/null || true
+        python3 -B bench/app-ab/blob_bytes.py "$build_dir" --json "$build_dir/blob-bytes.json" | grep -v '^  CODE'
+        continue
+    fi
+    # Reconstructed variants: every linked ledger body from the C, no retail code byte from any
+    # radio archive (only retail data/rodata/bss members remain), and retail's IRAM/flash placement.
+    echo "audits: $variant"
+    python3 -B tools/link_owners.py "$build_dir" --json "$build_dir/link-owners.json" | grep -v '^  IDF' ||
+        failed+=("$variant link_owners")
+    python3 -B bench/app-ab/blob_bytes.py "$build_dir" --json "$build_dir/blob-bytes.json" --require-no-code ||
+        failed+=("$variant blob_bytes")
+    python3 -B tools/placement_audit.py "$build_dir" --json "$build_dir/placement.json" ||
+        failed+=("$variant placement")
+    if [[ -n $archive_out ]]; then
+        IFS=';' read -r -a out_archives <<< "$archive_out"
+        python3 -B bench/app-ab/blob_bytes.py "$build_dir" --require-out "${out_archives[@]}" \
+            --json "$build_dir/archive-out.json" || failed+=("$variant archive-out")
+    fi
+    # C definitions of retail data objects (data_entries) must match retail byte for byte and
+    # relocation for relocation; the retail build of the same variant, if built, checks placement.
+    retail_dir="$out/${variant/removed/retail}"
+    [[ $variant == removed-romov ]] && retail_dir="$out/retail"
+    python3 -B tools/data_verify.py "$build_dir" --quiet --json "$build_dir/data-verify.json" \
+        $([[ -f $retail_dir/c3_diagnostic.elf ]] && echo --retail "$retail_dir") | grep -v '^  RETAIL-DATA' ||
+        failed+=("$variant data_verify")
+    # The BT SURROUND regions esp_bt_controller_mem_release()/esp_bt_mem_release() free: every
+    # retail controller data object in retail's region, nothing else inside a freed range.
+    if [[ -f $retail_dir/c3_diagnostic.elf ]]; then
+        python3 -B tools/bt_regions.py "$build_dir" --retail "$retail_dir" --json "$build_dir/bt-regions.json" ||
+            failed+=("$variant bt_regions")
+    else
+        python3 -B tools/bt_regions.py "$build_dir" --json "$build_dir/bt-regions.json" ||
+            failed+=("$variant bt_regions")
+    fi
+done
+# Every reconstructed variant must compile and link the source the ledger grades: for the flash
+# build that is btdm_flash_helpers/NAME.c where one exists (bugs #45-#47 shipped the shared copy).
+audited=()
+for variant in "${variants[@]}"; do
+    [[ $variant == *removed* ]] && audited+=("$out/$variant")
+done
+if [[ ${#audited[@]} != 0 ]]; then
+    python3 -B tools/graded_built_audit.py "${audited[@]}" --json "$out/graded-built.json"
+fi
+if [[ ${#failed[@]} != 0 ]]; then
+    printf 'FAIL %s\n' "${failed[@]}" >&2
+    exit 1
+fi

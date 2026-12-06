@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_route.o",
+  "offset": 0,
+  "section": ".text.mesh_get_subnet_nodes_list"
+ },
+ "branch_coverage": "10/14",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_get_subnet_nodes_list",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_get_subnet_nodes_list.c",
+  "published_sha256": "200db352b8bdcfac5447901c5d79c8f3cc05b97ac4ce497ccdb1c1fa7d8ca902",
+  "sha256": "40f8ffa56abe14e928c7d4e681ee407e1b6e9ce8cf68f17166c95bba34f190d5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

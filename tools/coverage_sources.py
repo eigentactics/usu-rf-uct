@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+"""Print the reconstructed source stems to instrument for board coverage.
+
+    coverage_sources.py [ARCHIVE ...]     (default libnet80211.a; "all" for every archive)
+
+Ledger entries without an "archive" field belong to libnet80211.a. Instrumenting
+every archive hangs the cumulative image during startup (some libphy/libpp/
+libcoexist code runs where the coverage hook cannot), so the default stays with
+net80211, which is what coverage_report.py maps onto the ledger. "rom-override" adds the
+sources of the ROM-bound bodies (tools/rom-override/bodies.json) except naked shims, for a
+C3_ROM_OVERRIDE build; "rom-override-bt" those of bodies-bt.json, for C3_ROM_OVERRIDE_BT.
+"rom-override-bt@K/N" takes only shard K (1..N) of those, every Nth of the sorted stems: the
+instrumentation costs IRAM, and all 573 BT sources at once leave the BLE romov image too little
+heap for NimBLE to start (fixtures/romov-cov-02), so the BT reach is collected over N images.
+"""
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main():
+    wanted = set(sys.argv[1:]) or {"libnet80211.a"}
+    shard = None
+    for option in list(wanted):
+        if option.startswith("rom-override-bt@"):
+            k, n = map(int, option.split("@", 1)[1].split("/"))
+            if not 1 <= k <= n:
+                sys.exit(f"bad shard {option}")
+            shard = (k, n)
+            wanted.discard(option)
+            wanted.add("rom-override-bt")
+    entries = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
+    stems = set()
+    for name, entry in entries.items():
+        archive = Path(entry.get("archive", "libnet80211.a")).name
+        if "all" in wanted or archive in wanted:
+            stems.add(name)
+            if entry.get("source"):
+                stems.add(Path(entry["source"]).stem)
+    for option, listing in (("rom-override", "bodies.json"), ("rom-override-bt", "bodies-bt.json")):
+        if option not in wanted:
+            continue
+        bodies = json.loads((ROOT / "tools/rom-override" / listing).read_text())["bodies"]
+        # Naked register-preserving shims (rom_open_i2c_xpd, lmacRxDone, ...) tail-call an
+        # instrumented impl, so the hook clobbers registers their callers keep live: the wifi
+        # task then spins in rom_open_i2c_xpd (fixtures/rom-override-01, coverage-1). Leave them out.
+        picked = sorted({Path(b["source"]).stem for b in bodies
+                         if "naked" not in (ROOT / b["source"]).read_text()})
+        if option == "rom-override-bt" and shard:
+            picked = picked[shard[0] - 1::shard[1]]
+        stems.update(picked)
+    print(";".join(sorted(stems)))
+
+
+if __name__ == "__main__":
+    main()

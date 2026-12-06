@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm_beacon_offset.o",
+  "offset": 0,
+  "section": ".wifislpiram.9"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_beacon_offset_sample",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_beacon_offset_sample.c",
+  "published_sha256": "7ab8c37be5abeb3ae93463e85e486b8b649727ea35d0123d4c46e1ee5c9e7a2f",
+  "sha256": "e689da49f00b7dea4cd50273f1b848c15fdb8813934868891fbcff03127daca1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

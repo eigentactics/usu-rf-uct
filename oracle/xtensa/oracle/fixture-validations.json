@@ -1,0 +1,3732 @@
+{
+ "target": "ESP32-S3 ESP-IDF v6.1.1",
+ "validations": {
+  "RFChannelSel": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/RFChannelSel.c",
+    "source_sha256": "d68cf056b9c280bd1633fe1ca58ae5a86f42b9743538770def6934fef4341035",
+    "fixture": "d1c4ad9b6778d375d3c58aaaf348bfa0ee65994845a3299cb09573d6107a993e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_btrx_cfg": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/ant_btrx_cfg.c",
+    "source_sha256": "92744c52f731737a9412ff5bf55b4cf0c0cfdeb63159feb0c1c203d1e7e0a7b0",
+    "fixture": "44a0b8a80c58cb5c5a79a05a31fcc8635255606ba8fc0754519c9f08181cc72e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_bttx_cfg": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/ant_bttx_cfg.c",
+    "source_sha256": "1dafe86663cbd093b39aa41815034cd841f2ada7a6be95ef00ad755f8595a9b8",
+    "fixture": "91f61c73fa8aac4d13dc4972b5ac161bdc052118eb767175eb626f9a5bb84c17",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ant_bttx_cfg.c",
+    "source_sha256": "2da3a0aa761573b09a6ab6bd6b7b91162717fd71af8d0e1bcbf17f44e9321321",
+    "fixture": "91f61c73fa8aac4d13dc4972b5ac161bdc052118eb767175eb626f9a5bb84c17",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_dft_cfg": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/ant_dft_cfg.c",
+    "source_sha256": "8abbd5919b7c40c1eb0daeb7b9b7c6e256396e061e3a829c994803bbb5929022",
+    "fixture": "de367460237d81ed1a38fd5a9537bbd128be849f7b7ba18bd68fa4ce20fae180",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_rx_cfg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ant_rx_cfg.c",
+    "source_sha256": "6de115d2277cc4ae77cb8e1d3c3fc1794b42798780c7c1d79ec83f91f23e6411",
+    "fixture": "962f489e57862eb07035c71c6ecfd5de3746d26afc368a129239e60c93f0aefb",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_tx_cfg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ant_tx_cfg.c",
+    "source_sha256": "a41120b9de9abf711ac77176217c780ff311041c74624a7a3d15b87be268eef6",
+    "fixture": "c5cb15847949e85e34c9fd42de667eaf43dc8df898a3b9f5129e449172111fe5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_wifirx_cfg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ant_wifirx_cfg.c",
+    "source_sha256": "6b998be45820d91649f00de790ed57711ab83bc2eb5f85f727599623f872f9d1",
+    "fixture": "4202631a2a9fedbcdfa9d905f7ecf3353b5d8ba0f12c4da3baf0a3ff924f5571",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ant_wifitx_cfg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ant_wifitx_cfg.c",
+    "source_sha256": "7e046cb91b95a078ecb3f57242be3155327909a7ac6bf04765ffe718bce90d61",
+    "fixture": "09ca733cd55ff8e8eeea14adfbe922a450247833b6cf56653e53edcb6591cc97",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "bias_reg_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/bias_reg_set.c",
+    "source_sha256": "4d01686fee34f13138e25d0a57e3be9c42ebfa4aa4e842b236233a0a414483aa",
+    "fixture": "74ce7a760a03d78c441cd3cb79866e2e327268719ac3964642a6386c7e3dc00a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "bt_track_pll_cap": [
+   {
+    "kind": "c3-adapted",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/bt_track_pll_cap.c",
+    "source_sha256": "ca14171d98c4dcaaaea48c65bdd306d0a03eba33ff409bdff2db513f0598a35c",
+    "fixture": "9e136d6e90facf584a0c1ab63d5bee429a15456b1e39105b25813df9473ee29a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "substitutions": [
+     "ram1_bt_track_pll_cap -> ram_bt_track_pll_cap (renamed pair)"
+    ]
+   }
+  ],
+  "bt_tx_gain_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/bt_tx_gain_init.c",
+    "source_sha256": "79b4757399edf748423ee017b14743a786f364eed22c5bbe371ba61c77fd7357",
+    "fixture": "b6666b4ae9aaedf7a5ab00d61772def3b4149f0c1f86eb0bbb3248024aa547c9",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "bt_tx_pwctrl_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/bt_tx_pwctrl_init.c",
+    "source_sha256": "f9af784c057af946c7d4ea7e31e57cfe0052e9ffffe242fe24ece953d47dc460",
+    "fixture": "af8cfc0ee3e01f121c4e12e5d21e61e07208fd3219e9a4d13fe3e1a158021614",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "bt_txdc_cal": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/bt_txdc_cal.c",
+    "source_sha256": "4e0ca5bbdf48c9c775f4e2bb21b454731fae342cbb71dae2c67be86069849082",
+    "fixture": "6a79c49507b1c919d81ef5deb43d3d0b1479ad0ff90c1db28ac81167c67ead02",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "bt_txiq_cal": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/bt_txiq_cal.c",
+    "source_sha256": "0752fa4d9bf71ffd258b2c81b9d157c503587f953067a58bcaf64cb79ba712d3",
+    "fixture": "2a0dce315a3667fa0f1d93a886176dce1a3991a7661a9d504b8fe0857e270915",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "btbb_wifi_bb_cfg2": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/btbb_wifi_bb_cfg2.c",
+    "source_sha256": "27a8de657f3b486bfd01b5aa8cc3eba1ec4ddf2a2539024a494fabc00d563f05",
+    "fixture": "00c94275925c7736bc8fa5b64952a165c9e16ca387d4b67845a4ba494e890c74",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "chan14_mic_cfg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/chan14_mic_cfg.c",
+    "source_sha256": "e29fc006af16951a6a784c283f696f24fc2ce1722aaf86ac15f78c2f533577a4",
+    "fixture": "1e5785f79fedfe746663d44a362d039d70667ab26c7c5a4ba252c7875a54a82e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "chan14_mic_enable": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/chan14_mic_enable.c",
+    "source_sha256": "c0da22c2d236d0a3bf7f13952f88a9cf982ba4e6901c15145c951828bb7d8c7d",
+    "fixture": "276d19a9669eeef81b1a364b89f29659b8e110a3971bb976c8916b255540b7e3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "chip_v7_set_chan_ana": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/chip_v7_set_chan_ana.c",
+    "source_sha256": "076964453d62200b88262e6a1217270769c92f26d20e47fc8033deae1f36a2c6",
+    "fixture": "df3d355110782fb9874eb5c17f41ac09500ef261bb7e79257971fb5450079800",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_bt_release": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_bt_release.c",
+    "source_sha256": "7550009cce359990b72e783d9bc687197ccf4abb01a826df98ea7126ec346a4b",
+    "fixture": "9302433ffd76db77be35547261af72771f71c2b5f763e197dc2ca1bc03fce7b0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_bt_request": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_bt_request.c",
+    "source_sha256": "397220be3b9da7a5ba01f9354be8b3a0866b2d9c92616dc0a3e853ced0b00814",
+    "fixture": "f0dfb1015fb6a91509a975ce0dda6dddf1f0a435dcdcc736a3f36bde4a23cccf",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_deinit": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_deinit.c",
+    "source_sha256": "f042837fbedc19481051ce203da252cbd0781293703f64975238a63a73f36497",
+    "fixture": "f02e3391e27e5617df837996217812225153969f97f2d77b29d900b5c5d1528e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_disable": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_disable.c",
+    "source_sha256": "d53c0d0172903e6b2e1567b85c42c3ae50c7b20281ab5f973bb18172e75c6f65",
+    "fixture": "efa58da8a81c2f86e6f7e28c6d36d64e1b717812574598bbc059d866e8acb425",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_enable": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_enable.c",
+    "source_sha256": "76b0588260ef006a6b8e274789dddd66e614944260a58213a021b312d6f4f5e0",
+    "fixture": "954eb20a8857a357eda4e975c61069e40a00bb756337bf2e8f4396047bf846ba",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_event_duration_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_event_duration_get.c",
+    "source_sha256": "d527ccdd355df7cc76108a93cfcac3503fa46dee1524f56613f854832254ee0b",
+    "fixture": "787d587402bfa588c9479a7506b2bb65e1ed5571583712750d2b1613e7906703",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_event_duration_get.c",
+    "source_sha256": "7883fe172a3712ea1d0c03227425980ef83fc95716ee93223f0a7e9b43d47f71",
+    "fixture": "787d587402bfa588c9479a7506b2bb65e1ed5571583712750d2b1613e7906703",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_init.c",
+    "source_sha256": "58af5eb9543c9167c3b97a2953d3f4a908700a7458a236307eabb06b72cdb1ac",
+    "fixture": "eda79e08b6184809defda44d51e730556a0bdd5a1237e680a60ec7883b9446c6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_lock": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_lock.c",
+    "source_sha256": "3b39b1dab009a3f46c0e809afddde6a9e247eab47c7d37c148dce876b7c51c28",
+    "fixture": "02ca9f1fd4767a2e6a073cfc5105a2c87cc8bd92960934e438fb111c641d46c6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_lock.c",
+    "source_sha256": "23e04eb5e456239ede0990b36fad5a135973149b5d67270ca3b6a49c79a7a192",
+    "fixture": "02ca9f1fd4767a2e6a073cfc5105a2c87cc8bd92960934e438fb111c641d46c6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_pre_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_pre_init.c",
+    "source_sha256": "f1f9dbb84383146676cd73860b218285d63d687237145f7222247436561f0679",
+    "fixture": "641aa66305de54b3cd8f96242c82b84c1e32f8dbdfe9d37f4dcc17f153a9ed51",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_pti_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_pti_get.c",
+    "source_sha256": "99fe30c576259a7a6a7d5899605338802174cc0bded525a7873d1fd3f53053a3",
+    "fixture": "9f0407a2f96eaa37c72943f4f76742f5fb3ed6f3c78a26cc10f29823f5170302",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_pti_get.c",
+    "source_sha256": "79a867717fd9ffcf4bf9617cdb90ac849f255e25ffbf3a3063bc5bc01590f091",
+    "fixture": "9f0407a2f96eaa37c72943f4f76742f5fb3ed6f3c78a26cc10f29823f5170302",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_pti_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_pti_set.c",
+    "source_sha256": "0c625d66f06f9e322c29f375485096f28cae1e9c3f5a6bfde56628d744b380d2",
+    "fixture": "4d226f5bbee031d52d982d5c786317451f84d24b94bee3fb24225d9d3d226657",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_register_start_cb": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_register_start_cb.c",
+    "source_sha256": "2f86062a312edf9310b3fca981a15d14bf5dd25f52610317e9e600e1a0463356",
+    "fixture": "20a13091b8f8ac6cbc4b7908d2a84f8ed6646aa85c42cc382403ce1662bd0dc6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_release": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_release.c",
+    "source_sha256": "dd4b3bfe02df2d6286cbf64c8fea0cd7d168a36fc8ae75001d91c2f1da7cb12f",
+    "fixture": "9923689e73a7fb8b6fb90bbe3cc9dbf5e0195af22ed51b64624aa87023d87e26",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_release.c",
+    "source_sha256": "e62d870e0ff9fef567e43aae41942d26330cb48ad565f06ff7287b0c36c285f6",
+    "fixture": "9923689e73a7fb8b6fb90bbe3cc9dbf5e0195af22ed51b64624aa87023d87e26",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_request": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_request.c",
+    "source_sha256": "e1dc53d3adb530b9b582ae8d567c6e5885b1fb8f6c06d569e47e60475acd8fbc",
+    "fixture": "a0ef6c795b2c393c30c0dbc3566ab93dbadec74c12580e4de8db6aa66e229c21",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_request.c",
+    "source_sha256": "2fc9c5bd8cdc9b6dcc8c97ca907292af48e2df2d598e51f0a9c7e69ce7552a1d",
+    "fixture": "a0ef6c795b2c393c30c0dbc3566ab93dbadec74c12580e4de8db6aa66e229c21",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_status_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_status_get.c",
+    "source_sha256": "7723ece3bfd13c530b561fd82952bf5d5d69fe91a7fd86d25d03919f1c6775a2",
+    "fixture": "f817fa72c06876c983baf65f70efac8facebe08ac6f1b19de039af7fdb1bc628",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_timer_idx_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_timer_idx_get.c",
+    "source_sha256": "6f5b5dd9906281c20458fd2a45fe7aa1b1e1cee10415a262cd6efbb320b28c57",
+    "fixture": "15f490d2a9321915c3b87fbe0dd9670c1f4d7d6d906f5d9756830eb2e909608a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_timer_idx_get.c",
+    "source_sha256": "0e29ff43efbcdc2203ad871efec7a96b54a9eaa360e353be35efca84e288e32a",
+    "fixture": "15f490d2a9321915c3b87fbe0dd9670c1f4d7d6d906f5d9756830eb2e909608a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_core_unlock$isra$0": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_core_unlock_isra_0.c",
+    "source_sha256": "347cca316ec41850bdd60437b8350a8d1b017990daaa6c9df8dbf36c92503a38",
+    "fixture": "5193e502e00d0d9cb864d9299509ac4c2b18b16f22d08cdb142cbc5c0bcd3e81",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_dbg_output": [
+   {
+    "kind": "c3-adapted",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_dbg_output.c",
+    "source_sha256": "3f2bc8d7bc56ae158a42de4ed64b39b533ddca8739bc6fd69f91f609d8240c8e",
+    "fixture": "d99ee98a472ca5ed3d0da558b72b02cd9d0e5d912cb51c089a055ea768e8b95c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "substitutions": [
+     "s_coex_gpio_debug_cb -> dram1_2 (static alias)"
+    ]
+   }
+  ],
+  "coex_dbg_set_log_level": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_dbg_set_log_level.c",
+    "source_sha256": "e569242a67fcf47cf984285d11ac3e60c3444ba8da05bce550c5ff9c1e41e077",
+    "fixture": "f3432db6b894250db11c3e57089716097b9848082122608454bfdcfcf9ddbd6c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_deinit": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_deinit.c",
+    "source_sha256": "613f93afd2c850b8c04672bf2a64b27c9d2a38b7e775ae898300f19cf83f3f84",
+    "fixture": "dff5c359bc98fff5377ec3f787b0e31d79f3e55892ea83fa24a92daf634514b3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_disable": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_disable.c",
+    "source_sha256": "c9efb342888642c4b3be7890e459751cc2af337524ce7e8b378fdf1f802bd2c3",
+    "fixture": "c03e1fae8d922a909731f1fef1519345e6af19a7d2aa07f466de75585944b903",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_enable": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_enable.c",
+    "source_sha256": "2c5284485cc9b6f9f0b5480446624beb1d8e7f503f3f8f20ac786095b2e88eaf",
+    "fixture": "1719d7daca8cdcaa68c9e50e8544100e9e50a3c4c5069864dafe290ee522f416",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_event_duration_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_event_duration_get.c",
+    "source_sha256": "2ffd9cb7ca6ceaf4e2654410c9112a62e61e215a188422d3abb12434959b2cdb",
+    "fixture": "7809edbb2a2b8f5e667dd380bbf7559b64cda863fd842cd98bdacc11cda46e3b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_gpio_debug_matrix_config": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_gpio_debug_matrix_config.c",
+    "source_sha256": "2b2a80eb30b9ee5d2237d37f765d45a1de207f0ad813d4ccbebc3b73f2b5cd66",
+    "fixture": "e49a164323692c3672959352037761b4f1b06a921007936b4f9128d8e65e1c2c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_gpio_debug_matrix_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_gpio_debug_matrix_init.c",
+    "source_sha256": "f5f666da5d8f5b7a07f7e610bb5d2658287bf94be69e0218eefc4d30b71da290",
+    "fixture": "51ae988a81a43bfc5afae546223615d939468dbaf39da8f02ec9e20d86d6bcbe",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_gpio_debug_max_event_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_gpio_debug_max_event_get.c",
+    "source_sha256": "49cc1ffef3a3ef67ed6606e00d94ddc6ed82a1d2a6e297e657293b488376e483",
+    "fixture": "93694208459b282130f16eb5c562f3d92f71ab72f4bf88f24d207d08ffaed3ca",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_debug_matrix_config": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_hw_debug_matrix_config.c",
+    "source_sha256": "5679f2dd8abc980c41a706b1b6b537f0efa0298b4b35caf8904c1f8f79a4b154",
+    "fixture": "0612ddbaf26c5148471a984f780f9cb129d236d210b81c7b290ed363ad9ee323",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_debug_matrix_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_hw_debug_matrix_init.c",
+    "source_sha256": "173ea516d9981ad7b55c3c4ec37a870226e1162a7a8374b88e2e9cbb92be6ddb",
+    "fixture": "0706f74829d8ae95e6cb3232d7f1d3e596321eb60df3fca5e6bc56ebd0145869",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_timer_disable": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_hw_timer_disable.c",
+    "source_sha256": "7ca074d78a29fb274ba15cf95007a576147f0d7e7c3f3c2b42ef338042697a08",
+    "fixture": "0602c14da06945616ba61d1629d48f3801d2016653a2a1134f98163402eda257",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_timer_enable": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_hw_timer_enable.c",
+    "source_sha256": "eec49cd817b692335bb7b0c1646e9ab503096acee692dd194cc6d6d87e458df7",
+    "fixture": "3e1180459f8292064ff63b253f351f47baf81115d77034f5365875a23489a184",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_timer_force": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_hw_timer_force.c",
+    "source_sha256": "174b06e364c364359923835e6dda4bf50b94643524fc845a9f1b3dc0a1db056f",
+    "fixture": "c91f4e343b18e5a241fd4f5b74a3e2bfc55be32f8fb22f5719ed064ea0d55a67",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_timer_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_hw_timer_set.c",
+    "source_sha256": "e5407c0decd3f226d0e69c4297800979deab30a707b4de63605f3cd5a84766cf",
+    "fixture": "f4fe01582ca5fe32317aacaba742b6959bc2c2486676fd668ebbdac8e2d36ba4",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_hw_timer_unforce": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_hw_timer_unforce.c",
+    "source_sha256": "1e505212fb4ec97b3156772eb0f3373c3f632bd84b72dadfb4c6171609059cdb",
+    "fixture": "dadb4110f41494718517cdffbbab65b359f58dc51b714c62287c91f9a4f597b1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_init.c",
+    "source_sha256": "96f3f7961f357e5977900e0260dad08c684495af34013d39a8d056b31d9dc9b9",
+    "fixture": "53271a9686f60b210af968ff7500b5a3ba0d72eef4ec43072b3d85071bf6830b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_is_running": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_is_running.c",
+    "source_sha256": "cfdcab6520432cd7026eefb35311af42cb58aef4a1dc66684877cb35f01ec598",
+    "fixture": "9fd9211ef33676e61792ae7e8d4b7781dd627f72c0cba5cd615b2a4727195081",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_pre_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_pre_init.c",
+    "source_sha256": "2ef8e24b0f6339ae97a88d2e7e1dfc12537b257b3ae615dad339315047c8e5a2",
+    "fixture": "6837f276ddcca49c9449b15a68d260facbed4e6ad91920d2e2c8b551d73b177d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_preference_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_preference_set.c",
+    "source_sha256": "e73c304a898142f73af2ace31f94a71eb16c7a7c8e0616e1b36f5f524fa0bb3e",
+    "fixture": "5d344949d2117091cfda55975dacb15b458fa60a80ef84a819bc53613b2d5f1b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_pti_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_pti_get.c",
+    "source_sha256": "42df7244986b05c384d83011e4b9effb8b2fc00a9fee116d7c9f8537eacc4792",
+    "fixture": "41d613744136b7e14f9d7ee67c0c3411ea944a9c1e5c8ad3a5562567af1b1d39",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_pti_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_pti_set.c",
+    "source_sha256": "e020343bc4402d75af581795af86e38304597af6dc81ac52b5a8cdc26cddf832",
+    "fixture": "8881765b3da3adc35d59a7a5381a530b06c86212c9ab7e43916624e54296e6d3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_register_start_cb": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_register_start_cb.c",
+    "source_sha256": "8744d2c2d2b05845b79ecb7335c8fffdaaca0f07e8d913a92ce27d75a998d90d",
+    "fixture": "67a121659369e62ed4053c08cfff336a58cb2609c641c229827b1180a20db867",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_register_wifi_channel_change_callback": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_register_wifi_channel_change_callback.c",
+    "source_sha256": "d3b3dc2cde833e501296eff1581ac9f19fc49814f4c1df55b7c47dd1ad15db98",
+    "fixture": "3c61aaa3f62c6fcaf35eea964e85b7e4ebcc05f277b17d1f23ba59901e37e20e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_rom_data_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_rom_data_init.c",
+    "source_sha256": "fa2e7e7c2e55c53337a49a43a3185b4f4aa61cce698f1fce03fd57f32847f71e",
+    "fixture": "15290578061188ac96d538c074f27943ac4a38bdef1d0df4d4eda19b049676b6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_rom_osi_funcs_deinit": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_rom_osi_funcs_deinit.c",
+    "source_sha256": "75309ecf5187db824be4f32ff229130951b477f481ffe2bd4478f038a5021cd8",
+    "fixture": "0d6c1adb5c3a2bbdedb1864d8526b22749ce30116fcf22a6a4b05852bc1f97f3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_rom_osi_funcs_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_rom_osi_funcs_init.c",
+    "source_sha256": "5865bf7241bb74c0812f8e16385396086b8c304416840aa6ea15bfadebc259b5",
+    "fixture": "e338553cf5ab9940dd15f273b95b29ba7dbac31d1b0ee7ceae41a242ad08e775",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_change_phase": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_schm_change_phase.c",
+    "source_sha256": "70e9518101f5dfa3ad42c3945b8dd9b4969015b6aeebbd8089af8a3893e810f2",
+    "fixture": "a5366567a93332b6049bb52c340507dddd2da42acec3a55f5df489f224b7258b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_curr_period_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_curr_period_get.c",
+    "source_sha256": "b8b2caaa5422296d12e0cd3233db8d7b17ee19ce6a4cf83b45edb12bcdffb42b",
+    "fixture": "6ac9ca00c61c8e02db6c4442f127cdc92a31635a8b4a7c1e14efe40091b25e64",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_curr_phase_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_curr_phase_get.c",
+    "source_sha256": "83401199bd655161069536bf90fdf6aacd2c226f7ccfe3234b15b7b49c779a35",
+    "fixture": "2bddb935e1feb1819e4ce6982a899d789efd10eb808725de63195653de898148",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_schm_curr_phase_get.c",
+    "source_sha256": "e34791806c9ceb4d3f42e145c7b4c97dc41dd2879d05d7c3381a1f2d885c375a",
+    "fixture": "2bddb935e1feb1819e4ce6982a899d789efd10eb808725de63195653de898148",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_curr_phase_idx_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_curr_phase_idx_get.c",
+    "source_sha256": "f6ef9e72827d4a10e00d58c6abc11866ddae676db569e44ede924c02091824bd",
+    "fixture": "fbae728240b49df8f71d4021cd9d36acc27352d2a71426a4c2a880a795977b12",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_curr_phase_idx_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_curr_phase_idx_set.c",
+    "source_sha256": "59323582092d476c0335645829bcf033abe319195044bdb53cc2d95e63bfe8c5",
+    "fixture": "48f6df5fa81e062f5b6d3c116afef37700959f199bbad08b55eb39ae2f3178b8",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_deinit": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_deinit.c",
+    "source_sha256": "c9ac9b2625d81c82aea4fcfabafc2b057120f98b1db5b400cdeeda5e8da25e5c",
+    "fixture": "11c595c71341ab2d6ceee43d0a4ccf2c3488c312d56149fda2ea650fa2862ba9",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_flexible_period_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_flexible_period_get.c",
+    "source_sha256": "fb79e6fa98a24803b3511a9eb7405c1de60bc5565025872788476e6e7298430d",
+    "fixture": "934f65c17cf1c24853faedf279a237014e6d17f076ec566d26a9bd06c483e62f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_flexible_period_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_flexible_period_set.c",
+    "source_sha256": "ee6e103dca8abe8d79ddf698f794c5244672c4ba466ea65d14c27878f2ec3f0a",
+    "fixture": "6f9f03dadc7d5381d6832a9ac70e369c051d85ba0f2b21b234058ae61e05cce3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_get_phase_by_idx": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_get_phase_by_idx.c",
+    "source_sha256": "9b57fabb03ae4ee665fbf1b468a347606d6177723212c03e7abf03fdbf36bfb5",
+    "fixture": "133da00f4c1daa6cc11816118477ca04a52891a36af051c8524aa4241162f3c0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_init.c",
+    "source_sha256": "bf722d6e139ede755d4e2267940f4aebc934213e7192c0a629320940923191f1",
+    "fixture": "af4cbb7a8081f3037be7dfb1f3d959119011417f2b778a9511acf16d791fe0d5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_interval_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_interval_get.c",
+    "source_sha256": "933ce022c6dd5450a745bb8914e35596ba65327b05f20f6c0e6a2d5d96271800",
+    "fixture": "06178911f21eddf2a6ca244a4e6118b162d00bb6caeef5cd73801e686d171a53",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_interval_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_interval_set.c",
+    "source_sha256": "942a693e70fef23f675092436bd314e4959cdbe8c170cbc968934fc930b37546",
+    "fixture": "e758395d8bb7c932a2e8634eb17e2b674592deeeaadff0b14981311aa3f932fe",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_is_loop_allowed": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_schm_is_loop_allowed.c",
+    "source_sha256": "81ca300f060991656ec5ea97f61a932625da09ba543756c8f2a21408317f0d29",
+    "fixture": "897fa112533dff088c4cd44be7712adcb3f2697ed48071b177516d06105c6d79",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_lock": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_lock.c",
+    "source_sha256": "f7f8bbda258e14ad81756381b4a538fc5c178675b6e5bf75804cbbfdbdd9d5c8",
+    "fixture": "529dbd78e90dbb1aded316c964e3b0e082952f210fc473d0fa4fd8ca1d071b7d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_schm_lock.c",
+    "source_sha256": "a3d7a6e6f7c176ed9b8d6cc1727b8ee60ef6b48fcd508d70f9dffae7e92cdc08",
+    "fixture": "529dbd78e90dbb1aded316c964e3b0e082952f210fc473d0fa4fd8ca1d071b7d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_process_restart": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_process_restart.c",
+    "source_sha256": "805c775461d42bd2278edee6fc0ae37f5d3ed3095c83a968904a9b482c85d9dd",
+    "fixture": "3955d29903f8cdd6360ec5dad67d0a4c8ca8bcdfac6b8be0c17181dfe4669603",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_register_callback": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_register_callback.c",
+    "source_sha256": "70ed1a91c46b4fe05634581b66ef6a7c9b19b0d4ff6bb8db282d46351a61d140",
+    "fixture": "9b24922212254b34668b8ddcda9b1381cae4f7bc2f9214c1959bc5f0a0c95d37",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_status_bit_clear": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_status_bit_clear.c",
+    "source_sha256": "3a9a00ac207b4123ef877e3d3fbfbe0824a0acc3a040577c800180becea03e96",
+    "fixture": "db20be1ea3369e3e1fbf46f626ed6236606c6508760107017fa7ecd75bec94e1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_status_bit_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_status_bit_set.c",
+    "source_sha256": "9d109f5189c1eb6203885f6a22f2fd8eb6f44e1ecb9e930d294a7328265fc46c",
+    "fixture": "5753aca94bb5ba2086ebea936d538754d8d59f37df74985de278a9cf2f9fcd49",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_status_bitmap_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_status_bitmap_get.c",
+    "source_sha256": "e0faeb3add2a5803717e5e577b1e8c546a522e38387e0e1d902f8c09647c996d",
+    "fixture": "201595e2d84cdd461cb8b081f4fe4dff313de564f22f2e4bb6bec8d574b7f753",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_status_change": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_schm_status_change.c",
+    "source_sha256": "4e94170c640e23ed1105b0bbfc9cc01717d6880038f2646192e1bb65822f4ee7",
+    "fixture": "d35f8e429a6ce2e7707f5d2a7c5d7d209f741d0f54e49b6b1412414a7636921a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_status_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_status_get.c",
+    "source_sha256": "2ec98a6dcbda5935810b3a1cc5cc001d8fbe86e0eef6191d52166e0069ee433b",
+    "fixture": "83e9cda3342d48e799af4fda3359daae0269419b191c1581763561d3b4b70149",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_schm_status_get.c",
+    "source_sha256": "96a338359e91e00631c705c83032baf7b82c3f6d08ef84256241b80a18cab92b",
+    "fixture": "83e9cda3342d48e799af4fda3359daae0269419b191c1581763561d3b4b70149",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_timeout_process": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_timeout_process.c",
+    "source_sha256": "5b2e04976b3c8a8a63fd0f73dc0a81aaaafb7df0c141def5fba776229b3b8c6f",
+    "fixture": "891e7909d0a29392bd16bf48962681da43f50737fa2fcd6bb9677d04738807f4",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_schm_unlock": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_unlock.c",
+    "source_sha256": "ad54f0b28fb7c67cc8a16d5c9911a4ede283f55b465d599ec8b9f6c4591c914a",
+    "fixture": "ba8a2424badef78003ebc88b13f3b52c972f61f09fb00166cbae8bc3040eb5b7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_set_gpio_debug_cb": [
+   {
+    "kind": "c3-adapted",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_set_gpio_debug_cb.c",
+    "source_sha256": "5ee6145c3b8ab2171d8bc98be3b5e3cd45abaa96afc2618fb9c9d24207e790ba",
+    "fixture": "7d68f8d43e6071869cc2a02cfb55dd25d1414a513b1236c85cfeddfa71ad4126",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "substitutions": [
+     "s_coex_gpio_debug_cb -> dram1_2 (static alias)"
+    ]
+   }
+  ],
+  "coex_status_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_status_get.c",
+    "source_sha256": "3827988ec201a1df6c86bfd3ae020cabb28483def6b680da54fb257aef9c11d1",
+    "fixture": "4cd663096519c3c7f6cd43f1fbc90d13564f683153fe397800b3f9edfc372861",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_status_get.c",
+    "source_sha256": "406b0512c3807f9fa185c375d7a168f05c1c178b4bed41d2cfd693096bf5e879",
+    "fixture": "4cd663096519c3c7f6cd43f1fbc90d13564f683153fe397800b3f9edfc372861",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_update_lpclk_interval": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_update_lpclk_interval.c",
+    "source_sha256": "28d95e1fd9269839a692645cbd9b6ede55f99bb8abcf29b5441932ea80579768",
+    "fixture": "4313d310ffb8d4b9239c26af7b12f8b7bd166fe030dd4e40701e73c9a398f35f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_update_lpclk_interval.c",
+    "source_sha256": "7f939e0504d44703b54798c1d758a14e7a5ffcda451da8651b7a356a3c9273db",
+    "fixture": "4313d310ffb8d4b9239c26af7b12f8b7bd166fe030dd4e40701e73c9a398f35f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_version_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_version_get.c",
+    "source_sha256": "93f72c1e7265d61ae9d4d899a1b38ae5a4a7c87c48b92045ecadffb5e9f99924",
+    "fixture": "9a596c1390a6f20a0ee5dc667643e4282be04c51a1396d5bde2fecddb151949c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_version_get_value": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_version_get_value.c",
+    "source_sha256": "8de8b767ab0413d0c7dc63a7f4ade6846b3127c84c81c711fa6268df0c60e8ed",
+    "fixture": "b58b4fed3da8651ee2e51d5574119f4da985d34ae6b81e655c9abad7c4c1eb07",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/coex_version_get_value.c",
+    "source_sha256": "d396ecf076665ec6486b7267d50276e0982a39399171d05d67e0c015455d776a",
+    "fixture": "b58b4fed3da8651ee2e51d5574119f4da985d34ae6b81e655c9abad7c4c1eb07",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_wifi_channel_get": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_channel_get.c",
+    "source_sha256": "2465d63dc8c315682eb1b3d7e77901a5c568f70bbe349092ad794e5443e76912",
+    "fixture": "42afe28b34885afdebd421e4cdb19467ee0dff91dc9bfab360d16208980dc5c5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_wifi_channel_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_channel_set.c",
+    "source_sha256": "473c0eca625daab9ea47eb435e0165cdbbaef3652d4999cfe57262d62387deaa",
+    "fixture": "1087be9bf3a2c1a57ad2f8d249de568f95bf242d505fd5810bbe1d2e3cf14f35",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_wifi_register_update_lpclk_callback": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_register_update_lpclk_callback.c",
+    "source_sha256": "620843669569e53f2c4810bf49d9f858684bd3b8993786245e73f6496bcfba3f",
+    "fixture": "08545b4d9b222f94b0d69104b4ad9cffbd01ea7a7f060e09dacb5ae18d8626b3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_wifi_release": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_release.c",
+    "source_sha256": "d3a7a4a44135966ac19e4da2a10cd6d6af55c343a9d33cf73cbd15ba917fa311",
+    "fixture": "95671f4d15e5979160eb37a79183935ffe78e04da8e9cba556c17d70a922be96",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "coex_wifi_request": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/coex_wifi_request.c",
+    "source_sha256": "90eb84341b9a46f0db57f9ea3e2dab58575287d6d28014c430c039f5543ddcd5",
+    "fixture": "725e7fc82b10cc5d69e0d2a77a0997bb683dc1db25e48fb6c89d80aa48408af2",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_adapter_funcs_md5_check": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_adapter_funcs_md5_check.c",
+    "source_sha256": "b65d040e63eba2ba1083ecd36a04e633a4b3304225112f4cd598ed74db774a81",
+    "fixture": "1cfc8f6685bf6d507fa5ee5d29758c81f2a1b630d9497df5e2a6741f5ab88441",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_adapter_register": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_adapter_register.c",
+    "source_sha256": "a2f4087eea5d6f7d2eaec6736fed755d905e32d311580d56e141f28cfb4bad8f",
+    "fixture": "4320bc67413169d05041cd95c3139d2aa47b57e96f16766c6f72d1b0918c9db1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_external_get_wire_type": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_external_get_wire_type.c",
+    "source_sha256": "40516836624c0b5a2f04464dd0832b6502b26568eef122471aebdbab181c9ba2",
+    "fixture": "21cb2fbd8391147424f6283650d4774d6cee354e5f3798fa4ebc7a012dead31c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_external_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_external_set.c",
+    "source_sha256": "6aa1be29eff598d8076d8e7333e74fb2ca49969dbbdffcd6e757e56edceef271",
+    "fixture": "acfef6801e283ed7bb3440d92a467f5e70e87612b250e9d2c5f44e72ca1988c4",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_external_set_txline": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/esp_coex_external_set_txline.c",
+    "source_sha256": "aad204dabc4bf786279d291cdffa08080237cf3de108cb7424bd8c804ad5c2fa",
+    "fixture": "3a918f1b5e01dcdd8ba72e9a13b9151a389bc1ac98947bffb473c11d37d22948",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_external_set_wire_type": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_external_set_wire_type.c",
+    "source_sha256": "665ccb9c1fca99820e3d978eb58445737c42773941616e2e9c44fc51d83651b7",
+    "fixture": "68df4dca4da956e15f6a109f94f7ae8bfbd7f392131206554e12e0b456b25e38",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_external_stop": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_external_stop.c",
+    "source_sha256": "42f5da3af595541549f558fe8737b67bda10448da7abf0665528820f03083a5f",
+    "fixture": "15b019426b18ddcc7465a03db466cd66e15ed7ddbb0ba361d27c3780c3325c76",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_i154_funcs_md5_check": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_i154_funcs_md5_check.c",
+    "source_sha256": "a01873578e51330f36885a86f73ce4fc9aa9d66c4e3f5686a3fe4063bcfa1ef5",
+    "fixture": "2697bceb1c7bffe54e0c7318f9646fcaaad0e104f4456db08f1c8372f16fda4a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_status_bit_clear": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_status_bit_clear.c",
+    "source_sha256": "3316f00e2e8d68edcd015452c6e6dc860d6bb09a5cf5e81da1265d9d2ff42eba",
+    "fixture": "3c972e1eda17e46207e3fb2067b3d8b4b90facd0a9c7aa654903eb3c9a39c30d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_coex_status_bit_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/esp_coex_status_bit_set.c",
+    "source_sha256": "78e642086bfc43a73117216c6a53857b21f220cae1aa27172ae3a99baac89269",
+    "fixture": "07542e8e293ee443440e74d760e0cffa64a7e2cb6a3d9527bb6c7fb3ece04243",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_phy_efuse_get_chip_ver_pkg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/esp_phy_efuse_get_chip_ver_pkg.c",
+    "source_sha256": "0753cbb0dce902e4e678a5c9b8f88e9d055419cdd49d55c9343daac78f3a0289",
+    "fixture": "348fa4af0527ff1018ad7801479163abaa13d9c1c9c66c3e6156ec9469d0789d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_phy_efuse_get_mac": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/esp_phy_efuse_get_mac.c",
+    "source_sha256": "5286d310d41fbddf9492ab60b49078741729d3136bbbb9a63e0e890a541d4ea2",
+    "fixture": "e79bd47260550d4412ccad0d58c89d518f161a924ee85300c0bc15052758dbdb",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "esp_tx_state_out": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/esp_tx_state_out.c",
+    "source_sha256": "91a58ed90519e31d5b6313045d57fbd3e93fc9ce7154e3d444817215b120c495",
+    "fixture": "244570ffaa5ac3efa1d2595b1499b2454ad776ec777cf1d0164c1b84b668d4c2",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "force_txrx_off": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/force_txrx_off.c",
+    "source_sha256": "5294e35bd77094a7bb5b1d38f92ecdc938f06459d3e512f7d2e85bd1ca9b9e07",
+    "fixture": "8bda16b1960b2da06eac50a2c2bc2a435e38d637ffa88115e28402ce95d926ff",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_bias_ref_code": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_bias_ref_code.c",
+    "source_sha256": "69254e1f06dbe5e1624f3b970ca2a202c1faaad5e792fc91a6b7e424c40426e7",
+    "fixture": "1ecb1186000dea1389e9e0da150fbae5a85fdd6187fa7f33160b29e8d4a8ad57",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_chip_version": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_chip_version.c",
+    "source_sha256": "126db45181ca4dcd69cadb0f6b63991e1ba5af84152d2855b2205ad69c76b7f7",
+    "fixture": "7acce1c9f1bc94e2c6227bfa18eda50a11dd7ebed0ba25f515e2d96c0617b183",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_dc_value": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/get_dc_value.c",
+    "source_sha256": "889d7883e0c513db79ee3163f8181a6f974ac46fe3a5a267dd959fb6c53d017d",
+    "fixture": "fac65b5856f7b884b27a4490f9284429b9411ab52fec4d345f823390a82ee433",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_fm_sar_dout": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/get_fm_sar_dout.c",
+    "source_sha256": "e3fcbbbc7093efafe51709d5143ed2bdfc238f231f28fe1d07fc40f9fb42af14",
+    "fixture": "ded0f955a7af381b3ef08c51993e53bdbcc71e3c22de4bd2a8a5cf0bab325cb0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_iq_value": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_iq_value.c",
+    "source_sha256": "eb881ff40843bc319406c81ca6e004fffa2e1899dd83a1aa980a5fd5b5695101",
+    "fixture": "631c946dedb2a6ac75e1d4dc192d3adfda9b71931227e5c0fae0c0e93703416b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_max_power": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_max_power.c",
+    "source_sha256": "5d0e7751d078b0d2c017aace3a2448f9b37834c8fe94d37a963d3cb5fcec5f39",
+    "fixture": "874f789dda6503a272454dd37678d9c2b47fc7417a6ca1716837272ec40b7082",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_pll_ref_code": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/get_pll_ref_code.c",
+    "source_sha256": "8ce639b56879dfa7615d3cb16395a362e723d630121481d130df526830a3095c",
+    "fixture": "669b11459c737f3381169a75c356cae31b6b8be11757013197617b736baaee6a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_power_db": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_power_db.c",
+    "source_sha256": "afa6093391e40d90318bd4a1a10ed2e6a768cb559b19a8de179f7c50978a9e30",
+    "fixture": "409acece0a363058d87eedb755a2fff175a91a245efadff334ad9a83e51814df",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_rc_dout": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_rc_dout.c",
+    "source_sha256": "f9190683494d95eba92961d306f97f1024c5b76815c2f4e721bea1a8afd99680",
+    "fixture": "a8788cb94bf0292509d684c7b364320cea77f24dfb92f0b6417feda511aece7a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_rf_freq_cap": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_rf_freq_cap.c",
+    "source_sha256": "279dd559e8e6c43361f898539549f1f676889414ffcf537362e0abc65aa3f106",
+    "fixture": "28438a15e412f6694262c70ff47f5e6a4d87321bb24cc7e81815f5c709eb0407",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_temp_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_temp_init.c",
+    "source_sha256": "ebeeb16f8d857ccd1c78ec314f2d989b50589d7fd01119ae85ae8edf03e6de20",
+    "fixture": "ce99fdfe410c19acc433c6f4d11cf13a073a1343469657419d430c391b905ffe",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "get_txcap_data": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_txcap_data.c",
+    "source_sha256": "18a258e0f425520ba7378377de91b529e2980240dfbb3e78b8d5c7147f0825a7",
+    "fixture": "0dc37634342ff201e5ddc071fd3554f3982ff655be5fc06bb84051a6901713c7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "hal_clr_extern_pti": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/hal_clr_extern_pti.c",
+    "source_sha256": "c57160ed7f634de7b1d43dcdddea2d2ca7d2e9af2f75ae6749ec2e61274845c8",
+    "fixture": "28006b24611d9a669c67f97e337856d6c4a7fe377d3c7c06c1e6997a6381b7ea",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "hal_coex_set_wait_time": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/hal_coex_set_wait_time.c",
+    "source_sha256": "4d038b73b6d84a8df73e9f52f4515244a1c8a0651fac0e9f0d960874c21cd925",
+    "fixture": "554e913083ed10cf1fb69109555946cd0b595d0fa09eb09ba2694bffbdca3820",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "hal_disable_extern_coex": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/hal_disable_extern_coex.c",
+    "source_sha256": "7447f71e986e86d2f34223fe99dc9cbddd8022d2024db8fbd246cf19c91a95f7",
+    "fixture": "1b6740ab6c9c64f4c4b2dfad2635b0f58f9c244946a539f21632d0c7b4f8d20c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "hal_enable_extern_coex": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/hal_enable_extern_coex.c",
+    "source_sha256": "f1f140f8640e2128e6a70cd6e6da041e6d258953043852e113739a2682227584",
+    "fixture": "6d8e18a1f9439b11498884ea36b200ce79b1a03e698c228823c89091620fc1c0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "hal_set_extern_coex_gpio": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/hal_set_extern_coex_gpio.c",
+    "source_sha256": "5bf1f9145774a03a81645839dfa2b266f7393b7e8fb7545463adf7233557189c",
+    "fixture": "98e1da57fabae3618862fa55d3c5357fa4d3b1f85ee27d5bc5ee01bc0bed2c89",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "hal_set_extern_pti": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/hal_set_extern_pti.c",
+    "source_sha256": "5d0ff12103b4f6a21007cb48f9be876089d6d7240158225ab73b2e78e7e5d633",
+    "fixture": "02b00c788369cac6c8c6c7e09ca01df10c3d446926a5fdf2f33a5aae1f76445d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "i2c_bbpll_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/i2c_bbpll_set.c",
+    "source_sha256": "ab4e10131aac3d5aca23cfb2f441e673927ff36b72af94c79be72c4e78d26a49",
+    "fixture": "97e8474458e454a90f9fa4ef182ebabc62efa742566b5d42615c60c88a4d46db",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ic_set_extern_coex": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/ic_set_extern_coex.c",
+    "source_sha256": "605a2a27e3882bd06c2fba769f601f48cb1e9db334885812585085177e02a35b",
+    "fixture": "1bde9e0f258c2601b36b23cea8d6adcc7f13b1c4f843fa5cb50cc5a408a64bb5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ic_stop_extern_coex": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/ic_stop_extern_coex.c",
+    "source_sha256": "cf49cf5b9ce493e16d98a233d40bfea8b8f0fe1cf743a9ccf64a85c56e3dd31b",
+    "fixture": "dbfa79a3e3f3dd29942bafcebaa819500cc1d6efeb49719344355ae1db30ea73",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "noise_check_loop": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/noise_check_loop.c",
+    "source_sha256": "1425f91dd53bc738608b82426c0df569de115308119f93becade40d43e7304aa",
+    "fixture": "b88f7c80251fe1eeee74d83724396efca7fcfca7a938c10c3cd1979eb26a6b59",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "pbus_print": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/pbus_print.c",
+    "source_sha256": "0c0d2f7c921120376f75b1d2fb5d90cc60f9e5ce0e634452f39ec23e5e24cae8",
+    "fixture": "f5cf394f58ed811298b628fe8a5ab9cb54f5c8cc9534e107c161997a936b6fdd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_acquire_grant_protect": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_acquire_grant_protect.c",
+    "source_sha256": "1b94133335aa373ef8997c8480614f8c2b2d786fc0c8565e4c6fa32af376cea7",
+    "fixture": "70d6b7c973de127f0e276ca16b526e0e81079bff3692c9a3c179a2147f0b9da7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_bbpll_en_usb": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_bbpll_en_usb.c",
+    "source_sha256": "eab51ed9d6dd354a2cee49efde195244d81037722c8f04725f4238da84ec1b7a",
+    "fixture": "85491a7d507f4d81c1315354ce83dd17ddcbdfd332cc371b02f1da454fd64dd5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_bt_power_track": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_bt_power_track.c",
+    "source_sha256": "0364dac964607d6717cb336462b24afaaa8f8425975cac74a84d96bcd788854d",
+    "fixture": "e0e95db21b35d3ce32819c0e7c1264d9295bc456c0790872917a75c5a0d150b5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_chan_dump_cfg": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_chan_dump_cfg.c",
+    "source_sha256": "8a6b2d8c28be318ee2f4d1b8d902d9eb1ff1a6a9812fc8ef9701c997942ed699",
+    "fixture": "4e74bce5ee6adbc88925e869e493104a10e82929fa1e7ef55737525b1589b556",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_chan_filt_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_chan_filt_set.c",
+    "source_sha256": "179fbdbd79ca9875f336b72123843bd85f5307ac8d2aa96230c686fe9ae93c57",
+    "fixture": "314964784b688edf9c1333a14eceac6dd5b66654fe2c039385f262025d7af866",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_change_channel": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_change_channel.c",
+    "source_sha256": "c7be516c392eb430b404f9a0d32450f0eae3744056accb3463de1303d47594f5",
+    "fixture": "67be47076d50ab30afecf941c9055770e9a6d1b5ce44e56cf842d2ef9a328672",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_check_rx_sat": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle-proto/demo/cand_phy_check_rx_sat.c",
+    "source_sha256": "44622b700954928c6c9f10da5a6e6115bdbd5a864e13d71ea746bb354632eabd",
+    "fixture": "243e60bfb0126988445cd6caaec3a87919e23efaed3a2eeb7aa41c6248806cfd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_close_pa": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_close_pa.c",
+    "source_sha256": "8271ec581216c409e6272e936894b46eabfa9ca21174eed905851fe6d953201c",
+    "fixture": "bdb978f6936400300896950bf41cbd46a8238baa859dcfa641938caf4853a216",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_close_rf": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_close_rf.c",
+    "source_sha256": "723b3e28cf0a00cf934dafb5e5224325d1566c9f4d40e8f1ecf56df617ccad27",
+    "fixture": "18c08bdc3fd1e995d4fcee8851459e0204858c086f71ffdc05c473623994a8a7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_dig_reg_backup": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_dig_reg_backup.c",
+    "source_sha256": "ec51e63763749ff1d6b3021d9be63e179c388239bce9e8ecd619343439e58879",
+    "fixture": "f001b36f391a2172f9bdd45ee294fff7fa9db14d7c5d81f22907c90f7e0b1b4e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_disable_low_rate": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_disable_low_rate.c",
+    "source_sha256": "b5daea93343c9d55c0c03c4ffa793def2e2d57cd004152e5ab49697fd5845cc2",
+    "fixture": "0891a10a8a0f2a96e635325c02ad103e28f36015222c2ab1397b18bf3cb188a7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_enable_low_rate": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_enable_low_rate.c",
+    "source_sha256": "c6336ed58a51f8ba6bdb26fc8275e0bc57d3b14a09b7157ef06b4ee0df19bdbc",
+    "fixture": "6311bf961aa37fc7dcaa6cf8b4f00302278d46532ffe759f293b512d7a46eeed",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_fft_scale_force": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_fft_scale_force.c",
+    "source_sha256": "562975c6282f47dcbfa79217639a5fcfab3a1cee0dd36cba4d7c830292a5461c",
+    "fixture": "e43154d518324d0b270623b5c18b1e186158c21d27285dae77091fa8a0414911",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_force_rx_gain": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_force_rx_gain.c",
+    "source_sha256": "7735e772e572a558a8c561d85a33f4f6366d0afcfb3efb28c125c0ae5d506bd5",
+    "fixture": "15548274edb23d7372c2b27e2071c626448a98a221740d3c2a7eb25623c0203d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_force_rx_gain_trig": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_force_rx_gain_trig.c",
+    "source_sha256": "f5a66f707a4cdc153c2e5d158883326b67f3723d8cfd0bd969f41007c24790d4",
+    "fixture": "c5e819f069a39d7f64b00951db447c9468b0ad17c5b5c243599a6de41aeb8ac7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_freq_mem_backup": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_freq_mem_backup.c",
+    "source_sha256": "701eebd35d208872b890b2e41eabf2197bad36232b68a7e497d39d09b1f266cb",
+    "fixture": "9ab176c412f7db243901727837844a0858c0f0f049d23c678136acb63063727c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_freq_module_resetn": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_freq_module_resetn.c",
+    "source_sha256": "bb6efc87d6e9dd9179a69110c62deaf5182834df1830e3a08e373e242abf1f91",
+    "fixture": "b89eacacef470847d1ee67266df7a8a8c758e1e31f1a11e7de16252d6a03dffa",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_adc_rand": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_adc_rand.c",
+    "source_sha256": "c480d716a92bc3d8320e686171b8de9fd41faace7df52842ee27866ea0926402",
+    "fixture": "ab72593371c61f5e8e1162a48aa7f8d8fe570012c5fb81db6864b7a5ab0636b6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_adc_rand.c",
+    "source_sha256": "a40af64ea69b669de3b22581784f48e0a9eacd3eaa259543329cdcea4346aef6",
+    "fixture": "ab72593371c61f5e8e1162a48aa7f8d8fe570012c5fb81db6864b7a5ab0636b6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_cca": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_cca.c",
+    "source_sha256": "8a9cbee2ffe88c209234204dba10c9a529f11f8b54644ec141d02e90ec478f7d",
+    "fixture": "3246f0033f6ad5183a4a9d550304b821a42ebbc179af6e449f4eee8257ea85b7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_cca_cnt": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_cca_cnt.c",
+    "source_sha256": "7ee54bb5fc6c6db7965c74c28544fadb9801527e3fbf84971c7907007f93fb23",
+    "fixture": "277d3500e8bbc3a5e14c881d3a9219e8fcc0c1b86a60f45d6322ae5d77be990e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_fetx_delay": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_fetx_delay.c",
+    "source_sha256": "93d296ec16fc833f406b876ec6d98f8437687fb6bf3a89d4f6d346e3d2c179ba",
+    "fixture": "1608fb8dc193899be5fdcb7bf65409ac71ee4c9752bfbc22aaa781ea49b5b432",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_noise_floor": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_noise_floor.c",
+    "source_sha256": "b4612256be408d778a999ee7946edc2a3c068daeb66f4630008cf8ad943beb08",
+    "fixture": "b4fb821bb0baa96d37d71ea3ff99e7baf1864a74594997656fdbcc3fdfb2c90c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_rf_cal_version": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_rf_cal_version.c",
+    "source_sha256": "2bf65fb22f3301db86b96e5284af0eddb4dcc4879f63beb070cf46c20bfad72d",
+    "fixture": "78dea4cc6893526130f58c8145b0fbf7a34b79fb996491ee54a673cdfac466ca",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_rfdata_num": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_rfdata_num.c",
+    "source_sha256": "320d3a0005efa6dc9f9d5460e98e478f380b49745a5f05c113d948df0a8c752d",
+    "fixture": "1ebf748541106dab025cf99d16ebe256f1a0ef3113ca1fba21c0f0bf74ae5c37",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_rssi": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_rssi.c",
+    "source_sha256": "542ba5e46cd4fae0cd19992cfe7ed81130a6f79b327fcbc1b00665162a953b10",
+    "fixture": "7a34866706ae4df1c19a457afd9142b8df24e93e096cb32dd7c29dfd2c2c6668",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_rx_gain": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_rx_gain.c",
+    "source_sha256": "24a3f02b5e6c8cd90799ffd128b620af165382f0a351e2b7b29280877f585438",
+    "fixture": "3dfbbf254289e410b2896e02646813806ff853b5fd8f09767e4946ee88b65ba1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_tsens_value": [
+   {
+    "kind": "c3-adapted",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_tsens_value.c",
+    "source_sha256": "14f8bb2d68f93a0d6b1dc216eff9405a511c3732917ed173883c6f179afd4dbe",
+    "fixture": "6adbb37963f8706de8668d5e548cf682d27edbc6afd18b2de3cb644610dd371d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "substitutions": [
+     "tsens_temp_read1 -> ram_tsens_temp_read_new (version pair)"
+    ]
+   }
+  ],
+  "phy_get_tx_rate": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_tx_rate.c",
+    "source_sha256": "94fea614186cb374589323d5a560327e9dfb59c6e999afb4efada55ea23eed42",
+    "fixture": "5fcfce0dd07be0f21fa5dc54159013eeafd974f27a8f6e27474919150f1a80b3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_tx_seed": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_tx_seed.c",
+    "source_sha256": "7bebc984f1d692c33b50d02ed6a236e03660c1659cac339c040ae0209c4717be",
+    "fixture": "0bb32c354d3998bac5cbed9b5d0885d0430bb8fdd119d61dbd43b06f33a2b0f7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_txpwr_param": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_get_txpwr_param.c",
+    "source_sha256": "3eaf362d8137415ec8834a413227b9217a01a01cbb1dea11059e0100ba470591",
+    "fixture": "a3a7440a7cd5aec14186368cbf03d03f690f3cd519913c6350455b8f586a08ab",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_get_vdd33": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_get_vdd33.c",
+    "source_sha256": "2455c5ce1cbfc13ca5661c69ebc9a38c5edf1f8b3b33660f44194e1694328b4e",
+    "fixture": "bf05e2343984edc222c6d1abcb8e433569b25a6f20056bb1e44c0bdc9025c698",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_i2c_check": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_i2c_check.c",
+    "source_sha256": "ea73ca6a38ae8ff3edc53b442cf190510fdf2e9fb314c8d171b52c7a9c7cfcc1",
+    "fixture": "c4f2087d07841b4e8b7af500367a28d7bb1f9d078feb9830abd5051b49e9080e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_i2c_enter_critical": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_i2c_enter_critical.c",
+    "source_sha256": "6f2e76e323ae1646cdc05430c1851f1018f09767f264f9785846cbb94cd46de6",
+    "fixture": "67b8cb490c8fc0fabed6c0f96090941b2022b65ab2b704b5bf75f53088f18df3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_i2c_exit_critical": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_i2c_exit_critical.c",
+    "source_sha256": "8a2bafc0ddf5868e8c5d5456f1a6c4c0a1820d4cd1dc2688102b09182ce55389",
+    "fixture": "8af6b286bd5b920df7fad8479af5f1a939ba8fd3483c4c346d73a1f545c041ba",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_init_flag": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_init_flag.c",
+    "source_sha256": "20bdca63da106ab3105980ac28a9c3f50458c92608ec4503c0be512f18c35942",
+    "fixture": "b39859db8af7fbf9d7bb0e21645d7046eced3b6cb46a786ae369e8e8136c5c76",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_init_param_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_init_param_set.c",
+    "source_sha256": "bd5ad08228aa884da7cb73729b697e9d549f51c5066e765da44513beacfd4937",
+    "fixture": "ec6389b44d5b73791a21c90387b2034965e8f2cdf702b1cbc9b0b4558b718d38",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_internal_delay": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_internal_delay.c",
+    "source_sha256": "77f075e3e9a9fa5b5b70d0afd152e08dc30bcf398e42712d6ca451f1a43e133c",
+    "fixture": "79500e4d14335f10f1cac2db82f3fcd252d04f655973d5b1f16a94f56024ec7f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_param_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_param_set.c",
+    "source_sha256": "abc97d523ffc7625a8dd2cd0b242049ab6116bafe0d3242081bf166cbd7aae8e",
+    "fixture": "daf4a42537eabd780575b020f4902eb309e59cccdd98180e1b80d68d3dd82fbf",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_reg_check": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_reg_check.c",
+    "source_sha256": "47e6f836ffdb2df30b0f75dbb59689b1623357392dc90060b389834611f339be",
+    "fixture": "71076a0d523270104495097b1d45ba95e2485d1337d4fc6f154fd27dd1323286",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_release_grant_protect": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_release_grant_protect.c",
+    "source_sha256": "02a86b396b953e55834f9b1cc791b4d06966c48be35c859dbb60e645bfb98f9d",
+    "fixture": "9171f37faef106f58e01efbe8cbeeff44350ea2651cf70807b327a97ac3955ff",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_rfcal_data_check": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_rfcal_data_check.c",
+    "source_sha256": "3a14591c4c6f776fe04d744a4b621dbd703aee249ce5a532515c38ea4a884c5e",
+    "fixture": "7ed77356e1c09bb903f8c0afb4195399d7cd9a590926d3a3d5dcf3b91069c803",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_rx11blr_cfg": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_rx11blr_cfg.c",
+    "source_sha256": "08e4ab79d4966f9c1db996bcd3ef7eb2960d4a34d1ebb61b3d886b2142cf4498",
+    "fixture": "998de7d12c5ac2bdde7010371146df9187d307dceb7d17a19c081f08717be085",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_rx_rifs_en": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_rifs_en.c",
+    "source_sha256": "c13549353624ac08f055639a45a6c9f7775c60280ef24278f33aaf1579ac7509",
+    "fixture": "aebbb0b388aba4e3bf67c4574f66f4723d9b61d310872cbabcf8c30aad908e79",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_rx_sense_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_sense_set.c",
+    "source_sha256": "0ec818fce374547d63ad733b4b33558fe808f66ba6443c12a5b04063e6651f09",
+    "fixture": "65fd6688b8e647e6977f310a473da544e969e787677b4f323bedc1b63ae99d6f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_rx_table_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_table_init.c",
+    "source_sha256": "355bb06cbf913a1b7bf4669eeca007c4bc7407672b4b3db94bf89fb5948cd29b",
+    "fixture": "4caa5cd7dd2db2e2d6bce482ac1f070a069b5217c0c67ab21b17591b24fc85da",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_cca_cnt": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_cca_cnt.c",
+    "source_sha256": "d5652ffd60a9e07308b29c10f874534653030a48152456c62deac16337c17026",
+    "fixture": "349dabdf4c2607f46fbd97e109743ad427978e7b5f2e43991c4a01303368745e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_freq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_freq.c",
+    "source_sha256": "f1776446f565485792f159d04e8e9c9a9645c3c21ac742a264432ac157962464",
+    "fixture": "b276ab78e3ae27216e4c91781f4def7e6f9f85421c954dfb382578e76ed26482",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_most_tpw": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_most_tpw.c",
+    "source_sha256": "73bca31b50193f541c93ba43ec2b64a0386b3c7121b7e3ce5b4dc5e61fb26d42",
+    "fixture": "4217dde4722dd3012ed286e21c3af90f07a77b422586f3148f762160136323b3",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_pwdet_power": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_set_pwdet_power.c",
+    "source_sha256": "d9f6ac2073a97c63def86bcb21c62c44a84e4f93c17d1d65509a37f5c2e92d42",
+    "fixture": "a8332a4e6cc4d47a40e075158d778911fd0feb94836d08b16623476d5c83536f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_signal_test": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_signal_test.c",
+    "source_sha256": "9726897be8d9c926db595c4b51021fcb5e497a57a7f66c9607283ac2f18df528",
+    "fixture": "646fc311e886fcfb946167d515c5a97ca3112c03503dcc29fe02b85a6bbb7009",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_tsens_power": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_tsens_power.c",
+    "source_sha256": "400f18e5644313cf049a7b5d8400e8e9e460f212ced1de126e6850762c350ae7",
+    "fixture": "24fab651147e2977415ac84c3d59bcd691713b57561326d52533fcd6de19ac1f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_tsens_range": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_tsens_range.c",
+    "source_sha256": "c264c912988b52cc31e3c10106c305cfc1395c00fda4f0a72b438474ad137093",
+    "fixture": "5e97bcfd8060f1f4c46d037775cf0f38e8d1ed11ec68aae56141870af43299cd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_tx_seed": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_tx_seed.c",
+    "source_sha256": "b6f460082504ade312de038a60f40a9fc3a446d9bbf5e56ac494b8565e5e7eef",
+    "fixture": "e19c348b0758c55ff4bff3e2d9318f6df0a36d42d58388440bf3fef590a9c8cd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_set_wifi_mode_only": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_set_wifi_mode_only.c",
+    "source_sha256": "788c52cb46b8eb244c064fab09d7a70dd01ec6017a035863ae5fda8e1abd8aeb",
+    "fixture": "9b26eeaa694c0ecd3da3f6f48dab1bcd3800898264e160bdda4f4e9042c5077b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_track_temp_debug": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_track_temp_debug.c",
+    "source_sha256": "b6caa627bda47bf5405da837e5a09e9a503f1e4cfa79d273b9870ee6ecb370ac",
+    "fixture": "1e238bf2d3a92546b9ebe17c128c8de5ef147bf61914a06dc40c2e75c2d9008e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_txpwr_backoff": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_txpwr_backoff.c",
+    "source_sha256": "249e9ded06da7382f44e1d49dca32b41346e6ef755b3481a378b966cacb77a9e",
+    "fixture": "7fc48df7c2d170b257508cc43f55bf94a006233ed81342dd8660e8e650388ef1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_txtone_stop": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_txtone_stop.c",
+    "source_sha256": "4a8ea61f8d6c27f892ab8dbb33354178b5d548e214eebf590d56d7bb35e69093",
+    "fixture": "1d5bee9badddaa0eee9b26164b3e9aa296913b05bed4d72af214ffa285197e90",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_version_print": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_version_print.c",
+    "source_sha256": "a78513c808f10238ec33c47d269395924570d6cee7ad67e04ca6df6ba02215be",
+    "fixture": "d8b43b0159dc681c513680e7f2aca9ef0b2d23cd91706e50ff37b7c8f3a7d0be",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_wait_freq_hw_hop_done": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/phy_wait_freq_hw_hop_done.c",
+    "source_sha256": "b427a23b1b3132e240febabdfba852c37e3d8f3e46854343d092b98287eeb2e0",
+    "fixture": "d2248a89f4c1f60e484c85d37f081ef2bd60054eaf9467910b7a25561f18745b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_wakeup_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_wakeup_init.c",
+    "source_sha256": "d758259a85498290d850c88f4eb3d099c15154e6383ed6862fd4f9c85111c2ac",
+    "fixture": "a3dcfb85021282caa95f5de5a5fe1e3dc5a4897f5a89fecf535aeb0345e6abbd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_wftx_ref_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_wftx_ref_set.c",
+    "source_sha256": "1ec33f2aa7fe44dd2ca9897644872c60cffb10259a61260b614c9f8219cd4a84",
+    "fixture": "e4c1d1aca5cf7a8f16ae3761c5b8652d1cfee66b28f1ea6770d11911f4a83f07",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_wifi_enable_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_wifi_enable_set.c",
+    "source_sha256": "53516c01b022b296586f419bef69096935ef6dedc4fdb1d0a34ff6da2089b988",
+    "fixture": "74d87ba68015319c3a9401b4809ebdf3acd5ae2402f315f12181fe3cd671de21",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "phy_xpd_tsens": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_xpd_tsens.c",
+    "source_sha256": "ee8750d9027abe07ece664ac565b14c099fa5f7ef6bb71fb004b74d7fad24053",
+    "fixture": "6d8ef0cd4734609e0f4754e03b1f65b4c13bbd998cdf40fc30b9c2e0a840d4d2",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "pwdet_code_cal": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/pwdet_code_cal.c",
+    "source_sha256": "b891f5140121b23cb04327c75f9b7e65a082da4daed0a4d37c4d62b3fec63e89",
+    "fixture": "349a9f9750ab8531af013d9e078bdd1c16762c7ac06f01c13f91b97ca6ea86ce",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "pwdet_ref_code": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/pwdet_ref_code.c",
+    "source_sha256": "3893fe5e7702ba364a5df203b3cc0ecdc131b02071c88922ef17a4101163cd08",
+    "fixture": "25f055efdc91c2cc8dbe2cfbdb448d552406b530690e2ccbbc09dfc5814dcdeb",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/pwdet_ref_code.c",
+    "source_sha256": "2e06dc77571b42c478193b93e8e8d26726050985f3a9e925dd8d252bd1a3c5f7",
+    "fixture": "25f055efdc91c2cc8dbe2cfbdb448d552406b530690e2ccbbc09dfc5814dcdeb",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "pwdet_tone_start": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/pwdet_tone_start.c",
+    "source_sha256": "e9c7954e5bb79af2e893008c75d037a6ef562768248a6253d9f45a62f35bef6e",
+    "fixture": "125a4f923123adffd737ff49bbb9579935cb2c8494502d40a91894c2b24ad6f5",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_bb_reg_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_bb_reg_init.c",
+    "source_sha256": "19e3f1403f3c4dd9ff3d476b4e3504e05a5c8d2971b4343cc3e65ff2e620d72e",
+    "fixture": "8ddd537501b3ecc1de7129aa7b80c9aaaa55e5b39955ddfa57591d5660b86c6c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_bt_set_tx_gain": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_set_tx_gain.c",
+    "source_sha256": "4945e2baf69f6b15b23d1bd11e6076ea33b93808aff8b10d2f7e8757e24d06f9",
+    "fixture": "08426233f0322267a0b87181943b18efa5676a679f567dd429550e4a1d866eba",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_bt_track_tx_power": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_bt_track_tx_power.c",
+    "source_sha256": "ed1c1c881f33d8e0ba032d2dd250da56a02b7c67df47a2d43b7fce585a64b281",
+    "fixture": "0f0e125a0c555866f38dbb195d5d92f5c34e69b02dae0192adaa1afeef268a7a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_disable_wifi_agc": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_disable_wifi_agc.c",
+    "source_sha256": "4fb24f9a5e58a4a64175c74c6379c108d0dad2adb8e3f3786e72e725764ec5d8",
+    "fixture": "80abe76ab65b1e338a0053a3d7fa624f64ffa113abf10b2e3b00d2ce9c1efb1a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_enable_wifi_agc": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_enable_wifi_agc.c",
+    "source_sha256": "f9149d893ea4af00539d409b75106eaa9eca4af8964ae03b84279bd836b35452",
+    "fixture": "925a2431beff82b8d2cbdb25106413ecb23eeddd69806dce57de90690b1da5a1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_fe_i2c_reg_renew": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_fe_i2c_reg_renew.c",
+    "source_sha256": "ce7240804684e69ee7f3cd9dbab2b674a31e0a888a754ffba266ffecbcda92c3",
+    "fixture": "2b49b91436041c6979d2f28d26588b33d520a8415e58cfd7c23141a49252f9c8",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_i2c_master_reset": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle-proto/demo/cand_ram_i2c_master_reset.c",
+    "source_sha256": "e8706dc7c4e3d6d112ad78aa2d703c166df6b52297b8560fe4896d5700e0e49e",
+    "fixture": "7bc1c661dcae0e7180339380cf7b62cd0c7b76e0d5053c93c40963781cfe9303",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_pbus_force_mode": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_pbus_force_mode.c",
+    "source_sha256": "737fdec8e4824f0aedf25d9648e69b10e6faf5202e165b75d9f35c1a0572fa7a",
+    "fixture": "c6550b4a6f10fcdbc22f68bfeaee682339a33a9846fedc0fc101e37f8cac4355",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_phy_close_rf": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_phy_close_rf.c",
+    "source_sha256": "19e595c9ab55c81f06bca7d7434d1b6155435c88d08b757bcad89cbd6f219a4e",
+    "fixture": "08a470c262bb0d379f7e7dc05b9d28c8af73d8b06dd02d1977c09ec082ba80ac",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_phy_dis_hw_set_freq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_phy_dis_hw_set_freq.c",
+    "source_sha256": "09289e8c71033965064bd0adb49b1464646d72096e37d5463f0f5be3a032bc27",
+    "fixture": "fddc497f17f1f2480ecb440d0a5e4db4fa52bcaed5bfa77052c8f081017d113f",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_phy_en_hw_set_freq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_phy_en_hw_set_freq.c",
+    "source_sha256": "35b5ef5c3a407172199e6db6f9d7721b9cc5ee14031bec0a45515068e237609a",
+    "fixture": "2f76d394f19bcbf8392ef1f9aecca17ab4ff374430fd2d8ab1f6cf2f7433f2f0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_pll_vol_cal": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/ram_pll_vol_cal.c",
+    "source_sha256": "1b47a08fb2ebee8a973288925067c39326f1a2d316e1cde9a8fd765e1413a2b0",
+    "fixture": "4d39614643a40fd1ea28413d6c78f9410b2ad0cd6d5e30ff663d112e40280a5a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_read_sar2_code": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_read_sar2_code.c",
+    "source_sha256": "1859ab8ae6d6625911db2c38a4d267696d5be7c9587842339c307d5411e80891",
+    "fixture": "70b1fa27543ef1c1fce85267e9b086d13d3642a956867ab367843166a207a920",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_set_noise_floor": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_set_noise_floor.c",
+    "source_sha256": "477fd96b85f37143ab2a2d21e1ba26370e51f2efc68cab746ea2f1ecf07c5926",
+    "fixture": "eef3bb4abcdcdad41abb7065c65ede3ff0810dbaeec0327cb0cb8d7088c25db7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_set_pbus_reg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_set_pbus_reg.c",
+    "source_sha256": "922a8bcf148f6648d7d36809d3640f25d5c458d520089715c4f4dadf2111085d",
+    "fixture": "682c3b15700ad0a6232c7de4af9ac9288015bdf2f557c15d3e45afa0d8ccdaa1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_tester_bt_cali": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_tester_bt_cali.c",
+    "source_sha256": "fd6e045ce4f0c9be088314436f29ef60a6164884742cf1c1efc662fddb60b723",
+    "fixture": "6dbd301668600c8fc033dd28dccc40fca198b53eeb6a1eddb38960d291675a41",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_tester_wifi_cali": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_tester_wifi_cali.c",
+    "source_sha256": "985f182c82529e3fedefe0fb46adb3a652b49ce6a21e284389045f44e600cb27",
+    "fixture": "b568b170be528a99b201a7f8d0facf4c3d213bbad3df2469c8662db68e694248",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_tsens_code_read": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_tsens_code_read.c",
+    "source_sha256": "6c516080a14aea81812c3a456f6584fc4baebff60a7389655a167398ba31aee1",
+    "fixture": "953f9e9f753c1c49d25ba77e78ff0a0019cec90e0696ebe186cdec70d182c42c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_tsens_temp_read": [
+   {
+    "kind": "c3-adapted",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/rom1_tsens_temp_read.c",
+    "source_sha256": "24bdd0adc1eac3fccadef6d009e868c3be50cd4e106a58924ff50c45cf3fa61f",
+    "fixture": "e326bdb47bb2d091906032306c596f2b0100b431de2ce176faab4766023f1773",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "substitutions": [
+     "rom1_tsens_temp_read -> ram_tsens_temp_read (renamed pair)"
+    ]
+   }
+  ],
+  "ram_wifi_track_tx_power": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_wifi_track_tx_power.c",
+    "source_sha256": "cb800cd608a7775fe4280eef54bd57f430682e3101e99ed40dc3e2edfbb9fe6d",
+    "fixture": "73db021ee3e34765941c40f468ae67586d1c2b2b94243caaefb6b682f86b1d50",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ram_write_pll_cap": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_write_pll_cap.c",
+    "source_sha256": "82cd205a587f4fb104628e22b8331b3141fd2dcfe41ee03e6820bfb677983848",
+    "fixture": "db92d0c0f6f369b10fde8a90548978cdddbcdf865f736ea408e1a9685ae2b0b6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "read_hw_noisefloor": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/read_hw_noisefloor.c",
+    "source_sha256": "1a803791436c0876eb15e95fbafda31f5e23a0404adb29d6594929126f837b47",
+    "fixture": "d3741910623a439ee7f4db480845cc1f6b3a9cbab534dbe8d933ff54016c62b6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "read_pll_cap": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/read_pll_cap.c",
+    "source_sha256": "9e30e5f211df20b823d4821aa2027aff704305a2ce28984fbf75221b3e100093",
+    "fixture": "d1c4ce6a71c0a4aa12b84bae35bc5da20cdc8d76d775d980ce5ce3a766a0f95b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "restart_cal": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/restart_cal.c",
+    "source_sha256": "70345d6a7810c2e30e7404733bfb30e17e61f259b84dc57343f6ddbebedaeb0e",
+    "fixture": "775e628bb75c1c154c4ebb588253e04345d7836a6a1d54849d9b1a5daa24c53b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rf_cal_data_backup": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/rf_cal_data_backup.c",
+    "source_sha256": "ef1929388dae84bf4c91bb603afa476bcc9ed1623f9d09bbf3028e9dcb92cd5f",
+    "fixture": "b32f1f4875a96c15a11c7ec8f884b0e27be02d4ee6c1b1945fd81f364c5d76cd",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rf_cal_data_recovery": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rf_cal_data_recovery.c",
+    "source_sha256": "986755661df083877a18f90a8311cec6ccd307094cbe6a5663ba5ae40fbecc19",
+    "fixture": "36e4eb0e801f4d31e0e5e0d2c6506f538829ef04adc240e1c9ee1858f41b0751",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rfcal_rxiq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rfcal_rxiq.c",
+    "source_sha256": "16cb8070b3cc7e86ac45796cec5bd0d6fc87070c4f86bca4807edede5936a1d2",
+    "fixture": "dcc4c31f45e67b4b92f85ff9614d43b1c1e9d17cc39c1db729f5da9e354ae676",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rfrx_sat_rst": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rfrx_sat_rst.c",
+    "source_sha256": "1d8f4e8f92f9989d423ab3548a8fe25d9cdbe1b3bc4a497a65bbd16fc103a5fb",
+    "fixture": "808adb79bbe39d6edf0d9e05b9addde9d100072fe201983c3d9c8a31b7f9d43c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_agc_reg_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_agc_reg_init.c",
+    "source_sha256": "0d142c182de2e34cb9e9925c7ce9b548cf00ebd048948067596562688cdc5a97",
+    "fixture": "1c84a750b74fe873f3cfaaf96636252ea8f5c1f63fdc851bc5cf6ade84d2684c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_bt_filter_reg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_bt_filter_reg.c",
+    "source_sha256": "b5a7e2f099be8736262cccc842cc087c708541dac48c4fa319c9e3e88076057b",
+    "fixture": "8116095ce28922a66b00f3f5a212e0a200d8c1f7b986ded097d221a05f9c8cf9",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_bt_tx_dig_gain": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_bt_tx_dig_gain.c",
+    "source_sha256": "067835198e8f91458f24a3902716a748489aba56c1d155d5d0e5fb6c785156b0",
+    "fixture": "53a92a56fabf109b15dc8485ef9ff2d11277e2b3482939517138265825f51549",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_i2c_sar2_init_code": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_i2c_sar2_init_code.c",
+    "source_sha256": "110b5c11fdab7651cd2521b90b24393f050a207e125fc2e390e52bc0c4e69ff7",
+    "fixture": "fee3cd46b0d08c5363b29b11618f1df607f6419cb3690d9e42a9df9d4a82fb0a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_index_to_txbbgain": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_index_to_txbbgain.c",
+    "source_sha256": "f92d83aca10bcc67b34bbbdbf99a58f4cc30caf7a6b7d596963d58d940780bce",
+    "fixture": "90dcca057dcb412ae0d790efe5bac0db13ee353c0cbcc32db1377b8d8f4af94c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_open_i2c_xpd": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_open_i2c_xpd.c",
+    "source_sha256": "29f139ee7faa7172c8b45beb01b884d3aae0bf9a465f3492beeefa4870d6a254",
+    "fixture": "3ef773cffbba5c6f52bc7b959ba54cd0f42600884097686610b7798a7da1ff4a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_phy_ant_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_ant_init.c",
+    "source_sha256": "a062bb7f09e8733a1bdf54d4f96b6c07d31335eda8005a4710c5a2b45680e372",
+    "fixture": "37d92ada535babec53ce0083e7e058f5ce1c5fb02ba22a1f18672987e26f2fdb",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_phy_bbpll_cal": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_bbpll_cal.c",
+    "source_sha256": "b5ee5e6b97985131d74438b9b34fe06d68c48ffced65eaaf24699555658f441a",
+    "fixture": "6316324def37b7a88496bcbe935776ac23fe8505fd89bb5a7eecd28cd274aea2",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_phy_dig_reg_backup": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/rom_phy_dig_reg_backup.c",
+    "source_sha256": "c011e871c5b2e24428852f2b0d2fdf8b852989f6a83d687eda8604975d717c80",
+    "fixture": "3c282dda8224dd21408bfd93524d06d213646612ebf3fb509da8012a18e363bc",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_phy_xpd_tsens": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_phy_xpd_tsens.c",
+    "source_sha256": "5596b3a0ef88bae595120fbad4d6c8fe86e27cf7500396c8e01b89db6e7c2474",
+    "fixture": "068c87933cc052449f7399067eac61b39fb14739ff0ed2f23e255e71aefa3805",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_set_chan_reg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_set_chan_reg.c",
+    "source_sha256": "0157bbfd6db5e9dce19bee21864a223b9c45f92efc2f88358360d17221a450b3",
+    "fixture": "309f3615c869a49f647fe69bdfd904902a8431c69d221e91dc7a47f5d5d6057d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_set_tx_dig_gain": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/rom_set_tx_dig_gain.c",
+    "source_sha256": "338fe889b343cd2666cd8cb0c0518651eb75e967f048d37c6a7c5d0ec2862d8e",
+    "fixture": "68d96c23590bd0e803983e5fd30fe143ec785e518540e632de2935e3c9550c2e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_wifi_agc_sat_gain": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/rom_wifi_agc_sat_gain.c",
+    "source_sha256": "4e8cb30015e3cf6dc226c0971ed30e26846bc88f748bd11c2afff320ee0ae97a",
+    "fixture": "95d62b14569aa95cd0baf3d73c7f9181c507aabdb0d48be4c1ae98a025a8f95d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_wifi_track_pll_cap": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_wifi_track_pll_cap.c",
+    "source_sha256": "8ee469303ca5c0718ffe94de04c1010ea418c455fe8112636697b308c24bf081",
+    "fixture": "6c719854336e6ff79a0ce7676d1b214e965e8840b671b6762ed9a6691129dcba",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rom_write_txrate_power_offset": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rom_write_txrate_power_offset.c",
+    "source_sha256": "3e62968ca921a58dcff88f5f8b92afc56ec981d81df197243751a751b79e3a39",
+    "fixture": "3726ce83c8929bb00b8b9f2d847f630acdacccb231ca95e4d8f760713f98ee0a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rx_11b_opt": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rx_11b_opt.c",
+    "source_sha256": "a83f3c3e28a65ad2668e9df1ea01a46df380febfd3b4c8ae4d5bb3b815797c0c",
+    "fixture": "0cc0fe7226eb96e48c42e9a7307d28360662d387c762fd2f66f4d66931e02246",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rx_agc_reg_opt": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rx_agc_reg_opt.c",
+    "source_sha256": "bcccdead0a8e51fc96c5d1324d30f57c0cece396355f7c63f58db5be4a959210",
+    "fixture": "e8a520fa380fd972e9fa101f19bb4792b9744e7fbf569ef774ec5b1e0ba9ee2b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "rx_blocking_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/rx_blocking_set.c",
+    "source_sha256": "995c4f76581ed5235c7217cb4a5543fe805e34da3408e5bbd90cb08db329e0af",
+    "fixture": "a57cba76b6811f2ba14e5c44f08127ceae45068eb31096c0999731e8d5dc8097",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "save_pbus_reg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/save_pbus_reg.c",
+    "source_sha256": "561f4a3e451479cf46588e701c23c89275cc170f126c30a39f826e6b78bd9439",
+    "fixture": "a530d3a2e7e40051ba9b6c27bcde5d1352f5d0549ca1bca026e7a6a6f89ad71d",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "set_chan_freq_hw_init": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/set_chan_freq_hw_init.c",
+    "source_sha256": "2a432d49f63116c0f57fd6ce32d2f5a5def86181cdeef2e42a9c413a17f866eb",
+    "fixture": "27b9d1aa73cd774f20806dbf52bb50781e98b3da5154c7f7a7cc5bd53edf4b26",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "set_chan_freq_sw_start": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/set_chan_freq_sw_start.c",
+    "source_sha256": "28fa45aabcee0b64fbaedce75670fc3dafff3f9c235e47d2b419a025a1b4b31a",
+    "fixture": "96504332f45593279b800c03dba303be278386bc65650ddb1c3f0afb61f8da93",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "set_chanfreq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/set_chanfreq.c",
+    "source_sha256": "1b414841daa385793a3d68ac7a61a16ea90a7d67deded20b572e1d9c013f7728",
+    "fixture": "371c3ba1c4b2d4dbb2f81e05b7a25f350481f9e6ff1b54a267dd533c582a8e56",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "set_channel_rfpll_freq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/set_channel_rfpll_freq.c",
+    "source_sha256": "3ab01517fb06438e29fc63186c0860c426fd98afae9f9f4369b3dc194dd68138",
+    "fixture": "ee7d3fc303cc1ef9cb5ce6938994ee0ed02f1a05c2d29adbd690d78d35659680",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "set_rf_freq_offset": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/set_rf_freq_offset.c",
+    "source_sha256": "733ba30f72ca808ea3d486f751bfdfc5f4cb9315dfa9d45bf87c3a2e645f168b",
+    "fixture": "29e697e00a8dbb2e69d7fd921f061a750c71b3632eeb5d58b7f98a9f9cfb8ea8",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "set_rfpll_freq": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/set_rfpll_freq.c",
+    "source_sha256": "a89458f0d9b087e3f758abb6e8d15be6f1fb7053476bd3f0a905eea9533c9732",
+    "fixture": "0da19fe0454553368ced2e16e1f2916dea133a0270d5f26b07f7c62dd1fe93b7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "start_tx_tone": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/start_tx_tone.c",
+    "source_sha256": "16ec2a35dc2c2d9d793afc20bdd089d941e20bf595880bfdb0a9ca87823218a8",
+    "fixture": "a9cfcda02a2489b4f498221a09381d9fa6da74b93015b7be6afbb25936b0eb30",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "start_tx_tone_step": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/start_tx_tone_step.c",
+    "source_sha256": "c85eba1182129e4f01d14a247c39c35af3404ac10e1ef09deab35ed85d8ee0a1",
+    "fixture": "f46191b90a3c633c5f2e4f37ddffb7644318b231ee7b8f54f9535a41b3e95813",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "stop_tx_tone": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/stop_tx_tone.c",
+    "source_sha256": "3819424fbcf1115ad06242cf41cbbb81d2fc4236e497af5a68128ba54896ecc7",
+    "fixture": "706309c66c00bec5154c51a13e9b8893f3cb6357f48eaf45c4a8372888be93da",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   },
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/stop_tx_tone.c",
+    "source_sha256": "3d10292153271f6d9479e2e64a2cf9012995a6bf78bda58e04466088e46fd5e3",
+    "fixture": "706309c66c00bec5154c51a13e9b8893f3cb6357f48eaf45c4a8372888be93da",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "target_power_backoff": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/target_power_backoff.c",
+    "source_sha256": "add7deb27d76f124837cb8520e9942e08d30f04e71ef36bece3a11ffc5515579",
+    "fixture": "91f597f3eb3fe5a5ebbb0bee0c39e7a78c407f3b83656ae976522641c8a014c0",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "tsens_read_init_new": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/tsens_read_init_new.c",
+    "source_sha256": "f51501b80808b4196c4e9d4c11ebc66885e6f56a0148405b7daf330cbdc649a0",
+    "fixture": "ef860eae07be6f7b41138767410ce4849121945d0b89109116151e1b41140879",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "tx_pwctrl_background": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/tx_pwctrl_background.c",
+    "source_sha256": "7442b645507726962be8d23260c8e73a689b944392f54d8adf171bbd02ca2a37",
+    "fixture": "ae90a47133e840c0762fcaf9a037fc4ee45547ab78a8209b92444a97d9ef0654",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "tx_pwctrl_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/tx_pwctrl_init.c",
+    "source_sha256": "2bcfa121d2391ea81d03c66d1484591799c4a828bc723b038bde4fc277926270",
+    "fixture": "b696abdfe2383ab9a4ebbe67d2ef3ff6be4a2b95eadfd27478ce767e70cb230b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "tx_state_set": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/tx_state_set.c",
+    "source_sha256": "85d09ea47b5ac9cf504d65779ca16c2c3d3916c555dbc874ade23678a6ba9e41",
+    "fixture": "95066be85a889f5ce1a4eb49493ac4fd031e1533391622266458c9126cb07bc6",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "txcal_debuge_mode": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/txcal_debuge_mode.c",
+    "source_sha256": "fc0df2254062cfc48b6d47555359ab68d3eebdd63f7434c96bb2aa989af6d87b",
+    "fixture": "f8bf88b3ac7d1f822c55d997e558dd43931b8c318a2e5bc5bc747710720d129a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "txcal_work_mode": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/txcal_work_mode.c",
+    "source_sha256": "58e90386ef187bb8752a3abfaea68b91061ac8de7fba4afca7ef66253259dca9",
+    "fixture": "8ce7377e128e121d3530179ead200c46c9fa11c8b09cf432b80ef3ed730de1a9",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "txdc_cal_init": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/txdc_cal_init.c",
+    "source_sha256": "26ea9a2f245bf4ef9819871bc5a6540a3890a70f613f0aca58047536b35f30df",
+    "fixture": "2debf5169a409f3502fdda11d8d89e8d828ee8a0c12ab88a13622b87077949ac",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "txiq_get_mis_pwr": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/txiq_get_mis_pwr.c",
+    "source_sha256": "228cff0531d58810c9813e69e9c52894644b3068eb93217bcee91a18d79a7ef7",
+    "fixture": "74b1cf1217750071b84f1a5fe1a6c4f7ef14a0c31c530a1b8f58e0e37455e1e7",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "txiq_set_reg": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/txiq_set_reg.c",
+    "source_sha256": "f1c70c045af62680d2d1dc62217bc1d38c778ac7f856a92ebc42eebb9b69ef3e",
+    "fixture": "9d8d358d9c99f27b49017ea111da4bbacb39e94ca7ea39764a3ff9c333d64d32",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "ulp_ext_code_set": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/ulp_ext_code_set.c",
+    "source_sha256": "a8ed08ae686150a957bbb7a6d6bcc014e756793c764a80ac5b8b994741f66749",
+    "fixture": "afe3b05e2dd62afb873a8ca80311359a9d85e58ead55adaec4d99e549fcc090e",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "wait_freq_set_busy": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle-proto/demo/cand_wait_freq_set_busy.c",
+    "source_sha256": "88afc478973ae1fe9754513bafebf732660623bc46b1246b6e6c00ae19e3e477",
+    "fixture": "0f182b8a6398fafdb6f763764856bcecec86d94f2db75230f990d7533675f699",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "wait_hw_freq_busy": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/wait_hw_freq_busy.c",
+    "source_sha256": "ee826007cfdbcf7f161ff63c149a8aa1ea0fea6b8a4511d2eed4a1ce7cbdec29",
+    "fixture": "cd11da9185c23c7581fdfd083d2b646232bd9dbd8731cd59e3b2c0a121ed2ff1",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "wait_rfpll_cal_end": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/wait_rfpll_cal_end.c",
+    "source_sha256": "093f83a76bedeccd4ad49cc5077dbf1516815d216cc4c03269c26b5e7ba7f359",
+    "fixture": "df1621c536d24f6024db4f4bc642ba56327f38f2a116a7cb05dad27c94ec3faa",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "wifi_rifs_mode_en": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/wifi_rifs_mode_en.c",
+    "source_sha256": "0bfc4a3da74e8a1d850c46c90523fd0d4a968862087cba48472a1f2b3feef13e",
+    "fixture": "96129bf1e407a0aa4bc8cea58395ac7968640a2c7320fc5123d2c675e32b2527",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "wr_rf_freq_mem": [
+   {
+    "kind": "c3-unchanged",
+    "source": "targets/esp32c3/baseline/main/rate_helpers/wr_rf_freq_mem.c",
+    "source_sha256": "13abea788429c7138df7aee75b6636a3529b8111058fa130874112784fa2daa4",
+    "fixture": "cf3b438dd320a63edd4d1240e001c133b02639d142942392e5acfa1d2b734699",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "write_freq_mem_all": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/write_freq_mem_all.c",
+    "source_sha256": "9425ae82c9e8d09b351aaef7b2d742444df65f806e33d215c604ade8be7da493",
+    "fixture": "6493aecbd8867061d0ad41376db421975db8a00cc10ebd299c670a7a7909a644",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ],
+  "write_rfpll_sdm": [
+   {
+    "kind": "coordinator-smoke",
+    "source": "oracle/xtensa/oracle/candidates/phy/write_rfpll_sdm.c",
+    "source_sha256": "d25f1b6b3379ecefd45f7e2ced5de8a18cb543b03aa767d727bf8f16a1a5fcd0",
+    "fixture": "2259fb1a8ec59bfd8a42b8ba4fbfe9d51d5b65bdc03911b8e2f9d95984e85cd2",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree"
+   }
+  ]
+ }
+}

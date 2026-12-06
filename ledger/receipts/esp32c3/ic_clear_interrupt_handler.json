@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_clear_interrupt_handler"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_clear_interrupt_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_clear_interrupt_handler.c",
+  "published_sha256": "60f517b4a45aae8b4f1eeb01462374fef4faca7ee5166144334cc5b4e10055da",
+  "sha256": "121ccd3dbafd22066f8d449d80e075eaa846d7ccd1dc3874286da553644bf686"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

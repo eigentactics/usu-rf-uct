@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_mac_sleep"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_mac_sleep",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_mac_sleep.c",
+  "published_sha256": "b4f223acacdf13ab59513335d0d18a1f40239e2539327bc53b43db68b0ce8bff",
+  "sha256": "cf99297703871ce1601a0446a5da9d5335a6db0c7eddfa634c0045a2a34c13f8"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

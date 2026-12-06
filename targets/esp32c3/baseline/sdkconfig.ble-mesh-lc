@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Layered after sdkconfig.ble-mesh: link the log-compressed mesh library
+# (esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a). That needs BLE log compression,
+# which ESP-IDF only offers under the async BLE log output (BLE_LOG_ENABLED, "Dev Only").
+CONFIG_BLE_LOG_ENABLED=y
+CONFIG_BLE_COMPRESSED_LOG_ENABLE=y
+CONFIG_BLE_MESH_COMPRESSED_LOG_ENABLE=y

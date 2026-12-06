@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".text.esp_ble_scan_channel_setting"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_ble_scan_channel_setting",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_ble_scan_channel_setting.c",
+  "published_sha256": "de9f71722b35a62b5752b9b0791525f5b1c9733900ea28ee29b2735031516be2",
+  "sha256": "82175dd40b3743738036ad9c4b0baaf53efdbf3647a14a152ab33194dd6f6dcb"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_scan.o",
+  "offset": 0,
+  "section": ".text.scan_add_bssid"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "scan_add_bssid",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/scan_add_bssid.c",
+  "published_sha256": "38e9fa79ba1cf5a4e35d4a0083df7e560f95750e4fd375b3d384db0ac8edc8eb",
+  "sha256": "2999bae4d12c0d7dae372fda588aa65a20c948257211a471b9481936e156345b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

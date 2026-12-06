@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_coex_restart_timeout"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_coex_restart_timeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_coex_restart_timeout.c",
+  "published_sha256": "e7ce6417a386275840967f1490beae06b21af10c0a4b732223a95cb00439a4b8",
+  "sha256": "0bb692b907322016bacaa5ece0b9aa242a9f322476036a408306816d0d3ac1b2"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

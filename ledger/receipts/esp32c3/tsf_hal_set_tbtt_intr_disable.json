@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "offset": 0,
+  "section": ".wifislpiram.21"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "tsf_hal_set_tbtt_intr_disable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_tbtt_intr_disable.c",
+  "published_sha256": "3268dc8fe0a495c0ccc959224d139d0efe5bb62331609554166c543f9083b3b9",
+  "sha256": "21a7a1080e4f63f049b2696ec0138a80ea3c781c1f9a6da9a202514558d2f0a0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

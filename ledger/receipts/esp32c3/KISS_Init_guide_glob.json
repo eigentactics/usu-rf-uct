@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_airkiss.o",
+  "offset": 0,
+  "section": ".text.KISS_Init_guide_glob"
+ },
+ "branch_coverage": "2/4",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "KISS_Init_guide_glob",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_guide_glob.c",
+  "published_sha256": "7b2655b6a6e5f496b591c8605825f73a0f9f0cd58cd3f04055d786739b2bc028",
+  "sha256": "d7bbfd733ec31bf4f12058541607d76d49c1e3d2ba07af551e9172a153df82e3"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

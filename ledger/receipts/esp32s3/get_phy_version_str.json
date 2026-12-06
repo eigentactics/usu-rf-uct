@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_debug.o",
+  "offset": 28,
+  "section": ".text.get_phy_version_str"
+ },
+ "branch_coverage": "0/0",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
+   "libunicorn.so.2": "8c7b2223f9fa243c",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "case_set_sha256": "59c957231730eeaf446a917e2651debd5396d655683addfb355fc812df534018",
+  "cases": 18,
+  "digest": null,
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "get_phy_version_str",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 336,
+    "survivors": 0,
+    "tried": 336
+   },
+   "immediate": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "instruction": {
+    "caught": 9,
+    "survivors": 0,
+    "tried": 9
+   },
+   "literal": {
+    "caught": 160,
+    "survivors": 0,
+    "tried": 160
+   }
+  },
+  "caught": 505,
+  "survivor_approval": "none",
+  "survivor_classes": {
+   "equivalent": 0,
+   "outside-domain": 0
+  },
+  "survivors": 0,
+  "tried": 505,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "00cbe18d80a59cf237a0eab415ed366450c4eb6362e2021aeb2e20ec181bf3d0",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "7c387c306391dbf5f7f9cac5b971036edc8e2b564c22896657e2f6dea12acac4",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/get_phy_version_str.c",
+  "sha256": "9bc8e6a196f3efa7b0890975f4cf9b644ce35e2c3e52860353e0a4ab0b4e73a5"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

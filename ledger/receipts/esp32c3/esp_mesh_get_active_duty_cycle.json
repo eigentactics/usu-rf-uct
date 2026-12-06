@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_get_active_duty_cycle"
+ },
+ "branch_coverage": "6/6",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_get_active_duty_cycle",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_active_duty_cycle.c",
+  "published_sha256": "5488a2a03fea3244db182fd66d5adf998308996d8d221e56497d73c09ef454a0",
+  "sha256": "c45a75607dcc91d5e4633b6039409e6a305aee11e3812868ba6c2eb426f3a4b4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

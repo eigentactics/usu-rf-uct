@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_get_config_channel_local"
+ },
+ "branch_coverage": "7/7",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_get_config_channel_local",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_get_config_channel_local.c",
+  "published_sha256": "c6552b564c0c4a514ce50fb06d5dc2fb5fc27264b2ef6958cadd9e8b1b59cebd",
+  "sha256": "05211fc86f6b27045a8b9172fa70ace77d395f43b3fb5a3727a125522537e335"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_hw_freq.o",
+  "offset": 0,
+  "section": ".text.freq_get_i2c_data"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "freq_get_i2c_data",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/freq_get_i2c_data.c",
+  "published_sha256": "972995dc04f55fa2c914b1da0c2cf942c821908c717196808fccec72ebf2913c",
+  "sha256": "33c31cb54a499f8a3895a1cb0184343de0d920580a5130289736e02c4d5293e5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

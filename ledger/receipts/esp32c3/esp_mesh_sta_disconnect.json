@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_parent.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_sta_disconnect"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_sta_disconnect",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_sta_disconnect.c",
+  "published_sha256": "2c3d7ece26b38e02d26f56e03eb25e199b1a87c14b811c7a895aa145e133ed60",
+  "sha256": "269c3f2ef3bf3154f19c87a88b13613a35dd917594056774acac3c6233c1126c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

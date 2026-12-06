@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text._wifi_vnd_ext_mesh_roots_free.part.0"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_wifi_vnd_ext_mesh_roots_free.part.0",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_wifi_vnd_ext_mesh_roots_free.part.0.c",
+  "published_sha256": "469ad6be6b022b1d2e2b9b03ddc1841912bf955a6c8608b51018bf07b2e2d6ab",
+  "sha256": "0d4203827a2459200e18da1fb7b45cd8201861759dbe1ed283d4ad7bb4dd48c7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

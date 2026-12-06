@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text.mesh_parse_ps_uplink_rule"
+ },
+ "branch_coverage": "12/15",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_parse_ps_uplink_rule",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_parse_ps_uplink_rule.c",
+  "published_sha256": "ef511e36fbcca0bf22d866c89bad14c20ac0602bd020dd053fae3f594866079a",
+  "sha256": "152ba251cdc63b84c687e4c000ca15f5cbac51aed65c6359e0f98e01dd15357d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

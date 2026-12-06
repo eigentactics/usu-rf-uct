@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "promisc-count"
+config APP_PROMISC_CHANNEL
+    int "Channel to listen on"
+    range 1 13
+    default 11
+config APP_PROMISC_WINDOW_S
+    int "Report window (s)"
+    default 10
+config APP_PROMISC_DETAIL
+    bool "Diagnostic detail: per-transmitter beacon rows and per-frame lines for QoS-null and RTS"
+    default n
+endmenu

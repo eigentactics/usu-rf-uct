@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_init.o",
+  "offset": 28,
+  "section": ".iram1"
+ },
+ "branch_coverage": "0/0",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "survivors-pending",
+ "fixture": {
+  "case_set_sha256": "63cf33def7942336d329a437895de10b1e8e235714a31b26b0e455be0f28cc6f",
+  "cases": 18,
+  "digest": null,
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "rom_phy_xpd_rf",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 29,
+    "survivors": 0,
+    "tried": 29
+   },
+   "instruction": {
+    "caught": 54,
+    "survivors": 4,
+    "tried": 58
+   },
+   "literal": {
+    "caught": 222,
+    "survivors": 8,
+    "tried": 230
+   }
+  },
+  "caught": 305,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 11,
+   "outside-domain": 1
+  },
+  "survivors": 12,
+  "tried": 317,
+  "unreviewed_survivors": 0
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "4cf0dde6a1464be1233d58f79d811de10557ac151ee59ddfbac1769871a468b4",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "c75d16fca34a4eff3d6e723562bf86da9ab0d687e7a2353d04657f7bbeb3931f",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/rom_phy_xpd_rf.c",
+  "sha256": "bce8ae7b958df2248ebf07f53e293fb705da1756f0db066f90c5b83b808cf3e1"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

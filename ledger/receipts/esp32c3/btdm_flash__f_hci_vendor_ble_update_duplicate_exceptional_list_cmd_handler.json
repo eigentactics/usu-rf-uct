@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "vshci_task.o",
+  "offset": 0,
+  "section": ".text.f_hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_flash::f_hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/f_hci_vendor_ble_update_duplicate_exceptional_list_cmd_handler.c",
+  "published_sha256": "ea42484ba63bb3ee7d056f6da7ccbb6dc804afe07185f989204ce89f88c93eea",
+  "sha256": "7cb035010347b755ccae23c8f0b693b67ff810770131137c12646f91350fcff0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

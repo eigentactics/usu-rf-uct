@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_hw_freq.o",
+  "offset": 48,
+  "section": ".text.get_rf_freq_init"
+ },
+ "branch_coverage": "4/4",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "a27db17cde06c99de0850750832c0074ce7495b99882369825505c8ed10110c6",
+  "cases": 69,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 5,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "get_rf_freq_init",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 136,
+    "survivors": 3,
+    "tried": 139
+   },
+   "instruction": {
+    "caught": 168,
+    "survivors": 8,
+    "tried": 176
+   },
+   "literal": {
+    "caught": 163,
+    "survivors": 0,
+    "tried": 163
+   }
+  },
+  "caught": 467,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 6,
+   "outside-domain": 0
+  },
+  "survivors": 11,
+  "tried": 478,
+  "unreviewed_survivors": 5
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "54b18b67967b59bcd75f328dcba753c91cc9d92042421796b2b77f0264546ab7",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "3dfacd32dbfafaa9bd319c8c4f2652d71dc5884317a8053f1d83c6e5afca12b8",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/simple/get_rf_freq_init.c",
+  "sha256": "5de67f5e5c721cfcf8526148a7aa4e72176bc07e2d54cd25542d4d3e7f887868"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,40 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_scan.o",
+  "offset": 0,
+  "section": ".text.r_lld_scan_sched"
+ },
+ "branch_coverage": "11/13",
+ "coverage": "whole",
+ "date": "2026-12-02",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 24,
+  "digest": "8b295c15e087c3024438d603007c73d8d2dd58460891dfeb3596913be8bde872"
+ },
+ "historical": false,
+ "ledger_key": "r_lld_scan_sched",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "83619f6a224995dc82f9d91651de03305e40b1a286eb2c4e1aaeadebea5c926a",
+  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+ },
+ "outcome": "accepted",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_sched.c",
+  "published_sha256": "bbdcce8c8cef13d31876285f39aa185f95927cafbb8771b8d8df81671d83ef11",
+  "sha256": "5c6a0db5c64fa2aaa503e06b184852a4b3b4d0b743e9baf0b3d280ad77f05d2d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

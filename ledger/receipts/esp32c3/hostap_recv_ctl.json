@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_hostap.o",
+  "offset": 0,
+  "section": ".text.hostap_recv_ctl"
+ },
+ "branch_coverage": "13/13",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hostap_recv_ctl",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hostap_recv_ctl.c",
+  "published_sha256": "90f8efb7ec8ad7f728ecc689a9dcccc27729217b7785b3e1a2d4f853f3f8aa6f",
+  "sha256": "8ca2703138782ccfa6ecfb3093f280b048bc950dafca64b98697a9b5bbbd3926"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "hci_fc.o",
+  "offset": 0,
+  "section": ".text.r_hci_fc_check_host_available_nb_acl_packets"
+ },
+ "branch_coverage": "1/2",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "btdm_flash::r_hci_fc_check_host_available_nb_acl_packets",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_hci_fc_check_host_available_nb_acl_packets.c",
+  "published_sha256": "bfae3777229c27c2f25f9195385b218ec8416d941614b85bdd97a438fcb405d7",
+  "sha256": "3297d24b791d6a8bc60606d5aae031efa18313077a1289f620989f69f935a177"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

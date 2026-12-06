@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_compat_test.c.obj",
+  "offset": 0,
+  "section": ".text.esp_openthread_check_netif_name_offset"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_openthread_check_netif_name_offset",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_openthread_check_netif_name_offset.c",
+  "published_sha256": "2a92c4d3fe405d1fddc1a06c8b61d5ae00c5943461b6afbb86947a9f08f5ad42",
+  "sha256": "68a86af8cff8692e2703fdc7516a856ada9dbf538ec07f124b52bd08c831f7c6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

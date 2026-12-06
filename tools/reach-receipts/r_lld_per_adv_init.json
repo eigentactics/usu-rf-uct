@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_lld_per_adv_init",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_per_adv.o",
+  "section": ".text.r_lld_per_adv_init",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "8910b2b91a47c829995230e804be78fdb64e85e6cc9d289f12753aa08f39aa4e",
+   "caller": "r_lld_init",
+   "site": null,
+   "workload": "romov-cov-02/c3s1-cov1of2",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-02/reached-bt-healthy.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "af30d60ddfe7e89fb0ccda4de830de7a78b70f1a8aff507a8b2cfaf31ef7f04c",
+   "caller": "r_lld_init",
+   "site": null,
+   "workload": "romov-cov-04/shard-16of16",
+   "result": "pass",
+   "date": "2026-12-02",
+   "evidence": "evidence/romov-cov-04/reached-bt-union.json"
+  }
+ ],
+ "observations_total": 2
+}

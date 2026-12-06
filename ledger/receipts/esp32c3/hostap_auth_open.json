@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_hostap.o",
+  "offset": 0,
+  "section": ".text.hostap_auth_open"
+ },
+ "branch_coverage": "9/11",
+ "coverage": "whole",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "hostap_auth_open",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hostap_auth_open.c",
+  "published_sha256": "865701c3d288c8c816b991b1584b47bfd43baa8da8653d1a09412212e45dbf81",
+  "sha256": "5e5b7eca050d8f9d79533489da2df17debbd1100088e4f8a1ea7ccfe3913ea53"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

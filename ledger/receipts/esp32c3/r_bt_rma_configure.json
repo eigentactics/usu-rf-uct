@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_multi_antena.o",
+  "offset": 0,
+  "section": ".text.r_bt_rma_configure"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "r_bt_rma_configure",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_bt_rma_configure.c",
+  "published_sha256": "524c8345c1358069b246d4b930d38f03c5b7043c7e7b56f3903e70b9d50a7796",
+  "sha256": "58df6e0703f5d0ee64539eb6b1510cc2fc58d36fa56683f6c288ef75309190d7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

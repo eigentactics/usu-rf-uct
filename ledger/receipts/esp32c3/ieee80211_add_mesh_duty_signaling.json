@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_quick.o",
+  "offset": 0,
+  "section": ".text.ieee80211_add_mesh_duty_signaling"
+ },
+ "branch_coverage": "6/6",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ieee80211_add_mesh_duty_signaling",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_add_mesh_duty_signaling.c",
+  "published_sha256": "1ef6dfb33eef2b8563444b71451257fa703999e8dfde857a425eb4310557b7e9",
+  "sha256": "65d1ef43584664e71b0fcd52dab25d7d3cdc8673f80fbc1921fd7f2352dc0323"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

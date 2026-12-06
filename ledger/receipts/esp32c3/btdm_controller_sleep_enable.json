@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".text.btdm_controller_sleep_enable"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_controller_sleep_enable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_controller_sleep_enable.c",
+  "published_sha256": "5b127e144233955e6195fb33d9fc128fb6d6c6bd93729350bc2c51979ceecb59",
+  "sha256": "2c51aac6e41ee784b89894e5743d1e89013c824fd734aeccb6dff4b9ad034123"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

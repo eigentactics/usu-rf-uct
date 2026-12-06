@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_internal_band_get_config_channel"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_internal_band_get_config_channel",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_band_get_config_channel.c",
+  "published_sha256": "5bb4c9aca553a5517adfdf795ad2479190b6bd78ebc3dd8f9999ab4e063db080",
+  "sha256": "d909e1c63e54aac5fc7f67f605bc1b76143b71b455faa6d5fb337f7d3cbcb808"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

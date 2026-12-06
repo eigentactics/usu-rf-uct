@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_push_to_xmit_state_queue"
+ },
+ "branch_coverage": "5/9",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_push_to_xmit_state_queue",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_push_to_xmit_state_queue.c",
+  "published_sha256": "917da967fc13f3c49b696a89fbbdb4e0a9117c99e2326b561d273cd375b85335",
+  "sha256": "0b2b118c9b07a84222c688666272b0fd08912c3cf04ade2bd4ccaf8f60fd2004"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

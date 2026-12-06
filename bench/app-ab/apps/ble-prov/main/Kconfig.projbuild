@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "BLE provisioning"
+    config APP_PROV_SERVICE_NAME
+        string "BLE service name"
+        default "PROV_C3AB"
+    config APP_PROV_POP
+        string "Security 1 proof of possession"
+        default "c3ab-pop-5"
+endmenu

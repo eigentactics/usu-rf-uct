@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".text.btdm_get_power_state"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_get_power_state",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_get_power_state.c",
+  "published_sha256": "80699f07d8a7dd57b8bdf6a3ac4a269dfccc67b48ac14c4c0278b02b8d3ebca0",
+  "sha256": "7e029fec56887eae0f5d95bec91d758a9488a02f1aa4bbf079dd331a347f5ad4"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

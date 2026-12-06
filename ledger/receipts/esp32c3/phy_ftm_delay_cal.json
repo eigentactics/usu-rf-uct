@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_analog_cal.o",
+  "offset": 0,
+  "section": ".text.phy_ftm_delay_cal"
+ },
+ "branch_coverage": "9/9",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "phy_ftm_delay_cal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/phy_ftm_delay_cal.c",
+  "published_sha256": "c6b84e76aee773fe0cd5a6057e392d2c87ec026b97599b3a158be0f7a85c78e4",
+  "sha256": "273190a52105e711cf266dabb782f05c661f5413f0a587c242107db3a7837f0b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

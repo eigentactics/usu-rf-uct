@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_register_wpa_cb_internal"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_register_wpa_cb_internal",
+ "receipt_unavailable": "committed RV32 receipts exist for this body but none for its current source bytes",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_register_wpa_cb_internal.c",
+  "published_sha256": "d00f7ab2610cfed68e99098dba5e5e9e9e16f494cd577f01cfe156b8bc823dad",
+  "sha256": "d267e400b590248e9e9a18c0ba31cc078f1288a699ae9004ee013c6a976d6205"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

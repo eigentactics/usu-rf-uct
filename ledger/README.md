@@ -1,0 +1,66 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# Replacement ledgers
+
+One JSON ledger per target. A body is identified by archive SHA-256, member, executable
+section and start offset; aliases at the same start share an entry.
+
+- `esp32c3.json`: 8,321 function entries (`entries`; 1,200 `whole`, 7,121 `candidate`) and
+  697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
+- `esp32s3.json`: 298 entries for ESP32-S3 `libphy` (262) and `libcoexist` (36), all `candidate`.
+- `receipts/esp32c3/`, `receipts/esp32s3/`: one public grading receipt per entry (below).
+- `graded-verbatim.txt`: the S3-graded sources and their include closures, published byte for byte.
+
+These are the development ledgers with paths rewritten to this tree. They are not slimmed:
+the build and audit tools read most fields, including `notes`.
+
+## Fields
+
+| Field | Meaning |
+|---|---|
+| `source` | The C file that implements the body (repo-relative). An S3 source prefixed `coordinator-smoke:` was written by the harness author to validate the harness, not by an independent implementer; its `notes` say so |
+| `coverage` | `whole`: graded, and a real caller reached the C on a board workload, recorded in the entry's `reach_receipt` (`tools/reach-receipts/`; `tools/reach_receipts.py check` enforces it). `candidate`: graded on the oracle, not yet reached on hardware (`candidate_class` says why, e.g. `unlinked-kconfig-off`, `rom-bound`). Data rows also use `unlinked`, `rom`, `pending` |
+| `evidence_strength` | `strong`: every retail conditional branch was reached both ways, or each one-way site has a reviewed infeasibility proof. `partial`: some branch sites are only excused by the verifier's exemption table. `none`: the case set cannot tell the body from an empty one (the negative control survives); the body is kept for linkage only. `unmeasured`: the verifier reports no branch edges. S3 adds `fixture-held` (the stored search left unclassified mutation survivors; never `strong`), `survivors-pending`, `provisional`, `single-engine`, `revoked` |
+| `branch_coverage` | `both_ways/total` retail conditional branch sites |
+| `runs_from` | `rom`: a normal link resolves this body to the chip's mask ROM, so the C runs only in the opt-in ROM-override build. `stub`: retail stub |
+| `strict_logs` | Whether log output also matched byte for byte |
+| `contract` | The supported input domain the grade covers |
+| `evidence`, `oracle_evidence`, `board_reached` | Where the grading evidence lived in the development tree. Paths under `evidence/` name the private evidence archive, which is **not published** (it is mostly board logs that contain third parties' radio traffic). Treat them as identifiers |
+| `mutation_survivors`, `survivor_approval`, `dual_engine`, `engines` (S3) | Mutation gate results, the reviewer approval of each survivor class, and which emulators agreed |
+
+Strength labels are reported as they are; nothing in this tree promotes a label without
+a new grade. To re-grade, regenerate the case pools (`oracle/regenerate-cases.py`) and run
+the regression (`tools/regress.py`) or the S3 `oracle/xtensa` verifier.
+
+## S3 source hashes
+
+`source_sha256` is the SHA-256 of the exact source bytes graded and `source_closure_sha256` the hash
+of the source with its quoted-include closure (`oracle/xtensa/oracle/bundle.py`). Those files are
+published unchanged: no SPDX header, path rewrite or scrub touches them (their licence is in
+`REUSE.toml`), so `oracle/xtensa/oracle/ledger.py check` and `tools/grade_receipts.py check` verify the
+hashes against the files in this tree. The closure hash names each file by its path relative to
+the closure's directory; for the one closure that spans directories (`coex_schm_status_change`),
+`bundle.py` names the files in the layout the grade was recorded in (`GRADED_LAYOUT`), and the
+root-level `baseline` link keeps that source's include resolving. No hash was edited.
+
+## Grading receipts (`receipts/`, schema `usu-grade-receipt/1`)
+
+One file per ledger entry, generated from the development tree's raw receipts and reduced to
+fields that are deterministic, privacy-safe and free of vendor bytes:
+
+| Field | Meaning |
+|---|---|
+| `body` | archive, archive SHA-256, member, section, offset |
+| `source` | published `path`; `sha256` of the bytes graded (S3: also `closure_sha256`, `kind`); C3: `published_sha256` of this tree's file, which carries an SPDX header the graded bytes did not |
+| `oracle` | `recorded_in_commit` (the development commit that added the raw receipt), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
+| `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
+| `fixture` | fixture validation digest and case-set digest where recorded, case count, S3 held state and unclassified survivor count |
+| `mutation_sweep` | S3: tried, caught, per-kind counts, survivor count and classes, approval |
+| `outcome`, `evidence_strength`, `branch_coverage`, `date` | as graded and as the ledger states |
+
+No retail observation bytes, disassembly, case inputs or outputs, survivor sites or negative-control
+details are copied. Most C3 grades predate committed per-body receipts: their receipts say
+`historical: true` with `receipt_unavailable` and carry only the ledger's own fields. Regrading
+(`tools/regress.py` after `oracle/regenerate-cases.py`) is how such a body gets a full receipt.

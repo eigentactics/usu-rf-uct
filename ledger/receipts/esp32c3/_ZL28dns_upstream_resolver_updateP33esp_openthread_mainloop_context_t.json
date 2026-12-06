@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_dns_upstream_resolver.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZL28dns_upstream_resolver_updateP33esp_openthread_mainloop_context_t"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZL28dns_upstream_resolver_updateP33esp_openthread_mainloop_context_t",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZL28dns_upstream_resolver_updateP33esp_openthread_mainloop_context_t.c",
+  "published_sha256": "5ff957d667f2c58e81dfa820406dae6a063e4dc319e4aec1c181ad18164ce3df",
+  "sha256": "00286dd9d37c12ce72d3df92b04aecbe476e68998b842071adade5db3c0c499e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

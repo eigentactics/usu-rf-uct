@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "net.c.o",
+  "offset": 0,
+  "section": ".text.traffic_to_be_bridged"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "traffic_to_be_bridged",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/traffic_to_be_bridged.c",
+  "published_sha256": "d1949dd8f7851f068b53d9ae308038ba4ace7dac80bec1eb0225f6003f8da9be",
+  "sha256": "71ee1b74eda660e867f5917142c5b5b97b0771c02c7ef310606bcb35028523fc"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

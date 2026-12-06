@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.ic_enable_sniffer"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ic_enable_sniffer",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ic_enable_sniffer.c",
+  "published_sha256": "99669a8627442105d2d4602bd1c08f5bfcdfa2517b1f8ba2473443964d756a24",
+  "sha256": "f0c7005dd1d0f6f0e610050dc5973662ae4e4f5f3b0a20eee57a66a68368caa1"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

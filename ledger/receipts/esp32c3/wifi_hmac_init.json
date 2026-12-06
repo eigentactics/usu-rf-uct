@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ioctl.o",
+  "offset": 0,
+  "section": ".text.wifi_hmac_init"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_hmac_init",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_hmac_init.c",
+  "published_sha256": "b7df954a80cc6e7cd13e1d6ed2f703042a9e5342c16f595c7769f858bc1c15d7",
+  "sha256": "09d0ada754acc8ec562d70aafa6c4c84fc66e28eb4acb5434dc0a81417a1753a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

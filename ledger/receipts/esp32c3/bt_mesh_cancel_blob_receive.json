@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "mbt_srv.c.o",
+  "offset": 0,
+  "section": ".text.bt_mesh_cancel_blob_receive"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "bt_mesh_cancel_blob_receive",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_cancel_blob_receive.c",
+  "published_sha256": "503e0e19e95bbc81cfb054d2e1eb2627fcf9bdf97056b32270704e0821d868f9",
+  "sha256": "85b4233ba4fa641bdbfb083514f5fb58161d554ab4a967e9b358efc2eba331ad"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

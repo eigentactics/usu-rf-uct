@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_hostap.o",
+  "offset": 0,
+  "section": ".text.cipher_type_map_public_to_internal"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "cipher_type_map_public_to_internal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/cipher_type_map_public_to_internal.c",
+  "published_sha256": "ce75ad17bdbd1261097d500233a4bb5e9cf45ee8ba315f204ac3bf8bfeb84004",
+  "sha256": "787f3fa27cbc9d5b0d3cdb7c9e8fa0223635b241b9931778e678e7259b875af7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

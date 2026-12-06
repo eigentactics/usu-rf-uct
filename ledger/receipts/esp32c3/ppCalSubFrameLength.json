@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pp.o",
+  "offset": 0,
+  "section": ".wifi0iram.34"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ppCalSubFrameLength",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ppCalSubFrameLength.c",
+  "published_sha256": "4b14d0644c5458a949f5fa901b1194fa88e917f0bfb2e003f048297f09885ee0",
+  "sha256": "adb7a07193e44e73aa65d4a5b79a88acfe55a16dbc7d563de4a802a56e9b6f6d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

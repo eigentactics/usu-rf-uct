@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "proxy_solic.c.o",
+  "offset": 0,
+  "section": ".text.solic_timeout"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "solic_timeout",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/solic_timeout.c",
+  "published_sha256": "0063cf5bd524485462cf3ff72b8539983cbfcddb0c65426efa81c8b0ab8c1a6a",
+  "sha256": "d80ef15724100a826886a81c84fb4ab6594e8cb9d6007d6712a0877deb36d831"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

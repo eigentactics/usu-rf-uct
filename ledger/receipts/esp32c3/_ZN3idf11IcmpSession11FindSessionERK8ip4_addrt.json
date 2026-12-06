@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "nat64_icmp_session.cpp.obj",
+  "offset": 0,
+  "section": ".text._ZN3idf11IcmpSession11FindSessionERK8ip4_addrt"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "_ZN3idf11IcmpSession11FindSessionERK8ip4_addrt",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/_ZN3idf11IcmpSession11FindSessionERK8ip4_addrt.c",
+  "published_sha256": "00688a1c040eb76d71cee034ed2133b2b74b3a062282b38712fd9479e9f8b9f2",
+  "sha256": "d2b362a09f2b5668c477d3a8b41ec3f88865fd391d3489558d33c04080c0937e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

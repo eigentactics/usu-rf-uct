@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app_flash.a",
+  "archive_sha256": "7b17f76f7e63554ecc4cbb72cc94e1203a80804bebf68461a888817d28ce6ecf",
+  "member": "lld.o",
+  "offset": 0,
+  "section": ".text.r_lld_rpa_renew_evt_canceled_cbk"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "btdm_flash::r_lld_rpa_renew_evt_canceled_cbk",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_lld_rpa_renew_evt_canceled_cbk.c",
+  "published_sha256": "d3f396980ca4042f06d62cbe7b4bfb90509a55464194ceae9a73d52a2c07e9c8",
+  "sha256": "46acebc7a8888b323d662c32505295dc7f15e1fedb09ea2551353967dfb626d0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

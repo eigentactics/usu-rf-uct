@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_internal_set_retry_counter"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_internal_set_retry_counter",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_set_retry_counter.c",
+  "published_sha256": "a6b833f864740c133eb14f7b0df9a1a93a98fe3d8d25c77149a0ea6db7e39c13",
+  "sha256": "5d5a404b5fdacf62579d15da470cd3e0f66a1252355df9198cd0021bf353e598"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

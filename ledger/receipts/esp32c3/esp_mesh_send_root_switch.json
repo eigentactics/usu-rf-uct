@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_parent.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_send_root_switch"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_send_root_switch",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_send_root_switch.c",
+  "published_sha256": "0b377385c3c3f5ea7de7256349f8ae6fedc9f9db7aa396cb06900bd92a7d156c",
+  "sha256": "3fd0cdb680a4d43d1811c4fe3570767c1fb6cb6544f92710429734afd7b481e0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

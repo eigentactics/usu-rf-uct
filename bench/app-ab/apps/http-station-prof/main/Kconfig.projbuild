@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "HTTP station"
+    # A copy of http-station's options plus the profiler switches (not a symlink).
+    config APP_WIFI_SSID
+        string "AP SSID"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "AP passphrase (WPA2-PSK or WPA3-SAE)"
+        default ""
+    choice APP_WIFI_PS
+        prompt "Station power save"
+        default APP_WIFI_PS_MIN_MODEM
+        help
+            The ESP-IDF default is minimum modem sleep. NONE keeps the radio awake, which
+            separates power-save behaviour from the rest of the data path in A/B runs.
+        config APP_WIFI_PS_MIN_MODEM
+            bool "minimum modem sleep (ESP-IDF default)"
+        config APP_WIFI_PS_NONE
+            bool "none"
+    endchoice
+    config APP_SCAN_PERIOD_MS
+        int "Scan period while connected (0: no scans)"
+        default 0
+        help
+            The scan-heavy variant: every period, an all-channel scan, alternating active
+            (30-60 ms per channel) and passive (120 ms per channel), while the load runs.
+    config APP_PROF_WRAP
+        bool "Profile: --wrap cycle counters around C3_PROF_SYMBOLS"
+        default y
+    config APP_PROF_SAMPLE
+        bool "Profile: 5 kHz PC sampling (gptimer, interrupt level 3)"
+        default n
+    config APP_PROF_SAMPLE_PERIOD_US
+        int "Sampling period (us)"
+        depends on APP_PROF_SAMPLE
+        default 200
+endmenu

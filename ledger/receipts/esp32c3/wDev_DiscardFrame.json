@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "wdev.o",
+  "offset": 0,
+  "section": ".wifislpiram.20"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wDev_DiscardFrame",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/wDev_DiscardFrame.c",
+  "published_sha256": "35b7c254f02218a886935d49c7697e7569e1ca1094601401ecc37d6ac835183e",
+  "sha256": "c8edd5c048cecef8f1d408fe061149e038a478914d9cc31fa61ab327f8fc9ee5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

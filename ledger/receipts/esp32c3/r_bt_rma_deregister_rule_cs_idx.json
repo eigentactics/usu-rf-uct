@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "rf_multi_antena.o",
+  "offset": 0,
+  "section": ".text.r_bt_rma_deregister_rule_cs_idx"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "r_bt_rma_deregister_rule_cs_idx",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_bt_rma_deregister_rule_cs_idx.c",
+  "published_sha256": "243ec3584e5f1c2d3d07ef3ca7840cddc3d47432afcbeeecb758c158378924cd",
+  "sha256": "2e954ff36b7f768288cd433e1e26b065375d3a74a185c0a141ed411c06e72dd3"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

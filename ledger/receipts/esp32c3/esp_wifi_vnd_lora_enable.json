@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_vnd_lora_enable"
+ },
+ "branch_coverage": "8/8",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_vnd_lora_enable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_vnd_lora_enable.c",
+  "published_sha256": "f4e896c0ecd11bc3d2dc0f495840a4c51100d91c1c0906e4a793a6a3127baf12",
+  "sha256": "7a9081904541246937043813118bfb6756e985f7a04db908909be0b84e6e4eb9"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

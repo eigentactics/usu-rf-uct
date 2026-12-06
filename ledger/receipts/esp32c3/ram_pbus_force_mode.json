@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_pbus.o",
+  "offset": 0,
+  "section": ".text.ram_pbus_force_mode"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ram_pbus_force_mode",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ram_pbus_force_mode.c",
+  "published_sha256": "f28ed3dc32afd65d3efce5668337c92546f88526b102bbac7a1f60a14ce744cf",
+  "sha256": "8e08f29a64fa02ec2fd958eafe16f14d0a7161aab9d002c88f68f621ad42375c"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

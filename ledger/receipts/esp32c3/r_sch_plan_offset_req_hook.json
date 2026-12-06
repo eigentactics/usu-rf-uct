@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "sch_plan.o",
+  "offset": 0,
+  "section": ".text.r_sch_plan_offset_req_hook"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "r_sch_plan_offset_req_hook",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/r_sch_plan_offset_req_hook.c",
+  "published_sha256": "9aea63340ca3ae702c2ba8c8be50aeb4b490aa164c0e87458ebc513cf072d0fa",
+  "sha256": "c69f15e1215a1e661b3808ae669a8eab84b2b3ae23ab8aa3a8396948752c435f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

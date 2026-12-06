@@ -1,0 +1,175 @@
+{
+ "_doc": "Per-archive, per-name image_identity.py --allow-symbol-meta exemptions (integrator ruling #839): only st_type and st_size of the named symbol may differ between the base (archive linked) and out images; value, binding, section index, every allocated byte and the flashed .bin (apart from derived app-desc/checksum/digest fields) must be identical. Each entry is explained in its archive's milestone README. Each entry is {class, reason}. Class a: a ROM linker-script assignment wins over a retail object definition that the linked archive pulls in and --gc-sections drops. Class b: a ROM-bound handler that a pulled retail member's kept message-handler table references, which loads our C replacement object in the base only (script value wins, C section GC'd); test_archive_out.py re-derives class b from the retail tables.",
+ "libphy.a": {
+  "phy_param_rom": {
+   "class": "a",
+   "reason": "esp32c3.rom.eco3.ld assigns phy_param_rom = 0x3fcdf830 (mask ROM data). Retail phy_rom.o also defines it as a 4-byte .bss object; with libphy.a linked, ld pulls phy_rom.o for rom_phy_param_addr.c's reference, the script assignment wins the value, .bss.phy_param_rom is GC'd, and the symbol keeps the object's OBJECT/4. Without libphy.a it is the plain script symbol (NOTYPE/0) at the same address."
+  }
+ },
+ "libbtdm_app.a": {
+  "TASK_DESC_MISC": {
+   "class": "a",
+   "reason": "esp32c3.rom.ld assigns TASK_DESC_MISC = 0x3ff1f784 (mask ROM). The pulled retail copy member misc.o also defines it (OBJECT); with libbtdm_app.a linked the script value wins, the member's section is GC'd and the symbol keeps OBJECT/size. Without the archive it is the plain script symbol at the same value (as libphy.a's phy_param_rom)."
+  },
+  "hci_acl_data_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns hci_acl_data_handler = 0x40000910 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain hci_acl_data_handler.c.obj, retail body in llc_hci.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_auth_payl_nearly_to_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_auth_payl_nearly_to_handler = 0x400009bc (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_auth_payl_nearly_to_handler.c.obj, retail body in llc_le_ping.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_auth_payl_real_to_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_auth_payl_real_to_handler = 0x400009c0 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_auth_payl_real_to_handler.c.obj, retail body in llc_le_ping.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_encrypt_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_encrypt_ind_handler = 0x400009c4 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_encrypt_ind_handler.c.obj, retail body in llc_encrypt.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_hci_command_handler_wrapper": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_hci_command_handler_wrapper = 0x400009c8 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_hci_command_handler_wrapper.c.obj, retail body in llc_hci.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_ch_map_upd_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_ch_map_upd_ind_handler = 0x40000a24 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_ch_map_upd_ind_handler.c.obj, retail body in llc_chmap_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_con_upd_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_con_upd_ind_handler = 0x40000a28 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_con_upd_ind_handler.c.obj, retail body in llc_con_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_disconnect_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_disconnect_ind_handler = 0x40000a2c (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_disconnect_ind_handler.c.obj, retail body in llc_disconnect.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_dl_upd_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_dl_upd_ind_handler = 0x40000a30 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_dl_upd_ind_handler.c.obj, retail body in llc_dl_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_encrypt_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_encrypt_ind_handler = 0x40000a34 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_encrypt_ind_handler.c.obj, retail body in llc_encrypt.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_feats_exch_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_feats_exch_ind_handler = 0x40000a38 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_feats_exch_ind_handler.c.obj, retail body in llc_feat_exch.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_le_ping_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_le_ping_ind_handler = 0x40000a3c (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_le_ping_ind_handler.c.obj, retail body in llc_le_ping.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_phy_upd_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_phy_upd_ind_handler = 0x40000a40 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_phy_upd_ind_handler.c.obj, retail body in llc_phy_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_op_ver_exch_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_op_ver_exch_ind_handler = 0x40000a44 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_op_ver_exch_ind_handler.c.obj, retail body in llc_ver_exch.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llc_stopped_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llc_stopped_ind_handler = 0x40000a48 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llc_stopped_ind_handler.c.obj, retail body in llc_disconnect.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_acl_rx_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.ble_test.ld assigns lld_acl_rx_ind_handler = 0x0 (mask ROM stub: feature compiled out). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_acl_rx_ind_handler.c.obj, retail body in llc_hci.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_acl_tx_cfm_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_acl_tx_cfm_handler = 0x40000a50 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_acl_tx_cfm_handler.c.obj, retail body in llc_hci.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_adv_end_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_adv_end_ind_handler = 0x40000a54 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_adv_end_ind_handler.c.obj, retail body in llm_adv.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_adv_rep_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.ble_test.ld assigns lld_adv_rep_ind_handler = 0x0 (mask ROM stub: feature compiled out). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_adv_rep_ind_handler.c.obj, retail body in llm_scan.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_ch_map_upd_cfm_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_ch_map_upd_cfm_handler = 0x40000a5c (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_ch_map_upd_cfm_handler.c.obj, retail body in llc_chmap_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_con_estab_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.ble_test.ld assigns lld_con_estab_ind_handler = 0x0 (mask ROM stub: feature compiled out). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_con_estab_ind_handler.c.obj, retail body in llc_con_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_con_offset_upd_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_con_offset_upd_ind_handler = 0x40000a68 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_con_offset_upd_ind_handler.c.obj, retail body in llc_con_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_con_param_upd_cfm_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_con_param_upd_cfm_handler = 0x40000a6c (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_con_param_upd_cfm_handler.c.obj, retail body in llc_con_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_disc_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_disc_ind_handler = 0x40000a70 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_disc_ind_handler.c.obj, retail body in llc_disconnect.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_init_end_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_init_end_ind_handler = 0x40000a74 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_init_end_ind_handler.c.obj, retail body in llm_init.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_llcp_rx_ind_handler_wrapper": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_llcp_rx_ind_handler_wrapper = 0x40000a78 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_llcp_rx_ind_handler_wrapper.c.obj, retail body in llc_llcp.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_llcp_tx_cfm_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_llcp_tx_cfm_handler = 0x40000a7c (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_llcp_tx_cfm_handler.c.obj, retail body in llc_llcp.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_per_adv_end_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_per_adv_end_ind_handler = 0x40000a80 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_per_adv_end_ind_handler.c.obj, retail body in llm_adv.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_per_adv_rep_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_per_adv_rep_ind_handler = 0x40000a84 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_per_adv_rep_ind_handler.c.obj, retail body in llm_scan.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_per_adv_rx_end_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_per_adv_rx_end_ind_handler = 0x40000a88 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_per_adv_rx_end_ind_handler.c.obj, retail body in llm_scan.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_phy_upd_cfm_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_phy_upd_cfm_handler = 0x40000a90 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_phy_upd_cfm_handler.c.obj, retail body in llc_phy_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_scan_end_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.ble_test.ld assigns lld_scan_end_ind_handler = 0x0 (mask ROM stub: feature compiled out). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_scan_end_ind_handler.c.obj, retail body in llm_scan.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_scan_req_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_scan_req_ind_handler = 0x40000a98 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_scan_req_ind_handler.c.obj, retail body in llm_adv.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_sync_start_req_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_sync_start_req_handler = 0x40000a9c (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_sync_start_req_handler.c.obj, retail body in llm_scan.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_test_end_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_test_end_ind_handler = 0x40000aa0 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_test_end_ind_handler.c.obj, retail body in llm_task.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "lld_update_rxbuf_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns lld_update_rxbuf_handler = 0x40000aa4 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain lld_update_rxbuf_handler.c.obj, retail body in lld.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llm_ch_map_update_ind_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llm_ch_map_update_ind_handler = 0x40000aa8 (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llm_ch_map_update_ind_handler.c.obj, retail body in llc_chmap_upd.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llm_hci_command_handler_wrapper": {
+   "class": "b",
+   "reason": "esp32c3.rom.bt_funcs.ld assigns llm_hci_command_handler_wrapper = 0x40000aac (mask ROM). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llm_hci_command_handler_wrapper.c.obj, retail body in llm_hci.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llm_rpa_renew_to_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.ble_test.ld assigns llm_rpa_renew_to_handler = 0x0 (mask ROM stub: feature compiled out). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llm_rpa_renew_to_handler.c.obj, retail body in llm_task.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  },
+  "llm_scan_period_to_handler": {
+   "class": "b",
+   "reason": "esp32c3.rom.ble_test.ld assigns llm_scan_period_to_handler = 0x0 (mask ROM stub: feature compiled out). With libbtdm_app.a linked, the pulled retail copy members' task tables (llc_task.o, llm_task.o) reference it, so ld loads our C replacement object (libmain llm_scan_period_to_handler.c.obj, retail body in llm_scan.o); the script value wins, the C section is GC'd, and the symbol keeps the C object's FUNC/size (base sizes equal the C sizes, not retail's). Without the archive nothing references it and it is the plain script symbol at the same value."
+  }
+ }
+}

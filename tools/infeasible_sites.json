@@ -1,0 +1,41 @@
+{
+  "policy": "Owner-approved 2026-12-03. A one-way branch site whose other outcome is proven impossible counts toward evidence_strength 'strong' (ledger_sync.py) only when its written proof was reviewed by someone other than the author. The entry then lists the site in 'infeasible_sites' and keeps its literal branch_coverage. A codegen-changing edit that touches such a site's condition, or code reachable only through its never-taken arm, needs fresh evidence: a new reviewed proof or cases (HANDOFF.md refactoring policy). Sites are retail body offsets, as in verify.py's exemption table.",
+  "sites": {
+    "register_chipv7_phy": [
+      {
+        "archive": "libphy.a",
+        "site": "0xa2",
+        "argument": "bnez on the 'registered' flag at phy_param+229, re-read right after the call to register_chipv7_phy_init_param; the read at 0x8c already found it clear. That callee is a leaf storing only phy_param+242..287 and its .LANCHOR4 table. Within libphy.a the only store to +229 is this body's own (0x1ac, after the branch). librftest, libbtbb and libbttestmode also reference phy_param; librftest's only stores to +229 write zero (test_rf_cal_level 0x4e, phy_init 0x18), libbtbb/libbttestmode have none. A non-zero value at 0xa2 would need a concurrent non-zero store, and ESP-IDF calls this body only from esp_phy_load_cal_and_init under s_phy_access_lock.",
+        "evidence": "evidence/phy-power-01/README.md; oracle/rv32/verify.py assert_hangs comment",
+        "author": "agent/phy-power",
+        "reviewer": "claude-integrator",
+        "reviewed": "2026-12-03",
+        "review_notes": "Checked against the pinned archives with objdump -dr: the only 'sb ...,229(base)' in libphy.a is register_chipv7_phy .L111+0x1ac; non-libphy archives with undefined phy_param are libbtbb (2 relocs), libbttestmode (2), librftest (141); stores at offset 229 there: librftest test_rf_cal_level 0x4e and phy_init 0x18, both 'sb zero'. The author's 'no other archive references phy_param' was wrong; the conclusion holds. Residual: a store via a base register already offset from phy_param would not match this grep."
+      }
+    ],
+    "set_rx_gain_cal_iq": [
+      {
+        "archive": "libphy.a",
+        "site": "0x23e",
+        "argument": "bge 120, att (the attenuation > 120 clamp). Attenuation starts at 24 per gain (0x134); the only increase (+20) happens when gain_index is already 6; gain_index starts at 2 or 3 and changes by at most 1 per attempt; 4 attempts per gain. From 3 it reaches 6 after 3 attempts, leaving at most one +20 step (44); from 2 none. Decrements never raise attenuation. So attenuation <= 44 at the clamp.",
+        "evidence": "evidence/phy-power-01/README.md; targets/esp32c3/baseline/main/rate_helpers/set_rx_gain_cal_iq.c (oracle-equivalent to retail)",
+        "author": "agent/phy-power",
+        "reviewer": "claude-integrator",
+        "reviewed": "2026-12-03",
+        "review_notes": "Re-derived from the reconstructed loop (tx_gain[gain_index], attempt < 4, +20 only in the gain_index == 6 arm, -20 only at gain_index == 0); maximum 44 confirmed. Sound."
+      }
+    ],
+    "rfrx_sat_check": [
+      {
+        "archive": "libphy.a",
+        "site": "0x2a6",
+        "argument": "bgez on sext16(s1) after the <= 127 clamp in the second loop; the other arm (li s1,0) needs a negative 16-bit attenuation. The second loop tests a6 = u16(A+8), A, A-8, A-16 (0x23e..0x308, stop at u16(A-24)) where A is s1 after the first loop, so the arm needs A in [32760, 32767]. First loop (0x1c4..0x23a, at most 20 passes): it reads the tone power p from the third word g_phyFuns slot 268 writes at sp+60, exits if p-33 <= 2 (unsigned), else A = max(sext16(u16(A) - 4*(34-p)), 120), starting from 80. Slot 268 (0x10c, dc_iq_est) is never patched: phy_get_romfunc_addr's 39 PATCH stores exclude 0x10c and 0x118, g_phyFuns is written only once (phy_init.o's single LO12_S store, = phy_get_romfuncs() = *rom_phyFuns), and no pinned archive (libphy, librftest, libbtbb, libbttestmode, libcoexist, libpp, libnet80211, libbtdm_app) has a non-stack word store at offset 268 or 280. So at runtime slot 268 is the ROM's initial .data_phyrom value, rom_dc_iq_est, which writes word 2 = (linear_to_db(max(acc, 0), 0) + 8) >> 4 through slot 280, likewise rom_linear_to_db. rom_linear_to_db(x, 0) returns 48*e + T[n] with e = 28 - clz(x << 3) floored at 0 (e <= 28) and T the 16-byte ROM table 00 04 08 0c 10 13 16 19 1c 1f 22 24 27 29 2c 2e (max 46): at most 1390, so p is in [0, 87]. Each correction then adds at most 4*(87-34) = 212, so A <= 80 + 20*212 = 4320 (no 16-bit wrap), and A >= 80. The second loop's values are in [64, 4328], so after the clamp s1 is in [64, 127], and bgez is always taken.",
+        "evidence": "pinned libphy.a (sha256 65d3591a...202f) phy_rx_cal.o rfrx_sat_check 0x1c4..0x308; phy_init.o phy_get_romfunc_addr; ESP-IDF esp-rom-elfs 20260528 esp32c3_rev0/rev3/rev101_rom.elf: rom_dc_iq_est, rom_linear_to_db (the same code, only data addresses differ), .data_phyrom slots 0x10c/0x118 (rev3: 0x3fcdf40c = 0x40039e9a, 0x3fcdf418 = 0x40039ff2), linear_to_db table (rev3 0x3ff19c08). The fixture hook in phy_hook_cases/rfrx_sat_check.py feeds slot-268 outputs outside [0, 87]; this proof is about the real ROM callee.",
+        "author": "coord-d8",
+        "reviewer": "claude-integrator",
+        "reviewed": "2026-12-03",
+        "review_notes": "Re-derived from the pinned libphy.a (65d3591a) disassembly: s1=80, s2 counts 0..20, s10=34, s11=120; exit when p-33 <= 2 unsigned (33..35); A = max(sext16(u16(A) - 4*(34-p)), 120); p = word 2 of the buffer at sp+52 filled by g_phyFuns slot 268 (offset 0x10c). phy_get_romfunc_addr's 43 word stores exclude offsets 268 and 280. CORRECTION to the author's statement 'no pinned archive has a non-stack word store at offset 268 or 280': libphy has ten, but all are MMIO register writes (phy_set_11b_param base 0x6001c000, freq_i2c_write_set bases 0x6000e000, ram_pbus_force_mode and phy_close_pa base 0x60006000), not g_phyFuns slots; only libphy, libbtbb, libbttestmode and librftest reference g_phyFuns, and the latter three have no word stores at those offsets. Robustness: even allowing linear_to_db exponents up to 31 (not just 28), p <= 96, A <= 80 + 20*248 = 5040 < 32760, so the bound does not depend on the tighter ROM table claim. Residual as before: a store through a base already offset into the table would not match. Sound. ROM side (author follow-up, re-run with grep -E [[:space:]] after the author found its awk \\s filter never matched under mawk; esp32c3_rev3_rom.elf): non-stack stores at offset 268/280: 7 hits, all classified: r_ecc_point_multiplication_win_256 +0x282 and r_ecc_generate_key256 +0x1ca (BLE ECC work buffer), r_lld_cca_alloc +0x3e/+0x66 (BLE CCA allocation), rom_pbus_force_mode +0x1c/+0x4a and rom_fe_reg_init +0x56 (MMIO 0x60006xxx); stores at 1036/1048 relative to the 0x3fcdf000 base: 1 hit, r_ecc_point_multiplication_win_256 +0x3ba (ECC buffer); stores to rom_phyFuns (1464): only a stack store. None reaches g_phyFuns_instance (0x3fcdf300) or the pointer at 0x3fcdf5b8, so slots 268/280 keep their .data_phyrom values (rom_dc_iq_est, rom_linear_to_db)."
+      }
+    ]
+  }
+}

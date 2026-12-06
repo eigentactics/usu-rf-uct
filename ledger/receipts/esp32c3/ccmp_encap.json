@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_crypto_ccmp.o",
+  "offset": 0,
+  "section": ".text.ccmp_encap"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ccmp_encap",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ccmp_encap.c",
+  "published_sha256": "b05e68416cbcb8189902ce7d58ec5206501e3aaba957e6dc522b341783ff0ae8",
+  "sha256": "580a893ae7e281a89b8a4f1045f53df145cb36f70cb7210645c25873e9d10bbb"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

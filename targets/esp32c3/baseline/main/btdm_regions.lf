@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# The reconstructed IRAM controller's data (targets/esp32c3/gen/data/btdm/*.c, built into
+# libbtdm_app_c3.a by c3_data_members in targets/esp32c3/baseline/CMakeLists.txt) goes where retail's
+# libbtdm_app.a data goes: the same rule as ESP-IDF's components/bt/controller/
+# linker_rw_bt_controller.lf [mapping:btdm], whose start and end symbols this entry assigns
+# again after retail's (now empty) archive, so the regions hold our objects.
+# Checked by tools/bt_regions.py and data_verify.py --retail.
+[mapping:c3_btdm_regions]
+archive: libbtdm_app_c3.a
+entries:
+    * (bt_default);
+        bt_bss -> dram0_bss ALIGN(4) ALIGN(4, post) SURROUND(bt_controller_bss),
+        bt_common -> dram0_bss ALIGN(4) ALIGN(4, post) SURROUND(bt_controller_common),
+        data -> dram0_data ALIGN(4) ALIGN(4, post) SURROUND(bt_controller_data)

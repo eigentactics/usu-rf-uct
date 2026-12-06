@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "librftest.a",
+  "archive_sha256": "2502788b25b8e52d71fdb52ebad4f73ae91a2af949d7444d92010c07ca0dd6b0",
+  "member": "wifi.o",
+  "offset": 0,
+  "section": ".text.esp_set_wifi_index"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_set_wifi_index",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_set_wifi_index.c",
+  "published_sha256": "3aae2fbdcefaa948e825c8e7d6d760a2f51ffafc826152d50dc5adba4e7c9a9c",
+  "sha256": "974c609379774828e92630d58201bbdc980785e4d42c3ba3e864d320ae05cd12"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

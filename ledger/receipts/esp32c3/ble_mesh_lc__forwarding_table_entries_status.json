@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
+  "member": "df_cli.c.o",
+  "offset": 0,
+  "section": ".text.forwarding_table_entries_status"
+ },
+ "branch_coverage": "35/35",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_mesh_lc::forwarding_table_entries_status",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/forwarding_table_entries_status.c",
+  "published_sha256": "bcdbbc856aaa3aa279f5c9af225cb317e603dd51a1f0fa21630151c38dc072af",
+  "sha256": "676e5555ab0a990602b46949ddead34fe40975a4389f34d79cf73e6cc8345e1e"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

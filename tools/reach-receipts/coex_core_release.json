@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "coex_core_release",
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "coexist_core.o",
+  "section": ".iram1.6",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe",
+   "caller": "coex_wifi_release",
+   "site": null,
+   "workload": "romov-coex-02/coex-ctables-r1",
+   "result": "pass",
+   "date": "2026-12-01",
+   "evidence": "evidence/romov-coex-02/reached-p6-coex-c.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe",
+   "caller": "coex_wifi_release",
+   "site": null,
+   "workload": "romov-coex-02/coex-ctables-r2",
+   "result": "pass",
+   "date": "2026-12-01",
+   "evidence": "evidence/romov-coex-02/reached-p6-coex-c.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "0ec934ca228bdd630dd9c719b949b5eaf6157eefeba005a382400f2034ad39cd",
+   "caller": "coex_wifi_release",
+   "site": null,
+   "workload": "romov-coex-02/coex-romtables-r1",
+   "result": "pass",
+   "date": "2026-12-01",
+   "evidence": "evidence/romov-coex-02/reached-p6-coex-rom.json"
+  }
+ ],
+ "observations_total": 4
+}

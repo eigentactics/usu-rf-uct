@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_io.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_stop_parent_reconnection"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_stop_parent_reconnection",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_stop_parent_reconnection.c",
+  "published_sha256": "51147ab4bb3ad05c847f582710a559830d333fe1ba6f81cb1d36b7557e5f8eac",
+  "sha256": "e92203bbd0ddf077ddba414778ea0da756e78af522bda297af919392444a8755"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

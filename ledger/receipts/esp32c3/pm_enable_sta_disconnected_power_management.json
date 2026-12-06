@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "offset": 0,
+  "section": ".text.pm_enable_sta_disconnected_power_management"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pm_enable_sta_disconnected_power_management",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pm_enable_sta_disconnected_power_management.c",
+  "published_sha256": "4537ec6d707f243db56b24fa4a8f5bd5487b766f0917d7e7fd22c23c457a2d25",
+  "sha256": "5acf39acef15e6782347ebff2970e6e6bcdf446a3461c6c668429798fd22efed"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

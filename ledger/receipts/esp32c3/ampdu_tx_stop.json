@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ht.o",
+  "offset": 0,
+  "section": ".text.ampdu_tx_stop"
+ },
+ "branch_coverage": "5/5",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ampdu_tx_stop",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ampdu_tx_stop.c",
+  "published_sha256": "b5eeb61dd94254e1013e24fc83ae1da9a5ae30774ef59ef536ce2dce7dd6c7f4",
+  "sha256": "edb53387450b44d57e3c37a036f2387d23ceda26160089da77d6d500fd224c53"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

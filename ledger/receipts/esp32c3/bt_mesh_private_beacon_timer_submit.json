@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "prb.c.o",
+  "offset": 0,
+  "section": ".text.bt_mesh_private_beacon_timer_submit"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "bt_mesh_private_beacon_timer_submit",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_private_beacon_timer_submit.c",
+  "published_sha256": "ea6b244ed48e1d6e082696fdf260aff21a595efb6320cb7ae5670c602143e61a",
+  "sha256": "d914cf0e758d6b47d6d279d46a4b2f3b271997d5d98e62d315cd18e08c1864bf"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

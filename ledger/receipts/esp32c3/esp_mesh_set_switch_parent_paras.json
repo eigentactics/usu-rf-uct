@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_set_switch_parent_paras"
+ },
+ "branch_coverage": "6/10",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "esp_mesh_set_switch_parent_paras",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_switch_parent_paras.c",
+  "published_sha256": "2c5e321784b828ebf10a2f3e1068507d2d3fb8604073ecc3241370b296c33e11",
+  "sha256": "4b342d732ca339d14349a3df8e89643198590670f6389edfa9ad7f0c8c439761"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_set_event_mask"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_set_event_mask",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_set_event_mask.c",
+  "published_sha256": "14c17b4835ee604f02e785f4f7dd553a57186425e4121b10e055dd6437f7f6f6",
+  "sha256": "7d4e8444f6e3f9ae8156e246fa079407784ac47c074d1b3052f55768cf2ace51"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

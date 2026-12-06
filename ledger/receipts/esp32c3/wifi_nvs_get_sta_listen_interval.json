@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_nvs.o",
+  "offset": 0,
+  "section": ".text.wifi_nvs_get_sta_listen_interval"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "wifi_nvs_get_sta_listen_interval",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "oracle/rv32/candidates/wifi_nvs_get_sta_listen_interval.c",
+  "published_sha256": "3b6efd50e2b68751117a70c75e4e84e257845a9409b3a8b8809550e5c920839d",
+  "sha256": "1e73212f3e8874c272f730d4f6cfe9eca7b2585da3349293afd448770ff45cb7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

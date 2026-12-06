@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "hal_external_coexist.o",
+  "offset": 0,
+  "section": ".text.hal_disable_extern_coex"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "hal_disable_extern_coex",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/hal_disable_extern_coex.c",
+  "published_sha256": "512e2425a08d968142876d058fd3ebcaf27ed663e6de40cd2ed350cc09129c13",
+  "sha256": "7447f71e986e86d2f34223fe99dc9cbddd8022d2024db8fbd246cf19c91a95f7"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

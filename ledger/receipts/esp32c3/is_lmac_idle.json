@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "offset": 0,
+  "section": ".wifi0iram.28"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "is_lmac_idle",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/is_lmac_idle.c",
+  "published_sha256": "5f8843c5e14cee503c41209c6fb03b0728595683fe1268a9741a51a5247702ce",
+  "sha256": "5032c84ac70ec33936094dca51b6289f44ee7ad417d047e738d27cee5c32e90b"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

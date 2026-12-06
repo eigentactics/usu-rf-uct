@@ -1,0 +1,44 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ampdu_dispatch",
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_ht.o",
+  "section": ".wifirxiram.36",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed",
+   "caller": "ieee80211_ampdu_reorder",
+   "site": null,
+   "workload": "romov-cov-01/control-cov-r1",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-01/reached.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed",
+   "caller": "ieee80211_ampdu_reorder",
+   "site": null,
+   "workload": "romov-cov-01/control-cov-r2",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-01/reached.json"
+  },
+  {
+   "method": "override",
+   "image_sha256": "99ec2d88c18440e641def71e3c11629e616713a096bd04704799c12b4d18fded",
+   "caller": "ieee80211_ampdu_reorder",
+   "site": null,
+   "workload": "romov-cov-01/control-covc-r1",
+   "result": "pass",
+   "date": "2026-11-30",
+   "evidence": "evidence/romov-cov-01/reached.json"
+  }
+ ],
+ "observations_total": 14
+}

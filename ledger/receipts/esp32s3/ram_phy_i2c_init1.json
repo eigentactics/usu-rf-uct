@@ -1,0 +1,82 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+  "member": "phy_i2c.o",
+  "offset": 252,
+  "section": ".iram1"
+ },
+ "branch_coverage": "2/2",
+ "date": "2026-12-05",
+ "engines": {
+  "dual_engine": "agree",
+  "identities": {
+   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "283a71686ddca50f",
+   "ucxt": "c4013fcd64da7452",
+   "xtemu": "a4cb59f6e0edae10"
+  },
+  "used": [
+   "xtemu",
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "fixture-held",
+ "fixture": {
+  "case_set_sha256": "1758e83c8d437f8367f8520f7cd87f8c160459d65285eb99e40ae2f3d5dc28d1",
+  "cases": 146,
+  "digest": null,
+  "held": true,
+  "unclassified_survivors": 6,
+  "validated": false
+ },
+ "historical": false,
+ "ledger_key": "ram_phy_i2c_init1",
+ "mutation_sweep": {
+  "by_kind": {
+   "data": {
+    "caught": 0,
+    "survivors": 0,
+    "tried": 0
+   },
+   "immediate": {
+    "caught": 246,
+    "survivors": 4,
+    "tried": 250
+   },
+   "instruction": {
+    "caught": 251,
+    "survivors": 4,
+    "tried": 255
+   },
+   "literal": {
+    "caught": 163,
+    "survivors": 0,
+    "tried": 163
+   }
+  },
+  "caught": 660,
+  "survivor_approval": "pending",
+  "survivor_classes": {
+   "equivalent": 2,
+   "outside-domain": 0
+  },
+  "survivors": 8,
+  "tried": 668,
+  "unreviewed_survivors": 6
+ },
+ "oracle": {
+  "family": "phy_auto",
+  "oracle_files_sha256": "443f176c9cd9a237c7b284018abdf56539cd80df2b734484dc2673d904d24a89",
+  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+ },
+ "outcome": "accepted_held",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "closure_sha256": "7f702a0f64aa447e936988630b1617d416487644e23c9ac688abd9f6a352202c",
+  "kind": "claude-writer",
+  "path": "oracle/xtensa/oracle/candidates/phy/ram_phy_i2c_init1.c",
+  "sha256": "1a5af84b4a583bbd9973b966f27f6354864c722e8ca900297794125df5aa4034"
+ },
+ "target": "ESP32-S3 ESP-IDF v6.1.1"
+}

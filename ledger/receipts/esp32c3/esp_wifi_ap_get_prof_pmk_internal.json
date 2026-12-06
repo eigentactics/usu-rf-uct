@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_supplicant.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_ap_get_prof_pmk_internal"
+ },
+ "branch_coverage": null,
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_ap_get_prof_pmk_internal",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_ap_get_prof_pmk_internal.c",
+  "published_sha256": "14f8db5b41193502a08a4b71d27c7c7291b6ce1436cb10a9aeec73b2fdbf1d66",
+  "sha256": "2c2cb1fe9418efaa345df2ea17a891d5a14379531caca5d7ec15c3d23fa542f6"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libnet80211.a",
+  "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+  "member": "ieee80211_api.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_sta_get_rssi"
+ },
+ "branch_coverage": "3/3",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_sta_get_rssi",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_sta_get_rssi.c",
+  "published_sha256": "aad91a59e46154da37b4ca45b805a7eee69bb9cee7f73ba17f44d32077022b25",
+  "sha256": "45e1f4a0e89905bb9993191040388bfc8774120f7d637d64efe4ed7b52eed30d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

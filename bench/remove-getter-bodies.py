@@ -1,0 +1,1 @@
+../tools/remove-getter-bodies.py

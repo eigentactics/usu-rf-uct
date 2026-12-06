@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "trc.o",
+  "offset": 0,
+  "section": ".text.rx11NRate2AMPDULimit"
+ },
+ "branch_coverage": "1/1",
+ "coverage": "whole",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "rx11NRate2AMPDULimit",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/rx11NRate2AMPDULimit.c",
+  "published_sha256": "eda0d9df9f624134ed432b1587ae0bd6c494c6b1a4c286fa20b81b9735a883ea",
+  "sha256": "4a33589d24d1002cb595d347d77ce87922785e27f4a38e86a032c37320b7f312"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

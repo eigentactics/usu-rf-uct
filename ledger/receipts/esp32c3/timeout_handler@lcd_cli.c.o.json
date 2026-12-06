@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "4f006a2ce8968ce5bde2d4159da04924139b7da62131c3b8be72b2aa6fa2e228",
+  "member": "lcd_cli.c.o",
+  "offset": 0,
+  "section": ".text.timeout_handler"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "timeout_handler@lcd_cli.c.o",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/w60_lcd_cli_timeout_handler.c",
+  "published_sha256": "3d05f4eb095d611b2a6559ab1e1cc3e2be6e2024c8a3253fe87480e696d67e9d",
+  "sha256": "a4ca25755ad60673e99b96639f6be91a2496c075e4c5ec51320cb51858743e1d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

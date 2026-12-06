@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "PS mesh"
+    config APP_MESH_ROUTER_SSID
+        string "Router (rig AP) SSID"
+        default "usu-test"
+    config APP_MESH_ROUTER_PASSWORD
+        string "Router passphrase"
+        default ""
+    config APP_MESH_CHANNEL
+        int "Mesh channel (stay off 11: production mesh)"
+        default 6
+        range 1 13
+    config APP_MESH_ROLE
+        int "Role: 0 self-organized, 1 fixed root, 2 fixed-root network node"
+        default 0
+        range 0 2
+    config APP_MESH_PS_DEV_DUTY
+        int "Mesh PS device duty cycle (%)"
+        default 10
+        range 1 100
+    config APP_MESH_PS_NWK_DUTY
+        int "Mesh PS network duty cycle (%)"
+        default 10
+        range 1 100
+    config APP_MESH_SEND_MS
+        int "Non-root: send a small packet to the root every N ms (0: never)"
+        default 5000
+    config APP_PWR_REPORT_MS
+        int "power_trace summary period (ms)"
+        default 10000
+endmenu

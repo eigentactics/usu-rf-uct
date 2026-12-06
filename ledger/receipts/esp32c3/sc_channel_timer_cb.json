@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_sniffer.o",
+  "offset": 0,
+  "section": ".text.sc_channel_timer_cb"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "sc_channel_timer_cb",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/sc_channel_timer_cb.c",
+  "published_sha256": "41d6ca442831d5549e882de84e4e368ea107112ddef6db89ce9fab9eea0221a7",
+  "sha256": "cee75b80f434728e0b1fb4e8d4487bd48e1fbc72762f68c34d5e901796a6064a"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

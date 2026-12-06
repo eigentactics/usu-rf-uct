@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libopenthread_br.a",
+  "archive_sha256": "c652d2dadad991cbf6a9744d2bcb88a9f51b4877076c9adbc6d3610923eb2bed",
+  "member": "esp_openthread_infra_if.cpp.obj",
+  "offset": 0,
+  "section": ".text.otPlatInfraIfSendIcmp6Nd"
+ },
+ "branch_coverage": "6/6",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "otPlatInfraIfSendIcmp6Nd",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/otPlatInfraIfSendIcmp6Nd.c",
+  "published_sha256": "3839a631301f0464c2836c00ccca09c762b43a3a255aa7c1fef7cdf9af5a381c",
+  "sha256": "4ebb15d79d445c1841f8c560c0232ff1165ca41726c4a735724d7ed247a2005d"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

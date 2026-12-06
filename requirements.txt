@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Python dependencies of the tools and oracles (tier 1 and 2 of tools/check.sh), pinned.
+# Supported and tested: CPython 3.10, 3.12 and 3.14 (see pyproject.toml, docs/RELEASE.md).
+# ESP-IDF's own Python environment (v6.1.1) already has pyelftools and pyserial at these versions.
+pyelftools==0.33
+pyserial==3.5
+# GPL-2.0, a separate runtime dependency of the RV32 oracle (not part of this repository).
+# The Xtensa cross-check needs the unicorn-xtensa fork instead; see oracle/README.md.
+unicorn==2.1.4

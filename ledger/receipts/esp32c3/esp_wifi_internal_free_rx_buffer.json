@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "offset": 0,
+  "section": ".text.esp_wifi_internal_free_rx_buffer"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_wifi_internal_free_rx_buffer",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_free_rx_buffer.c",
+  "published_sha256": "01d58c8ae299677eeb362aa1fe6f96ce96794f914dee2d925bd863e979386369",
+  "sha256": "6c1edbc97fef0491012cddc956f86ad6d323e03fd4da9e16e241ad6b7f519334"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_track.o",
+  "offset": 0,
+  "section": ".text.pa_i2c_track"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "pa_i2c_track",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/pa_i2c_track.c",
+  "published_sha256": "b18d421e640b8e4d571026b6e7e3b04b2c5f8a46a308af7372be09b9a6195c4a",
+  "sha256": "1821f6b1e5df09c7acd77543078b53bc94c8241881b3b192c16dec88ecd944ae"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

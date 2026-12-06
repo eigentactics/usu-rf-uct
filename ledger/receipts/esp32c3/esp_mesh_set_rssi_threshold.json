@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_parent.o",
+  "offset": 0,
+  "section": ".text.esp_mesh_set_rssi_threshold"
+ },
+ "branch_coverage": "2/2",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "esp_mesh_set_rssi_threshold",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_rssi_threshold.c",
+  "published_sha256": "7d502c66ff0f954f6ea58d241616b8821158af47dd058b0818abc90fb6d0e9b2",
+  "sha256": "2df03bd9746a933d12542416cc19c6c743c4dcaf2523b60d4c0085bac046a7e5"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "HTTP SoftAP"
+    config APP_SOFTAP_SSID
+        string "SoftAP SSID"
+        default "usu-softap"
+    config APP_SOFTAP_PASSWORD
+        string "SoftAP passphrase (WPA2-PSK or WPA3-SAE)"
+        default ""
+    config APP_SOFTAP_CHANNEL
+        int "SoftAP channel"
+        range 1 13
+        default 6
+    config APP_SOFTAP_SAE
+        bool "WPA3-SAE (PMF required) instead of WPA2-PSK (PMF off)"
+        default n
+endmenu

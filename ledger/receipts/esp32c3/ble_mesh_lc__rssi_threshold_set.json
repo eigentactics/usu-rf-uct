@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
+  "member": "df_srv.c.o",
+  "offset": 0,
+  "section": ".text.rssi_threshold_set"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_mesh_lc::rssi_threshold_set",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/rssi_threshold_set.c",
+  "published_sha256": "561fe74c6bfc89443fe9d5bccdd4e4e780a164dab16498f5b1d168694cec670c",
+  "sha256": "b64b432bd81f6b1b48b08d0ce8de23b2bedf729f8c4e13e0070d35e2b6f0307f"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

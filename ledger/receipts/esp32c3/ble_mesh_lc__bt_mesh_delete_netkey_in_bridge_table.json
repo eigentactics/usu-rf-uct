@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libble_mesh.a",
+  "archive_sha256": "faea63b284dd3d8bb88473a075383773c191cfd92abf5e2caa2f765480e70c17",
+  "member": "brc_srv.c.o",
+  "offset": 0,
+  "section": ".text.bt_mesh_delete_netkey_in_bridge_table"
+ },
+ "branch_coverage": "4/4",
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_mesh_lc::bt_mesh_delete_netkey_in_bridge_table",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_delete_netkey_in_bridge_table.c",
+  "published_sha256": "4191d48cfea8d1120703e11c77922ebbce004fdda74cc8458d81295cb15c77fb",
+  "sha256": "97994cdba0b62860bfa98c59cb039d131f4283afffc1e7a2cc1704b09cbe5c24"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

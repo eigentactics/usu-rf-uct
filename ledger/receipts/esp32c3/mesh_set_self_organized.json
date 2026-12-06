@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_io.o",
+  "offset": 0,
+  "section": ".text.mesh_set_self_organized"
+ },
+ "branch_coverage": "9/11",
+ "coverage": "candidate",
+ "evidence_strength": "partial",
+ "historical": true,
+ "ledger_key": "mesh_set_self_organized",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_set_self_organized.c",
+  "published_sha256": "13847f1f5d1f2aff0d8855f28267422291160be82ec756791651e3098a0393cc",
+  "sha256": "91efa8d8690f63f542b46455c64ba02c2c82e3f65fbafa97b9bc9dda982adad0"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}

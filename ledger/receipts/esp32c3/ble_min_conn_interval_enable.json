@@ -1,0 +1,22 @@
+{
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "offset": 0,
+  "section": ".text.ble_min_conn_interval_enable"
+ },
+ "branch_coverage": null,
+ "coverage": "candidate",
+ "evidence_strength": "strong",
+ "historical": true,
+ "ledger_key": "ble_min_conn_interval_enable",
+ "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "schema": "usu-grade-receipt/1",
+ "source": {
+  "path": "targets/esp32c3/baseline/main/rate_helpers/ble_min_conn_interval_enable.c",
+  "published_sha256": "09b08b02ab51b87b7767fefbf767ddfed6d1b77e2d9e8f8e6a75bb1f7394b005",
+  "sha256": "d77784a59643cdd3200143a6fc51f9e7f8bbf1a95eaff9245b6cf4811b2da168"
+ },
+ "target": "ESP32-C3 ESP-IDF v6.1.1"
+}
