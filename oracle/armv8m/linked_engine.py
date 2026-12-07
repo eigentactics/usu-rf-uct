@@ -78,7 +78,8 @@ class Outcome:
     writes: tuple                    # ordered writes to the device RAM (address, size, value)
     calls: tuple                     # ordered watched-callee entries with the arguments compared for each
     trace: tuple | None = None       # (pc, r0..r12, sp, lr, apsr) before each executed instruction in the range
-    path: tuple | None = None        # (count, digest) of the translated blocks entered outside the traced range
+    path: bytes | None = None        # addresses of the blocks entered outside the traced range, 4 bytes each
+    order: bytes = b""               # which log each effect went to, in the order they happened: t, w or c
 
 
 def boundary(random):
@@ -122,14 +123,15 @@ class Machine:
         self.traffic = []
         self.writes = []
         self.calls = []
+        self.order = bytearray()
         self.replaced = ()
         self.trace = None
         self.random = None
-        self.inject = None
-        self.arrivals = 0
+        self.inject = ()
+        self.arrivals = []
         self.reads = None
         self.tracing = False
-        self.blocks, self.path = 0, None
+        self.path = None
         self._build()
 
     def _build(self):
@@ -201,13 +203,16 @@ class Machine:
         self._leave_it_state(uc)
         if access == UC_MEM_WRITE:
             self.traffic.append((address, size, value & ((1 << (8 * size)) - 1)))
+            self.order += b"t"
         else:
             self.traffic.append((address, size))
+            self.order += b"t"
 
     def _store(self, uc, access, address, size, value, _):
         # A store that repeats what the word already holds would not show in the final RAM.
         self._leave_it_state(uc)
         self.writes.append((address, size, value & ((1 << (8 * size)) - 1)))
+        self.order += b"w"
 
     def _callee(self, uc, address, size, _):
         stack = uc.reg_read(UC_ARM_REG_SP)
@@ -220,6 +225,7 @@ class Machine:
                 value = ("frame", bytes(uc.mem_read(value, 8)))
             arguments.append(value)
         self.calls.append((address, *arguments))
+        self.order += b"c"
         if address in self.replaced:
             # An arbitrary AAPCS callee: any result, scratch registers and flags.
             for register in (*GENERAL[:4], UC_ARM_REG_R12):
@@ -231,9 +237,10 @@ class Machine:
     def _step(self, uc, address, size, _):
         if not self.tracing:
             return
-        inject = self.inject
-        if inject is not None and address == inject.pc:
-            if self.arrivals == inject.occurrence:
+        for number, inject in enumerate(self.inject):
+            if address != inject.pc:
+                continue
+            if self.arrivals[number] == inject.occurrence:
                 for name, value in inject.state:
                     if name == "flags":
                         uc.reg_write(UC_ARM_REG_APSR, (uc.reg_read(UC_ARM_REG_APSR) & 0x0fffffff) | (value & 15) << 28)
@@ -241,25 +248,26 @@ class Machine:
                         uc.reg_write(STATE[NAMES.index(name)], value)
                 for target, data in inject.memory:
                     uc.mem_write(target, data)
-            self.arrivals += 1
+            self.arrivals[number] += 1
         self.trace.append((address, *(uc.reg_read(register) for register in STATE),
                            uc.reg_read(UC_ARM_REG_APSR) & APSR_BITS))
 
     def _block(self, uc, address, size, _):
         if self.tracing and not self.range[0] <= address < self.range[1]:
-            self.blocks += 1
-            self.path.update(address.to_bytes(4, "little"))
+            self.path += address.to_bytes(4, "little")
 
     def _read(self, uc, access, address, size, value, _):
         self._leave_it_state(uc)
         if self.reads is not None:
             self.reads.add(address & -4)
 
-    def run(self, entry, case, *, trace=False, inject=None, reads=None):
+    def run(self, entry, case, *, trace=False, inject=None, reads=None, budget=None):
         """Call `entry` with the case's state.
 
         `trace` records the machine's body range, `inject` changes state at one
-        traced instruction, and `reads` collects the device-RAM words read.
+        traced instruction (or at several, given a sequence of injections),
+        `reads` collects the device-RAM words read, and `budget` replaces the
+        machine's instruction budget for this run.
         """
         uc = self.uc
         self.case = case
@@ -297,18 +305,19 @@ class Machine:
         for register in MASKS:
             uc.reg_write(register, 0)
         uc.reg_write(UC_ARM_REG_PRIMASK, case.primask & 1)
-        self.traffic, self.calls, self.writes = [], [], []
+        self.traffic, self.calls, self.writes, self.order = [], [], [], bytearray()
         if trace and self.range is None:
             raise ValueError("this machine was built without a body range to trace")
-        if inject is not None and not trace:
+        injections = () if inject is None else (inject,) if isinstance(inject, Injection) else tuple(inject)
+        if injections and not trace:
             raise ValueError("an injection needs a traced run")
         self.trace = [] if trace else None
         self.tracing = bool(trace)
-        self.inject, self.arrivals, self.reads = inject, 0, reads
-        self.blocks, self.path = 0, sha256()
+        self.inject, self.arrivals, self.reads = injections, [0] * len(injections), reads
+        self.path = bytearray()
         error = None
         try:
-            uc.emu_start(entry | 1, RETURN, count=self.budget)
+            uc.emu_start(entry | 1, RETURN, count=budget or self.budget)
             if uc.reg_read(UC_ARM_REG_PC) != RETURN:
                 error = "budget"
         except UcError as fault:
@@ -330,7 +339,7 @@ class Machine:
                          sha256(memory[:low] + memory[high:]).hexdigest(), sha256(memory[low:high]).hexdigest(),
                          devices.hexdigest(), tuple(self.traffic), tuple(self.writes), tuple(self.calls),
                          None if self.trace is None else tuple(self.trace),
-                         (self.blocks, self.path.hexdigest()) if trace else None)
+                         bytes(self.path) if trace else None, bytes(self.order))
         if error:
             # A fault leaves the core in an exception state and a cut-off run stops anywhere.
             self._build()

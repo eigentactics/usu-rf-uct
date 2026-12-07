@@ -26,6 +26,7 @@ tier1() {
     step 1 "S3 reach: receipts bound to published evidence"; $PY -B tools/s3_reach_check.py
     step 1 "grading receipts bind the published sources"; $PY -B tools/grade_receipts.py check
     step 1 "C3 published sources: every post-grade edit has a rebind record"; $PY -B tools/c3_published_rebinds.py check
+    step 1 "C3 strength: no strong body on unproven exemptions; never-executed and unreproduced ratchets"; $PY -B tools/strength_audit.py check
     step 1 "generated linker fragments";   $PY -B tools/gen-wifi-iram-lf.py --check
                                            $PY -B tools/gen-btdm-iram-lf.py --check
     step 1 "case-regeneration planner";    oracle/regenerate-cases.py --dry-run | tail -1

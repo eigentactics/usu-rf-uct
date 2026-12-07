@@ -148,10 +148,24 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             else:
                 lay_writes.append((arena + off, bytes([idx_c & 3] + [0] * (sz - 1))))
         if name == "r_bigHexInversion256":
+            # Real inversions (c3-reach 2026-12-07): the old cases packed count 0, so the loop never
+            # ran, and the r_modules_funcs_p slots it calls were no-op stubs; the source hung on every
+            # real input on the board. Each case now inverts a field element modulo a prime written
+            # to bigHexP256, and wave54_callbacks.observe() gives slots 860/936/952/956 their
+            # arithmetic, so the loop runs to its tie and a body that does not return fails the
+            # instruction bound.
+            modulus, value = w54.INVERSION_CASES[idx_c]
             raw_args = (bufs[0], bufs[1])
-            bh = pack("<8III", 3 + 2 * (idx_c & 3), 0, 0, 0, 0, 0, 0, 0, 1, 0) + bytes(0x160 - 40)
+            bh = w54.bighex(value) + bytes(0x160 - 44)
             buf_writes = [(bufs[0], bh), *[(b, bytes(0x160)) for b in bufs[1:]]]
-            yield case(raw_args, [(arena + 0x890, pack("<I", mmio_seed)), (w54.RET_SLOT, pack("<I", w54.ENV_BUF + 0x800)), *lay_writes, *buf_writes])
+            # bigHexP256 lies past the arena (LAYOUT offset 0x10700): an overlay, compared as a world range.
+            from targets import CaseMemory
+            args_c, raw = case(raw_args, [(arena + 0x890, pack("<I", mmio_seed)), (w54.RET_SLOT, pack("<I", w54.ENV_BUF + 0x800)),
+                                          *[(a, d) for a, d in lay_writes if a < arena + 0x4000], *buf_writes])
+            mem = CaseMemory(raw)
+            mem.overlay = ((arena + w54.LAYOUT["bigHexP256"][1], w54.bighex(modulus)),)
+            mem.world_ranges = ((arena + w54.LAYOUT["bigHexP256"][1], 44),)
+            yield args_c, mem
             continue
         buf_writes = [(b, pack("<I", bufs[5]) * (0x160 // 4) if (bi == 0 and name in ("r_hci_build_acl_data", "f_hci_le_set_ext_adv_data_cmd_handler", "f_hci_le_set_ext_scan_rsp_data_cmd_handler", "f_hci_le_set_per_adv_data_cmd_handler")) else bytes(((j + idx_c) & 3) for j in range(0x160))) for bi, b in enumerate(bufs)]
         if name == "r_lld_cca_chan_sel_1" and idx_c == 3:

@@ -53,9 +53,38 @@ def state_difference(retail, mutant):
     return frozenset(names | {name for name, mask in zip(FLAG_NAMES, FLAG_MASKS) if changed & mask})
 
 
-def observable_difference(retail, mutant, result_words):
-    """What a caller following the AAPCS, the memory or the devices can see differ at exit."""
+# The ordered logs of a run, and `order`: which log each effect went to, in the order they happened.
+EFFECTS = (("memory traffic", "writes"), ("peripheral traffic", "traffic"), ("calls", "calls"))
+
+
+def extends(short, long):
+    """Is one ordered log the start of the other?"""
+    return len(short) <= len(long) and long[:len(short)] == short
+
+
+def observable_difference(retail, mutant, result_words, early=None):
+    """What a caller following the AAPCS, the memory or the devices can see differ at exit.
+
+    A retail run that does not return (a failed assertion loops in the linked
+    image) is cut at the instruction budget.  It has no exit state, and two
+    cut runs stop at unrelated points, so its effects are compared as
+    sequences: `mutant` ran for twice the budget and must repeat every effect
+    of retail in order, and `early`, the mutant after half the budget, must
+    have done nothing retail does not do.  A mutant more than twice as fast
+    or as slow as retail fails that, and counts as different.  An effect the
+    mutant adds later than half the budget into its run, after everything
+    retail did, is not seen.
+    """
     found = []
+    if retail.error == "budget":
+        if mutant.error != "budget":
+            return [f"completion ({mutant.error or 'returns'})"]
+        for name, log in (*EFFECTS, ("order of effects", "order")):
+            if not extends(getattr(retail, log), getattr(mutant, log)) or (
+                    early is not None and not extends(getattr(early, log), getattr(retail, log))):
+                found.append(name)
+        # Effects out of order usually show in a log of their own as well.
+        return found[:-1] if len(found) > 1 and found[-1] == "order of effects" else found
     if retail.error != mutant.error:
         found.append(f"completion ({mutant.error or 'returns'})")
     found += [name for index, name in enumerate(STATE_NAMES)
@@ -71,11 +100,15 @@ def observable_difference(retail, mutant, result_words):
         found.append("peripheral state")
     if retail.calls != mutant.calls:
         found.append("calls")
+    if retail.order != mutant.order and not {"memory traffic", "peripheral traffic", "calls"} & set(found):
+        found.append("order of effects")         # the same stores, device accesses and calls, interleaved differently
     return found
 
 
 def scratch_difference(retail, mutant, result_words):
-    """Exit state that differs but that the AAPCS leaves to the callee."""
+    """Exit state that differs but that the AAPCS leaves to the callee; a cut run has none."""
+    if retail.error:
+        return frozenset()
     names = {name for index, name in enumerate(STATE_NAMES)
              if index >= result_words and name not in SAVED and retail.registers[index] != mutant.registers[index]}
     changed = retail.apsr ^ mutant.apsr
@@ -126,6 +159,7 @@ class Measurement:
     identical: int = 0
     diverged: int = 0
     off_boundary: bool = False
+    unaligned: int = 0                                # non-returning cases whose runs could not be put in step
     differing: set = field(default_factory=set)       # registers and flags that differ in lockstep or at exit
     live: Counter = field(default_factory=Counter)    # (offset or "return", name): walked live while differing
     consumers: dict = field(default_factory=dict)     # (instruction offset, name) -> kind of read
@@ -134,13 +168,17 @@ class Measurement:
     dead_stack: int = 0
     callee_paths: int = 0                             # cases where code outside the body ran a different path
     joins: Counter = field(default_factory=Counter)   # instruction offset (or "return") where diverged runs rejoin
-    transient: set = field(default_factory=set)       # names that differ only between a divergence and its join
+    transient: set = field(default_factory=set)       # names that differ between a divergence and its join
+    settled: set = field(default_factory=set)         # names that differ anywhere else: before, after, or at exit
+    revealed: set = field(default_factory=set)        # names that differ, dead, in agreeing runs with varied operands
     # What each run did on its own between a divergence and the join:
     decisions: dict = field(default_factory=dict)     # (side, offset, occurrence) -> offsets it went to next
     examples: dict = field(default_factory=dict)      # the same key -> [(case index, trace index, shared start)]
     one_sided: Counter = field(default_factory=Counter)   # (side, offset, kind): calls, stores and loads there
     returns: dict = field(default_factory=dict)       # (offset left from, offset come back to): only the mutant does
     dependent: list = field(default_factory=list)     # decisions there whose outcome rests on the domain
+    zero_divides: Counter = field(default_factory=Counter)   # (side, offset): a divide by zero only that run does
+    parted: list = field(default_factory=list)        # returning cases whose runs took different paths
 
 
 def derive_rule(measured, *, exact=None, masked=None, bound=None):
@@ -157,6 +195,8 @@ def derive_rule(measured, *, exact=None, masked=None, bound=None):
         return None, "unreached: no case executes the changed instruction"
     if measured.off_boundary:
         return None, "the mutant runs bytes that are not retail instructions"
+    if measured.unaligned:
+        return None, "a run that does not return could not be put in step with retail after the runs part"
     if measured.callee_paths:
         if bound:
             return "R-RANGE", "a callee takes a different path, and the result agrees on the stated domain"
@@ -169,12 +209,22 @@ def derive_rule(measured, *, exact=None, masked=None, bound=None):
                       "R-RANGE needs a stated bound")
     if measured.dependent:
         if bound:
-            return "R-RANGE", ("a decision that only one run takes rests on an input that changes the result "
-                               "when varied; the result agrees on the stated domain")
-        return None, ("a decision that only one run takes rests on an input that changes the result when "
-                      "varied, or that could not be varied: R-RANGE needs a stated bound")
+            return "R-RANGE", ("a decision that only one run takes, or that the substitution changes, rests on "
+                               "an input that changes the result when varied; the result agrees on the stated "
+                               "domain")
+        return None, ("a decision that only one run takes, or that the substitution changes, rests on an input "
+                      "that changes the result when varied, or that could not be varied: R-RANGE needs a stated "
+                      "bound")
+    if measured.zero_divides:
+        if bound:
+            return "R-RANGE", ("one run divides by zero where the other does not divide, which gives 0 only with "
+                               "the division trap off; the result agrees on the stated domain")
+        return None, ("one run divides by zero where the other does not divide, which gives 0 only with the "
+                      "division trap off (CCR.DIV_0_TRP): R-RANGE needs a stated bound")
     names = measured.differing
     where = "where the runs are in lockstep" if measured.diverged else "at any instruction"
+    flags = sorted(names & set(FLAG_NAMES))
+    changed = sorted(names - set(FLAG_NAMES))
     if not names:
         if measured.dead_stack:
             return None, "only the dead stack differs: R-SCRATCH is argued in review, not measured here"
@@ -185,9 +235,17 @@ def derive_rule(measured, *, exact=None, masked=None, bound=None):
         if exact is False:
             return None, f"no register or flag differs {where} over a range of operands: R-RANGE needs a stated bound"
         return None, "no register or flag differs, but the operand analysis is missing"
-    flags = sorted(names & set(FLAG_NAMES))
-    changed = sorted(names - set(FLAG_NAMES))
+    if exact is False:
+        # What differs on the cases may be dead, and still the rest agrees only for some operands.
+        only = f"only {', '.join(changed + flags)} differ{'s' if len(names) == 1 else ''} on the cases"
+        if bound:
+            return "R-RANGE", f"{only}; the forms agree in everything else only over the stated operand range"
+        return None, (f"{only}, but the forms agree in everything else only over a range of operands: "
+                      "R-RANGE needs a stated bound")
     if not measured.live:
+        if exact is not True:
+            return None, f"{', '.join(changed + flags)} differ and the walk finds no reader, but the operand " \
+                         "analysis is missing"
         if changed:
             return "R-DEADREG", f"{', '.join(changed + flags)} differ and the walk finds no reader"
         return "R-FLAGS", f"{', '.join(flags)} differ and the walk finds no reader"
@@ -307,6 +365,14 @@ def decides_on(instruction):
     return frozenset()
 
 
+def divides_by_zero(instruction, state):
+    """Does this instruction, run from this trace state, divide by zero?"""
+    if instruction is None or instruction.op not in {"udiv", "sdiv"} or not instruction.operands:
+        return False
+    divisor = instruction.operands[-1]
+    return divisor in STATE_NAMES and state[1 + STATE_NAMES.index(divisor)] == 0
+
+
 def strays(body, site, mutant_instruction, trace):
     """Out-of-body transfers of one run that do not come back where they should: (from, to) offsets.
 
@@ -329,7 +395,30 @@ def strays(body, site, mutant_instruction, trace):
     return found
 
 
-def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0):
+def align_cut(retail, mutant, window=256):
+    """Length to cut a non-returning mutant trace to, so that both traces end alike; None if there is none.
+
+    The runs stop at unrelated points and the mutant ran for longer.  Past
+    the shared start, this looks for the earliest pair of positions from
+    which the rest of the retail trace is repeated by the mutant.
+    """
+    shared = 0
+    limit = min(len(retail), len(mutant))
+    while shared < limit and retail[shared][0] == mutant[shared][0]:
+        shared += 1
+    if shared == len(retail):
+        return shared
+    for total in range(2 * window + 1):
+        for ahead in range(max(0, total - window), min(total, window) + 1):
+            first, second = shared + ahead, shared + total - ahead
+            rest = len(retail) - first
+            if rest > 0 and second + rest <= len(mutant) and all(
+                    retail[first + step][0] == mutant[second + step][0] for step in range(rest)):
+                return second + rest
+    return None
+
+
+def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0, early=None):
     """Fold one case's lockstep comparison into the measurement.  Both outcomes carry traces.
 
     While the runs execute the same instructions every difference is checked
@@ -340,9 +429,21 @@ def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0
     run's stretch is examined on its own: every decision with where it went,
     every call, store and load, and every transfer out of the body with
     where it came back.  `index` identifies the case for later analysis.
+
+    A retail run that does not return has no exit state.  Its mutant ran for
+    longer (see `observable_difference`), and its trace is cut where it has
+    repeated the rest of retail's.
     """
-    step = lockstep(retail.trace, mutant.trace)
-    measured.reached += any(entry[0] == site for entry in retail.trace)
+    cut = retail.error == "budget"
+    retail_trace, mutant_trace = retail.trace, mutant.trace
+    measured.reached += any(entry[0] == site for entry in retail_trace)
+    if cut:
+        keep = align_cut(retail_trace, mutant_trace)
+        if keep is None:
+            measured.unaligned += 1
+            return None
+        mutant_trace = mutant_trace[:keep]
+    step = lockstep(retail_trace, mutant_trace)
     measured.diverged += step.diverged
     known = body.instructions
     if any(pc not in known or known[pc].op.startswith(".") for pc in step.mutant_only) or any(
@@ -360,40 +461,46 @@ def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0
 
     pending = {}
     silent = True
-    for _, pc, names in step.prefix:
+
+    def aligned(entries):
+        """Check every difference at instructions both runs execute against the walk."""
+        for _, pc, names in entries:
+            measured.differing |= names
+            live, read, kind = facts(pc, names)
+            for name in list(pending):
+                if name not in live:
+                    # The walk kept it live on some path, yet this run never read it.
+                    measured.unexercised.add(pending.pop(name))
+            for name in live:
+                key = (pc - body.start, name)
+                measured.live[key] += 1
+                if name in read:
+                    measured.consumers[key] = kind
+                    pending.pop(name, None)
+                else:
+                    pending.setdefault(name, key)
+
+    aligned(step.prefix)
+    for _, _, names in step.prefix:
         silent = silent and not names
-        measured.differing |= names
-        live, read, kind = facts(pc, names)
-        for name in list(pending):
-            if name not in live:
-                # The walk kept it live on some path, yet this run never read it.
-                measured.unexercised.add(pending.pop(name))
-        for name in live:
-            key = (pc - body.start, name)
-            measured.live[key] += 1
-            if name in read:
-                measured.consumers[key] = kind
-                pending.pop(name, None)
-            else:
-                pending.setdefault(name, key)
+        measured.settled |= names
     join = len(step.suffix)
     while join and not facts(step.suffix[join - 1][1], step.suffix[join - 1][2])[0]:
         join -= 1
-    for _, pc, names in step.suffix[:join]:
+    # The common tail before the join is aligned code like the start: a difference read there is read.
+    aligned(step.suffix[:join])
+    for _, _, names in step.suffix[:join]:
         silent = False
         measured.transient |= names
-        live, read, kind = facts(pc, names)
-        for name in live & read:
-            if kind != "data":
-                measured.live[pc - body.start, name] += 1
-                measured.consumers[pc - body.start, name] = kind
-    for _, pc, names in step.suffix[join:]:
+    for _, _, names in step.suffix[join:]:
         silent = silent and not names
         measured.differing |= names
+        measured.settled |= names
     if step.diverged:
-        measured.joins[step.suffix[join][1] - body.start if join < len(step.suffix) else "return"] += 1
+        end = "cut" if cut else "return"
+        measured.joins[step.suffix[join][1] - body.start if join < len(step.suffix) else end] += 1
         tail = len(step.suffix) - join
-        for side, trace in (("retail", retail.trace), ("mutant", mutant.trace)):
+        for side, trace in (("retail", retail_trace), ("mutant", mutant_trace)):
             seen = Counter()
             for at in range(len(step.prefix), len(trace) - tail):
                 pc = trace[at][0]
@@ -406,13 +513,24 @@ def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0
                 if decides_on(instruction):
                     following = trace[at + 1][0] - body.start if at + 1 < len(trace) else "end"
                     measured.decisions.setdefault(key, set()).add(following)
-                    if len(measured.examples.setdefault(key, [])) < 4:
+                    # A cut run is not varied: its inputs are examined on the cases that return.
+                    if len(measured.examples.setdefault(key, [])) < 400 and not cut:
                         measured.examples[key].append((index, at, len(step.prefix)))
                 kind = body.reads(instruction)[1]
                 if kind in ("call", "store", "load", "opaque"):
                     measured.one_sided[side, pc - body.start, kind] += 1
-    expected = strays(body, site, None, retail.trace)
-    for stray in strays(body, site, mutant_instruction, mutant.trace):
+                if divides_by_zero(instruction, trace[at]):
+                    measured.zero_divides[side, pc - body.start] += 1
+        if not cut:
+            measured.parted.append(index)
+    if {"udiv", "sdiv"} & {known[site].op, getattr(mutant_instruction, "op", None)}:
+        # The changed instruction itself: one form divides by zero and the other does not.
+        for (_, pc, _), before, after in zip(step.prefix, retail_trace, mutant_trace):
+            if pc == site and divides_by_zero(known[pc], before) != divides_by_zero(mutant_instruction, after):
+                side = "mutant" if divides_by_zero(mutant_instruction, after) else "retail"
+                measured.zero_divides[side, pc - body.start] += 1
+    expected = strays(body, site, None, retail_trace)
+    for stray in strays(body, site, mutant_instruction, mutant_trace):
         if stray in expected:
             expected.remove(stray)
         else:
@@ -420,17 +538,21 @@ def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0
     scratch = scratch_difference(retail, mutant, body.result_words)
     measured.exit |= scratch
     measured.differing |= scratch
-    measured.transient -= measured.differing
+    measured.settled |= scratch
     for name in pending:
         measured.unexercised.add(pending[name])
     for name in scratch & body.exits:
         measured.live["return", name] += 1
         measured.unexercised.add(("return", name))
-    if retail.dead_stack != mutant.dead_stack:
-        measured.dead_stack += 1
-    if retail.path != mutant.path:
+    if cut:
+        same_path = extends(retail.path, mutant.path) and (early is None or extends(early.path, retail.path))
+    else:
+        same_path = retail.path == mutant.path
+        if retail.dead_stack != mutant.dead_stack:
+            measured.dead_stack += 1
+    if not same_path:
         measured.callee_paths += 1
-    if silent and not scratch and not step.diverged and retail.path == mutant.path:
+    if silent and not scratch and not step.diverged and same_path:
         measured.identical += 1
     return step
 
@@ -479,11 +601,22 @@ class Checker:
         for case in domain.cases(retail_image):
             outcome = self.machine.run(self.body.start, case, trace=True)
             plain = self.machine.run(self.body.start, case)
-            if outcome.error:
+            if outcome.error == "budget":
+                # A run that is only slow would make every mutant look different: it is left out.
+                # One that is still running after twice the budget counts as not returning.
+                if self.machine.run(self.body.start, case, budget=2 * domain.budget).error != "budget":
+                    self.rejected["budget (returns later)"] += 1
+                    continue
+                same = all(getattr(plain, log) == getattr(outcome, log)
+                           for log in ("writes", "traffic", "calls", "order"))
+            elif outcome.error:
+                # A fault means the case is not an entry state the firmware can be in.
                 self.rejected[outcome.error.split(" at ")[0]] += 1
                 continue
-            if (observable_difference(plain, outcome, result_words)
-                    or scratch_difference(plain, outcome, result_words)):
+            else:
+                same = not (observable_difference(plain, outcome, result_words)
+                            or scratch_difference(plain, outcome, result_words))
+            if not same or plain.error != outcome.error:
                 raise ValueError(f"{symbol}: tracing changed the retail result of case {case.tag!r}")
             self.cases.append(case)
             self.outcomes.append(outcome)
@@ -496,6 +629,18 @@ class Checker:
         code[byte] ^= 1 << bit
         self.machine.set_patch(self.body.start, bytes(code))
 
+    def run_mutant(self, index, *, trace=False):
+        """Run the patched body on one case: (outcome, early outcome or None).
+
+        Where retail does not return the mutant runs for twice the budget, and
+        once more for half of it; see `observable_difference`.
+        """
+        case, start, budget = self.cases[index], self.body.start, self.domain.budget
+        if self.outcomes[index].error:
+            return (self.machine.run(start, case, trace=trace, budget=2 * budget),
+                    self.machine.run(start, case, trace=trace, budget=budget // 2))
+        return self.machine.run(start, case, trace=trace), None
+
     def kills(self, byte, bit):
         """First case on which the mutant differs observably, without tracing."""
         instruction, mutant, invalid = decode(self.image, self.body, byte, bit, self.folder.name)
@@ -503,9 +648,9 @@ class Checker:
             return {"gate": invalid}
         self.mutant(byte, bit)
         try:
-            for case, expected in zip(self.cases, self.outcomes):
-                found = observable_difference(expected, self.machine.run(self.body.start, case),
-                                              self.body.result_words)
+            for index, (case, expected) in enumerate(zip(self.cases, self.outcomes)):
+                result, early = self.run_mutant(index)
+                found = observable_difference(expected, result, self.body.result_words, early)
                 if found:
                     return {"case": case.tag, "differs": found}
         finally:
@@ -535,42 +680,59 @@ class Checker:
         reaching = []
         self.mutant(byte, bit)
         try:
-            results = [self.machine.run(body.start, case, trace=True) for case in self.cases]
+            pairs = [self.run_mutant(index, trace=True) for index in range(len(self.cases))]
         finally:
             self.machine.set_patch()
-        for index, (case, expected, result) in enumerate(zip(self.cases, self.outcomes, results)):
+        results = [result for result, _ in pairs]
+        for index, (case, expected, (result, early)) in enumerate(zip(self.cases, self.outcomes, pairs)):
             measured.compared += 1
-            found = observable_difference(expected, result, body.result_words)
+            found = observable_difference(expected, result, body.result_words, early)
             if found:
                 measured.killed += 1
                 if measured.witness is None:
                     measured.witness = {"case": case.tag, "differs": found,
                                         "retail_r0": expected.registers[0], "mutant_r0": result.registers[0]}
                 continue
-            accumulate(measured, body, site, mutant, expected, result, index)
-            if any(entry[0] == site for entry in expected.trace):
+            accumulate(measured, body, site, mutant, expected, result, index, early)
+            # The analyses that vary a running case use the cases that return.
+            if not expected.error and any(entry[0] == site for entry in expected.trace):
                 reaching.append(index)
         exact = masked = None
         evidence = {}
-        if not measured.killed and measured.reached and not measured.off_boundary:
+        if not (measured.killed or measured.off_boundary or measured.unaligned) and measured.reached:
             if measured.decisions:
                 evidence["decisions"] = self.lone_decisions(byte, bit, site, mutant, measured, results)
-            if not measured.differing:
-                exact, evidence["operands"] = self.operand_facts(byte, bit, site, instruction, mutant, reaching)
-            elif measured.consumers and set(measured.consumers.values()) <= {"data", "store"}:
-                masked, evidence["reader_checks"] = self.readers_mask(byte, bit, measured, reaching)
+            changed = decides_on(instruction) | (decides_on(mutant) if mutant is not None else frozenset())
+            if changed and reaching:
+                evidence["changed_decision"] = self.changed_decision(byte, bit, site, mutant, changed, measured,
+                                                                     reaching, results)
+            if not reaching:
+                evidence["operands"] = {"finding": "the site is reached only in runs that do not return"}
+            else:
+                # Whatever differs on the cases, the rest may agree only for some operands.
+                exact, evidence["operands"] = self.operand_facts(byte, bit, site, instruction, mutant, reaching,
+                                                                 measured)
+                if exact:
+                    # Dead differences that other operands bring out belong to the label as well.
+                    evidence["operands"]["also_differing_when_varied"] = sorted(measured.revealed - measured.differing)
+                    measured.differing |= measured.revealed
+                if measured.consumers and set(measured.consumers.values()) <= {"data", "store"}:
+                    masked, evidence["reader_checks"] = self.readers_mask(byte, bit, measured, reaching)
         bound = self.domain.bounds.get(position)
         rule, basis = derive_rule(measured, exact=exact, masked=masked, bound=bound)
         return {**row, "rule": rule, "basis": basis, "bound": bound if rule == "R-RANGE" else None,
                 "cases": measured.compared, "reached": measured.reached, "killed": measured.killed,
                 "witness": measured.witness, "identical_traces": measured.identical,
-                "control_divergences": measured.diverged,
+                "control_divergences": measured.diverged, "cut_runs_not_put_in_step": measured.unaligned,
                 "ever_differing": sorted(measured.differing), "exit_differing": sorted(measured.exit),
                 "dead_stack_differs": measured.dead_stack, "callee_paths_differ": measured.callee_paths,
-                "joins": {(f"+{pc:#x}" if pc != "return" else pc): count for pc, count in measured.joins.items()},
-                "differing_only_before_join": sorted(measured.transient),
+                "joins": {(pc if isinstance(pc, str) else f"+{pc:#x}"): count
+                          for pc, count in measured.joins.items()},
+                "differing_only_before_join": sorted(measured.transient - measured.settled),
                 "effects_before_join": {f"{side} +{offset:#x} {kind}": count
                                         for (side, offset, kind), count in sorted(measured.one_sided.items())},
+                "divides_by_zero_in_one_run": {f"{side} +{offset:#x}": count for (side, offset), count
+                                               in sorted(measured.zero_divides.items())},
                 "returns_elsewhere": {f"+{left:#x} -> " + ("no return" if back is None else f"+{back:#x}"): count
                                       for (left, back), count in measured.returns.items()},
                 "walked_live": sorted(f"+{pc:#x}:{name}" if pc != "return" else f"return:{name}"
@@ -654,6 +816,12 @@ class Checker:
         return sorted(set(found), key=repr)
 
     LONE_DECISIONS = 64
+    EXAMPLES = 12            # cases varied per decision, spread evenly over those that take it
+
+    @staticmethod
+    def spread(items, count):
+        """Up to `count` of the items, evenly spaced."""
+        return list(dict.fromkeys(items[position * len(items) // count] for position in range(min(count, len(items)))))
 
     def lone_decisions(self, byte, bit, site, mutant, measured, results):
         """Examine the decisions a run takes on its own between a divergence and the join.
@@ -665,17 +833,15 @@ class Checker:
         recorded as such.  So is a decision whose inputs could not be traced
         or varied, and any decision past the number examined.
         """
-        random = Random(f"{self.body.symbol}:{byte}.{bit}:decisions")
-        values = [*self.body.dictionary, *(value + delta for value in self.body.dictionary for delta in (-1, 1)),
-                  0, 1, 2, 3, 0x7f, 0x80, 0xff, 0x80000000, 0xffffffff, *(self.boundary(random) for _ in range(6))]
-        values = list(dict.fromkeys(value & 0xffffffff for value in values))
+        values = self.variation_values(byte, bit)
         report = {}
         keys = sorted(measured.decisions, key=repr)
         for key in keys[:self.LONE_DECISIONS]:
             side, offset, occurrence = key
             name = f"{side} +{offset:#x} #{occurrence}"
             went = sorted(f"+{target:#x}" if target != "end" else target for target in measured.decisions[key])
-            found = self.vary_inputs(key, byte, bit, site, mutant, measured, results, values)
+            found = self.vary_inputs(side, self.spread(measured.examples[key], self.EXAMPLES), byte, bit, site,
+                                     mutant, results, values)
             report[name] = {"outcomes": went, **found}
             if "depends" in found:
                 measured.dependent.append({"decision": name, **found["depends"]})
@@ -685,65 +851,129 @@ class Checker:
             measured.dependent.append({"decision": "not examined", "reason": reason})
         return report
 
-    def vary_inputs(self, key, byte, bit, site, mutant, measured, results, values):
-        """Vary the inputs of one lone decision in both runs; say whether the runs then differ."""
-        from dataclasses import replace
+    def variation_values(self, byte, bit):
+        """Values to give a varied input: the body's compare constants and their surroundings, and the edges."""
+        random = Random(f"{self.body.symbol}:{byte}.{bit}:decisions")
+        values = [*self.body.dictionary, *(value + delta for value in self.body.dictionary for delta in (-1, 1)),
+                  0, 1, 2, 3, 0x7f, 0x80, 0xff, 0x80000000, 0xffffffff, *(self.boundary(random) for _ in range(6))]
+        return list(dict.fromkeys(value & 0xffffffff for value in values))
 
-        side = key[0]
+    def changed_decision(self, byte, bit, site, mutant, names, measured, reaching, results):
+        """Vary the inputs of the changed instruction itself where either form of it is a decision.
+
+        The two forms may decide on different registers or conditions, and the
+        cases may only show the combinations on which they happen to agree.
+        Cases whose runs parted and cases whose runs did not are both used.
+        """
+        parted = [index for index in measured.parted if index in set(reaching)]
+        together = [index for index in reaching if index not in set(measured.parted)]
+        examples = []
+        for group in (parted, together):
+            for index in self.spread(group, self.EXAMPLES // 2):
+                at = self.arrival(self.outcomes[index].trace, site)
+                # Up to its first arrival at the changed instruction a mutant run is the retail run.
+                examples.append((index, at, at + 1))
+        found = self.vary_inputs("retail", examples, byte, bit, site, mutant, results,
+                                 self.variation_values(byte, bit), names=names)
+        if "depends" not in found and mutant is not None:
+            found = {**found, **self.vary_pairs(examples, byte, bit, site, self.body.instructions[site], mutant,
+                                                results)}
+        if "depends" in found:
+            measured.dependent.append({"decision": "the changed instruction", **found["depends"]})
+        return found
+
+    def name_root(self, root, trace):
+        """An input found by `roots`, in words."""
+        start = self.body.start
+        if root[0] == "memory":
+            return f"the {root[2]}-byte word at {root[1]:#x} that +{trace[root[3]][0] - start:#x} loads"
+        if root[0] == "entry":
+            return f"{root[-1]} at entry"
+        return f"{root[-1]} after the transfer out of the body at +{root[1] - start:#x} #{root[2]}"
+
+    def placed(self, root, value, trace, case, shared):
+        """How to give one input a value in one run: (case, injection or None); None if the run has no such point."""
+        from dataclasses import replace
+        from .linked_engine import Injection
+
+        kind, name = root[0], root[-1]
+        if kind == "memory":
+            address, size, load = root[1], root[2], root[3]
+            if address >= 0x40000000:
+                word = (value << (8 * (address & 3))) & 0xffffffff
+                return replace(case, peripherals=(*case.peripherals, (address & -4, word))), None
+            # The word as both runs find it: at the load while they run together, and where
+            # they part for a load that only one run executes.
+            point = min(load, shared - 1)
+            state, memory = (), ((address, (value & ((1 << (8 * size)) - 1)).to_bytes(size, "little")),)
+        else:
+            point, state, memory = 0, ((name, value),), ()
+            if kind == "after":
+                arrivals = [number for number, entry in enumerate(trace) if entry[0] == root[1]]
+                if root[2] >= len(arrivals) or arrivals[root[2]] + 1 >= len(trace):
+                    return None
+                point = arrivals[root[2]] + 1
+        pc = trace[point][0]
+        return case, Injection(pc, sum(entry[0] == pc for entry in trace[:point]), state, memory)
+
+    def varied_runs(self, settings, originals, case, shared, byte, bit):
+        """Both runs of a case with each (root, value) of `settings` in place; an untouched run is the original."""
+        runs = {}
+        for which in ("retail", "mutant"):
+            trace, changed, injections = originals[which].trace, case, []
+            for root, value in settings:
+                place = self.placed(root, value, trace, changed, shared)
+                if place is not None:
+                    changed = place[0]
+                    injections += [place[1]] if place[1] is not None else []
+            if changed is case and not injections:
+                runs[which] = originals[which]
+                continue
+            if which == "mutant":
+                self.mutant(byte, bit)
+            try:
+                runs[which] = self.machine.run(self.body.start, changed, trace=True, inject=injections)
+            finally:
+                if which == "mutant":
+                    self.machine.set_patch()
+        return runs
+
+    def vary_inputs(self, side, examples, byte, bit, site, mutant, results, values, names=None):
+        """Vary the inputs of one decision in both runs; say whether the runs then differ.
+
+        `examples` are (case index, trace index, shared start) in `side`'s
+        trace.  `names` are the registers and flags decided on; by default
+        those of the instruction at the trace index.
+        """
         varied = 0
         inputs_seen = set()
-        start = self.body.start
-        for index, at, shared in measured.examples[key]:
+        if not examples:
+            reason = "it is taken only in runs that do not return, which are not varied"
+            return {"finding": reason, "depends": {"reason": reason}}
+        for index, at, shared in examples:
             case = self.cases[index]
             originals = {"retail": self.outcomes[index], "mutant": results[index]}
             form = mutant if side == "mutant" else None
             own = originals[side].trace
-            inputs = self.roots(own, at, decides_on(self.instruction_at(own[at][0], site, form)), site, form)
+            wanted = names if names is not None else decides_on(self.instruction_at(own[at][0], site, form))
+            inputs = self.roots(own, at, wanted, site, form)
             if inputs is None:
                 reason = "its inputs could not be traced"
                 return {"finding": reason, "depends": {"reason": reason}}
             for root in inputs:
-                kind, name = root[0], root[-1]
-                if kind == "memory":
-                    address, size, load = root[1], root[2], root[3]
-                    original = own[load + 1][1 + STATE_NAMES.index(name)]
-                    what = f"the {size}-byte word at {address:#x} that +{own[load][0] - start:#x} loads"
-                elif kind == "entry":
-                    what = f"{name} at entry"
-                else:
-                    what = f"{name} after the transfer out of the body at +{root[1] - start:#x} #{root[2]}"
+                what = self.name_root(root, own)
                 inputs_seen.add(what)
                 effective = 0
-                for value in (range(16) if name == "flags" else values):
-                    runs = {}
-                    for which in ("retail", "mutant"):
-                        trace, changes, memory, point, varied_case = originals[which].trace, {}, (), 0, case
-                        if kind == "memory":
-                            if address >= 0x40000000:
-                                word = (value << (8 * (address & 3))) & 0xffffffff
-                                varied_case = replace(case, peripherals=(*case.peripherals, (address & -4, word)))
-                            else:
-                                # The word as both runs find it: at the load while they run together,
-                                # and where they part for a load that only this run executes.
-                                memory = ((address, (value & ((1 << (8 * size)) - 1)).to_bytes(size, "little")),)
-                                point = min(load, shared - 1)
-                        else:
-                            changes = {name: value}
-                            if kind == "after":
-                                arrivals = [number for number, entry in enumerate(trace) if entry[0] == root[1]]
-                                if root[2] >= len(arrivals) or arrivals[root[2]] + 1 >= len(trace):
-                                    runs[which] = originals[which]       # this run has no such transfer
-                                    continue
-                                point = arrivals[root[2]] + 1
-                        runs[which] = self.perturbed(varied_case, point, trace, changes, memory=memory,
-                                                     mutant=(byte, bit) if which == "mutant" else None)
+                for value in (range(16) if root[-1] == "flags" else values):
+                    runs = self.varied_runs([(root, value)], originals, case, shared, byte, bit)
                     if runs["retail"].error:
                         continue                 # not a state retail completes on: nothing to compare with
-                    if kind == "memory":
+                    if root[0] == "memory":
+                        load, register = root[3], 1 + STATE_NAMES.index(root[-1])
                         seen = runs[side].trace
                         if (len(seen) <= load + 1 or [entry[0] for entry in seen[:load + 2]] != [
                                 entry[0] for entry in own[:load + 2]]
-                                or seen[load + 1][1 + STATE_NAMES.index(name)] == original):
+                                or seen[load + 1][register] == own[load + 1][register]):
                             continue             # the load did not see the varied word
                     effective += 1
                     differs = observable_difference(runs["retail"], runs["mutant"], self.body.result_words)
@@ -760,17 +990,87 @@ class Checker:
             return {"inputs": [], "varied": 0, "finding": "it rests on constants only"}
         return {"inputs": sorted(inputs_seen), "varied": varied, "finding": "no varied input changes the result"}
 
-    @staticmethod
-    def agree(old, new, first, second):
-        """Do two runs agree from the given trace indices on: same states wherever they run the
-        same instructions, the same exit state and the same effects?"""
+    def vary_pairs(self, examples, byte, bit, site, instruction, mutant, results):
+        """Vary one input of each form of the changed instruction together.
+
+        Where the two forms decide on different inputs they can part only
+        for a combination of values, which one input at a time may not reach.
+        Returns the first combination on which the runs differ, or the
+        number tried.
+        """
+        small = list(dict.fromkeys([0, 1, 2, 3, 0x80000000, 0xffffffff, *self.body.dictionary[:8]]))
+        tried = 0
+        for index, at, shared in examples:
+            case = self.cases[index]
+            originals = {"retail": self.outcomes[index], "mutant": results[index]}
+            own = originals["retail"].trace
+            first = self.roots(own, at, decides_on(instruction), site, None) or []
+            second = self.roots(own, at, decides_on(mutant), site, None) or []
+            for one in first:
+                for other in second:
+                    if one == other:
+                        continue
+                    for left in (range(16) if one[-1] == "flags" else small):
+                        for right in (range(16) if other[-1] == "flags" else small):
+                            runs = self.varied_runs([(one, left), (other, right)], originals, case, shared, byte, bit)
+                            if runs["retail"].error:
+                                continue
+                            tried += 1
+                            differs = observable_difference(runs["retail"], runs["mutant"], self.body.result_words)
+                            if differs:
+                                what = (f"{self.name_root(one, own)} = {left:#x} and "
+                                        f"{self.name_root(other, own)} = {right:#x}")
+                                return {"pairs_varied": tried,
+                                        "finding": f"with {what} the runs differ in {', '.join(differs)}",
+                                        "depends": {"input": what, "differs": differs, "case": case.tag}}
+        return {"pairs_varied": tried}
+
+    def same_up_to(self, measured, site, mutant, old, new, first, second, strict=False):
+        """Do two varied runs agree from the given trace indices on, up to what the cases showed?
+
+        They must end the same way, with the same observable state and effects
+        and the same path through code outside the body.  Where they execute
+        the same instructions, a register or flag may differ only if it
+        differs on the cases too or is one that the two forms of the changed
+        instruction write (a flag-setting form changes other flags for other
+        operands), and only where it is dead in the walk, or where the cases
+        showed it read at that very instruction.  Names that differ so are
+        added to `measured.revealed`.
+
+        `strict` allows only what differs on the cases.  It is for states
+        forced at the changed instruction, which may be ones no input reaches:
+        they show which operands matter, not what the label is.  None when
+        both runs are cut at the budget, which this comparison cannot judge.
+        """
+        if old.error == "budget" and new.error == "budget":
+            return None
         if (old.error and old.error.split(" at ")[0]) != (new.error and new.error.split(" at ")[0]):
             return False
-        if (old.registers, old.apsr, old.masks, old.ram, old.traffic, old.writes, old.calls, old.path) != (
-                new.registers, new.apsr, new.masks, new.ram, new.traffic, new.writes, new.calls, new.path):
+        if old.error:
+            return True                          # the same fault: not a state the firmware runs in
+        if observable_difference(old, new, self.body.result_words) or old.path != new.path:
             return False
+        start = self.body.start
+        written = [effect(form) for form in (self.body.instructions[site], mutant) if form is not None]
+        allowed = set(measured.differing)
+        if OPAQUE not in written and not strict:
+            allowed |= {name for action in written for name in action.writes}
+        seen = set()
         step = lockstep((old.trace or ())[first:], (new.trace or ())[second:])
-        return not any(names for _, _, names in (*step.prefix, *step.suffix))
+        for _, pc, names in (*step.prefix, *step.suffix):
+            if names - allowed:
+                return False
+            if names:
+                live = self.body.live_before(pc, mutant if pc == site else None) | {"sp"}
+                if any(name in live and (pc - start, name) not in measured.live for name in names):
+                    return False
+                seen |= names
+        scratch = scratch_difference(old, new, self.body.result_words)
+        if scratch - allowed or any(("return", name) not in measured.live for name in scratch & self.body.exits):
+            return False
+        if not strict:
+            measured.revealed |= seen | scratch
+        return True
 
     def visits(self, site, reaching, cases=12):
         """Sampled (case index, trace index) arrivals at the site: first, middle and last per case."""
@@ -781,7 +1081,7 @@ class Checker:
             result += [(index, at) for at in sorted({arrivals[0], arrivals[len(arrivals) // 2], arrivals[-1]})]
         return result
 
-    def operand_facts(self, byte, bit, site, instruction, mutant, reaching):
+    def operand_facts(self, byte, bit, site, instruction, mutant, reaching, measured):
         """Decide whether the two forms agree for every operand that can reach the site.
 
         First each register and the flags are varied at the site itself.  If
@@ -791,7 +1091,17 @@ class Checker:
         fact (a zero a branch implies, bits a shift cleared) survives every
         such variation that still reaches the site, and a range fact does not.
         A word loaded from writable memory is varied like a register.
+
+        Agreement is `same_up_to`: nothing observable differs, and what does
+        differ is what the cases showed or, once producers are varied, what
+        the two forms write, dead where it differs or read only where the
+        cases showed it read.  So a substitution that writes a dead register
+        where retail truncates a live one is found to agree only while the
+        truncation changes nothing.
         """
+        def agree(old, new, first, second, strict=False):
+            return self.same_up_to(measured, site, mutant, old, new, first, second, strict) is not False
+
         random = Random(f"{self.body.symbol}:{byte}.{bit}")
         visits = self.visits(site, reaching)
         essential = []
@@ -804,7 +1114,7 @@ class Checker:
                     old = self.perturbed(case, at, trace, {name: value})
                     new = self.perturbed(case, at, trace, {name: value}, mutant=(byte, bit))
                     tried += 1
-                    if not self.agree(old, new, at, at):
+                    if not agree(old, new, at, at, strict=True):
                         essential.append(name)
                         break
                 if name in essential:
@@ -825,7 +1135,7 @@ class Checker:
                 for data in (bytes(size), bytes([0xff]) * size, bytes([0x80]) * size, random.randbytes(size)):
                     old = self.perturbed(case, at, trace, {}, memory=((address, data),))
                     new = self.perturbed(case, at, trace, {}, memory=((address, data),), mutant=(byte, bit))
-                    if not self.agree(old, new, at, at):
+                    if not agree(old, new, at, at):
                         return False, {**facts, "finding": "the forms agree only for some values of the word "
                                                            "loaded from writable memory"}
         if not essential:
@@ -911,7 +1221,7 @@ class Checker:
                     if again is None and other is None:
                         continue
                     reached += 1
-                    if again is None or other is None or not self.agree(old, new, again, other):
+                    if again is None or other is None or not agree(old, new, again, other):
                         return False, {**facts, "varied": dict(varied), "varied_runs_reaching_site": reached,
                                        "finding": f"the forms disagree when {label} varies: "
                                                   "they agree only over a range of that operand"}
@@ -1058,6 +1368,7 @@ def check_body(pinned, retail, replacement, retail_map, replacement_map, symbol,
         "body": symbol, "retail_start": function.pc, "size": len(linked),
         "linked_bytes_match_archive": True,
         "cases": len(probe.cases), "cases_rejected_by_retail": dict(probe.rejected),
+        "cases_where_retail_does_not_return": sum(1 for outcome in probe.outcomes if outcome.error),
         "case_kinds": dict(Counter(case.tag.split(":")[0] for case in probe.cases)),
         "watched_callees": {f"{address:#x}": [f"r{index}" if index < 4 else f"stack{index - 4}" for index in reads]
                             for address, reads in probe.body.watch.items()},
