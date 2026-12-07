@@ -153,6 +153,18 @@ class EFR32MG21Figures(unittest.TestCase):
         self.assertIn(f"{coverage['whole']} `whole`", row)
         self.assertIn(f"{len(ledger['data_entries'])} data sections", row)
 
+    def test_status_row_points_at_the_conditions_behind_strong(self):
+        # Claims audit 2026-12-06 (EFR32 E3, E5): on this target `strong` has its own definition (review
+        # verdicts for one linked firmware, one emulator, sources by the fixture author), stated in the
+        # README's "Evidence (EFR32MG21)" section. The row must point there, and must not credit the
+        # firmware relinks, which cannot be reproduced from this repository. A row restored from an
+        # older README during a merge fails here instead of dropping the scope silently.
+        readme = (REPO / "README.md").read_text()
+        row = next(line for line in readme.splitlines() if line.startswith("| EFR32MG21 ("))
+        self.assertIn("### Evidence (EFR32MG21", readme)
+        self.assertIn('"Evidence (EFR32MG21)"', row)
+        self.assertNotIn("and their firmware relinks", row)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -211,16 +211,17 @@ one board (`evidence/s3-reach-01/`).
 ### Evidence (EFR32MG21, from `ledger/efr32mg21.json`)
 
 The EFR32 labels follow that target's own rules (`ledger/README.md`,
-`docs/efr32mg21-survivor-rules.md`). Counts are as of 2026-12-06.
+`docs/efr32mg21-survivor-rules.md`). The counts below were taken at main `72061c7b` (2026-12-06),
+when 186 bodies were `strong` and 9 `fixture-held`; the status row has the current split.
 
 - **Scope.** 195 of the 1,234 function bodies of the pinned RAIL driver archive have an entry.
 - **Most `strong` bodies depend on review verdicts.** A body is `strong` when its fixture drives every
   declared branch site both ways, rejects an empty body, and every single-bit mutation of the
   retail body is either caught or excused by a recorded review verdict; `fixture-held` means some
-  surviving mutants have no verdict yet. 36 of the 186 `strong` bodies catch every mutant. The
-  other 150 have 1,946 surviving mutants (of 72,640 tried) that no fixture case tells from retail,
+  surviving mutants have no verdict yet. 36 of the 186 `strong` bodies caught every mutant. The
+  other 150 had 1,946 surviving mutants (of 72,640 tried) that no fixture case tells from retail,
   each excused by a verdict in `ledger/efr32mg21-survivor-verdicts.json`. The 9 `fixture-held`
-  bodies have 891 survivors without a verdict.
+  bodies had 891 survivors without a verdict.
 - **The verdicts hold for one linked firmware:** the Secure-only, non-TrustZone STYRBAR Thread
   image, its callers and its configuration (`docs/efr32mg21-survivor-rules.md`, "Scope").
 - **The review reports are not published.** The registry holds review ids and SHA-256 digests of
