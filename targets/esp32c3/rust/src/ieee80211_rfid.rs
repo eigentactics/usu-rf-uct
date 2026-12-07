@@ -12,7 +12,7 @@
 use core::{ffi::c_void, mem, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_wifi_nvs: *mut u8;
 }
 
@@ -45,7 +45,7 @@ pub unsafe extern "C" fn ieee80211_rfid_locp_recv(frame: *const u8, length: u32,
         if ptr::read(frame.add(4)) & 1 == 0 {
             return;
         }
-        let callback = ptr::read_unaligned((&raw const g_ic).add(0x1c4).cast::<u32>());
+        let callback = ptr::read_unaligned((&raw const g_ic).cast::<u8>().add(0x1c4).cast::<u32>());
         if callback != 0 {
             let function: unsafe extern "C" fn(*const u8, u32, i32) = mem::transmute(callback);
             function(frame, length, rssi);
@@ -63,7 +63,7 @@ pub unsafe extern "C" fn register_ieee80211_rfid_locp_recv_cb(callback: *mut c_v
     // SAFETY: +0x1c4 is the pinned LOCP callback word.
     unsafe {
         ptr::write_unaligned(
-            (&raw const g_ic).add(0x1c4).cast_mut().cast::<u32>(),
+            (&raw mut g_ic).cast::<u8>().add(0x1c4).cast::<u32>(),
             callback as usize as u32,
         )
     };
@@ -75,5 +75,5 @@ pub unsafe extern "C" fn register_ieee80211_rfid_locp_recv_cb(callback: *mut c_v
 pub unsafe extern "C" fn unregister_ieee80211_rfid_locp_recv_cb() {
     trace_entry!(unregister_ieee80211_rfid_locp_recv_cb);
     // SAFETY: +0x1c4 is the pinned LOCP callback word.
-    unsafe { ptr::write_unaligned((&raw const g_ic).add(0x1c4).cast_mut().cast::<u32>(), 0) };
+    unsafe { ptr::write_unaligned((&raw mut g_ic).cast::<u8>().add(0x1c4).cast::<u32>(), 0) };
 }

@@ -7,7 +7,8 @@ Reads one reduced public link audit (schema c3-rust-link-audit/1, under evidence
 run passed, and for every port with an attributed `observed_caller`:
 
   * writes tools/reach-receipts/esp32c3-rust/<port>.json (schema c3-rust-reach-receipt/1), keeping
-    an existing receipt's earlier observations and appending this one (newest last, at most three);
+    an existing receipt's earlier observations of the same graded object and appending this one
+    (newest last, at most three); observations of a since-changed object are dropped;
   * marks a `candidate` Rust ledger entry `whole`, pointing `reach_receipt` at that receipt and
     dropping its `candidate_class`, and sets the same `coverage` in its reduced grade receipt
     (ledger/receipts/esp32c3-rust/<port>.json), which otherwise stays byte-for-byte unchanged.
@@ -35,6 +36,17 @@ MAX_OBSERVATIONS = 3
 
 def fname(key):
     return re.sub(r"[^A-Za-z0-9_.@+-]", "_", key) + ".json"
+
+
+def observed_object(root, observation, key):
+    """The graded object hash an earlier observation's link audit recorded for KEY (None if absent).
+
+    An observation of a since-changed object no longer says anything about the shipped port, so a
+    re-earned receipt keeps only observations of the current object."""
+    path = root / observation["evidence"]
+    if not path.is_file():
+        return None
+    return ((json.loads(path.read_text()).get("functions") or {}).get(key) or {}).get("object_sha256")
 
 
 def promote(audit_path, date, ledger_path=LEDGER, receipts=RECEIPTS, root=ROOT, grades=GRADES):
@@ -74,7 +86,7 @@ def promote(audit_path, date, ledger_path=LEDGER, receipts=RECEIPTS, root=ROOT, 
         previous = []
         if receipt_path.is_file():
             previous = [o for o in json.loads(receipt_path.read_text())["observations"]
-                        if o["evidence"] != rel]
+                        if o["evidence"] != rel and observed_object(Path(root), o, key) == row["object_sha256"]]
         observations = (previous + [observation])[-MAX_OBSERVATIONS:]
         receipt = {
             "schema": SCHEMA,

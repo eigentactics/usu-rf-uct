@@ -8,7 +8,7 @@
 use core::{ffi::c_void, mem, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_chm: *mut u8;
     static mut g_offchan_ctx: u8;
     static mut g_offchan_current_op_id: u8;
@@ -287,7 +287,7 @@ pub unsafe extern "C" fn roc_sess_handler(session: *mut u8, result: u32) {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn roc_op_start() {
     trace_entry!(roc_op_start);
-    let sta = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let sta = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     if !sta.is_null() && unsafe { load8(sta, 0x94) } != 0 {
         unsafe {
             wifi_log(
@@ -360,7 +360,7 @@ pub unsafe extern "C" fn roc_op_end(_argument: *mut c_void, status: u32) {
         pm_wake_done();
         sta_reset_beacon_timeout();
     }
-    if unsafe { load8(&raw const g_ic, 0x2b0) } == 13 {
+    if unsafe { load8((&raw const g_ic).cast::<u8>(), 0x2b0) } == 13 {
         let saved = unsafe { load8(ctx(), 0x1a) };
         unsafe {
             wifi_log(
@@ -442,8 +442,8 @@ pub unsafe extern "C" fn offchan_txop_end(argument: *mut c_void, reason: u32) {
             u32::from(load8(home, 0)),
         );
     }
-    let head = (&raw const g_ic).wrapping_add(420).cast_mut();
-    let tail = (&raw const g_ic).wrapping_add(424).cast_mut();
+    let head = (&raw mut g_ic).cast::<u8>().wrapping_add(420);
+    let tail = (&raw mut g_ic).cast::<u8>().wrapping_add(424);
     let mut node = unsafe { load32(head, 0) as usize as *mut u8 };
     while !node.is_null() {
         let descriptor = unsafe { load32(node, 44) as usize as *const u8 };
@@ -548,7 +548,7 @@ pub unsafe extern "C" fn offchan_action_tx_req(request: *mut u8, trigger: u8) ->
         };
         return 0x102;
     }
-    let sta = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let sta = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     if kind == 1
         && unsafe { load32(request, 0) } == 0
         && !sta.is_null()
@@ -691,7 +691,7 @@ unsafe fn global_unlock() {
 pub unsafe extern "C" fn offchan_txop_start(request: *mut u8) {
     trace_entry!(offchan_txop_start);
     let mut output: *mut c_void = ptr::null_mut();
-    let mut sta = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let mut sta = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     if !sta.is_null() {
         if unsafe { load8(sta, 0x94) } != 0 {
             unsafe {
@@ -757,7 +757,7 @@ pub unsafe extern "C" fn offchan_txop_start(request: *mut u8) {
         }
         let mut node: *mut u8;
         if interface == 0 {
-            sta = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+            sta = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
             if sta.is_null() {
                 unsafe {
                     global_unlock();
@@ -771,10 +771,10 @@ pub unsafe extern "C" fn offchan_txop_start(request: *mut u8) {
             {
                 node = unsafe { load32(sta, 0xe8) as usize as *mut u8 };
             }
-        } else if interface == 1 && unsafe { load32(&raw const g_ic, 0x14) } != 0 {
+        } else if interface == 1 && unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) } != 0 {
             node = unsafe { cnx_node_search(request.add(4)) };
             if node.is_null() {
-                let ap = unsafe { load32(&raw const g_ic, 0x14) as usize as *mut u8 };
+                let ap = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) as usize as *mut u8 };
                 node = unsafe { load32(ap, 0xec) as usize as *mut u8 };
             }
         } else {
@@ -801,7 +801,7 @@ pub unsafe extern "C" fn offchan_txop_start(request: *mut u8) {
                 let key_index = usize::from(unsafe { load8(node, 0x134) });
                 security = unsafe {
                     load32(
-                        &raw const g_ic,
+                        (&raw const g_ic).cast::<u8>(),
                         0x140usize.wrapping_add(key_index.wrapping_mul(4)),
                     ) as usize as *mut u8
                 };

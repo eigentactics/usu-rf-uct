@@ -20,7 +20,7 @@ type ApReceiveCallback = unsafe extern "C" fn(*mut u8, u16, *mut u8);
 type MeshReceiveCallback = unsafe extern "C" fn(i32, *mut u8, u16, *mut u8, u16);
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_wifi_nvs: *mut u8;
     static g_osi_funcs_p: *const u8;
     static net80211_funcs: *const u8;
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn clear_mac_queue(queue_id: u32) {
 pub unsafe extern "C" fn ieee80211_hostapd_ps_txcb(packet: *mut u8) {
     trace_entry!(ieee80211_hostapd_ps_txcb);
     // SAFETY: g_ic.ap_vif is an externally initialized RV32 pointer slot.
-    if packet.is_null() || unsafe { pointer(&raw const g_ic, 0x14) }.is_null() {
+    if packet.is_null() || unsafe { pointer((&raw const g_ic).cast::<u8>(), 0x14) }.is_null() {
         return;
     }
     // SAFETY: the packet, descriptor, frame, and metadata follow pinned layouts.
@@ -327,7 +327,7 @@ pub unsafe extern "C" fn hostap_deliver_data(_context: *mut c_void, packet: *mut
     }
     // SAFETY: all packet and global slots below use pinned byte offsets.
     unsafe {
-        if load32(&raw const g_ic, 0x74) != 0 && load32(packet, 0x1c) & 0x1_0000 != 0 {
+        if load32((&raw const g_ic).cast::<u8>(), 0x74) != 0 && load32(packet, 0x1c) & 0x1_0000 != 0 {
             let raw = ptr::read_volatile(&raw const mesh_rxcb);
             if !raw.is_null() {
                 let receive: MeshReceiveCallback = mem::transmute(raw);
@@ -350,7 +350,7 @@ pub unsafe extern "C" fn hostap_deliver_data(_context: *mut c_void, packet: *mut
         }
         let data = pointer(pointer(packet, 4), 4);
         if load8(data, 0) & 1 != 0
-            || memcmp(data.cast(), (&raw const g_ic).add(0x208).cast(), 6) != 0
+            || memcmp(data.cast(), (&raw const g_ic).cast::<u8>().add(0x208).cast(), 6) != 0
         {
             ieee80211_output(1, data.cast(), u32::from(load16(packet, 0x16)));
         }
@@ -367,8 +367,8 @@ pub unsafe extern "C" fn ieee80211_hostapd_data_txcb(packet: *mut u8) {
     // SAFETY: fixed global and packet layouts.
     unsafe {
         if packet.is_null()
-            || pointer(&raw const g_ic, 0x14).is_null()
-            || load32(&raw const g_ic, 0x74) == 0
+            || pointer((&raw const g_ic).cast::<u8>(), 0x14).is_null()
+            || load32((&raw const g_ic).cast::<u8>(), 0x74) == 0
         {
             return;
         }
@@ -395,7 +395,7 @@ pub unsafe extern "C" fn ap_rx_cb(a0: *mut c_void, a1: *mut c_void, a2: *mut c_v
     // SAFETY: +0x84 is hostap_input in net80211_funcs and +0x14 is g_ic.ap_vif.
     let receive: HostapInputCallback = unsafe { callback(netfuncs(), 0x84) };
     // SAFETY: callback and interface are initialized by the radio runtime.
-    unsafe { receive(pointer(&raw const g_ic, 0x14).cast(), a0, a1, a2, 0) }
+    unsafe { receive(pointer((&raw const g_ic).cast::<u8>(), 0x14).cast(), a0, a1, a2, 0) }
 }
 
 #[cfg(port_name = "create_new_bss_for_sa_query_failed_sta")]
@@ -404,7 +404,7 @@ pub unsafe extern "C" fn create_new_bss_for_sa_query_failed_sta(address: *const 
     trace_entry!(create_new_bss_for_sa_query_failed_sta);
     // SAFETY: pinned g_ic SoftAP slot and node allocation ABI.
     unsafe {
-        let ap = pointer(&raw const g_ic, 0x14);
+        let ap = pointer((&raw const g_ic).cast::<u8>(), 0x14);
         let node = cnx_node_alloc(address);
         if node.is_null() {
             const MESSAGE: &[u8] = b"max connection, deauth!\0";
@@ -444,7 +444,7 @@ pub unsafe extern "C" fn ieee80211_hostapd_beacon_txcb() {
         let old = ptr::read_volatile(&raw const beacon_send_start_flag);
         ptr::write_volatile(&raw mut beacon_send_start_flag, old & 0xfe);
         let closing = ptr::read_volatile(&raw const TmpSTAAPCloseAP);
-        let ap = pointer(&raw const g_ic, 0x14);
+        let ap = pointer((&raw const g_ic).cast::<u8>(), 0x14);
         if closing != 0 {
             if old & 2 != 0 {
                 ptr::write_volatile(&raw mut beacon_send_start_flag, old & 0xfc);
@@ -454,7 +454,7 @@ pub unsafe extern "C" fn ieee80211_hostapd_beacon_txcb() {
                     complete();
                 }
             }
-        } else if !(load32(&raw const g_ic, 0x74) != 0
+        } else if !(load32((&raw const g_ic).cast::<u8>(), 0x74) != 0
             && ptr::read_volatile(&raw const g_mesh_init_ps_type) != 0
             && ieee80211_sta_is_connected() != 0
             && ptr::read_volatile(&raw const g_mesh_is_root) == 0
@@ -490,14 +490,14 @@ pub unsafe extern "C" fn ieee80211_hostap_attach(ic: *mut u8) {
         let nvs = ptr::read_volatile(&raw const g_wifi_nvs).cast_const();
         let mode = u32::from(load8(nvs, 0x3f4));
         if mode <= 9 && (732u32 >> mode) & 1 != 0 {
-            let global_ap = pointer(&raw const g_ic, 0x14);
+            let global_ap = pointer((&raw const g_ic).cast::<u8>(), 0x14);
             if !global_ap.is_null() {
                 store32(global_ap, 0xa4, load32(global_ap, 0xa4) | 0x10);
                 store8(global_ap, 0xa8, 3);
                 let global_bss = pointer(global_ap, 0xec);
                 store32(global_bss, 0x0c, load32(global_bss, 0x0c) | 1);
             }
-            let wpa = pointer(&raw const g_ic, 0x1b4);
+            let wpa = pointer((&raw const g_ic).cast::<u8>(), 0x1b4);
             if !wpa.is_null() && load32(global_ap, 0x13c) == 0 {
                 let init: unsafe extern "C" fn() -> *mut c_void = callback(wpa, 28);
                 store32(global_ap, 0x13c, init() as usize as u32);
@@ -563,8 +563,8 @@ pub unsafe extern "C" fn wifi_softap_stop() -> i32 {
     trace_entry!(wifi_softap_stop);
     // SAFETY: all fields and callbacks below use pinned retail layouts.
     unsafe {
-        let ap = pointer(&raw const g_ic, 0x14);
-        let saved_mode = load8(&raw const g_ic, 0x1d4);
+        let ap = pointer((&raw const g_ic).cast::<u8>(), 0x14);
+        let saved_mode = load8((&raw const g_ic).cast::<u8>(), 0x1d4);
         if ap.is_null() || load8(ap, 0x141) & 1 == 0 {
             return 0;
         }
@@ -597,19 +597,19 @@ pub unsafe extern "C" fn wifi_softap_stop() -> i32 {
         ptr::write_volatile((&raw const TmpSTAAPCloseAP).cast_mut(), 1);
         timer_stop((&raw mut beacon_timer).cast());
         hal_disable_softap_tsf();
-        let espnow = u32::from(load8(&raw const g_ic, 0x1d0));
+        let espnow = u32::from(load8((&raw const g_ic).cast::<u8>(), 0x1d0));
         ic_disable_crypto(1, espnow);
-        ic_del_key_all(1, load32(&raw const g_ic, 0x1cc));
+        ic_del_key_all(1, load32((&raw const g_ic).cast::<u8>(), 0x1cc));
         clear_ic_key(2);
         clear_ic_key(3);
         ic_set_vif(1, 1, 0, 1, u32::from((saved_mode >> 5) & 1), espnow);
-        let current_ap = pointer(&raw const g_ic, 0x14);
+        let current_ap = pointer((&raw const g_ic).cast::<u8>(), 0x14);
         let hostap = pointer(current_ap, 0x13c);
         store32(current_ap, 0xa4, load32(current_ap, 0xa4) & !0x10);
         store8(current_ap, 0xa8, 0);
         store32(pointer(current_ap, 0xec), 0x0c, 0);
         if !hostap.is_null() {
-            let wpa = pointer(&raw const g_ic, 0x1b4);
+            let wpa = pointer((&raw const g_ic).cast::<u8>(), 0x1b4);
             if !wpa.is_null() {
                 let deinit: unsafe extern "C" fn(*mut c_void) = callback(wpa, 32);
                 deinit(hostap.cast());

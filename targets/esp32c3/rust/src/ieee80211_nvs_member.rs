@@ -12,7 +12,7 @@ unsafe extern "C" {
     static mut g_wifi_nvs_cfg: *mut u8;
     static mut g_osi_funcs_p: *mut u8;
     static g_wifi_menuconfig: u8;
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut s_wifi_nvs: [u8; 1484];
     static mut net80211_funcs: *mut u8;
 
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn wifi_nvs_validate_ap_chan() -> i32 {
     let channel = unsafe { ptr::read(nvs().add(1011)) };
     if unsafe { ieee80211_regdomain_check_ap_channel(channel) } == 0 {
         let minimum = unsafe { ieee80211_regdomain_ap_min_chan(1) };
-        let to_flash = u32::from(unsafe { ptr::read((&raw const g_ic).add(0x215)) } == 0);
+        let to_flash = u32::from(unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x215)) } == 0);
         let _ = unsafe { wifi_nvs_set(26, usize::from(minimum) as *mut c_void, to_flash) };
     }
     0

@@ -630,6 +630,9 @@ FUNCTIONS = (
     "sta_try_sa_query_process",
     "update_cs_thres",
     "sta_auth_shared",
+    "sta_rx_eapol",
+    "sta_input",
+    "sta_recv_assoc",
 )
 
 

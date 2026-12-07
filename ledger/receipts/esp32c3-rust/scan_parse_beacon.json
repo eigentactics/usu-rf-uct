@@ -10,15 +10,16 @@
   "build": {
     "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
     "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-    "manifest_sha256": "fa21ad9bad4bcaa1f6898aaddee819c480c2e2d036a8701307640fa33e5d87e1",
-    "object_bytes": 13144,
-    "object_sha256": "978034f53680e7950f3da13b5665704c54c93527e236f99048132a60ee6f0d48",
+    "manifest_sha256": "f23a00e5a90586ffedd52c407450f8ec0a6db566b5352595d9c63f4ca8bdddfa",
+    "object_bytes": 13140,
+    "object_sha256": "c952ac95fa66a84856cbfbf1b9e3180232add2ba2fb81623b47d25414470e795",
     "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
     "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "source_inputs_sha256": "b7573429579c5d528dae75c6069b3d8a2e3271e48acd29b08e99fd119a99a9b7",
     "target": "riscv32imc-unknown-none-elf"
   },
   "coverage": "whole",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "engines": {
     "dual_engine": false,
     "identities": {
@@ -30,7 +31,7 @@
   },
   "evidence_strength": "partial",
   "fixture": {
-    "cases": 1535,
+    "cases": 1537,
     "digest": null
   },
   "historical": false,
@@ -43,7 +44,7 @@
   },
   "oracle": {
     "family": "rv32",
-    "oracle_files_sha256": "4c94c6f8b981c0f5642146012b1e1996211ac9cd8463cd1b214d7251f601c118",
+    "oracle_files_sha256": "f68bfbade16bb95c160208849cb240568f46b7b0ee4f314ae830dc40cf9cf197",
     "recorded_in_commit": null
   },
   "outcome": "accepted",
@@ -51,7 +52,7 @@
   "source": {
     "kind": "rust-port",
     "path": "targets/esp32c3/rust/src/lib.rs",
-    "sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea"
+    "sha256": "69973630e13100fddc1bd14d22544b54666d398d4483148831fa50c99226af51"
   },
   "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
 }

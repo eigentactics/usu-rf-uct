@@ -12,7 +12,7 @@
 use core::ptr;
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_wifi_nvs: *mut u8;
     static mut g_hmac_cnt: u8;
     #[link_name = "ieee80211_psq_take_head"]
@@ -48,7 +48,7 @@ pub unsafe extern "C" fn ieee80211_psq_find_max_bss() -> *mut u8 {
     // SAFETY: the AP node table and NVS count use pinned layouts.
     unsafe {
         let count = u32::from(ptr::read(ptr::read(&raw const g_wifi_nvs).add(0x3f6)));
-        let ap = load32(&raw const g_ic, 0x14);
+        let ap = load32((&raw const g_ic).cast::<u8>(), 0x14);
         let mut slot = ap.wrapping_add(0xf0);
         let mut best = ptr::null_mut();
         let mut maximum = 0i32;
@@ -76,7 +76,7 @@ pub unsafe extern "C" fn ieee80211_psq_take_head(queue: *mut u8) -> *mut u8 {
     trace_entry!(ieee80211_psq_take_head);
     // SAFETY: queue, packet, and AP counters use pinned layouts.
     unsafe {
-        let ap = load32(&raw const g_ic, 0x14) as *mut u8;
+        let ap = load32((&raw const g_ic).cast::<u8>(), 0x14) as *mut u8;
         let head = load32(queue, 0x10) as *mut u8;
         let tail = load32(queue, 0x14) as *mut u8;
         if tail == head {
@@ -103,7 +103,7 @@ pub unsafe extern "C" fn ieee80211_psq_take_tail(queue: *mut u8) -> *mut u8 {
     trace_entry!(ieee80211_psq_take_tail);
     // SAFETY: queue, packet, and AP counters use pinned layouts.
     unsafe {
-        let ap = load32(&raw const g_ic, 0x14) as *mut u8;
+        let ap = load32((&raw const g_ic).cast::<u8>(), 0x14) as *mut u8;
         let tail = load32(queue, 0x14) as *mut u8;
         let mut cursor = load32(queue, 0x10) as *mut u8;
         if cursor == tail {
@@ -136,7 +136,7 @@ pub unsafe extern "C" fn ieee80211_psq_drop_one_pkt(node: *mut u8) {
     trace_entry!(ieee80211_psq_drop_one_pkt);
     // SAFETY: node, queue, AP statistics, and global counters use pinned layouts.
     unsafe {
-        let ap = load32(&raw const g_ic, 0x14) as *mut u8;
+        let ap = load32((&raw const g_ic).cast::<u8>(), 0x14) as *mut u8;
         let packet = ieee80211_psq_take_head_external(node.add(0x108));
         if packet.is_null() {
             return;
@@ -158,7 +158,7 @@ pub unsafe extern "C" fn ieee80211_psq_send_one_pkt(node: *mut u8) {
     trace_entry!(ieee80211_psq_send_one_pkt);
     // SAFETY: node, queue, AP statistics, pending queue, and counters use pinned layouts.
     unsafe {
-        let ap = load32(&raw const g_ic, 0x14) as *mut u8;
+        let ap = load32((&raw const g_ic).cast::<u8>(), 0x14) as *mut u8;
         let packet = ieee80211_psq_take_head_external(node.add(0x108));
         if packet.is_null() {
             return;
@@ -168,7 +168,7 @@ pub unsafe extern "C" fn ieee80211_psq_send_one_pkt(node: *mut u8) {
             let counter = (&raw mut g_hmac_cnt).add(50).cast::<u16>();
             ptr::write_unaligned(counter, ptr::read_unaligned(counter).wrapping_add(1));
         } else {
-            let tail_slot = (&raw const g_ic).add(0x1a8).cast_mut();
+            let tail_slot = (&raw mut g_ic).cast::<u8>().add(0x1a8);
             let old_tail = load32(tail_slot, 0) as *mut u8;
             store32(packet, 0x28, 0);
             store32(old_tail, 0, packet as usize as u32);

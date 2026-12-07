@@ -11,7 +11,7 @@
 use core::{ffi::c_void, mem, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_osi_funcs_p: *mut u8;
     static mut g_wifi_nvs: *mut u8;
     static g_wifi_menuconfig: u8;
@@ -190,7 +190,7 @@ pub unsafe extern "C" fn ampdu_free_rx_ba_index(index: u8) {
     }
     unsafe {
         ptr::write(
-            (&raw const g_ic).add(0x1d6 + usize::from(index)).cast_mut(),
+            (&raw mut g_ic).cast::<u8>().add(0x1d6 + usize::from(index)),
             0,
         )
     };
@@ -299,12 +299,12 @@ pub unsafe extern "C" fn ampdu_tx_stop(node: *mut u8, tid: u8) {
         return;
     }
     let interface = unsafe { load32(node, 0) };
-    let primary = unsafe { load32(&raw const g_ic, 0x10) };
+    let primary = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) };
     let nonprimary = u32::from(interface != primary);
     let selector = if nonprimary != 0
         && unsafe {
-            interface == load32(&raw const g_ic, 0x14)
-                || interface == load32(&raw const g_ic, 0x294)
+            interface == load32((&raw const g_ic).cast::<u8>(), 0x14)
+                || interface == load32((&raw const g_ic).cast::<u8>(), 0x294)
         } {
         u32::from(unsafe { ptr::read(node.add(0x26)) })
     } else {
@@ -343,16 +343,16 @@ pub unsafe extern "C" fn ampdu_alloc_rx_ba_index(interface: *mut u8) -> i8 {
             core::hint::spin_loop();
         }
     }
-    let (mut index, end) = if unsafe { load32(&raw const g_ic, 0x10) } == interface as usize as u32
+    let (mut index, end) = if unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) } == interface as usize as u32
     {
         (0usize, 2usize)
-    } else if unsafe { load32(&raw const g_ic, 0x14) } == interface as usize as u32 {
+    } else if unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) } == interface as usize as u32 {
         (2usize, 8usize)
     } else {
         return -1;
     };
     while index < end {
-        let slot = unsafe { (&raw const g_ic).add(0x1d6 + index).cast_mut() };
+        let slot = unsafe { (&raw mut g_ic).cast::<u8>().add(0x1d6 + index) };
         if unsafe { ptr::read(slot) } == 0 {
             unsafe { ptr::write(slot, 1) };
             return index as i8;
@@ -391,7 +391,7 @@ pub unsafe extern "C" fn ieee80211_ht_node_init(node: *mut u8) {
     let interface_flags = unsafe { load32(interface, 0x144) };
     if interface_flags & 0x0010_0000 != 0
         && (unsafe { load32(interface, 0x138) } != 0
-            || unsafe { ptr::read((&raw const g_ic).add(0x1fe)) } != 1)
+            || unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1fe)) } != 1)
     {
         unsafe { store32(node, 0x0c, flags | 0x40 | 0x0c00) };
     }
@@ -483,18 +483,18 @@ pub unsafe extern "C" fn ieee80211_ht_deattach(interface: *mut u8) {
         store32(interface, 0x14c, 0);
         ptr::write_unaligned(interface.add(0x148).cast::<u16>(), 0);
     }
-    let active = unsafe { ptr::read((&raw const g_ic).add(0x248)) };
+    let active = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x248)) };
     if active == 0 {
         return;
     }
-    let primary = unsafe { load32(&raw const g_ic, 0x10) };
+    let primary = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) };
     let bit = u32::from(primary != interface as usize as u32);
     let remaining = active & !(1u8 << bit);
-    unsafe { ptr::write((&raw const g_ic).add(0x248).cast_mut(), remaining) };
+    unsafe { ptr::write((&raw mut g_ic).cast::<u8>().add(0x248), remaining) };
     if remaining == 0 {
         unsafe {
             stop_age_timer_external();
-            osi_one(0xe8, (&raw const g_ic).add(0x24c).cast_mut().cast());
+            osi_one(0xe8, (&raw mut g_ic).cast::<u8>().add(0x24c).cast());
         }
     }
 }
@@ -506,7 +506,7 @@ pub unsafe extern "C" fn ieee80211_has_ht40_bss() -> i32 {
     let nvs = unsafe { ptr::read(&raw const g_wifi_nvs) };
     let mode = u32::from(unsafe { ptr::read(nvs) });
     if mode & 0xfd == 1 {
-        let station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+        let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
         if !station.is_null() {
             let bss = unsafe { load32(station, 0xe4) as usize as *mut u8 };
             if unsafe { has_ht40_channel(bss) } {
@@ -517,7 +517,7 @@ pub unsafe extern "C" fn ieee80211_has_ht40_bss() -> i32 {
     if mode.wrapping_sub(2) > 1 {
         return 0;
     }
-    let access_point = unsafe { load32(&raw const g_ic, 0x14) as usize as *mut u8 };
+    let access_point = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) as usize as *mut u8 };
     if access_point.is_null() {
         return 0;
     }
@@ -554,8 +554,8 @@ unsafe fn has_ht40_channel(node: *const u8) -> bool {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn ieee80211_ampdu_age_all() {
     trace_entry!(ieee80211_ampdu_age_all);
-    let station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
-    let access_point = unsafe { load32(&raw const g_ic, 0x14) as usize as *mut u8 };
+    let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
+    let access_point = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) as usize as *mut u8 };
     let mut minimum = 600_000i32;
     let mut age = 0i32;
     if !station.is_null() {
@@ -858,7 +858,7 @@ pub unsafe extern "C" fn ieee80211_parse_htcap(node: *mut u8, mut element: *cons
             store32(node, 0x0c, flags);
             element = element.add(4);
         }
-    } else if unsafe { ptr::read((&raw const g_ic).add(0x1fe)) } != 1 {
+    } else if unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1fe)) } != 1 {
         flags |= 0x40;
         unsafe {
             store32(node, 0x0c, flags);
@@ -1102,10 +1102,10 @@ pub unsafe extern "C" fn ht_recv_action_ba_addba_response(
         }
     }
     let interface = unsafe { load32(node, 0) };
-    let station = unsafe { load32(&raw const g_ic, 0x10) };
+    let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) };
     let mut index = 0u32;
-    if interface == unsafe { load32(&raw const g_ic, 0x14) }
-        || interface == unsafe { load32(&raw const g_ic, 0x294) }
+    if interface == unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) }
+        || interface == unsafe { load32((&raw const g_ic).cast::<u8>(), 0x294) }
     {
         index = u32::from(unsafe { ptr::read(node.add(0x26)) });
     }
@@ -1175,7 +1175,7 @@ pub unsafe extern "C" fn ht_recv_action_ba_addba_request(
     if unsafe { load32(interface, 0x144) } & 0x0020_0000 != 0 {
         let mut result = unsafe { ampdu_rx_start(node, params, sequence, token) };
         if result == 1
-            && interface as usize as u32 == unsafe { load32(&raw const g_ic, 0x10) }
+            && interface as usize as u32 == unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) }
             && tid == 0
         {
             let mut active = unsafe { load16(node, 0x288) };
@@ -1421,7 +1421,7 @@ pub unsafe extern "C" fn ampdu_dispatch(node: *mut u8, buffer: *mut u8) {
     unsafe {
         store32(descriptor, 0, load32(descriptor, 0) | 0x20);
     }
-    if interface as usize as u32 == unsafe { load32(&raw const g_ic, 0x10) } {
+    if interface as usize as u32 == unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) } {
         unsafe {
             sta_input(interface.cast(), buffer.cast(), 0, 0);
         }
@@ -1475,12 +1475,12 @@ pub unsafe extern "C" fn ieee80211_ht_attach(interface: *mut u8) {
     };
     unsafe { ptr::write_volatile(interface.add(0x144).cast::<u32>(), flags) };
     let band = unsafe { chm_get_current_band() };
-    let offset = if interface as usize as u32 == unsafe { load32(&raw const g_ic, 0x10) } {
+    let offset = if interface as usize as u32 == unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) } {
         0x29e
     } else {
         0x29a
     } + usize::from(band != 1);
-    if unsafe { ptr::read((&raw const g_ic).add(offset)) } == 1 {
+    if unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(offset)) } == 1 {
         flags &= !(0x0100_0000 | 0x0800_0000);
     } else if unsafe { ieee80211_is_40mhz_valid_bw(1) } != 0 {
         flags |= 0x0100_0000 | 0x0800_0000;
@@ -1490,22 +1490,22 @@ pub unsafe extern "C" fn ieee80211_ht_attach(interface: *mut u8) {
         flags |= 0x0020_0000;
         unsafe { ptr::write_volatile(interface.add(0x144).cast::<u32>(), flags) };
         let nonstation =
-            u32::from(interface as usize as u32 != unsafe { load32(&raw const g_ic, 0x10) });
-        if unsafe { ptr::read((&raw const g_ic).add(0x248)) } == 0 {
+            u32::from(interface as usize as u32 != unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) });
+        if unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x248)) } == 0 {
             let set: unsafe extern "C" fn(*mut c_void, *const (), *mut c_void) =
                 unsafe { mem::transmute(osi_pointer(0xec)) };
             unsafe {
                 set(
-                    (&raw const g_ic).add(0x24c).cast_mut().cast(),
+                    (&raw mut g_ic).cast::<u8>().add(0x24c).cast(),
                     ampdu_timeout_callback as *const (),
                     ptr::null_mut(),
                 );
             }
         }
         let mask =
-            unsafe { ptr::read((&raw const g_ic).add(0x248)) } | 1u8.wrapping_shl(nonstation);
+            unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x248)) } | 1u8.wrapping_shl(nonstation);
         unsafe {
-            ptr::write((&raw const g_ic).add(0x248).cast_mut(), mask);
+            ptr::write((&raw mut g_ic).cast::<u8>().add(0x248), mask);
         }
     }
     if unsafe { load32(&raw const g_wifi_menuconfig, 32) } != 0 {
@@ -1556,7 +1556,7 @@ pub unsafe extern "C" fn addba_response_txcb(buffer: *mut u8) {
     let frame = unsafe { load32(link, 4) as usize as *mut u8 };
     let address = unsafe { frame.add(4) };
     let node = if interface == 0 {
-        let vap = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+        let vap = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
         if vap.is_null() {
             unsafe {
                 wifi_log(
@@ -1585,11 +1585,26 @@ pub unsafe extern "C" fn addba_response_txcb(buffer: *mut u8) {
             if unsafe { ptr::read(address.add(position)) != ptr::read(candidate.add(4 + position)) }
             {
                 unsafe {
+                    let peer = candidate.add(4);
                     wifi_log(
                         1,
                         1024,
                         1,
-                        c"addba response cb: bssid change".as_ptr().cast(),
+                        c"addba response cb: bssid change from %02x:%02x:%02x:%02x:%02x:%02x to %02x:%02x:%02x:%02x:%02x:%02x"
+                            .as_ptr()
+                            .cast(),
+                        u32::from(ptr::read(address)),
+                        u32::from(ptr::read(address.add(1))),
+                        u32::from(ptr::read(address.add(2))),
+                        u32::from(ptr::read(address.add(3))),
+                        u32::from(ptr::read(address.add(4))),
+                        u32::from(ptr::read(address.add(5))),
+                        u32::from(ptr::read(peer)),
+                        u32::from(ptr::read(peer.add(1))),
+                        u32::from(ptr::read(peer.add(2))),
+                        u32::from(ptr::read(peer.add(3))),
+                        u32::from(ptr::read(peer.add(4))),
+                        u32::from(ptr::read(peer.add(5))),
                     )
                 };
                 return;
@@ -1598,7 +1613,7 @@ pub unsafe extern "C" fn addba_response_txcb(buffer: *mut u8) {
         }
         candidate
     } else {
-        if unsafe { load32(&raw const g_ic, 0x14) } == 0 {
+        if unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) } == 0 {
             unsafe {
                 wifi_log(
                     1,
@@ -1868,7 +1883,7 @@ unsafe fn ap_peer(access_point: *mut u8, index: u32) -> *mut u8 {
 #[cfg(port_name = "ieee80211_update_channel")]
 unsafe fn update_ap_channel(access_point: *mut u8, channel: *mut u8) {
     let mut primary = unsafe { ptr::read(channel) };
-    let saved_mode = unsafe { ptr::read((&raw const g_ic).add(0x2a2)) };
+    let saved_mode = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x2a2)) };
     if primary.wrapping_sub(1) > 13 {
         unsafe {
             wifi_log(
@@ -2035,8 +2050,8 @@ pub unsafe extern "C" fn ieee80211_update_channel(requested: *mut u8) {
     trace_entry!(ieee80211_update_channel);
     let home = unsafe { chm_get_home_channel() };
     let mut next_home = [0u8; 2];
-    let saved_ap = unsafe { load32(&raw const g_ic, 0x14) as usize as *mut u8 };
-    let saved_station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let saved_ap = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) as usize as *mut u8 };
+    let saved_station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     if !requested.is_null()
         && unsafe { ptr::read(requested.add(1)) } != 0
         && unsafe { ieee80211_is_40mhz_valid_bw(u32::from(ptr::read(requested))) } == 0

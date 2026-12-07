@@ -12,7 +12,7 @@
 use core::ptr;
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_osi_funcs_p: *mut u8;
     fn wifi_log(level0: u32, module: u32, level: u32, format: *const u8, ...);
     #[link_name = "ieee80211_rsn_cipher_priority"]
@@ -105,7 +105,7 @@ pub unsafe extern "C" fn ieee80211_parse_wpa(profile: *mut u8) -> i32 {
             return 0;
         }
         let mut remaining = i32::from(read8(ie, 1)).wrapping_sub(12);
-        let ic = &raw const g_ic;
+        let ic = (&raw const g_ic).cast::<u8>();
         ptr::write(ic.add(0x1fc).cast_mut(), 3);
         let mut auxiliary = 0u8;
         ptr::write(
@@ -177,7 +177,7 @@ pub unsafe extern "C" fn ieee80211_parse_wapi(profile: *mut u8) -> i32 {
         if length <= 19 {
             return 0;
         }
-        let ic = &raw const g_ic;
+        let ic = (&raw const g_ic).cast::<u8>();
         let operations = read32(ic, 0x274) as *const u8;
         let parse_word = if operations.is_null() {
             0
@@ -259,7 +259,7 @@ pub extern "C" fn ieee80211_rsn_cipher_priority(cipher: u32) -> u32 {
 pub unsafe extern "C" fn ieee80211_better_rsn_pairwise_cipher(cipher: u32) -> i32 {
     trace_entry!(ieee80211_better_rsn_pairwise_cipher);
     // SAFETY: offset 0x1fe is the pinned byte-sized pairwise-cipher field in g_ic.sta_security.
-    let current_cipher = u32::from(unsafe { ptr::read((&raw const g_ic).add(0x1fe)) });
+    let current_cipher = u32::from(unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1fe)) });
     // SAFETY: the sibling port/export has the fixed one-word ABI.
     let current = unsafe { cipher_priority_external(current_cipher) };
     // SAFETY: the sibling port/export has the fixed one-word ABI.

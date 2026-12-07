@@ -18,7 +18,17 @@
       "result": "pass",
       "date": "2026-12-06",
       "evidence": "evidence/c3-rust-21/link-audit.json"
+    },
+    {
+      "method": "trace",
+      "image_sha256": "814d0df19c574f5256c84f72966545eb2ee3de2ed9794d98c62fa9cc257f1b8d",
+      "caller": "ieee80211_update_channel",
+      "site": "0x42048a9e",
+      "workload": "c3-rust-reach/paired-open-candidates-10dbm",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/c3-rust-22/link-audit.json"
     }
   ],
-  "observations_total": 1
+  "observations_total": 2
 }

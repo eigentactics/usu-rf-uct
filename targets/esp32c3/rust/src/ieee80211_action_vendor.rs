@@ -26,7 +26,7 @@ unsafe extern "C" {
     static mut avs_tx_content: u32;
     static mut avs_rx_content: [u8; 4];
     static g_espnow_user_oui: [u8; 3];
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static g_wifi_menuconfig: u8;
     static g_osi_funcs_p: *const u8;
     static mut g_wifi_global_lock: *mut c_void;
@@ -287,7 +287,7 @@ pub unsafe extern "C" fn ieee80211_construct_action_vendor_spec(
         let _ = wifi_get_macaddr(interface, source.as_mut_ptr());
         let key = get_iav_key_external(destination).cast::<u8>();
         call_lock(84);
-        let ic = &raw const g_ic;
+        let ic = (&raw const g_ic).cast::<u8>();
         let (vif, node) = if interface == 0 {
             let vif = load_pointer(ic, 16);
             if vif.is_null() {

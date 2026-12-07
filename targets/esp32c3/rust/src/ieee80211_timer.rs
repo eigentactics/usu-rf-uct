@@ -12,7 +12,7 @@
 use core::{ffi::c_void, mem, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static g_timer_info: u8;
     static mut g_osi_funcs_p: *mut u8;
 
@@ -39,7 +39,7 @@ unsafe fn load32(base: *const u8, offset: usize) -> u32 {
 
 #[inline(always)]
 unsafe fn interface(offset: usize) -> *mut u8 {
-    unsafe { load32(&raw const g_ic, offset) as usize as *mut u8 }
+    unsafe { load32((&raw const g_ic).cast::<u8>(), offset) as usize as *mut u8 }
 }
 
 #[inline(always)]
@@ -67,7 +67,7 @@ pub unsafe extern "C" fn ieee80211_chm_dwell(message: *const u8) -> i32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn ieee80211_csa(message: *mut u8) -> i32 {
     trace_entry!(ieee80211_csa);
-    if unsafe { ptr::read((&raw const g_ic).add(487)) } == 0 {
+    if unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(487)) } == 0 {
         return 0;
     }
     unsafe { cnx_csa_fn_process(message) };
