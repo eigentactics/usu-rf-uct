@@ -4234,8 +4234,6 @@ pub unsafe extern "C" fn ieee80211_add_xrates(out: *mut u8, rates: *const u8) ->
 pub unsafe extern "C" fn get_channel_max_bandwidth(channel: u8, rd: *const u8) -> u32 {
     trace_entry!(get_channel_max_bandwidth);
     if rd.is_null() {
-        // SAFETY: wifi_log takes a NUL-terminated format without arguments here, as retail logs it.
-        unsafe { wifi_log(1, 1, 1, c"rd is null".as_ptr().cast()) };
         return 0;
     }
     let count = unsafe { *rd };

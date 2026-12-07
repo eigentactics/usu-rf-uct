@@ -15,9 +15,11 @@ in this repository.
   its normal mode, with its negative control: one empty-body mutant per body, caught. No verifier is
   relaxed for Rust. Strict-log mode, which most C entries record, is **not yet run for Rust** as a gate. A
   2026-12-06 audit regrade found three ports whose log output differed from retail.
-  `addba_response_txcb` (shortened format, no BSSID arguments) and `get_channel_max_bandwidth`
-  (missing "rd is null") now log as retail does and pass strict mode. `scan_add_ssid_do.constprop.0`
-  still logs one generic message where retail uses specific security-classification formats. Open.
+  `addba_response_txcb` (shortened format, no BSSID arguments) now logs as retail does and passes
+  strict mode. Two stay open: `get_channel_max_bandwidth` omits retail's "rd is null" log (the fix is
+  written, but the port is `whole` and its reach receipt binds the object a board run observed, so
+  it waits for the next board batch); and `scan_add_ssid_do.constprop.0` logs one generic message
+  where retail uses specific security-classification formats.
 - **Where retail is memory-unsafe on malformed input, Rust is safe instead.** Out-of-bounds reads
   and writes, and overflow, are examples. Each such case is a *named security divergence*, with:
   - a witness input showing retail's unsafe behaviour;
