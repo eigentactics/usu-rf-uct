@@ -2714,6 +2714,25 @@
     "dual_engine": "agree"
    }
   ],
+  "phy_rx_band_set": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_rx_band_set.c",
+    "source_sha256": "5e8ad07bda7bacb1066bb5f79bc2d172813e559d18160947c3f25154a20d0e99",
+    "fixture": "5e728c6032c3d7f09fafa6c8526e1fcbb73ab334661003fd900184213f77a1fa",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 31,
+     "rejected": 31,
+     "identical_object": 6,
+     "reviewed_equivalent": 1
+    }
+   }
+  ],
   "phy_rx_rifs_en": [
    {
     "kind": "coordinator-smoke",
@@ -3092,6 +3111,23 @@
      "identical_object": 1,
      "reviewed_equivalent": 0
     }
+   },
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/pwr_limit_force_r.c",
+    "source_sha256": "6a3a8b63e9f2c0c54c8aefd7ef202130053f83abaf282ba0b3a75e6cddd01d10",
+    "fixture": "1c2db6dcd0b41ae0fcd5af8d678683e3e6b6aa5be0955eb2aadbb548dbcc5539",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 17,
+     "rejected": 17,
+     "identical_object": 0,
+     "reviewed_equivalent": 2
+    }
    }
   ],
   "ram_bb_reg_init": [
@@ -3227,6 +3263,25 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "ram_get_rate_fcc_index": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_get_rate_fcc_index.c",
+    "source_sha256": "066bde5d267518680e59743cd46a96c83256714f0ffc53ddb4ce821bb08bc25e",
+    "fixture": "b5c47d4ce8b3ad63b3fe6481179f4fa198aa113ee21ab31b8db212325788e28a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 19,
+     "rejected": 19,
+     "identical_object": 0,
+     "reviewed_equivalent": 3
+    }
    }
   ],
   "ram_i2c_master_reset": [
@@ -3862,6 +3917,25 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "rxiq_set_reg": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/rxiq_set_reg.c",
+    "source_sha256": "5bfde419504c2e5b160443675eb30377f5dd804b40af75ddf62ff445971c9869",
+    "fixture": "a00e57be6e11bbd234a63f77ba9f1571b4561e92017fd340bc83716844951f34",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 30,
+     "rejected": 30,
+     "identical_object": 0,
+     "reviewed_equivalent": 2
+    }
    }
   ],
   "save_pbus_reg": [

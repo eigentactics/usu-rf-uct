@@ -30,7 +30,7 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 |---|---|---|
 | ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 84 have committed raw per-body grading receipts, while 8,237 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,038 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 614 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 243 `candidate`, 569 `strong`, 45 `partial`, 371 `whole`; 469 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
-| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 364 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 239 `candidate` (297 `strong`, 66 `fixture-held`; 3 more revoked). See below. |
+| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate` (304 `strong`, 62 `fixture-held`, 1 `provisional`). See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 9 `fixture-held`, 186 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
 
 The chips' mask ROMs stay in place. Some ledger bodies (982 on the C3) have copies in ROM
@@ -96,9 +96,9 @@ BLE flash controller still have many `partial` bodies. Read the labels before re
 
 | Archive | Entries | `strong` | `survivors-pending` | `provisional` | `fixture-held` | Whole |
 |---|---:|---:|---:|---:|---:|---:|
-| libphy | 267 | 200 | 0 | 1 | 66 | 91 |
+| libphy | 270 | 207 | 0 | 1 | 62 | 91 |
 | libcoexist | 97 | 97 | 0 | 0 | 0 | 34 |
-| **Total** | **364** | **297** | **0** | **1** | **66** | **125** |
+| **Total** | **367** | **304** | **0** | **1** | **62** | **125** |
 
 Every S3 entry is graded on two independent emulators (xtemu and Unicorn's Xtensa port, which
 agree on all of them). 125 are `whole`: a coverage build of our libphy and libcoexist on an
