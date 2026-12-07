@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/3",
  "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "a5408eb67cac5ae23ea8bd026af342acbb368567f4a7915f3da0e2552406a802"
+ },
+ "historical": false,
  "ledger_key": "r_ke_timer_schedule",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "9da2e3383b21e74e2327dee477cc0d807f4f303ee2763ce1136566d8c78e2d6d",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_ke_timer_schedule.c",
   "published_sha256": "531b19effb464af12d817fef1fbc6f334c684cd31f12abfc4d1cc22a1446a803",
-  "sha256": "b0d6f1d1e77d1e57e799d2ffd8f935548699ab205daaa3c4ddc462a58d18b77a"
+  "sha256": "531b19effb464af12d817fef1fbc6f334c684cd31f12abfc4d1cc22a1446a803"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

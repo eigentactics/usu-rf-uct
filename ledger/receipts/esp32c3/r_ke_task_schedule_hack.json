@@ -7,16 +7,34 @@
   "section": ".text.r_ke_task_schedule_hack"
  },
  "branch_coverage": "2/8",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "9d6197bd3940dd4792fc0fa1674649a347703031508179e236b7db93b076327c"
+ },
+ "historical": false,
  "ledger_key": "r_ke_task_schedule_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "2f5f0c4546aa5e9c90fc2876c7c6454a46cfb622c458411f03ca85f515de7f2c",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_ke_task_schedule_hack.c",
   "published_sha256": "3eca88dec364a028cf378bb2eca40a7b6fbc612e86c123c7770ea7296596a27b",
-  "sha256": "9a2b8bd9a8c221e9c43e47ef2bba137b35b086ea186ba9c0ad64add603f2a429"
+  "sha256": "3eca88dec364a028cf378bb2eca40a7b6fbc612e86c123c7770ea7296596a27b"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

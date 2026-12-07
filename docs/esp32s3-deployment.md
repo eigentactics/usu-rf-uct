@@ -33,15 +33,15 @@ to it.
 | Piece | What to ship | Evidence |
 |---|---|---|
 | `libcoexist` | All 97 bodies from C (`--coex`). 14 of them are bound to the mask ROM by the stock ROM script, as in retail, so the ROM copy runs. | 97/97 `strong`, 34 `whole` |
-| `libphy` | The `strong` entries only (`--phy --phy-set strong`). Every other body stays retail. | 200 `strong`, 91 `whole`. The table below accounts for the image built when 193 were strong; the 7 promoted since (survivor review 03) were fixture-held in it |
+| `libphy` | The `strong` entries only (`--phy --phy-set strong`). Every other body stays retail. | 207 `strong`, 91 `whole`. The table below accounts for all 289 bodies against the image built when 193 were strong; the 14 promoted since (survivor reviews 03 and 04) ran retail code in it |
 | Wi-Fi MAC (`libnet80211`, `libpp`, `libcore`) | **Retail** | Not covered. See "Our S3 MAC" |
 | BLE (`libbtbb`, `libbtdm_app`) | Retail | Not covered |
 
 What the grades mean:
 - **`strong`:** the C was graded against the retail object code on two emulators (xtemu and a
   Unicorn build). Each graded case also ran with stack-fill and arena-seed variants
-  (`ledger/esp32s3-fill-variants.json`; the 5 entries promoted after the main run were regraded the
-  same way and are listed under `supplements`). The fixture rejected every mutant of the full mutation
+  (`ledger/esp32s3-fill-variants.json`; entries promoted after the main run were graded the same way
+  and are listed under `supplements`). The fixture rejected every mutant of the full mutation
   gate, except survivors a reviewer approved as equivalent or outside the domain. And the fixture
   itself is validated:
   - by a C3 source or a coordinator smoke source, or
@@ -56,9 +56,10 @@ or a slot-table condition (below). Those limits are in each entry's `notes`.
 
 ## libphy: all 289 bodies
 
-The image is the one built for deliverable 4b at commit `4a33f68a` (strong set: 193 bodies). Its
-audit is `clean`: 0 replaced functions resolve to retail code, and 0 retail sections hold only
-replaced functions.
+Ledger states are as of 2026-12-06 (207 `strong`). The second column is from the image built for
+deliverable 4b at commit `4a33f68a`, when 193 bodies were strong. Its audit is `clean`: 0 replaced
+functions resolve to retail code, and 0 retail sections hold only replaced functions. No image has
+been built or run since with the 14 bodies promoted after it (deliverable 3 is deferred, below).
 
 | Ledger state | How the body ends up in the image | Bodies |
 |---|---|---|
@@ -67,10 +68,10 @@ replaced functions.
 | `strong` | bound to the mask ROM by the stock ROM script, so the ROM copy runs; our C is unused | 17 |
 | `strong` | superseded by ESP-IDF's `esp_phy` (`phy_override.c`), as in retail; our C is unused | 6 |
 | `strong` | not referenced by this app, so not linked | 60 |
+| `strong`, promoted after that image (survivor reviews 03 and 04) | retail in that image: 10 linked, 4 ROM-bound or not linked. A rebuild would link our C for the 10; none has been run on the board | 14 |
 | `provisional` | retail, linked | 1 |
-| fixture-held (no approved fixture yet) | retail: 58 linked, 15 ROM-bound or not linked | 73 |
+| fixture-held (no approved fixture yet) | retail: 50 linked, 12 ROM-bound or not linked | 62 |
 | no ledger entry (survivors pending or not yet graded) | retail: 13 linked, 6 ROM-bound or not linked | 19 |
-| revoked (result-policy regrade, below) | retail: 2 linked, 1 not linked | 3 |
 | **Total** | | **289** |
 
 Counted another way: the app references 212 of the 289 bodies.
@@ -78,6 +79,9 @@ Counted another way: the app references 212 of the 289 bodies.
 - 74 run retail.
 - 22 are ROM-bound.
 - 6 are superseded by `esp_phy`.
+
+A rebuild with today's 207 `strong` bodies would move the 10 linked bodies promoted since from
+retail to our C (120 our C, 64 retail), with none of the 10 reached on the board yet.
 
 These counts depend on the application. Another app can link a different subset:
 - A `strong` body that this app does not link is graded but never ran on silicon.
@@ -89,12 +93,14 @@ every body that is not `strong`. Retail bytes of a replaced function can remain 
 a shared retail `.iram1` section. In this image there are 9 such functions; the audit reports them
 and they are unreachable.
 
-**The three revoked bodies:** `pwr_limit_force`, `ram_tx_pwctrl_background` and
+**The three formerly revoked bodies:** `pwr_limit_force`, `ram_tx_pwctrl_background` and
 `wait_rfpll_cal_end`.
 - They were `strong` until 2026-12-06. A fail-open in how fixtures decided whether a result is
   compared let a wrong return value through (`docs/esp32s3-result-policy-01.md`).
 - Any image built before that date from the `strong` set contains them. **Rebuild such images.**
-- Blind rewrites are in grading. They come back only through the normal gates.
+- Blind rewrites of all three passed the normal gates (graded-source fixture validation, survivor
+  review 04, both engines) and are `strong` again as new sources. The rewrites have not run on the
+  board.
 
 ## libcoexist: all 97 bodies
 
@@ -125,8 +131,8 @@ and they are unreachable.
   values is outside the evidence.
 - **The emulators model the chip, but not completely.** Peripheral registers are modelled from
   fixtures, not from silicon. The board soak and the reach receipts are the check that the model
-  matches the chip for the bodies they reach. The 79 `strong` bodies that are linked or ROM-bound
-  but not `whole`, and the 60 that are not linked, have no such check. (The 23 ROM-bound and
+  matches the chip for the bodies they reach. The `strong` bodies that are not `whole` (116 in
+  `libphy`, 60 of them not linked by this app; 63 in `libcoexist`) have no such check. (The 23 ROM-bound and
   superseded bodies run retail code anyway.)
 
 ## Board evidence
@@ -254,12 +260,16 @@ compares our linked S3 MAC with retail S3 on every change.
 1. **The MAC is retail.** Our S3 MAC is fixed but not recommended: it has had no long soak, it
    runs the C3 power-save defaults on the S3, light sleep is unverified, and D2/D5/D6 and several
    other fixes are evidenced statically only.
-2. **89 of 289 `libphy` bodies run retail code.** 66 wait on a fixture, 19 have no entry, 1 is
-   provisional and 3 are revoked.
-3. **Only 91 `libphy` bodies and 34 `libcoexist` bodies were seen running on silicon.**
+2. **82 of 289 `libphy` bodies have no `strong` entry, so they run retail code.** 62 wait on a
+   fixture, 19 have no entry and 1 is provisional. `docs/esp32s3-libphy-triage.md` lists each one:
+   6 are cheap next closes, the rest are parked with a reason and stay retail (64 of the 82 are
+   linked by the test app).
+3. **Only 91 `libphy` bodies and 34 `libcoexist` bodies were seen running on silicon.** Reach
+   work (deliverable 3) is deferred by the owner until there is deployment firmware worth testing,
+   so the 14 bodies promoted after the 4b image have no board run at all.
 4. **One board, one AP, short runs.** No temperature sweep, and no long soak (hours or days).
-   The periodic tracking entry points `phy_param_track` and `rfpll_cap_track` are fixture-held, so
-   they run retail code. Of the tracking helpers, `ram_wifi_track_tx_power` and
+   The periodic tracking entry point `rfpll_cap_track` is fixture-held, so it runs retail code;
+   `phy_param_track` is `strong` but has not run on the board. Of the tracking helpers, `ram_wifi_track_tx_power` and
    `ram_bt_track_tx_power` are `whole`, but only over minutes, not across temperature.
 5. **The two emulators share the decoder model of this lane.** The Unicorn build is an independent
    engine, but both run the same fixtures.

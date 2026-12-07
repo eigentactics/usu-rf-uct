@@ -21,18 +21,12 @@
    "unicorn"
   ]
  },
- "evidence_strength": "revoked",
+ "evidence_strength": "strong",
  "fixture": {
   "case_set_sha256": "239d5d5ad9f76b4a317a577cc0322cc7c7d83dc58eaf2c3e40b8ab8e1db3a06a",
   "cases": 34,
-  "digest": "33672faca96a85f84a05f56ef82fa6916b33307f2242a00dc986d3a9e35c4165",
+  "digest": "1c2db6dcd0b41ae0fcd5af8d678683e3e6b6aa5be0955eb2aadbb548dbcc5539",
   "held": false,
-  "result_basis": {
-   "address_taken": false,
-   "basis": "callers-discard",
-   "callers_reading_a10": 0,
-   "calls": 2
-  },
   "unclassified_survivors": 0,
   "validated": true
  },
@@ -73,16 +67,16 @@
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "f6ad0b5f065783db2827823f2a500913b85ee0f50bcfbe0d35b0723e17d47126",
-  "recorded_in_commit": "47df72e1b490121a8f2996f0bbb0ccc51b730899"
+  "oracle_files_sha256": "fcf5be523a4c69a18b8b117091e16d166d9f1cc62c60632ef7795f86417e9c98",
+  "recorded_in_commit": "5aaae1d5"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
-  "closure_sha256": "86f959030b299709b2e84d3c5092aac3684a3dccef16a59951ae5594ee357c4a",
+  "closure_sha256": "541507ec4b8df306204ccc2bf93517f104b3ec63653245d2cc430f46062592a6",
   "kind": "claude-writer",
-  "path": "oracle/xtensa/oracle/candidates/phy/pwr_limit_force.c",
-  "sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0"
+  "path": "oracle/xtensa/oracle/candidates/phy/pwr_limit_force_r.c",
+  "sha256": "6a3a8b63e9f2c0c54c8aefd7ef202130053f83abaf282ba0b3a75e6cddd01d10"
  },
  "target": "ESP32-S3 ESP-IDF v6.1.1"
 }

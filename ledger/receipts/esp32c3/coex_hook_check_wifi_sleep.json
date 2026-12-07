@@ -7,16 +7,34 @@
   "section": ".text.coex_hook_check_wifi_sleep"
  },
  "branch_coverage": "4/4",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "d7f117f010b1ce3a280f0e4ee208653bd15889d555edd3051cd54374969a7eaf"
+ },
+ "historical": false,
  "ledger_key": "coex_hook_check_wifi_sleep",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "9344e2811da1141e62325b19bcb8c66d152ea984f85ff0a37f9246137118ad9c",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/coex_hook_check_wifi_sleep.c",
   "published_sha256": "026bc26ef396855927a2fe6fe3e350edec9f154ee2e6cdb41d40639e00f23c99",
-  "sha256": "b24ce0bc3df5335dcc555724cad0c8ff8d97b061bdd40fd75427b88966185a41"
+  "sha256": "026bc26ef396855927a2fe6fe3e350edec9f154ee2e6cdb41d40639e00f23c99"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

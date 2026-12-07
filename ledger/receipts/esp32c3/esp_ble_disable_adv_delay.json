@@ -7,16 +7,34 @@
   "section": ".text.esp_ble_disable_adv_delay"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "esp_ble_disable_adv_delay",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "61daf195020e5ab296bf67ecf6d0604f50220f5ac52131f926a5ede47d9652d3",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_ble_disable_adv_delay.c",
   "published_sha256": "4d8e6e8bc3077c1df8e59775e8b4151754f4224af3f6d01e5e306b9bbcf4075f",
-  "sha256": "28dca8ecd3e8ee2e747d7cada853c1a60c47d9c4ecd2608879e4859cc260dc98"
+  "sha256": "4d8e6e8bc3077c1df8e59775e8b4151754f4224af3f6d01e5e306b9bbcf4075f"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -7,16 +7,34 @@
   "section": ".text.ble_dtm_funcs_reset"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_dtm_funcs_reset",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "61daf195020e5ab296bf67ecf6d0604f50220f5ac52131f926a5ede47d9652d3",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ble_dtm_funcs_reset.c",
   "published_sha256": "0a0178d0b23ffd57a86d80504def6cf78e97fb328e197f12eea8002ead07b235",
-  "sha256": "4719e28f6b2e17d8bc2769bc45bb750057874ecb401df680c57e99745a1652e6"
+  "sha256": "0a0178d0b23ffd57a86d80504def6cf78e97fb328e197f12eea8002ead07b235"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
