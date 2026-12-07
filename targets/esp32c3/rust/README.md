@@ -59,8 +59,8 @@ Selecting `ftm_burst_dur_to_usec` requires an FTM-enabled firmware configuration
 workload check supplies that with `C3_FTM=ON` and rejects the selection otherwise.
 
 The latest cumulative archive-out integration rebuilds and receipt-hash-checks every Rust port,
-including an FTM-enabled build for `ftm_burst_dur_to_usec`. The default final image retains 485 Rust
-bodies (725 of 1,222 libnet80211 bodies linked: 485 Rust, 235 C bridge, 5 platform overrides). The ownership audit proves each retained Rust object owns the final symbol, no retail
+including an FTM-enabled build for `ftm_burst_dur_to_usec`. The default final image retains 488 Rust
+bodies (725 of 1,222 libnet80211 bodies linked: 488 Rust, 232 C bridge, 5 platform overrides). The ownership audit proves each retained Rust object owns the final symbol, no retail
 libnet80211 section survives, and no Rust panic machinery is present. Passing paired board runs
 have reached 374 ports from attributable callers; their
 Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 244 ports remain
