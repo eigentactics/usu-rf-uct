@@ -50,8 +50,13 @@ body.
   both passed, and all 82 `CAND` lines matched (23 of them ESP-NOW steps). The audits were clean:
   1,600 linked bodies, 0 retail-owned, 0 bytes of retail Wi-Fi code, `libespnow.a` out.
 
-So the reconstructed libespnow behaves like retail with and without instrumentation. An
-instrumented divergence would void the flagged bodies.
+So on this workload's 82 compared lines the reconstructed libespnow matched retail with and
+without instrumentation. That is one 60 s workload, which 24 of the 51 libespnow bodies did not
+enter. An instrumented divergence would void the flagged bodies.
+
+The published files record the 82-line match for the uninstrumented round only
+(`parity-uninstrumented.json`). The match in the two instrumented rounds, the count of 23 ESP-NOW
+steps and the board's 10 dBm cap are from the unpublished serial log and build records.
 
 ## Images and audits
 
@@ -65,7 +70,7 @@ Both rounds flashed the same images. The source image was built by
 ## Result
 
 27 libespnow candidates got a first caller. The 28th reached body is in libpp, but its name is
-shared with another ledger body, so `collect()` does not credit it. 24 libespnow bodies are still unreached. The exchange never calls the
+shared with another ledger body, so `collect()` does not credit it. 24 libespnow bodies were still unreached after this fixture (c3-reach-07 later covered 22 of them). The exchange never calls the
 API getters and setters they serve: peer fetch and get, user OUI, version, peer rate
 configuration, wake window, channel switch, remain-on-channel, and unregistering the send
 callback. An API sweep would cover most of them.

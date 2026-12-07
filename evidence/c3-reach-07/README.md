@@ -47,3 +47,7 @@ build alike:
 bodies are now whole. The two left are `mt_set_lmk`, a wrapper around the `mt_set_lmk_impl` helper
 the sweep does reach, and `wifi_sta_restore_default_mac_wrapper`. A libpp body reached in the same
 round shares its name with another ledger body, so it is not credited.
+
+The published files record the 102-line `CAND` match for the uninstrumented parity round only
+(`audits-and-parity.json`); the match in the coverage round, the caller-audit result and the
+board's 10 dBm cap are from the unpublished serial log and build records.

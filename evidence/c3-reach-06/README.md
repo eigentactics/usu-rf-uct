@@ -56,4 +56,14 @@ app): the mesh images are larger than the 1 MB partition it had.
 quick-join, scheduling, routing tables, the mesh IE, beacons, and the data path. A libpp body
 reached in the same round shares its name with another ledger body, so it is not credited.
 
-Files follow the earlier fixtures (`tools/reach_reduce.py`).
+Files follow the earlier fixtures (`tools/reach_reduce.py`). The published files record the
+86-line `CAND` match for the uninstrumented parity round only; the match in the coverage round and
+the board's 10 dBm cap are from the unpublished serial log and build records.
+
+**Later results (2026-12-06).** Of the 185 bodies this fixture made whole, 19 are now
+`unreproduced` (the recorded grade does not reproduce on today's oracle) and one,
+`esp_mesh_best_effort_tx`, is `revoked`: today's oracle shows its C diverging from retail. See
+`evidence/c3-strength-audit-01/` and `evidence/c3-reproduce-01/`; the ledger has the current
+labels. Reach is unaffected, but note what it means: this round passed, with full `CAND` parity,
+with that divergent C in the image. A passing round is not evidence that every reached body is
+correct.

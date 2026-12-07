@@ -32,7 +32,10 @@ the controller's C function-pointer tables (`btdm::r_plf_funcs_ro` and others). 
 the trampoline, which jumps straight to the function. `tools/data_verify.py` accepts a slot that
 points at the same symbol's trampoline, and only that (tested). This is also what makes calls
 through the tables traceable: 104 of the attributable callers are indirect `jalr`s, and 19 come
-from mask-ROM code (checked against `esp32c3_rev3_rom.elf`).
+from mask-ROM code (checked against `esp32c3_rev3_rom.elf`). For an indirect `jalr` the target is
+not known, so for those 104 of the 141 receipts the named caller is the function that holds the
+return address; the record cannot rule out an indirect call to another function that then
+tail-jumped into the body (c3-reach-08, "Method"). Entry into the body is certain in every case.
 
 The coordinator's checks:
 - **Registers on entry.** No retail controller body reads t0, or any temporary t0-t6, on its entry
@@ -62,5 +65,12 @@ stay candidate, each listed in `audits-and-limits.json`:
   calls from mask-ROM tables or from inside their own object);
 - 9 were entered with no attributable caller.
 
-The 479 ROM-bound controller bodies are outside this route. They need the ROM-override coverage
-build.
+The ROM-bound controller bodies are outside this route. They need the ROM-override coverage
+build. The ledger marks 810 `libbtdm_app` bodies `runs_from: rom`; 479 of them were still
+candidates at this round, and 331 already had reach receipts from earlier override runs.
+
+**Later results (2026-12-06).** Of the 141 bodies this fixture made whole, 16 are now
+`unreproduced` and one, `r_lld_adv_pkt_rx_connect_ind_hack`, is `revoked`: today's oracle shows its
+C diverging from retail (`evidence/c3-strength-audit-01/` and `evidence/c3-reproduce-01/`; the
+ledger has the current labels). Reach is unaffected. The round above passed with that divergent C
+in the image, so a passing round is not evidence that every reached body is correct.
