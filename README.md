@@ -41,7 +41,7 @@ build. The ledger marks them with `runs_from: rom`.
 
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 773 | 449 | 1,113 | 97 | 0 | 6,763 / 6,949 |
+| libnet80211 | 1,222 | 773 | 449 | 1,116 | 100 | 0 | 6,767 / 6,959 |
 | libpp | 920 | 461 | 459 | 894 | 26 | 0 | 2,212 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 174 | 119 | 292 | 1 | 0 | 711 / 716 |
@@ -57,7 +57,7 @@ build. The ledger marks them with `runs_from: rom`.
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 4,296 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 1,170 | 94 | 38 | 7,049 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 196 | 9 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,283** | **6,038** | **6,706** | **1,521** | **82** | |
+| **Total** | **8,321** | **2,283** | **6,038** | **6,709** | **1,524** | **82** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
