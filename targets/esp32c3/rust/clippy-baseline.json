@@ -1,0 +1,113 @@
+{
+  "modules": {
+    "ieee80211_action.rs": {},
+    "ieee80211_action_vendor.rs": {
+      "clashing_extern_declarations": 1
+    },
+    "ieee80211_core.rs": {
+      "unused_parens": 1
+    },
+    "ieee80211_crypto.rs": {
+      "clashing_extern_declarations": 1
+    },
+    "ieee80211_crypto_ccmp.rs": {},
+    "ieee80211_crypto_gcmp.rs": {},
+    "ieee80211_crypto_legacy.rs": {},
+    "ieee80211_crypto_sms4.rs": {},
+    "ieee80211_debug.rs": {},
+    "ieee80211_ftm.rs": {
+      "clashing_extern_declarations": 3,
+      "clippy::arithmetic_side_effects": 1
+    },
+    "ieee80211_hostap.rs": {
+      "clashing_extern_declarations": 11
+    },
+    "ieee80211_ht_member.rs": {
+      "clashing_extern_declarations": 10,
+      "clippy::arithmetic_side_effects": 20,
+      "clippy::needless_late_init": 1
+    },
+    "ieee80211_ie_vendor.rs": {},
+    "ieee80211_input.rs": {},
+    "ieee80211_nvs_member.rs": {
+      "clippy::arithmetic_side_effects": 1,
+      "clippy::indexing_slicing": 2,
+      "unused_assignments": 1
+    },
+    "ieee80211_power.rs": {},
+    "ieee80211_proto.rs": {},
+    "ieee80211_rfid.rs": {},
+    "ieee80211_sta_member.rs": {
+      "clashing_extern_declarations": 6,
+      "clippy::arithmetic_side_effects": 6
+    },
+    "ieee80211_sta_rx.rs": {
+      "clashing_extern_declarations": 3
+    },
+    "ieee80211_timer.rs": {},
+    "lib.rs": {
+      "clashing_extern_declarations": 5,
+      "clippy::arithmetic_side_effects": 104,
+      "clippy::collapsible_if": 2,
+      "clippy::collapsible_match": 1,
+      "clippy::double_parens": 1,
+      "clippy::if_same_then_else": 1,
+      "clippy::indexing_slicing": 3,
+      "clippy::let_unit_value": 1,
+      "clippy::manual_c_str_literals": 3,
+      "clippy::manual_dangling_ptr": 1,
+      "clippy::manual_is_multiple_of": 3,
+      "clippy::missing_safety_doc": 252,
+      "clippy::missing_transmute_annotations": 2,
+      "clippy::needless_late_init": 1,
+      "clippy::not_unsafe_ptr_arg_deref": 48,
+      "clippy::useless_conversion": 2,
+      "non_snake_case": 1,
+      "private_interfaces": 1,
+      "unused_unsafe": 1
+    },
+    "wl_offchan.rs": {
+      "clashing_extern_declarations": 5,
+      "clippy::manual_range_contains": 1,
+      "function_casts_as_integer": 1
+    }
+  },
+  "failing_ports": [
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_ap_get_sta_list",
+    "esp_wifi_ap_notify_node_sae_auth_done",
+    "esp_wifi_del_key_internal",
+    "esp_wifi_get_channel",
+    "esp_wifi_get_config",
+    "esp_wifi_get_country",
+    "esp_wifi_get_key_internal",
+    "esp_wifi_get_macaddr_internal",
+    "esp_wifi_get_scan_parameters",
+    "esp_wifi_internal_supplicant_header_md5_check",
+    "esp_wifi_op_class_supported_internal",
+    "esp_wifi_register_80211_tx_cb",
+    "esp_wifi_register_eapol_txdonecb_internal",
+    "esp_wifi_register_tx_cb_internal",
+    "esp_wifi_register_wpa2_cb_internal",
+    "esp_wifi_register_wpa_cb_internal",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_set_key_internal",
+    "esp_wifi_set_promiscuous_rx_cb",
+    "esp_wifi_set_vendor_ie_cb",
+    "esp_wifi_set_wps_cb_internal",
+    "esp_wifi_sta_get_bss_channel_internal",
+    "esp_wifi_sta_wpa2_ent_disable_internal",
+    "esp_wifi_sta_wpa2_ent_enable_internal",
+    "ieee80211_get_mac_addr_from_frame",
+    "ieee80211_register_wapi_cb",
+    "ieee80211_set_key",
+    "wifi_assert",
+    "wifi_event_post",
+    "wifi_sta_connect_internal_process",
+    "wifi_sta_get_bss_channel_process"
+  ],
+  "error_lints": [
+    "clippy::not_unsafe_ptr_arg_deref"
+  ]
+}

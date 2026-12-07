@@ -19,6 +19,7 @@ import glob
 from importlib.util import find_spec
 import os
 import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -30,6 +31,8 @@ KINDS = {
     "sdk": (2, "ESP-IDF v6.1.1 (IDF_PATH) with riscv32-esp-elf-gcc on PATH"),
     "uv": (2, "uv on PATH (runs a PEP 723 script with pinned pyelftools/unicorn)"),
     "romelf": (2, "the ESP32-C3 ROM ELF from esp-rom-elfs (ESP-IDF's install.sh installs it; ESP_ROM_ELF_DIR)"),
+    "clippy": (2, "the pinned Rust toolchain's clippy component (rustup component add clippy --toolchain 1.100.1; "
+                  "rust-toolchain.toml keeps the minimal profile because its hash is in every Rust receipt)"),
     "sdkgen": (2, "retail data regenerated from your SDK by targets/esp32c3/gen/regen-data.py"),
     "pools": (3, "generated oracle pools/tables (oracle/regenerate-cases.py and the generators named in "
                  "oracle/README.md)"),
@@ -89,6 +92,8 @@ NEEDS = {
     # The oracle machines also read the generated call-argument table (tier 3), as grading does.
     "test_c3_rust_divergences": [("DivergenceReplay", "sdk", []), ("DivergenceReplay", "uv", []),
                                  ("DivergenceReplay", "pools", CALLEEARGS)],
+    # Runs clippy-driver once per Rust port and holds the counts to clippy-baseline.json.
+    "test_rust_clippy_audit": [("Sweep", "clippy", [])],
     "test_ret64": [("HighWordMustFail", "pools", CALLEEARGS + BTDM_ARGS)],
     "test_rom_equiv": [("RomEquivTest.test_exact_high_slot_exposes_archive_only_hook", "pools", ROM_TABLES),
                        ("RomEquivTest.test_fixture_matches_the_bodies", "private", ["evidence/rom-equiv-01/pairs.json"])],
@@ -178,6 +183,13 @@ def missing(kind, paths):
         return None if shutil.which("uv") else "uv"
     if kind == "romelf":
         return None if rom_elf() else "esp32c3_rev3_rom.elf (esp-rom-elfs)"
+    if kind == "clippy":
+        # rustup resolves the toolchain from targets/esp32c3/rust/rust-toolchain.toml
+        if not shutil.which("rustup"):
+            return "rustup"
+        found = subprocess.run(["rustup", "which", "clippy-driver"], cwd=REPO / "targets/esp32c3/rust",
+                               capture_output=True, text=True)
+        return None if found.returncode == 0 else "clippy-driver for the pinned toolchain"
     gone = [p for p in paths if not _present(p)]
     return ", ".join(gone) if gone else None
 
