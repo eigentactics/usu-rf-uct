@@ -39,7 +39,7 @@ TARGETS = ("esp32c3", "esp32c3-rust", "esp32s3", "efr32mg21")
 BODY = {"archive", "archive_sha256", "member", "section", "offset"}
 TOP = {"schema", "target", "ledger_key", "body", "source", "oracle", "engines", "fixture", "mutation_sweep", "outcome",
        "evidence_strength", "branch_coverage", "coverage", "date", "historical", "receipt_unavailable", "language", "build"}
-SOURCE = {"path", "kind", "sha256", "closure_sha256", "published_sha256"}
+SOURCE = {"path", "kind", "sha256", "closure_sha256", "published_sha256", "published_rebind"}   # rebind: tools/c3_published_rebinds.py
 ORACLE = {"recorded_in_commit", "oracle_files_sha256", "family"}
 ENGINES = {"used", "dual_engine", "identities"}
 FIXTURE = {"digest", "case_set_sha256", "validated", "cases", "held", "unclassified_survivors", "result_basis"}

@@ -51,7 +51,28 @@ ROM = (0x40000000, 0x40060000)
 SETS = {"strong": build_phy.STRONG, "all-accepted": build_phy.ALL_ACCEPTED}
 
 
-def link_argv(bdir, target, stem, phy=None, coex=None, mac_libs=None):
+MAC_ARCHIVES = ("libnet80211.a", "libpp.a", "libcore.a")
+
+
+def partial_rom_script(out, ldir, archives):
+    """esp32s3.rom.ld with exactly the ROM assignments of symbols our chosen MAC ARCHIVES define commented out, for a
+    partial MAC relink (anomaly bisection): the retail archives left in keep their ROM bindings as retail does."""
+    idf = Path(os.environ.get("IDF_PATH", os.path.expanduser("~/esp/esp-idf")))
+    stock = (idf / "components/esp_rom/esp32s3/ld/esp32s3.rom.ld").read_text()
+    defined = set()
+    for name in archives:
+        text = subprocess.check_output([NM, "--defined-only", "-g", str(Path(ldir) / name)], text=True)
+        defined |= {line.split()[-1] for line in text.splitlines() if len(line.split()) == 3}
+    lines = []
+    for line in stock.splitlines():
+        found = re.match(r"\s*(?:PROVIDE\s*\(\s*)?([A-Za-z_]\w*)\s*=", line)
+        lines.append(f"/* {line} */" if found and found.group(1) in defined else line)
+    path = Path(out) / "esp32s3.rom.partialmac.ld"
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def link_argv(bdir, target, stem, phy=None, coex=None, mac_libs=None, mac_archives=None):
     """The app's link command with each chosen library swapped in, retargeted to TARGET_STEM.elf."""
     text = subprocess.check_output(["ninja", "-C", str(bdir), "-t", "commands", f"{target}.elf"], text=True)
     argv = linkcmd.link_argv(text, target)
@@ -71,16 +92,22 @@ def link_argv(bdir, target, stem, phy=None, coex=None, mac_libs=None):
         extra += [f"-Wl,--defsym={linkcmd.symbol(a)}={linkcmd.defsym_value(b)}" for a, b in build_coex.DEFSYMS.items()]
     if mac_libs:
         ldir = Path(mac_libs).resolve()
-        argv, _ = linkcmd.replace_archive(argv, "libnet80211.a", [ldir / "libnet80211.a"])
-        argv, _ = linkcmd.replace_archive(argv, "libcore.a", [ldir / "libcore.a"])
-        argv, _ = linkcmd.replace_archive(argv, "libpp.a", [ldir / "libpp.a", "esp-idf/main/libmain.a"])
-        argv = linkcmd.replace_script(argv, "esp32s3.rom.ld", PORT / "esp32s3.rom.noromwifi.ld")
+        chosen = mac_archives or MAC_ARCHIVES
+        if "libnet80211.a" in chosen:
+            argv, _ = linkcmd.replace_archive(argv, "libnet80211.a", [ldir / "libnet80211.a"])
+        if "libcore.a" in chosen:
+            argv, _ = linkcmd.replace_archive(argv, "libcore.a", [ldir / "libcore.a"])
+        if "libpp.a" in chosen:
+            argv, _ = linkcmd.replace_archive(argv, "libpp.a", [ldir / "libpp.a", "esp-idf/main/libmain.a"])
+        rom = (PORT / "esp32s3.rom.noromwifi.ld" if set(chosen) == set(MAC_ARCHIVES)
+               else partial_rom_script(bdir, ldir, chosen))
+        argv = linkcmd.replace_script(argv, "esp32s3.rom.ld", rom)
         argv = linkcmd.replace_script(argv, "sections.ld", "sections_ours.ld")
         extra += ["-u", "wifi_assert"]
     return linkcmd.retarget(argv, target, stem, extra)
 
 
-def mac_audit(elf, mapfile, mac_libs):
+def mac_audit(elf, mapfile, mac_libs, archives=None):
     """Our MAC in the ELF: functions ours (linked from our archives), retail MAC archives in the map, ROM-shadowed
     symbols (audit_rom_shadow.py), and the shadow audit's own exit status."""
     text = mapfile.read_text(errors="replace")
@@ -88,7 +115,7 @@ def mac_audit(elf, mapfile, mac_libs):
     retail = sorted(set(re.findall(r"esp_wifi/lib/esp32s3/lib(?:net80211|pp|core)\.a", text)))
     ldir = Path(mac_libs).resolve()
     ours = set()
-    for lib in ("libnet80211.a", "libpp.a", "libcore.a"):
+    for lib in (archives or MAC_ARCHIVES):
         out = subprocess.check_output([NM, "--defined-only", str(ldir / lib)], text=True)
         ours |= {l.split()[2] for l in out.splitlines() if len(l.split()) == 3 and l.split()[1] in "Tt"}
     symbols = {}
@@ -122,12 +149,17 @@ def main():
     ap.add_argument("--coex", nargs="?", const="ledger", metavar="TRIAL",
                     help="our libcoexist: the strong ledger entries (no value), or a c3-source-trial.json (build_coex.py)")
     ap.add_argument("--mac-libs", help="our MAC archives (build_libs.py output)")
+    ap.add_argument("--mac-archives", help="with --mac-libs: only these of libnet80211.a,libpp.a,libcore.a (comma list); the "
+                                           "others stay retail (anomaly bisection; the audit then expects them in the map)")
     ap.add_argument("--coverage", action="store_true",
                     help="compile our libphy/libcoexist with -finstrument-functions for board reach (the app must link "
                          "targets/esp32s3/coverage/s3_coverage.c and --wrap=app_main: phy_ab/build.sh COVERAGE=1)")
     args = ap.parse_args()
     if not (args.phy or args.coex or args.mac_libs):
         ap.error("choose at least one of --phy, --coex, --mac-libs")
+    mac_archives = tuple(a.strip() for a in args.mac_archives.split(",")) if args.mac_archives else None
+    if mac_archives and not set(mac_archives) <= set(MAC_ARCHIVES):
+        ap.error(f"--mac-archives: choose from {', '.join(MAC_ARCHIVES)}")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     bdir = Path(args.relink).resolve()
@@ -181,7 +213,7 @@ def main():
         import relink_app
         relink_app.build_sections_ours(bdir, os.environ.get("IDF_PATH", os.path.expanduser("~/esp/esp-idf")))
     argv = link_argv(bdir, args.target, stem, phy=(list(phy[0].values()), phy[1]) if phy else None,
-                     coex=(coex[0], coex[1]) if coex else None, mac_libs=args.mac_libs)
+                     coex=(coex[0], coex[1]) if coex else None, mac_libs=args.mac_libs, mac_archives=mac_archives)
     subprocess.run(argv, cwd=bdir, check=True)
     subprocess.run(["esptool", "--chip", "esp32s3", "elf2image", "--flash-mode", "dio", "--flash-freq", "80m",
                     "--flash-size", "4MB", "-o", str(bdir / f"{stem}.bin"), str(bdir / f"{stem}.elf")],
@@ -207,9 +239,15 @@ def main():
         if result["retail_code_sections"] or result["misplaced"]:
             failures.append("libcoexist")
     if args.mac_libs:
-        result = mac_audit(elf, mapfile, args.mac_libs)
+        result = mac_audit(elf, mapfile, args.mac_libs, mac_archives)
         report["mac"] = result
-        if result["retail_mac_archives_in_map"] or result["rom_shadow_audit"]["exit"]:
+        if mac_archives and set(mac_archives) != set(MAC_ARCHIVES):
+            # partial (bisection): exactly the unchosen archives stay retail, and none of our chosen functions is ROM-bound
+            report["mac_archives"] = sorted(mac_archives)
+            expect = sorted(f"esp_wifi/lib/esp32s3/{a}" for a in MAC_ARCHIVES if a not in mac_archives)
+            if result["retail_mac_archives_in_map"] != expect or result["ours_bound_to_rom"]:
+                failures.append("mac")
+        elif result["retail_mac_archives_in_map"] or result["rom_shadow_audit"]["exit"]:
             failures.append("mac")
     report["audit"] = "FAIL: " + ", ".join(failures) if failures else "clean"
     (out / f"audit-{stem}.json").write_text(json.dumps(report, indent=1) + "\n")
