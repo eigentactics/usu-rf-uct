@@ -66,13 +66,19 @@ static void hex(char *out, size_t size, const uint8_t *bytes, size_t n, bool rev
 static const uint8_t test_addr[6] = {0x01, 0x00, 0x00, 0x00, 0x00, 0xc0};
 static const uint8_t test_addr2[6] = {0x02, 0x00, 0x00, 0x00, 0x00, 0xc0};
 
-/* The Core specification's P-256 debug public key (Vol 3, Part H, 2.3.5.6.1), X then Y, little-endian. */
-static const uint8_t debug_pub_x_be[32] = {
-    0x20, 0xb0, 0x03, 0xd2, 0xf2, 0x97, 0xbe, 0x2c, 0x5e, 0x2c, 0x83, 0xa7, 0xe9, 0xf9, 0xa5, 0xb9,
-    0xef, 0xf4, 0x91, 0x11, 0xac, 0xf4, 0xfd, 0xdb, 0xcc, 0x03, 0x01, 0x48, 0x0e, 0x35, 0x9d, 0xe6};
-static const uint8_t debug_pub_y_be[32] = {
-    0xdc, 0x80, 0x9c, 0x49, 0x65, 0x2a, 0xeb, 0x6d, 0x63, 0x32, 0x9a, 0xbf, 0x5a, 0x52, 0x15, 0x5c,
-    0x76, 0x63, 0x45, 0xc2, 0x8f, 0xed, 0x30, 0x24, 0x74, 0x1c, 0x8e, 0xd0, 0x15, 0x89, 0xd2, 0x8b};
+/* The Core specification's P-256 debug public key (Vol 3, Part H, 2.3.5.6.1), X then Y, most significant first. */
+static const char debug_pub_x[] = "20b003d2f297be2c5e2c83a7e9f9a5b9eff49111acf4fddbcc0301480e359de6";
+static const char debug_pub_y[] = "dc809c49652aeb6d63329abf5a52155c766345c28fed3024741c8ed01589d28b";
+
+static uint8_t hex_byte(const char *p)
+{
+    uint8_t v = 0;
+    for (int i = 0; i < 2; i++) {
+        char c = p[i];
+        v = (uint8_t)(v << 4 | (c <= '9' ? c - '0' : (c | 0x20) - 'a' + 10));
+    }
+    return v;
+}
 
 static void reads(void)
 {
@@ -204,15 +210,16 @@ static void crypto(void)
     hci("le_rd_p256_pubkey", LE(BLE_HCI_OCF_LE_RD_P256_PUBKEY), NULL, 0, NULL, 0, NULL);
     vTaskDelay(pdMS_TO_TICKS(3000));
     uint8_t key[64];
-    for (int i = 0; i < 32; i++) {
-        key[i] = debug_pub_x_be[31 - i];
-        key[32 + i] = debug_pub_y_be[31 - i];
+    for (int i = 0; i < 32; i++) {  /* HCI: least significant octet first */
+        key[i] = hex_byte(debug_pub_x + 2 * (31 - i));
+        key[32 + i] = hex_byte(debug_pub_y + 2 * (31 - i));
     }
     hci("le_gen_dhkey", LE(BLE_HCI_OCF_LE_GEN_DHKEY), key, 64, NULL, 0, NULL);
     vTaskDelay(pdMS_TO_TICKS(3000));
 #else
-    (void)debug_pub_x_be;
-    (void)debug_pub_y_be;
+    (void)debug_pub_x;
+    (void)debug_pub_y;
+    (void)hex_byte;
 #endif
 }
 
