@@ -27,9 +27,16 @@
  * round with power save off checks that the board receives these broadcasts at all.
  * Reported as "CANDINFO reach psbcast ..." lines: a miss is counted, not a workload failure.
  *
+ * C3_ESPNOW_SWEEP (opt-in; then only this sweep runs): the ESP-NOW API calls the candidates-03
+ * exchange never makes (version, callback unregistration, peer exist/get/fetch/num/modify, peer
+ * rate config, wake window, user OUI, remain-on-channel and switch-channel TX), with the rig AP's
+ * own BSSID as the one peer. Every operation stays on the rig channel: the one switch-channel TX
+ * frame goes to the rig AP on C3_SCAN_CHANNEL.
+ *
  * "CAND reach ..." lines carry results both stacks must agree on (verify-candidate-workloads.py
  * compares them with retail line by line); "CANDINFO reach ..." lines carry RF-dependent counts.
  */
+#include <inttypes.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -303,6 +310,81 @@ static esp_err_t reach_ps_bcast(const uint8_t mac[6])
 }
 #endif
 
+#ifdef C3_ESPNOW_SWEEP
+#include "esp_now.h"
+
+static void reach_now_sent(const esp_now_send_info_t *info, esp_now_send_status_t status)
+{
+    (void)info; (void)status;
+}
+
+static void reach_now_recv(const esp_now_recv_info_t *info, const uint8_t *data, int len)
+{
+    (void)info; (void)data; (void)len;
+}
+
+static esp_err_t reach_espnow_sweep(void)
+{
+    static const uint8_t peer_addr[6] = {C3_AP_BSSID_BYTES};
+    static const uint8_t lmk[16] = "c3-reach-lmk-01";
+    REACH_CHECK(esp_now_init(), "now init");
+    uint32_t version = 0;
+    REACH_CHECK(esp_now_get_version(&version), "now version");
+    printf("CAND reach now version=%" PRIu32 "\n", version);
+    REACH_CHECK(esp_now_register_send_cb(reach_now_sent), "now send cb");
+    REACH_CHECK(esp_now_register_recv_cb(reach_now_recv), "now recv cb");
+    esp_now_peer_info_t peer = {.channel = 0, .ifidx = WIFI_IF_STA, .encrypt = false};
+    memcpy(peer.peer_addr, peer_addr, 6);
+    REACH_CHECK(esp_now_add_peer(&peer), "now add peer");
+    printf("CAND reach now exist=%d\n", esp_now_is_peer_exist(peer_addr));
+    esp_now_peer_info_t got = {0};
+    REACH_SOFT(esp_now_get_peer(peer_addr, &got), "now get peer");
+    printf("CAND reach now get encrypt=%d ifidx=%d same=%d\n", got.encrypt, got.ifidx,
+           memcmp(got.peer_addr, peer_addr, 6) == 0);
+    memset(&got, 0, sizeof got);
+    REACH_SOFT(esp_now_fetch_peer(true, &got), "now fetch head");
+    printf("CAND reach now fetch same=%d\n", memcmp(got.peer_addr, peer_addr, 6) == 0);
+    REACH_SOFT(esp_now_fetch_peer(false, &got), "now fetch next");
+    esp_now_peer_num_t num = {0};
+    REACH_SOFT(esp_now_get_peer_num(&num), "now peer num");
+    printf("CAND reach now num total=%d encrypt=%d\n", num.total_num, num.encrypt_num);
+    peer.encrypt = true;
+    memcpy(peer.lmk, lmk, 16);
+    REACH_SOFT(esp_now_mod_peer(&peer), "now mod peer");
+    memset(&got, 0, sizeof got);
+    REACH_SOFT(esp_now_get_peer(peer_addr, &got), "now get modified");
+    printf("CAND reach now modified encrypt=%d\n", got.encrypt);
+    esp_now_rate_config_t rate = {.phymode = WIFI_PHY_MODE_11G, .rate = WIFI_PHY_RATE_6M};
+    REACH_SOFT(esp_now_set_peer_rate_config(peer_addr, &rate), "now peer rate");
+    REACH_SOFT(esp_now_set_wake_window(50), "now wake window");
+    uint8_t oui[3] = {0x02, 0x43, 0x33}, oui_back[3] = {0};
+    REACH_SOFT(esp_now_set_user_oui(oui), "now set oui");
+    REACH_SOFT(esp_now_get_user_oui(oui_back), "now get oui");
+    printf("CAND reach now oui same=%d\n", memcmp(oui, oui_back, 3) == 0);
+    esp_now_remain_on_channel_t roc = {.type = WIFI_ROC_REQ, .channel = C3_SCAN_CHANNEL,
+                                       .sec_channel = WIFI_SECOND_CHAN_NONE, .wait_time_ms = 200};
+    REACH_SOFT(esp_now_remain_on_channel(&roc), "now remain on channel");
+    vTaskDelay(pdMS_TO_TICKS(400));
+    static uint8_t buffer[sizeof(esp_now_switch_channel_t) + 16];
+    esp_now_switch_channel_t *sw = (esp_now_switch_channel_t *)buffer;
+    sw->type = WIFI_OFFCHAN_TX_REQ;
+    sw->channel = C3_SCAN_CHANNEL;
+    sw->sec_channel = WIFI_SECOND_CHAN_NONE;
+    sw->wait_time_ms = 100;
+    memcpy(sw->dest_mac, peer_addr, 6);
+    sw->data_len = 9;
+    memcpy(sw->data, "c3r sweep", 9);
+    REACH_SOFT(esp_now_switch_channel_tx(sw), "now switch channel tx");
+    vTaskDelay(pdMS_TO_TICKS(400));
+    REACH_SOFT(esp_now_unregister_send_cb(), "now unregister send cb");
+    REACH_SOFT(esp_now_unregister_recv_cb(), "now unregister recv cb");
+    REACH_CHECK(esp_now_del_peer(peer_addr), "now del peer");
+    printf("CAND reach now exist after delete=%d\n", esp_now_is_peer_exist(peer_addr));
+    REACH_CHECK(esp_now_deinit(), "now deinit");
+    return ESP_OK;
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -310,7 +392,10 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
     REACH_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "sta mac");
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, reach_on_event, NULL), "connected handler");
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, reach_on_event, NULL), "disconnected handler");
-#ifdef C3_PS_BCAST_PROBE
+#if defined(C3_ESPNOW_SWEEP)
+    esp_err_t err = reach_espnow_sweep();
+    (void)ap;
+#elif defined(C3_PS_BCAST_PROBE)
     esp_err_t err = reach_ps_bcast(mac);
 #else
     esp_err_t err = reach_power_save(ap, mac);
