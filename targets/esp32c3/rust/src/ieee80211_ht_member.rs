@@ -1585,11 +1585,26 @@ pub unsafe extern "C" fn addba_response_txcb(buffer: *mut u8) {
             if unsafe { ptr::read(address.add(position)) != ptr::read(candidate.add(4 + position)) }
             {
                 unsafe {
+                    let peer = candidate.add(4);
                     wifi_log(
                         1,
                         1024,
                         1,
-                        c"addba response cb: bssid change".as_ptr().cast(),
+                        c"addba response cb: bssid change from %02x:%02x:%02x:%02x:%02x:%02x to %02x:%02x:%02x:%02x:%02x:%02x"
+                            .as_ptr()
+                            .cast(),
+                        u32::from(ptr::read(address)),
+                        u32::from(ptr::read(address.add(1))),
+                        u32::from(ptr::read(address.add(2))),
+                        u32::from(ptr::read(address.add(3))),
+                        u32::from(ptr::read(address.add(4))),
+                        u32::from(ptr::read(address.add(5))),
+                        u32::from(ptr::read(peer)),
+                        u32::from(ptr::read(peer.add(1))),
+                        u32::from(ptr::read(peer.add(2))),
+                        u32::from(ptr::read(peer.add(3))),
+                        u32::from(ptr::read(peer.add(4))),
+                        u32::from(ptr::read(peer.add(5))),
                     )
                 };
                 return;
