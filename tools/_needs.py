@@ -52,6 +52,7 @@ NEEDS = {
         "Net80211PlanTest.test_c_mode_is_a_complete_c_bridge",
         "Net80211PlanTest.test_cmake_records_hash_bearing_rust_objects")],
     "test_efr32mg21": [("SimplicityParity", "simplicity", []), ("EngineFidelity", "armemu", [])],
+    "test_linked_check": [("LinkedFirmware", "armemu", [])],
     "test_ble_flash_altfill": [("FocusedEvidence", "private", ["evidence/blemesh-flash-altfill-01/focused.json"]),
                                ("Exemptions", "romelf", [])],
     "test_btdm_flash_auto_seeds": [("Pass2Choices.test_discovery_refinds_the_hand_seeds", "romelf", [])],
