@@ -27,9 +27,10 @@ in this repository.
 | Property | Tool | When |
 |---|---|---|
 | The shipped `libnet80211_rust.a` is the graded bytes | the archive build rebuilds every port with `--expect-object-sha256` (`tools/net80211.cmake`) | tier 2 |
-| No panic machinery in the shipped archive | `tools/audit_c3_net80211.py`: no symbol naming `panic`, `unwrap_failed`, `slice_index_fail` or `bounds_check`, across all 599 objects (built with `overflow-checks=on`, `panic=abort`) | tier 2 |
+| No panic machinery in the shipped archive | `tools/audit_c3_net80211.py`: no symbol naming `panic`, `unwrap_failed`, `slice_index_fail` or `bounds_check`, across all 614 objects (built with `overflow-checks=on`, `panic=abort`) | tier 2 |
 | Every libnet80211 body comes from the selected implementation; no retail section survives | `tools/audit_c3_net80211.py` | tier 2 |
 | The `unsafe` documentation and lint posture only improves | `tools/rust_safety_audit.py check` against `targets/esp32c3/rust/safety-baseline.json` | tier 1 |
+| Clippy findings across every `port_name` cfg only go down; declared denies hold | `tools/rust_clippy_audit.py check` against `targets/esp32c3/rust/clippy-baseline.json` (below) | wherever the pinned toolchain has clippy (`_needs` kind `clippy`, tier 2) |
 | Rust ports are robust on malformed frames beside retail | `oracle/rv32/fuzz_rust.py` (below) | campaigns on a build host; not a gate yet |
 
 ### Unsafe posture (baseline 2026-12-06)
@@ -53,6 +54,37 @@ The ratchet makes those numbers monotone:
 - a new module must start fully documented with all three denies.
 
 Migration is incremental, input-facing members first.
+
+### Clippy sweep (baseline 2026-12-06)
+
+A `#![deny(clippy::…)]` is only checked when Clippy runs, and one `cargo clippy` sees one
+`port_name` cfg. `tools/rust_clippy_audit.py` runs clippy-driver once per port (615 runs, a few
+seconds on a build host) with the graded build's crate flags plus the panic and input-path lints as
+warnings. A site seen under several cfgs counts once. `dead_code`, `unused_imports` and
+`unused_macros` are left out: whether an item is used depends on the active cfg.
+
+- **No panic sources.** No `panic!`, `unwrap`, `expect`, `unreachable!`, `todo!` or
+  `unimplemented!` anywhere in the crate.
+- **One declared-deny violation, fixed.** `ieee80211_action_vendor.rs` denies
+  `arithmetic_side_effects` but had `i32::from(length) + 1`. It cannot overflow (a u8 plus one);
+  it is now `wrapping_add(1)`. All 614 objects still rebuild to their ledger hashes.
+- **48 `not_unsafe_ptr_arg_deref` (error), fixed.** 33 safe `extern "C"` entry points in `lib.rs`
+  passed raw-pointer arguments into unsafe calls, and 33 ports failed Clippy on them. The C ABI
+  forces the raw pointers, so each is now `pub unsafe extern "C" fn` with a `# Safety` contract
+  (every pointer argument meets the retail body's contract). Rust code reaches these symbols only
+  through `extern` declarations, so no call site changed. All 614 objects still rebuild to their
+  ledger hashes, every grade reproduces, and no port fails Clippy.
+- **252 `missing_safety_doc`**, all in `lib.rs`: the same documentation debt the unsafe ratchet
+  counts.
+- **132 `arithmetic_side_effects`** (lib.rs 104, HT 20, station 6, NVS 1, FTM 1) and
+  **5 `indexing_slicing`** (lib.rs 3, NVS 2), in modules that do not yet declare those denies.
+  `overflow-checks=on` and the archive audit's zero panic symbols mean none of them compiles to a
+  panic path, but each needs its intent stated.
+- **45 `clashing_extern_declarations`**: one extern symbol declared with different signatures in
+  different modules, an ABI hazard to reconcile.
+
+The ratchet fails if any (module, lint) count rises, if more ports fail Clippy, or if a new module
+has any panic-source, input-path or error-level finding. Every module is listed, clean ones at zero.
 
 ## Robustness fuzzing on the exact graded objects
 
@@ -166,6 +198,5 @@ The format for each entry:
 
 - Fuzzing is a campaign tool, not a gate. A short, fixed-seed smoke run per input-facing port
   could join tier 2 once the open triage is closed.
-- Whole-crate lint runs: Clippy with the input-path denies, built for every `port_name` cfg.
-  Today Clippy covers the 14 documented modules only.
+- The 45 clashing extern declarations (Clippy sweep above).
 - Migrating `lib.rs` and the large member modules to documented ABI boundaries.

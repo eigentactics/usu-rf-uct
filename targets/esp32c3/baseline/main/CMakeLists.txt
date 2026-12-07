@@ -106,12 +106,18 @@ if(C3_API_LINK_SMOKE)
 endif()
 
 if(C3_REPLACE_SCAN_CHECK_HIDDEN)
-    target_sources(${COMPONENT_LIB} PRIVATE scan_check_hidden.c)
+    # The pilot counts stock-scan calls: scan_check_hidden_pilot.c owns the symbol and calls the
+    # unchanged body, renamed here; scan_check_hidden_diag.c is the board self-test against retail.
+    target_sources(${COMPONENT_LIB} PRIVATE scan_check_hidden.c scan_check_hidden_diag.c scan_check_hidden_pilot.c)
+    set_source_files_properties(scan_check_hidden.c PROPERTIES COMPILE_DEFINITIONS scan_check_hidden=scan_check_hidden_body)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_REPLACE_SCAN_CHECK_HIDDEN)
 endif()
 
 if(C3_REPLACE_CHECK_BSS_QUEUE)
-    target_sources(${COMPONENT_LIB} PRIVATE check_bss_queue.c)
+    # The pilot counts stock-scan calls: check_bss_queue_pilot.c owns the symbol and calls the
+    # unchanged body, renamed here; check_bss_queue_diag.c is the board self-test against retail.
+    target_sources(${COMPONENT_LIB} PRIVATE check_bss_queue.c check_bss_queue_diag.c check_bss_queue_pilot.c)
+    set_source_files_properties(check_bss_queue.c PROPERTIES COMPILE_DEFINITIONS check_bss_queue=check_bss_queue_body)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_REPLACE_CHECK_BSS_QUEUE)
 endif()
 

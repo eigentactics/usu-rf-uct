@@ -1,5 +1,5 @@
 {
- "_doc": "tools/strength_audit.py ratchets (2026-12-06 audit): never_executed_sites and unreproduced_entries may only go down (lower them when they drop); raw_receipts may only go up (raise it when it rises).",
+ "_doc": "tools/strength_audit.py ratchets (2026-12-06 audit): never_executed_sites, unreproduced_entries and rust_unreproduced_entries may only go down (lower them when they drop); raw_receipts may only go up (raise it when it rises).",
  "never_executed_sites": 1318,
  "unreproduced_entries": 302,
  "raw_receipts": 6825,
@@ -22,5 +22,6 @@
    "raw_receipts": 6825,
    "why": "reproduction batches B (strong candidates) and C (the rest), every archive outside libnet80211"
   }
- ]
+ ],
+ "rust_unreproduced_entries": 0
 }

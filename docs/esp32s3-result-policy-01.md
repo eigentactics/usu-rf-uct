@@ -59,3 +59,16 @@ and is counted nowhere.
 A blind writer has rewritten the three sources from packets that declare the compared result. The
 rewrites enter like any new source: grading, validation, any survivor review, then fresh reach
 receipts before anything is `whole` again.
+
+## Update, later on 2026-12-06
+
+The table above records the state when the rule changed. `ledger/esp32s3.json` has moved since:
+- The blind rewrites of `pwr_limit_force`, `ram_tx_pwctrl_background` and `wait_rfpll_cal_end`
+  were graded with the compared result and are `strong` entries again, as new sources
+  (survivor review 04). All three are `candidate`: none has run on a board.
+- `phy_rfcal_data_sub` is `strong` as well, as a blind rewrite. The "rejected ... not promoted" row
+  describes the earlier source.
+- The ledger no longer lists revoked entries. The three revocations, with their regrade ids and
+  retail-versus-ours results, are in `ledger/esp32s3-revocations.json`.
+- Images built from the `strong` set before the revocation contained the wrong bodies, including
+  the reach images of `evidence/s3-reach-01`, whose runs all passed.

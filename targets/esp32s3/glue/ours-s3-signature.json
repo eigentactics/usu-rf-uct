@@ -1300,137 +1300,6 @@ false
 ]
 ]
 },
-"check_bss_queue_call_count": {
-"in": [],
-"ret": true,
-"sites": []
-},
-"check_bss_queue_self_test": {
-"in": [
-0,
-1
-],
-"ret": true,
-"sites": [
-[
-"memcmp",
-[
-0,
-1,
-2
-],
-true
-],
-[
-"memcpy",
-[
-0,
-1,
-2
-],
-false
-],
-[
-"printf",
-[
-0,
-1
-],
-false
-],
-[
-"puts",
-[
-0,
-1
-],
-false
-],
-[
-"verify_lookup",
-[
-0,
-1,
-2
-],
-false
-],
-[
-"verify_lookup",
-[
-0,
-1,
-2
-],
-true
-]
-]
-},
-"check_scan_check_hidden": {
-"in": [],
-"ret": true,
-"sites": [
-[
-"memcpy",
-[
-0,
-1,
-2
-],
-false
-],
-[
-"memset",
-[
-0,
-1,
-2
-],
-false
-],
-[
-"printf",
-[
-0,
-1
-],
-false
-],
-[
-"printf",
-[
-0,
-1,
-2
-],
-false
-],
-[
-"puts",
-[
-0,
-1
-],
-false
-],
-[
-"scan_check_hidden",
-[
-0,
-1
-],
-true
-],
-[
-"scan_check_hidden_retail",
-[
-0,
-1
-],
-true
-]
-]
-},
 "chip_disable": {
 "in": [],
 "ret": false,
@@ -43288,11 +43157,6 @@ false
 "ret": true,
 "sites": []
 },
-"scan_check_hidden_call_count": {
-"in": [],
-"ret": true,
-"sites": []
-},
 "scan_cmd_build_default_list": {
 "in": [
 0
@@ -47955,58 +47819,6 @@ true
 0,
 1
 ],
-true
-]
-]
-},
-"verify_lookup": {
-"in": [
-0,
-1,
-2
-],
-"ret": true,
-"sites": [
-[
-"check_bss_queue",
-[
-0,
-1,
-5
-],
-true
-],
-[
-"check_bss_queue_retail",
-[
-0,
-1
-],
-true
-],
-[
-"printf",
-[
-0,
-1,
-2,
-3,
-4,
-5
-],
-false
-],
-[
-"xQueueGetMutexHolder",
-[
-0,
-1
-],
-true
-],
-[
-"xTaskGetCurrentTaskHandle",
-[],
 true
 ]
 ]
@@ -56833,6 +56645,6 @@ true
 ]
 }
 },
-"sources_sha256": "b8f0230de9c51fe085d136e615753ffe6a699a4465906913fbf69088daad16db",
+"sources_sha256": "07f3bf50aa5916ff2a68d2d46622f1853dafc32d873fbd89b27ae255cf122823",
 "what": "our ESP32-S3 libnet80211/libpp/libcore: per-function interface facts (s3_glue.py)"
 }

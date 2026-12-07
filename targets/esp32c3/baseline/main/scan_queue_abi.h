@@ -8,7 +8,23 @@
 #include <stdint.h>
 #include <string.h>
 
+#if __has_include("esp_private/wifi_os_adapter.h")
 #include "esp_private/wifi_os_adapter.h"
+#else
+/*
+ * Standalone build (the RV32 oracle compiles a body with no include path): the three OSI
+ * slots these bodies call, at the offsets the _Static_asserts below and in free_bss_info.c pin
+ * for both builds. ESP-IDF declares them before any target-conditional member.
+ * tools/test_scan_queue_abi.py checks that both builds give the same .text bytes.
+ */
+typedef struct {
+    uint8_t reserved_0[84];
+    int32_t (*_mutex_lock)(void *mutex);
+    int32_t (*_mutex_unlock)(void *mutex);
+    uint8_t reserved_92[84];
+    void (*_free)(void *p);
+} wifi_osi_funcs_t;
+#endif
 
 enum { QUEUE_HEAD_OFFSET = 0x130, ENTRY_BSSID_OFFSET = 4, BSSID_BYTES = 6, BSS_NODE_SIZE = 96 };
 

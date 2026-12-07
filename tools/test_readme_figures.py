@@ -69,6 +69,26 @@ class ReadmeFigures(unittest.TestCase):
         self.assertIn(f"{len(receipts) - historical:,} have committed raw per-body grading receipts", status)
         self.assertIn(f"{historical:,} are explicitly marked historical", status)
 
+    def test_status_row_does_not_claim_more_than_the_ledger(self):
+        # Claims audit 2026-12-06 (README R1, R2): the row may say every body passes, or that every
+        # archive body has C, only while the ledger agrees. A lane row restored from an older README
+        # during a merge would bring the old sentences back; this fails instead.
+        entries = json.loads((REPO / "ledger/esp32c3.json").read_text())["entries"].values()
+        status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-C3 |"))
+        if any(e.get("evidence_strength") not in ("strong", "partial") for e in entries):
+            self.assertNotRegex(status, r"(?i)\ball [\d,]+ ledger bodies pass")
+            self.assertNotRegex(status, r"(?i)pass(es)? (its|their) RV32 oracle")
+        # 17 archives are pinned (libble_mesh twice) and 38 archive bodies have no entry (archive_bodies.py).
+        self.assertNotRegex(status, r"(?i)every body of \d+ pinned archives")
+
+    def test_s3_row_carries_the_deployment_verdict(self):
+        # docs/esp32s3-deployment.md says not to ship our S3 Wi-Fi MAC; the README must say so and link it.
+        deployment = (REPO / "docs/esp32s3-deployment.md").read_text()
+        if "Do not ship our S3 Wi-Fi MAC" in deployment:
+            status = next(l for l in (REPO / "README.md").read_text().splitlines() if l.startswith("| ESP32-S3 |"))
+            self.assertIn("do not ship our S3 Wi-Fi MAC", status)
+            self.assertIn("docs/esp32s3-deployment.md", status)
+
 
 class S3Figures(unittest.TestCase):
     STRENGTHS = ("strong", "survivors-pending", "provisional", "fixture-held")

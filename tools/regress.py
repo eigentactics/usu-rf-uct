@@ -43,6 +43,13 @@ ANALYSIS = ROOT / "tools"
 LEDGER = ANALYSIS / "replacements.json"
 HELPERS = ROOT / "targets/esp32c3/baseline/main/rate_helpers"
 SUFFIX = re.compile(r"(\.(constprop|isra|part)\.\d+)+$")
+# Compiler-suffixed retail bodies whose C source defines the plain name: the verifier grades the
+# plain-name target against the suffixed retail body (it renames the retail symbol), as
+# targets/esp32c3/rust/grade.py's ORACLE_NAMES does for the Rust ports. A C function cannot be
+# named "x.constprop.0", so the suffixed target could only ever fail to link.
+ORACLE_NAMES = {
+    "chm_phy_change_channel.constprop.0": "chm_phy_change_channel",
+}
 
 
 def target_names(script, attribute="TARGETS"):
@@ -137,7 +144,7 @@ def plan(entries, default_sha=None):
     jobs, board_only = [], []
     for key, entry in entries.items():
         base = key.split("@")[0]
-        candidates = [base, SUFFIX.sub("", base)]
+        candidates = [ORACLE_NAMES.get(base, base), SUFFIX.sub("", base)]
         source = resolve_source(key, entry)
         if "@" in key and source is not None:
             # A member-qualified key is a file-local body whose C name differs from

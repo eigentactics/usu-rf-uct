@@ -49,5 +49,18 @@ class PartialClassesArchive(unittest.TestCase):
             pc["archive_of"]({"archive": "libnope.a"}, {}, pinned)
 
 
+class OracleNames(unittest.TestCase):
+    def test_each_mapping_is_the_plain_name_its_source_defines(self):
+        import json
+        import re
+        root = Path(__file__).resolve().parent.parent
+        ledger = json.loads((root / "ledger/esp32c3.json").read_text())["entries"]
+        for key, plain in regress.ORACLE_NAMES.items():
+            self.assertEqual(regress.SUFFIX.sub("", key), plain, key)
+            source = regress.resolve_source(key, ledger[key])
+            text = (root / source).read_text()
+            self.assertRegex(text, rf"(?m)^\w[\w\s\*]*\b{re.escape(plain)}\s*\(", key)
+
+
 if __name__ == "__main__":
     unittest.main()

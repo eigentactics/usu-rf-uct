@@ -10,16 +10,16 @@
   "build": {
     "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
     "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-    "manifest_sha256": "194f3d11c2a26d73ac1ba4c94d7c49d3c78e425fb5210bff0997fcdfe493eb13",
+    "manifest_sha256": "f82ac7e4add10a18a28ebca2e351b686d2c4d88751f13f2ad154d6141559a524",
     "object_bytes": 1452,
     "object_sha256": "91916034d28db192bb4b748acc24c7fa9ffe051884a12950ee072d91717f9d3c",
     "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
     "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
-    "source_inputs_sha256": "0b35efe1b42efbd120a43aed8469edcef33aed00333480d1d7101f99b78f9b99",
+    "source_inputs_sha256": "aa08e5f251693b62fd1d2b87bfd999fd215169bb4df2a164ae3250477bb55d50",
     "target": "riscv32imc-unknown-none-elf"
   },
   "coverage": "candidate",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "engines": {
     "dual_engine": false,
     "identities": {
@@ -31,7 +31,7 @@
   },
   "evidence_strength": "strong",
   "fixture": {
-    "cases": 9,
+    "cases": 30,
     "digest": null
   },
   "historical": false,
@@ -44,7 +44,7 @@
   },
   "oracle": {
     "family": "rv32",
-    "oracle_files_sha256": "8b5d11d209bf297fd80b41429d5d5ac51326b6681d8735a5ee8d73be36c48c5e",
+    "oracle_files_sha256": "fde6baec2e8e1e73b34c2fc2903b652a9831558d362c9d048d6e7833ccb2f3ae",
     "recorded_in_commit": null
   },
   "outcome": "accepted",
@@ -52,7 +52,7 @@
   "source": {
     "kind": "rust-port",
     "path": "targets/esp32c3/rust/src/lib.rs",
-    "sha256": "547ba593131304c78c79804277cc3b50c8b1c2a6e1d9f96c519e80c845be813a"
+    "sha256": "662ff8faba62ac7eb95e6d66cf06350a4139e702fd40dae6ab92bdb8243f4fba"
   },
   "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
 }
