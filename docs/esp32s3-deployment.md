@@ -39,10 +39,9 @@ to it.
 
 What the grades mean:
 - **`strong`:** the C was graded against the retail object code on two emulators (xtemu and a
-  Unicorn build). For all but 5 entries, each graded case also ran with stack-fill and arena-seed
-  variants (`ledger/esp32s3-fill-variants.json`). The 5 were promoted after that regrade:
-  `get_sar_sig_ref`, `ram_bt_track_pll_cap`, `rom_phy_reg_init`, `tsens_dac_to_index` and
-  `txiq_cal_init`. The fixture rejected every mutant of the full mutation
+  Unicorn build). Each graded case also ran with stack-fill and arena-seed variants
+  (`ledger/esp32s3-fill-variants.json`; the 5 entries promoted after the main run were regraded the
+  same way and are listed under `supplements`). The fixture rejected every mutant of the full mutation
   gate, except survivors a reviewer approved as equivalent or outside the domain. And the fixture
   itself is validated:
   - by a C3 source or a coordinator smoke source, or
