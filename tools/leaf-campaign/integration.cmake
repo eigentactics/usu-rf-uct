@@ -3109,6 +3109,13 @@ if(C3_RATE_PROBE AND "scan_parse_beacon" IN_LIST C3_RATE_HELPERS AND "scan_start
     string(APPEND watch_symbols "WATCH_SYMBOL(scan_parse_beacon)\n")
 endif()
 
+if(C3_NET80211_TRACE AND NOT C3_COVERAGE)
+    # Entry-traced libnet80211_rust.a (tools/net80211.cmake) reports through the probe's
+    # C3_COVERAGE first-caller table, keyed by function address: no trace-table reference can
+    # pull a port into the link or keep an unreferenced one alive.
+    message(FATAL_ERROR "C3_NET80211_TRACE requires C3_COVERAGE=ON")
+endif()
+
 if(C3_RATE_PROBE)
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/rate-symbols.inc" CONTENT "${trace_symbols}")
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/rate-watch.inc" CONTENT "${watch_symbols}")

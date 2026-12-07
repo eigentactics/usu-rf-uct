@@ -67,6 +67,37 @@ class Receipts(unittest.TestCase):
         review["rules"]["R-PAD"] = 1
         self.assertTrue(any("rule counts" in p for p in gr.arm_survivor_review("arm", receipt, upheld, reviews)))
 
+    def test_rust_archive_reach_binds_graded_and_traced_objects(self):
+        import tempfile
+        from pathlib import Path
+        body = {"archive": "libnet80211.a", "archive_sha256": "c" * 64, "member": "m.o",
+                "section": ".text.port", "offset": 0}
+        row = dict(body, coverage="whole", object_sha256="a" * 64,
+                   reach_receipt="tools/reach-receipts/esp32c3-rust/port.json")
+        function = {"member": "m.o", "source_object": "c3-net80211/libnet80211_rust.a(port.o)",
+                    "source_address": "0x42000010", "object_sha256": "a" * 64,
+                    "traced_object_sha256": "b" * 64, "observed_caller": "caller_a",
+                    "call_address": "0x42000000"}
+        audit = {"schema": "c3-rust-link-audit/1", "workload": "w", "application_sha256": "e" * 64,
+                 "outcomes": {"retail": "pass", "source": "pass"}, "functions": {"port": function}}
+        receipt = {"schema": gr.RUST_REACH_SCHEMA, "ledger_key": "port", "body": body,
+                   "observations": [{"method": "trace", "image_sha256": "e" * 64, "caller": "caller_a",
+                                     "site": "0x42000000", "workload": "w", "result": "pass",
+                                     "date": "2026-12-06", "evidence": "evidence/x/link-audit.json"}],
+                   "observations_total": 1}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tools/reach-receipts/esp32c3-rust").mkdir(parents=True)
+            (root / "evidence/x").mkdir(parents=True)
+            (root / "tools/reach-receipts/esp32c3-rust/port.json").write_text(json.dumps(receipt))
+            for graded, expect_problem in (("a" * 64, False), ("d" * 64, True)):
+                function["object_sha256"] = graded
+                (root / "evidence/x/link-audit.json").write_text(json.dumps(audit))
+                with self.subTest(graded=graded):
+                    problems = gr.rust_reach({"port": row}, root=root)
+                    self.assertEqual(any("graded and traced" in p for p in problems), expect_problem, problems)
+                    self.assertEqual(bool(problems), expect_problem, problems)
+
     def test_rust_whole_requires_its_own_receipt(self):
         entries = {"port": {"coverage": "whole"}}
         self.assertTrue(any("whole entry reach_receipt" in problem

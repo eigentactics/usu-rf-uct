@@ -18,7 +18,17 @@
       "result": "pass",
       "date": "2026-12-06",
       "evidence": "evidence/c3-rust-07/link-audit.json"
+    },
+    {
+      "method": "trace",
+      "image_sha256": "d05090a0d3870fdd9f4a736b01a49555b809b9ff1964ff7711ac4c835a044f6e",
+      "caller": "cnx_sta_scan_cmd",
+      "site": "0x42052c62",
+      "workload": "c3-rust-21/paired-open-candidates-reach-traffic-10dbm",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/c3-rust-21/link-audit.json"
     }
   ],
-  "observations_total": 1
+  "observations_total": 2
 }
