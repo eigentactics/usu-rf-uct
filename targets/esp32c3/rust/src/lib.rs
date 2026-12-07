@@ -1340,9 +1340,13 @@ pub extern "C" fn esp_wifi_auth_done_internal() -> c_int {
     1
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_register_eapol_txdonecb_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_register_eapol_txdonecb_internal(callback: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_register_eapol_txdonecb_internal(callback: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_register_eapol_txdonecb_internal);
     unsafe { wifi_sta_reg_eapol_txdone_cb(callback) };
     0
@@ -1378,9 +1382,13 @@ pub extern "C" fn ieee80211_espnow_set_init_flag(flag: u8) {
     unsafe { ic_write_u8(0x1d0, flag) };
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "wifi_sta_connect_internal_process")]
 #[unsafe(no_mangle)]
-pub extern "C" fn wifi_sta_connect_internal_process(arg: *mut c_void) -> c_int {
+pub unsafe extern "C" fn wifi_sta_connect_internal_process(arg: *mut c_void) -> c_int {
     trace_entry!(wifi_sta_connect_internal_process);
     match unsafe { cnx_do_handoff_internal(arg) } {
         1 | 4 => -1,
@@ -1428,25 +1436,37 @@ pub extern "C" fn esp_wifi_unset_appie_internal(kind: u8) -> c_int {
     unsafe { esp_wifi_set_appie_internal_external(kind, ptr::null_mut(), 0, 0) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_get_macaddr_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_get_macaddr_internal(interface: u8, address: *mut u8) -> c_int {
+pub unsafe extern "C" fn esp_wifi_get_macaddr_internal(interface: u8, address: *mut u8) -> c_int {
     trace_entry!(esp_wifi_get_macaddr_internal);
     unsafe { wifi_get_macaddr(interface, address) }.wrapping_sub(1)
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_register_wpa2_cb_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_register_wpa2_cb_internal(callbacks: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_register_wpa2_cb_internal(callbacks: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_register_wpa2_cb_internal);
     unsafe { esp_wifi_unregister_wpa2_cb_external() };
     unsafe { ic_write_pointer(0x1b8, callbacks) };
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_register_wpa_cb_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_register_wpa_cb_internal(callbacks: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_register_wpa_cb_internal(callbacks: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_register_wpa_cb_internal);
     unsafe { esp_wifi_unregister_wpa_cb_external() };
     unsafe { ic_write_pointer(0x1b4, callbacks) };
@@ -1636,9 +1656,13 @@ pub extern "C" fn esp_wifi_sta_get_mgmt_group_cipher() -> u8 {
     CIPHERS.get(index).copied().unwrap_or(0)
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "ieee80211_set_key")]
 #[unsafe(no_mangle)]
-pub extern "C" fn ieee80211_set_key(index: u32, key: *mut c_void) -> c_int {
+pub unsafe extern "C" fn ieee80211_set_key(index: u32, key: *mut c_void) -> c_int {
     trace_entry!(ieee80211_set_key);
     if index > 24 || key.is_null() {
         return 0;
@@ -1777,9 +1801,13 @@ pub extern "C" fn ieee80211w_get_igtk_from_keyidx(interface: u32, key_index: u32
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_ap_notify_node_sae_auth_done")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_ap_notify_node_sae_auth_done(node: *mut u8) -> c_int {
+pub unsafe extern "C" fn esp_wifi_ap_notify_node_sae_auth_done(node: *mut u8) -> c_int {
     trace_entry!(esp_wifi_ap_notify_node_sae_auth_done);
     if node.is_null() {
         return 0;
@@ -1829,9 +1857,13 @@ pub unsafe extern "C" fn esp_wifi_get_sta_key_internal(
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_set_wps_cb_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_set_wps_cb_internal(callback: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_set_wps_cb_internal(callback: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_set_wps_cb_internal);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -1944,9 +1976,13 @@ pub extern "C" fn esp_wifi_internal_set_log_level(level: u32) -> c_int {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_register_80211_tx_cb")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_register_80211_tx_cb(callback: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_register_80211_tx_cb(callback: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_register_80211_tx_cb);
     if unsafe { wifi_init_completed_external() } == 0 {
         0x3001
@@ -1956,9 +1992,13 @@ pub extern "C" fn esp_wifi_register_80211_tx_cb(callback: *mut c_void) -> c_int 
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_set_promiscuous_rx_cb")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_set_promiscuous_rx_cb(callback: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_set_promiscuous_rx_cb(callback: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_set_promiscuous_rx_cb);
     if unsafe { wifi_init_completed_external() } == 0 {
         0x3001
@@ -2049,9 +2089,13 @@ pub extern "C" fn wifi_api_unlock() -> c_int {
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "wifi_assert")]
 #[unsafe(no_mangle)]
-pub extern "C" fn wifi_assert(condition: c_int, first: *const u8, second: *const u8, line: u32) {
+pub unsafe extern "C" fn wifi_assert(condition: c_int, first: *const u8, second: *const u8, line: u32) {
     trace_entry!(wifi_assert);
     if condition != 0 {
         return;
@@ -2062,9 +2106,13 @@ pub extern "C" fn wifi_assert(condition: c_int, first: *const u8, second: *const
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "wifi_event_post")]
 #[unsafe(no_mangle)]
-pub extern "C" fn wifi_event_post(event_id: i32, data: *mut c_void, data_size: u32) -> c_int {
+pub unsafe extern "C" fn wifi_event_post(event_id: i32, data: *mut c_void, data_size: u32) -> c_int {
     trace_entry!(wifi_event_post);
     let event_post: unsafe extern "C" fn(*const u8, i32, *mut c_void, usize, u32) -> c_int =
         unsafe { mem::transmute(osi_function(0xb4)) };
@@ -2441,9 +2489,13 @@ pub extern "C" fn esp_wifi_set_dynamic_cs(enabled: u8) -> c_int {
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_set_vendor_ie_cb")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_set_vendor_ie_cb(callback: *mut c_void, context: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_set_vendor_ie_cb(callback: *mut c_void, context: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_set_vendor_ie_cb);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -2519,9 +2571,13 @@ fn force_wakeup(acquire: u8) -> c_int {
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_get_channel")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_get_channel(primary: *mut u8, secondary: *mut u32) -> c_int {
+pub unsafe extern "C" fn esp_wifi_get_channel(primary: *mut u8, secondary: *mut u32) -> c_int {
     trace_entry!(esp_wifi_get_channel);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -2627,9 +2683,13 @@ pub extern "C" fn wifi_api_lock() -> c_int {
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_ap_get_sta_list")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_ap_get_sta_list(station_list: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_ap_get_sta_list(station_list: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_ap_get_sta_list);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -2652,9 +2712,13 @@ pub extern "C" fn esp_wifi_ap_get_sta_list(station_list: *mut c_void) -> c_int {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_get_config")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_get_config(interface: u32, config: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_get_config(interface: u32, config: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_get_config);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -2677,9 +2741,13 @@ pub extern "C" fn esp_wifi_get_config(interface: u32, config: *mut c_void) -> c_
     unsafe { call(config) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_get_country")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_get_country(country: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_get_country(country: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_get_country);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -2702,9 +2770,13 @@ pub extern "C" fn esp_wifi_get_country(country: *mut c_void) -> c_int {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_get_scan_parameters")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_get_scan_parameters(output: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_get_scan_parameters(output: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_get_scan_parameters);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -2986,9 +3058,13 @@ pub extern "C" fn ieee80211_unregister_wapi_cb() -> c_int {
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "ieee80211_get_mac_addr_from_frame")]
 #[unsafe(no_mangle)]
-pub extern "C" fn ieee80211_get_mac_addr_from_frame(packet: *mut u8) -> *mut u8 {
+pub unsafe extern "C" fn ieee80211_get_mac_addr_from_frame(packet: *mut u8) -> *mut u8 {
     trace_entry!(ieee80211_get_mac_addr_from_frame);
     if packet.is_null() {
         return ptr::null_mut();
@@ -3000,16 +3076,24 @@ pub extern "C" fn ieee80211_get_mac_addr_from_frame(packet: *mut u8) -> *mut u8 
     unsafe { frame.add(if flags & 0x40000 != 0 { 12 } else { 4 }) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_del_key_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_del_key_internal(arg0: u32, arg1: *mut u8, arg2: u32) -> c_int {
+pub unsafe extern "C" fn esp_wifi_del_key_internal(arg0: u32, arg1: *mut u8, arg2: u32) -> c_int {
     trace_entry!(esp_wifi_del_key_internal);
     unsafe { ic_del_key_three(arg0, arg1, arg2) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_get_key_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_get_key_internal(
+pub unsafe extern "C" fn esp_wifi_get_key_internal(
     out0: *mut u8,
     out1: *mut u32,
     out2: *mut u32,
@@ -3022,17 +3106,25 @@ pub extern "C" fn esp_wifi_get_key_internal(
     unsafe { ic_get_key_seven(out0, out1, out2, out_bytes, key_type, key_index, key_flags) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_register_tx_cb_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_register_tx_cb_internal(callback: *const (), kind: u8) -> c_int {
+pub unsafe extern "C" fn esp_wifi_register_tx_cb_internal(callback: *const (), kind: u8) -> c_int {
     trace_entry!(esp_wifi_register_tx_cb_internal);
     unsafe { ic_register_tx_cb(callback, u32::from(kind), 1) };
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "ieee80211_register_wapi_cb")]
 #[unsafe(no_mangle)]
-pub extern "C" fn ieee80211_register_wapi_cb(callback: *mut c_void) -> c_int {
+pub unsafe extern "C" fn ieee80211_register_wapi_cb(callback: *mut c_void) -> c_int {
     trace_entry!(ieee80211_register_wapi_cb);
     unsafe { ieee80211_unregister_wapi_cb_external() };
     unsafe { ic_write_pointer(0x274, callback) };
@@ -3095,9 +3187,13 @@ pub extern "C" fn esp_wifi_sta_notify_dpp_config_set_internal(configured: u8) {
     };
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_set_key_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_set_key_internal(
+pub unsafe extern "C" fn esp_wifi_set_key_internal(
     arg0: u32,
     arg1: u32,
     arg2: u32,
@@ -3141,9 +3237,13 @@ pub extern "C" fn esp_wifi_sta_disable_owe_trans_internal() {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_internal_supplicant_header_md5_check")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_internal_supplicant_header_md5_check(idf_md5: *const u8) -> c_int {
+pub unsafe extern "C" fn esp_wifi_internal_supplicant_header_md5_check(idf_md5: *const u8) -> c_int {
     trace_entry!(esp_wifi_internal_supplicant_header_md5_check);
     if idf_md5.is_null() {
         return 0;
@@ -3194,9 +3294,13 @@ pub extern "C" fn esp_wifi_sta_disable_wpa2_authmode_internal() {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_sta_get_bss_channel_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_sta_get_bss_channel_internal(argument: *mut u8) -> u8 {
+pub unsafe extern "C" fn esp_wifi_sta_get_bss_channel_internal(argument: *mut u8) -> u8 {
     trace_entry!(esp_wifi_sta_get_bss_channel_internal);
     let mut storage = [0u8; 8];
     let result = unsafe { storage.as_mut_ptr().add(7) };
@@ -3223,9 +3327,13 @@ pub extern "C" fn esp_wifi_sta_get_bss_channel_internal(argument: *mut u8) -> u8
     unsafe { ptr::read(result) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "wifi_sta_get_bss_channel_process")]
 #[unsafe(no_mangle)]
-pub extern "C" fn wifi_sta_get_bss_channel_process(request: *const u8) -> c_int {
+pub unsafe extern "C" fn wifi_sta_get_bss_channel_process(request: *const u8) -> c_int {
     trace_entry!(wifi_sta_get_bss_channel_process);
     let output = unsafe { ptr::read_unaligned(request.add(12).cast::<*mut u8>()) };
     if output.is_null() {
@@ -3250,9 +3358,13 @@ pub extern "C" fn wifi_sta_get_bss_channel_process(request: *const u8) -> c_int 
     0
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_ap_deauth_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_ap_deauth_internal(address: *mut u8, reason: u32) -> c_int {
+pub unsafe extern "C" fn esp_wifi_ap_deauth_internal(address: *mut u8, reason: u32) -> c_int {
     trace_entry!(esp_wifi_ap_deauth_internal);
     if unsafe { ic_u32(0x74) } != 0 {
         return unsafe { esp_mesh_map_deauth(address, reason) };
@@ -3298,16 +3410,24 @@ unsafe fn wpa2_ent_request(argument: *mut c_void, command: u8, handler: *const (
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_sta_wpa2_ent_enable_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_sta_wpa2_ent_enable_internal(argument: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_sta_wpa2_ent_enable_internal(argument: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_sta_wpa2_ent_enable_internal);
     unsafe { wpa2_ent_request(argument, 41, wifi_wpa2_ent_enable_process as *const ()) }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_sta_wpa2_ent_disable_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_sta_wpa2_ent_disable_internal(argument: *mut c_void) -> c_int {
+pub unsafe extern "C" fn esp_wifi_sta_wpa2_ent_disable_internal(argument: *mut c_void) -> c_int {
     trace_entry!(esp_wifi_sta_wpa2_ent_disable_internal);
     unsafe { wpa2_ent_request(argument, 42, wifi_wpa2_ent_disable_process as *const ()) }
 }
@@ -3317,9 +3437,13 @@ fn interface_available(interface: u32, mode: u32) -> bool {
     !((interface == 0 && mode & 253 != 1) || (interface == 1 && interface < mode.wrapping_sub(2)))
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_remain_on_channel")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_remain_on_channel(params: *mut u32) -> c_int {
+pub unsafe extern "C" fn esp_wifi_remain_on_channel(params: *mut u32) -> c_int {
     trace_entry!(esp_wifi_remain_on_channel);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -3361,9 +3485,13 @@ pub extern "C" fn esp_wifi_remain_on_channel(params: *mut u32) -> c_int {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_action_tx_req")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_action_tx_req(request_data: *mut u8) -> c_int {
+pub unsafe extern "C" fn esp_wifi_action_tx_req(request_data: *mut u8) -> c_int {
     trace_entry!(esp_wifi_action_tx_req);
     if unsafe { wifi_init_completed_external() } == 0 {
         return 0x3001;
@@ -3434,9 +3562,13 @@ fn op_class_channel_bit(channel: u8) -> u32 {
     }
 }
 
+/// # Safety
+///
+/// C ABI entry point for the retail body of the same name. Every pointer argument must meet that
+/// body's contract: valid for the reads and writes it makes through it, or NULL where it accepts NULL.
 #[cfg(port_name = "esp_wifi_op_class_supported_internal")]
 #[unsafe(no_mangle)]
-pub extern "C" fn esp_wifi_op_class_supported_internal(
+pub unsafe extern "C" fn esp_wifi_op_class_supported_internal(
     op_class: u8,
     first_channel: u8,
     last_channel: u8,

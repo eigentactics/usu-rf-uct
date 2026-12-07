@@ -60,7 +60,6 @@
       "clippy::missing_safety_doc": 252,
       "clippy::missing_transmute_annotations": 2,
       "clippy::needless_late_init": 1,
-      "clippy::not_unsafe_ptr_arg_deref": 48,
       "clippy::useless_conversion": 2,
       "non_snake_case": 1,
       "private_interfaces": 1,
@@ -72,42 +71,6 @@
       "function_casts_as_integer": 1
     }
   },
-  "failing_ports": [
-    "esp_wifi_action_tx_req",
-    "esp_wifi_ap_deauth_internal",
-    "esp_wifi_ap_get_sta_list",
-    "esp_wifi_ap_notify_node_sae_auth_done",
-    "esp_wifi_del_key_internal",
-    "esp_wifi_get_channel",
-    "esp_wifi_get_config",
-    "esp_wifi_get_country",
-    "esp_wifi_get_key_internal",
-    "esp_wifi_get_macaddr_internal",
-    "esp_wifi_get_scan_parameters",
-    "esp_wifi_internal_supplicant_header_md5_check",
-    "esp_wifi_op_class_supported_internal",
-    "esp_wifi_register_80211_tx_cb",
-    "esp_wifi_register_eapol_txdonecb_internal",
-    "esp_wifi_register_tx_cb_internal",
-    "esp_wifi_register_wpa2_cb_internal",
-    "esp_wifi_register_wpa_cb_internal",
-    "esp_wifi_remain_on_channel",
-    "esp_wifi_set_key_internal",
-    "esp_wifi_set_promiscuous_rx_cb",
-    "esp_wifi_set_vendor_ie_cb",
-    "esp_wifi_set_wps_cb_internal",
-    "esp_wifi_sta_get_bss_channel_internal",
-    "esp_wifi_sta_wpa2_ent_disable_internal",
-    "esp_wifi_sta_wpa2_ent_enable_internal",
-    "ieee80211_get_mac_addr_from_frame",
-    "ieee80211_register_wapi_cb",
-    "ieee80211_set_key",
-    "wifi_assert",
-    "wifi_event_post",
-    "wifi_sta_connect_internal_process",
-    "wifi_sta_get_bss_channel_process"
-  ],
-  "error_lints": [
-    "clippy::not_unsafe_ptr_arg_deref"
-  ]
+  "failing_ports": [],
+  "error_lints": []
 }

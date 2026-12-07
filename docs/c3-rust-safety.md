@@ -68,9 +68,12 @@ warnings. A site seen under several cfgs counts once. `dead_code`, `unused_impor
 - **One declared-deny violation, fixed.** `ieee80211_action_vendor.rs` denies
   `arithmetic_side_effects` but had `i32::from(length) + 1`. It cannot overflow (a u8 plus one);
   it is now `wrapping_add(1)`. All 614 objects still rebuild to their ledger hashes.
-- **48 `not_unsafe_ptr_arg_deref` (error)**, all in `lib.rs`: safe `extern "C"` entry points that
-  dereference raw-pointer arguments. 33 ports fail Clippy on them. The C ABI forces the raw
-  pointers; the fix is to declare those entry points `unsafe` with a `# Safety` contract.
+- **48 `not_unsafe_ptr_arg_deref` (error), fixed.** 33 safe `extern "C"` entry points in `lib.rs`
+  passed raw-pointer arguments into unsafe calls, and 33 ports failed Clippy on them. The C ABI
+  forces the raw pointers, so each is now `pub unsafe extern "C" fn` with a `# Safety` contract
+  (every pointer argument meets the retail body's contract). Rust code reaches these symbols only
+  through `extern` declarations, so no call site changed. All 614 objects still rebuild to their
+  ledger hashes, every grade reproduces, and no port fails Clippy.
 - **252 `missing_safety_doc`**, all in `lib.rs`: the same documentation debt the unsafe ratchet
   counts.
 - **132 `arithmetic_side_effects`** (lib.rs 104, HT 20, station 6, NVS 1, FTM 1) and
@@ -195,6 +198,5 @@ The format for each entry:
 
 - Fuzzing is a campaign tool, not a gate. A short, fixed-seed smoke run per input-facing port
   could join tier 2 once the open triage is closed.
-- The 48 `not_unsafe_ptr_arg_deref` entry points and the 45 clashing extern declarations
-  (Clippy sweep above).
+- The 45 clashing extern declarations (Clippy sweep above).
 - Migrating `lib.rs` and the large member modules to documented ABI boundaries.
