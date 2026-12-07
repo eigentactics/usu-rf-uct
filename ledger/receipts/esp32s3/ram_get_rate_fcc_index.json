@@ -7,28 +7,34 @@
   "section": ".text.ram_get_rate_fcc_index"
  },
  "branch_coverage": "4/4",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
-   "libunicorn.so.2": "8c7b2223f9fa243c",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "e5c85e889fede2c8b02ac493fc0ad2439cbe025ce96d2e6dfbca8239a139d60b",
+  "case_set_sha256": "4a972b4091043187d5d486c2fa8107f60d8086695f87008ca9a73518270a8239",
   "cases": 18,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 3,
-  "validated": false
+  "digest": "b5c47d4ce8b3ad63b3fe6481179f4fa198aa113ee21ab31b8db212325788e28a",
+  "held": false,
+  "result_basis": {
+   "address_taken": false,
+   "basis": "callers-discard",
+   "callers_reading_a10": 0,
+   "calls": 1
+  },
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "ram_get_rate_fcc_index",
@@ -56,21 +62,21 @@
    }
   },
   "caught": 67,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 2,
+   "equivalent": 5,
    "outside-domain": 1
   },
   "survivors": 6,
   "tried": 73,
-  "unreviewed_survivors": 3
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "da0245513c1df9519ed615eb0ebab4ab2a1bee8e672bba008cae83e5920ddad0",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "fdbc32e68b820bc862ff762e2168cae4ee818138da52eb5fd103a754c8ffa591",
+  "recorded_in_commit": "5aaae1d5"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "closure_sha256": "162f2415df04ab0629e87a611941adf4dbb8c89927df15aa471ceeda9e1e33bf",
