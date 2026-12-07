@@ -40,6 +40,8 @@ unsafe extern "C" {
     fn set_rx_sense(value: i32);
     fn ieee80211_send_mgmt(node: *mut u8, subtype: u32, argument: u32) -> i32;
     fn ieee80211_alloc_challenge(vap: *mut u8) -> i32;
+    static g_misc_nvs: *mut u8;
+    static mut send_wake_null_timer: u8;
 }
 
 /// Station state numbers passed to `ieee80211_sta_new_state`.
@@ -570,4 +572,197 @@ pub unsafe extern "C" fn sta_auth_shared(
             new_state(STATE_ASSOC, 0);
         }
     }
+}
+
+/// `sta_rx_eapol`: g_misc_nvs fields (WPS), g_ic callback tables and state, frame layout.
+const MISC_WPS_TYPE: usize = 4;
+const MISC_WPS_STATUS: usize = 8;
+const IC_WPA_CB: usize = 436;
+const IC_WPA2_CB: usize = 440;
+const IC_WPS_CB: usize = 444;
+const IC_AUTHMODE: usize = 509;
+const IC_WPA2_ENT_STATE: usize = 576;
+const IC_WAPI_CB: usize = 628;
+/// Receive buffer: +4 its descriptor (whose +4 is the frame), +22 the frame length.
+const EBUF_DESC: usize = 4;
+const EBUF_LEN: usize = 22;
+const LLDESC_BUF: usize = 4;
+/// Ethernet header: source address at +6, EtherType at +12, 14 bytes.
+const ETHER_SRC: usize = 6;
+const ETHER_TYPE: usize = 12;
+const ETHER_HEADER: usize = 14;
+/// EtherTypes as loaded little-endian from the frame (EAPOL 0x888e, WAPI 0x88b4).
+const ETHERTYPE_EAPOL_LE: u16 = 0x8e88;
+const ETHERTYPE_WAPI_LE: u16 = 0xb488;
+/// Node +36 security protocol (1 WPA, 2 WAPI), +4 MAC address, +12 flags (bit 0 connected).
+const NODE_SECURITY_PROTOCOL: usize = 36;
+const NODE_MACADDR: usize = 4;
+const NODE_FLAGS: usize = 12;
+const SECURITY_WPA: u8 = 1;
+const SECURITY_WAPI: u8 = 2;
+/// Enterprise authentication modes, which take the peer address callback.
+const AUTH_WPA2_ENT: u8 = 4;
+const AUTH_WPA2_ENT_SHA256: u8 = 10;
+const AUTH_WPA2_ENT_SHA384_SUITE_B: u8 = 13;
+/// Callback table slots: wpa_funcs +20 rx_eapol, +64 config_bss; wpa2_funcs +16 deinit; wps +8.
+const WPA_STA_RX_EAPOL: usize = 20;
+const WPA_CONFIG_BSS: usize = 64;
+const WPA2_DEINIT: usize = 16;
+const WPS_RX_EAPOL: usize = 8;
+const WPA2_ENT_EAP_SUCCESS: u32 = 2;
+/// OSI +412 `_coex_wifi_release`.
+const OSI_COEX_WIFI_RELEASE: usize = 412;
+
+type RxCallback = unsafe extern "C" fn(*mut u8, *mut u8, i32) -> i32;
+
+/// The received frame: buffer +4 -> descriptor, descriptor +4 -> frame.
+fn eapol_frame(rx: *const u8) -> *mut u8 {
+    // SAFETY: a receive buffer holds its descriptor pointer at +4, the descriptor its frame at +4.
+    unsafe { load32(load32(rx, EBUF_DESC) as usize as *const u8, LLDESC_BUF) as usize as *mut u8 }
+}
+
+/// The EAPOL payload length: the frame length less the Ethernet header (retail's signed int).
+fn eapol_length(rx: *const u8) -> i32 {
+    // SAFETY: a receive buffer holds the frame length at +22.
+    i32::from(unsafe { load16(rx, EBUF_LEN) }).wrapping_sub(ETHER_HEADER as i32)
+}
+
+/// Bit 0 of the VAP's BSS node flags: the station is connected.
+fn bss_connected(vap: *const u8) -> i32 {
+    // SAFETY: VAP +228 is its BSS node, whose flags word is at +12.
+    unsafe { (load32(load32(vap, 228) as usize as *const u8, NODE_FLAGS) & 1) as i32 }
+}
+
+fn enterprise_mode() -> bool {
+    // SAFETY: g_ic +509 is the station's authentication mode byte.
+    let mode = unsafe { load8(&raw const g_ic, IC_AUTHMODE) };
+    mode == AUTH_WPA2_ENT || mode == AUTH_WPA2_ENT_SHA256 || mode == AUTH_WPA2_ENT_SHA384_SUITE_B
+}
+
+/// The callback-table pointer at g_ic `offset`.
+fn ic_table(offset: usize) -> *const u8 {
+    // SAFETY: g_ic holds the WPA/WPA2/WPS/WAPI callback-table pointers at these offsets.
+    unsafe { load32(&raw const g_ic, offset) as usize as *const u8 }
+}
+
+/// The function word at `slot` of a callback table, 0 if the table is null.
+fn table_entry(table: *const u8, slot: usize) -> usize {
+    if table.is_null() {
+        return 0;
+    }
+    // SAFETY: a non-null callback table holds function words at its documented slots.
+    unsafe { load32(table, slot) as usize }
+}
+
+#[cfg(port_name = "sta_rx_eapol")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_rx_eapol(vap: *mut u8, node: *mut u8, rx: *mut u8) -> i32 {
+    trace_entry!(sta_rx_eapol);
+    let frame = eapol_frame(rx);
+    // SAFETY: g_misc_nvs points to the NVS-backed misc configuration; +4 WPS type, +8 WPS status.
+    let (wps_type, wps_status) = unsafe {
+        let misc = ptr::read(&raw const g_misc_nvs).cast_const();
+        (load32(misc, MISC_WPS_TYPE), load32(misc, MISC_WPS_STATUS))
+    };
+    if wps_type != 0 && wps_status == 2 {
+        let entry = table_entry(ic_table(IC_WPS_CB), WPS_RX_EAPOL);
+        if entry != 0 {
+            // SAFETY: the WPS table's +8 slot is its EAPOL receive callback (source, payload, length).
+            let result = unsafe {
+                let callback: RxCallback = core::mem::transmute(entry);
+                callback(frame.wrapping_add(ETHER_SRC), frame.wrapping_add(ETHER_HEADER), eapol_length(rx))
+            };
+            let message = if result == 0 { c"wps handle eapol succeed" } else { c"wps handle eapol fail" };
+            // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
+            unsafe { wifi_log(1, 36, 4, message.as_ptr().cast()) };
+        }
+        return 1;
+    }
+    // SAFETY: the frame holds its 14-byte Ethernet header.
+    let ethertype = unsafe { load16(frame, ETHER_TYPE) };
+    if ethertype != ETHERTYPE_EAPOL_LE && ethertype != ETHERTYPE_WAPI_LE {
+        return 1i32.wrapping_add(bss_connected(vap));
+    }
+    timer_stop(&raw mut send_wake_null_timer);
+    // SAFETY: node +36 is its security protocol byte.
+    let protocol = unsafe { load8(node, NODE_SECURITY_PROTOCOL) };
+    if bss_connected(vap) == 0 && protocol.wrapping_sub(SECURITY_WPA) > SECURITY_WAPI - SECURITY_WPA {
+        return 1;
+    }
+    if enterprise_mode() {
+        let address = node.wrapping_add(NODE_MACADDR);
+        let entry = table_entry(ic_table(IC_WPA2_CB), 0);
+        if entry == 0 {
+            return 1;
+        }
+        // SAFETY: the WPA2 table's first slot is its EAPOL receive callback, which also takes the
+        // peer address.
+        let result = unsafe {
+            let callback: unsafe extern "C" fn(*mut u8, *mut u8, i32, *mut u8) -> i32 =
+                core::mem::transmute(entry);
+            callback(frame.wrapping_add(ETHER_SRC), eapol_frame(rx).wrapping_add(ETHER_HEADER), eapol_length(rx), address)
+        };
+        // SAFETY: g_ic +576 is the WPA2-Enterprise EAP state.
+        match unsafe { load32(&raw const g_ic, IC_WPA2_ENT_STATE) } {
+            2 => {
+                let entry = table_entry(ic_table(IC_WPA_CB), WPA_CONFIG_BSS);
+                if entry != 0 {
+                    // SAFETY: wpa_funcs +64 is config_bss, which takes the peer address.
+                    unsafe {
+                        let callback: unsafe extern "C" fn(*mut u8) = core::mem::transmute(entry);
+                        callback(address);
+                    }
+                }
+            }
+            3 => {
+                let entry = table_entry(ic_table(IC_WPA2_CB), WPA2_DEINIT);
+                if entry != 0 {
+                    // SAFETY: wpa2_funcs +16 is deinit, which takes the receive callback's result.
+                    unsafe {
+                        let callback: unsafe extern "C" fn(i32) = core::mem::transmute(entry);
+                        callback(result);
+                    }
+                }
+            }
+            _ => {}
+        }
+        return 1;
+    }
+    if protocol == SECURITY_WAPI {
+        // SAFETY: as above, the frame holds its EtherType at +12.
+        if unsafe { load16(frame, ETHER_TYPE) } == ETHERTYPE_WAPI_LE {
+            let entry = table_entry(ic_table(IC_WAPI_CB), 0);
+            if entry != 0 {
+                // SAFETY: the WAPI table's first slot is its receive callback (source, payload, length).
+                unsafe {
+                    let callback: RxCallback = core::mem::transmute(entry);
+                    callback(frame.wrapping_add(ETHER_SRC), eapol_frame(rx).wrapping_add(ETHER_HEADER), eapol_length(rx));
+                }
+            }
+        }
+        return 1;
+    }
+    // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
+    unsafe { wifi_log(1, 36, 5, c"wpa_psk start".as_ptr().cast()) };
+    // SAFETY: g_ic +576 is the WPA2-Enterprise EAP state.
+    if enterprise_mode() && unsafe { load32(&raw const g_ic, IC_WPA2_ENT_STATE) } != WPA2_ENT_EAP_SUCCESS {
+        return 1;
+    }
+    // SAFETY: OSI +412 is _coex_wifi_release; retail releases event 40.
+    unsafe {
+        let release: unsafe extern "C" fn(u32) = core::mem::transmute(osi_word(OSI_COEX_WIFI_RELEASE));
+        release(40);
+    }
+    let table = ic_table(IC_WPA_CB);
+    if !table.is_null() {
+        // SAFETY: wpa_funcs +20 is sta_rx_eapol (source, payload, length), called as the graded retail body does.
+        let result = unsafe {
+            let callback: RxCallback = core::mem::transmute(load32(table, WPA_STA_RX_EAPOL) as usize);
+            callback(frame.wrapping_add(ETHER_SRC), eapol_frame(rx).wrapping_add(ETHER_HEADER), eapol_length(rx))
+        };
+        let message = if result == 0 { c"wpa_psk handle fail" } else { c"wpa_psk handle succeed" };
+        // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
+        unsafe { wifi_log(1, 36, 5, message.as_ptr().cast()) };
+    }
+    1
 }
