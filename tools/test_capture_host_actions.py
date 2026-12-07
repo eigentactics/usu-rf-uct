@@ -86,12 +86,14 @@ class HostActionsTest(unittest.TestCase):
 class FakeSerial:
     """Each opened port reads from the next script: bytes chunks, or an exception to raise."""
     scripts = []
+    opened = []
 
     def __init__(self, *args, **kwargs):
         self.script = list(FakeSerial.scripts.pop(0))
         self.in_waiting = 0
 
     def __enter__(self):
+        FakeSerial.opened.append((self.dtr, self.rts))
         return self
 
     def __exit__(self, *exc):
@@ -107,13 +109,14 @@ class FakeSerial:
 
 
 class SleepWindowTest(unittest.TestCase):
-    def lines(self, scripts, seconds=1.5):
+    def lines(self, scripts, seconds=1.5, assert_lines=False):
         FakeSerial.scripts = scripts
+        FakeSerial.opened = []
         port = mock.Mock()
         port.exists.return_value = True
         out = []
         with mock.patch.object(cpp.serial, "Serial", FakeSerial), mock.patch.object(cpp.time, "sleep"):
-            for line in cpp.serial_lines(port, cpp.time.monotonic() + seconds):
+            for line in cpp.serial_lines(port, cpp.time.monotonic() + seconds, assert_lines):
                 out.append(line)
         return out
 
@@ -133,6 +136,12 @@ class SleepWindowTest(unittest.TestCase):
         out = self.lines([[b"SLEEPWINDOW ms=200\n"], [], [b"LS after 0\n"]], seconds=2.5)
         self.assertGreaterEqual(out.count(b"HOST serial reopened after an announced sleep window"), 2)
         self.assertIn(b"LS after 0", out)
+
+    def test_console_adapter_asserts_dtr_from_the_first_open(self):
+        self.lines([[b"x\n"]], seconds=0.2, assert_lines=True)
+        self.assertEqual(FakeSerial.opened[0], (True, True))
+        self.lines([[b"x\n"]], seconds=0.2)
+        self.assertEqual(FakeSerial.opened[0], (False, False))  # the board's own port: unchanged
 
     def test_unannounced_loss_still_raises(self):
         lost = cpp.serial.SerialException("device disconnected")

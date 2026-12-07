@@ -206,7 +206,7 @@ def start_sniffer(stack, interface, channel, destination):
 SLEEP_WINDOW = re.compile(rb"^SLEEPWINDOW ms=(\d+)")
 
 
-def serial_lines(port, deadline):
+def serial_lines(port, deadline, assert_lines=False):
     """Lines from the board's USB serial port until `deadline`.
 
     The C3's USB-Serial-JTAG link does not survive light sleep. A firmware that announces a bounded
@@ -230,7 +230,9 @@ def serial_lines(port, deadline):
         # asserts both and pyserial then drops DTR before RTS, passing through that state. That is
         # harmless on the first open (the image has just been flashed and reset), but a reopen after a
         # sleep window must not reset the running firmware: keep both asserted there.
-        reader.dtr = reader.rts = not first
+        # A console adapter (--console-port) has no wired control lines, and the Pico debugprobe forwards
+        # UART data only while the host asserts DTR (the CDC "terminal connected" signal): assert both.
+        reader.dtr = reader.rts = assert_lines or not first
         first = False
         try:
             with reader:
@@ -271,8 +273,8 @@ def serial_lines(port, deadline):
             yield b"HOST serial reconnected after an announced sleep window"
 
 
-def capture(port, destination, done, on_line=None, timeout=35):
-    with closing(serial_lines(port, time.monotonic() + timeout)) as lines, destination.open("wb") as stream:
+def capture(port, destination, done, on_line=None, timeout=35, assert_lines=False):
+    with closing(serial_lines(port, time.monotonic() + timeout, assert_lines)) as lines, destination.open("wb") as stream:
         for line in lines:
             stream.write(line + b"\n")
             if on_line:
@@ -629,6 +631,7 @@ def capture_scenario(name, image, args, ap, sta_profile, update, hostapd=None):
             # The candidate-02 steps (CANDHOST lines) add about 40 s to the STA phase, and the
             # candidate-03 peer and wpa2-hostapd steps (WPS, PEAP, CSA) up to two minutes more.
             capture(args.console_port or args.port, args.output / f"{name}-serial.log", lambda line: line == STATUS_LINE,
+                    assert_lines=bool(args.console_port),
                     on_line=on_line, timeout=(150 if joiner else 35) + 180)
             result = ("passed", None)
         except TimeoutError as exc:
