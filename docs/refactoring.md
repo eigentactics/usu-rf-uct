@@ -36,14 +36,24 @@ callbacks, plus the fixture's negative control.
 ```sh
 python3 -B tools/regress.py --changed       # only sources that differ from HEAD
 python3 -B tools/regress.py 'cnx_*'         # fnmatch over ledger keys
-python3 -B tools/regress.py -j 12           # all 1,210 graded bodies, ~2 min on 12 cores
+python3 -B tools/regress.py -j 12           # every graded body, ~2 min on 12 cores; needs the case pools (see below)
 ```
 
 It dispatches each ledger entry to the verifier that knows it (rv32-capacity,
 leaf-campaign, parallel-rate, parallel-channel, channel-policy, parallel-queue,
-rate-negotiation). Twelve early scan pilots have only board evidence and are
-listed as board-only; all 1,210 graded `libnet80211.a` bodies pass under
-`C3_STRICT_LOGS=1` with zero known gaps (`--archive libnet80211.a`).
+rate-negotiation). As of 2026-12-06 two early scan-record pilots
+(`wifi_copy_ap_record`, `wifi_get_ap_record_process`) have no host grade and are
+listed as board-only; the ledger does not credit their board evidence either
+(`candidate`, `reach-unclear`). The other 1,220 `libnet80211.a` bodies are graded:
+1,120 `strong` and 100 `partial` (branch sites excused only by the exemption
+table). 1,213 of them are recorded as passing under `C3_STRICT_LOGS=1` with no
+log difference (`--archive libnet80211.a`); the seven graded on 2026-12-06 have
+no strict-log record.
+
+These results were obtained on the development case pools, which are not
+published; a regenerated pool is not the graded one (`docs/RELEASE.md`, "Tier 3
+and the case pools"). 38 of the 1,222 bodies have published raw receipts; the
+other grades are historical and cannot be reproduced from this tree.
 
 Deliberate mutations it catches: a field offset off by one
 (`wifi_set_rx_policy`), `<=` changed to `<` (`cnx_node_search`) and a dropped
@@ -112,7 +122,7 @@ each round. `tools/restore_log_strings.py` does a weaker, static version
   arg[argc])` and `ble_mesh_lib_compressed_buf_out(level, index, buf_idx, buf,
   uint8_t len)`. The shared C logs through `bt_mesh_lib_log_*`, so the record
   compared is (level, values with `__func__` removed, hex buffers truncated to
-  the uint8_t length), as `ble_log_compress.py` builds it. Wording and the log
+  the uint8_t length), as `ble_log_compress.py` (not in this repository) builds it. Wording and the log
   index cannot be compared in this build; keep the C correct for the standard
   build.
 

@@ -8,6 +8,12 @@ Shared ESP32-C3 rigs take board runs from a queue instead of each agent
 taking locks by hand. A rig is one board, one test-AP interface and optionally a
 monitor-mode sniffer, on a rig host running `boardq.service`.
 
+**Status (2026-12-06).** This page documents the queue tool (`tools/boardq.py`) and, under "Rigs",
+the development lab as it stood on 2026-12-04. The lab has not used the queue since then, the rig
+table is not maintained, and no evidence published after that date cites a queue job. The helper
+scripts `rig-provision.sh` and `rig-build.sh` and the `explore/s3-port` branch named below are not
+in this repository.
+
 ## Running a workload through the queue
 
 ```sh
@@ -74,6 +80,9 @@ work and share the runner's locks; the runner waits up to ten minutes for them.
 
 ### Rigs
 
+*Snapshot of the development lab on 2026-12-04; not maintained. "up" and "DOWN" are the states on
+that date.*
+
 Each rig has its own SSID and locally administered BSSID, so rigs in radio
 range never collide. The lab AP is on channel 11; neighbours are on 1 and 6.
 Every rig host runs its own runner and spool, so submit to the host that has
@@ -116,7 +125,7 @@ S3 timer build. Job `20261204T070806-5409c2` (s3-txrx rig mode, WPA2, 2 rounds):
 valid rounds, 0 failures, 0 inconclusive, 82 board seconds; restore `timer_check=pass`. Its S3
 `txcheck` at 10 dBm on ch 1 passed with 0 of 312 frames failing FCS. With S1 in board A's spot, the
 AP's data retry share fell from A's 45–58% to 6–9%
-([rig-linkq-02](fixtures/rig-linkq-02/README.md)).
+(`fixtures/rig-linkq-02/README.md`, not published).
 
 The third $RIG_HOST board, `02:00:00:00:00:13` (on the hub), is a **peer board** for multi-board
 tests such as ESP-NOW and BLE mesh. It is not in `rigs.json`, because boardq has no peer-board
@@ -166,7 +175,7 @@ A rig may set `"chip": "esp32s3"` (default `"esp32c3"`, so older rigs are unchan
 
 A rig may set `"max_tx_power_dbm": N` (an integer from 10 to 20). Our ESP32-C3 Super Minis on
 an ordinary USB data cable corrupt about half their frames at the default 20 dBm and are clean
-at 10 dBm ([rf-debug/README.md](rf-debug/README.md)), so p1 and p6 run at 10 dBm.
+at 10 dBm ([rf-debug/README.md](../bench/rf-debug/README.md)), so p1 and p6 run at 10 dBm.
 
 - `rig-env` exports it as `C3_MAX_TX_POWER_DBM` (empty for a rig without the field).
 - `check-wifi-workloads.sh` writes `CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=N` into both the retail
@@ -224,7 +233,7 @@ DOWN reasons as of 2026-11-28 (each rig's `rigs/<rig>/down` on its host):
    rerun the acceptance job, then `rig-up p1`.
 
 **Known AP limitation: v6a's mt7921e never advertises buffered frames in the TIM**
-([idle-wake-01](fixtures/idle-wake-01/README.md), 2026-11-29). With the board in power save,
+(`fixtures/idle-wake-01/README.md`, not published; 2026-11-29). With the board in power save,
 the mt7921e holds unicast frames for it but leaves its AID bit clear in every beacon (0 of
 23,807 beacons sniffed, in retail and ours alike). mac80211 never marks the station
 PS_STA either, so the device does the buffering and nothing updates the TIM. The frames go

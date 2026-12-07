@@ -4,6 +4,21 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Guarded scan retirement experiment
 
+> **Historical record (2026-11-28).** This page records two steps as they were carried out: first
+> the two helpers `scan_check_hidden` and `check_bss_queue`, then (under "Retirement board
+> acceptance") the seven scan sections listed below. All nine are C in today's image and
+> `link_owners.py` reports zero retail-owned sections, so the opening list is no longer current.
+> Three more things have changed since:
+> - The two helpers, and `free_bss_info` and `clear_bss_queue`, were graded on the host oracle on
+>   2026-12-06 (`strong` in the ledger). "Board-only" below describes the state at the time.
+> - Since 2026-12-05 the ledger does not credit the board runs on this page as reach for the
+>   getter, converter, destructor and queue-drain bodies. `wifi_get_ap_record_process` and
+>   `wifi_copy_ap_record` have no host grade and are `candidate` (`reach-unclear`); `free_bss_info`
+>   and `clear_bss_queue` are `candidate` (`reach-unclear`) too. The two helpers and the seven
+>   sections are `whole` with reach receipts.
+> - The logs are in an ignored local directory and are not published, and
+>   `queue-campaign-verify.py` is not in this repository.
+
 This experiment removes only `scan_check_hidden` and `check_bss_queue` from
 retail ownership in the cumulative removed Wi-Fi image.  It does not change
 either implementation or verifier policy.  The remaining retail-owned scan
