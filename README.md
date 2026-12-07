@@ -4,21 +4,26 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # usu-rf-uct
 
-Verified C reimplementations of vendor radio stacks, for hardware people already own.
+C reimplementations of vendor radio stacks, graded function by function against the vendor's
+object code, for hardware people already own.
 The name is a pun on *usufruct*: the right to use and enjoy property that belongs to another.
 
 The first targets are Espressif's prebuilt radio libraries for the **ESP32-C3** (RV32IMC) and
 **ESP32-S3** (Xtensa LX7), as shipped with **ESP-IDF v6.1.1**: Wi-Fi (`libnet80211`, `libpp`,
 `libcore`, `libmesh`, `libespnow`, `libsmartconfig`, `libwapi`), PHY and RF test (`libphy`,
 `libbtbb`, `librftest`, `libbttestmode`), coexistence (`libcoexist`), the BLE controller
-(`libbtdm_app`) and BLE mesh (`libble_mesh`). Each function body of each pinned archive is
-rebuilt as C at the retail ABI, graded against the retail object code, and recorded in a
-ledger with the strength of its evidence.
+(`libbtdm_app` and its flash-only build `libbtdm_app_flash`), BLE mesh (`libble_mesh`) and the
+OpenThread border-router library (`libopenthread_br`). On the C3, nearly every function body of
+each pinned archive is rebuilt as C at the retail ABI and graded against the retail object code
+(the Status table gives the exceptions). On the S3 that is done for `libphy` and `libcoexist` so
+far; the S3 Wi-Fi MAC is the C3's C recompiled for Xtensa, and nothing grades that build per
+function. Each graded body is recorded in a ledger with the strength of its evidence.
 
-A third target has started: Silicon Labs' **RAIL** radio library on the **EFR32MG21**
-(Arm M33), the chip in IKEA's STYRBAR remote, from Simplicity SDK 2025.6.1. It is an early
-slice: a few functions and data tables, graded and relinked the same way (see the Status table
-and `targets/efr32mg21/`).
+A third target is under way: Silicon Labs' **RAIL** radio library on the **EFR32MG21**
+(Arm M33), the chip in IKEA's STYRBAR remote, from Simplicity SDK 2025.6.1. It covers 195 of the
+driver archive's 1,234 function bodies and 8 small data sections so far. Its grades follow that
+target's own rules, which are not the ESP32 ones (see the Status table, "Evidence (EFR32MG21)"
+below and `targets/efr32mg21/`).
 
 **Bring your own SDK.** This repository contains no vendor binaries. Anything that must
 come from the vendor (retail data objects, case pools, catalogs) is regenerated from your
@@ -28,14 +33,28 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 1,517 have committed raw per-body grading receipts, while 6,804 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,038 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 | Reconstructed C for the 17 pinned archives (16 libraries; `libble_mesh` is pinned in two build variants): 8,315 of their 8,353 function bodies have a ledger entry (8,321 entries, because six C++ constructor/destructor alias pairs are listed twice). The other 38 bodies, compiler-split fragments and one helper, have no entry or grade of their own. Wi-Fi, BLE controller (ROM+IRAM build) and BLE mesh images link with no retail radio code or data sections; the two flash-only BLE image variants do not compile from this tree at present (`docs/ble-workload.md`). | Every ledger entry carries a label from the RV32 oracle, and the labels are not all passes: besides `strong` and `partial` there are `none`, `unreproduced` and `revoked` bodies and a few with no measured strength (the table below counts them; `ledger/README.md` defines them). Most grades are historical. Public reduced receipts exist for all entries; 1,517 have committed raw per-body grading receipts, while 6,804 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt; for ROM-bound bodies that run was an opt-in ROM-override build, see below), 6,038 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 615 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 244 `candidate`, 570 `strong`, 45 `partial`, 371 `whole`; 484 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
-| ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate` (304 `strong`, 62 `fixture-held`, 1 `provisional`). See below. |
-| EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 9 `fixture-held`, 186 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
+| ESP32-S3 | `libphy`/`libcoexist` bodies are graded by the Xtensa oracle; the configuration the evidence covers is the retail Wi-Fi MAC with our `libcoexist` and the `strong` entries of our `libphy` ([deployment page](docs/esp32s3-deployment.md)). The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) also compiles for Xtensa and relinks into IDF apps, but **do not ship our S3 Wi-Fi MAC**: nothing grades its S3 build per function, 9 port-glue bugs were found and fixed on 2026-12-06, and known C3-versus-S3 differences remain. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate`. By strength, over all 367: 304 `strong`, 62 `fixture-held`, 1 `provisional`. `libphy` has 289 bodies, 270 of them with an entry; `libcoexist` has 97, all with one. See below. |
+| EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 9 `fixture-held`, 186 `strong`, 194 `whole`, of the driver archive's 1,234 bodies. On this target `strong` has its own definition and conditions (one emulator, sources by the fixture author, unpublished review verdicts for surviving mutants): see "Evidence (EFR32MG21)" below. 8 data sections match the pinned objects (342 bytes: the PA curves and the coherent 2.4 GHz channel descriptor, entry array and shared metadata); the modem tables they point at stay vendor data. |
 
 The chips' mask ROMs stay in place. Some ledger bodies (982 on the C3) have copies in ROM
 that a normal link uses instead of the C; that C runs only in the opt-in `C3_ROM_OVERRIDE`
-build. The ledger marks them with `runs_from: rom`.
+build. The ledger marks them with `runs_from: rom`. On 2026-12-06, 487 of the 2,283 `whole` C3
+bodies were of this kind: their reach receipts name only ROM-override runs, and a normal image
+runs the ROM copy, not the C.
+
+**Rust pilot, scope of the row above.** The Rust ports are graded by the same verifier as the C in
+its normal mode. Strict-log mode, which the C entries record (`strict_logs`), is not run for them,
+so their log output is not compared with retail's. RV32 grading has no mutation sweep: the
+`mutation_sweep` of a Rust receipt is the single negative-control mutant. A body with no
+conditional branch is `strong` once its cases match (185 of the `strong` ports on 2026-12-06).
+The "link in the default firmware" and "board caller receipts" figures are not nested: the
+receipts come from the evidence rounds' own images (`evidence/c3-rust-*`), the last of them a
+traced workload build that links more ports than the default one, so linked ports can still be
+`candidate` and a `whole` port need not be in the default image. `offchan_in_progress`, for
+example, is `whole`, yet in a `C3_NET80211=rust` image that symbol is one of five platform
+overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 
 ### Coverage and evidence (ESP32-C3, from `ledger/esp32c3.json`)
 
@@ -66,6 +85,16 @@ link or an oracle pass as reach; 6,998 of them were demoted to `candidate` when 
 mechanical. `candidate_class` says why a body is still a candidate (for example linked but not
 shown reached, ROM-bound, not linked). The strength columns are the oracle grade and did not change.
 
+What the table does not show (counts as of 2026-12-06):
+- **`whole` says the C was reached, not that its grade stands.** 59 `whole` bodies were
+  `unreproduced` and 4 `revoked`.
+- **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
+  `evidence/c3-reach-NN/`; the other 1,200 cite only run records in the unpublished evidence
+  archive.
+- **Branch-free bodies.** 2,502 of the `strong` bodies have no conditional branch in retail, so
+  the both-ways criterion is empty for them: `strong` there rests on the matching cases and the
+  empty-body control alone. The last column sums only the entries that have branch sites.
+
 The 2026-12-06 strength audit (`evidence/c3-strength-audit-01/`, `tools/strength_audit.py`) applied the
 labels' own definitions mechanically. 17 `strong` bodies whose verifier exemption table excused branch
 sites without a reviewed proof became `partial`, and 43 whose recorded grade does not reproduce on
@@ -75,6 +104,14 @@ unproven exemptions, and the never-executed exemption count and the `unreproduce
 It started from a board finding: a ROM-bound P-256 body graded on cases that never ran its loop hung
 on the first real input (`r_bigHexInversion256`, since fixed and regraded).
 
+The audit's reach was limited. It left out `libnet80211`, which the Rust lane re-graded
+separately afterwards (three more `strong` bodies became `partial` there, and
+`tools/strength_audit.py check` now covers that archive too). Its record holds oracle re-runs for
+243 entries only: the 238 with "never executed" exemption sites and five `ecc_p256.o` bodies.
+Every other entry kept the label of its recorded grade. A reproduction sweep is now re-grading the
+historical grades archive by archive (`evidence/c3-reproduce-01/`), which is why the table's
+`unreproduced` and `revoked` counts are higher than the audit's and still moving.
+
 Eight bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
 (`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`, `r_llm_scan_start`) run the chip's mask ROM in every image, including
 the ROM-override build, which no longer selects revoked bodies. The other five have no fallback that
@@ -82,6 +119,8 @@ keeps their archive out of the link (linking the retail body would put retail ra
 they still run as C in the images that link them: the BLE images for the two `libbtdm_app` bodies,
 the ESP-WIFI-MESH peer image for the three `libmesh` ones. Until they are fixed, treat board results
 from those images as covering this known-divergent C; tier 1 keeps this list equal to the ledger's.
+Two of the ROM-bound ones (`r_hci_cmd_received`, `r_llm_scan_start`) are still labelled `whole`, on
+reach receipts from ROM-override builds made before they were revoked.
 
 Known-divergent C in the removal images: `r_lld_adv_pkt_rx_connect_ind_hack`, `f_llc_op_phy_upd_ind_handler`, `esp_mesh_best_effort_tx`, `esp_mesh_ap_list_update_invalid`, `mesh_select_parent`
 
@@ -100,38 +139,64 @@ BLE flash controller still have many `partial` bodies. Read the labels before re
 | libcoexist | 97 | 97 | 0 | 0 | 0 | 34 |
 | **Total** | **367** | **304** | **0** | **1** | **62** | **125** |
 
-Every S3 entry is graded on two independent emulators (xtemu and Unicorn's Xtensa port, which
-agree on all of them). 125 are `whole`: a coverage build of our libphy and libcoexist on an
+**Deployment: [docs/esp32s3-deployment.md](docs/esp32s3-deployment.md).** The configuration the
+evidence covers is the retail Wi-Fi MAC and BLE with all of our `libcoexist` and only the `strong`
+entries of our `libphy`. **Do not ship our S3 Wi-Fi MAC**: it is not recommended for deployment.
+
+Every S3 entry is graded on two emulators: xtemu, our own Python interpreter, and our own fork of
+Unicorn with QEMU's Xtensa target, which is not published yet. The ledger records them as agreeing
+on every entry (`dual_engine: agree`). They are independent implementations for integer, memory
+and register-window behaviour, not for floating point, and both run the same fixtures
+([docs/unicorn-xtensa.md](docs/unicorn-xtensa.md)); until the fork is published, only the xtemu
+half can be reproduced. 125 are `whole`: a coverage build of our libphy and libcoexist on an
 ESP32-S3 board reached each one's C from a real call site (a `call8`/`callx8` ending at the
 recorded return address), under Wi-Fi traffic, RF calibration boots, TX power and channel changes
 and BLE coexistence (`tools/reach-receipts/esp32s3/`); the rest are `candidate`. `strong` means every retail
-mutation was caught or its survivor class was approved by a second reviewer. A **fixture-held**
+mutation was caught or its survivor class was approved by a session other than the one that
+classified it (`oracle/xtensa/oracle/survivor-approvals.json`: on 2026-12-06 the integrator session
+had approved 521 of the 698 survivors on `strong` entries and review subagents the other 177; all
+are Claude sessions, and the review reports are not published). A **fixture-held**
 entry was graded on a stored case search that still leaves retail mutation survivors without a
 class, so it can never be `strong` until the fixture is fixed; `survivors-pending` waits on a
 survivor review, `provisional` on an open silicon question. The ledger records each entry's
 source bytes (`source_sha256`, `source_closure_sha256`); those files are published byte for byte
 (`ledger/graded-verbatim.txt`), so the hashes bind what you read here. `source_kind` says who
 wrote each source (worker, Claude writer, coordinator smoke or fix, or the C3 reconstruction).
+Half of the `strong` sources were written by the author of the harness and fixtures: on
+2026-12-06, 152 of the 304 `strong` entries (and 77 of the 125 `whole`) were coordinator smoke
+sources, 92 came from the C3 reconstruction, 56 were written blind (20 worker, 36 Claude writer)
+and 4 were coordinator fixes.
 
 **libphy hardware A/B (ab1, 2026-12-05; harness `targets/esp32s3/phy_ab/`, evidence not published).**
+Nothing in this paragraph or the table under it can be checked from this repository, except where
+noted, and the images predate today's `strong` set (172 libphy entries were `strong` on 2026-12-05).
 Two ESP32-S3 boards, each with its own AP on a different channel, ran 94 runs across five images:
 retail, our strong libphy only, the experimental all-accepted libphy, and each of the two libphy
-images combined with our libcoexist and Wi-Fi MAC. Strong libphy alone matched retail in regular
-operation. Adding our MAC and libcoexist reproduced the known 3-5% throughput gap (larger on a busy
+images combined with our libcoexist and Wi-Fi MAC. Strong libphy alone showed no difference from
+retail in these runs. Adding our MAC and libcoexist reproduced the known 3-5% throughput gap (larger on a busy
 channel) and added 0.6 ms to Wi-Fi start with partial calibration; both are attributed to the
 MAC/coexistence side, not the PHY. Of the two anomalies found:
-- **Explained:** with strong libphy alone, a few stored calibration bytes (202, 370-378) were 1
-  below retail's on one board. They are an analog RC-calibration reading taken about 100 µs after
-  start; code placement shifts that moment by a few tens of µs, which moves the value by 1 LSB. It
-  is not a defect in the C: the oracle has no notion of time, and every `strong` entry passes its
-  stack-fill and arena-seed re-grading: all 287 at once on 2026-12-06, on both engines (17,434
-  stack-fill and 17,142 arena-seed runs), published in reduced form in
-  `ledger/esp32s3-fill-variants.json`. Every grade since runs those variants itself. The A/B report now compares those bytes
-  as timing readings within ±1 of retail's pooled envelope.
-- **Open, under investigation:** the experimental all-accepted libphy with our MAC and libcoexist
+- **Explained, in our reading:** with strong libphy alone, a few stored calibration bytes (202,
+  370-378) were 1 below retail's on one board. They are an analog RC-calibration reading taken about
+  100 µs after start; code placement shifts that moment by a few tens of µs, which moves the value
+  by 1 LSB. We read this as a timing effect, not a defect in the C, but the oracle has no notion of
+  time and can neither confirm nor exclude it. What the oracle does show: every entry that is
+  `strong` has an accepted stack-fill and arena-seed re-grade on both engines, published in reduced
+  form in `ledger/esp32s3-fill-variants.json` (on 2026-12-06: 304 entries, 19,730 stack-fill and
+  19,438 arena-seed runs, from a main run and supplements for entries promoted after it), and every
+  grade since runs those variants itself. That re-grade does not catch every defect: the main run
+  (`bb465736`) accepted all 287 entries that were `strong` at the time, among them `pwr_limit_force`
+  and `wait_rfpll_cal_end`, which were revoked the same day for a wrong return value
+  (`docs/esp32s3-result-policy-01.md`); `wait_rfpll_cal_end` was `strong` when this A/B ran. The A/B
+  report now compares those bytes as timing readings within ±1 of retail's pooled envelope.
+- **Closed 2026-12-06:** the experimental all-accepted libphy with our MAC and libcoexist
   lost host reachability for 40-60 s in 2 of 4 runs on one board, one of them after a 10 s idle.
+  The cause was in our S3 MAC's port glue, not in libphy or libcoexist. In the published soaks
+  (`evidence/s3-mac-dtim-01/`) images with our MAC failed 9 of 36 runs before the fixes and 0 of 24
+  after, against 0 of 36 for retail. Our S3 MAC is still not recommended for deployment
+  ([docs/esp32s3-deployment.md](docs/esp32s3-deployment.md)).
 
-| Strong libphy vs retail | Result |
+| Strong libphy vs retail, as observed in ab1 | Result |
 |---|---|
 | PHY start and calibration time | same (full and partial calibration, both boards) |
 | TX power read-back at 2 / 6 / 10 dBm | exact |
@@ -140,8 +205,48 @@ MAC/coexistence side, not the PHY. Of the two anomalies found:
 | Throughput | within retail's spread on one board; -1.6% on the other (unconfirmed) |
 | Panics, unexpected resets, errors | none |
 
-Each graded entry of both ledgers has a public receipt in `ledger/receipts/` (see
+Of these rows, only the TX-power read-back has a published record, from the later reach runs on
+one board (`evidence/s3-reach-01/`).
+
+### Evidence (EFR32MG21, from `ledger/efr32mg21.json`)
+
+The EFR32 labels follow that target's own rules (`ledger/README.md`,
+`docs/efr32mg21-survivor-rules.md`). Counts are as of 2026-12-06.
+
+- **Scope.** 195 of the 1,234 function bodies of the pinned RAIL driver archive have an entry.
+- **Most `strong` bodies depend on review verdicts.** A body is `strong` when its fixture drives every
+  declared branch site both ways, rejects an empty body, and every single-bit mutation of the
+  retail body is either caught or excused by a recorded review verdict; `fixture-held` means some
+  surviving mutants have no verdict yet. 36 of the 186 `strong` bodies catch every mutant. The
+  other 150 have 1,946 surviving mutants (of 72,640 tried) that no fixture case tells from retail,
+  each excused by a verdict in `ledger/efr32mg21-survivor-verdicts.json`. The 9 `fixture-held`
+  bodies have 891 survivors without a verdict.
+- **The verdicts hold for one linked firmware:** the Secure-only, non-TrustZone STYRBAR Thread
+  image, its callers and its configuration (`docs/efr32mg21-survivor-rules.md`, "Scope").
+- **The review reports are not published.** The registry holds review ids and SHA-256 digests of
+  the reports, and this repository does not say who the reviewers were.
+- **Branch sites are declared by hand** in the fixture definitions (`oracle/armv8m/`) and nothing
+  checks the list against the archive, so `branch_coverage` here is always N of N declared sites.
+  Disassembling the 195 pinned bodies finds 423 conditional sites against 421 declared: two bodies
+  each have one undeclared site.
+- **One emulator.** Every grade ran on Unicorn's Arm M33 model alone; there is no second engine.
+- **Every source was written by the fixture author** (`source_kind: oracle-author-pilot`); none
+  comes from a blind or independent implementer.
+- **Board reach** is 194 reach receipts from trace observations on a STYRBAR running Thread
+  firmware (`evidence/efr32mg21/`); the raw debugger logs and firmware images are not published.
+- **Data.** The 8 data sections are the MGM210L PA curves and the coherent 2.4 GHz channel
+  descriptor, entry array and shared metadata, 342 bytes in all. They match the pinned objects in
+  bytes and relocations. The modem tables and sequencer payload they point at stay vendor data.
+  The byte-identical firmware relinks that `targets/efr32mg21/README.md` reports need the external
+  STYRBAR firmware project and cannot be reproduced from this repository.
+
+### Receipts
+
+Each graded entry of the four ledgers has a public reduced receipt in `ledger/receipts/` (see
 `ledger/README.md`); `tools/grade_receipts.py check` keeps them bound to the published sources.
+Most C3 receipts are historical and carry no grade fields; the strength and coverage a historical
+C3 receipt states are as of its generation, and where they differ from the ledger, the ledger is
+authoritative.
 
 ## How a body is verified
 
@@ -150,17 +255,27 @@ Each graded entry of both ledgers has a public receipt in `ledger/receipts/` (se
    Return values, memory writes, preserved registers and the ordered sequence of calls
    (with their arguments) must match. RV32 bodies run under Unicorn
    (`oracle/rv32/verify.py`); Xtensa bodies run under `xtemu`, our own Python LX7 emulator,
-   and are cross-checked on Unicorn's Xtensa port (`oracle/xtensa/`).
-2. **Coverage.** Case sets come from searches that drive every retail conditional branch
-   both ways (`branch_coverage`). A one-way site needs a reviewed infeasibility proof
-   (`tools/infeasible_sites.json`), otherwise the grade is `partial`.
-3. **Mutation gate.** Every retail body is mutated automatically (flipped branches, changed
-   immediates, dropped stores). A case set that cannot tell a mutant from retail has a
-   *survivor*.
-4. **Survivor classes.** Each survivor is classified (for example equivalent, beyond the
-   supported input domain, unobservable) and the class is approved by a reviewer other
-   than the one who wrote the fixture (`oracle/xtensa/oracle/survivor-approvals.json`).
-   A negative control (an empty body) must fail; if it passes, the grade is `none`.
+   and are cross-checked on our own Unicorn fork with QEMU's Xtensa target, which is not
+   published yet (`oracle/xtensa/`, `docs/unicorn-xtensa.md`); EFR32 bodies run under Unicorn's
+   Arm M33 model alone (`oracle/armv8m/`).
+2. **Coverage.** Case sets come from searches that try to drive every retail conditional branch
+   both ways (`branch_coverage`); on the C3, 83% of the measured branch sites were recorded both
+   ways on 2026-12-06 (33,363 of 40,268). A one-way site needs a reviewed infeasibility proof
+   (`tools/infeasible_sites.json`), otherwise the grade is `partial`. On the EFR32 the sites are
+   declared by hand in the fixture definitions.
+3. **Mutation gate (S3 and EFR32 only).** Every graded S3 and EFR32 retail body is mutated
+   automatically (S3: flipped branches, changed immediates, dropped stores; EFR32: single-bit
+   changes). A case set that cannot tell a mutant from retail has a *survivor*. C3 grades, C and
+   Rust, have no mutation gate: RV32 grading runs the empty-body control and one hand-picked
+   negative-control mutant per body. C3 mutation surveys were run for some archives (kill rates
+   from 34% to 93% in the snapshot in `docs/bt-architecture.html`) and are not part of any label.
+4. **Survivor classes (S3 and EFR32 only).** On the S3 each survivor is classified (for example
+   equivalent, beyond the supported input domain, unobservable) and the class is approved by a
+   session other than the one that classified it
+   (`oracle/xtensa/oracle/survivor-approvals.json`). On the EFR32 each survivor needs an upheld
+   review verdict (`ledger/efr32mg21-survivor-verdicts.json`). The review reports themselves are
+   not published for either target. On every target a negative control (an empty body) must
+   fail; if it passes, the grade is `none`.
 5. **Hardware A/B.** Whole images are built twice, retail and reconstructed, and run as
    pairs on real boards: scans, association, SoftAP, HTTP/HTTPS, MQTT, OTA, ESP-NOW, BLE,
    BLE mesh, power save, coexistence. A body is `whole` (rather than `candidate`) only
@@ -223,7 +338,8 @@ has consequences for you is a question this repository does not answer.
 | `sdk/` | ESP-IDF v6.1.1 lock (commit and radio submodule commits), pinned archive SHA-256 lists, `fetch-and-verify.sh` |
 | `targets/esp32c3/` | `baseline/` (the reconstructed C and the diagnostic IDF project), `candidates/`, `gen/` (regenerates retail data into `gen/data/`), `timer-app/` (the minimal platform app) |
 | `targets/esp32s3/` | The Xtensa port: build, relink and ROM-shadow audit scripts, the patched ROM linker script, an example app |
-| `oracle/rv32/`, `oracle/xtensa/` | The differential oracles, fixtures and case-search code; `regenerate-cases.py` and `case-manifest.json` |
+| `targets/efr32mg21/` | The reconstructed RAIL driver C (`src/`) and the EFR32 notes; the pins are `sdk/simplicity-sdk.lock` and `sdk/efr32mg21-archives.sha256` |
+| `oracle/rv32/`, `oracle/xtensa/`, `oracle/armv8m/` | The differential oracles, fixtures and case-search code; `regenerate-cases.py` and `case-manifest.json` |
 | `tools/` | Build, link, data, regression and mutation tooling; tests (`tools/test_*.py`); the privacy checker |
 | `bench/` | Hardware A/B harness and apps, power traces, RF debugging aids, channel policy |
 | `ledger/` | Per-target replacement ledgers |
@@ -237,10 +353,14 @@ The root-level `baseline` link does the same for one S3-graded source's include 
 
 You are responsible for operating any radio within the rules where you are. Firmware built
 from this repository is not certified, and reconstructed PHY and calibration code may not
-behave exactly like Espressif's in every corner. All of this project's own radio tests ran
-with conservative transmit caps (10 dBm, `CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10`, or lower);
-keep a cap like that, use a channel you may legally use, and prefer shielded or
-short-range setups for experiments.
+behave exactly like Espressif's in every corner. The board runs published under `evidence/`
+state transmit caps of 10 dBm or lower (`CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10` on the ESP32
+boards). For the C3 reach rounds that cap is stated in the README only: their reduced run files
+record the AP card's power, not the board's. Not every test ran capped: several earlier rigs and
+runs used the ESP-IDF default of 20 dBm (`docs/boardq.md`, `bench/rf-debug/README.md`,
+`bench/app-ab/README.md`), and `tools/check-wifi-workloads.sh` applies a cap only when
+`C3_MAX_TX_POWER_DBM` is set. Keep a cap of 10 dBm or lower, use a channel you may legally use,
+and prefer shielded or short-range setups for experiments.
 
 ## Licences
 
@@ -258,6 +378,7 @@ and the tree passes `reuse lint` (REUSE 3.3); the licence texts are also in `LIC
   `NOTICE.d/espressif-derived.txt`.
 - **Zlib** (`LICENSE-ZLIB`): the C reconstructed from Silicon Labs' RAIL library and MGM210L
   module data, under `targets/efr32mg21/src/`. RAIL is Zlib-licensed by Silicon Laboratories
-  Inc.; each of these files carries Silicon Labs' copyright line and is marked as reconstructed.
+  Inc.; each of these files carries Silicon Labs' copyright line, and all but one header
+  (`timer-driver-node.h`) are marked as reconstructed.
 
 See `NOTICE` for the details and the reasoning.
