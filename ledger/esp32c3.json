@@ -1363,7 +1363,8 @@
       "evidence": "evidence/gemini-trial-01-wave4-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "reach_receipt": "tools/reach-receipts/chm_phy_change_channel.constprop.0.json"
+      "reach_receipt": "tools/reach-receipts/chm_phy_change_channel.constprop.0.json",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade. The C defines the plain name, so tools/regress.py now grades it as verify.py's chm_phy_change_channel target, which renames retail's local chm_phy_change_channel.constprop.0 and runs that 64-byte body (regress.py ORACLE_NAMES). Accepted on 12 cases with the empty-body mutant caught; the retail body has no conditional branch, so strong stands."
     },
     "chm_change_channel": {
       "member": "wl_chm.o",
