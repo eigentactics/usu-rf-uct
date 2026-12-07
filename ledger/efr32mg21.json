@@ -3097,7 +3097,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Validate and save the RSSI offset or set its live RAC field while the radio is idle.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d02596bebc40577addedcb0f3fcccabb.json",
-      "notes": "Cases with other old values of the RAC field kill five mask mutations that the linked proposal checker found observable; 56 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Cases with other old values of the RAC field kill five mask mutations that the linked proposal checker found observable. Independent review upheld 53 of 56 survivors; three corrected R-RANGE labels await review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_2a4da4d01b26a7f90998f094ef0d126c": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -3279,12 +3279,12 @@
       "source_sha256": "3700b827066240ffbb80abbaac80a5819b0bb3b29bcc371b2e9db40164cbe250",
       "source_closure_sha256": "a09d11b7677f3acd2a36650883974ee72a268cc5d1743daba3e188aa8330791b",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "5/5",
       "source_kind": "oracle-author-pilot",
       "contract": "Claim and program the HAL compare timer, then dispatch the radio status and action callbacks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_ac518f867270b9f0917e2ebaa1bf7e9f.json",
-      "notes": "Independent review upheld 28 of 29 survivors. The last, `blx r3` to `bx r3` at 146.7, was ruled R-RANGE and awaits review of its stated bound: the action callback slot keeps its linked value, which returns 0. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 29 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build. The verdicts rely on the callback table keeping its linked initial values, with the firmware as its only writer: the R-RANGE verdict at 146.7 needs the action callback slot to hold the linked function, which returns 0. A build that adds a writer or another action callback needs a new review."
     },
     "sli_rail_c1ee6010aaf86bbd071153c63f21d1bb": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
