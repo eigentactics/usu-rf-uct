@@ -124,6 +124,7 @@ peer can send.
 | `rust-fault` | Rust faults where retail does not | a defect: fix the port |
 | `matched-fault` | both fault just past the arena | retail overrun candidate: a divergence-record entry once the field is shown peer-controlled |
 | `matched-wild` | both fault at a wild address within a page of a fixture region (arena, code, stack) | almost always record state the seed never set up: triage only |
+| `matched-null` | both fault in the null page (a null pointer plus a small offset) | reported separately |
 | `needs-triage` | both fault at a wild address farther than a page from every fixture region | not assumed to be fixture noise: triage each (rule of 2026-12-06, `oracle/rv32/fuzz_triage.py`) |
 | `retail-fault` | retail faults, Rust does not | an existing divergence in Rust's favour: record it |
 | `differs` | both return, but results differ | in domain: port bug; beyond it: named divergence |
