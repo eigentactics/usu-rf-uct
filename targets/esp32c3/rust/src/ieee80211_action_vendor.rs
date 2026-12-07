@@ -463,9 +463,17 @@ pub unsafe extern "C" fn ieee80211_recv_action_vendor_esp_now(
         let mut count = 0u8;
         let mut total = 0u16;
         loop {
+            // Retail reads the element ID first and its length only for ID 221; with one byte
+            // left it then reads the length one byte past the frame, and always rejects
+            // (length + 1 >= 1 >= remaining). Rejecting before that read is the same result on
+            // every input without the overread: security divergence DIV-recv_action_vendor_esp_now-1
+            // (docs/c3-rust-safety.md).
+            let remaining = limit.wrapping_sub(element as usize) as i32;
+            if load8(element, 0) != 221 || remaining <= 1 {
+                return REJECT;
+            }
             let length = load8(element, 1);
-            if load8(element, 0) != 221
-                || (limit.wrapping_sub(element as usize) as i32) <= i32::from(length) + 1
+            if remaining <= i32::from(length) + 1
                 || length <= 4
                 || memcmp(
                     element.add(2).cast(),

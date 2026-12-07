@@ -1,0 +1,25 @@
+{
+  "schema": "c3-rust-divergences/1",
+  "policy": "Match retail on its defined input domain; where retail is memory-unsafe on malformed input, the Rust port is safe instead (coordinator, 2026-12-06). Each entry is replayed by oracle/rv32/rust_divergences.py on the exact graded Rust object beside the pinned retail body.",
+  "divergences": [
+    {
+      "id": "DIV-recv_action_vendor_esp_now-1",
+      "port": "ieee80211_recv_action_vendor_esp_now",
+      "kind": "retail-overread",
+      "summary": "An ESP-NOW vendor action frame whose last byte is a lone element ID 221: retail reads that element's length byte one past the frame end, then always rejects (length + 1 >= 1 >= remaining). The Rust port rejects with the same result without the read.",
+      "peer_reachable": true,
+      "witness": {
+        "seed_case": 18,
+        "args": ["0x0", "0x401100", "0x401200", "0x401214"],
+        "arena_changes": [["0x1208", "0xdd"], ["0x1213", "0xdd"]],
+        "frame_end": "0x401214"
+      },
+      "expect": {
+        "results_equal": true,
+        "retail_reads": ["0x401214"],
+        "rust_reads_none_of": ["0x401214"]
+      },
+      "found_by": "oracle/rv32/fuzz_rust.py campaign 3 (rust-extra-read on the earlier port, which also read past the end), 2026-12-06"
+    }
+  ]
+}

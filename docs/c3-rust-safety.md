@@ -108,7 +108,7 @@ The ports covered:
   under frame mutation: 0.6–0.9 M inputs each, no fault and no overread.
 - The cipher selectors, SA query, RFID, off-channel and block-ack receive paths are clean.
 
-**Open triage.** None of these is yet a recorded divergence.
+**Triage.**
 
 | Port | Class (frame scope) | Status |
 |---|---|---|
@@ -120,11 +120,23 @@ The ports covered:
 | `scan_parse_ht2040_coex` | `differs` | **Port defect, fixed.** Retail compares the whole 32-bit station state word at `sta+0x98` with 5 (`lw`), but the port read one byte. With nonzero upper bytes, retail returned early and the port went on to update `bss+0x2e0`. Valid states have zero upper bytes, so the graded domain never exposed it. Now a 32-bit read; regraded and accepted; a 60 s re-fuzz shows no difference. |
 | `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture never had an element length ≥ 254, which is a case-pool gap to close. |
 | `ieee80211_parse_rsn` | `differs` | Driven by arena 0x8c4–0x8c6, which looks like configuration state, not frame bytes. To classify. |
-| `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | Possible eager overread in the port. To fix if confirmed. |
+| `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | **Port overread, fixed; first named divergence.** The port read each element's length before its ID, so with one byte left it read one past the frame where retail did not. Retail itself reads that byte when the last byte is a lone ID 221: see `DIV-recv_action_vendor_esp_now-1` below. The port now rejects first. Regraded and accepted; a 60 s re-fuzz shows no overread. |
 
 ## Divergence record
 
-No named security divergence has been accepted yet. The format is fixed:
+Entries live in `targets/esp32c3/rust/divergences.json`. `oracle/rv32/rust_divergences.py check`
+replays each witness on the pinned retail body and on the port rebuilt to its graded object hash.
+`tools/test_c3_rust_divergences.py` runs it in tier 2.
+
+| Id | Port | Retail behaviour (witness) | Rust behaviour | Peer-reachable |
+|---|---|---|---|---|
+| `DIV-recv_action_vendor_esp_now-1` | `ieee80211_recv_action_vendor_esp_now` | An ESP-NOW vendor action frame whose last byte is a lone element ID 221. Retail reads that element's length one byte past the frame end (witness: fixture case 18, element ID 0xdd at body+8 and as the last byte; retail reads `end`). It then always rejects, since `length + 1 >= 1 >= remaining`. | Rejects with the same result (0x306a) without reading past the frame. | yes |
+
+The return value and memory are identical on every input. The divergence is only the
+out-of-bounds read, so the differential oracle grades the port as a match. The record states the
+difference, and the replay proves the read still happens in retail and never in Rust.
+
+The format for each entry:
 
 - **Name:** `DIV-<port>-<n>`.
 - **Retail witness:** the input (arguments plus arena writes) and retail's faulting address.
