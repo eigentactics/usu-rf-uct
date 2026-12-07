@@ -61,7 +61,15 @@ static inline void tx_write32(uint8_t *p, size_t off, uint32_t value)
  * call receives whatever these calls leave in a2.
  */
 #ifndef __riscv
-#define TX_CALL_CHAIN(symbol, r0, r1, r2) do { extern void symbol(uintptr_t, uintptr_t, uintptr_t); symbol((uintptr_t)(r0), (uintptr_t)(r1), (uintptr_t)(r2)); } while (0)
+/* S3 (Xtensa): each callee with its own prototype, and r0 takes its result as the RV32 chain's a0 does: the
+ * TXOP grant and the TXOP frame count are branched on and stored below (S3 port-glue audit D3). */
+extern int lmacRequestTxopQueue(uint8_t ac);
+extern uint32_t ppCalTxopDur(uint32_t packet, uint32_t limit);
+extern void lmacReleaseTxopQueue(uint8_t ac);
+#define TX_CALL_CHAIN(symbol, r0, r1, r2) TX_CALL_##symbol(r0, r1, r2)
+#define TX_CALL_lmacRequestTxopQueue(r0, r1, r2) ((r0) = (uintptr_t)lmacRequestTxopQueue((uint8_t)(r0)))
+#define TX_CALL_ppCalTxopDur(r0, r1, r2) ((r0) = (uintptr_t)ppCalTxopDur((uint32_t)(r0), (uint32_t)(r1)))
+#define TX_CALL_lmacReleaseTxopQueue(r0, r1, r2) lmacReleaseTxopQueue((uint8_t)(r0))
 #else /* __riscv */
 #define TX_CALL_CHAIN(symbol, r0, r1, r2)                                \
     do {                                                               \
