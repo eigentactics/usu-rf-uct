@@ -40,7 +40,8 @@ aggregation would need Mesh 1.1 workloads.
 ## Instrumentation and parity
 
 Coverage used `C3_COVERAGE` over libble_mesh shards. Only naked bodies were left out.
-`tools/coverage_unsafe.py` flags 474 of the 1,302 bodies; 11 of the 18 reached here are among
+`tools/coverage_unsafe.py` flags 474 of the 651 libble_mesh sources, which is 948 of the 1,302
+ledger entries, since each source serves both archive variants; 11 of the 18 reached here are among
 them (`instrumented-despite-flag.json`). Under the coordinator's ruling of 2026-12-06 they count
 because:
 - the instrumented node passed the same workload as retail in every round;
@@ -49,7 +50,9 @@ because:
 Those five rounds are a plain round and four earlier "shard" rounds. In the four, a fault in the
 coverage build (fixed in 02bd61d7: the coverage loop now also matches the `ble_mesh_helpers` sources)
 had left the mesh sources uninstrumented. Messages lost per round, retail / ours: 2/5, 6/1, 3/5,
-1/7 and 4/1. Losses are radio-level, so this is the same range for both, not a difference.
+1/7 and 4/1. Over all nine rounds of this fixture retail lost 34 of 900 messages and ours 40 of
+900. The per-round ranges overlap (retail 1 to 7, ours 1 to 9) and these rounds do not separate
+the two images; where the losses happen was not measured.
 `audits-and-parity.json` records them with the image hashes.
 
 ## Images and audits

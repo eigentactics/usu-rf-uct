@@ -106,7 +106,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
   <header>
     <div>
       <h1>ESP32-C3 Bluetooth Controller &amp; BLE Mesh Architecture</h1>
-      <p class="subtitle">How the 5 reconstructed Bluetooth archives work (4,608 ledger bodies, 55.4% of the 8,321 in ESP32-C3 Prime), what verification caught, and candid confidence ratings per subsystem. Numbers from the ledger at main <code>d22a1f75</code> (2026-11-29), computed by <code>tools/bt_explainer_stats.py</code>.</p>
+      <p class="subtitle">How the 5 reconstructed Bluetooth archives work (4,608 ledger bodies, 55.4% of the 8,321 in ESP32-C3 Prime), what verification caught, and candid confidence ratings per subsystem. Numbers from the ledger at main <code>d22a1f75</code> (2026-11-29), computed by <code>tools/bt_explainer_stats.py</code>. <strong>This page is a snapshot of that date and has not been regenerated.</strong> Since then the ledger has gained the <code>unreproduced</code> and <code>revoked</code> labels and controller bodies carry them, so "every body passes its verifier" below is no longer true; a BLE mesh image builds and 18 <code>libble_mesh</code> bodies have been reached on a board; and the two flash-only controller image variants do not compile from the public tree at present (<code>docs/ble-workload.md</code>). Today's counts per archive are in the README's coverage table. The mutation kill rates are per-archive surveys and are not part of any ledger label.</p>
     </div>
     <button class="theme-btn" id="themeBtn" type="button">Toggle theme</button>
   </header>
@@ -130,7 +130,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
     <div class="card">
       <div class="k">libble_mesh.a (×2)</div>
       <div class="v">95.3% / 95.2%</div>
-      <div class="s">branches · emulator only: <strong>not in any firmware build</strong></div>
+      <div class="s">branches · at this snapshot emulator only, <strong>not in any firmware build</strong> (a mesh image builds since)</div>
     </div>
   </div>
 
@@ -196,7 +196,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
   </div>
 
   <h2>3. Subsystem Inventory &amp; Candid Confidence Ratings</h2>
-  <p>Branch coverage is the ledger's <code>branch_coverage</code> summed per archive: retail conditional-branch sites reached both ways, over all sites. Strength is the ledger's <code>evidence_strength</code> (<code>strong</code> = every branch both ways). Every body passes its verifier in normal mode; the mutation column is older than this morning's searches.</p>
+  <p>Branch coverage is the ledger's <code>branch_coverage</code> summed per archive: retail conditional-branch sites reached both ways, over all sites. Strength is the ledger's <code>evidence_strength</code> (<code>strong</code> = every branch both ways). At this snapshot every body was recorded as passing its verifier in normal mode (no longer true: see the note at the top); the mutation column is older than that morning's searches.</p>
   <div class="tbl-wrap">
   <table>
     <thead>
@@ -245,7 +245,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
         <td>576 / 573 strong<br>19 none each</td>
         <td>Not yet surveyed</td>
         <td><span class="pill good">High</span> emulator<br><span class="pill bad">None</span> firmware</td>
-        <td>From 25.5% (11-28) to 90.1% by lane A's CmpLog search and hand fixtures, then to 95.3% by this morning's strict search (<code>bt_mesh_directed_forwarding_ctl_recv</code> 146 → 192/238), with 21 C bugs caught on the way. <strong>But no build enables <code>CONFIG_BLE_MESH_V11_SUPPORT</code>, so the mesh C has never been compiled into firmware</strong>: all of this is emulator evidence, with no link, placement or on-air check. Also: <code>verify_ble_mesh.py</code> has no hard coverage/exemption gate, and 120 std / 93 lc bodies fail <code>C3_STRICT_LOGS=1</code> (empty C log format strings).</td>
+        <td>From 25.5% (11-28) to 90.1% by lane A's CmpLog search and hand fixtures, then to 95.3% by this morning's strict search (<code>bt_mesh_directed_forwarding_ctl_recv</code> 146 → 192/238), with 21 C bugs caught on the way. <strong>But at this snapshot no build enabled <code>CONFIG_BLE_MESH_V11_SUPPORT</code>, so the mesh C had never been compiled into firmware</strong> (since then the <code>mesh-removed</code> image builds and passes its link audits, and 18 bodies are <code>whole</code>: <code>evidence/c3-reach-05/</code>): all of this is emulator evidence, with no link, placement or on-air check. Also: <code>verify_ble_mesh.py</code> has no hard coverage/exemption gate, and 120 std / 93 lc bodies fail <code>C3_STRICT_LOGS=1</code> (empty C log format strings).</td>
       </tr>
       <tr>
         <td><strong><code>libbttestmode.a</code></strong><br>RF/PHY Direct Test Mode</td>

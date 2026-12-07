@@ -19,6 +19,16 @@ The counts at the close of the review, and every surviving substitution
 that is still open, are under
 [Where the review stands](#where-the-review-stands).
 
+What this repository does not hold: the reviewers' reports. The
+[registry](../ledger/efr32mg21-survivor-verdicts.json) carries each review's
+ID and the SHA-256 digests of its reports and input snapshot (two to four
+digests per review), so a reader can check that a verdict exists at every
+survivor position of a `strong` body, but cannot read the argument behind it.
+Nor does the repository record who the reviewers were, in what sense they
+were independent of the author of the fixtures and sources (every EFR32
+source is `oracle-author-pilot`), or how many reviewers each later review
+had.
+
 ## Scope
 
 The approvals apply to the Secure-only, non-TrustZone STYRBAR build with

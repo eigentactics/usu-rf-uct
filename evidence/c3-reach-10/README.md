@@ -4,8 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 reach 10: ROM-bound BLE controller bodies, in the ROM-override build
 
-479 `libbtdm_app` bodies are ROM-bound (`runs_from: rom`). A normal link resolves them to the chip's
-mask-ROM copies, so their C runs only in the opt-in ROM-override build. That build is
+810 `libbtdm_app` bodies are ROM-bound (`runs_from: rom`). 331 already had reach receipts from
+earlier override runs; this fixture addresses the 479 that were still candidates. A normal link
+resolves ROM-bound bodies to the chip's mask-ROM copies, so their C runs only in the opt-in
+ROM-override build. That build is
 `tools/check-ble-workload.sh` variant `removed-romov`, with `C3_ROM_OVERRIDE=ON` and
 `C3_ROM_OVERRIDE_BT=ON`. This fixture shows real callers reaching that C on a board.
 
@@ -48,7 +50,9 @@ read on after the completion line until the coverage dump.
 - **Flagged bodies.** 53 of the 55 reached bodies are pass-through bodies flagged by
   `tools/coverage_unsafe.py`. Most BT bodies forward arguments into ROM. They are listed in
   `instrumented-despite-flag.json` and count under the coordinator's ruling of 2026-12-06: the
-  instrumented and the uninstrumented images both behaved like retail.
+  instrumented and the uninstrumented images both passed this workload like retail. The published
+  record of that is identical 12-step lists in the one uninstrumented parity round; the identical
+  lists in the eight instrumented rounds are from the unpublished serial logs.
 
 ## Images and audits
 
@@ -58,7 +62,9 @@ audits (`audits-and-parity.json`):
 - 0 bytes of retail radio code;
 - graded-built, data-verify and bt-regions audits pass.
 
-Each round's flashed image hash equals the shard's saved build.
+Each round's flashed image hash was checked against the shard's saved build when the round ran;
+`audits-and-parity.json` holds no build hash, so that comparison cannot be repeated from the
+published files.
 
 ## Result
 
@@ -67,3 +73,11 @@ command-complete events, advertising-handle lookup, and connection-parameter upd
 whole and keep `runs_from: rom`: the reach shown is of the C in the ROM-override build, which a
 normal link does not use. The other ROM-bound bodies serve features this workload does not
 exercise.
+
+**Later results (ledger at main `726abe2f`, after the reproduction sweep).** Of the 55
+bodies this fixture made whole, 5 were `unreproduced`
+and one, `r_hci_cmd_received`, was `revoked`: today's oracle shows its C diverging from retail
+(`evidence/c3-strength-audit-01/` and `evidence/c3-reproduce-01/`; the ledger has the current
+labels). The ROM-override build no longer selects revoked bodies, so that body now runs from mask
+ROM in every image; its `whole` label rests on this fixture's rounds, which ran before the
+revocation with the divergent C in the image and passed.

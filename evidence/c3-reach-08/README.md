@@ -34,6 +34,12 @@ address is a call that can reach F:
 - an `auipc` + `jalr` call to either;
 - an indirect `jalr`.
 
+For an indirect `jalr` the target is not known: the tool accepts any indirect `jalr` that ends at
+the return address. So for those rows the named caller is the function that holds the return
+address, and the record cannot rule out that the indirect call went to another function which then
+tail-jumped into the body (the direct-call form of that pattern is what the tool rejects as a tail
+entry). Entry into the body is certain in every case. This applies to 14 of the 215 receipts here.
+
 For return addresses inside the mask ROM, it checks ESP-IDF's ROM ELF (`esp32c3_rev3_rom.elf`; the
 board is revision v0.4). A body entered by a tail jump leaves its grand-caller's return address. It is
 recorded as "caller unattributed" and does not count. These receipts carry method `trace`.
@@ -53,7 +59,8 @@ The coordinator approved the design with three checks, and all three hold:
 Both are paired rounds on a C3 SuperMini against the host test AP on channel 1 (board 10 dBm, AP
 0 dBm), with the extra, candidates-01, candidates-02 and reach phases. The retail image ran first,
 then the traced archive-out source image. Both passed, and all 161 `CAND` lines matched retail in
-both rounds.
+both rounds. (The published files record the pass verdicts; the line match and the board's 10 dBm
+cap are from the unpublished serial log and build records.)
 
 | Round | Wrapped (linked) | Seen | Attributable |
 |---|---:|---:|---:|

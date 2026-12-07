@@ -19,7 +19,8 @@ same workload on both. Both scenarios passed in both rounds.
 The source image is the archive-out build (`tools/check-wifi-workloads.sh`): `libpp`, `libphy`,
 `libcoexist`, `libcore`, `libnet80211` and the BT archives are left out of the link entirely.
 `audits.json` records, per round, the flashed image hashes and the audit verdicts:
-- ownership: 1,596 linked ledger bodies, 0 retail-owned, 0 of unknown owner;
+- ownership: 1,596 linked ledger bodies in the open round and 1,600 in the WPA2/SoftAP round, 0
+  retail-owned, 0 of unknown owner;
 - removed sections: 0 bytes of retail Wi-Fi, PHY or coexistence code; every archive marked out is absent;
 - graded-built, shadow and data audits: 0 findings.
 
@@ -31,13 +32,17 @@ The source image was built with `C3_COVERAGE=ON` over `libpp.a`, `libphy.a`, `li
 `libcore.a`. Two kinds of body were left uninstrumented; reach for them needs the trace method:
 - **naked bodies** (63 in these archives; `tools/coverage_sources.py`). The hook call has no
   frame to run in. The first build hung the wifi task in `pm_disconnected_wake`.
-- **pass-through bodies** (341; `tools/coverage_unsafe.py`). Retail reads or forwards more
+- **pass-through bodies** (341 in the build used; `tools/coverage_unsafe.py`). That figure does not
+  reproduce from the committed tool, which flags 334 bodies in these four archives today (305 of
+  them not also naked). Retail reads or forwards more
   argument registers than the C definition declares, or the callee's arity is unknown. The hook
   call clobbers those registers. The second build faulted because `phy_dig_reg_backup(void)` tail-calls
   ROM with the caller's a1 still in place.
 
-Instrumentation can perturb timing. With these exclusions, the instrumented source image passed
-the same workload as retail in both rounds, so no workload behaved differently under coverage.
+Instrumentation can perturb timing. With these exclusions, the instrumented source image got the
+same pass verdict as retail in both rounds. This fixture has no uninstrumented source round to
+compare against (parity rounds start with c3-reach-04), and its published record is the pass
+verdict per round, not a line-by-line comparison.
 
 ## Files
 
@@ -48,7 +53,8 @@ Each round directory holds the reduced, privacy-clean output of `tools/reach_red
   first caller.
 
 `tools/reach_receipts.py collect` reads these files, and `promote` turns them into receipts.
-Serial logs, ports, interface, network and board identifiers are not published.
+Serial logs, ports, interface, network and board identifiers are not published. The board's 10 dBm
+cap is stated here only: `run.json` records the AP card's power, not the board's.
 
 ## Caller audit note
 

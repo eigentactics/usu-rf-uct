@@ -4,6 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 Rust scan-member completion 14
 
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the round's commit.
+
 This batch adds 26 differentially graded Rust bodies and completes all 61 bodies in
 `ieee80211_scan.o`. The selectable Rust implementation now contains 414 of 1,222 bodies, leaving
 808 bodies in its explicit reconstructed-C bridge.

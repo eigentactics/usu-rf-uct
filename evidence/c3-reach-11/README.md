@@ -27,6 +27,7 @@ GPIO21 and GPIO20, and to ground only, read the console (`C3_CONSOLE_PORT`). Fla
 Before the comparison over UART was trusted, the console was checked on each image
 (`audits-and-parity.json`, `console_check`). UART carried every `CAND` line that an earlier USB-only
 round of the same workload carried. It also carried the one line USB lost during a sleep window.
+That USB-only round ran on another C3 and is not published.
 
 ## Rounds
 
@@ -39,7 +40,9 @@ Each image booted once in every round.
 | coverage (`light-sleep-20261207T034231/`) | `C3_COVERAGE` on libpp, libphy, libcoexist, libcore | both passed | 82 of 82 match |
 | trace | `--wrap` trampolines (`tools/wrap_trace.py`) | both passed | 82 of 82 match |
 
-In every round, both images gave the same light-sleep results:
+The published file records the 82-line match for the parity and trace rounds and the light-sleep
+lines for the parity round; the coverage round's match and the other rounds' light-sleep results
+are from the unpublished serial logs. In every round, both images gave the same light-sleep results:
 - all four explicit sleeps returned 0 with wake cause 10;
 - the station stayed associated after explicit and after automatic light sleep;
 - automatic light sleep enabled and disabled cleanly;
@@ -52,13 +55,16 @@ The coverage build left out naked bodies and every body `tools/coverage_unsafe.p
 instrumented-despite-flag list.
 
 The trace round wrapped the candidates of libpp, libphy, libcoexist and libcore that the coverage
-build left out and that are still candidates: 57 linked, plus the negative control `phy_11p_set`.
-Its results:
+build left out and that are still candidates. 58 trampolines were generated (57 candidates and the
+negative control `phy_11p_set`) and the board reported 57 linked, so one of the 58 was not in the
+image; `audits-and-parity.json` does not say which. Its results:
 - **Entries.** Three bodies were entered, all as tail entries: `pm_sleep`, `pm_rx_data_process` and
   `rom1_txpwr_cal_track`. In each case the return address follows a call to a different function
   (`pm_wake_done`, `pm_on_data_rx` and `rom_wifi_track_tx_power`), which then jumped into the body.
   None had an attributable caller, so none counts.
-- **Control.** The control's slot stayed empty.
+- **Control.** The control's slot stayed empty. If the control's trampoline was the one not
+  linked, that shows nothing; the record does not settle it (in c3-reach-08 and c3-reach-09 every
+  generated trampoline was linked, so their controls were armed).
 - **Registers.** No wrapped retail body reads a temporary register on entry (57 scanned).
 
 Most of `pm.o` calls itself from inside its own object, and `--wrap` cannot see calls inside an

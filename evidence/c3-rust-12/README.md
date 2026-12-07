@@ -5,7 +5,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # ESP32-C3 Rust caller trace 12
 
 The cumulative Wi-Fi diagnostic linked 300 of the 349 Rust ports while leaving the retail radio
-archives out of the source image. This batch added 52 replacements: twelve scan, crypto, action,
+archives out of the source image (the published `link-audit.json` lists the 52 new ports only; the
+300 comes from the unpublished build record). This batch added 52 replacements: twelve scan, crypto, action,
 OWE and mesh bodies, thirty bodies from `ieee80211_ioctl.o`, and ten from `wl_cnx.o`. Ownership,
 original-section removal, graded-source, shadow, data, archive-out, placement and linked-caller
 audits passed for every selected port.

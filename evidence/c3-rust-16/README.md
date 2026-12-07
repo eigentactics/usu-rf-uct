@@ -4,8 +4,18 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 Rust input and crypto batch 16
 
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the round's commit.
+>
+> "Deny ... under Clippy" below means the modules declare the `#![deny]` attributes. No check ran
+> Clippy until the sweep of 2026-12-06, which found one violation of a declared deny in
+> `ieee80211_action_vendor.rs`, since fixed (`docs/c3-rust-safety.md`).
+
 This batch adds 22 differentially graded Rust bodies in four focused modules. It completes the
-12-body vendor-action member and the GCMP and SMS4 cipher members, and ports six bodies from the
+13-body vendor-action member (12 of its bodies are new in this batch) and the GCMP and SMS4 cipher members, and ports six bodies from the
 shared crypto member. The modules deny panicking indexing, unchecked arithmetic, and unwraps
 under Clippy; raw radio layouts and callback tables are confined to documented unsafe ABI
 boundaries.
