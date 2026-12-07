@@ -59,6 +59,13 @@ ble_tx_option="CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_N${ble_tx#-}"
 # peer's RICH check can pair (just works, no bonding) and encrypt the link. Checked like the TX level.
 ble_smp=${C3_BLE_SMP:-OFF}
 [[ $ble_smp == ON || $ble_smp == OFF ]] || { echo "C3_BLE_SMP must be ON or OFF" >&2; exit 2; }
+# C3_BLE_HCI_REACH=ON (opt-in): the GATT variants run a radio-free HCI command sweep after the exchange
+# (targets/esp32c3/baseline/main/ble_reach_hci.c); tools/ble-board-pair.py compares its lines.
+ble_hci_reach=${C3_BLE_HCI_REACH:-OFF}
+[[ $ble_hci_reach == ON || $ble_hci_reach == OFF ]] || { echo "C3_BLE_HCI_REACH must be ON or OFF" >&2; exit 2; }
+# C3_BLE_HCI_P256=ON (opt-in, with C3_BLE_HCI_REACH): the sweep also sends the controller's P-256 commands.
+ble_hci_p256=${C3_BLE_HCI_P256:-OFF}
+[[ $ble_hci_p256 == ON || $ble_hci_p256 == OFF ]] || { echo "C3_BLE_HCI_P256 must be ON or OFF" >&2; exit 2; }
 failed=()
 for variant in "${variants[@]}"; do
     build_dir="$out/$variant"
@@ -125,7 +132,7 @@ for variant in "${variants[@]}"; do
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
-        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" "${extra[@]}" build
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
         rm -f "$build_dir/c3_diagnostic.bin"

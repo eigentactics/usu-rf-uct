@@ -61,7 +61,9 @@ static void halve_coefficient(BigHex256 *x)
         halve_even(x);
 }
 
-static int greater_than(const BigHex256 *x, const BigHex256 *y)
+/* u >= v: retail compares counts, then limbs from the most significant; equal values fall
+ * through to the u -= v path, which ends the loop (the last step is always a tie, u == v == 1). */
+static int at_least(const BigHex256 *x, const BigHex256 *y)
 {
     if (x->count != y->count)
         return x->count > y->count;
@@ -70,7 +72,7 @@ static int greater_than(const BigHex256 *x, const BigHex256 *y)
         if (x->limb[i] != y->limb[i])
             return x->limb[i] > y->limb[i];
     }
-    return 0;
+    return 1;
 }
 
 static int needs_normalization(const BigHex256 *x)
@@ -130,7 +132,7 @@ uint32_t r_bigHexInversion256(void *input, uint32_t output)
             halve_coefficient(&b);
         }
 
-        if (greater_than(&u, &v)) {
+        if (at_least(&u, &v)) {
             ((BinaryOp)r_modules_funcs_p[952 / 4])(&u, &v);
             ((BinaryOp)r_modules_funcs_p[956 / 4])(&a, &b);
         } else {

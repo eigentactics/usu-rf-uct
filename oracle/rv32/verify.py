@@ -6821,7 +6821,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "r_lld_adv_ext_chain_scannable_construct_hack": {0x290},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "r_lld_adv_ext_chain_none_construct_hack": {0x78, 0xb8, 0xbe, 0x2d6},  # libbtdm_app: 4 one-way, not reached by case_search.py search
         "r_lld_adv_ext_pkt_prepare": {0xe0, 0xf8},  # libbtdm_app: 2 one-way, not reached by case_search.py search
-        "r_bigHexInversion256": {0x9c, 0xbc, 0xc6, 0xcc, 0xe0, 0xfa, 0x104, 0x10a, 0x11a, 0x128, 0x12e, 0x132, 0x13c, 0x180, 0x18a, 0x190, 0x1a4, 0x1be, 0x1c8, 0x1ce, 0x1f6, 0x1fa, 0x220, 0x22c, 0x236, 0x274, 0x278},  # libbtdm_app: 24 never executed; 3 one-way, not reached by case_search.py search
+        "r_bigHexInversion256": {0xcc, 0x10a, 0x190, 0x1ce, 0x22c, 0x236, 0x274, 0x278},  # libbtdm_app: 8 one-way, not reached by the real-inversion cases (2026-12-07; was 24 never executed, 3 one-way)
         "r_lld_adv_ext_pkt_prepare_set_hack": {0xc8, 0x188},  # libbtdm_app: (a) assert/hang exit 0x188; 1 one-way, not reached by case_search.py search
         "r_lld_adv_start_hook": {0x58},  # libbtdm_app: 1 one-way, not reached by case_search.py search
         "f_hci_le_set_ext_adv_param_cmd_handler": {0x68, 0xa4, 0x114, 0x176, 0x2a0, 0x2a4, 0x2ee},  # libbtdm_app: 1 never executed; 6 one-way, not reached by case_search.py search

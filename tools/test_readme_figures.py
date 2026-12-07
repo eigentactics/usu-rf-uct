@@ -42,12 +42,13 @@ class ReadmeFigures(unittest.TestCase):
     def test_coverage_table_matches_the_ledger(self):
         rows = recount()
         text = section("### Coverage and evidence (ESP32-C3")
-        table = re.findall(r"(?m)^\| (lib\w+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) / ([\d,]+) \|$", text)
+        table = re.findall(r"(?m)^\| (lib\w+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) / ([\d,]+) \|$", text)
         self.assertEqual({t[0] for t in table}, set(rows))
         for name, *cells in table:
             r = rows[name]
             self.assertEqual([num(c) for c in cells],
-                             [r["bodies"], r["whole"], r["candidate"], r["strong"], r["partial"], r["none"], r["both"], r["sites"]], name)
+                             [r["bodies"], r["whole"], r["candidate"], r["strong"], r["partial"], r["none"], r["unreproduced"], r["revoked"],
+                              r["both"], r["sites"]], name)
         total = re.search(r"(?m)^\| \*\*Total\*\* \| ([^|]+) \| ([^|]+) \| ([^|]+) \|", text)
         self.assertEqual([num(c) for c in total.groups()],
                          [sum(r["bodies"] for r in rows.values()), sum(r["whole"] for r in rows.values()),
