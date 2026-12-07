@@ -7,28 +7,28 @@
   "section": ".text.phy_rfcal_data_sub"
  },
  "branch_coverage": "6/6",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
-   "libunicorn.so.2": "283a71686ddca50f",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "f02c976c6df2db4c84c04265efadddef2e5f9c6645dcc2b72540ae0aeb4e750b",
+  "case_set_sha256": "8c3cac50790609a8b832d223040c6ea00748ad866c1c69fb4b9620b1e1da191a",
   "cases": 63,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 1,
-  "validated": false
+  "digest": "20b91df7fb9cd2501bdff85b9fb61ad111503d3eb5bd24a4fc75f2708afe8b84",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "phy_rfcal_data_sub",
@@ -56,27 +56,27 @@
    }
   },
   "caught": 145,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 1,
+   "equivalent": 2,
    "outside-domain": 0
   },
   "survivors": 2,
   "tried": 147,
-  "unreviewed_survivors": 1
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "5fb4bd21c0429102eb349873630c5c1a9bddbc43d32117f36120b73c363ac62b",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "258092eead6671fcfd3ffbb8ee2ad420d7e8cc87468ad56d39b235ee9055c5d8",
+  "recorded_in_commit": "5aaae1d5"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
-  "closure_sha256": "370fcd7998e2341f309ba3f7df8a7fef78766de3211ffc07b10e9548fb5090ba",
+  "closure_sha256": "37ce687d27e66098c65be54e621d1ae96f4b7bc8f4141b53353507b776eed45d",
   "kind": "claude-writer",
-  "path": "oracle/xtensa/oracle/candidates/phy/phy_rfcal_data_sub.c",
-  "sha256": "d63fd4020f18d4f47ab84d1095ab3ad57dd5245d34b1b4cbc309c51d8d927101"
+  "path": "oracle/xtensa/oracle/candidates/phy/phy_rfcal_data_sub_r.c",
+  "sha256": "a40e16bf56006b3d4fffe54f6572f0cc5a32ffd2ed39630ac3ef0d56b86e2cff"
  },
  "target": "ESP32-S3 ESP-IDF v6.1.1"
 }

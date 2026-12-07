@@ -15,11 +15,11 @@
   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)"
  },
  "summary": {
-  "entries": 299,
-  "accepted": 299,
-  "dual_engine_agree": 299,
-  "stack_fill_runs": 18946,
-  "arena_seed_runs": 18654,
+  "entries": 304,
+  "accepted": 304,
+  "dual_engine_agree": 304,
+  "stack_fill_runs": 19730,
+  "arena_seed_runs": 19438,
   "arena_seed_skipped": 292
  },
  "entries": {
@@ -1706,6 +1706,15 @@
    "source_sha256": "3a14591c4c6f776fe04d744a4b621dbd703aee249ce5a532515c38ea4a884c5e",
    "stack_fill_runs": 140
   },
+  "phy_rfcal_data_sub": {
+   "arena_seed_runs": 126,
+   "arena_seed_skipped": 0,
+   "cases": 63,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "a40e16bf56006b3d4fffe54f6572f0cc5a32ffd2ed39630ac3ef0d56b86e2cff",
+   "stack_fill_runs": 126
+  },
   "phy_rx11blr_cfg": {
    "arena_seed_runs": 42,
    "arena_seed_skipped": 0,
@@ -1714,6 +1723,15 @@
    "outcome": "accepted",
    "source_sha256": "08e4ab79d4966f9c1db996bcd3ef7eb2960d4a34d1ebb61b3d886b2142cf4498",
    "stack_fill_runs": 42
+  },
+  "phy_rx_band_set": {
+   "arena_seed_runs": 196,
+   "arena_seed_skipped": 0,
+   "cases": 98,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5e8ad07bda7bacb1066bb5f79bc2d172813e559d18160947c3f25154a20d0e99",
+   "stack_fill_runs": 196
   },
   "phy_rx_rifs_en": {
    "arena_seed_runs": 40,
@@ -1955,7 +1973,7 @@
    "cases": 34,
    "dual_engine": "agree",
    "outcome": "accepted",
-   "source_sha256": "6b700117f618c13d7bc623d819320546795a07365bd86651f48f2cd7592fb6b0",
+   "source_sha256": "6a3a8b63e9f2c0c54c8aefd7ef202130053f83abaf282ba0b3a75e6cddd01d10",
    "stack_fill_runs": 68
   },
   "ram_bb_reg_init": {
@@ -2038,6 +2056,15 @@
    "outcome": "accepted",
    "source_sha256": "ce7240804684e69ee7f3cd9dbab2b674a31e0a888a754ffba266ffecbcda92c3",
    "stack_fill_runs": 46
+  },
+  "ram_get_rate_fcc_index": {
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0,
+   "cases": 18,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "066bde5d267518680e59743cd46a96c83256714f0ffc53ddb4ce821bb08bc25e",
+   "stack_fill_runs": 36
   },
   "ram_i2c_master_reset": {
    "arena_seed_runs": 90,
@@ -2155,6 +2182,15 @@
    "outcome": "accepted",
    "source_sha256": "81090b891dd5ce128a201a636c44d6c280235c96f6108b4bbcc086728a140af9",
    "stack_fill_runs": 32
+  },
+  "ram_tx_pwctrl_background": {
+   "arena_seed_runs": 220,
+   "arena_seed_skipped": 0,
+   "cases": 110,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "d6b622b2d8b81c6c9c6e377e9476d624c5d5006b2041afa51a13a9847c7c98a0",
+   "stack_fill_runs": 220
   },
   "ram_wifi_track_tx_power": {
    "arena_seed_runs": 48,
@@ -2435,6 +2471,15 @@
    "source_sha256": "995c4f76581ed5235c7217cb4a5543fe805e34da3408e5bbd90cb08db329e0af",
    "stack_fill_runs": 42
   },
+  "rxiq_set_reg": {
+   "arena_seed_runs": 206,
+   "arena_seed_skipped": 0,
+   "cases": 103,
+   "dual_engine": "agree",
+   "outcome": "accepted",
+   "source_sha256": "5bfde419504c2e5b160443675eb30377f5dd804b40af75ddf62ff445971c9869",
+   "stack_fill_runs": 206
+  },
   "save_pbus_reg": {
    "arena_seed_runs": 36,
    "arena_seed_skipped": 0,
@@ -2675,7 +2720,7 @@
    "cases": 76,
    "dual_engine": "agree",
    "outcome": "accepted",
-   "source_sha256": "693bd1d8fa75bd3a29960f66d67d2663f59a7bb6b66c7a27c7ecd8daeab84ea0",
+   "source_sha256": "bb24331e9b2083df4af98a4e798f3d9132c3654648a75867283c628e9b91f32e",
    "stack_fill_runs": 152
   },
   "wifi_rifs_mode_en": {
@@ -2747,6 +2792,26 @@
    "recorded_in_commit": "acda65dc",
    "date": "2026-12-06",
    "reason": "promoted in survivor review 03; the variants ran inside their promotion grades",
+   "engine_identities": {
+    "xtemu": "abf8260eeec7df42",
+    "ucxt": "ba8ee6d9a0538437",
+    "libunicorn.so.2": "fc75d81d05801e84",
+    "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)"
+   }
+  },
+  {
+   "entries": [
+    "phy_rfcal_data_sub",
+    "phy_rx_band_set",
+    "pwr_limit_force",
+    "ram_get_rate_fcc_index",
+    "ram_tx_pwctrl_background",
+    "rxiq_set_reg",
+    "wait_rfpll_cal_end"
+   ],
+   "recorded_in_commit": "5aaae1d5",
+   "date": "2026-12-06",
+   "reason": "promoted or re-promoted after survivor review 04; the variants ran inside their promotion grades",
    "engine_identities": {
     "xtemu": "abf8260eeec7df42",
     "ucxt": "ba8ee6d9a0538437",
