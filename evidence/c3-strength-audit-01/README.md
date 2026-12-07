@@ -43,11 +43,23 @@ Only `evidence_strength` (60 entries, all downgrades) and `notes` (255 entries) 
 
 ## The 43 unreproduced entries (`audit.json`, `unreproduced`)
 
-- **Behaviour, 8.** Today's oracle sees the C differ from retail.
-  - Whole: `esp_mesh_best_effort_tx`, `r_hci_cmd_received` and `r_lld_adv_pkt_rx_connect_ind_hack`.
-  - Candidate: `esp_mesh_ap_list_update_invalid`, `esp_mesh_parse_conflict_assoc_ie`,
-    `mesh_select_parent`, `f_llc_op_phy_upd_ind_handler` and `r_lld_scan_frm_eof_isr`.
-  - Each gets a bounded triage next. A confirmed divergence in the C becomes `revoked`.
+- **Behaviour, 8.** Today's oracle sees the C differ from retail. Each had one bounded triage pass
+  (2026-12-07). For the emulator faults, the check was whether retail alone completes every case
+  (verify.py preflight); it did for all three.
+  - **7 → `revoked`**, the fix queue. In each, retail completes the case and the candidate's
+    observable behaviour differs:
+    - `esp_mesh_best_effort_tx` (whole): the candidate writes write-protected memory.
+    - `esp_mesh_ap_list_update_invalid` and `f_llc_op_phy_upd_ind_handler`: unmapped reads.
+    - `r_hci_cmd_received` (whole): control flow differs from the second callback on.
+    - `r_lld_adv_pkt_rx_connect_ind_hack` (whole): 4 callbacks against retail's 5.
+    - `mesh_select_parent`: one arena byte differs.
+    - `r_lld_scan_frm_eof_isr`: under the varied-fill pass it passes a fill-derived value where
+      retail passes a constant.
+  - None was a fix small enough to make and confirm within the pass. Coverage is unchanged, so the
+    three `whole` ones still run in the removal images with known divergent C.
+  - **1 stays `unreproduced`:** `esp_mesh_parse_conflict_assoc_ie`. Its only difference is a retail
+    pointer into its own image that the argument normaliser leaves unmapped, so it is not confirmed
+    as the C's.
 - **Pool regenerates but lacks cases or outcomes, 32.** The searched pool in
   `oracle/case-manifest.json` was regenerated from your SDK (`oracle/regenerate-cases.py`'s commands),
   and the fixture then lacks cases, negative-control detection, or both outcomes of a branch.
@@ -60,7 +72,7 @@ Only `evidence_strength` (60 entries, all downgrades) and `notes` (255 entries) 
 `tools/strength_audit.py check` keeps all three of these:
 - No `strong` entry outside libnet80211 may have an exemption site without a reviewed proof.
 - The total of "never executed" exemption sites may only go down; it is now 1,318.
-- The count of `unreproduced` entries may only go down; it is now 43.
+- The count of `unreproduced` entries may only go down; it is now 36 (43, less the 7 revoked).
 
 The ceilings are in `tools/strength_audit_baseline.json`.
 

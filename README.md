@@ -39,25 +39,25 @@ build. The ledger marks them with `runs_from: rom`.
 
 ### Coverage and evidence (ESP32-C3, from `ledger/esp32c3.json`)
 
-| Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | Branch sites both ways |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 773 | 449 | 1,113 | 97 | 0 | 0 | 6,763 / 6,949 |
-| libpp | 920 | 461 | 459 | 894 | 26 | 0 | 0 | 2,212 / 2,242 |
-| libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 9 / 9 |
-| libphy | 293 | 174 | 119 | 289 | 4 | 0 | 0 | 711 / 716 |
-| libcoexist | 96 | 34 | 62 | 96 | 0 | 0 | 0 | 259 / 259 |
-| libmesh | 560 | 185 | 375 | 236 | 300 | 0 | 24 | 3,715 / 6,256 |
-| libespnow | 51 | 49 | 2 | 7 | 44 | 0 | 0 | 194 / 423 |
-| libsmartconfig | 102 | 0 | 102 | 66 | 36 | 0 | 0 | 818 / 1,357 |
-| libwapi | 42 | 0 | 42 | 27 | 15 | 0 | 0 | 131 / 158 |
-| libbtbb | 35 | 0 | 35 | 35 | 0 | 0 | 0 | 11 / 11 |
-| librftest | 218 | 0 | 218 | 202 | 16 | 0 | 0 | 768 / 792 |
-| libbttestmode | 217 | 0 | 217 | 199 | 18 | 0 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 585 | 930 | 1,182 | 317 | 0 | 16 | 5,371 / 6,262 |
-| libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 0 | 4,296 / 6,342 |
-| libble_mesh | 1,302 | 18 | 1,284 | 1,170 | 94 | 38 | 0 | 7,049 / 7,353 |
-| libopenthread_br | 205 | 0 | 205 | 196 | 6 | 0 | 3 | 655 / 668 |
-| **Total** | **8,321** | **2,283** | **6,038** | **6,689** | **1,495** | **82** | **43** | |
+| Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Branch sites both ways |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| libnet80211 | 1,222 | 773 | 449 | 1,113 | 97 | 0 | 0 | 0 | 6,763 / 6,949 |
+| libpp | 920 | 461 | 459 | 894 | 26 | 0 | 0 | 0 | 2,212 / 2,242 |
+| libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
+| libphy | 293 | 174 | 119 | 289 | 4 | 0 | 0 | 0 | 711 / 716 |
+| libcoexist | 96 | 34 | 62 | 96 | 0 | 0 | 0 | 0 | 259 / 259 |
+| libmesh | 560 | 185 | 375 | 236 | 300 | 0 | 21 | 3 | 3,715 / 6,256 |
+| libespnow | 51 | 49 | 2 | 7 | 44 | 0 | 0 | 0 | 194 / 423 |
+| libsmartconfig | 102 | 0 | 102 | 66 | 36 | 0 | 0 | 0 | 818 / 1,357 |
+| libwapi | 42 | 0 | 42 | 27 | 15 | 0 | 0 | 0 | 131 / 158 |
+| libbtbb | 35 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 11 / 11 |
+| librftest | 218 | 0 | 218 | 202 | 16 | 0 | 0 | 0 | 768 / 792 |
+| libbttestmode | 217 | 0 | 217 | 199 | 18 | 0 | 0 | 0 | 394 / 451 |
+| libbtdm_app | 1,515 | 585 | 930 | 1,182 | 317 | 0 | 12 | 4 | 5,371 / 6,262 |
+| libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 0 | 0 | 4,296 / 6,342 |
+| libble_mesh | 1,302 | 18 | 1,284 | 1,170 | 94 | 38 | 0 | 0 | 7,049 / 7,353 |
+| libopenthread_br | 205 | 0 | 205 | 196 | 6 | 0 | 3 | 0 | 655 / 668 |
+| **Total** | **8,321** | **2,283** | **6,038** | **6,689** | **1,495** | **82** | **36** | **7** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -69,7 +69,8 @@ shown reached, ROM-bound, not linked). The strength columns are the oracle grade
 The 2026-12-06 strength audit (`evidence/c3-strength-audit-01/`, `tools/strength_audit.py`) applied the
 labels' own definitions mechanically. 17 `strong` bodies whose verifier exemption table excused branch
 sites without a reviewed proof became `partial`, and 43 whose recorded grade does not reproduce on
-today's oracle became `unreproduced`; tier 1 keeps both from coming back (a strong body may not rest on
+today's oracle became `unreproduced`, 7 of which a bounded triage then found diverging from retail
+(`revoked`, the fix queue); tier 1 keeps both from coming back (a strong body may not rest on
 unproven exemptions, and the never-executed exemption count and the `unreproduced` count only go down).
 It started from a board finding: a ROM-bound P-256 body graded on cases that never ran its loop hung
 on the first real input (`r_bigHexInversion256`, since fixed and regraded).

@@ -25,14 +25,7 @@
  "never_executed_sites": 1318,
  "unreproduced": {
   "behaviour": [
-   "esp_mesh_ap_list_update_invalid",
-   "esp_mesh_best_effort_tx",
-   "esp_mesh_parse_conflict_assoc_ie",
-   "f_llc_op_phy_upd_ind_handler",
-   "mesh_select_parent",
-   "r_hci_cmd_received",
-   "r_lld_adv_pkt_rx_connect_ind_hack",
-   "r_lld_scan_frm_eof_isr"
+   "esp_mesh_parse_conflict_assoc_ie"
   ],
   "pool regenerates": [
    "ble_debug_controller_snap",
@@ -370,10 +363,11 @@
    "coverage": "candidate",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail (Invalid memory read (UC_ERR_READ_UNMAPPED))",
    "never_executed": 3,
-   "branch_sites": 6
+   "branch_sites": 6,
+   "triage": "the candidate reads unmapped memory on a case retail completes"
   },
   {
    "key": "esp_mesh_best_effort_tx",
@@ -382,10 +376,11 @@
    "coverage": "whole",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail (Write to write-protected memory (UC_ERR_WRITE_PROT))",
    "never_executed": 1,
-   "branch_sites": 37
+   "branch_sites": 37,
+   "triage": "the candidate writes write-protected memory on a case retail completes"
   },
   {
    "key": "esp_mesh_check_multi_redundant_ack",
@@ -697,7 +692,8 @@
    "after": "unreproduced",
    "why": "behaviour: today's oracle sees a difference from retail ({'return_expected': 0, 'return_observed': 0, 'different_arena_bytes': 0, 'first_)",
    "never_executed": 2,
-   "branch_sites": 30
+   "branch_sites": 30,
+   "triage": "not confirmed: the only difference is a retail pointer into its own image (0x1001e) the argument normaliser leaves unmapped while the candidate's is RODATA; kept unreproduced"
   },
   {
    "key": "esp_mesh_parse_ps_ie",
@@ -1138,10 +1134,11 @@
    "coverage": "candidate",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail (Invalid memory read (UC_ERR_READ_UNMAPPED))",
    "never_executed": 4,
-   "branch_sites": 9
+   "branch_sites": 9,
+   "triage": "the candidate reads unmapped memory on a case retail completes"
   },
   {
    "key": "f_nvds_put",
@@ -1834,10 +1831,11 @@
    "coverage": "candidate",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail ({'return_expected': 4205314, 'return_observed': 4205314, 'different_arena_bytes')",
    "never_executed": 5,
-   "branch_sites": 30
+   "branch_sites": 30,
+   "triage": "one arena byte (offset 9100) written differently"
   },
   {
    "key": "mesh_select_parent_limit_layer2_cap",
@@ -2278,10 +2276,11 @@
    "coverage": "whole",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail ({'return_expected': 4348415, 'return_observed': 4348415, 'different_arena_bytes')",
    "never_executed": 2,
-   "branch_sites": 19
+   "branch_sites": 19,
+   "triage": "control flow differs from the second callback (retail ip_slot_144, candidate ip_slot_48)"
   },
   {
    "key": "r_hci_cmd_reject",
@@ -2446,10 +2445,11 @@
    "coverage": "whole",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail ({'return_expected': 0, 'return_observed': 0, 'different_arena_bytes': 0, 'first_)",
    "never_executed": 1,
-   "branch_sites": 27
+   "branch_sites": 27,
+   "triage": "the candidate makes 4 callbacks where retail makes 5"
   },
   {
    "key": "r_lld_adv_pkt_rx_send_scan_req_evt_hack",
@@ -2614,10 +2614,11 @@
    "coverage": "candidate",
    "rule": "R1",
    "before": "partial",
-   "after": "unreproduced",
+   "after": "revoked",
    "why": "behaviour: today's oracle sees a difference from retail ({'return_expected': 4205312, 'return_observed': 4205312, 'different_arena_bytes')",
    "never_executed": 3,
-   "branch_sites": 13
+   "branch_sites": 13,
+   "triage": "under the varied-fill pass the candidate passes a fill-derived value (2507) where retail passes 1"
   },
   {
    "key": "r_lld_scan_process_pkt_rx_aux_adv_ind",
@@ -3452,5 +3453,17 @@
   "sc_recv_callback_ht40_ctrl",
   "sc_recv_completed",
   "sc_wifi_scan_done"
- ]
+ ],
+ "revoked": {
+  "_doc": "behaviour failures triaged 2026-12-07 (one bounded pass each): retail completes the case, the candidate's observable behaviour differs. The fix queue.",
+  "keys": [
+   "esp_mesh_ap_list_update_invalid",
+   "esp_mesh_best_effort_tx",
+   "f_llc_op_phy_upd_ind_handler",
+   "mesh_select_parent",
+   "r_hci_cmd_received",
+   "r_lld_adv_pkt_rx_connect_ind_hack",
+   "r_lld_scan_frm_eof_isr"
+  ]
+ }
 }
