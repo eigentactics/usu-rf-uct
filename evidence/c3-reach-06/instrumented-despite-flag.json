@@ -1,0 +1,1769 @@
+{
+ "_doc": "c3-reach-06: reached libmesh bodies that tools/coverage_unsafe.py flagged but were instrumented (coordinator ruling, 2026-12-06). Parity: audits-and-parity.json.",
+ "bodies": {
+  "candidate_monitor_timer_stop": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_ap_list_clear": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_best_effort_tx": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_check_multi_redundant_ack": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_clear_parent.part.0": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "esp_mesh_conn_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_copy_mgmt_announce": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "esp_mesh_delete_sub_children": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_delivery_toSelf": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_discard_context": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_flush_upstream_packets": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_forward_packet": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_free_context": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_free_mbox": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_get_beacon_interval": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_get_child_idx": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_get_vnd_ssid_len": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_ie_monitor": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_ie_update_capacity": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_ie_update_rssi": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_insert_child": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_lookup_route": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_lookup_sub_route": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_match_self": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_nwk_task_deinit": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_nwk_task_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  "esp_mesh_parse_beacon": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 6,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_parse_ps_ie": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_print_rxQ_waiting": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_print_txQ_waiting": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_process_txupQ_pending": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_process_ucast": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_push_to_ack_state_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_push_to_myself_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_push_to_nwk_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_push_to_ps_tx_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_push_to_rx_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "esp_mesh_push_to_tx_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_push_to_xmit_state_queue": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_quick_funcs_deinit": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_recv": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 6,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  "esp_mesh_recv_xon": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_refresh_routing_table": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_remove_child": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  "esp_mesh_remove_children": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "esp_mesh_route_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_send": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 5,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_send_block_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_send_xon": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 6,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_set_ap_connections": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_set_config": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_set_ie.constprop.0.isra.0": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "esp_mesh_set_non_mesh_connections": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_set_router": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_set_type": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_sta_connect": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_start": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_stop": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_tx_task_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_tx_tid_flush": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_txupQ_pending_get_cidx": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "esp_mesh_wifi_recv_cb": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 5,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "ieee80211_add_ie_esp_mesh_head": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 5,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "ieee80211_init_mesh_assoc_ie": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ieee80211_mesh_quick_get": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "ieee80211_mesh_quick_set": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "ieee80211_vnd_mesh_quick_get": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ieee80211_vnd_mesh_quick_set": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_adjust_passive_scan_time": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  "mesh_bcn_change_timer_start": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_check_tid_mbox_full": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_clear_parent_candidate": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_csa_set_bssid": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_encrypt_ie_plain_key": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_free": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_get_rssi_threshold": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_get_tx_pending": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_ie_monitor_timeout_process": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_init_cb": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_malloc": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_mutex_lock": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_mutex_unlock": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_check_layer": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_delete_timers": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_process_child_event": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_process_disconnected": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_process_yield_roots_announce": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_process_yield_roots_monitor": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_nwk_task_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_print_txQ_waiting": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_process_child_macconnected": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_process_mgmt_announce": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_recv": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 7,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_recv_add_option": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_recv_process_flag": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "mesh_root_process_connect": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_rt_change_timer_start": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_rx_task_deinit": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_rx_task_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_send_block_deinit": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_send_block_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_set_default_rssi_threshold": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3
+   ]
+  },
+  "mesh_set_ie_crypto_config": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_set_parent_monitor_config": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  "mesh_set_router": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_set_rssi_threshold": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_set_self_organized": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_set_type": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_stop_recv": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_topo_get_ttl": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_tx_task_deinit": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_tx_task_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mesh_update_route_table": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "mesh_wifi_event_cb": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_wifi_event_deinit": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_wifi_event_init": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mesh_xon_flush_packets": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mesh_xon_task_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 4,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "route_announce_timer_stop": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "tx_task_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "xon_task_main": {
+   "rounds": [
+    "libmesh-root-20261206T235109"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  }
+ }
+}

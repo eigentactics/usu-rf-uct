@@ -1,0 +1,22 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": 0.0,
+  "set": 0
+ },
+ "channel": 1,
+ "images": {
+  "retail": "9a40965de40d867e0ab56e3da2dbd1795141c9e6f608aaafbe71bb2061d26f9f",
+  "source": "b49529456874b6a8e03cadc15448da423ad2926dde86f279cfd921600547cf7c"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "open",
+ "softap_client": false,
+ "workload_flags": [
+  "cand",
+  "cand3",
+  "coverage=libmesh.a",
+  "extra",
+  "mesh-root-with-peer-node",
+  "uninstrumented=naked"
+ ]
+}
