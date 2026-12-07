@@ -9,6 +9,12 @@ was capped at 10 dBm and the AP card fixed at 0 dBm, on WPA2 with a throwaway ke
 the retail image and our image with the same workload (`bench/app-ab/run_ab.py` through
 `targets/esp32s3/phy_ab/run.sh`). All 12 runs passed: 6 retail and 6 ours.
 
+**A passing run is not evidence that every reached body is correct.** The images were built when
+190 libphy entries were `strong`. Two of them, `pwr_limit_force` and `wait_rfpll_cal_end`, were
+reached in every phase (`coverage.json`) and revoked later the same day because their C returned a
+wrong value (`docs/esp32s3-result-policy-01.md`). All 12 runs passed with them in the image. Neither
+body has a reach receipt today; the 125 receipts are for entries whose graded source is unchanged.
+
 | Phase | Images | Workload | Channels |
 |---|---|---|---|
 | `reach1` | cov1, built at 3aff7e0f | 2 rounds: 10 s idle; 100 hello, 10 blob (256 KiB) and 20 echo requests; TX power 2/6/10 dBm with read-back; 4 chip resets alternating full and partial RF calibration | 6 |
@@ -20,8 +26,8 @@ Channel 11 was never used.
 ## What the images are
 
 - **`ours_radio`** is coex-station relinked by `targets/esp32s3/build_radio.py --phy --phy-set
-  strong --coex --coverage`. It holds our C for every `strong` libphy entry and for all 97
-  libcoexist bodies. The Wi-Fi MAC and BLE stay retail.
+  strong --coex --coverage`. It holds our C for every libphy entry that was `strong` at the build
+  commit (190) and for all 97 libcoexist bodies. The Wi-Fi MAC and BLE stay retail.
 - **Coverage images are instrumented builds of the graded source.** Our libphy and libcoexist C is
   compiled with `-finstrument-functions`, and `targets/esp32s3/coverage/s3_coverage.c` records each
   function's first caller.

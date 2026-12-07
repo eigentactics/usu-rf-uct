@@ -17,6 +17,9 @@ Start with the top-level README (what this is, the evidence model, the quickstar
 | `ble-workload.md` | The BLE board workload |
 | `boardq.md` | The board queue used for hardware A/B runs (lab-specific details removed) |
 | `unicorn-xtensa.md` | The (not yet published) Unicorn fork with an Xtensa target: base, licences, what was changed |
+| `esp32s3-deployment.md`, `esp32s3-result-policy-01.md`, `esp32s3-libphy-triage.md` | ESP32-S3: what the evidence covers when you ship our `libphy`/`libcoexist` (and why not to ship our S3 Wi-Fi MAC); the result-comparison fail-open and its revocations; the `libphy` bodies that stay retail |
+| `c3-rust-safety.md` | The Rust pilot's safety rules, what is enforced, fuzzing and named divergences |
+| `efr32mg21-survivor-rules.md` | EFR32MG21: the review rules for mutation survivors and their scope |
 
 These were written during development. Some mention internal work areas ("lane B", campaigns)
 and evidence directories under `evidence/` that are not published; see `ledger/README.md`.

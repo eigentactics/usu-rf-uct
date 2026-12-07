@@ -8,8 +8,10 @@ The Xtensa oracle grades every ESP32-S3 candidate on two engines: `xtemu`, a Pyt
 in this repository (`oracle/xtensa/oracle-proto/`), and a local fork of
 [Unicorn](https://github.com/unicorn-engine/unicorn) with an Xtensa target. The fork is not
 published yet. Until it is, outsiders can reproduce the xtemu half of every S3 grade, but not the
-second-engine (`dual_engine: agree`) half. The ledger and the grading receipts record which
-engine build each grade used (`emulator`: adapter hash, `libunicorn.so.2` hash, build commit).
+second-engine (`dual_engine: agree`) half. The grading receipts (`ledger/receipts/esp32s3/`,
+`engines.identities`) record which engine build each grade used: xtemu hash, adapter (`ucxt`) hash,
+`libunicorn.so.2` hash and build commit. The ledger itself records only the engine names and
+`dual_engine`.
 
 This page describes, in broad strokes, what the fork is and what was done to it.
 
