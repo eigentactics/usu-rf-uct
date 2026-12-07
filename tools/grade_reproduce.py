@@ -133,9 +133,10 @@ def apply(reports, raw_dir, commit, out, write):
             a = archive(entry)
             before = entry.get("evidence_strength")
             if row["outcome"] == "accepted":
-                raw_path = Path(raw_dir) / f"{key}.json"
-                if not raw_path.is_file():
-                    raw_path = Path(raw_dir) / f"{key.replace('::', '__')}.json"
+                # regress.py names receipts by key, with "::" as "__" and "@" as "_"
+                raw_path = next((p for p in (Path(raw_dir) / f"{n}.json" for n in
+                                             (key, key.replace("::", "__"), key.replace("@", "_")))
+                                 if p.is_file()), Path(raw_dir) / f"{key}.json")
                 raw = json.loads(raw_path.read_text())
                 strength, branches = measured(key, entry, row)
                 files = raw["oracle_files"]
