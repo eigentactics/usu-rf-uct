@@ -18,6 +18,18 @@ class Receipts(unittest.TestCase):
             entries = json.loads((gr.ROOT / "ledger" / f"{target}.json").read_text())["entries"]
             self.assertEqual(len(list((gr.RECEIPTS / target).glob("*.json"))), len(entries))
 
+    def test_receipt_claims_follow_the_ledger(self):
+        # claims audit R13: a raw receipt may not state more than the ledger without a recorded change
+        row = {"evidence_strength": "partial", "coverage": "whole", "notes": ""}
+        self.assertEqual(gr.claim_problems("x", {"evidence_strength": "partial", "coverage": "whole"}, row), [])
+        self.assertEqual(len(gr.claim_problems("x", {"evidence_strength": "strong", "coverage": "whole"}, row)), 1)
+        noted = dict(row, notes="2026-12-06 audit: evidence_strength strong -> partial (unproven sites)")
+        self.assertEqual(gr.claim_problems("x", {"evidence_strength": "strong", "coverage": "whole"}, noted), [])
+        # a coverage change is explained only by its promoted/demoted record
+        self.assertEqual(len(gr.claim_problems("x", {"evidence_strength": "partial", "coverage": "candidate"}, row)), 1)
+        self.assertEqual(gr.claim_problems("x", {"evidence_strength": "partial", "coverage": "candidate"},
+                                           dict(row, promoted="2026-12-06 c3-reach-06: candidate -> whole")), [])
+
     def test_raw_fields_are_refused(self):
         receipt = {"schema": gr.SCHEMA, "negative_control": {"was": "sext a11, a3, 7"},
                    "fixture": {"digest": None, "cases_inputs": [1, 2]}}

@@ -7,16 +7,34 @@
   "section": ".wifiextrairam.11"
  },
  "branch_coverage": "8/8",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 29,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "rcGetRate",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/rcGetRate.c",
   "published_sha256": "6abbfb0d70c52d89e0276dbc38210f88d5e3c326d1c74ec6842e712fade97c5c",
-  "sha256": "03a9e5ad8f86fc1ac6b34c99f59a7334d6163ecb99a67899c58dc099db39586a"
+  "sha256": "6abbfb0d70c52d89e0276dbc38210f88d5e3c326d1c74ec6842e712fade97c5c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

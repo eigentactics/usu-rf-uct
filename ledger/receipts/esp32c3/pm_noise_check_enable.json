@@ -7,16 +7,34 @@
   "section": ".text.pm_noise_check_enable"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_noise_check_enable",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_noise_check_enable.c",
   "published_sha256": "0540965b2024d585ed2439ddfd0e93e3918574695071ed2e2c82c0c65bd6a660",
-  "sha256": "da688e963dbdefe7bd74cb6a81ff3e8ef1de35f05f258d1ddeb24ed858ce72c7"
+  "sha256": "0540965b2024d585ed2439ddfd0e93e3918574695071ed2e2c82c0c65bd6a660"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

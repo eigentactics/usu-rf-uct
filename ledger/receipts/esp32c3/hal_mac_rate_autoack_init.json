@@ -7,16 +7,34 @@
   "section": ".text.hal_mac_rate_autoack_init"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 3,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "hal_mac_rate_autoack_init",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/hal_mac_rate_autoack_init.c",
   "published_sha256": "443acf4e427dcb088b5223271f0b61bb0afc397f0e23bee7dbd7bd94a32587b7",
-  "sha256": "a63518bd2671a2c58cbc2947420a099bda241b54539f0d7f5207e42651d608ef"
+  "sha256": "443acf4e427dcb088b5223271f0b61bb0afc397f0e23bee7dbd7bd94a32587b7"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

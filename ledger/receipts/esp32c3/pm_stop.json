@@ -7,16 +7,34 @@
   "section": ".text.pm_stop"
  },
  "branch_coverage": "11/11",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 5,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_stop",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_stop.c",
   "published_sha256": "e5b43a9219dcafd2b63171823cc1608f7dd1fafb5c247ee222f786ccfbff3b51",
-  "sha256": "a6f2d38494c031952096d682ea9f35c386919925775ee54fb69e5f8d17e18e69"
+  "sha256": "e5b43a9219dcafd2b63171823cc1608f7dd1fafb5c247ee222f786ccfbff3b51"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

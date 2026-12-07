@@ -7,16 +7,34 @@
   "section": ".text.esp_mesh_map_reject_connection"
  },
  "branch_coverage": "5/7",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 23,
+  "digest": "a601a1f0cd933617f80f5907ea89f43c57c773345c2ae955acb1005a49f7dbb5"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_map_reject_connection",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "f7e628bebb955fb7a0191236fcfef7d0fcad9acc32bf653e323bf7e243bafa0b",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_map_reject_connection.c",
   "published_sha256": "7405f96d711ba6830832cf098c49f4f1f5d47f777600525b61a4bf8670779213",
-  "sha256": "1b088335df16b3cadc524ad962e103385d21d3f6fc74e7ddba4b60386a83fc88"
+  "sha256": "7405f96d711ba6830832cf098c49f4f1f5d47f777600525b61a4bf8670779213"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

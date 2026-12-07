@@ -7,16 +7,34 @@
   "section": ".wifi0iram.22"
  },
  "branch_coverage": "4/4",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "lmacAdjustTimestamp",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e76253c04a79f133750b87d47ebd4ba834278d458fe7f6540f25b17c89f4c182",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacAdjustTimestamp.c",
   "published_sha256": "24a5babc49dd1859cc0deb2bd00d95b597104e7a498b2090d31fd771021b61ad",
-  "sha256": "e7515a862eac7f6d0c4f3c76652ef318e40f63cfa4b265e1dcfacb166fa9ce57"
+  "sha256": "24a5babc49dd1859cc0deb2bd00d95b597104e7a498b2090d31fd771021b61ad"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -7,8 +7,8 @@
   "section": ".text.esp_mesh_decrypt_vnd_ie"
  },
  "branch_coverage": "4/5",
- "coverage": "candidate",
- "date": "2026-12-01",
+ "coverage": "whole",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,22 +19,22 @@
  },
  "evidence_strength": "partial",
  "fixture": {
-  "cases": 17,
-  "digest": "0f87694be99a3104525b2fa599b7763282f7869514d4f81d291a4dbe3acc1e1e"
+  "cases": 14,
+  "digest": "441f0b5919d791bf58dd7d9b80ba5333338d942d5207cced6eef0cdb7df4c43b"
  },
  "historical": false,
  "ledger_key": "esp_mesh_decrypt_vnd_ie",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "e93d959edb9adadebe1252232e92d645e368fb9412cbf0c43d9e2839d4dc30d6",
-  "recorded_in_commit": "9062c9e3ecb8886a2e7e68115ab156bc8dacffbd"
+  "oracle_files_sha256": "7d92616498cbb08ddc3bdb7a1b223c0df52bb6321ad0c4a62ffb146f3e6c7948",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_decrypt_vnd_ie.c",
   "published_sha256": "6cae51f78225379d7a595e987c97296b1b51b4527265e480fc1888a5b49bd97f",
-  "sha256": "c9b3ba0182516efc9b58cfcd0d511ec3c78a81a27dcf1ed546440ece30cb7d6e"
+  "sha256": "6cae51f78225379d7a595e987c97296b1b51b4527265e480fc1888a5b49bd97f"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

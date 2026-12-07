@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 2,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "lmacProcessCollisions",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e76253c04a79f133750b87d47ebd4ba834278d458fe7f6540f25b17c89f4c182",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessCollisions.c",
   "published_sha256": "19e103588069c85aed60114cafe34f29bfd01a08f775031be1bdf26588ddb003",
-  "sha256": "b7d70e56e50074e8902bead912fb41f8ad4b5a162de26a6ec881e8e289f3fbab"
+  "sha256": "19e103588069c85aed60114cafe34f29bfd01a08f775031be1bdf26588ddb003"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

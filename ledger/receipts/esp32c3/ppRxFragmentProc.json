@@ -7,16 +7,34 @@
   "section": ".wifirxiram.25"
  },
  "branch_coverage": "32/33",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 59,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ppRxFragmentProc",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ppRxFragmentProc.c",
   "published_sha256": "b1487ebf38892ad78f50888ba598931b57fbff3bdc53923cffed6b0a6e78d837",
-  "sha256": "bc0f4adee1ad42eaf1507d77b1c9792cf4862bd0238d69453ef3c116d1224093"
+  "sha256": "b1487ebf38892ad78f50888ba598931b57fbff3bdc53923cffed6b0a6e78d837"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
