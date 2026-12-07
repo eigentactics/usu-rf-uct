@@ -14361,7 +14361,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "25/28",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_rx_eapol.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -14378,14 +14378,14 @@
       "source_inputs_sha256": "f2b454e6143ce92392e521d48f69f883b288b6237c75d252d896b3f786dfd8c9",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_rx_eapol.json"
     },
     "sta_input": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "77/79",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_input.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -14402,14 +14402,14 @@
       "source_inputs_sha256": "b7573429579c5d528dae75c6069b3d8a2e3271e48acd29b08e99fd119a99a9b7",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_input.json"
     },
     "sta_recv_assoc": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "71/73",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_recv_assoc.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -14426,7 +14426,7 @@
       "source_inputs_sha256": "dc9fdbe3efa0b62c6ed6d6916ccc927c94b6b62af83aac945f5efad8301b5c66",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_recv_assoc.json"
     }
   },
   "language": "rust",

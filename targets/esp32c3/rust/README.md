@@ -62,8 +62,8 @@ The latest cumulative archive-out integration rebuilds and receipt-hash-checks e
 including an FTM-enabled build for `ftm_burst_dur_to_usec`. The default final image retains 485 Rust
 bodies (725 of 1,222 libnet80211 bodies linked: 485 Rust, 235 C bridge, 5 platform overrides). The ownership audit proves each retained Rust object owns the final symbol, no retail
 libnet80211 section survives, and no Rust panic machinery is present. Passing paired board runs
-have reached 371 ports from attributable callers; their
-Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 243 ports remain
+have reached 374 ports from attributable callers; their
+Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 244 ports remain
 candidates until a board workload actually reaches each one.
 
 Reach images link the complete Rust selection with each port's entry probe compiled in:

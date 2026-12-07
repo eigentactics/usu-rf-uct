@@ -11,16 +11,6 @@
   "observations": [
     {
       "method": "trace",
-      "image_sha256": "0020466646e2655013580654f934af634b236123d0b376b8890194d6ccbf0f7c",
-      "caller": "wifi_softap_stop",
-      "site": "0x42081f64",
-      "workload": "c3-rust-04/paired-open-candidates-10dbm",
-      "result": "pass",
-      "date": "2026-12-06",
-      "evidence": "evidence/c3-rust-04/link-audit.json"
-    },
-    {
-      "method": "trace",
       "image_sha256": "d05090a0d3870fdd9f4a736b01a49555b809b9ff1964ff7711ac4c835a044f6e",
       "caller": "cnx_connect_op",
       "site": "0x420695ac",
@@ -28,6 +18,16 @@
       "result": "pass",
       "date": "2026-12-06",
       "evidence": "evidence/c3-rust-21/link-audit.json"
+    },
+    {
+      "method": "trace",
+      "image_sha256": "814d0df19c574f5256c84f72966545eb2ee3de2ed9794d98c62fa9cc257f1b8d",
+      "caller": "cnx_connect_op",
+      "site": "0x4206a216",
+      "workload": "c3-rust-reach/paired-open-candidates-10dbm",
+      "result": "pass",
+      "date": "2026-12-06",
+      "evidence": "evidence/c3-rust-22/link-audit.json"
     }
   ],
   "observations_total": 2

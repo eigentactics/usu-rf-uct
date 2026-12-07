@@ -176,7 +176,7 @@ The ports covered:
 
 ## Fuzzer-found oracle cases
 
-Every fuzz finding that exposes a fixture hole becomes a permanent oracle case, so the
+Every fuzz or review finding that exposes a fixture hole becomes a permanent oracle case, so the
 differential oracle itself would catch the defect again, without the fuzzer:
 - `oracle/rv32/fuzz_cases/<target>.json` holds sparse byte diffs on the target's own fixture
   cases, each with its origin;
@@ -187,6 +187,9 @@ differential oracle itself would catch the defect again, without the fuzzer:
 |---|---:|---|---|
 | `ieee80211_parse_wapi` | 21 | campaign 3 `differs`: WAPI element length 253, 254 and 255, on every base case whose profile points at the frame and sets the WAPI callbacks (case 1 leaves them unset, so it is excluded) | The pre-fix Rust object (`865dc42e…`) is now rejected: case 22, the notify-callback trace differs. The fixed object and the C reconstruction are accepted, 30 cases each. |
 | `scan_parse_ht2040_coex` | 20 | campaign 3 `differs`: station state word 0x105, 0xff05, 0x10005 and 0x80000005 on every base case in the RUN state | The pre-fix Rust object (`06a3306a…`) is now rejected: case 10, the arena and the log trace differ. The fixed object and the C reconstruction are accepted, 26 cases. |
+| `scan_parse_beacon` | 2 | independent cross-model review (F-01): an OWE transition element of length 11 whose SSID length is 0xf6 or 0xff | The port checked the bound in 8 bits, so 246 to 255 wrapped and it read past the element; retail rejects the element. Fixed (32-bit bound). The previous object differs on both cases; the fixed object and the C reconstruction are accepted (1,537 cases). |
+| `ieee80211_parse_rsn` | 4 | independent cross-model review (F-02): SAE-EXT-KEY or FT-SAE (802.11r on) offered together with SAE, plus campaign 3's untriaged `0x8c4` row | The port fell through to plain SAE; retail keeps the SAE-EXT-KEY or FT-SAE selection. Fixed. The previous object differs on all four; the fixed object and the C are accepted (125 cases), and the reviewer's 24,192-input AKM sweep finds no difference. |
+| `ieee80211_regdomain_update` | 2 | independent cross-model review (F-03): a Country element of length 0 | Retail handles it without reading past the element (the triplet count is a byte); the port kept a negative count and read on. Fixed. Not reachable from a frame today: the beacon parser drops short Country elements. The previous object differs on both; the fixed object and the C are accepted (39 cases). |
 
 ## Divergence record
 
