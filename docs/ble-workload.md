@@ -19,9 +19,19 @@ controller variants.
 | `mesh-retail`, `mesh-removed` | defaults + `sdkconfig.ble-mesh` | IDF `onoff_server` example (`C3_BLE_MESH=ON`); retail or reconstructed `libble_mesh.a` + IRAM controller |
 | `mesh-lc-retail`, `mesh-lc-removed` | + `sdkconfig.ble-mesh-lc` | the same with `log_compressed/libble_mesh.a` (forces the flash-only controller) |
 
+**Build status at this tree (checked 2026-12-06 with the pinned ESP-IDF v6.1.1 toolchain).**
+`tools/check-ble-workload.sh retail removed` and `mesh-retail mesh-removed` build and pass their
+link audits (716 and 807 linked ledger bodies, 0 retail-owned, no retail radio code or data).
+`retail-flash removed-flash` and `mesh-lc-retail mesh-lc-removed` do **not** build: the generated
+`targets/esp32c3/baseline/main/btdm_flash_rom_tables.c` uses `uint32_t` without including
+`<stdint.h>` (11 compile errors). So the two image variants that link the reconstructed
+`libbtdm_app_flash.a` and `log_compressed/libble_mesh.a` cannot be built from this tree, and
+their link audits cannot be reproduced, until the generator is fixed. No BLE variant is built in
+CI: tier 2 builds the Wi-Fi diagnostic only.
+
 The mesh variants, their board procedure (DUT plus a stock IDF `provisioner` board) and the
-retail-member census of every variant are in
-[fixtures/bt-integration/README.md](fixtures/bt-integration/README.md).
+retail-member census of every variant are described in `fixtures/bt-integration/README.md`,
+which is not in this repository.
 
 The board advertises `C3P-BLE-XXXX` (last two bytes of the BT MAC), serves a
 private service (`c33c0001-7c2a-414b-9a8e-0043335000{01,02,03}`) with a read-only
@@ -64,7 +74,7 @@ bleak (default `~/.local/share/c3-ble/venv/bin/python`; `uv run --with bleak` al
   (board probe). `r_lld_env_init` faulted on `r_plf_funcs_p[60]` (MTVAL 0xf0)
   during `esp_bt_controller_init`. The shim fills three RAM tables with, slot for
   slot, what the retail IRAM controller's tables hold after init (OpenOCD dump in
-  `evidence/ble-board/retail-iram-rom-tables.txt`), translated to the flash
+  `evidence/ble-board/retail-iram-rom-tables.txt`, not published), translated to the flash
   archive's function of the same name or its `_hack`/`_eco` variant, and points the
   ROM pointers at them from a constructor. Added in `integration.cmake`'s
   flash-only block, so only flash-only reconstructed images get it.
@@ -99,7 +109,9 @@ So at least one of the 27 `rwip_driver.o` bodies is wrong in the flash-only buil
 inside the member, or diff each shared source against the flash retail body.
 
 Board evidence: `evidence/ble-board/<run>/outcome.json` (raw serial logs stay
-under the board host's ignored `local/ble-board/`).
+under the board host's ignored `local/ble-board/`). The `evidence/ble-board/` directory is in
+the unpublished evidence archive, so no board result on this page can be checked from this
+repository.
 
 ## Flash-only fix (branch fix/ble-flash)
 
@@ -138,9 +150,13 @@ records a4 for `r_co_util_pack/unpack` (old build_le_evt and cmd_reject C fail);
 Final validation at `8019237` rebuilt both flash images after the cmd_reject fix and ran
 two alternating retail-flash / removed-flash rounds. All four scenarios passed controller
 initialization, advertising, connect, read, write, verify and disconnect; the timer
-firmware was restored with `timer_check=pass`. The compact result is committed at
-`evidence/ble-board/rounds-8019237/outcome.json` (raw logs remain under the
-board host's ignored `local/ble-board/rounds-8019237/`). Reproduce it with:
+firmware was restored with `timer_check=pass`. The compact result
+(`evidence/ble-board/rounds-8019237/outcome.json`) is in the unpublished evidence archive, not in
+this repository (raw logs remain under the board host's ignored
+`local/ble-board/rounds-8019237/`). The ledger does not count this workload as reach: all 1,539
+`libbtdm_app_flash.a` bodies are `candidate` (`reach-unclear` or `stub-bound`) until a run records
+their callers in reach receipts. The commands were (the first does not build at this tree, see
+"Build status" above):
 
 ```sh
 tools/check-ble-workload.sh retail-flash removed-flash        # $BUILD_HOST

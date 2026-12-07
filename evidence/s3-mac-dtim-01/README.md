@@ -25,9 +25,13 @@ objects. This directory holds the board side.
 2 × 256 KiB blobs and 5 echoes; then 3 idle cycles of 10 s, each followed by a probe. The ESP-IDF default
 modem sleep (`WIFI_PS_MIN_MODEM`) is on, and the host captures ARP.
 
-The images are coex-station, relinked by `build_radio.py`. Every image is the same app with the same
-strong libphy and libcoexist; only the MAC differs:
-- **retail:** the retail MAC.
+The images are coex-station, relinked by `build_radio.py`. The three images with our MAC are the
+same app with the same strong libphy and libcoexist, and differ only in the MAC:
+- **retail:** labelled `retail coex-station` in the outcome files. `targets/esp32s3/phy_ab/README.md`
+  defines `retail.bin` as the build with every Espressif blob, and `docs/esp32s3-deployment.md`
+  calls this image "retail itself". By those definitions it differs from the other three in
+  libphy and libcoexist as well as in the MAC; the files here do not record which libphy and
+  libcoexist it linked.
 - **pre4b:** our MAC before 4b (labelled `unfixed` in soak-1).
 - **fixed (D1 only):** our MAC at 4a33f68a.
 - **glue:** our MAC with every 4b fix, at 7b671e56.
@@ -79,8 +83,8 @@ The image hashes are in `espnow-images.sha256`.
 
 | Run | What it exercises | Result (3 rounds per image) |
 |---|---|---|
-| `espnow-sender`: the S3 re-initialises ESP-NOW (`reinit`), then sends 6 phases of 1000 frames (unicast open and encrypted, broadcast; paced and burst) to the C3, which echoes | D5 (TX callback registration at `esp_now_init`) and D6 (unregistration at deinit) | retail, unfixed and fixed are the same: every `reinit` rc 0, every send callback received, the same loss and RTT |
-| `espnow-dozing-receiver`: the C3 sends 500 and 200 paced unicast frames to the S3, which has power save on and is not connected to an AP | D2 (the connectionless wake window) | retail, unfixed and fixed are the same: about 99.5 % received and echoed |
+| `espnow-sender`: the S3 re-initialises ESP-NOW (`reinit`), then sends 6 phases of 1000 frames (unicast open and encrypted, broadcast; paced and burst) to the C3, which echoes | D5 (TX callback registration at `esp_now_init`) and D6 (unregistration at deinit) | no difference between retail, unfixed and fixed beyond run-to-run spread: every `reinit` rc 0, every send callback received, and in the complete runs unicast loss 0 and broadcast loss 2.5 to 8.7 %. Median RTT varies several-fold between runs of one image (burst unicast: retail 71 to 235 ms, unfixed 175 to 386 ms, fixed 175 to 853 ms). The fixed image has 2 complete runs for phases 4 to 6 |
+| `espnow-dozing-receiver`: the C3 sends 500 and 200 paced unicast frames to the S3, which has power save on and is not connected to an AP | D2 (the connectionless wake window) | no difference between retail, unfixed and fixed beyond run-to-run spread: 98.5 to 100 % received and echoed per phase |
 
 One sender run (fixed, round 3) did not complete. Two serial lines merged, and the driver's RTT parser
 failed on them; the board did nothing wrong. The parser now tolerates this (`bench/app-ab/test_espnow_ab.py`).

@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # scan_parse_beacon host fixture (Phase 1 of the guarded-scan retirement)
 
-This is Phase 1 of [scan-parse-beacon-brief.md](scan-parse-beacon-brief.md). It
+This is Phase 1 of `scan-parse-beacon-brief.md` (not in this repository). It
 adds complete C for the three large guarded bodies of `ieee80211_scan.o`, and a
 host differential fixture that grades them against the pinned retail objects
 (`libnet80211.a` SHA-256 `ce1d11b7…1290`).
@@ -16,9 +16,9 @@ host differential fixture that grades them against the pinned retail objects
 | `scan_add_ssid_do.constprop.0` | `.text.scan_add_ssid_do.constprop.0` (2,578 B) | `targets/esp32c3/baseline/main/rate_helpers/scan_add_ssid_do.c` | 4,506 | 135/138 | 0xfc, 0x138, 0x17c |
 
 All three pass the verifier in normal mode and with `C3_STRICT_LOGS=1`. The
-existing pilot sources (`passive_scan_path.c`, `trace_scan_parse_beacon.c`,
-`scan_insert.c`, `scan_population.c`) are unchanged. The ledger still names
-them; see "Phase 3" below.
+earlier pilot sources (`passive_scan_path.c`, `trace_scan_parse_beacon.c`,
+`scan_insert.c`, `scan_population.c`) were removed in Phase 3 (below), and the
+ledger no longer names them.
 
 ## ABI
 
@@ -168,10 +168,11 @@ below leave only argued equivalents.
 | `scan_add_ssid` | 0x1b2, 0x1b8 | head/tail cannot be NULL after linking |
 | `scan_add_ssid` | 0x1c4, 0x21c | the tail has a successor only in a malformed queue |
 
-The three entries are `candidate` in the ledger until the Phase 2 board rounds
-show real callers reaching the C. The ledger keeps their earlier `evidence`
-link, because `progress.py` requires one file there; the `contract` text links
-this document.
+The three entries were `candidate` in the ledger until board rounds recorded real
+callers reaching the C; they are `whole` now, with reach receipts under
+`tools/reach-receipts/`. Their strength stays `partial`. The ledger keeps their
+earlier `evidence` link (`progress.py`, which required one file there, is not in
+this repository); the `contract` text links this document.
 
 ## Mutation sweeps
 
@@ -253,7 +254,7 @@ Example hidden checks:
 `case_search.py` (new `ScanBeaconConfig`) ran 150 s per body with the
 candidate attached and found no divergence. It reached no exempted edge,
 except `scan_add_ssid` 0x21c through the malformed queue above. The summaries
-are in [fixtures/scan-beacon/](fixtures/scan-beacon/).
+are in `fixtures/scan-beacon/` (not published).
 
 ## Retail behaviour reproduced, not changed
 
@@ -287,6 +288,13 @@ are in [fixtures/scan-beacon/](fixtures/scan-beacon/).
   "RSNE Override IE did not match correctly".
 
 ## Reproduce
+
+The commands below do not run from a clean checkout as they stand. `verify.py` needs generated
+oracle tables that are not shipped, and reports `infrastructure_failure` without them. First build
+the image (`tools/check.sh 2`), then generate `oracle/rv32/calleeargs_live.json`,
+`calleeargs_btdm.json` and `calleeargs_links.json` with the three generators listed in
+`oracle/README.md` (they need the packages in `requirements.txt`). The last two lines call
+`evidence/scan-beacon/regress_phase3.py`, which is in the development tree only.
 
 ```sh
 export PATH=$HOME/.local/bin:$PATH; source ~/esp/esp-idf/export.sh

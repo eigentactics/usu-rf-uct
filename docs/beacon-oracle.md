@@ -9,6 +9,13 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 > `C3_REPLACE_SCAN_POPULATION`, `C3_REPLACE_PASSIVE_PATH`, `verify-passive-path.py`) were removed
 > when the complete C replaced them; see [scan-beacon-fixture.md](scan-beacon-fixture.md). The
 > `scan_check_hidden` and `check_bss_queue` oracles are unchanged.
+>
+> The fixtures this page links (`fixtures/...`) are in the unpublished evidence archive, so none
+> of its board results can be checked from this repository. The ledger no longer credits the
+> AP-record conversion check ("Public AP record conversion") as reach: `wifi_copy_ap_record` has
+> no host grade and has been `candidate` (`reach-unclear`) since 2026-12-05. Paths such as
+> `baseline/` are relative to `targets/esp32c3/`, and the top-level README no longer describes the
+> watchdog reset mentioned under "Reproduce the capture".
 
 [The fixture](fixtures/channel6-transition.log) contains two unedited serial
 records for the test AP `C3-Prime-Oracle` on 2.4 GHz channel 6. The AP used
