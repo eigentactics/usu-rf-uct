@@ -790,7 +790,7 @@ macro_rules! trace_entry {
     ($function:ident) => {
         #[cfg(rust_trace)]
         unsafe {
-            trace_entry($function as *const ());
+            crate::trace_entry($function as *const ());
         }
     };
 }
