@@ -127,6 +127,11 @@ class Driver(unittest.TestCase):
             sent += [(tag, c) for c in boards[port].sent]
         return record, sent
 
+    def test_rtt_values_survive_a_merged_serial_line(self):
+        lines = ["RTT p=3 i=0 100,x,182376RTT p=3 i=50 1,2", "RTT p=3 i=50 7,8"]
+        self.assertEqual(espnow_ab.rtt_values(lines, 3), [100, None, 182376, 7, 8])
+        self.assertEqual(espnow_ab.rtt_values(["RTT p=1 i=0 5,x,6"], 1), [5, None, 6])
+
     def test_the_default_phases_are_the_original_six(self):
         self.assertEqual(espnow_ab.PHASES, ORIGINAL_PHASES)
         self.assertEqual(espnow_ab.PHASE_SETS["default"][0], ORIGINAL_PHASES)

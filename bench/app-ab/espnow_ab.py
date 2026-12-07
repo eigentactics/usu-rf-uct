@@ -167,7 +167,8 @@ def rtt_values(lines, phase):
     for line in lines:
         m = re.match(rf"RTT p={phase} i=(\d+) (\S+)", line)
         if m:
-            values += [None if v == "x" else int(v) for v in m[2].split(",")]
+            # a value is digits or x; a line merged into it by the serial console ("182376RTT ...") keeps its digits
+            values += [int(d[0]) if (d := re.match(r"\d+", v)) else None for v in m[2].split(",")]
     return values
 
 
