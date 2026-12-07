@@ -193,6 +193,9 @@ pub unsafe extern "C" fn ieee80211_parse_wapi(profile: *mut u8) -> i32 {
             );
             return 0;
         }
+        // Retail passes the parser the element length truncated to a byte (`zext.b`), but the
+        // notify callback the untruncated sum: 256 or 257 for a 254- or 255-byte element.
+        let full_length = u32::from(length).wrapping_add(2);
         length = length.wrapping_add(2);
         let mut parsed = [0u32; 7];
         let parse: unsafe extern "C" fn(*mut u8, u8, *mut u32) -> i32 =
@@ -205,7 +208,7 @@ pub unsafe extern "C" fn ieee80211_parse_wapi(profile: *mut u8) -> i32 {
             let notify_word = read32(operations, 12);
             if notify_word != 0 {
                 let notify: unsafe extern "C" fn(*mut u8, u32) = core::mem::transmute(notify_word);
-                notify(read32(profile, 0x38) as *mut u8, u32::from(length));
+                notify(read32(profile, 0x38) as *mut u8, full_length);
             }
         }
         ptr::write(ic.add(0x200).cast_mut(), 10);
