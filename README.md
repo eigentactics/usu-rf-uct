@@ -28,7 +28,7 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 84 have committed raw per-body grading receipts, while 8,237 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,038 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 617 have committed raw per-body grading receipts, while 7,704 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,038 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 614 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 243 `candidate`, 569 `strong`, 45 `partial`, 371 `whole`; 469 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
 | ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate` (304 `strong`, 62 `fixture-held`, 1 `provisional`). See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 9 `fixture-held`, 186 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
@@ -53,11 +53,11 @@ build. The ledger marks them with `runs_from: rom`.
 | libbtbb | 35 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 11 / 11 |
 | librftest | 218 | 0 | 218 | 202 | 16 | 0 | 0 | 0 | 768 / 792 |
 | libbttestmode | 217 | 0 | 217 | 199 | 18 | 0 | 0 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 585 | 930 | 1,182 | 317 | 0 | 12 | 4 | 5,371 / 6,262 |
+| libbtdm_app | 1,515 | 585 | 930 | 1,165 | 298 | 0 | 47 | 5 | 5,371 / 6,262 |
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 0 | 0 | 4,296 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 1,170 | 94 | 38 | 0 | 0 | 7,049 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 196 | 6 | 0 | 3 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,283** | **6,038** | **6,689** | **1,495** | **82** | **36** | **7** | |
+| **Total** | **8,321** | **2,283** | **6,038** | **6,672** | **1,476** | **82** | **71** | **8** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -75,8 +75,8 @@ unproven exemptions, and the never-executed exemption count and the `unreproduce
 It started from a board finding: a ROM-bound P-256 body graded on cases that never ran its loop hung
 on the first real input (`r_bigHexInversion256`, since fixed and regraded).
 
-Seven bodies are `revoked`: today's oracle shows their C diverging from retail. The two ROM-bound ones
-(`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`) run the chip's mask ROM in every image, including
+Eight bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
+(`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`, `r_llm_scan_start`) run the chip's mask ROM in every image, including
 the ROM-override build, which no longer selects revoked bodies. The other five have no fallback that
 keeps their archive out of the link (linking the retail body would put retail radio code back in), so
 they still run as C in the images that link them: the BLE images for the two `libbtdm_app` bodies,
