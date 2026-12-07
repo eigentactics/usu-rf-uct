@@ -85,7 +85,7 @@ link or an oracle pass as reach; 6,998 of them were demoted to `candidate` when 
 mechanical. `candidate_class` says why a body is still a candidate (for example linked but not
 shown reached, ROM-bound, not linked). The strength columns are the oracle grade and did not change.
 
-What the table does not show (counts as of 2026-12-06):
+What the table does not show (counts at main `063c2982`, 2026-12-06; the table itself is current):
 - **`whole` says the C was reached, not that its grade stands.** 59 `whole` bodies were
   `unreproduced` and 4 `revoked`.
 - **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
@@ -108,9 +108,9 @@ The audit's reach was limited. It left out `libnet80211`, which the Rust lane re
 separately afterwards (three more `strong` bodies became `partial` there, and
 `tools/strength_audit.py check` now covers that archive too). Its record holds oracle re-runs for
 243 entries only: the 238 with "never executed" exemption sites and five `ecc_p256.o` bodies.
-Every other entry kept the label of its recorded grade. A reproduction sweep is now re-grading the
+Every other entry kept the label of its recorded grade. A reproduction sweep has since been re-grading the
 historical grades archive by archive (`evidence/c3-reproduce-01/`), which is why the table's
-`unreproduced` and `revoked` counts are higher than the audit's and still moving.
+`unreproduced` and `revoked` counts are higher than the audit's.
 
 Eight bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
 (`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`, `r_llm_scan_start`) run the chip's mask ROM in every image, including
@@ -246,9 +246,9 @@ after the survivor review closed, with 188 bodies `strong` and 7 `fixture-held`.
 
 Each graded entry of the four ledgers has a public reduced receipt in `ledger/receipts/` (see
 `ledger/README.md`); `tools/grade_receipts.py check` keeps them bound to the published sources.
-Most C3 receipts are historical and carry no grade fields; the strength and coverage a historical
-C3 receipt states are as of its generation, and where they differ from the ledger, the ledger is
-authoritative.
+A C3 receipt marked `historical` carries no grade fields (the status row counts them). The
+strength and coverage it states are as of its generation, and where they differ from the ledger,
+the ledger is authoritative.
 
 ## How a body is verified
 
@@ -261,8 +261,9 @@ authoritative.
    published yet (`oracle/xtensa/`, `docs/unicorn-xtensa.md`); EFR32 bodies run under Unicorn's
    Arm M33 model alone (`oracle/armv8m/`).
 2. **Coverage.** Case sets come from searches that try to drive every retail conditional branch
-   both ways (`branch_coverage`); on the C3, 83% of the measured branch sites were recorded both
-   ways on 2026-12-06 (33,363 of 40,268). A one-way site needs a reviewed infeasibility proof
+   both ways (`branch_coverage`). They do not always succeed: the C3 table above has the totals per
+   archive, and at main `063c2982` 83% of the measured C3 sites were recorded both ways (33,363 of
+   40,268). A one-way site needs a reviewed infeasibility proof
    (`tools/infeasible_sites.json`), otherwise the grade is `partial`. On the EFR32 the sites are
    declared by hand in the fixture definitions.
 3. **Mutation gate (S3 and EFR32 only).** Every graded S3 and EFR32 retail body is mutated

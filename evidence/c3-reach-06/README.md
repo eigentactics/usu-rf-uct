@@ -60,9 +60,10 @@ Files follow the earlier fixtures (`tools/reach_reduce.py`). The published files
 86-line `CAND` match for the uninstrumented parity round only; the match in the coverage round and
 the board's 10 dBm cap are from the unpublished serial log and build records.
 
-**Later results (2026-12-06).** Of the 185 bodies this fixture made whole, 19 are now
+**Later results (ledger at main `063c2982`, 2026-12-06, while the reproduction sweep was still running).** Of the 185
+bodies this fixture made whole, 19 were
 `unreproduced` (the recorded grade does not reproduce on today's oracle) and one,
-`esp_mesh_best_effort_tx`, is `revoked`: today's oracle shows its C diverging from retail. See
+`esp_mesh_best_effort_tx`, was `revoked`: today's oracle shows its C diverging from retail. See
 `evidence/c3-strength-audit-01/` and `evidence/c3-reproduce-01/`; the ledger has the current
 labels. Reach is unaffected, but note what it means: this round passed, with full `CAND` parity,
 with that divergent C in the image. A passing round is not evidence that every reached body is

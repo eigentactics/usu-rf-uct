@@ -69,8 +69,9 @@ The ROM-bound controller bodies are outside this route. They need the ROM-overri
 build. The ledger marks 810 `libbtdm_app` bodies `runs_from: rom`; 479 of them were still
 candidates at this round, and 331 already had reach receipts from earlier override runs.
 
-**Later results (2026-12-06).** Of the 141 bodies this fixture made whole, 16 are now
-`unreproduced` and one, `r_lld_adv_pkt_rx_connect_ind_hack`, is `revoked`: today's oracle shows its
+**Later results (ledger at main `063c2982`, 2026-12-06, while the reproduction sweep was still running).** Of the 141
+bodies this fixture made whole, 16 were
+`unreproduced` and one, `r_lld_adv_pkt_rx_connect_ind_hack`, was `revoked`: today's oracle shows its
 C diverging from retail (`evidence/c3-strength-audit-01/` and `evidence/c3-reproduce-01/`; the
 ledger has the current labels). Reach is unaffected. The round above passed with that divergent C
 in the image, so a passing round is not evidence that every reached body is correct.

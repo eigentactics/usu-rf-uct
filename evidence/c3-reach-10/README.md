@@ -74,8 +74,9 @@ whole and keep `runs_from: rom`: the reach shown is of the C in the ROM-override
 normal link does not use. The other ROM-bound bodies serve features this workload does not
 exercise.
 
-**Later results (2026-12-06).** Of the 55 bodies this fixture made whole, 5 are now `unreproduced`
-and one, `r_hci_cmd_received`, is `revoked`: today's oracle shows its C diverging from retail
+**Later results (ledger at main `063c2982`, 2026-12-06, while the reproduction sweep was still running).** Of the 55
+bodies this fixture made whole, 5 were `unreproduced`
+and one, `r_hci_cmd_received`, was `revoked`: today's oracle shows its C diverging from retail
 (`evidence/c3-strength-audit-01/` and `evidence/c3-reproduce-01/`; the ledger has the current
 labels). The ROM-override build no longer selects revoked bodies, so that body now runs from mask
 ROM in every image; its `whole` label rests on this fixture's rounds, which ran before the
