@@ -5,4 +5,18 @@ config APP_ESPNOW_CHANNEL
     int "ESP-NOW channel"
     range 1 13
     default 6
+config APP_ESPNOW_PS
+    bool "Modem sleep with an ESP-NOW wake window (connectionless power save)"
+    default n
+    help
+        Off (default): WIFI_PS_NONE. On: WIFI_PS_MIN_MODEM, esp_now_set_wake_window() and
+        esp_wifi_connectionless_module_set_wake_interval(), so the radio dozes between windows.
+config APP_ESPNOW_WAKE_WINDOW_MS
+    int "ESP-NOW wake window (ms)"
+    depends on APP_ESPNOW_PS
+    default 25
+config APP_ESPNOW_WAKE_INTERVAL_MS
+    int "Connectionless wake interval (ms)"
+    depends on APP_ESPNOW_PS
+    default 100
 endmenu

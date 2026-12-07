@@ -42,6 +42,14 @@ PHASES = [
 ]
 LABEL = {1: "uni open 250B 10ms", 2: "uni enc 250B 10ms", 3: "bcast 250B 10ms",
          4: "uni open 1400B burst", 5: "uni enc 1400B burst", 6: "bcast 1400B burst"}
+# --phase-set ps: paced unicast to a receiver (board B) that dozes between ESP-NOW wake windows
+# (espnow-pair built with CONFIG_APP_ESPNOW_PS); every ping it hears it echoes, so B's send path runs too.
+PS_PHASES = [
+    (1, "uni", False, 500, 250, 20),
+    (2, "uni", False, 200, 250, 100),
+]
+PS_LABEL = {1: "uni open 250B 20ms (dozing B)", 2: "uni open 250B 100ms (dozing B)"}
+PHASE_SETS = {"default": (PHASES, LABEL), "ps": (PS_PHASES, PS_LABEL)}
 
 
 def fields(line):
@@ -206,14 +214,21 @@ def _one_run(args, name, image_a, image_b, directory):
     a, b = Board(args.port_a, directory / "serial-a.log"), Board(args.port_b, directory / "serial-b.log")
     a.start()
     b.start()
-    record = {"pair": name, "image_a": str(image_a), "image_b": str(image_b), "started": time.time(), "phases": []}
+    record = {"pair": name, "image_a": str(image_a), "image_b": str(image_b), "started": time.time(), "phases": [],
+              "phase_set": args.phase_set}
     try:
         info_a, info_b = ready(a), ready(b)
         record.update(mac_a=info_a["mac"], mac_b=info_b["mac"], channel=info_a["ch"],
                       version_a=info_a["ver"], version_b=info_b["ver"])
+        if args.reinit_a:
+            # esp_now_deinit + esp_now_init on A: unregistering and re-registering its TX callback must work
+            hit = a.command("reinit", r"^REINIT ", 5)
+            record["reinit_a"] = fields(hit[1])
+            if any(v != "0x0" for v in record["reinit_a"].values()):
+                raise RuntimeError(f"reinit failed: {hit[1]}")
         mode = None
         b_start = b.mark()
-        for phase, kind, enc, count, length, interval in PHASES:
+        for phase, kind, enc, count, length, interval in PHASE_SETS[args.phase_set][0]:
             want = "enc" if enc else "open"
             if want != mode:
                 for board, peer in ((a, info_b["mac"]), (b, info_a["mac"])):
@@ -296,8 +311,9 @@ def report(path):
             "kbps", "rssi"]
     fmt = {"loss_pct": "{:.1f}", "echo_pct": "{:.1f}", "rtt_p50": "{:.2f}", "rtt_p90": "{:.2f}", "rtt_p99": "{:.2f}",
            "rtt_max": "{:.1f}", "kbps": "{:.0f}", "rssi": "{:.1f}"}
-    for phase, *_ in PHASES:
-        out.append(f"## Phase {phase}: {LABEL[phase]}")
+    phase_set = next((r.get("phase_set", "default") for r in runs), "default")
+    for phase, *_ in PHASE_SETS[phase_set][0]:
+        out.append(f"## Phase {phase}: {PHASE_SETS[phase_set][1][phase]}")
         out.append("")
         out.append("Values per run, in round order (\" / \").")
         out.append("")
@@ -324,6 +340,9 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--sniffer", help="monitor-capable interface: record each run's channel into air.pcap")
     parser.add_argument("--channel", type=int, default=6, help="the images' ESP-NOW channel (for --sniffer)")
+    parser.add_argument("--phase-set", choices=sorted(PHASE_SETS), default="default",
+                        help="ps: paced unicast to a dozing board B (images built with CONFIG_APP_ESPNOW_PS)")
+    parser.add_argument("--reinit-a", action="store_true", help="re-initialise ESP-NOW on board A before the phases")
     args = parser.parse_args()
     if args.report:
         report(args.report)
