@@ -124,6 +124,7 @@ peer can send.
 | `rust-fault` | Rust faults where retail does not | a defect: fix the port |
 | `matched-fault` | both fault just past the arena | retail overrun candidate: a divergence-record entry once the field is shown peer-controlled |
 | `matched-wild` | both fault at a wild address within a page of a fixture region (arena, code, stack) | almost always record state the seed never set up: triage only |
+| `matched-null` | both fault in the null page (a null pointer plus a small offset) | reported separately |
 | `needs-triage` | both fault at a wild address farther than a page from every fixture region | not assumed to be fixture noise: triage each (rule of 2026-12-06, `oracle/rv32/fuzz_triage.py`) |
 | `retail-fault` | retail faults, Rust does not | an existing divergence in Rust's favour: record it |
 | `differs` | both return, but results differ | in domain: port bug; beyond it: named divergence |
@@ -190,6 +191,7 @@ differential oracle itself would catch the defect again, without the fuzzer:
 | `scan_parse_beacon` | 2 | independent cross-model review (F-01): an OWE transition element of length 11 whose SSID length is 0xf6 or 0xff | The port checked the bound in 8 bits, so 246 to 255 wrapped and it read past the element; retail rejects the element. Fixed (32-bit bound). The previous object differs on both cases; the fixed object and the C reconstruction are accepted (1,537 cases). |
 | `ieee80211_parse_rsn` | 4 | independent cross-model review (F-02): SAE-EXT-KEY or FT-SAE (802.11r on) offered together with SAE, plus campaign 3's untriaged `0x8c4` row | The port fell through to plain SAE; retail keeps the SAE-EXT-KEY or FT-SAE selection. Fixed. The previous object differs on all four; the fixed object and the C are accepted (125 cases), and the reviewer's 24,192-input AKM sweep finds no difference. |
 | `ieee80211_regdomain_update` | 2 | independent cross-model review (F-03): a Country element of length 0 | Retail handles it without reading past the element (the triplet count is a byte); the port kept a negative count and read on. Fixed. Not reachable from a frame today: the beacon parser drops short Country elements. The previous object differs on both; the fixed object and the C are accepted (39 cases). |
+| `ieee80211_parse_rsn` | 1 | campaign 3 re-run, `differs` (2026-12-06): an RSN element whose AKM count is 0 with nothing after it, with the profile's AKM word preset | Retail leaves the profile's AKM mask unchanged on that path; the port stored 0. Fixed. The previous object differs; the fixed object and the C are accepted (126 cases). |
 
 ## Divergence record
 

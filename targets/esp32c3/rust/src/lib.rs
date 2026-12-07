@@ -11092,7 +11092,11 @@ pub unsafe extern "C" fn ieee80211_parse_rsn(profile: *mut u8, ie: *const u8) ->
                         unsafe { wifi_log(1, 8, 4, c"rsn: end pcipher counter".as_ptr().cast()) };
                         no_capabilities = true;
                     }
-                    unsafe { rsn_store_profile_u32(profile, 140, akm) };
+                    // Retail stores the AKM mask only when the AKM list was parsed: an AKM count of 0
+                    // with nothing after it goes straight to the no-capabilities path.
+                    if !no_capabilities {
+                        unsafe { rsn_store_profile_u32(profile, 140, akm) };
+                    }
                     if !no_capabilities {
                         if remaining == 0 {
                             no_capabilities = true;

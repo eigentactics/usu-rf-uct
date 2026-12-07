@@ -25,6 +25,8 @@ Every input runs on both bodies. One of these is recorded:
                  must become safe, with this input as the retail witness.
   matched-wild   both faulted at a wild address within a page of a fixture region (arena, code,
                  stack): a garbage pointer, almost always record state the seed case never set up.
+  matched-null   both faulted in the null page (a null pointer plus a small offset); reported
+                 separately.
   needs-triage   both faulted at a wild address farther than a page from every fixture region: not
                  assumed to be fixture noise; triage each (fuzz_triage.py).
   retail-fault   only retail faulted: an existing divergence in Rust's favour, to be recorded.
@@ -81,8 +83,8 @@ ARENA, ARENA_BYTES = shared.ARENA, shared.ARENA_BYTES
 INTERESTING_BYTES = (0x00, 0x01, 0x02, 0x7f, 0x80, 0xfe, 0xff)
 INTERESTING_WORDS = (0, 1, 2, 3, 4, 0x7f, 0x80, 0xff, 0x100, 0x7fff, 0x8000, 0xffff,
                      0x7fffffff, 0x80000000, 0xfffffffe, 0xffffffff)
-CLASSES = ("rust-fault", "matched-fault", "matched-wild", "needs-triage", "retail-fault", "differs", "rust-extra-read",
-           "stray-read")
+CLASSES = ("rust-fault", "matched-fault", "matched-wild", "matched-null", "needs-triage", "retail-fault", "differs",
+           "rust-extra-read", "stray-read")
 
 
 NEAR = FT.NEAR  # a fault this close to the arena is a buffer overrun candidate, not a wild pointer
@@ -146,6 +148,7 @@ class Fuzzer:
         prototype = T.TARGETS[name][2]
         parameters = [] if prototype.strip() in ("", "void") else [p.strip() for p in prototype.split(",")]
         self.mutable_args = [i for i, p in enumerate(parameters) if "*" not in p]
+        self.typed = FT.typed_fields(name)
 
         def recording_case(args, writes=()):
             args, memory = V.case(args, writes)
@@ -184,12 +187,16 @@ class Fuzzer:
         pointers = {offset for offset in self.pointer_offsets
                     if any(start <= offset and offset + 4 <= end for start, end in ranges)}
         excluded = {word + i for word in pointers for i in range(4)}
+        excluded |= {field + i for field in self.typed for i in range(4)}
         writable = [offset for start, end in ranges for offset in range(start, min(end, ARENA_BYTES))
                     if offset not in excluded]
         nulled = False
         for _ in range(self.rng.choice((1, 1, 2, 3, 4, 8))):
             choice = self.rng.random()
-            if pointers and choice < 0.05:
+            if self.typed and choice < 0.03:
+                field = self.rng.choice(sorted(self.typed))
+                memory[field:field + 4] = self.rng.choice(self.typed[field]).to_bytes(4, "little")
+            elif pointers and choice < 0.05:
                 word = self.rng.choice(sorted(pointers))
                 memory[word:word + 4] = bytes(4)
                 nulled = True

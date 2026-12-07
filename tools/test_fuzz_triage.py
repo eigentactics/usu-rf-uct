@@ -27,13 +27,34 @@ class MatchedFaults(unittest.TestCase):
         self.assertEqual(self.classify(0x30000 + 0xfff), "matched-wild")
         self.assertEqual(self.classify(0x804000 + 0x10), "matched-wild")
 
+    def test_null_page_is_its_own_class(self):
+        for address in (0x0, 0x4, 0xfff):
+            with self.subTest(hex(address)):
+                self.assertEqual(self.classify(address), "matched-null")
+
     def test_far_from_every_region_needs_triage(self):
-        for address in (0x4, 0x4381018, 0x30000 + 0x1000, 0x80000000):
+        for address in (0x1000, 0x4381018, 0x30000 + 0x1000, 0x80000000):
             with self.subTest(hex(address)):
                 self.assertEqual(self.classify(address), "needs-triage")
 
     def test_no_memory_fault_stays_matched_wild(self):
         self.assertEqual(self.classify(None), "matched-wild")
+
+
+class TypedFields(unittest.TestCase):
+    def test_gettid_slot_takes_only_values_the_real_callee_returns(self):
+        for target in ("ccmp_decap", "gcmp_decap", "sms4_decap", "tkip_decap"):
+            self.assertEqual(FT.typed_fields(target), {0x864: tuple(range(18))})
+        # same fixture families, but +0x864 holds other data there
+        for target in ("wep_decap", "ieee80211_ccmp_decrypt"):
+            self.assertEqual(FT.typed_fields(target), {})
+
+    def test_contract_matches_the_graded_gettid_reconstruction(self):
+        # 17 management, 16 non-QoS, else the QoS TID (low four bits)
+        source = (ROOT / "targets/esp32c3/baseline/main/rate_helpers/ieee80211_gettid.c").read_text()
+        for needle in ("return 17;", "return 16;", "& 0x0f;"):
+            self.assertIn(needle, source)
+        self.assertEqual(max(FT.GETTID_VALUES), 17)
 
 
 if __name__ == "__main__":

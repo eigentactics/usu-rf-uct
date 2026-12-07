@@ -56,6 +56,20 @@
     ]
    ],
    "origin": "independent cross-model review, verified (F-02): FT-SAE+SAE+PSK with the 802.11r stub returning 1 (campaign 3's untriaged 0x8c4 differs)"
+  },
+  {
+   "base": 18,
+   "args": [
+    4198400,
+    4198912
+   ],
+   "diff": [
+    [
+     4236,
+     "00020000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 re-run (differs): RSN element whose AKM count is 0 with nothing after it, profile AKM word preset; retail leaves the profile's AKM mask unchanged"
   }
  ]
 }
