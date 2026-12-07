@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 One JSON ledger per target. A body is identified by archive SHA-256, member, executable
 section and start offset; aliases at the same start share an entry.
 
-- `esp32c3.json`: 8,321 function entries (`entries`; 1,844 `whole`, 6,477 `candidate`) and
+- `esp32c3.json`: 8,321 function entries (`entries`; 2,222 `whole`, 6,099 `candidate`) and
   697 retail data objects (`data_entries`) for the ESP32-C3 archives of ESP-IDF v6.1.1.
 - `esp32c3-rust.json`: Rust ports keyed by the same C3 retail body identity. A port remains
   `candidate` until a firmware link and real board caller produce a Rust-specific reach receipt

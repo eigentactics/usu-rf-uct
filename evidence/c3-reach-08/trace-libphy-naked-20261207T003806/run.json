@@ -1,0 +1,21 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": 0.0,
+  "set": 0
+ },
+ "channel": 1,
+ "images": {
+  "retail": "3b0f905a57b4be4a080dd613b1f53dce504a228cd04d04881f886dcabd3103fd",
+  "source": "d8029d23411b46e10067ddff66b2d23eb8833bfa2556992adc7325cb702055c6"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "open",
+ "softap_client": false,
+ "workload_flags": [
+  "cand",
+  "cand2",
+  "extra",
+  "reach",
+  "wrap-trace=libphy-naked"
+ ]
+}

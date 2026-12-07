@@ -5,7 +5,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_parse_wmeparams.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -22,14 +22,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_parse_wmeparams.json"
     },
     "ieee80211_sta_tx_disconnect_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_sta_tx_disconnect_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -46,14 +46,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_sta_tx_disconnect_cb.json"
     },
     "ieee80211_wme_standard_ac_to_esp_ac": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_wme_standard_ac_to_esp_ac.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -70,14 +70,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_wme_standard_ac_to_esp_ac.json"
     },
     "reset_cs_thres": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/reset_cs_thres.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -94,14 +94,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/reset_cs_thres.json"
     },
     "sta_auth_open": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_auth_open.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -118,7 +118,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_auth_open.json"
     },
     "sta_auth_sae": {
       "archive": "libnet80211.a",
@@ -197,7 +197,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_get_owe_data.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -214,14 +214,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_get_owe_data.json"
     },
     "sta_is_bss_max_idle_enabled": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_is_bss_max_idle_enabled.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -238,7 +238,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_is_bss_max_idle_enabled.json"
     },
     "sta_is_wifi_ent_enabled": {
       "archive": "libnet80211.a",
@@ -269,7 +269,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_is_wpa3_enabled.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -286,14 +286,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_is_wpa3_enabled.json"
     },
     "sta_rx_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_rx_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -310,7 +310,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_rx_cb.json"
     },
     "sta_rx_csa": {
       "archive": "libnet80211.a",
@@ -341,7 +341,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_support_auto_mode_connect_passive_channel_hidden_ap.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -358,14 +358,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_support_auto_mode_connect_passive_channel_hidden_ap.json"
     },
     "sta_update_power_off_reset_flag": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/sta_update_power_off_reset_flag.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -382,14 +382,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/sta_update_power_off_reset_flag.json"
     },
     "wifi_sta_reg_eapol_txdone_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_sta_reg_eapol_txdone_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -406,14 +406,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_sta_reg_eapol_txdone_cb.json"
     },
     "wifi_sta_reg_rxcb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_sta_reg_rxcb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -430,14 +430,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_sta_reg_rxcb.json"
     },
     "wifi_station_start": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_station_start.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -454,14 +454,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_station_start.json"
     },
     "wifi_station_stop": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_station_stop.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -478,14 +478,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_station_stop.json"
     },
     "addba_get_rap_from_private": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; Reconstructed addba_get_rap_from_private from pinned ieee80211_ht.o (.text.addba_get_rap_from_private) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/addba_get_rap_from_private.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -502,7 +502,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/addba_get_rap_from_private.json"
     },
     "addba_response_txcb": {
       "archive": "libnet80211.a",
@@ -533,7 +533,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Reconstructed addba_stop_timeout from pinned ieee80211_ht.o (.text.addba_stop_timeout) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/addba_stop_timeout.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -550,14 +550,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/addba_stop_timeout.json"
     },
     "ampdu_alloc_rx_ba_index": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/5",
       "contract": "Rust port at the retail C ABI; Reconstructed ampdu_alloc_rx_ba_index from pinned ieee80211_ht.o (.text.ampdu_alloc_rx_ba_index) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ampdu_alloc_rx_ba_index.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -574,14 +574,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ampdu_alloc_rx_ba_index.json"
     },
     "ampdu_free_rx_ba_index": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Reconstructed ampdu_free_rx_ba_index from pinned ieee80211_ht.o (.text.ampdu_free_rx_ba_index) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ampdu_free_rx_ba_index.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -598,14 +598,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ampdu_free_rx_ba_index.json"
     },
     "ampdu_tx_stop": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; Reconstructed ampdu_tx_stop from pinned ieee80211_ht.o (.text.ampdu_tx_stop) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ampdu_tx_stop.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -622,7 +622,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ampdu_tx_stop.json"
     },
     "ampdu_dispatch": {
       "archive": "libnet80211.a",
@@ -653,7 +653,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "20/22",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ampdu_reorder from pinned ieee80211_ht.o (.wifirxiram.46) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ampdu_reorder.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -670,14 +670,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ampdu_reorder.json"
     },
     "ht_action_output": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Reconstructed ht_action_output from pinned ieee80211_ht.o (.text.ht_action_output) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ht_action_output.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -694,14 +694,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ht_action_output.json"
     },
     "ieee80211_add_htcap": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/1",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_add_htcap from pinned ieee80211_ht.o (.text.ieee80211_add_htcap) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_add_htcap.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -718,14 +718,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_add_htcap.json"
     },
     "ieee80211_add_htcap_body": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "18/20",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_add_htcap_body from pinned ieee80211_ht.o (.text.ieee80211_add_htcap_body) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_add_htcap_body.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -742,14 +742,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_add_htcap_body.json"
     },
     "ieee80211_add_htinfo": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/1",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_add_htinfo from pinned ieee80211_ht.o (.text.ieee80211_add_htinfo) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_add_htinfo.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -766,14 +766,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_add_htinfo.json"
     },
     "ieee80211_add_htinfo_body": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "10/12",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_add_htinfo_body from pinned ieee80211_ht.o (.text.ieee80211_add_htinfo_body) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_add_htinfo_body.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -790,14 +790,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_add_htinfo_body.json"
     },
     "ieee80211_ampdu_age_all": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "8/8",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ampdu_age_all from pinned ieee80211_ht.o (.text.ieee80211_ampdu_age_all) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ampdu_age_all.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -814,14 +814,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ampdu_age_all.json"
     },
     "ieee80211_ampdu_enable": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Return whether the given TID/queue index is below 6 for A-MPDU eligibility.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ampdu_enable.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -838,14 +838,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ampdu_enable.json"
     },
     "ieee80211_ampdu_timeout": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ampdu_timeout from pinned ieee80211_ht.o (.text.ieee80211_ampdu_timeout) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ampdu_timeout.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -862,14 +862,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ampdu_timeout.json"
     },
     "ieee80211_ht_node_cleanup": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ht_node_cleanup from pinned ieee80211_ht.o (.text.ieee80211_ht_node_cleanup) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ht_node_cleanup.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -886,14 +886,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ht_node_cleanup.json"
     },
     "ieee80211_ht_node_init": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/6",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ht_node_init from pinned ieee80211_ht.o (.text.ieee80211_ht_node_init) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ht_node_init.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -910,14 +910,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ht_node_init.json"
     },
     "ieee80211_ht_attach": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "14/16",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ht_attach from pinned ieee80211_ht.o (.text.ieee80211_ht_attach) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ht_attach.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -934,14 +934,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ht_attach.json"
     },
     "ieee80211_ht_deattach": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/3",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ht_deattach from pinned ieee80211_ht.o (.text.ieee80211_ht_deattach) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ht_deattach.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -958,14 +958,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ht_deattach.json"
     },
     "ieee80211_ht_updateparams": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "13/15",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ht_updateparams from pinned ieee80211_ht.o (.text.ieee80211_ht_updateparams) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ht_updateparams.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -982,7 +982,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ht_updateparams.json"
     },
     "ieee80211_ht_updatehtcap": {
       "archive": "libnet80211.a",
@@ -1013,7 +1013,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "15/15",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_has_ht40_bss from pinned ieee80211_ht.o (.text.ieee80211_has_ht40_bss) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_has_ht40_bss.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1030,7 +1030,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_has_ht40_bss.json"
     },
     "hostap_ht_operation_update": {
       "archive": "libnet80211.a",
@@ -1061,7 +1061,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "13/14",
       "contract": "Rust port at the retail C ABI; Reconstructed ht_recv_action_ba_addba_request from pinned ieee80211_ht.o (.text.ht_recv_action_ba_addba_request) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ht_recv_action_ba_addba_request.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -1078,14 +1078,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ht_recv_action_ba_addba_request.json"
     },
     "ht_recv_action_ba_addba_response": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "15/15",
       "contract": "Rust port at the retail C ABI; Reconstructed ht_recv_action_ba_addba_response from pinned ieee80211_ht.o (.text.ht_recv_action_ba_addba_response) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ht_recv_action_ba_addba_response.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1102,14 +1102,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ht_recv_action_ba_addba_response.json"
     },
     "ht_recv_action_ba_delba": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/3",
       "contract": "Rust port at the retail C ABI; Reconstructed ht_recv_action_ba_delba from pinned ieee80211_ht.o (.text.ht_recv_action_ba_delba) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ht_recv_action_ba_delba.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -1126,14 +1126,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ht_recv_action_ba_delba.json"
     },
     "ht_send_action_ba_addba": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "7/8",
       "contract": "Rust port at the retail C ABI; Reconstructed ht_send_action_ba_addba from pinned ieee80211_ht.o (.text.ht_send_action_ba_addba) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ht_send_action_ba_addba.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -1150,14 +1150,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ht_send_action_ba_addba.json"
     },
     "ieee80211_ampdu_request": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/6",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_ampdu_request from pinned ieee80211_ht.o (.text.ieee80211_ampdu_request) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ampdu_request.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -1174,14 +1174,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ampdu_request.json"
     },
     "ieee80211_parse_htcap": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "14/16",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_parse_htcap from pinned ieee80211_ht.o (.text.ieee80211_parse_htcap) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_parse_htcap.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -1198,14 +1198,14 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_parse_htcap.json"
     },
     "ieee80211_update_channel": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "66/67",
       "contract": "Rust port at the retail C ABI; Reconstructed ieee80211_update_channel from pinned ieee80211_ht.o (.text.ieee80211_update_channel) by GPT-6.2 Sol.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_update_channel.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -1222,7 +1222,7 @@
       "source_inputs_sha256": "0b8660ac83091a85803514faa13521b52d022d4c3ea33c5a89026676113c90cf",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_update_channel.json"
     },
     "ieee80211_freedom_inside_cb": {
       "archive": "libnet80211.a",
@@ -1253,7 +1253,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Core ieee80211 helper ieee80211_get_tx_info_from_eb from ieee80211.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_get_tx_info_from_eb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1270,7 +1270,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_get_tx_info_from_eb.json"
     },
     "ieee80211_recv_sa_query_req": {
       "archive": "libnet80211.a",
@@ -1373,7 +1373,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; Core ieee80211 attach/mode/PMF function wifi_create_softap from ieee80211.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_create_softap.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1390,14 +1390,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_create_softap.json"
     },
     "wifi_destroy_softap": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Core ieee80211 attach/mode/PMF function wifi_destroy_softap from ieee80211.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_destroy_softap.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1414,14 +1414,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_destroy_softap.json"
     },
     "wifi_nvs_cfg_init": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "94/94",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_cfg_init(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_cfg_init.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1438,14 +1438,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_cfg_init.json"
     },
     "wifi_nvs_cfg_item_init": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_cfg_item_init(const char *, uint8_t, uint8_t, uint16_t, int, uint16_t, uint32_t, void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_cfg_item_init.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1462,14 +1462,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_cfg_item_init.json"
     },
     "wifi_nvs_load": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "40/40",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_load(int)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_load.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1486,14 +1486,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_load.json"
     },
     "wifi_nvs_restore": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_restore(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_restore.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1510,14 +1510,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_restore.json"
     },
     "wifi_nvs_validate_ap_chan": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_validate_ap_chan(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_validate_ap_chan.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1534,14 +1534,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_validate_ap_chan.json"
     },
     "wifi_nvs_validate_ap_password": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_validate_ap_password(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_validate_ap_password.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1558,14 +1558,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_validate_ap_password.json"
     },
     "wifi_nvs_validate_ap_ssid": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_validate_ap_ssid(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_validate_ap_ssid.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1582,14 +1582,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_validate_ap_ssid.json"
     },
     "wifi_nvs_validate_country": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_validate_country(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_validate_country.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1606,14 +1606,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_validate_country.json"
     },
     "wifi_nvs_validate_sta_password": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_validate_sta_password(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_validate_sta_password.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1630,14 +1630,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_validate_sta_password.json"
     },
     "wifi_nvs_validate_sta_sae_identifier": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int wifi_nvs_validate_sta_sae_identifier(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_validate_sta_sae_identifier.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1654,14 +1654,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_validate_sta_sae_identifier.json"
     },
     "offchan_action_tx_req": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "16/16",
       "contract": "Rust port at the retail C ABI; int offchan_action_tx_req(void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/offchan_action_tx_req.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1678,14 +1678,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/offchan_action_tx_req.json"
     },
     "offchan_action_tx_sess_handler": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; void offchan_action_tx_sess_handler(void *, uint32_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/offchan_action_tx_sess_handler.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1702,14 +1702,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/offchan_action_tx_sess_handler.json"
     },
     "offchan_trigger_in_progress": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; uint8_t offchan_trigger_in_progress(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/offchan_trigger_in_progress.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1726,7 +1726,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/offchan_trigger_in_progress.json"
     },
     "offchan_txop_end": {
       "archive": "libnet80211.a",
@@ -1757,7 +1757,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "41/41",
       "contract": "Rust port at the retail C ABI; void offchan_txop_start(void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/offchan_txop_start.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1774,7 +1774,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/offchan_txop_start.json"
     },
     "roc_op_end": {
       "archive": "libnet80211.a",
@@ -1805,7 +1805,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "7/7",
       "contract": "Rust port at the retail C ABI; void roc_op_start(void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/roc_op_start.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1822,14 +1822,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/roc_op_start.json"
     },
     "roc_sess_handler": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; void roc_sess_handler(void *, uint32_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/roc_sess_handler.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1846,7 +1846,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/roc_sess_handler.json"
     },
     "wifi_log": {
       "archive": "libnet80211.a",
@@ -1949,7 +1949,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 24 FTM oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ftm_initiator_on_disconnect.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -1966,7 +1966,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ftm_initiator_on_disconnect.json"
     },
     "ftm_initiator_post_event": {
       "archive": "libnet80211.a",
@@ -2045,7 +2045,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 24 FTM oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ftm_is_initiator_supported.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2062,14 +2062,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ftm_is_initiator_supported.json"
     },
     "ftm_is_responder_supported": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 24 FTM oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ftm_is_responder_supported.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2086,7 +2086,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ftm_is_responder_supported.json"
     },
     "ftm_parse_data": {
       "archive": "libnet80211.a",
@@ -2117,7 +2117,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 24 FTM oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ftm_responder_cleanup.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2134,7 +2134,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ftm_responder_cleanup.json"
     },
     "ftm_responder_on_peer_leave": {
       "archive": "libnet80211.a",
@@ -2189,7 +2189,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 24 FTM oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ftm_detach.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2206,14 +2206,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ftm_detach.json"
     },
     "ieee80211_ampdu_age_handle": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Timer handler/dispatcher ieee80211_ampdu_age_handle from ieee80211_timer.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ampdu_age_handle.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2230,7 +2230,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ampdu_age_handle.json"
     },
     "ieee80211_ap_sa_query_timeout": {
       "archive": "libnet80211.a",
@@ -2285,7 +2285,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Timer handler/dispatcher ieee80211_chm_dwell from ieee80211_timer.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_chm_dwell.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2302,7 +2302,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_chm_dwell.json"
     },
     "ieee80211_csa": {
       "archive": "libnet80211.a",
@@ -2357,7 +2357,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Timer handler/dispatcher ieee80211_register_hostap_timer from ieee80211_timer.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_register_hostap_timer.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2374,14 +2374,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_register_hostap_timer.json"
     },
     "ieee80211_scan_enter_op_chan": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Timer handler/dispatcher ieee80211_scan_enter_op_chan from ieee80211_timer.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_scan_enter_op_chan.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2398,14 +2398,14 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_scan_enter_op_chan.json"
     },
     "ieee80211_send_beacon": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 23 oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_send_beacon.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2422,7 +2422,7 @@
       "source_inputs_sha256": "dda025cba8bf8a2ce153431cce4837c5df7d3d58d813a613859b46bad243e3e6",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_send_beacon.json"
     },
     "ieee80211_timer_do_process": {
       "archive": "libnet80211.a",
@@ -2578,16 +2578,16 @@
       "evidence_strength": "strong",
       "language": "rust",
       "member": "ieee80211_input.o",
-      "object_bytes": 1456,
-      "object_sha256": "865dc42ebe6b2f19d6bb3bd9b8decf288472747aee07b3d9871d735375ddc1c0",
+      "object_bytes": 1452,
+      "object_sha256": "91916034d28db192bb4b748acc24c7fa9ffe051884a12950ee072d91717f9d3c",
       "offset": 0,
       "rust_target": "riscv32imc-unknown-none-elf",
       "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.ieee80211_parse_wapi",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "ced9e413bd890006e7ff8addd7cc2455ec5b8c39270883363506ec6c631444f6",
-      "source_inputs_sha256": "0337f35f4e5139de538d5afa158969e3f1fb01d3b2efb9e31414193362210e7a",
+      "source_sha256": "547ba593131304c78c79804277cc3b50c8b1c2a6e1d9f96c519e80c845be813a",
+      "source_inputs_sha256": "0b35efe1b42efbd120a43aed8469edcef33aed00333480d1d7101f99b78f9b99",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "candidate_class": "oracle-only-no-hardware-reach"
@@ -2981,7 +2981,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int is_rsne_override_oui(const uint8_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/is_rsne_override_oui.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -2998,7 +2998,7 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/is_rsne_override_oui.json"
     },
     "ieee80211_rsn_cipher_priority": {
       "archive": "libnet80211.a",
@@ -3077,7 +3077,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_hostap_send_beacon.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -3094,7 +3094,7 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_hostap_send_beacon.json"
     },
     "hostap_handle_timer": {
       "archive": "libnet80211.a",
@@ -3197,7 +3197,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/clear_mac_queue.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -3214,7 +3214,7 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/clear_mac_queue.json"
     },
     "ieee80211_hostapd_ps_txcb": {
       "archive": "libnet80211.a",
@@ -3245,7 +3245,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/hostap_delete_ptk.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -3262,7 +3262,7 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/hostap_delete_ptk.json"
     },
     "hostap_deliver_data": {
       "archive": "libnet80211.a",
@@ -3317,7 +3317,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ap_rx_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -3334,7 +3334,7 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ap_rx_cb.json"
     },
     "create_new_bss_for_sa_query_failed_sta": {
       "archive": "libnet80211.a",
@@ -3365,7 +3365,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "6/9",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_hostap_attach.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -3382,14 +3382,14 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_hostap_attach.json"
     },
     "wifi_softap_stop": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "6/7",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_softap_stop.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -3406,7 +3406,7 @@
       "source_inputs_sha256": "4e2f57cdcdda927b5ad42fc11d3440bf09426675e237873f6e980d3f24b27149",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_softap_stop.json"
     },
     "ap_try_sa_query_process": {
       "archive": "libnet80211.a",
@@ -4265,7 +4265,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_promiscuous.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4281,14 +4281,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_promiscuous.json"
     },
     "esp_wifi_get_ps": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_ps.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4304,7 +4304,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_ps.json"
     },
     "esp_wifi_get_macaddr_internal": {
       "archive": "libnet80211.a",
@@ -4426,7 +4426,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; int esp_wifi_get_user_init_flag_internal(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_user_init_flag_internal.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4442,7 +4442,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_user_init_flag_internal.json"
     },
     "esp_wifi_get_wps_status_internal": {
       "archive": "libnet80211.a",
@@ -4518,7 +4518,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_register_80211_tx_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4534,7 +4534,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_register_80211_tx_cb.json"
     },
     "esp_wifi_register_wpa2_cb_internal": {
       "archive": "libnet80211.a",
@@ -4587,7 +4587,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; int esp_wifi_set_rssi_threshold(int32_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_rssi_threshold.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4603,7 +4603,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_rssi_threshold.json"
     },
     "esp_wifi_set_keep_alive_time": {
       "archive": "libnet80211.a",
@@ -4633,7 +4633,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_mode.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4649,14 +4649,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_mode.json"
     },
     "esp_wifi_set_promiscuous_rx_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_promiscuous_rx_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4672,7 +4672,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_promiscuous_rx_cb.json"
     },
     "esp_wifi_set_sleep_min_active_time": {
       "archive": "libnet80211.a",
@@ -4725,7 +4725,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_storage.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -4741,7 +4741,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_storage.json"
     },
     "esp_wifi_set_wpa2_ent_state_internal": {
       "archive": "libnet80211.a",
@@ -5415,7 +5415,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_start.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -5431,14 +5431,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_start.json"
     },
     "esp_wifi_restore": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_restore.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -5454,14 +5454,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_restore.json"
     },
     "esp_wifi_clear_ap_list": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_clear_ap_list.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -5477,7 +5477,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_clear_ap_list.json"
     },
     "esp_wifi_disconnect_internal": {
       "archive": "libnet80211.a",
@@ -5691,7 +5691,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; void ieee80211_espnow_set_init_flag(uint8_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_espnow_set_init_flag.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -5707,7 +5707,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_espnow_set_init_flag.json"
     },
     "ieee80211_mt_key_clear_mask": {
       "archive": "libnet80211.a",
@@ -5760,7 +5760,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; int ieee80211_mt_key_is_mask_zero(uint32_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_mt_key_is_mask_zero.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -5776,7 +5776,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_mt_key_is_mask_zero.json"
     },
     "ieee80211_mt_key_set_mask": {
       "archive": "libnet80211.a",
@@ -6036,7 +6036,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Timer callback forwarding channel-op timeout to ieee80211_timer_process(7, 8, arg).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/chm_end_op_timeout.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6052,14 +6052,14 @@
       "source_sha256": "ebeab741de309ebad66fd53e9a416fc24a90511585676315cde9de3b8e59c009",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/chm_end_op_timeout.json"
     },
     "chm_phy_change_channel.constprop.0": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Wake PM, deinit MAC, call phy_change_channel(freq, 1, 0, bw), reinit MAC, and signal PM done.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/chm_phy_change_channel.constprop.0.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6075,14 +6075,14 @@
       "source_sha256": "65b64257430f32ea339c82955194eae34dbb4c759ff175b50c6436c73cab1e4a",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/chm_phy_change_channel.constprop.0.json"
     },
     "chm_change_channel": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "6/6",
       "contract": "Rust port at the retail C ABI; Switch to the active channel-op target, run its start callback, and arm min/max timers.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/chm_change_channel.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6098,7 +6098,7 @@
       "source_sha256": "ebeab741de309ebad66fd53e9a416fc24a90511585676315cde9de3b8e59c009",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/chm_change_channel.json"
     },
     "chm_is_at_home_channel": {
       "archive": "libnet80211.a",
@@ -6151,7 +6151,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; Populate 2.4 GHz country info and max channel from regdomain_table/regulatory_data.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_regdomain_get_country_info.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6167,7 +6167,7 @@
       "source_sha256": "ebeab741de309ebad66fd53e9a416fc24a90511585676315cde9de3b8e59c009",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_regdomain_get_country_info.json"
     },
     "esp_wifi_sta_get_prof_pmk_internal": {
       "archive": "libnet80211.a",
@@ -6841,7 +6841,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "8/8",
       "contract": "Rust port at the retail C ABI; int esp_wifi_remain_on_channel(uint32_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_remain_on_channel.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6857,14 +6857,14 @@
       "source_sha256": "ebeab741de309ebad66fd53e9a416fc24a90511585676315cde9de3b8e59c009",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_remain_on_channel.json"
     },
     "esp_wifi_action_tx_req": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "9/9",
       "contract": "Rust port at the retail C ABI; int esp_wifi_action_tx_req(uint8_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_action_tx_req.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6880,7 +6880,7 @@
       "source_sha256": "ebeab741de309ebad66fd53e9a416fc24a90511585676315cde9de3b8e59c009",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_action_tx_req.json"
     },
     "esp_wifi_op_class_supported_internal": {
       "archive": "libnet80211.a",
@@ -6910,7 +6910,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "22/26",
       "contract": "Rust port at the retail C ABI; Complete body (C name scan_add_ssid): allocate the 96-byte scan result, copy matching mesh elements, record the OWE opclass/channel, fill it with scan_add_ssid_do, link it in descending RSSI order under g_wifi_global_lock and evict the tail at max_scan_ap_num. Host fixture and retirement bar: docs/scan-beacon-fixture.md. Board acceptance: docs/guarded-scan-retirement.md (job 20261128T182032-49da8c, reached from real linked callers).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_add_ssid.isra.0.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -6926,14 +6926,14 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_add_ssid.isra.0.json"
     },
     "scan_add_ssid_do.constprop.0": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "135/138",
       "contract": "Rust port at the retail C ABI; Complete body (C name scan_add_ssid_do): fill a scan result (BSSID, SSID, channels, RSSI, authmode from the supplicant's WPA/RSN/RSNE-override/WAPI parse results, PHY mode, WPS, regulatory update) and pass the frame to the supplicant's management handler. Host fixture and retirement bar: docs/scan-beacon-fixture.md. Board acceptance: docs/guarded-scan-retirement.md (job 20261128T182032-49da8c, reached from real linked callers).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_add_ssid_do.constprop.0.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -6949,14 +6949,14 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_add_ssid_do.constprop.0.json"
     },
     "free_bss_info": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Release each present optional allocation at +52 and +56 in order, then the 96-byte node. A null node calls the retail logger.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/free_bss_info.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6972,14 +6972,14 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/free_bss_info.json"
     },
     "clear_bss_queue": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Drain the BSS queue under the Wi-Fi mutex, unlink each node before destruction, restore the empty tail, and reset scannum after all releases.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/clear_bss_queue.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -6995,7 +6995,7 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/clear_bss_queue.json"
     },
     "scan_set_home_chan_dwell_time": {
       "archive": "libnet80211.a",
@@ -7025,7 +7025,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Clamp and store the maximum off-channel scan duration.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_set_max_offchan_duration.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7041,7 +7041,7 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_set_max_offchan_duration.json"
     },
     "scan_set_pas_duration": {
       "archive": "libnet80211.a",
@@ -7071,7 +7071,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_enter_oper_channel.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7087,7 +7087,7 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_enter_oper_channel.json"
     },
     "scan_inter_channel_timeout": {
       "archive": "libnet80211.a",
@@ -7260,15 +7260,16 @@
       "evidence_strength": "strong",
       "language": "rust",
       "member": "ieee80211_scan.o",
-      "object_bytes": 1472,
-      "object_sha256": "06a3306a26b8d545ccbde98d8a627e1d2e366283c17acc6066e0a3bad20d0db0",
+      "object_bytes": 1496,
+      "object_sha256": "28065ff3828ca8c4c52676e83cf18c01e84e22a9d95b4c081339446aface4c08",
       "offset": 0,
       "rust_target": "riscv32imc-unknown-none-elf",
       "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
       "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
       "section": ".text.scan_parse_ht2040_coex",
       "source": "targets/esp32c3/rust/src/lib.rs",
-      "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
+      "source_sha256": "547ba593131304c78c79804277cc3b50c8b1c2a6e1d9f96c519e80c845be813a",
+      "source_inputs_sha256": "0b35efe1b42efbd120a43aed8469edcef33aed00333480d1d7101f99b78f9b99",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
       "candidate_class": "oracle-only-no-hardware-reach"
@@ -7278,7 +7279,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_sta_set_scan_default_params.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7294,14 +7295,14 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_sta_set_scan_default_params.json"
     },
     "scan_set_default_params": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "9/9",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_set_default_params.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7317,14 +7318,14 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_set_default_params.json"
     },
     "scan_op_start": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/5",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_op_start.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -7340,14 +7341,14 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_op_start.json"
     },
     "scan_start_handler": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "5/5",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_start_handler.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7363,7 +7364,7 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_start_handler.json"
     },
     "scan_bitmap_to_channel_list": {
       "archive": "libnet80211.a",
@@ -7416,7 +7417,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "19/20",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_next_channel.json",
       "evidence_strength": "partial",
       "language": "rust",
@@ -7432,7 +7433,7 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_next_channel.json"
     },
     "scan_op_end": {
       "archive": "libnet80211.a",
@@ -7462,7 +7463,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/scan_set_global_scan_times.constprop.0.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7478,7 +7479,7 @@
       "source_sha256": "6f17c0d897d3b3536a2bc43335a5226527978d060be5c5899a728983cb41fd90",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/scan_set_global_scan_times.constprop.0.json"
     },
     "scan_parse_owe_opclass_chan.constprop.0.isra.0": {
       "archive": "libnet80211.a",
@@ -7628,7 +7629,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Fragment payload into 250-byte ESP-NOW vendor IEs with continuation bit.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_add_ie_vendor_esp_now.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -7645,7 +7646,7 @@
       "source_inputs_sha256": "e7fe2af2019dd92bf355810ad09164608ac749c17febcc2acdee616167316b48",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_add_ie_vendor_esp_now.json"
     },
     "ieee80211_add_ie_vendor_esp_ssid": {
       "archive": "libnet80211.a",
@@ -7988,7 +7989,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; void * get_iav_key(const uint8_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/get_iav_key.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8005,7 +8006,7 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/get_iav_key.json"
     },
     "ieee80211_action_vendor_reset_seq_state": {
       "archive": "libnet80211.a",
@@ -8036,7 +8037,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; uint8_t * ieee80211_add_action_vendor_spec_esp(uint8_t *, uint8_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_add_action_vendor_spec_esp.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8053,14 +8054,14 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_add_action_vendor_spec_esp.json"
     },
     "ieee80211_alloc_action_vendor_spec": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "6/6",
       "contract": "Rust port at the retail C ABI; void * ieee80211_alloc_action_vendor_spec(void *, void *, const uint8_t *, uint32_t, uint8_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_alloc_action_vendor_spec.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8077,14 +8078,14 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_alloc_action_vendor_spec.json"
     },
     "ieee80211_construct_action_vendor_spec": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "27/27",
       "contract": "Rust port at the retail C ABI; int ieee80211_construct_action_vendor_spec(uint32_t, const uint8_t *, const uint8_t *, uint32_t, int, const uint32_t *, void **)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_construct_action_vendor_spec.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8101,7 +8102,7 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_construct_action_vendor_spec.json"
     },
     "ieee80211_recv_action_vendor_esp_now": {
       "archive": "libnet80211.a",
@@ -8156,7 +8157,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int ieee80211_send_action_vendor_spec(uint32_t, const uint8_t *, const uint8_t *, uint32_t, int, const uint32_t *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_send_action_vendor_spec.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8173,14 +8174,14 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_send_action_vendor_spec.json"
     },
     "register_ieee80211_action_vendor_get_key_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int register_ieee80211_action_vendor_get_key_cb(void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/register_ieee80211_action_vendor_get_key_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8197,14 +8198,14 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/register_ieee80211_action_vendor_get_key_cb.json"
     },
     "register_ieee80211_action_vendor_spec_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int register_ieee80211_action_vendor_spec_cb(void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/register_ieee80211_action_vendor_spec_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8221,14 +8222,14 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/register_ieee80211_action_vendor_spec_cb.json"
     },
     "unregister_ieee80211_action_vendor_get_key_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; void unregister_ieee80211_action_vendor_get_key_cb(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/unregister_ieee80211_action_vendor_get_key_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8245,14 +8246,14 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/unregister_ieee80211_action_vendor_get_key_cb.json"
     },
     "unregister_ieee80211_action_vendor_spec_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; void unregister_ieee80211_action_vendor_spec_cb(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/unregister_ieee80211_action_vendor_spec_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8269,7 +8270,7 @@
       "source_inputs_sha256": "19a9775d36c410febf5dba188464d7fc7a4b7bc79c11b16013f8e620290d0c8b",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/unregister_ieee80211_action_vendor_spec_cb.json"
     },
     "ieee80211_crypto_available": {
       "archive": "libnet80211.a",
@@ -8608,7 +8609,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; int wifi_sta_connect_internal_process(void *)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_sta_connect_internal_process.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8624,7 +8625,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_sta_connect_internal_process.json"
     },
     "ftm_burst_dur_to_usec": {
       "archive": "libnet80211.a",
@@ -8746,7 +8747,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/net80211_funcs_deinit.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8762,7 +8763,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/net80211_funcs_deinit.json"
     },
     "wifi_ant_update_empty_func": {
       "archive": "libnet80211.a",
@@ -8976,7 +8977,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_scan_stop.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -8992,14 +8993,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_scan_stop.json"
     },
     "esp_wifi_get_max_tx_power": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_max_tx_power.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9015,7 +9016,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_max_tx_power.json"
     },
     "esp_wifi_get_mode": {
       "archive": "libnet80211.a",
@@ -9045,7 +9046,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_promiscuous.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9061,14 +9062,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_promiscuous.json"
     },
     "esp_wifi_sta_get_aid": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_sta_get_aid.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9084,14 +9085,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_sta_get_aid.json"
     },
     "esp_wifi_sta_get_negotiated_phymode": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_sta_get_negotiated_phymode.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9107,14 +9108,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_sta_get_negotiated_phymode.json"
     },
     "esp_wifi_set_event_mask": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_event_mask.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9130,14 +9131,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_event_mask.json"
     },
     "esp_wifi_get_inactive_time": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_inactive_time.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9153,14 +9154,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_inactive_time.json"
     },
     "esp_wifi_get_mac": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_mac.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9176,14 +9177,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_mac.json"
     },
     "esp_wifi_set_channel": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_channel.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9199,14 +9200,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_channel.json"
     },
     "esp_wifi_set_dynamic_cs": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_dynamic_cs.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9222,14 +9223,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_dynamic_cs.json"
     },
     "esp_wifi_set_vendor_ie_cb": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "2/2",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_vendor_ie_cb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9245,7 +9246,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_vendor_ie_cb.json"
     },
     "esp_wifi_deauth_sta": {
       "archive": "libnet80211.a",
@@ -9275,7 +9276,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_force_wakeup_acquire.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9291,14 +9292,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_force_wakeup_acquire.json"
     },
     "esp_wifi_force_wakeup_release": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_force_wakeup_release.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9314,14 +9315,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_force_wakeup_release.json"
     },
     "esp_wifi_get_channel": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_channel.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9337,7 +9338,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_channel.json"
     },
     "esp_wifi_internal_offchan_cancel": {
       "archive": "libnet80211.a",
@@ -9367,7 +9368,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "4/4",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_max_tx_power.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9383,14 +9384,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_max_tx_power.json"
     },
     "esp_wifi_set_ps": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_set_ps.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9406,7 +9407,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_set_ps.json"
     },
     "wifi_api_lock": {
       "archive": "libnet80211.a",
@@ -9482,7 +9483,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_country.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9498,14 +9499,14 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_country.json"
     },
     "esp_wifi_get_scan_parameters": {
       "archive": "libnet80211.a",
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; Verified against pinned retail RV32IMC body in Unicorn differential harness (Wave 29, ieee80211_api.o).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/esp_wifi_get_scan_parameters.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -9521,7 +9522,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/esp_wifi_get_scan_parameters.json"
     },
     "get_channel_max_bandwidth": {
       "archive": "libnet80211.a",
@@ -10287,7 +10288,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Core ieee80211 helper ieee80211_freedom_deinit from ieee80211.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_freedom_deinit.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -10303,7 +10304,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_freedom_deinit.json"
     },
     "ieee80211_freedom_init": {
       "archive": "libnet80211.a",
@@ -10356,7 +10357,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Core ieee80211 attach/mode/PMF function ieee80211_ifdetach from ieee80211.o.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ifdetach.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -10372,7 +10373,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ifdetach.json"
     },
     "ieee80211_rate_ref_init": {
       "archive": "libnet80211.a",
@@ -10586,7 +10587,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; independent RV32 differential pass on Wave 22 scan oracle",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_scan_deattach.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -10602,7 +10603,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_scan_deattach.json"
     },
     "scan_add_probe_ssid": {
       "archive": "libnet80211.a",
@@ -10862,7 +10863,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "3/3",
       "contract": "Rust port at the retail C ABI; void wifi_nvs_deinit(void)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_nvs_deinit.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -10878,7 +10879,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_nvs_deinit.json"
     },
     "wifi_nvs_get": {
       "archive": "libnet80211.a",
@@ -11161,7 +11162,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32IMC ABI and retail behavior verified by independent Unicorn differential oracle across all reachable branches and negative control.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_ap_reg_rxcb.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -11177,7 +11178,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_ap_reg_rxcb.json"
     },
     "hostap_handle_timer_process": {
       "archive": "libnet80211.a",
@@ -12127,7 +12128,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; Disable vendor LoRa on both interfaces during PHY teardown and return 0.",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_phy_deinit.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -12143,7 +12144,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_phy_deinit.json"
     },
     "ieee80211_phy_init": {
       "archive": "libnet80211.a",
@@ -12587,7 +12588,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "20/20",
       "contract": "Rust port at the retail C ABI; void * ieee80211_decap(uint8_t *, const uint8_t *, uint32_t, uint32_t)",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_decap.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -12603,7 +12604,7 @@
       "source_sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_decap.json"
     },
     "ieee80211_ccmp_decrypt": {
       "archive": "libnet80211.a",
@@ -13139,7 +13140,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "0/0",
       "contract": "Rust port at the retail C ABI; RV32-verified replacement for ieee80211_ioctl_deinit in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/ieee80211_ioctl_deinit.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -13155,7 +13156,7 @@
       "source_sha256": "de290bf9d13af0dd00564694d25067b7a92838e757d8c5dc1e692775c94a8483",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/ieee80211_ioctl_deinit.json"
     },
     "ieee80211_ioctl_init": {
       "archive": "libnet80211.a",
@@ -13254,7 +13255,7 @@
       "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
       "branch_coverage": "1/1",
       "contract": "Rust port at the retail C ABI; RV32-verified replacement for wifi_deinit in ieee80211_ioctl.o (Wave 30); the paired ESP32-C3 board run of wave30 linked this C (reach not shown).",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "ledger/receipts/esp32c3-rust/wifi_deinit.json",
       "evidence_strength": "strong",
       "language": "rust",
@@ -13270,7 +13271,7 @@
       "source_sha256": "de290bf9d13af0dd00564694d25067b7a92838e757d8c5dc1e692775c94a8483",
       "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
       "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-      "candidate_class": "oracle-only-no-hardware-reach"
+      "reach_receipt": "tools/reach-receipts/esp32c3-rust/wifi_deinit.json"
     },
     "wifi_disconnect_process": {
       "archive": "libnet80211.a",

@@ -83,9 +83,15 @@ def noise(name):
 
 # ---------------------------------------------------------------------------------------------- sources
 
+GENERATED = "targets/esp32c3/gen/data"   # git-ignored retail data regen-data.py writes from the SDK
+
+
 def mac_sources(repo=REPO):
-    """Every file the S3 MAC build compiles or includes: build_libs.py's source lists, our headers and
-    overrides, and build_libs.py itself."""
+    """Every tracked file the S3 MAC build compiles or includes: build_libs.py's source lists, our headers and
+    overrides, and build_libs.py itself. The retail data sources build_libs.py also compiles (GENERATED) are
+    left out: they are not in the repository, they are bound by the SDK and archive pins instead, and they hold
+    no function the signature describes. Their bytes depend on whether and how regen-data.py ran (tier 2 runs
+    it before this check), so hashing them made the binding depend on the order of the tier-2 steps."""
     sys.path.insert(0, str(repo / "targets/esp32s3"))
     try:
         import build_libs
@@ -99,7 +105,7 @@ def mac_sources(repo=REPO):
     files.update(base.rglob("*.h"))
     files.update((repo / "targets/esp32s3/overrides").rglob("*"))
     files.add(repo / "targets/esp32s3/build_libs.py")
-    return sorted(p for p in files if p.is_file())
+    return sorted(p for p in files if p.is_file() and not p.resolve().is_relative_to((repo / GENERATED).resolve()))
 
 
 def sources_sha256(repo=REPO):

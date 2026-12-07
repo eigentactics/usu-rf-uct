@@ -17521,14 +17521,16 @@ false
 },
 "ic_get_rssi": {
 "in": [
-0
+0,
+1
 ],
 "ret": true,
 "sites": [
 [
 "rc_get_trc",
 [
-0
+0,
+1
 ],
 true
 ]
@@ -18109,7 +18111,8 @@ false
 0,
 1,
 2,
-3
+3,
+4
 ],
 "ret": true,
 "sites": [
@@ -18119,7 +18122,8 @@ false
 0,
 1,
 2,
-3
+3,
+4
 ],
 false
 ]
@@ -30914,8 +30918,7 @@ false
 "lmacReleaseTxopQueue",
 [
 0,
-1,
-2
+1
 ],
 false
 ],
@@ -30927,16 +30930,15 @@ false
 2,
 3
 ],
-false
+true
 ],
 [
 "ppCalTxopDur",
 [
 0,
-1,
-2
+1
 ],
-false
+true
 ],
 [
 "ppProcessLifeTime",
@@ -32707,12 +32709,16 @@ false
 "sites": []
 },
 "pm_beacon_misc_process": {
-"in": [],
+"in": [
+0
+],
 "ret": true,
 "sites": [
 [
 "pm_beacon_timestamp_statistic",
-[],
+[
+0
+],
 false
 ]
 ]
@@ -35548,12 +35554,18 @@ true
 ]
 },
 "pm_on_data_tx": {
-"in": [],
+"in": [
+0,
+1
+],
 "ret": true,
 "sites": [
 [
 "pm_tx_data_process",
-[],
+[
+0,
+1
+],
 false
 ]
 ]
@@ -37353,10 +37365,18 @@ false
 0,
 1
 ],
-false
+true
 ],
 [
 "pm_wake_done",
+[
+0,
+1
+],
+false
+],
+[
+"pm_wake_up",
 [
 0,
 1
@@ -40410,12 +40430,20 @@ true
 "sites": []
 },
 "pp_register_tx_cb": {
-"in": [],
-"ret": false,
+"in": [
+0,
+1,
+2
+],
+"ret": true,
 "sites": [
 [
 "ppRegisterTxCallback",
-[],
+[
+0,
+1,
+2
+],
 false
 ]
 ]
@@ -40733,12 +40761,16 @@ false
 ]
 },
 "pp_unregister_tx_cb": {
-"in": [],
-"ret": false,
+"in": [
+0
+],
+"ret": true,
 "sites": [
 [
 "ppUnregisterTxCallback",
-[],
+[
+0
+],
 false
 ]
 ]
@@ -48261,7 +48293,7 @@ false
 "in": [
 2
 ],
-"ret": false,
+"ret": true,
 "sites": [
 [
 "memcpy",
@@ -48975,7 +49007,8 @@ false
 [
 "wDev_record_ftm_data_local",
 [
-0
+0,
+1
 ],
 false
 ]
@@ -49306,12 +49339,16 @@ true
 ]
 },
 "wdev_is_mgmt_hwdecr_enabled": {
-"in": [],
+"in": [
+0
+],
 "ret": true,
 "sites": [
 [
 "hal_crypto_mgmt_rx_enabled",
-[],
+[
+0
+],
 false
 ]
 ]
@@ -56796,6 +56833,6 @@ true
 ]
 }
 },
-"sources_sha256": "54746d910ec523ef7a40980454ffc127c270575130c95be25c6902a90fc43984",
+"sources_sha256": "b8f0230de9c51fe085d136e615753ffe6a699a4465906913fbf69088daad16db",
 "what": "our ESP32-S3 libnet80211/libpp/libcore: per-function interface facts (s3_glue.py)"
 }

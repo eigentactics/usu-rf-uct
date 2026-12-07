@@ -59,7 +59,8 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     $<$<BOOL:${C3_CANDIDATE2_WORKLOADS}>:C3_CANDIDATE2_WORKLOADS>
     $<$<BOOL:${C3_CANDIDATE3_WORKLOADS}>:C3_CANDIDATE3_WORKLOADS>
     $<$<BOOL:${C3_REACH_WORKLOADS}>:C3_REACH_WORKLOADS>
-    $<$<BOOL:${C3_PS_BCAST_PROBE}>:C3_PS_BCAST_PROBE>)
+    $<$<BOOL:${C3_PS_BCAST_PROBE}>:C3_PS_BCAST_PROBE>
+    $<$<BOOL:${C3_ESPNOW_SWEEP}>:C3_ESPNOW_SWEEP>)
 if(C3_CANDIDATE3_WORKLOADS)
     # esp_wps.h and esp_eap_client.h for the wpa2-hostapd steps.
     target_link_libraries(${COMPONENT_LIB} PRIVATE idf::wpa_supplicant)
@@ -77,6 +78,9 @@ if(C3_CANDIDATE3_WORKLOADS)
             set(qdbm 80)
         endif()
         target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_MESH C3_MESH_TX_QDBM=${qdbm})
+        if(C3_MESH_CHILDREN GREATER 1)
+            target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_MESH_CHILDREN=${C3_MESH_CHILDREN})
+        endif()
     endif()
 endif()
 if(C3_AP_SECURITY)

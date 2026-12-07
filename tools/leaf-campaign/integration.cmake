@@ -3109,6 +3109,13 @@ if(C3_RATE_PROBE AND "scan_parse_beacon" IN_LIST C3_RATE_HELPERS AND "scan_start
     string(APPEND watch_symbols "WATCH_SYMBOL(scan_parse_beacon)\n")
 endif()
 
+if(C3_NET80211_TRACE AND NOT C3_COVERAGE)
+    # Entry-traced libnet80211_rust.a (tools/net80211.cmake) reports through the probe's
+    # C3_COVERAGE first-caller table, keyed by function address: no trace-table reference can
+    # pull a port into the link or keep an unreferenced one alive.
+    message(FATAL_ERROR "C3_NET80211_TRACE requires C3_COVERAGE=ON")
+endif()
+
 if(C3_RATE_PROBE)
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/rate-symbols.inc" CONTENT "${trace_symbols}")
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/rate-watch.inc" CONTENT "${watch_symbols}")
@@ -5953,6 +5960,29 @@ if(C3_ROM_OVERRIDE AND C3_ROM_OVERRIDE_OPT)
         set_property(SOURCE "${C3_RATE_SOURCE_DIR}/${stem}.c" TARGET_DIRECTORY ${main_lib} APPEND PROPERTY
                      COMPILE_OPTIONS ${C3_ROM_OVERRIDE_OPT})
     endforeach()
+endif()
+
+# C3_WRAP_TRACE_DIR (opt-in, C3 reach lane): register-neutral entry trampolines from tools/wrap_trace.py
+# for bodies C3_COVERAGE cannot instrument. Each trampoline object is pulled only when a caller references
+# its body (the linker rewrites those references to __wrap_<body>).
+if(C3_WRAP_TRACE_DIR)
+    file(GLOB c3w_sources "${C3_WRAP_TRACE_DIR}/c3w_*.S")
+    target_sources(${main_lib} PRIVATE ${c3w_sources} "${C3_WRAP_TRACE_DIR}/c3w_dump.c")
+    file(READ "${C3_WRAP_TRACE_DIR}/wrap-symbols.txt" c3w_symbols)
+    string(STRIP "${c3w_symbols}" c3w_symbols)
+    foreach(symbol IN LISTS c3w_symbols)
+        target_link_options(${main_lib} INTERFACE "LINKER:--wrap=${symbol}")
+    endforeach()
+    target_compile_definitions(${main_lib} PRIVATE C3_WRAP_TRACE)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${C3_WRAP_TRACE_DIR}/wrap-symbols.txt")
+    if(NOT C3_RATE_PROBE)
+        # No diagnostic probe to call the dump (the BLE workloads): a task dumps every 2 s.
+        if(C3_COVERAGE)
+            message(FATAL_ERROR "C3_WRAP_TRACE_DIR without C3_RATE_PROBE cannot be combined with C3_COVERAGE (both wrap app_main)")
+        endif()
+        target_sources(${main_lib} PRIVATE "${C3_WRAP_TRACE_DIR}/c3w_task.c")
+        target_link_options(${main_lib} INTERFACE "LINKER:--wrap=app_main")
+    endif()
 endif()
 
 # C3_COVERAGE comes last: it flags sources already in ${main_lib}, and the BT controller bodies

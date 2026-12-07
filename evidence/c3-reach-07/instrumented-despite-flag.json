@@ -1,0 +1,275 @@
+{
+ "_doc": "c3-reach-07: reached libespnow candidates that tools/coverage_unsafe.py flagged but were instrumented (coordinator ruling, 2026-12-06). Parity: audits-and-parity.json.",
+ "bodies": {
+  "esp_now_fetch_peer": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_get_peer": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_get_user_oui": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_get_version": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_is_peer_exist": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_set_peer_rate_config": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_set_user_oui": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_set_wake_window": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "esp_now_unregister_send_cb": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 0,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ]
+  },
+  "mt_copy_peer": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_fetch_peer": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_get_key_idx.constprop.0": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail body or C definition not found (fail closed)",
+   "declared": null,
+   "retail_uses": null
+  },
+  "mt_get_peer": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_get_peer_info": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_get_user_oui": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "mt_get_version": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_set_peer_rate_config": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "mt_set_user_oui": {
+   "rounds": [
+    "espnow-sweep-20261207T001457"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares",
+   "declared": 1,
+   "retail_uses": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ }
+}

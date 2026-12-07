@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "btdm_controller_init",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "arch_main.o",
+  "section": ".text.btdm_controller_init",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "34ed0ebafc7ca103643e262d05095233413d6206d2f3bcb24dee05b72e0bbee8",
+   "caller": "esp_bt_controller_init",
+   "site": null,
+   "workload": "c3-reach-09/ble-rich-trace-20261207T011159",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-09/ble-rich-trace-20261207T011159/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

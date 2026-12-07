@@ -69,6 +69,18 @@ target_compile_options(c3_net80211_selected PRIVATE
 idf_build_get_property(c3_net80211_config_dir CONFIG_DIR)
 target_include_directories(c3_net80211_selected PRIVATE "${c3_net80211_config_dir}")
 
+# C3_NET80211_TRACE (reach images only, never shipped): link each Rust port built with its entry
+# probe (build-object.py --trace) so the diagnostic can report its on-board caller. The untraced
+# twin of every port is still rebuilt from the same source and must reproduce its receipt's
+# object hash first, so the traced object differs from the graded one only by the probe call.
+option(C3_NET80211_TRACE "With C3_NET80211=rust: link entry-traced Rust objects (reach images only)" OFF)
+if(C3_NET80211_TRACE AND NOT C3_NET80211 STREQUAL "rust")
+    message(FATAL_ERROR "C3_NET80211_TRACE requires C3_NET80211=rust")
+endif()
+if(C3_NET80211_TRACE AND NOT C3_RATE_PROBE)
+    message(FATAL_ERROR "C3_NET80211_TRACE requires C3_RATE_PROBE=ON (the probe defines the entry hook)")
+endif()
+set(C3_NET80211_TRACED_SYMBOLS "")
 set(c3_net80211_rust_outputs "")
 foreach(row IN LISTS C3_NET80211_RUST_OBJECTS)
     string(REPLACE "|" ";" fields "${row}")
@@ -76,6 +88,32 @@ foreach(row IN LISTS C3_NET80211_RUST_OBJECTS)
     list(GET fields 1 expected_hash)
     set(object "${c3_net80211_dir}/rust/${symbol}.o")
     set(manifest "${c3_net80211_dir}/rust/${symbol}.json")
+    if(C3_NET80211_TRACE)
+        set(untraced "${c3_net80211_dir}/rust-untraced/${symbol}.o")
+        set(untraced_manifest "${c3_net80211_dir}/rust-untraced/${symbol}.json")
+        add_custom_command(
+            OUTPUT "${untraced}" "${untraced_manifest}" "${object}" "${manifest}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${c3_net80211_dir}/rust"
+                    "${c3_net80211_dir}/rust-untraced"
+            COMMAND "${C3_REPO_DIR}/targets/esp32c3/rust/build-object.py" "${symbol}"
+                    --output "${untraced}" --manifest "${untraced_manifest}"
+                    --expect-object-sha256 "${expected_hash}"
+            COMMAND "${C3_REPO_DIR}/targets/esp32c3/rust/build-object.py" "${symbol}"
+                    --output "${object}" --manifest "${manifest}" --trace
+            DEPENDS
+                "${C3_REPO_DIR}/targets/esp32c3/rust/build-object.py"
+                "${C3_REPO_DIR}/targets/esp32c3/rust/src/lib.rs"
+                "${C3_REPO_DIR}/targets/esp32c3/rust/Cargo.toml"
+                "${C3_REPO_DIR}/targets/esp32c3/rust/Cargo.lock"
+                "${C3_REPO_DIR}/targets/esp32c3/rust/rust-toolchain.toml"
+                "${C3_REPO_DIR}/ledger/receipts/esp32c3-rust/${symbol}.json"
+            VERBATIM)
+        set_source_files_properties("${object}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+        target_sources(c3_net80211_selected PRIVATE "${object}")
+        list(APPEND c3_net80211_rust_outputs "${object}" "${manifest}" "${untraced}" "${untraced_manifest}")
+        list(APPEND C3_NET80211_TRACED_SYMBOLS "${symbol}")
+        continue()
+    endif()
     add_custom_command(
         OUTPUT "${object}" "${manifest}"
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${c3_net80211_dir}/rust"

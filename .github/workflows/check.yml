@@ -40,6 +40,9 @@ jobs:
     # Paths are set from the shell (GITHUB_ENV), never written as literals: env: values are not shell-expanded.
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the C3 rebind check recompiles each rebound source as it was before its edit.
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.11.2"

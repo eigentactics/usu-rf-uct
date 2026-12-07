@@ -15,7 +15,16 @@
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/wdev_is_mgmt_hwdecr_enabled.c",
-  "published_sha256": "e8d660d5a29d175479c485c522c4070dce81b9f44eada54d1cb1c2fda337c7ab",
+  "published_rebind": [
+   {
+    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
+    "from": "e8d660d5a29d175479c485c522c4070dce81b9f44eada54d1cb1c2fda337c7ab",
+    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D8)",
+    "rv32_object_sha256": "ead7865231d43c63a6ab25c701fc907ae75bde2afd7f9e2ce3e0bab150d6ab20",
+    "to": "c4df0a312d145f596abf1cac5ef4fa9cfed650a9784c9618a6fa970903e13ac7"
+   }
+  ],
+  "published_sha256": "c4df0a312d145f596abf1cac5ef4fa9cfed650a9784c9618a6fa970903e13ac7",
   "sha256": "e943ec595220b981bfd70ea11e9fb256e7ff4da41e7488b0304684fda934b1ec"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"

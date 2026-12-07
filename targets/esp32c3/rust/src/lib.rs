@@ -790,7 +790,7 @@ macro_rules! trace_entry {
     ($function:ident) => {
         #[cfg(rust_trace)]
         unsafe {
-            trace_entry($function as *const ());
+            crate::trace_entry($function as *const ());
         }
     };
 }
@@ -8354,7 +8354,8 @@ pub unsafe extern "C" fn rust_scan_parse_ht2040_coex(parsed: *const u8) -> c_int
     trace_entry!(rust_scan_parse_ht2040_coex);
     let sta = unsafe { ic_pointer(0x10).cast::<u8>() };
     let bss = unsafe { ptr::read_unaligned(sta.add(0xe4).cast::<*mut u8>()) };
-    if bss.is_null() || unsafe { ptr::read(sta.add(0x98)) } != 5 {
+    // Retail compares the whole 32-bit state word (`lw`), not its low byte.
+    if bss.is_null() || unsafe { ptr::read_unaligned(sta.add(0x98).cast::<u32>()) } != 5 {
         return 0;
     }
     let htcap = unsafe { ptr::read_unaligned(parsed.add(68).cast::<*const u8>()) };

@@ -1,0 +1,18 @@
+{
+ "ble_peer": "c3-central",
+ "channel": null,
+ "images": {
+  "retail": "7c4c80da88bc7cd8859aefaf0fbd153541de3f98aa14845dddc6daa2eb76afcb",
+  "source": "34ed0ebafc7ca103643e262d05095233413d6206d2f3bcb24dee05b72e0bbee8"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-rich",
+  "ble-tx=0dBm",
+  "c3-peer",
+  "smp",
+  "wrap-trace=libbtdm_app"
+ ]
+}
