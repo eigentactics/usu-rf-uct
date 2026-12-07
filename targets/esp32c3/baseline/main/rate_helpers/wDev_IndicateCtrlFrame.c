@@ -23,7 +23,15 @@ static inline uint32_t ctrl_load_word(const void *p)
     return *(const ctrl_word *)p;
 }
 
-void wDev_IndicateCtrlFrame(void *arg0, uint32_t arg1,
+/* S3 (Xtensa): retail returns 1 on every exit, and wDev_ProcessRxSucData branches on it, so the Xtensa build
+ * returns it (S3 port-glue audit L1). The RV32 body keeps its void prototype and sets a0 in asm. */
+#ifndef __riscv
+#define CTRL_FRAME_RESULT uint32_t
+#else /* __riscv */
+#define CTRL_FRAME_RESULT void
+#endif /* __riscv */
+
+CTRL_FRAME_RESULT wDev_IndicateCtrlFrame(void *arg0, uint32_t arg1,
                             uint32_t count, uint32_t arg3)
 {
     (void)arg0;
@@ -76,7 +84,7 @@ void wDev_IndicateCtrlFrame(void *arg0, uint32_t arg1,
 done:
     /* The original sets a0 on every exit despite its void prototype. */
 #ifndef __riscv
-
+    return 1;
 #else /* __riscv */
     __asm__ volatile ("li a0, 1" ::: "a0");
 #endif /* __riscv */
