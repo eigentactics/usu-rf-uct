@@ -899,6 +899,25 @@ mod ieee80211_ht_member;
 mod ieee80211_sta_member;
 
 #[cfg(any(
+    port_name = "send_wake_null_timeout",
+    port_name = "sta_sa_query_timeout",
+    port_name = "sta_try_sa_query",
+    port_name = "sta_assoc_comeback",
+    port_name = "send_wake_null_timeout_process",
+    port_name = "sta_is_11r_enabled",
+    port_name = "sta_recv_ctl",
+    port_name = "ieee80211_parse_obss_scan_param",
+    port_name = "ieee80211_set_bss_max_idle_period",
+    port_name = "sta_michael_mic_failure",
+    port_name = "sta_auth_ft",
+    port_name = "sta_retry_assoc",
+    port_name = "sta_sa_query_process_timeout",
+    port_name = "sta_try_sa_query_process",
+    port_name = "update_cs_thres",
+))]
+mod ieee80211_sta_rx;
+
+#[cfg(any(
     port_name = "ftm_get_resp_session_for_peer",
     port_name = "ftm_initiator_cleanup",
     port_name = "ftm_initiator_negotiate_session",

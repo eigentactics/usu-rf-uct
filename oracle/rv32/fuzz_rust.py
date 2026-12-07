@@ -146,7 +146,9 @@ class Fuzzer:
             self.seeds.append((tuple(args), ranges))
             return args, memory
 
-        self.cases = list(T.cases(name, ARENA, V.NVS, V.IC, recording_case))
+        # The family cases only: standing fuzzer-found cases are diffs on these and are not
+        # built through case().
+        self.cases = list(T._cases(name, ARENA, V.NVS, V.IC, recording_case))
         if len(self.cases) != len(self.seeds):
             raise SystemExit(f"{name}: its fixture does not build every case through case()")
         self.pointer_offsets = set()
