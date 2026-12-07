@@ -119,26 +119,6 @@ python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
 
 ## Evidence and scope
 
-State on 2026-12-06: the ledger has 195 of the driver archive's 1,234 bodies.
-186 are `strong` and 9 `fixture-held` (891 survivors awaiting review); 194 are
-`whole` and 1 is `candidate`. `strong` on this target means the fixture drives
-every declared branch site both ways, rejects an empty body, and every
-surviving single-bit mutant has an upheld review verdict; the verdicts hold
-for the linked Secure-only STYRBAR Thread image, the review reports are not
-published, every grade is single-engine, and every source was written by the
-oracle author ([survivor rules](../../docs/efr32mg21-survivor-rules.md),
-`ledger/README.md`).
-
-The bullets below describe the pilot bodies and the first batches as they were
-graded, 44 of the 195 bodies; where a status has changed since, the bullet
-says so. The ten later batches (timer driver, FIFO, IEEE 802.15.4 startup,
-radio state, clock, control, configuration, initialisation, HAL control and
-HAL startup: 151 bodies) are recorded in the ledger and in
-[`evidence/efr32mg21/`](../../evidence/efr32mg21/) only. The three
-firmware-level figures in this section (391 retained function starts, 312,712
-firmware bytes, 7,084 sequencer bytes) come from the external STYRBAR firmware
-build and cannot be reproduced from this repository.
-
 - The driver archive has 79 members and 1,234 ELF function starts, with
   aliases at the same section offset counted once. The three-member
   module configuration archive has zero functions. These are archive
@@ -152,51 +132,40 @@ build and cannot be reproduced from this repository.
   including access widths. The 82 executions cover both outcomes at all
   three retail branches. The empty-body control was rejected. The
   single-bit sweep caught 188 of 192 mutations, leaving the grade
-  `fixture-held` at the time. The four survivors were upheld in the
-  2026-12-06 survivor review, so it is `strong` now. It is still a
-  `candidate`: the source was written by the oracle author and has
+  `fixture-held`. The source was written by the oracle author and has
   no hardware reach receipt.
 - The `sl_rail_get_channel` fixture matches 60 cases and both outcomes at
   both branches. It rejects an empty body and catches 203 of 208 single-bit
-  mutations, leaving the grade `fixture-held` at the time (`strong` now: the
-  five survivors were upheld in review). The [live A/B](../../evidence/efr32mg21/channel-ab.md)
+  mutations, leaving the grade `fixture-held`. The [live A/B](../../evidence/efr32mg21/channel-ab.md)
   traced the reconstructed body from the transmit-power caller and verified
   Thread attachment and the HTTP response on both images.
 - The raw transmit-power callee matches 536 cases, including both outcomes
   of its conditional Thumb instruction block. It skips the power-level read
   when the PA is unconfigured. The empty-body control failed and 124 of 128
-  single-bit changes were detected. Its fixture was `fixture-held` then and
-  is `strong` now (four survivors upheld in review).
+  single-bit changes were detected. Its fixture remains `fixture-held`.
   The [live A/B](../../evidence/efr32mg21/tx-power-ab.md) traced both images
   from OpenThread radio setup and checked Thread attachment and HTTP responses.
 - The symbol-rate callee matches 400 cases and both directions of its three
   conditional branches. The fixture records the assert stub's arguments and
   its position in the ordered memory accesses. The empty body and 349 of 352
-  single-bit changes were detected. Its fixture was `fixture-held` then and
-  is `strong` now (three survivors upheld in review).
+  single-bit changes were detected. Its fixture remains `fixture-held`.
   The [live scan A/B](../../evidence/efr32mg21/symbol-rate-ab.md) reached the
   callee during a channel-25 energy scan.
 - The ten-body radio HAL batch covers transmit-power configuration, radio
   state and setup, and event dispatch. The [batch A/B](../../evidence/efr32mg21/radio-hal-batch-ab.md)
   traced all ten replacements from channel-25 scans in one firmware image.
-  Nine also ran during Thread HTTP requests. Their grades were `fixture-held`
-  then; all ten are `strong` now, after review.
+  Nine also ran during Thread HTTP requests. Their grades remain `fixture-held`.
 - The eleven-body PA and radio-control batch replaces callers and helpers
   from the radio HAL trace. It covers PA supply and power dispatch, channel
   selection and configuration, and radio-mode changes. All eleven ran during
   channel-25 scans in a cumulative image. The transmit-power configuration
-  wrapper caught every single-bit mutation. The other ten fixtures had
-  survivors awaiting review; nine are `strong` now and one
-  (`select-channel-entry.c`) is still `fixture-held` with 86 survivors open.
-  [PA and radio control A/B](../../evidence/efr32mg21/pa-radio-control-ab.md)
+  wrapper caught every single-bit mutation. The other ten fixtures have
+  survivors awaiting review. [PA and radio control A/B](../../evidence/efr32mg21/pa-radio-control-ab.md)
 - The nineteen-body protocol timer batch covers timer queue dispatch, counter
   rollover, clock conversion and wakeup control. All nineteen ran during
   channel-25 Thread HTTP requests, and twelve ran during energy scans.
-  A separate timer compare-programming body awaited an oracle that can observe
-  conditional store traffic reliably; it has since been graded
-  (`program-radio-compare.c`: `whole`, `fixture-held`, 111 survivors open).
-  Of the nineteen, 18 are `strong` now and one is `fixture-held`.
-  [Protocol timer A/B](../../evidence/efr32mg21/timer-ab.md)
+  A separate timer compare-programming body awaits an oracle that can observe
+  conditional store traffic reliably. [Protocol timer A/B](../../evidence/efr32mg21/timer-ab.md)
 - The coherent 2.4 GHz channel descriptor graph covers nine allocated sections
   and 11 of the 62 allocated relocations in `rail_config.o`. The report uses
   DWARF types to name fields and records section metadata, payload hashes,

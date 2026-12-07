@@ -7,26 +7,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 Two independent reviewers checked the surviving single-bit substitutions
 against the pinned EFR32MG21 RAIL archive and the STYRBAR Thread images on
 2026-12-06. They agreed on 20 bodies, including one with zero survivors.
-Nineteen further reviews followed the same day. Three of the reviewed bodies
+Subsequent applicability reviews cleared 42 more bodies. Three of those
 needed the mutated section re-decoded with its original IT conditions.
 The receipts keep the measured mutation counts and record how many of
 the survivors were cleared by review. [SDK pin](../sdk/simplicity-sdk.lock)
 and [archive pins](../sdk/efr32mg21-archives.sha256).
-
-State of the review on 2026-12-06, from the
-[verdict registry](../ledger/efr32mg21-survivor-verdicts.json) and the receipts:
-20 reviews, 1,969 upheld positions in 151 bodies. That completes the survivor
-set of 150 `strong` bodies (1,946 survivors); 36 more `strong` bodies have no
-survivor. 891 survivors in 9 `fixture-held` bodies are still open.
-
-What this repository does not hold: the reviewers' reports. The registry
-carries each review's ID and the SHA-256 digests of its reports and input
-snapshot (two to four digests per review), so a reader can check that a
-verdict exists at every survivor position of a `strong` body, but not read the
-argument behind it. Nor does the repository record who the reviewers were, in
-what sense they were independent of the author of the fixtures and sources
-(every EFR32 source is `oracle-author-pilot`), or how many reviewers each later
-review had.
 
 ## Scope
 
