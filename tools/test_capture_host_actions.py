@@ -128,6 +128,12 @@ class SleepWindowTest(unittest.TestCase):
         self.assertIn(b"HOST serial reopened after an announced sleep window", out)
         self.assertIn(b"LS after 0", out)
 
+    def test_silent_reopen_is_retried(self):
+        # The first reopen lands while the chip is still waking: retry while silent within the grace.
+        out = self.lines([[b"SLEEPWINDOW ms=200\n"], [], [b"LS after 0\n"]], seconds=2.5)
+        self.assertGreaterEqual(out.count(b"HOST serial reopened after an announced sleep window"), 2)
+        self.assertIn(b"LS after 0", out)
+
     def test_unannounced_loss_still_raises(self):
         lost = cpp.serial.SerialException("device disconnected")
         with self.assertRaises(cpp.serial.SerialException):

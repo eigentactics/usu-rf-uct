@@ -213,14 +213,16 @@ def serial_lines(port, deadline):
     sleep with "SLEEPWINDOW ms=N" (N at most 10000) gets N ms plus 5 s of grace: a serial error in that
     window reopens the port (logged as a "HOST serial reconnected" line) instead of ending the capture.
     The link can also go silent without an error (the open descriptor stops delivering), so once the
-    announced N ms have passed the port is reopened once anyway. Outside an announced window a serial
-    error propagates as before (a board reset)."""
+    announced N ms have passed the port is reopened, and again after each further second of silence
+    while the grace period lasts (the chip may still be waking at the first reopen). Outside an
+    announced window a serial error propagates as before (a board reset)."""
     while not port.exists() and time.monotonic() < deadline:
         time.sleep(0.1)
     grace_until = 0.0
     reopen_at = None
     pending = b""
     first = True
+    first_read_seen = True  # False after a SLEEPWINDOW line until the board is heard again
     while time.monotonic() < deadline:
         reader = serial.Serial(baudrate=115200, timeout=0.5)
         reader.port = str(port)
@@ -232,11 +234,18 @@ def serial_lines(port, deadline):
         first = False
         try:
             with reader:
+                opened = time.monotonic()
                 while time.monotonic() < deadline:
-                    if reopen_at is not None and time.monotonic() >= reopen_at:
+                    now = time.monotonic()
+                    if reopen_at is not None and now >= reopen_at:
                         reopen_at = None
-                        break  # the announced window has passed: reopen once
-                    pending += reader.read(reader.in_waiting or 1)
+                        break  # the announced window has passed: reopen
+                    if reopen_at is None and not first_read_seen and now < grace_until and now - opened > 1.0:
+                        break  # still silent inside the grace period: reopen again
+                    chunk = reader.read(reader.in_waiting or 1)
+                    if chunk:
+                        first_read_seen = True
+                    pending += chunk
                     while b"\n" in pending:
                         line, pending = pending.split(b"\n", 1)
                         line = line.rstrip(b"\r")
@@ -244,6 +253,7 @@ def serial_lines(port, deadline):
                             window = min(int(m[1]), 10000) / 1000
                             grace_until = time.monotonic() + window + 5
                             reopen_at = time.monotonic() + window
+                            first_read_seen = False
                         yield line
                 else:
                     return
