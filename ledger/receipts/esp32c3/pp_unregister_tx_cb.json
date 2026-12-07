@@ -7,25 +7,34 @@
   "section": ".text.pp_unregister_tx_cb"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 5,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pp_unregister_tx_cb",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pp_unregister_tx_cb.c",
-  "published_rebind": [
-   {
-    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
-    "from": "6c0080d9376719979d6eb1f5d17a406aaf81f573594ff90ebaec665662c16840",
-    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D6)",
-    "rv32_object_sha256": "937cb5ab433c567dbeaf3122864d4c8780767b889572bc956422fb01b9176171",
-    "to": "7fa7cb5f376600e445defd3395f35d313ce76ce3fd1032806c6d26085fd0b4b9"
-   }
-  ],
   "published_sha256": "7fa7cb5f376600e445defd3395f35d313ce76ce3fd1032806c6d26085fd0b4b9",
-  "sha256": "868eba78560a69ba95608ca009c880abcf982771947c441bff1bd9bcde79ec90"
+  "sha256": "7fa7cb5f376600e445defd3395f35d313ce76ce3fd1032806c6d26085fd0b4b9"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

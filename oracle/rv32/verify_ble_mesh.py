@@ -1146,6 +1146,22 @@ def verify_one(key: str, fn: str, member: str, cand_path: Path, arch_path: Path,
         return branch_verdict(key, rm, f"ok_cases={ok_cases}", domain)
 
 
+def oracle_identity(fn, candidate):
+    """The files this grade read, as verify.py's receipts record them (C3 reproducibility, 2026-12-07): this
+    verifier, its assembly support, the repo modules it loaded, and the searched case pool it replayed;
+    plus the candidate's bytes."""
+    import hashlib
+    repo = HERE.parents[1]
+    files = {HERE / "verify_ble_mesh.py", HERE / "support.S", HERE / "ble_mesh_cases" / f"{fn}.json"}
+    for module in list(sys.modules.values()):
+        path = getattr(module, "__file__", None)
+        if path and Path(path).resolve().is_relative_to(repo) and "site-packages" not in path:
+            files.add(Path(path).resolve())
+    return {"oracle_files": {str(f.relative_to(repo)): hashlib.sha256(f.read_bytes()).hexdigest()
+                             for f in sorted(files) if f.is_file()},
+            "source_sha256": hashlib.sha256(candidate.read_bytes()).hexdigest()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--compressed", action="store_true")
@@ -1162,7 +1178,8 @@ def main():
         evidence = {}
         k, st, msg = verify_one(args.fn, args.fn, args.member, Path(args.cand), arch, args.compressed, evidence=evidence)
         if args.receipt:
-            Path(args.receipt).write_text(json.dumps({"target": k, "outcome": st, "diagnostic": msg, **evidence}, indent=2) + "\n")
+            Path(args.receipt).write_text(json.dumps({"target": k, "outcome": st, "diagnostic": msg, **evidence,
+                                                      **oracle_identity(args.fn, Path(args.cand))}, indent=2) + "\n")
             raise SystemExit(0 if st == "accepted" else 1)
         print(json.dumps([k, st, msg], indent=2))
         return

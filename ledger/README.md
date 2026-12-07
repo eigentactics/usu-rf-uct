@@ -71,7 +71,7 @@ fields that are deterministic, privacy-safe and free of vendor bytes:
 | `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
 | `fixture` | fixture validation digest and case-set digest where recorded, case count, S3 held state and unclassified survivor count; S3 `validated` (a known-correct source was accepted under the fixture and its wrong-C mutants rejected: C3 source, coordinator smoke, or `graded-source`, see `oracle/xtensa/oracle/validations.py`) and, for void bodies, `result_basis` (the caller-scan counts behind the void decision) |
 | `mutation_sweep` | S3 has tried, caught, per-kind counts, survivor count and classes, and approval. EFR32 also records the SHA-256 of the sorted survivor coordinates. |
-| `outcome`, `evidence_strength`, `branch_coverage`, `date` | as graded and as the ledger states |
+| `outcome`, `evidence_strength`, `branch_coverage`, `date` | as graded. A non-historical C3 receipt states the ledger's `evidence_strength` and `coverage`, or the ledger records the change (an audit or reproduction note naming the new strength; `promoted`/`demoted` for coverage); `tools/grade_receipts.py check` enforces it in tier 1. A C3 reproduction receipt states the weaker of the old label and today's grade, with today's `branch_coverage`. Historical receipts are exempt; the check prints how many of them differ from the ledger |
 
 Receipts omit retail observation bytes, disassembly, case inputs and outputs, survivor sites and
 negative-control details. Most C3 grades predate committed per-body receipts: their receipts say

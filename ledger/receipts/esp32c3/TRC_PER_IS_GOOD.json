@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 303,
+  "digest": "7db14dbb5baf165d624731b53bbf1ba91b71e7a31a86e3b58660f3d32ea35d89"
+ },
+ "historical": false,
  "ledger_key": "TRC_PER_IS_GOOD",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "1c693183f3695505d0464407aa254426164c115865019bf4020f4939e0e4ebaa",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/TRC_PER_IS_GOOD.c",
   "published_sha256": "20da6ca9b5a4aaf27fc60cacad1d559f05baf0262145655966c6fb0355f7c92e",
-  "sha256": "3d6590f165c0eb2eb8fcfe02b77f570bfb095a568e5414bfa7499e833c4efff7"
+  "sha256": "20da6ca9b5a4aaf27fc60cacad1d559f05baf0262145655966c6fb0355f7c92e"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

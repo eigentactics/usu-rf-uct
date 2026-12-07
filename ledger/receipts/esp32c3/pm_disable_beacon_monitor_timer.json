@@ -7,16 +7,34 @@
   "section": ".wifislprxiram.29"
  },
  "branch_coverage": "3/3",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 4,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_disable_beacon_monitor_timer",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_disable_beacon_monitor_timer.c",
   "published_sha256": "5043a3c92b062e67f2228c5d585ce191cf70b1981530e82004cd5a924989dc42",
-  "sha256": "8a9cbfd5ab52e82fee94e7422d67d596c2335e06df651fab6f1e9126ef5e36e8"
+  "sha256": "5043a3c92b062e67f2228c5d585ce191cf70b1981530e82004cd5a924989dc42"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

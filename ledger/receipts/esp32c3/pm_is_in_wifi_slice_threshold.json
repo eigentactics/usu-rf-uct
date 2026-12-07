@@ -7,16 +7,34 @@
   "section": ".text.pm_is_in_wifi_slice_threshold"
  },
  "branch_coverage": "11/11",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 22,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_is_in_wifi_slice_threshold",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_is_in_wifi_slice_threshold.c",
   "published_sha256": "cb4aefe872064e2e441d22ebcd524fedd2cac363cd8e835de4fd78075da1a2aa",
-  "sha256": "d5c34b357207ba8b4715ea52b8e92c7dcf0e75908dd214fa4299fec5400fd8cc"
+  "sha256": "cb4aefe872064e2e441d22ebcd524fedd2cac363cd8e835de4fd78075da1a2aa"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

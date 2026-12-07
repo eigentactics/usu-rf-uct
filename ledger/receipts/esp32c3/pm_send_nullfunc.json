@@ -7,16 +7,34 @@
   "section": ".text.pm_send_nullfunc"
  },
  "branch_coverage": "2/2",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_send_nullfunc",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_send_nullfunc.c",
   "published_sha256": "3ba2ac84422f78cd43db37c51917f5cb3eb16f1f26253d70edb704f1bd499833",
-  "sha256": "1f734fef46711ff06959763d9cb1956dba23840f923901025275d39e8e58bf51"
+  "sha256": "3ba2ac84422f78cd43db37c51917f5cb3eb16f1f26253d70edb704f1bd499833"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

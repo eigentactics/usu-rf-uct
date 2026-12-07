@@ -7,16 +7,34 @@
   "section": ".wifiextrairam.19"
  },
  "branch_coverage": "14/14",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 17,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ppProcTxDone",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ppProcTxDone.c",
   "published_sha256": "d44a0a8cc70aea86808e162c556bfe8ae7b3ee75abe8e06e3eedd8f7d34c5ffe",
-  "sha256": "16ccb0f01ec5ac9fd2708991dd969979e28bef348bfd2246f715d7ee5c71cf39"
+  "sha256": "d44a0a8cc70aea86808e162c556bfe8ae7b3ee75abe8e06e3eedd8f7d34c5ffe"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
