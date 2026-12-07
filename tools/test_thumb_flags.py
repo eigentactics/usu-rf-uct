@@ -20,9 +20,10 @@ Inbound = namedtuple("Inbound", "pc kind")
 class Image:
     """The part of a linked image the walk uses, built from an objdump-style listing."""
 
-    def __init__(self, listing, functions, *, taken=(), writes=()):
+    def __init__(self, listing, functions, *, taken=(), writes=(), unsized=None):
         self.instructions = parse_listing(listing)
         self.functions = {pc: Function(pc, size, (name,)) for name, (pc, size) in functions.items()}
+        self.symbols = {name: {pc} for name, pc in (unsized or {}).items()}
         self.roots = set()
         self.taken = set(taken)
         self.flag_writers = set(writes)
@@ -30,10 +31,6 @@ class Image:
         for instruction in self.instructions.values():
             if instruction.target is not None:
                 self.inbound[instruction.target].append(Inbound(instruction.pc, instruction.op))
-
-    def owner(self, pc):
-        return next((function for function in self.functions.values()
-                     if function.pc <= pc < function.pc + function.size), None)
 
     def _address_taken(self, pc):
         return pc in self.taken
@@ -106,6 +103,8 @@ class FlagUse(unittest.TestCase):
         self.assertEqual(self.use("it hi"), (frozenset("CZ"), frozenset()))
         self.assertEqual(self.use("bne.n 10 <x>"), (frozenset("Z"), frozenset()))
         self.assertEqual(self.use("mrs r0, apsr"), (NZCV, frozenset()))
+        self.assertEqual(self.use("mrs r2, psp"), (frozenset(), frozenset()))
+        self.assertEqual(self.use("mrs r0, primask"), (frozenset(), frozenset()))
         self.assertEqual(self.use("vselge.f32 s0, s1, s2"), (frozenset("NV"), frozenset()))
 
     def test_an_unmodeled_instruction_keeps_the_flags_live(self):
@@ -178,6 +177,20 @@ class Closure(unittest.TestCase):
         self.assertFalse(result["holds"])
         self.assertEqual(result["call_reads"], {0x52: frozenset("N")})
         self.assertEqual(result["indirect_calls"], 1)
+
+    def test_a_function_without_a_size_is_checked_as_well(self):
+        # `early` reads Z first.  Known only as a call target or as an unsized symbol, it still breaks the fact.
+        listing = ("  30: f000 f806\tbl 40 <early>\n  34: 2800\tcmp r0, #0\n  36: 4770\tbx lr\n"
+                   "  40: bf08\tit eq\n  42: 2001\tmoveq r0, #1\n  44: 4770\tbx lr\n")
+        called = Image(listing, {"quiet": (0x30, 8)})
+        self.assertEqual(closure(called)["entry_reads"], {0x40: frozenset("Z")})
+        self.assertEqual((closure(called)["entries"], closure(called)["unsized_entries"]), (2, 1))
+        lone = Image(listing.split("  40:")[0] + "  40:" + listing.split("  40:")[1], {"quiet": (0x30, 8)},
+                     unsized={"early": 0x40})
+        self.assertFalse(closure(lone)["holds"])
+        # An unsized symbol inside a sized function does not split it.
+        inner = Image(listing, {"quiet": (0x30, 8)}, unsized={"label": 0x34})
+        self.assertEqual(closure(inner)["entries"], 2)
 
     def test_a_caller_that_reads_after_the_call_is_an_entry_read_too(self):
         # `caller` may be reading its own incoming C, passed through a callee that writes no flag.

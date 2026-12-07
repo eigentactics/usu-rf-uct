@@ -3097,7 +3097,7 @@
       "source_kind": "oracle-author-pilot",
       "contract": "Validate and save the RSSI offset or set its live RAC field while the radio is idle.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d02596bebc40577addedcb0f3fcccabb.json",
-      "notes": "61 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Cases with other old values of the RAC field kill five mask mutations that the linked proposal checker found observable; 56 single-bit mutation survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
     },
     "sli_rail_2a4da4d01b26a7f90998f094ef0d126c": {
       "archive": "librail_module_efr32xg21_gcc_release.a",

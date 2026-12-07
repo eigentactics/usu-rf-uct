@@ -76,6 +76,59 @@ class RuleFromMeasurement(unittest.TestCase):
                               consumers={(0x28, "r5"): "data"}, unexercised={(0x2a, "C")})
         self.assertIsNone(derive_rule(with_flags, masked=True)[0])
 
+    def test_what_only_one_run_does_before_the_join_can_demand_a_bound(self):
+        dead = {"differing": {"lr", "C"}}
+        for fields, text in (({"returns": {(0x92, 0x7e): 3}}, "returns into the body"),
+                             ({"dependent": [{"decision": "mutant +0x80 #0"}]}, "only one run takes")):
+            with self.subTest(fields=fields):
+                rule, basis = derive_rule(measured(**dead, **fields))
+                self.assertIsNone(rule)
+                self.assertIn(text, basis)
+                self.assertIn("stated bound", basis)
+                self.assertEqual(derive_rule(measured(**dead, **fields), bound="slot 1 returns 0")[0], "R-RANGE")
+                # Not even an agreement in every register is a same-value claim then.
+                self.assertIsNone(derive_rule(measured(**fields), exact=True)[0])
+        # Decisions that went both ways, or whose inputs change nothing, leave the label alone.
+        self.assertEqual(derive_rule(measured(**dead, decisions={("mutant", 0x6c, 0): {0x38, 0x6e}}))[0], "R-DEADREG")
+
+    def test_a_transfer_that_does_not_come_back_where_it_should_is_found(self):
+        from oracle.armv8m.linked_check import strays
+        from oracle.armv8m.thumb_flow import parse_listing
+
+        listing = ("  10: 4798\tblx r3\n  12: 2800\tcmp r0, #0\n  14: bf08\tit eq\n  16: 4770\tbxeq lr\n"
+                   "  18: 4718\tbx r3\n")
+        body = SimpleNamespace(instructions=parse_listing(listing), start=0x10)
+
+        def run(*pcs):
+            return strays(body, None, None, [(pc,) for pc in pcs])
+
+        # A call comes back to the next instruction; a return and a tail transfer do not come back.
+        self.assertEqual(run(0x10, 0x12, 0x14, 0x16), [])
+        self.assertEqual(run(0x10, 0x12, 0x14, 0x16, 0x18), [])          # `bxeq lr` not taken
+        self.assertEqual(run(0x10), [])                                  # cut inside the callee
+        self.assertEqual(run(0x10, 0x14), [(0, 4)])                      # the callee returned elsewhere
+        self.assertEqual(run(0x18, 0x12, 0x14, 0x16), [(8, 2)])          # a tail transfer came back
+        self.assertEqual(run(0x16, 0x12, 0x14, 0x16), [(6, 2)])          # so did a return
+        # The mutant's form at the site decides what is expected there.
+        tail = parse_listing("  10: 4718\tbx r3\n")[0x10]
+        self.assertEqual(strays(body, 0x10, tail, [(0x10,), (0x12,)]), [(0, 2)])
+
+    def test_what_counts_as_a_decision(self):
+        from oracle.armv8m.linked_check import decides_on
+        from oracle.armv8m.thumb_flow import parse_listing
+
+        def inputs(text):
+            return sorted(decides_on(list(parse_listing(f"   0: 0000\t{text}\n").values())[-1]))
+
+        self.assertEqual(inputs("bne.n 10 <x>"), ["Z"])
+        self.assertEqual(inputs("it hi"), ["C", "Z"])
+        self.assertEqual(inputs("cbnz r5, 10 <x>"), ["r5"])
+        self.assertEqual(inputs("tbb [pc, r2]"), ["r2"])
+        self.assertEqual(inputs("blx r3"), ["r3"])
+        self.assertEqual(inputs("bx r12"), ["r12"])
+        for text in ("b.n 10 <x>", "bl 10 <x>", "bx lr", "adds r0, #1", "pop {r4, pc}", "ldr r0, [r1, #0]"):
+            self.assertEqual(inputs(text), [], text)
+
     def test_unusable_measurements_have_no_rule(self):
         for fields, text in (({"killed": 1}, "killed"), ({"off_boundary": True}, "not retail instructions"),
                              ({"callee_paths": 1}, "callee takes a different path")):
@@ -235,6 +288,131 @@ itcheck:
  bx lr
  .size itcheck, .-itcheck
  .thumb_func
+ .type status,%function
+status:
+ movs r0, #0
+ bx lr
+ .size status, .-status
+ .thumb_func
+ .type action,%function
+action:
+ movs r0, #0
+ bx lr
+ .size action, .-action
+ .thumb_func
+ .type relink,%function
+relink:
+ push {r4, lr}
+ mov r4, r0
+ bl status
+ cmp r0, #33
+ beq 2f
+1:
+ mov r0, r4
+ movs r0, #0
+ pop {r4, pc}
+2:
+ ldr r3, =action
+ movs r0, #2
+ blx r3
+ b 1b
+ .pool
+ .size relink, .-relink
+ .thumb_func
+ .type skiploop,%function
+skiploop:
+ push {r4, r5, r6, lr}
+ movs r5, #0
+ movs r4, #0
+ movs r0, #0
+3:
+ cbnz r0, 4f
+ bl status
+ cbnz r0, 4f
+ nop
+4:
+ adds r5, #1
+ cmp r5, #3
+5:
+ add.w r4, r4, #2
+ bne 3b
+ pop {r4, r5, r6, pc}
+ .size skiploop, .-skiploop
+ .thumb_func
+ .type gate,%function
+gate:
+ push {r4, lr}
+ ldr r4, =0x20000200
+ cbz r0, 2f
+ movs r0, #1
+ pop {r4, pc}
+1:
+ ldr r1, [r4]
+ cbnz r1, 3f
+2:
+ movs r0, #0
+ pop {r4, pc}
+3:
+ movs r0, #2
+ pop {r4, pc}
+ .pool
+ .size gate, .-gate
+ .thumb_func
+ .type early,%function
+early:
+ push {r4, lr}
+ ldr r4, =0x20000208
+ ldr r1, [r4]
+ cbz r0, 2f
+ movs r0, #1
+ pop {r4, pc}
+1:
+ nop
+ cbnz r1, 3f
+2:
+ movs r0, #0
+ pop {r4, pc}
+3:
+ movs r0, #2
+ pop {r4, pc}
+ .pool
+ .size early, .-early
+ .thumb_func
+ .type spill,%function
+spill:
+ push {r4, lr}
+ cbz r0, 2f
+ movs r0, #1
+ pop {r4, pc}
+1:
+ push {r0}
+ pop {r1}
+ nop
+ cbnz r1, 3f
+2:
+ movs r0, #0
+ pop {r4, pc}
+3:
+ movs r0, #2
+ pop {r4, pc}
+ .size spill, .-spill
+ .thumb_func
+ .type driver,%function
+driver:
+ push {r4, lr}
+ bl relink
+ cmp r0, #1
+ bl skiploop
+ cmp r0, #1
+ bl gate
+ cmp r0, #1
+ bl spill
+ cmp r0, #1
+ bl early
+ cmp r0, #1
+ pop {r4, pc}
+ .size driver, .-driver
+ .thumb_func
  .type ramcaller,%function
 ramcaller:
  push {r4, lr}
@@ -304,6 +482,12 @@ class LinkedFirmware(unittest.TestCase):
         cls.plain = checker({})
         cls.bounded = checker(BOUNDS)
 
+        def other(symbol, bounds, **options):
+            domain = Domain(symbol, arguments=(Any(),), count=240, bounds=bounds, **options)
+            return Checker(image, image, symbol, domain, 1)
+
+        cls.other = staticmethod(other)
+
     @classmethod
     def tearDownClass(cls):
         cls.folder.cleanup()
@@ -359,6 +543,127 @@ class LinkedFirmware(unittest.TestCase):
         row = self.row("unreached")
         self.assertIsNone(row["rule"])
         self.assertIn("unreached", row["basis"])
+
+    @staticmethod
+    def offset_of(checker, text, nth=0):
+        from oracle.armv8m.linked_check import describe
+
+        found = [pc for pc, instruction in sorted(checker.body.instructions.items())
+                 if describe(instruction).startswith(text)]
+        return found[nth] - checker.body.start
+
+    def test_a_callee_that_returns_elsewhere_and_a_lone_decision_need_a_bound(self):
+        # The shape of `blx r3` -> `bx r3` in the scheduler body.  `relink` calls `action` through a
+        # pointer only after `status` returned 33.  With BX the linked `action` returns through the
+        # LR of `bl status`, so the mutant runs `cmp r0, #33; beq` once more, on the action's
+        # result.  The linked action returns 0 and the runs rejoin with only LR and flags
+        # differing; an action that returned 33 would be called again.
+        options = {"pointed": ("action",), "real": ("action",)}
+        plain = self.other("relink", {}, **options)
+        self.addCleanup(plain.folder.cleanup)
+        byte = self.offset_of(plain, "blx r3")
+        row = plain.measure(byte, 7)
+        self.assertEqual((row["retail"], row["mutation"]), ("blx r3", "bx r3"))
+        self.assertEqual(row["killed"], 0)
+        self.assertGreater(row["control_divergences"], 0)
+        self.assertIsNone(row["rule"])
+        self.assertIn("returns into the body", row["basis"])
+        compare = self.offset_of(plain, "cmp r0, #33")
+        self.assertEqual(list(row["returns_elsewhere"]), [f"+{byte:#x} -> +{compare:#x}"])
+        dependent = {name: found for name, found in row["decisions"].items() if "depends" in found}
+        self.assertEqual(list(dependent), [f"mutant +{compare + 2:#x} #0"])
+        found = dependent[f"mutant +{compare + 2:#x} #0"]["depends"]
+        self.assertEqual((found["input"], found["value"]),
+                         (f"r0 after the transfer out of the body at +{byte:#x} #0", 33))
+        self.assertIn("calls", found["differs"])
+        # Either finding alone withholds the label.
+        for field in ("returns", "dependent"):
+            kept = measured(differing={"lr"}, **{field: {(byte, compare): 1} if field == "returns" else [found]})
+            self.assertIsNone(derive_rule(kept)[0])
+        bounded = self.other("relink", {f"{byte}.7": "the action is the linked one and returns 0"}, **options)
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 7)["rule"], "R-RANGE")
+
+    def test_a_lone_decision_that_goes_both_ways_is_measured(self):
+        # The shape of the retargeted `cbnz` in the address-configuration body.  After a non-zero
+        # status the mutant skips `adds r5, #1; cmp r5, #3`, so its `bne` reads the callee's
+        # flags: the loop runs one more trip or ends early.  Either way r4 and r5 are restored.
+        checker = self.other("skiploop", {})
+        self.addCleanup(checker.folder.cleanup)
+        byte = self.offset_of(checker, "cbnz r0", 1)
+        row = checker.measure(byte, 4)
+        self.assertEqual(row["mutation"].split(",")[0], "cbnz r0")
+        self.assertNotEqual(row["mutation"], row["retail"])
+        self.assertGreater(row["control_divergences"], 0)
+        self.assertEqual(row["rule"], "R-DEADREG", row["basis"])
+        branch = self.offset_of(checker, "bne")
+        first = row["decisions"][f"mutant +{branch:#x} #0"]
+        self.assertEqual(len(first["outcomes"]), 2)
+        call = self.offset_of(checker, "bl ")
+        self.assertEqual(first["inputs"], [f"flags after the transfer out of the body at +{call:#x} #0"])
+        self.assertEqual((first["varied"] > 0, first["finding"]), (True, "no varied input changes the result"))
+        # Later trips of the same branch read the loop counter, as in retail.
+        self.assertIn("it rests on constants only", {found["finding"] for found in row["decisions"].values()})
+        self.assertFalse([found for found in row["decisions"].values() if "depends" in found])
+        self.assertEqual(row["returns_elsewhere"], {})
+
+    def test_a_lone_decision_on_a_word_retail_never_loads_needs_a_bound(self):
+        # The retargeted `cbz` sends the mutant through `ldr r1, [r4]; cbnz r1`.  Retail never loads
+        # that word, so no case varies it: it is zero, the branch is not taken and only the scratch
+        # r1 differs.  With any other value there the mutant returns 2.
+        plain = self.other("gate", {})
+        self.addCleanup(plain.folder.cleanup)
+        byte = self.offset_of(plain, "cbz r0")
+        row = plain.measure(byte, 4)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r0")
+        self.assertEqual((row["killed"], row["ever_differing"]), (0, ["r1"]))
+        self.assertGreater(row["control_divergences"], 0)
+        self.assertIsNone(row["rule"])
+        self.assertIn("only one run takes", row["basis"])
+        load = self.offset_of(plain, "ldr r1")
+        found = row["decisions"][f"mutant +{load + 2:#x} #0"]
+        self.assertEqual(found["inputs"], [f"the 4-byte word at 0x20000200 that +{load:#x} loads"])
+        self.assertEqual(found["depends"]["differs"], ["r0"])
+        self.assertEqual(row["effects_before_join"][f"mutant +{load:#x} load"], row["control_divergences"])
+        self.assertNotIn(f"retail +{load:#x} load", row["effects_before_join"])
+        bounded = self.other("gate", {f"{byte}.4": "the word is zero: the image has no writer of it"})
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 4)["rule"], "R-RANGE")
+
+    def test_a_lone_decision_on_a_word_loaded_before_the_runs_part_needs_a_bound(self):
+        # Both runs load the word; only the mutant decides on it.  The domain keeps the word at its
+        # linked zero, so no register or flag ever differs, and without the varied word the forms
+        # would look the same for every input.
+        options = {"frozen": ((0x20000208, 0x2000020c),)}
+        plain = self.other("early", {}, **options)
+        self.addCleanup(plain.folder.cleanup)
+        byte = self.offset_of(plain, "cbz r0")
+        row = plain.measure(byte, 4)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r0")
+        self.assertEqual((row["killed"], row["ever_differing"]), (0, []))
+        self.assertGreater(row["control_divergences"], 0)
+        self.assertIsNone(row["rule"])
+        load = self.offset_of(plain, "ldr r1")
+        found = row["decisions"][f"mutant +{self.offset_of(plain, 'cbnz r1'):#x} #0"]
+        self.assertEqual(found["inputs"], [f"the 4-byte word at 0x20000208 that +{load:#x} loads"])
+        self.assertEqual(found["depends"]["differs"], ["r0"])
+        bounded = self.other("early", {f"{byte}.4": "the word is zero in this build"}, **options)
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 4)["rule"], "R-RANGE")
+
+    def test_a_lone_decision_whose_input_cannot_be_traced_needs_a_bound(self):
+        # Here the mutant's own stretch passes the value through the stack, which the checker does
+        # not follow.  It says so instead of calling r1 dead.
+        checker = self.other("spill", {})
+        self.addCleanup(checker.folder.cleanup)
+        byte = self.offset_of(checker, "cbz r0")
+        row = checker.measure(byte, 5)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r0")
+        self.assertGreater(row["control_divergences"], 0)
+        self.assertEqual(row["killed"], 0)
+        self.assertIsNone(row["rule"])
+        decision = self.offset_of(checker, "cbnz r1")
+        self.assertEqual(row["decisions"][f"mutant +{decision:#x} #0"]["finding"], "its inputs could not be traced")
 
     def test_rules_this_checker_does_not_measure_get_no_label(self):
         row = self.row("scratch")
