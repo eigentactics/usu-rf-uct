@@ -917,6 +917,7 @@ mod ieee80211_sta_member;
     port_name = "sta_auth_shared",
     port_name = "sta_rx_eapol",
     port_name = "sta_input",
+    port_name = "sta_recv_assoc",
 ))]
 mod ieee80211_sta_rx;
 

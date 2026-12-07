@@ -64,6 +64,28 @@ unsafe extern "C" {
     fn recv_ctl_external(node: *mut u8, buffer: *mut u8, subtype: u32);
     #[link_name = "sta_recv_mgmt"]
     fn recv_mgmt_external(vap: *mut u8, buffer: *mut u8, subtype: u32, rssi: i32, channel: u32);
+    fn ieee80211_find_ie(id: u8, elements: *const u8, length: i32) -> *const u8;
+    #[link_name = "sta_assoc_comeback"]
+    fn assoc_comeback_external();
+    fn ieee80211_setup_rates(node: *mut u8, rates: *const u8, extended: *const u8, flags: u32) -> i32;
+    fn ieee80211_parse_wmeparams(node: *mut u8, element: *const u8) -> i32;
+    fn ieee80211_wme_updateparams(node: *mut c_void, params: *const u8);
+    fn ieee80211_ht_node_init(node: *mut u8);
+    fn ieee80211_ht_updateparams(node: *mut u8, htcap: *const u8, htinfo: *const u8);
+    fn ieee80211_setup_htrates(node: *mut u8, element: *const u8, flags: u32) -> i32;
+    fn ieee80211_setup_basic_htrates(node: *mut u8, element: *const u8);
+    fn sta_is_bss_max_idle_enabled() -> u32;
+    #[link_name = "ieee80211_set_bss_max_idle_period"]
+    fn set_bss_max_idle_period_external(node: *mut u8, element: *const u8);
+    #[link_name = "ieee80211_parse_obss_scan_param"]
+    fn parse_obss_scan_param_external(node: *mut u8, element: *const u8);
+    fn ieee80211_set_shortslottime(ic: *mut u8, enabled: i32);
+    fn ic_update_sta_tsf(local: u32, bss_low: u32, bss_high: u32);
+    fn ieee80211_setup_lr_rates(node: *mut u8, rates: *const u8, flags: u32);
+    #[link_name = "ieee80211_is_lr_only"]
+    fn is_lr_only_external(node: *const u8) -> i32;
+    fn ieee80211_setup_phy_mode(node: *mut u8, ht: u32);
+    fn wifi_set_rx_policy(policy: u32);
 }
 
 /// Station state numbers passed to `ieee80211_sta_new_state`.
@@ -1233,4 +1255,477 @@ pub unsafe extern "C" fn sta_input(vap: *mut u8, buffer: *mut u8, rssi: u32, cha
         return recycle(buffer, u32::from(kind));
     }
     dispatch(rx, kind, rssi, channel)
+}
+
+/// `sta_recv_assoc`: association response body (after the 24-byte header): capability, status,
+/// association ID, then elements.
+const ASSOC_STATUS_REJECTED_TEMPORARILY: u16 = 30;
+const ASSOC_STATUS_BASIC_RATE_MISMATCH: u16 = 18;
+const STATUS_INVALID_PMKID: u32 = 53;
+const REASON_COMEBACK_TIME_TOO_LONG: u32 = 208;
+const SUBTYPE_ASSOC_RESP: u32 = 16;
+const COMEBACK_MAX_TUS: u32 = 5000;
+/// Element IDs the association response parser keeps.
+const EID_RATES: u8 = 1;
+const EID_HTCAP: u8 = 45;
+const EID_RSN: u8 = 48;
+const EID_XRATES: u8 = 50;
+const EID_TIMEOUT: u8 = 56;
+const EID_HTINFO: u8 = 61;
+const EID_OBSS_SCAN: u8 = 74;
+const EID_BSS_MAX_IDLE: u8 = 90;
+const EID_EXTCAP: u8 = 127;
+const EID_VENDOR: u8 = 221;
+const EID_EXTENSION: u8 = 255;
+const EXT_OWE_DH: u8 = 32;
+/// Vendor element OUI+type words as loaded little-endian from element +2.
+const VENDOR_WME: u32 = 0x02f2_5000;
+const VENDOR_ESP_LR: u32 = 0x0734_fe18;
+const VENDOR_ESP_MFR: u32 = 0xdd34_fe18;
+const VENDOR_ESP_OUI: u32 = 0x0034_fe18;
+const VENDOR_HT_CAP: u32 = 0x334c_9000;
+const VENDOR_HT_INFO: u32 = 0x344c_9000;
+/// Node fields used by the association response.
+const NODE_BSS_TSF: usize = 24;
+const NODE_LOCAL_TSF: usize = 32;
+const NODE_ASSOCID: usize = 38;
+const NODE_CAPINFO: usize = 42;
+const NODE_ERP_INFO: usize = 44;
+const NODE_PHY_MODE: usize = 50;
+const NODE_WME_PARAM_COUNT: usize = 135;
+const NODE_HT2040_COEX: usize = 744;
+const NODE_COMEBACK_RETRIES: usize = 948;
+const NODE_FLAG_QOS: u32 = 2;
+/// VAP fields: timers, flags, association clock, HT flags.
+const VAP_MLME_TIMER: usize = 4;
+const VAP_COMEBACK_TIMER: usize = 84;
+const VAP_FLAGS: usize = 0xa4;
+const VAP_ASSOC_CLOCK: usize = 172;
+const VAP_FLAGS_HT: usize = 324;
+const VAP_FLAG_WME: u32 = 0x2000;
+const FHT_HT: u32 = 0x0008_0000;
+const FHT_VENDOR_HT: u32 = 0x1000_0000;
+/// g_ic fields: connection manager, flags, callbacks, HT 20/40 flags, LoRa vendor IE.
+const IC_CNX_MGR: usize = 0;
+const IC_FLAGS: usize = 28;
+const IC_USER_IE_MFR_RECV_CB: usize = 156;
+const IC_VND_IE_CB: usize = 200;
+const IC_VND_IE_CB_CTX: usize = 204;
+const IC_HT2040_FLAGS: usize = 572;
+const IC_VND_LORA_IE: usize = 680;
+const IC_FLAG_USEPROT: u32 = 0x0010_0000;
+const CAPINFO_SHORTSLOT: u16 = 0x0400;
+const AUTH_WPA3_OWE: u8 = 15;
+const CNX_CURRENT_BSS: usize = 4064;
+const WPA_OWE_PROCESS_ASSOC_RESP: usize = 96;
+const OSI_TIMER_SETFN: usize = 236;
+const OSI_TIMER_ARM_US: usize = 240;
+/// MMIO word read for the association clock.
+const ASSOC_CLOCK_REGISTER: usize = 0x6003_5000;
+
+#[derive(Default)]
+struct AssocElements {
+    rates: Option<*const u8>,
+    extended_rates: Option<*const u8>,
+    wme: Option<*const u8>,
+    ht_cap: Option<*const u8>,
+    ht_info: Option<*const u8>,
+    rsn: Option<*const u8>,
+    extension: Option<*const u8>,
+    extension_length: u32,
+    obss: Option<*const u8>,
+    max_idle: Option<*const u8>,
+    extended_cap: Option<*const u8>,
+    mesh_first: Option<*const u8>,
+    mesh_second: Option<*const u8>,
+    mesh_extra: Option<*const u8>,
+}
+
+fn or_null(element: Option<*const u8>) -> *const u8 {
+    element.unwrap_or(ptr::null())
+}
+
+/// The OUI+type word at element +2 (callers check the element is at least four bytes long).
+fn vendor_word(element: *const u8) -> u32 {
+    // SAFETY: the element has at least four bytes after its header (checked by the caller).
+    unsafe { load32(element, 2) }
+}
+
+fn osi_timer(offset: usize, timer: *mut u8) {
+    // SAFETY: OSI +228 is _timer_disarm and +232 _timer_done; both take the timer.
+    unsafe {
+        let call: unsafe extern "C" fn(*mut u8) = core::mem::transmute(osi_word(offset));
+        call(timer);
+    }
+}
+
+/// A refused association: the comeback timer for a temporary refusal, else back to INIT.
+fn assoc_refused(node: *mut u8, owner: *mut u8, elements: *const u8, end: *const u8, status: u16) -> i32 {
+    if status == ASSOC_STATUS_REJECTED_TEMPORARILY {
+        let span = (end as usize).wrapping_sub(elements as usize) as i32;
+        // SAFETY: find_ie searches the response's elements, up to the frame end.
+        let timeout = unsafe { ieee80211_find_ie(EID_TIMEOUT, elements, span) };
+        // SAFETY: the timeout element has seven bytes inside the frame (checked first).
+        if !timeout.is_null()
+            && end as usize >= (timeout as usize).wrapping_add(7)
+            && unsafe { load8(timeout, 2) } == 3
+        {
+            // SAFETY: as above; the comeback time is the word at +3.
+            let delay = unsafe { load32(timeout, 3) };
+            if delay != 0 {
+                if delay > COMEBACK_MAX_TUS {
+                    // SAFETY: wifi_log is variadic; retail passes the comeback time.
+                    unsafe {
+                        wifi_log(
+                            1,
+                            4,
+                            1,
+                            c"Association refused temporarily, comeback time %lu (TUs) too long, max allowed 5000 (TUs)"
+                                .as_ptr()
+                                .cast(),
+                            delay,
+                        )
+                    };
+                } else {
+                    // SAFETY: node +948 counts association comebacks.
+                    let retries = unsafe { load8(node, NODE_COMEBACK_RETRIES) }.wrapping_add(1);
+                    // SAFETY: as above.
+                    unsafe { store8(node, NODE_COMEBACK_RETRIES, retries) };
+                    if retries <= 1 {
+                        let first = owner.wrapping_add(VAP_MLME_TIMER);
+                        let comeback = owner.wrapping_add(VAP_COMEBACK_TIMER);
+                        // SAFETY: wifi_log is variadic; retail passes the time and time + 100.
+                        unsafe {
+                            wifi_log(
+                                1,
+                                4,
+                                3,
+                                c"Association refused temporarily time %lu, comeback time %lu (TUs)".as_ptr().cast(),
+                                delay,
+                                delay.wrapping_add(100),
+                            )
+                        };
+                        osi_timer(228, first);
+                        osi_timer(232, first);
+                        osi_timer(228, comeback);
+                        osi_timer(232, comeback);
+                        // SAFETY: OSI +236 is _timer_setfn(timer, fn, arg) and +240 _timer_arm_us(timer,
+                        // us, repeat); retail re-reads the comeback time before arming.
+                        unsafe {
+                            let setfn: unsafe extern "C" fn(*mut u8, unsafe extern "C" fn(), *mut c_void) =
+                                core::mem::transmute(osi_word(OSI_TIMER_SETFN));
+                            setfn(comeback, assoc_comeback_external, ptr::null_mut());
+                            let delay = load32(timeout, 3);
+                            let arm: unsafe extern "C" fn(*mut u8, u32, u32) =
+                                core::mem::transmute(osi_word(OSI_TIMER_ARM_US));
+                            arm(comeback, delay.wrapping_add(100) << 10, 0);
+                        }
+                        return 0;
+                    }
+                    // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
+                    unsafe { wifi_log(1, 4, 1, c"Association refused too many times, max allowed 1".as_ptr().cast()) };
+                }
+                new_state(STATE_INIT, (REASON_COMEBACK_TIME_TOO_LONG << 8) | SUBTYPE_ASSOC_RESP);
+                return 0;
+            }
+        }
+    }
+    if status == ASSOC_STATUS_BASIC_RATE_MISMATCH {
+        // SAFETY: wifi_log is variadic; retail passes the status 18.
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                1,
+                c"Set status to INIT, status:%d(Refused basic rates mismatch). maybe AP accept 11ax-only clients..."
+                    .as_ptr()
+                    .cast(),
+                18u32,
+            )
+        };
+    } else {
+        // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
+        unsafe { wifi_log(1, 4, 1, c"Set status to INIT".as_ptr().cast()) };
+    }
+    new_state(STATE_INIT, (u32::from(status) << 8) | SUBTYPE_ASSOC_RESP);
+    -1
+}
+
+/// A vendor element of an association response.
+fn assoc_vendor(found: &mut AssocElements, node: *mut u8, owner: *const u8, peer: *const u8, element: *const u8, rssi: i32) {
+    // SAFETY: the element's header is inside the frame (the caller's loop checked it).
+    let length = unsafe { load8(element, 1) };
+    if length >= 4 && vendor_word(element) == VENDOR_WME {
+        found.wme = Some(element);
+        return;
+    }
+    // SAFETY: g_ic +680 is the LoRa vendor-IE switch.
+    if unsafe { load32(&raw const g_ic, IC_VND_LORA_IE) } != 0 && length >= 4 && vendor_word(element) == VENDOR_ESP_LR {
+        // SAFETY: setup_lr_rates and is_lr_only take the node; the rates follow the element's 5-byte header.
+        unsafe {
+            ieee80211_setup_lr_rates(node, element.wrapping_add(7), 0);
+            if is_lr_only_external(node) != 0 {
+                ieee80211_setup_phy_mode(node, 0);
+            }
+        }
+        return;
+    }
+    // SAFETY: VAP +324 is its HT flag word.
+    if unsafe { load32(owner, VAP_FLAGS_HT) } & FHT_VENDOR_HT != 0 {
+        if length >= 4 {
+            let kind = vendor_word(element);
+            if (kind == VENDOR_HT_CAP && found.ht_cap.is_none()) || (kind == VENDOR_HT_INFO && found.ht_info.is_none()) {
+                found.ht_cap = Some(element);
+            }
+        }
+        return;
+    }
+    // SAFETY: the mesh table's +8 slot matches a vendor element against the peer address.
+    if mesh_enabled() && unsafe {
+        let matches: unsafe extern "C" fn(*const u8, *const u8) -> i32 = core::mem::transmute(mesh_function(8));
+        matches(element, peer)
+    } == 0
+    {
+        // SAFETY: the mesh table's +76, +80 and +104 slots test an element's kind.
+        let test = |slot: usize| unsafe {
+            let test: unsafe extern "C" fn(*const u8) -> i32 = core::mem::transmute(mesh_function(slot));
+            test(element) != 0
+        };
+        if test(76) {
+            found.mesh_first = Some(element);
+        } else if test(80) {
+            found.mesh_second = Some(element);
+        } else if test(104) {
+            found.mesh_extra = Some(element);
+        }
+        return;
+    }
+    // SAFETY: as above; retail reads the length again here.
+    let length = unsafe { load8(element, 1) };
+    if length >= 4 {
+        let kind = vendor_word(element);
+        if kind == VENDOR_ESP_MFR {
+            // SAFETY: g_ic +156 is the user manufacturer-IE receive callback or null.
+            let callback = unsafe { load32(&raw const g_ic, IC_USER_IE_MFR_RECV_CB) } as usize;
+            if callback != 0 {
+                // SAFETY: the callback takes (4, peer, OUI, payload, payload length, rssi).
+                unsafe {
+                    let callback: unsafe extern "C" fn(u32, *const u8, *const u8, *const u8, u32, i32) =
+                        core::mem::transmute(callback);
+                    callback(4, peer, element.wrapping_add(7), element.wrapping_add(10), u32::from(length.wrapping_sub(8)), rssi);
+                }
+            }
+        } else if kind & 0x00ff_ffff != VENDOR_ESP_OUI {
+            // SAFETY: g_ic +200 is the vendor-IE callback or null, +204 its context.
+            let callback = unsafe { load32(&raw const g_ic, IC_VND_IE_CB) } as usize;
+            if callback != 0 {
+                // SAFETY: the callback takes (context, 4, peer, element, rssi).
+                unsafe {
+                    let context = load32(&raw const g_ic, IC_VND_IE_CB_CTX) as usize as *mut c_void;
+                    let callback: unsafe extern "C" fn(*mut c_void, u32, *const u8, *const u8, i32) =
+                        core::mem::transmute(callback);
+                    callback(context, 4, peer, element, rssi);
+                }
+            }
+        }
+    }
+}
+
+/// Walk the response's elements; `None` when one is truncated (retail returns -1).
+fn assoc_elements(node: *mut u8, owner: *const u8, peer: *const u8, mut element: *const u8, end: *const u8, rssi: i32) -> Option<AssocElements> {
+    let mut found = AssocElements::default();
+    loop {
+        let remaining = (end as usize).wrapping_sub(element as usize) as i32;
+        if remaining <= 1 {
+            break;
+        }
+        // SAFETY: two bytes of the element are inside the frame (remaining > 1).
+        let (id, length) = unsafe { (load8(element, 0), load8(element, 1)) };
+        if (u32::from(length).wrapping_add(1) as i32) >= remaining {
+            return None;
+        }
+        match id {
+            EID_RATES => found.rates = Some(element),
+            EID_HTCAP => found.ht_cap = Some(element),
+            EID_RSN => found.rsn = Some(element),
+            EID_XRATES => found.extended_rates = Some(element),
+            EID_HTINFO => found.ht_info = Some(element),
+            EID_OBSS_SCAN => found.obss = Some(element),
+            EID_BSS_MAX_IDLE => found.max_idle = Some(element),
+            EID_EXTCAP => found.extended_cap = Some(element),
+            EID_EXTENSION => {
+                if length == 0 {
+                    // SAFETY: wifi_log is variadic; retail passes the length.
+                    unsafe { wifi_log(1, 4, 2, c"eid = 255, invalid length:%d".as_ptr().cast(), u32::from(length)) };
+                // SAFETY: a nonzero length puts the extension ID inside the frame.
+                } else if unsafe { load8(element, 2) } == EXT_OWE_DH {
+                    found.extension = Some(element);
+                    found.extension_length = u32::from(length);
+                }
+            }
+            EID_VENDOR => assoc_vendor(&mut found, node, owner, peer, element, rssi),
+            _ => {}
+        }
+        // SAFETY: as above; retail reads the length again to step.
+        let step = usize::from(unsafe { load8(element, 1) }).wrapping_add(2);
+        element = element.wrapping_add(step);
+    }
+    Some(found)
+}
+
+fn ic_flags_update(set: bool) {
+    // SAFETY: g_ic +28 is its flag word.
+    unsafe {
+        let base = &raw mut g_ic;
+        let flags = load32(base, IC_FLAGS);
+        store32(base, IC_FLAGS, if set { flags | IC_FLAG_USEPROT } else { flags & !IC_FLAG_USEPROT });
+    }
+}
+
+#[cfg(port_name = "sta_recv_assoc")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_recv_assoc(node: *mut u8, frame: *const u8, end: *const u8, argument: u32, rssi: i32) -> i32 {
+    trace_entry!(sta_recv_assoc);
+    // SAFETY: a node's VAP pointer is its first word.
+    let owner = if node.is_null() { ptr::null_mut() } else { (unsafe { load32(node, 0) }) as usize as *mut u8 };
+    if owner.is_null() {
+        // SAFETY: wifi_log is variadic; retail logs its source file and line, then hangs.
+        unsafe { wifi_log(1, 2048, 1, c"%s %d\n".as_ptr().cast(), c"ieee80211_sta.c".as_ptr(), 2911u32) };
+        #[allow(clippy::empty_loop)]
+        loop {}
+    }
+    let body = frame.wrapping_add(FRAME_HEADER as usize);
+    // SAFETY: the response body's capability, status and association ID follow the header.
+    let (capability, status, assoc_id) = unsafe { (load16(body, 0), load16(body, 2), load16(body, 4)) };
+    let elements = body.wrapping_add(6);
+    if status != 0 {
+        return assoc_refused(node, owner, elements, end, status);
+    }
+    let peer = frame.wrapping_add(FRAME_ADDR2);
+    let Some(found) = assoc_elements(node, owner, peer, elements, end, rssi) else {
+        return -1;
+    };
+    let rates = or_null(found.rates);
+    let extended_rates = or_null(found.extended_rates);
+    // SAFETY: found elements have their length byte inside the frame.
+    let rates_too_long = rates.is_null()
+        || unsafe { load8(rates, 1) } > 15
+        || (!extended_rates.is_null()
+            && u32::from(unsafe { load8(rates, 1) }).wrapping_add(u32::from(unsafe { load8(extended_rates, 1) })) > 15);
+    if rates_too_long {
+        return -1;
+    }
+    // SAFETY: the node, its rate elements and the retail flag word 47, as retail passes them.
+    unsafe { ieee80211_setup_rates(node, rates, extended_rates, 47) };
+    // SAFETY: node +42 capability, +38 association ID; VAP +172 the association clock word, set
+    // once from the MMIO counter at 0x60035000.
+    unsafe {
+        store16(node, NODE_CAPINFO, capability);
+        store16(node, NODE_ASSOCID, assoc_id);
+        if load32(owner, VAP_ASSOC_CLOCK) == 0 {
+            store32(owner, VAP_ASSOC_CLOCK, ptr::read_volatile(ASSOC_CLOCK_REGISTER as *const u32));
+        }
+    }
+    // SAFETY: VAP +0xa4 flags; node +12 flags; parse_wmeparams and wme_updateparams take the node
+    // (and its WME parameter block at +135).
+    unsafe {
+        let wme = or_null(found.wme);
+        if load32(owner, VAP_FLAGS) & VAP_FLAG_WME != 0 && !wme.is_null() && ieee80211_parse_wmeparams(node, wme) >= 0 {
+            store32(node, NODE_FLAGS, load32(node, NODE_FLAGS) | NODE_FLAG_QOS);
+            ieee80211_wme_updateparams(node.cast(), node.wrapping_add(NODE_WME_PARAM_COUNT));
+        } else {
+            store32(node, NODE_FLAGS, load32(node, NODE_FLAGS) & !NODE_FLAG_QOS);
+        }
+    }
+    if let (Some(ht_cap), Some(ht_info)) = (found.ht_cap, found.ht_info) {
+        // SAFETY: VAP +324 HT flags; the HT setup functions take the node and its HT elements.
+        unsafe {
+            if load32(owner, VAP_FLAGS_HT) & FHT_HT != 0 {
+                ieee80211_ht_node_init(node);
+                ieee80211_ht_updateparams(node, ht_cap, ht_info);
+                ieee80211_setup_htrates(node, ht_cap, 48);
+                ieee80211_setup_basic_htrates(node, ht_info);
+            }
+        }
+    }
+    if let Some(max_idle) = found.max_idle {
+        // SAFETY: the BSS max idle setter takes the node and the element.
+        unsafe {
+            if sta_is_bss_max_idle_enabled() != 0 {
+                set_bss_max_idle_period_external(node, max_idle);
+            }
+        }
+    }
+    if mesh_enabled() {
+        // SAFETY: the mesh table's +4, +20 and +24 slots apply the mesh elements for the peer.
+        unsafe {
+            let apply: unsafe extern "C" fn(u32, *const u8, *const u8, i32) = core::mem::transmute(mesh_function(4));
+            apply(argument, peer, or_null(found.mesh_first), rssi);
+            let apply: unsafe extern "C" fn(*const u8, *const u8) = core::mem::transmute(mesh_function(20));
+            apply(peer, or_null(found.mesh_second));
+            let apply: unsafe extern "C" fn(u32, *const u8, *const u8, u32) = core::mem::transmute(mesh_function(24));
+            apply(argument, peer, or_null(found.mesh_extra), 0);
+        }
+    }
+    // SAFETY: g_ic +572 bit 0 enables 20/40 coexistence; node +744 records the AP's support.
+    if unsafe { load32(&raw const g_ic, IC_HT2040_FLAGS) } & 1 != 0 {
+        unsafe { store32(node, NODE_HT2040_COEX, 0) };
+        let extended_cap = or_null(found.extended_cap);
+        // SAFETY: reads the element's first capability byte (+2), matching the graded retail body.
+        if !extended_cap.is_null() && unsafe { load8(extended_cap, 2) } & 1 != 0 {
+            // SAFETY: as above; wifi_log takes a NUL-terminated format without arguments here.
+            unsafe {
+                store32(node, NODE_HT2040_COEX, 1);
+                wifi_log(1, 4, 4, c"ap support 2040 coexit".as_ptr().cast());
+            }
+        }
+        // SAFETY: the OBSS parser takes the node and the element (or null).
+        unsafe { parse_obss_scan_param_external(node, or_null(found.obss)) };
+    }
+    // SAFETY: set_shortslottime takes g_ic and the short-slot capability bit.
+    unsafe { ieee80211_set_shortslottime(&raw mut g_ic, i32::from(load16(node, NODE_CAPINFO) & CAPINFO_SHORTSLOT)) };
+    // SAFETY: node +50 PHY mode, +44 ERP information.
+    let protection = unsafe { load8(node, NODE_PHY_MODE).wrapping_sub(2) <= 1 && load16(node, NODE_ERP_INFO) & 2 != 0 };
+    ic_flags_update(protection);
+    // SAFETY: g_ic +0 is the connection manager, whose +4064 is the current BSS node; node +32 its
+    // local TSF and +24 its BSS TSF (two words).
+    unsafe {
+        let device = load32(&raw const g_ic, IC_CNX_MGR) as usize as *mut u8;
+        let tsf0 = load32(node, NODE_LOCAL_TSF);
+        let tsf1 = load32(node, NODE_BSS_TSF);
+        let tsf2 = load32(node, NODE_BSS_TSF.wrapping_add(4));
+        store32(device, CNX_CURRENT_BSS, node as usize as u32);
+        ic_update_sta_tsf(tsf0, tsf1, tsf2);
+    }
+    // SAFETY: g_ic +509 is the station's authentication mode byte.
+    if unsafe { load8(&raw const g_ic, IC_AUTHMODE) } == AUTH_WPA3_OWE {
+        let rsn = or_null(found.rsn);
+        // SAFETY: wpa_funcs +96 is owe_process_assoc_resp (rsn, rsn length, DH element, its length);
+        // called as the graded retail body does.
+        let result = unsafe {
+            let table = load32(&raw const g_ic, IC_WPA_CB) as usize as *const u8;
+            let check: unsafe extern "C" fn(*const u8, u32, *const u8, u32) -> i32 =
+                core::mem::transmute(load32(table, WPA_OWE_PROCESS_ASSOC_RESP) as usize);
+            let rsn_length = if rsn.is_null() { 0 } else { u32::from(load8(rsn, 1)) };
+            check(rsn, rsn_length, or_null(found.extension), found.extension_length)
+        };
+        if result == -1 {
+            // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
+            unsafe { wifi_log(1, 4, 1, c"Processing association response failed".as_ptr().cast()) };
+            return -1;
+        }
+        if result == 1 {
+            new_state(STATE_INIT, STATUS_INVALID_PMKID << 8);
+            return -1;
+        }
+    }
+    // SAFETY: wifi_log is variadic; retail passes the policy 6; set_rx_policy takes it.
+    unsafe {
+        wifi_log(1, 12, 4, c"filter: set rx policy=%d".as_ptr().cast(), 6u32);
+        wifi_set_rx_policy(6);
+    }
+    new_state(STATE_RUN, argument);
+    // SAFETY: node +948 counts association comebacks.
+    unsafe { store8(node, NODE_COMEBACK_RETRIES, 0) };
+    0
 }

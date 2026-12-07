@@ -632,6 +632,7 @@ FUNCTIONS = (
     "sta_auth_shared",
     "sta_rx_eapol",
     "sta_input",
+    "sta_recv_assoc",
 )
 
 
