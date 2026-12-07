@@ -1,0 +1,37 @@
+{
+ "target": "ieee80211_regdomain_update",
+ "cases": [
+  {
+   "base": 7,
+   "args": [
+    4198400,
+    4202496
+   ],
+   "diff": [
+    [
+     8192,
+     "0700555320010b14"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-03): Country element of length 0, band 1; retail handles it without reading past the element"
+  },
+  {
+   "base": 7,
+   "args": [
+    4198400,
+    4202496
+   ],
+   "diff": [
+    [
+     4096,
+     "000000000000000000000000"
+    ],
+    [
+     8192,
+     "0700585920010b14"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-03): Country element of length 0, band 1; retail handles it without reading past the element (country record zeroed first)"
+  }
+ ]
+}

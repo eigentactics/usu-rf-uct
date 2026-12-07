@@ -14,7 +14,7 @@
 use core::{ffi::c_void, ptr};
 
 unsafe extern "C" {
-    static mut g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static g_wifi_menuconfig: u8;
     static mut g_osi_funcs_p: *mut u8;
     static mut g_dynamic_cs: u8;
@@ -136,7 +136,7 @@ unsafe fn store32(base: *mut u8, offset: usize, value: u32) {
 fn station_bss() -> *mut u8 {
     // SAFETY: g_ic holds the station VAP pointer at +16, and the VAP its BSS node at +228.
     unsafe {
-        let vap = load32(&raw const g_ic, 16) as usize as *const u8;
+        let vap = load32((&raw const g_ic).cast::<u8>(), 16) as usize as *const u8;
         load32(vap, 228) as usize as *mut u8
     }
 }
@@ -171,7 +171,7 @@ fn timer_start(timer: *mut u8, function: unsafe extern "C" fn(), milliseconds: u
 
 fn new_state(state: u32, reason: u32) {
     // SAFETY: the station state machine takes g_ic, a state number and a reason code.
-    unsafe { sta_new_state_external(&raw const g_ic, state, reason) }
+    unsafe { sta_new_state_external((&raw const g_ic).cast::<u8>(), state, reason) }
 }
 
 #[inline(always)]
@@ -291,7 +291,7 @@ pub unsafe extern "C" fn sta_michael_mic_failure(address: *mut u8, first: u32, s
     // SAFETY: g_ic's WPA callback table pointer is at +0x1b4; its Michael MIC failure hook is at
     // +68 and takes the three argument registers retail forwards.
     unsafe {
-        let table = load32(&raw const g_ic, 0x1b4) as usize as *const u8;
+        let table = load32((&raw const g_ic).cast::<u8>(), 0x1b4) as usize as *const u8;
         if !table.is_null() {
             let hook = load32(table, 68) as usize;
             if hook != 0 {
@@ -333,7 +333,7 @@ pub unsafe extern "C" fn sta_auth_ft(
 pub unsafe extern "C" fn sta_retry_assoc() {
     trace_entry!(sta_retry_assoc);
     // SAFETY: g_ic +16 is the station VAP; +228 its BSS node; +84 its association comeback timer.
-    let vap = unsafe { load32(&raw const g_ic, 16) as usize as *mut u8 };
+    let vap = unsafe { load32((&raw const g_ic).cast::<u8>(), 16) as usize as *mut u8 };
     if unsafe { load32(vap, 228) } == 0 {
         return;
     }
@@ -341,10 +341,10 @@ pub unsafe extern "C" fn sta_retry_assoc() {
     // SAFETY: argument-free retail query.
     let wpa3 = unsafe { wpa3_enabled_external() } != 0;
     // SAFETY: g_ic +508 is the station's 802.11 authentication mode byte (6 = SAE).
-    if wpa3 && unsafe { load8(&raw const g_ic, 508) } == 6 {
+    if wpa3 && unsafe { load8((&raw const g_ic).cast::<u8>(), 508) } == 6 {
         // SAFETY: g_ic +436 is the WPA callback table; +100 clears the current PMKSA.
         unsafe {
-            let table = load32(&raw const g_ic, 436) as usize as *const u8;
+            let table = load32((&raw const g_ic).cast::<u8>(), 436) as usize as *const u8;
             let clear: unsafe extern "C" fn() = core::mem::transmute(load32(table, 100) as usize);
             clear();
         }
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn sta_auth_shared(
     }
     if status == STATUS_UNSUPPORTED_ALGORITHM {
         // SAFETY: g_ic +0x1fc is the station's dot11 authentication mode byte; retail falls back to 2.
-        unsafe { store8(&raw mut g_ic, IC_DOT11_AUTHMODE, 2) };
+        unsafe { store8((&raw mut g_ic).cast::<u8>(), IC_DOT11_AUTHMODE, 2) };
         // SAFETY: wifi_log is variadic; retail passes the status word.
         unsafe {
             wifi_log(
@@ -562,7 +562,7 @@ pub unsafe extern "C" fn sta_auth_shared(
     // SAFETY: VAP +0xa4 is its flag word.
     let privacy = unsafe { load32(vap, 0xa4) } & VAP_FLAG_PRIVACY != 0;
     // SAFETY: g_ic +0x1fc is the station's dot11 authentication mode byte.
-    let mode = unsafe { load8(&raw const g_ic, IC_DOT11_AUTHMODE) };
+    let mode = unsafe { load8((&raw const g_ic).cast::<u8>(), IC_DOT11_AUTHMODE) };
     if !privacy || (mode != 2 && mode != 4) {
         shared_auth_reject(vap);
         return;
@@ -679,14 +679,14 @@ fn bss_connected(vap: *const u8) -> i32 {
 
 fn enterprise_mode() -> bool {
     // SAFETY: g_ic +509 is the station's authentication mode byte.
-    let mode = unsafe { load8(&raw const g_ic, IC_AUTHMODE) };
+    let mode = unsafe { load8((&raw const g_ic).cast::<u8>(), IC_AUTHMODE) };
     mode == AUTH_WPA2_ENT || mode == AUTH_WPA2_ENT_SHA256 || mode == AUTH_WPA2_ENT_SHA384_SUITE_B
 }
 
 /// The callback-table pointer at g_ic `offset`.
 fn ic_table(offset: usize) -> *const u8 {
     // SAFETY: g_ic holds the WPA/WPA2/WPS/WAPI callback-table pointers at these offsets.
-    unsafe { load32(&raw const g_ic, offset) as usize as *const u8 }
+    unsafe { load32((&raw const g_ic).cast::<u8>(), offset) as usize as *const u8 }
 }
 
 /// The function word at `slot` of a callback table, 0 if the table is null.
@@ -747,7 +747,7 @@ pub unsafe extern "C" fn sta_rx_eapol(vap: *mut u8, node: *mut u8, rx: *mut u8) 
             callback(frame.wrapping_add(ETHER_SRC), eapol_frame(rx).wrapping_add(ETHER_HEADER), eapol_length(rx), address)
         };
         // SAFETY: g_ic +576 is the WPA2-Enterprise EAP state.
-        match unsafe { load32(&raw const g_ic, IC_WPA2_ENT_STATE) } {
+        match unsafe { load32((&raw const g_ic).cast::<u8>(), IC_WPA2_ENT_STATE) } {
             2 => {
                 let entry = table_entry(ic_table(IC_WPA_CB), WPA_CONFIG_BSS);
                 if entry != 0 {
@@ -789,7 +789,7 @@ pub unsafe extern "C" fn sta_rx_eapol(vap: *mut u8, node: *mut u8, rx: *mut u8) 
     // SAFETY: wifi_log takes a NUL-terminated format without arguments here.
     unsafe { wifi_log(1, 36, 5, c"wpa_psk start".as_ptr().cast()) };
     // SAFETY: g_ic +576 is the WPA2-Enterprise EAP state.
-    if enterprise_mode() && unsafe { load32(&raw const g_ic, IC_WPA2_ENT_STATE) } != WPA2_ENT_EAP_SUCCESS {
+    if enterprise_mode() && unsafe { load32((&raw const g_ic).cast::<u8>(), IC_WPA2_ENT_STATE) } != WPA2_ENT_EAP_SUCCESS {
         return 1;
     }
     // SAFETY: OSI +412 is _coex_wifi_release; retail releases event 40.
@@ -915,7 +915,7 @@ fn hmac_count32(offset: usize) {
 
 fn mesh_enabled() -> bool {
     // SAFETY: g_ic +116 is the mesh-enabled word.
-    unsafe { load32(&raw const g_ic, IC_MESH_ENABLED) != 0 }
+    unsafe { load32((&raw const g_ic).cast::<u8>(), IC_MESH_ENABLED) != 0 }
 }
 
 /// The function word at `slot` of esp_mesh_quick_funcs.
@@ -975,7 +975,7 @@ fn data_decap(rx: Received) -> i32 {
         return recycle(buffer, u32::from(TYPE_DATA));
     }
     // SAFETY: g_ic +509 is the station's authentication mode byte (1 = open).
-    if key.is_null() && unsafe { load8(&raw const g_ic, IC_AUTHMODE) } != 1 {
+    if key.is_null() && unsafe { load8((&raw const g_ic).cast::<u8>(), IC_AUTHMODE) } != 1 {
         return recycle(buffer, u32::from(TYPE_DATA));
     }
     if qos & 0x80 != 0 {
@@ -1058,7 +1058,7 @@ fn dispatch(rx: Received, kind: u8, rssi: u32, channel: u32) -> i32 {
         }
         // SAFETY: g_ic +516 is the PMF configuration; the frame holds addr1; bip_check takes the buffer.
         let protected_group = unsafe {
-            load16(&raw const g_ic, IC_PMF_CONFIG) != 0
+            load16((&raw const g_ic).cast::<u8>(), IC_PMF_CONFIG) != 0
                 && load8(rx.frame, FRAME_ADDR1) & 1 != 0
                 && bip_check_external(rx.buffer) != 0
         };
@@ -1460,7 +1460,7 @@ fn assoc_vendor(found: &mut AssocElements, node: *mut u8, owner: *const u8, peer
         return;
     }
     // SAFETY: g_ic +680 is the LoRa vendor-IE switch.
-    if unsafe { load32(&raw const g_ic, IC_VND_LORA_IE) } != 0 && length >= 4 && vendor_word(element) == VENDOR_ESP_LR {
+    if unsafe { load32((&raw const g_ic).cast::<u8>(), IC_VND_LORA_IE) } != 0 && length >= 4 && vendor_word(element) == VENDOR_ESP_LR {
         // SAFETY: setup_lr_rates and is_lr_only take the node; the rates follow the element's 5-byte header.
         unsafe {
             ieee80211_setup_lr_rates(node, element.wrapping_add(7), 0);
@@ -1506,7 +1506,7 @@ fn assoc_vendor(found: &mut AssocElements, node: *mut u8, owner: *const u8, peer
         let kind = vendor_word(element);
         if kind == VENDOR_ESP_MFR {
             // SAFETY: g_ic +156 is the user manufacturer-IE receive callback or null.
-            let callback = unsafe { load32(&raw const g_ic, IC_USER_IE_MFR_RECV_CB) } as usize;
+            let callback = unsafe { load32((&raw const g_ic).cast::<u8>(), IC_USER_IE_MFR_RECV_CB) } as usize;
             if callback != 0 {
                 // SAFETY: the callback takes (4, peer, OUI, payload, payload length, rssi).
                 unsafe {
@@ -1517,11 +1517,11 @@ fn assoc_vendor(found: &mut AssocElements, node: *mut u8, owner: *const u8, peer
             }
         } else if kind & 0x00ff_ffff != VENDOR_ESP_OUI {
             // SAFETY: g_ic +200 is the vendor-IE callback or null, +204 its context.
-            let callback = unsafe { load32(&raw const g_ic, IC_VND_IE_CB) } as usize;
+            let callback = unsafe { load32((&raw const g_ic).cast::<u8>(), IC_VND_IE_CB) } as usize;
             if callback != 0 {
                 // SAFETY: the callback takes (context, 4, peer, element, rssi).
                 unsafe {
-                    let context = load32(&raw const g_ic, IC_VND_IE_CB_CTX) as usize as *mut c_void;
+                    let context = load32((&raw const g_ic).cast::<u8>(), IC_VND_IE_CB_CTX) as usize as *mut c_void;
                     let callback: unsafe extern "C" fn(*mut c_void, u32, *const u8, *const u8, i32) =
                         core::mem::transmute(callback);
                     callback(context, 4, peer, element, rssi);
@@ -1576,7 +1576,7 @@ fn assoc_elements(node: *mut u8, owner: *const u8, peer: *const u8, mut element:
 fn ic_flags_update(set: bool) {
     // SAFETY: g_ic +28 is its flag word.
     unsafe {
-        let base = &raw mut g_ic;
+        let base = (&raw mut g_ic).cast::<u8>();
         let flags = load32(base, IC_FLAGS);
         store32(base, IC_FLAGS, if set { flags | IC_FLAG_USEPROT } else { flags & !IC_FLAG_USEPROT });
     }
@@ -1668,7 +1668,7 @@ pub unsafe extern "C" fn sta_recv_assoc(node: *mut u8, frame: *const u8, end: *c
         }
     }
     // SAFETY: g_ic +572 bit 0 enables 20/40 coexistence; node +744 records the AP's support.
-    if unsafe { load32(&raw const g_ic, IC_HT2040_FLAGS) } & 1 != 0 {
+    if unsafe { load32((&raw const g_ic).cast::<u8>(), IC_HT2040_FLAGS) } & 1 != 0 {
         unsafe { store32(node, NODE_HT2040_COEX, 0) };
         let extended_cap = or_null(found.extended_cap);
         // SAFETY: reads the element's first capability byte (+2), matching the graded retail body.
@@ -1683,14 +1683,14 @@ pub unsafe extern "C" fn sta_recv_assoc(node: *mut u8, frame: *const u8, end: *c
         unsafe { parse_obss_scan_param_external(node, or_null(found.obss)) };
     }
     // SAFETY: set_shortslottime takes g_ic and the short-slot capability bit.
-    unsafe { ieee80211_set_shortslottime(&raw mut g_ic, i32::from(load16(node, NODE_CAPINFO) & CAPINFO_SHORTSLOT)) };
+    unsafe { ieee80211_set_shortslottime((&raw mut g_ic).cast::<u8>(), i32::from(load16(node, NODE_CAPINFO) & CAPINFO_SHORTSLOT)) };
     // SAFETY: node +50 PHY mode, +44 ERP information.
     let protection = unsafe { load8(node, NODE_PHY_MODE).wrapping_sub(2) <= 1 && load16(node, NODE_ERP_INFO) & 2 != 0 };
     ic_flags_update(protection);
     // SAFETY: g_ic +0 is the connection manager, whose +4064 is the current BSS node; node +32 its
     // local TSF and +24 its BSS TSF (two words).
     unsafe {
-        let device = load32(&raw const g_ic, IC_CNX_MGR) as usize as *mut u8;
+        let device = load32((&raw const g_ic).cast::<u8>(), IC_CNX_MGR) as usize as *mut u8;
         let tsf0 = load32(node, NODE_LOCAL_TSF);
         let tsf1 = load32(node, NODE_BSS_TSF);
         let tsf2 = load32(node, NODE_BSS_TSF.wrapping_add(4));
@@ -1698,12 +1698,12 @@ pub unsafe extern "C" fn sta_recv_assoc(node: *mut u8, frame: *const u8, end: *c
         ic_update_sta_tsf(tsf0, tsf1, tsf2);
     }
     // SAFETY: g_ic +509 is the station's authentication mode byte.
-    if unsafe { load8(&raw const g_ic, IC_AUTHMODE) } == AUTH_WPA3_OWE {
+    if unsafe { load8((&raw const g_ic).cast::<u8>(), IC_AUTHMODE) } == AUTH_WPA3_OWE {
         let rsn = or_null(found.rsn);
         // SAFETY: wpa_funcs +96 is owe_process_assoc_resp (rsn, rsn length, DH element, its length);
         // called as the graded retail body does.
         let result = unsafe {
-            let table = load32(&raw const g_ic, IC_WPA_CB) as usize as *const u8;
+            let table = load32((&raw const g_ic).cast::<u8>(), IC_WPA_CB) as usize as *const u8;
             let check: unsafe extern "C" fn(*const u8, u32, *const u8, u32) -> i32 =
                 core::mem::transmute(load32(table, WPA_OWE_PROCESS_ASSOC_RESP) as usize);
             let rsn_length = if rsn.is_null() { 0 } else { u32::from(load8(rsn, 1)) };

@@ -1,0 +1,61 @@
+{
+ "target": "ieee80211_parse_rsn",
+ "cases": [
+  {
+   "base": 48,
+   "args": [
+    4198400,
+    4198912
+   ],
+   "diff": [
+    [
+     4608,
+     "301c0100000fac030100000fac030300000fac18000fac08000fac028000"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-02): SAE-EXT-KEY+SAE+PSK, MFPC; retail keeps the stronger SAE-family AKM"
+  },
+  {
+   "base": 48,
+   "args": [
+    4198400,
+    4198912
+   ],
+   "diff": [
+    [
+     4608,
+     "301c0100000fac030100000fac030300000fac08000fac18000fac028000"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-02): SAE+SAE-EXT-KEY+PSK, MFPC; retail keeps the stronger SAE-family AKM"
+  },
+  {
+   "base": 49,
+   "args": [
+    4198400,
+    4198912
+   ],
+   "diff": [
+    [
+     4608,
+     "301c0100000fac030100000fac030300000fac09000fac08000fac028000"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-02): FT-SAE+SAE+PSK, MFPC, 802.11r on; retail keeps the stronger SAE-family AKM"
+  },
+  {
+   "base": 50,
+   "args": [
+    4198400,
+    4198912
+   ],
+   "diff": [
+    [
+     2244,
+     "01"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-02): FT-SAE+SAE+PSK with the 802.11r stub returning 1 (campaign 3's untriaged 0x8c4 differs)"
+  }
+ ]
+}

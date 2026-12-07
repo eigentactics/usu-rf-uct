@@ -17,7 +17,7 @@ unsafe extern "C" {
     static mut g_ftm_report_num_entries: u8;
     static ftmr_timer: u8;
     static ftm_req_expiry_timer: u8;
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static g_wifi_menuconfig: u8;
     static mut g_wifi_nvs: *mut u8;
     static mut g_osi_funcs_p: *mut u8;
@@ -205,7 +205,7 @@ unsafe fn finish_channel(session: *const u8) {
         let _ = unsafe { offchan_roc_req(request.as_mut_ptr(), 2) };
     } else {
         unsafe { pm_wake_done() };
-        let sta = unsafe { load32(&raw const g_ic, 16) as usize as *const u8 };
+        let sta = unsafe { load32((&raw const g_ic).cast::<u8>(), 16) as usize as *const u8 };
         if !sta.is_null() && unsafe { load32(sta, 0xe4) } != 0 {
             unsafe { ic_rx_enable_bssid_check(0) };
         }

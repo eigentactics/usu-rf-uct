@@ -10,15 +10,16 @@
   "build": {
     "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
     "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-    "manifest_sha256": "fb19c50d6dacddb1beb74465339e1e7e760b22a4fdefbca4f2f454d45d54fbbb",
-    "object_bytes": 10268,
-    "object_sha256": "7b73cb9a0b375529c2329f5135a72c1b5c811444a2e1e79b918e3772a275eb91",
+    "manifest_sha256": "e7c3aa26fa9cd1d95529d17e7e2c0ade62774810740a3ad60479b3b964de8715",
+    "object_bytes": 10252,
+    "object_sha256": "cbea74ca4e8de6849084073687f27a56060cd60bb2c0615fd5280726a609246c",
     "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
     "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "source_inputs_sha256": "b7573429579c5d528dae75c6069b3d8a2e3271e48acd29b08e99fd119a99a9b7",
     "target": "riscv32imc-unknown-none-elf"
   },
   "coverage": "candidate",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "engines": {
     "dual_engine": false,
     "identities": {
@@ -30,7 +31,7 @@
   },
   "evidence_strength": "partial",
   "fixture": {
-    "cases": 121,
+    "cases": 125,
     "digest": null
   },
   "historical": false,
@@ -43,7 +44,7 @@
   },
   "oracle": {
     "family": "rv32",
-    "oracle_files_sha256": "e7635c0716f22baa38620e5e088f81f20c111bb0284d4cb234f2a5aad90c0a0c",
+    "oracle_files_sha256": "fde6baec2e8e1e73b34c2fc2903b652a9831558d362c9d048d6e7833ccb2f3ae",
     "recorded_in_commit": null
   },
   "outcome": "accepted",
@@ -51,7 +52,7 @@
   "source": {
     "kind": "rust-port",
     "path": "targets/esp32c3/rust/src/lib.rs",
-    "sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea"
+    "sha256": "69973630e13100fddc1bd14d22544b54666d398d4483148831fa50c99226af51"
   },
   "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
 }

@@ -21,7 +21,7 @@ type GmacCallback =
 unsafe extern "C" {
     static g_osi_funcs_p: *const u8;
     static wpa_crypto_funcs: u8;
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     fn memcpy(destination: *mut c_void, source: *const c_void, count: usize) -> *mut c_void;
     fn memset(destination: *mut c_void, value: i32, count: usize) -> *mut c_void;
     fn memcmp(first: *const c_void, second: *const c_void, count: usize) -> i32;
@@ -348,7 +348,7 @@ pub unsafe extern "C" fn ieee80211_crypto_encap(node: *mut u8, packet: *mut u8) 
             (u32::from(load8(node, 0x134)), 0)
         };
         let key = load_pointer(
-            &raw const g_ic,
+            (&raw const g_ic).cast::<u8>(),
             0x140usize.wrapping_add((index as usize).wrapping_mul(4)),
         );
         if key.is_null() {
@@ -423,7 +423,7 @@ pub unsafe extern "C" fn ieee80211_crypto_gmac_decrypt(context: u32, packet: *mu
                 load8(ipn, 5usize.wrapping_sub(index)),
             );
         }
-        let key_length = if load8(&raw const g_ic, 0x206) == 14 {
+        let key_length = if load8((&raw const g_ic).cast::<u8>(), 0x206) == 14 {
             32
         } else {
             16

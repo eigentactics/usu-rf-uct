@@ -12,7 +12,7 @@
 use core::ptr;
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static wep: u8;
     static tkip: u8;
     fn ieee80211_gettid(frame: *const u8) -> u8;
@@ -117,7 +117,7 @@ pub unsafe extern "C" fn tkip_encap(key: *mut u8, packet: *mut u8, key_id: u8) -
     trace_entry!(tkip_encap);
     // SAFETY: globals, packet, descriptor and key use the pinned retail layouts.
     unsafe {
-        if load32(&raw const g_ic, 28) & 0x0400_0000 != 0 {
+        if load32((&raw const g_ic).cast::<u8>(), 28) & 0x0400_0000 != 0 {
             return 0;
         }
         let descriptor = load32(packet, 4) as *mut u8;
@@ -153,7 +153,7 @@ pub unsafe extern "C" fn tkip_decap(key: *mut u8, packet: *mut u8, header_length
         let descriptor = load32(packet, 4) as *mut u8;
         let frame = load32(descriptor, 4) as *mut u8;
         let iv = frame.add(header_length as usize);
-        if load8(iv, 3) & 0x20 == 0 || load32(&raw const g_ic, 28) & 0x0400_0000 != 0 {
+        if load8(iv, 3) & 0x20 == 0 || load32((&raw const g_ic).cast::<u8>(), 28) & 0x0400_0000 != 0 {
             return 0;
         }
         let tid = ieee80211_gettid(frame);

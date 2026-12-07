@@ -1,0 +1,51 @@
+{
+ "target": "scan_parse_beacon",
+ "cases": [
+  {
+   "base": 1243,
+   "args": [
+    4197696,
+    4197888,
+    0
+   ],
+   "diff": [
+    [
+     4909,
+     "0b"
+    ],
+    [
+     4920,
+     "f6"
+    ],
+    [
+     4921,
+     "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-01): OWE transition element length 11 with SSID length 0xf6; retail rejects the element"
+  },
+  {
+   "base": 1243,
+   "args": [
+    4197696,
+    4197888,
+    0
+   ],
+   "diff": [
+    [
+     4909,
+     "0b"
+    ],
+    [
+     4920,
+     "ff"
+    ],
+    [
+     4921,
+     "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+    ]
+   ],
+   "origin": "independent cross-model review, verified (F-01): OWE transition element length 11 with SSID length 0xff; retail rejects the element"
+  }
+ ]
+}

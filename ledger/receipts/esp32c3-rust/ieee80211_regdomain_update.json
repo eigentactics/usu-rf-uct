@@ -10,15 +10,16 @@
   "build": {
     "cargo_lock_sha256": "68ed6fcd187182f91c2b7ecbd7f73c8c333bacdf2d856b4e5f4d3ce824e96b01",
     "cargo_toml_sha256": "b35a742eaa42be90eb8db28d1afad796c9c89842fed2f646731813ed3bd280d0",
-    "manifest_sha256": "7e3f52a3f45c8ecc9b5d274e2474cfa5bab4afa9f39754c565e8be4906d90e50",
-    "object_bytes": 1500,
-    "object_sha256": "82354d4970ccd4f288709f4f0b450d78324b111cf1d92a7ca05f1e77c6f2f7fb",
+    "manifest_sha256": "459cb210f89b27b66a5fe604cad06139568b1cd29efd1a467d6cdaa4103fac9d",
+    "object_bytes": 1524,
+    "object_sha256": "de646f80a6ea8a4ffb70e9030522eaab0886ddcef5b9bdfa304f1e06be78ebe0",
     "rust_toolchain_sha256": "eee3b6ffc6a7f3f78c4dbcb9f524ced97c9125c42ed815d1c44570a47d642238",
     "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "source_inputs_sha256": "b7573429579c5d528dae75c6069b3d8a2e3271e48acd29b08e99fd119a99a9b7",
     "target": "riscv32imc-unknown-none-elf"
   },
   "coverage": "whole",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "engines": {
     "dual_engine": false,
     "identities": {
@@ -30,7 +31,7 @@
   },
   "evidence_strength": "strong",
   "fixture": {
-    "cases": 37,
+    "cases": 39,
     "digest": null
   },
   "historical": false,
@@ -43,7 +44,7 @@
   },
   "oracle": {
     "family": "rv32",
-    "oracle_files_sha256": "e2d290e112fca3cbb6bab473c6040be622c677ff6e2fbd7acfd750ca9eca7b8a",
+    "oracle_files_sha256": "a15422a172c5077a569c1595362824e7001c909e7e38290c5916917ad10d9023",
     "recorded_in_commit": null
   },
   "outcome": "accepted",
@@ -51,7 +52,7 @@
   "source": {
     "kind": "rust-port",
     "path": "targets/esp32c3/rust/src/lib.rs",
-    "sha256": "c418a0cd24502665bfa14efc68e3a35745a0afaabd7b99e09d6911518d7882ea"
+    "sha256": "69973630e13100fddc1bd14d22544b54666d398d4483148831fa50c99226af51"
   },
   "target": "ESP32-C3 Rust pilot, ESP-IDF v6.1.1 retail oracle"
 }

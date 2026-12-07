@@ -11,7 +11,7 @@
 use core::{ffi::c_void, mem, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_wifi_nvs: *mut u8;
     static g_wifi_menuconfig: u8;
     static mut g_dynamic_cs: u8;
@@ -154,7 +154,7 @@ pub unsafe extern "C" fn ieee80211_sta_tx_disconnect_cb() {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn reset_cs_thres() {
     trace_entry!(reset_cs_thres);
-    if unsafe { ptr::read((&raw const g_ic).add(0x298)) } == 0 {
+    if unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x298)) } == 0 {
         return;
     }
     unsafe {
@@ -206,7 +206,7 @@ pub unsafe extern "C" fn sta_support_auto_mode_connect_passive_channel_hidden_ap
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn sta_is_wpa3_enabled() -> u32 {
     trace_entry!(sta_is_wpa3_enabled);
-    let callbacks = unsafe { load32(&raw const g_ic, 0x1b4) as usize as *mut u8 };
+    let callbacks = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x1b4) as usize as *mut u8 };
     if unsafe { load32(callbacks, 72) } == 0 || unsafe { load32(callbacks, 76) } == 0 {
         0
     } else {
@@ -218,7 +218,7 @@ pub unsafe extern "C" fn sta_is_wpa3_enabled() -> u32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn sta_rx_cb(buffer: *mut u8, first: u32, second: u32) {
     trace_entry!(sta_rx_cb);
-    let interface = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let interface = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     unsafe {
         sta_input(interface, buffer, first, second);
     }
@@ -247,7 +247,7 @@ pub unsafe extern "C" fn wifi_sta_reg_rxcb(callback: *mut c_void) {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn wifi_station_start(argument: *mut c_void) -> i32 {
     trace_entry!(wifi_station_start);
-    let station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     if station.is_null() {
         return 0x3007;
     }
@@ -257,16 +257,16 @@ pub unsafe extern "C" fn wifi_station_start(argument: *mut c_void) -> i32 {
     unsafe {
         ptr::write(&raw mut s_disconnect_evt_pending, 0);
     }
-    let no_11b = unsafe { ptr::read((&raw const g_ic).add(0x1d4)) };
-    let callbacks = unsafe { load32(&raw const g_ic, 0x1b4) as usize as *mut u8 };
+    let no_11b = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1d4)) };
+    let callbacks = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x1b4) as usize as *mut u8 };
     if !callbacks.is_null() {
         unsafe {
             store32(
-                (&raw const g_ic).cast_mut(),
+                (&raw mut g_ic).cast::<u8>(),
                 0x134,
-                (&raw const g_ic).add(0x130) as usize as u32,
+                (&raw const g_ic).cast::<u8>().add(0x130) as usize as u32,
             );
-            store32((&raw const g_ic).cast_mut(), 0x130, 0);
+            store32((&raw mut g_ic).cast::<u8>(), 0x130, 0);
         }
         let init: unsafe extern "C" fn(u32) =
             unsafe { mem::transmute(load32(callbacks, 0) as usize) };
@@ -283,7 +283,7 @@ pub unsafe extern "C" fn wifi_station_start(argument: *mut c_void) -> i32 {
             argument,
             0,
             u32::from((no_11b >> 4) & 1),
-            u32::from(ptr::read((&raw const g_ic).add(0x1d0))),
+            u32::from(ptr::read((&raw const g_ic).cast::<u8>().add(0x1d0))),
         );
         wifi_log(
             1,
@@ -304,11 +304,11 @@ pub unsafe extern "C" fn wifi_station_start(argument: *mut c_void) -> i32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn wifi_station_stop() -> i32 {
     trace_entry!(wifi_station_stop);
-    let station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     if station.is_null() || unsafe { ptr::read(station.add(0x141)) } & 2 == 0 {
         return 0;
     }
-    let no_11b = unsafe { ptr::read((&raw const g_ic).add(0x1d4)) };
+    let no_11b = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1d4)) };
     unsafe {
         ftm_initiator_cleanup();
         wifi_log(
@@ -336,12 +336,12 @@ pub unsafe extern "C" fn wifi_station_stop() -> i32 {
             ptr::null_mut(),
             0,
             u32::from((no_11b >> 4) & 1),
-            u32::from(ptr::read((&raw const g_ic).add(0x1d0))),
+            u32::from(ptr::read((&raw const g_ic).cast::<u8>().add(0x1d0))),
         );
         hal_disable_sta_tsf();
         clear_bss_queue();
     }
-    let callbacks = unsafe { load32(&raw const g_ic, 0x1b4) as usize as *mut u8 };
+    let callbacks = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x1b4) as usize as *mut u8 };
     if !callbacks.is_null() {
         let deinit: unsafe extern "C" fn() =
             unsafe { mem::transmute(load32(callbacks, 4) as usize) };
@@ -372,11 +372,11 @@ pub unsafe extern "C" fn sta_auth_open(
     if sequence != 2 {
         unsafe {
             wifi_log(1, 4, 4, c"invaild seq=%d".as_ptr().cast(), sequence);
-            sta_new_state_external((&raw const g_ic).cast_mut(), 0, 0xcab0);
+            sta_new_state_external((&raw mut g_ic).cast::<u8>(), 0, 0xcab0);
         }
     } else if status == 13 {
         unsafe {
-            ptr::write((&raw const g_ic).add(0x1fc).cast_mut(), 2);
+            ptr::write((&raw mut g_ic).cast::<u8>().add(0x1fc), 2);
             wifi_log(
                 1,
                 4,
@@ -398,11 +398,11 @@ pub unsafe extern "C" fn sta_auth_open(
                 c"invaild status %d in auth response".as_ptr().cast(),
                 status,
             );
-            sta_new_state_external((&raw const g_ic).cast_mut(), 0, status.wrapping_shl(8));
+            sta_new_state_external((&raw mut g_ic).cast::<u8>(), 0, status.wrapping_shl(8));
         }
     } else {
         unsafe {
-            sta_new_state_external((&raw const g_ic).cast_mut(), 3, 0);
+            sta_new_state_external((&raw mut g_ic).cast::<u8>(), 3, 0);
         }
     }
 }
@@ -425,9 +425,9 @@ pub unsafe extern "C" fn sta_auth_sae(
         return;
     }
     let valid_status = status == 0 || status == 76 || status.wrapping_sub(126) as u16 <= 1;
-    let valid_auth = unsafe { ptr::read((&raw const g_ic).add(0x1fc)) } & 253 == 4;
+    let valid_auth = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1fc)) } & 253 == 4;
     if valid_status && valid_auth {
-        let callbacks = unsafe { load32(&raw const g_ic, 0x1b4) as usize as *mut u8 };
+        let callbacks = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x1b4) as usize as *mut u8 };
         let parse: unsafe extern "C" fn(*mut u8, u32, u32, u32) -> u32 =
             unsafe { mem::transmute(load32(callbacks, 76) as usize) };
         let result = unsafe { parse(frame, length, sequence, status) };
@@ -436,7 +436,7 @@ pub unsafe extern "C" fn sta_auth_sae(
         }
         if result == 0 {
             unsafe {
-                ptr::write((&raw const g_ic).add(0x207).cast_mut(), sequence as u8);
+                ptr::write((&raw mut g_ic).cast::<u8>().add(0x207), sequence as u8);
             }
         } else if result != 77 {
             unsafe {
@@ -488,8 +488,8 @@ pub unsafe extern "C" fn sta_auth_sae(
             }
         } else if sequence == 2 {
             unsafe {
-                sta_new_state_external((&raw const g_ic).cast_mut(), 3, 0);
-                ptr::write((&raw const g_ic).add(0x207).cast_mut(), 0);
+                sta_new_state_external((&raw mut g_ic).cast::<u8>(), 3, 0);
+                ptr::write((&raw mut g_ic).cast::<u8>().add(0x207), 0);
             }
         }
         return;
@@ -503,7 +503,7 @@ pub unsafe extern "C" fn sta_auth_sae(
 unsafe fn sae_failure(interface: *mut u8) {
     if unsafe { load32(interface, 0x98) } == 2 {
         unsafe {
-            sta_new_state_external((&raw const g_ic).cast_mut(), 0, 1536);
+            sta_new_state_external((&raw mut g_ic).cast::<u8>(), 0, 1536);
         }
     }
 }
@@ -528,7 +528,7 @@ pub unsafe extern "C" fn sta_bip_check(receive: *mut u8) -> i32 {
     if unsafe { ieee80211w_get_active_igtk_key_id(0) } == 0xffff {
         return 0;
     }
-    match unsafe { ptr::read((&raw const g_ic).add(0x206)) } {
+    match unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x206)) } {
         13 | 14 => unsafe { ieee80211_crypto_gmac_decrypt(0, receive.cast()) },
         9 => unsafe { ieee80211_crypto_aes_128_cmac_decrypt(0, receive.cast()) },
         _ => 0,
@@ -539,7 +539,7 @@ pub unsafe extern "C" fn sta_bip_check(receive: *mut u8) -> i32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn sta_eapol_txdone_cb(transmit: *mut u8) {
     trace_entry!(sta_eapol_txdone_cb);
-    let station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
+    let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
     let descriptor = unsafe { load32(transmit, 4) as usize as *mut u8 };
     let frame = unsafe { load32(descriptor, 4) as usize as *mut u8 };
     if unsafe { ptr::read(frame) } & 0x0c != 8 {
@@ -609,7 +609,7 @@ pub unsafe extern "C" fn sta_update_power_off_reset_flag(reason: u32) -> i32 {
         wifi_nvs_set(
             61,
             u32::from(flag),
-            u32::from(ptr::read((&raw const g_ic).add(0x215)) == 0),
+            u32::from(ptr::read((&raw const g_ic).cast::<u8>().add(0x215)) == 0),
         )
     };
     if result != 0 {
@@ -624,8 +624,8 @@ pub unsafe extern "C" fn sta_update_power_off_reset_flag(reason: u32) -> i32 {
 pub unsafe extern "C" fn sta_rx_csa(node: *mut u8, csa: *const u8) -> i32 {
     trace_entry!(sta_rx_csa);
     let mut requested = unsafe { ptr::read(csa.add(3)) };
-    let station = unsafe { load32(&raw const g_ic, 0x10) as usize as *mut u8 };
-    let access_point = unsafe { load32(&raw const g_ic, 0x14) as usize as *mut u8 };
+    let station = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x10) as usize as *mut u8 };
+    let access_point = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x14) as usize as *mut u8 };
     let current = unsafe { ptr::read(station.add(0x142)) };
     if requested.wrapping_sub(1) > 13 {
         unsafe {
@@ -644,8 +644,8 @@ pub unsafe extern "C" fn sta_rx_csa(node: *mut u8, csa: *const u8) -> i32 {
     {
         return -1;
     }
-    let mesh = unsafe { load32(&raw const g_ic, 0x74) };
-    if mesh == 0 && unsafe { ptr::read((&raw const g_ic).add(0x1e7)) } == 1 {
+    let mesh = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x74) };
+    if mesh == 0 && unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1e7)) } == 1 {
         return -1;
     }
     requested = unsafe { ptr::read(csa.add(3)) };
@@ -703,22 +703,22 @@ pub unsafe extern "C" fn sta_rx_csa(node: *mut u8, csa: *const u8) -> i32 {
             u32::from(requested),
             u32::from(current),
         );
-        ptr::write((&raw const g_ic).add(0x1e7).cast_mut(), 1);
-        ptr::write((&raw const g_ic).add(0x1e8).cast_mut(), count);
-        ptr::write((&raw const g_ic).add(0x1e5).cast_mut(), 0);
-        ptr::write((&raw const g_ic).add(0x1e4).cast_mut(), requested);
+        ptr::write((&raw mut g_ic).cast::<u8>().add(0x1e7), 1);
+        ptr::write((&raw mut g_ic).cast::<u8>().add(0x1e8), count);
+        ptr::write((&raw mut g_ic).cast::<u8>().add(0x1e5), 0);
+        ptr::write((&raw mut g_ic).cast::<u8>().add(0x1e4), requested);
     }
     let nvs = unsafe { ptr::read(&raw const g_wifi_nvs) };
     let mode = unsafe { ptr::read(nvs) };
-    if mode == 3 && unsafe { ptr::read((&raw const g_ic).add(0x1e6)) } != 0 {
+    if mode == 3 && unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1e6)) } != 0 {
         let minimum = unsafe { ptr::read(nvs.add(0x53a)) };
         if count < minimum {
             unsafe {
-                ptr::write((&raw const g_ic).add(0x1e8).cast_mut(), minimum);
+                ptr::write((&raw mut g_ic).cast::<u8>().add(0x1e8), minimum);
             }
         }
     }
-    let mut timer_count = unsafe { ptr::read((&raw const g_ic).add(0x1e8)) };
+    let mut timer_count = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1e8)) };
     if mode == 3 {
         timer_count = timer_count.wrapping_add(1);
     }
@@ -752,7 +752,7 @@ pub unsafe extern "C" fn sta_rx_csa(node: *mut u8, csa: *const u8) -> i32 {
                 u32::from(count),
             );
         }
-        let mut event_channel = unsafe { ptr::read((&raw const g_ic).add(0x1e4)) };
+        let mut event_channel = unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(0x1e4)) };
         unsafe {
             wifi_mesh_event_post(66, (&raw mut event_channel).cast(), 1);
         }

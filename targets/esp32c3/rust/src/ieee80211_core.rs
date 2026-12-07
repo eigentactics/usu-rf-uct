@@ -11,7 +11,7 @@
 use core::{ffi::c_void, mem, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: [u8; crate::G_IC_BYTES];
     static mut g_wifi_nvs: *mut u8;
     static mut g_osi_funcs_p: *mut u8;
     static mut g_wifi_global_lock: *mut c_void;
@@ -82,7 +82,7 @@ pub unsafe extern "C" fn ieee80211_freedom_inside_cb(buffer: *mut u8) {
     trace_entry!(ieee80211_freedom_inside_cb);
     let mut info = [0u32; 7];
     unsafe { memset(info.as_mut_ptr().cast(), 0, 28) };
-    let raw = unsafe { load32(&raw const g_ic, 0x1c0) };
+    let raw = unsafe { load32((&raw const g_ic).cast::<u8>(), 0x1c0) };
     if raw != 0 {
         unsafe { get_tx_info_external(buffer, info.as_mut_ptr().cast()) };
         let callback: unsafe extern "C" fn(*mut u8) = unsafe { mem::transmute(raw as usize) };
@@ -227,8 +227,8 @@ pub unsafe extern "C" fn ieee80211_send_sa_query(
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn wifi_create_softap() -> i32 {
     trace_entry!(wifi_create_softap);
-    let ap_slot = unsafe { (&raw const g_ic).add(20).cast_mut() };
-    let mut ap = unsafe { load32(&raw const g_ic, 20) as usize as *mut u8 };
+    let ap_slot = unsafe { (&raw mut g_ic).cast::<u8>().add(20) };
+    let mut ap = unsafe { load32((&raw const g_ic).cast::<u8>(), 20) as usize as *mut u8 };
     if ap.is_null() {
         ap = unsafe { zalloc(580) };
         if ap.is_null() {
@@ -239,7 +239,7 @@ pub unsafe extern "C" fn wifi_create_softap() -> i32 {
         unsafe {
             store32(ap, 0x138, 1);
             store32(ap_slot, 0, ap as usize as u32);
-            ptr::write((&raw const g_ic).add(0x2a2).cast_mut(), setting);
+            ptr::write((&raw mut g_ic).cast::<u8>().add(0x2a2), setting);
             ptr::write(ap.add(0x154), setting);
             ptr::write_unaligned(
                 ap.add(0x226).cast::<u16>(),
@@ -250,12 +250,12 @@ pub unsafe extern "C" fn wifi_create_softap() -> i32 {
         let band = unsafe { chm_get_current_band() };
         unsafe {
             ptr::write(
-                (&raw const g_ic).add(0x29a).cast_mut(),
+                (&raw mut g_ic).cast::<u8>().add(0x29a),
                 ptr::read(nvs.add(1019)),
             )
         };
         let mode =
-            unsafe { ptr::read((&raw const g_ic).add(if band == 1 { 0x2a2 } else { 0x2a3 })) };
+            unsafe { ptr::read((&raw const g_ic).cast::<u8>().add(if band == 1 { 0x2a2 } else { 0x2a3 })) };
         let node = unsafe { load32(ap, 0xec) as usize as *mut u8 };
         if node.is_null() {
             unsafe {
@@ -286,7 +286,7 @@ pub unsafe extern "C" fn wifi_create_softap() -> i32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn wifi_destroy_softap() {
     trace_entry!(wifi_destroy_softap);
-    let ap = unsafe { load32(&raw const g_ic, 20) as usize as *mut u8 };
+    let ap = unsafe { load32((&raw const g_ic).cast::<u8>(), 20) as usize as *mut u8 };
     if !ap.is_null() {
         if unsafe { ptr::read(ap.add(0x154)) } == 3 {
             unsafe { ieee80211_ht_deattach(ap) };
@@ -295,7 +295,7 @@ pub unsafe extern "C" fn wifi_destroy_softap() {
         let lock = unsafe { ptr::read(&raw const g_wifi_global_lock) };
         unsafe {
             osi_one(84, lock);
-            store32((&raw const g_ic).add(20).cast_mut(), 0, 0);
+            store32((&raw mut g_ic).cast::<u8>().add(20), 0, 0);
             osi_one(88, lock);
             osi_one(176, (load32(ap, 0xec) as usize as *mut u8).cast());
             osi_one(176, ap.cast());
@@ -303,7 +303,7 @@ pub unsafe extern "C" fn wifi_destroy_softap() {
         }
     }
     unsafe {
-        ic_set_interface(1, (load32(&raw const g_ic, 20) as usize as *mut u8));
+        ic_set_interface(1, (load32((&raw const g_ic).cast::<u8>(), 20) as usize as *mut u8));
         ieee80211_free_beacon_eb();
     }
 }
