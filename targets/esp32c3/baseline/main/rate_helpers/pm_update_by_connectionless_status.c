@@ -30,7 +30,10 @@ enum {
     "a3", "a4", "a5", "a6", "a7", "memory"
 
 #ifndef __riscv
+/* S3 (Xtensa): a void callee's raw a0 is only a leftover nobody computes on (0 stands for it); a callee with a
+ * result returns it, which this body branches on (S3 port-glue audit D2: the connectionless status). */
 #define DEFINE_RAW_CALL(wrapper, symbol) static inline uint32_t wrapper(uint32_t a0) { (void)a0; symbol(); return 0; }
+#define DEFINE_RAW_RESULT_CALL(wrapper, symbol) static inline uint32_t wrapper(uint32_t a0) { (void)a0; return symbol(); }
 #else /* __riscv */
 #define DEFINE_RAW_CALL(wrapper, symbol)                              \
     static inline uint32_t wrapper(uint32_t incoming_a0)             \
@@ -41,12 +44,13 @@ enum {
                          : "a1", "a2", RV_CALL_CLOBBERS);              \
         return r0;                                                  \
     }
+#define DEFINE_RAW_RESULT_CALL(wrapper, symbol) DEFINE_RAW_CALL(wrapper, symbol)
 #endif /* __riscv */
 
 DEFINE_RAW_CALL(raw_wake_done, pm_wake_done)
 DEFINE_RAW_CALL(raw_wake_up, pm_wake_up)
-DEFINE_RAW_CALL(raw_get_status, pm_get_connectionless_status)
-DEFINE_RAW_CALL(raw_coex_window, pm_coex_separate_connectionless_window)
+DEFINE_RAW_RESULT_CALL(raw_get_status, pm_get_connectionless_status)
+DEFINE_RAW_RESULT_CALL(raw_coex_window, pm_coex_separate_connectionless_window)
 
 #ifndef __riscv
 static inline uint32_t raw_gpio_debug(uint32_t pin, uint32_t state) { wifi_gpio_debug(pin, state); return 0; }

@@ -15,7 +15,16 @@
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_update_by_connectionless_status.c",
-  "published_sha256": "30dfd77f87af9fe5d86ef39f8897b7714d3f8c228d7a3217a99f0059b27d3557",
+  "published_rebind": [
+   {
+    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
+    "from": "30dfd77f87af9fe5d86ef39f8897b7714d3f8c228d7a3217a99f0059b27d3557",
+    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D2)",
+    "rv32_object_sha256": "cc31c7e0c6af5e36d31ed17fce346b8d9ba670fd7c1d98a9ef579f1a1ab1e086",
+    "to": "17eeca8c4e6ae58a4c44ffd225bcae3201e6e45ee287d8504c46720fc7b45ae9"
+   }
+  ],
+  "published_sha256": "17eeca8c4e6ae58a4c44ffd225bcae3201e6e45ee287d8504c46720fc7b45ae9",
   "sha256": "437e8a46f2ec5d5c0edb68b18b67ec9ebcc6997beac088ab6ef6bccfa27c0ac1"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"

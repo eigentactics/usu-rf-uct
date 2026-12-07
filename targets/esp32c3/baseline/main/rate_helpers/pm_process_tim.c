@@ -9,7 +9,7 @@
 
 extern void **g_osi_funcs_p;
 
-uint32_t pm_process_tim(uint32_t);
+uint32_t pm_process_tim(uint32_t, uint32_t);
 
 /*
  * The entry also consumes the incoming a1. Capture it before any C
@@ -17,7 +17,7 @@ uint32_t pm_process_tim(uint32_t);
  */
 #ifndef __riscv
 static uint32_t pm_process_tim_impl(uint32_t, uint32_t);
-uint32_t pm_process_tim(uint32_t a0) { return pm_process_tim_impl(a0, 0); }
+uint32_t pm_process_tim(uint32_t a0, uint32_t a1) { return pm_process_tim_impl(a0, a1); }
 #else /* __riscv */
 __asm__(
     ".pushsection .wifislprxiram.39,\"ax\",@progbits\n"

@@ -25,6 +25,7 @@ tier1() {
     step 1 "ledger: whole needs a reach receipt"; $PY -B tools/reach_receipts.py check --without-evidence
     step 1 "S3 reach: receipts bound to published evidence"; $PY -B tools/s3_reach_check.py
     step 1 "grading receipts bind the published sources"; $PY -B tools/grade_receipts.py check
+    step 1 "C3 published sources: every post-grade edit has a rebind record"; $PY -B tools/c3_published_rebinds.py check
     step 1 "generated linker fragments";   $PY -B tools/gen-wifi-iram-lf.py --check
                                            $PY -B tools/gen-btdm-iram-lf.py --check
     step 1 "case-regeneration planner";    oracle/regenerate-cases.py --dry-run | tail -1
@@ -44,6 +45,8 @@ tier2() {
     step 2 "C3 Rust receipt-bound libnet80211 build + ownership"
                                            bash tools/check-c3-net80211-rust.sh
     step 2 "C3 diagnostic build + audits"; tools/check-wifi-workloads.sh
+    step 2 "C3 rebinds: RV32 objects unchanged by each rebound edit"; $PY -B tools/c3_published_rebinds.py verify-objects
+    step 2 "S3 port-glue signatures from the pinned archives"; tools/check-s3-glue.sh
     step 2 "unit tests with the SDK";      $PY -B -m unittest discover -s tools
 }
 

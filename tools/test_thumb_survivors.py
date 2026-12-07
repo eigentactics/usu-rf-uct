@@ -391,6 +391,20 @@ class ThumbSurvivors(unittest.TestCase):
         body[0] = instruction(0, "cmp", "r2", "#0")
         self.assertNotIn("rule", self.decide(body, original, change))
 
+    def test_equal_it_slot_needs_z_from_the_zero_compare(self):
+        # An intervening flag write means EQ no longer implies r3 == 0 (coordinator fix, 2026-12-06).
+        body = parse_listing(
+            "   0: 2b00\tcmp r3, #0\n"
+            "   2: 3101\tadds r1, #1\n"
+            "   4: bf08\tit eq\n"
+            "   6: 463b\tmoveq r3, r7\n"
+            "   8: 4618\tmov r0, r3\n"
+            "   a: 4770\tbx lr\n"
+        )
+        original = body[6]
+        change = replace(original, op="add")
+        self.assertNotIn("rule", self.decide(body, original, change))
+
     def test_cbz_implied_zero_makes_movs_adds_only_differ_in_dead_flags(self):
         original = instruction(4, "movs", "r0", "#2")
         change = instruction(4, "adds", "r0", "#2")

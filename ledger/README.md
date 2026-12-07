@@ -65,7 +65,7 @@ fields that are deterministic, privacy-safe and free of vendor bytes:
 | Field | Meaning |
 |---|---|
 | `body` | archive, archive SHA-256, member, section, offset |
-| `source` | published `path`; `sha256` of the bytes graded (S3: also `closure_sha256`, `kind`); C3: `published_sha256` of this tree's file, which carries an SPDX header the graded bytes did not |
+| `source` | published `path`; `sha256` of the bytes graded (S3: also `closure_sha256`, `kind`); C3: `published_sha256` of this tree's file, which carries an SPDX header the graded bytes did not. A later edit that leaves the RV32 build unchanged (an Xtensa-only `#ifndef __riscv` branch) is never a silent hash change: the receipt's `published_rebind` list records each one (from, to, commit, the unchanged canonical RV32 object, reason). Tier 1 requires it for every published file that is not its graded bytes, apart from the 61 that already differed at the release (`ledger/esp32c3-published-baseline.json`); tier 2 recompiles each rebound source and its pre-edit version to that object (`tools/c3_published_rebinds.py`) |
 | `build` | Rust only: target triple, exact `rustc -vV`, build-manifest and graded-object SHA-256, object size, optional aggregate Rust-source-input SHA-256, and hashes of `Cargo.toml`, `Cargo.lock` and `rust-toolchain.toml` |
 | `oracle` | `recorded_in_commit` (the development commit that added the raw receipt; for S3 receipts made by `oracle/xtensa/oracle/receipt.py`, the commit of this tree the grade ran on), `oracle_files_sha256` (digest of the oracle files and case set the grade ran with), S3 `family` |
 | `engines` | engines used, S3 `dual_engine`, and engine identities (xtemu, ucxt and libunicorn hashes, Unicorn build) |
