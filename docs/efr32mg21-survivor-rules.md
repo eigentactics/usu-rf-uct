@@ -24,10 +24,14 @@ What this repository does not hold: the reviewers' reports. The
 ID and the SHA-256 digests of its reports and input snapshot (two to four
 digests per review), so a reader can check that a verdict exists at every
 survivor position of a `strong` body, but cannot read the argument behind it.
-Nor does the repository record who the reviewers were, in what sense they
-were independent of the author of the fixtures and sources (every EFR32
-source is `oracle-author-pilot`), or how many reviewers each later review
-had.
+The reports are not published (the maintainer's decision, 2026-12-07).
+
+The reviewers were separate AI model sessions (Claude subagents started by
+the project's coordinating session), none of which wrote the fixtures or the
+sources; every EFR32 source is `oracle-author-pilot`, a different session.
+They are independent of the author's session and its reasoning, not of the
+model family, and no human reviewed the survivors. The repository does not
+record how many reviewers each later review had.
 
 ## Scope
 

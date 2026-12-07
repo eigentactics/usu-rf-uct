@@ -92,6 +92,10 @@ because the public oracle looked for `phy_map.json` beside itself instead of in
 3. **Privacy and vendor bytes.** `tools/privacy_check.py .` reports 0 findings over every
    tracked and untracked-not-ignored file, and the same over the history being published:
    `for c in $(git rev-list --reverse HEAD); do git worktree add -f /tmp/pc $c && tools/privacy_check.py /tmp/pc; git worktree remove --force /tmp/pc; done`.
+   Already-published history is not rewritten (owner's decision, 2026-12-07), so commits up to the
+   one that added the BOARD-NAME rule are known to carry three board names and two AP-card names
+   (in four files and two commit subjects): check only the commits being published for the first time.
+   The DENY-TOKEN rule needs the maintainer's private deny list (see `tools/privacy_rules.py`).
    No `.a`, `.o`, `.elf`, `.bin`, `.pcap` or firmware image is tracked (`git ls-files`).
 4. **Licences.** `tools/spdx_check.py .` reports 0 problems; `reuse lint` (REUSE 3.3) passes;
    every path in `NOTICE.d/espressif-derived.txt` carries Espressif's copyright line;

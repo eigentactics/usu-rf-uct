@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 Give every retail function a stable identity, give every source implementation a test against retail, and pick work by following a real ESP-IDF operation across function boundaries. Keep the retail ABI throughout. This lets Espressif's callers exercise each replacement as it lands and gives us a way to remove whole archive members later.
 
-Shogun's function pipeline mines ready work, audits it independently, and reruns the combined suite before committing. Its component pilot adds a second question. Can the reconstructed functions perform a useful operation together? On the C3, the firmware linker gives us an additional test. We can omit the original implementation and see what still builds and runs. [Shogun pipeline handoff](../../shogun2-prime/tools/notes/reconstruction/PIPELINE_COMPONENT_HANDOFF.md)
+An earlier function pipeline mines ready work, audits it independently, and reruns the combined suite before committing. Its component pilot adds a second question. Can the reconstructed functions perform a useful operation together? On the C3, the firmware linker gives us an additional test. We can omit the original implementation and see what still builds and runs.
 
 ## Define the target once
 

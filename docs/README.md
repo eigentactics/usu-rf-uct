@@ -15,7 +15,7 @@ Start with the top-level README (what this is, the evidence model, the quickstar
 | `beacon-oracle.md`, `scan-beacon-fixture.md`, `guarded-scan-retirement.md` | The scan path: beacon oracle, the shared scan fixture, retiring guarded retail scan sections |
 | `refactoring.md` | Rules for refactoring reconstructed C without losing equivalence |
 | `ble-workload.md` | The BLE board workload |
-| `boardq.md` | The board queue used for hardware A/B runs. Host names, board MACs and keys are replaced by placeholders; the rig table and its history are a snapshot of the development lab on 2026-12-04, not maintained |
+| `boardq.md` | The board queue used for hardware A/B runs, with general rig notes. Host names, board MACs and keys are placeholders; the development lab's rig table, history and measurements are not published |
 | `RELEASE.md` | The test tiers, what tier 3 can and cannot reproduce, known failures, the release checklist |
 | `unicorn-xtensa.md` | The (not yet published) Unicorn fork with an Xtensa target: base, licences, what was changed |
 | `esp32s3-deployment.md`, `esp32s3-result-policy-01.md`, `esp32s3-libphy-triage.md` | ESP32-S3: what the evidence covers when you ship our `libphy`/`libcoexist` (and why not to ship our S3 Wi-Fi MAC); the result-comparison fail-open and its revocations; the `libphy` bodies that stay retail |

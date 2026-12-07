@@ -7,7 +7,7 @@
 #
 #   run.sh RIG OUT_DIR [run_ab.py arguments ...]
 #
-# e.g. run.sh s3-0bcc ~/scratch/phy-ab/smoke --image retail=IMG/retail.bin --rounds 1 --hello 20 --blob 2 --echo 5
+# e.g. run.sh s3-board-a ~/scratch/phy-ab/smoke --image retail=IMG/retail.bin --rounds 1 --hello 20 --blob 2 --echo 5
 set -euo pipefail
 rig=$1; out=$2; shift 2
 home=${BOARDQ_HOME:-$HOME/.local/share/c3-boardq}

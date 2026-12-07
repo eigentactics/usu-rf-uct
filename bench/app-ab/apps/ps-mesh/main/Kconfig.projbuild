@@ -8,7 +8,7 @@ menu "PS mesh"
         string "Router passphrase"
         default ""
     config APP_MESH_CHANNEL
-        int "Mesh channel (stay off 11: production mesh)"
+        int "Mesh channel (stay off 11: reserved)"
         default 6
         range 1 13
     config APP_MESH_ROLE

@@ -69,7 +69,7 @@ class PhyListenTest(unittest.TestCase):
                                {"name": "txpower-6", "wall_start": start + 20, "wall_end": start + 30}]}))
             out = tmp / "join.json"
             with contextlib.redirect_stdout(io.StringIO()) as text:
-                self.pl.main(["join", "--listen", str(listen), "--runs", str(runs), "--board", f"s3-0bcc={a}",
+                self.pl.main(["join", "--listen", str(listen), "--runs", str(runs), "--board", f"s3-board-a={a}",
                               "--json", str(out)])
             result = json.loads(out.read_text())
             summary = {(s["image"], s["kind"]): s for s in result["summary"]}
@@ -77,8 +77,8 @@ class PhyListenTest(unittest.TestCase):
             self.assertEqual(summary[("retail", "load")]["frames"], 10)
             self.assertEqual(summary[("retail", "load")]["rssi_median_of_runs"], -60)
             self.assertEqual(summary[("ours", "load")]["rssi_median_of_runs"], -65)
-            self.assertEqual(summary[("ours", "load")]["board"], "s3-0bcc")
-            self.assertIn("| s3-0bcc | retail | load | 1 |", text.getvalue())
+            self.assertEqual(summary[("ours", "load")]["board"], "s3-board-a")
+            self.assertIn("| s3-board-a | retail | load | 1 |", text.getvalue())
             empty = [r for r in result["rows"] if r["phase"] == "txpower-6"]
             self.assertTrue(empty and all(r["frames"] == 0 for r in empty))
 
