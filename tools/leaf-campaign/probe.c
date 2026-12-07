@@ -1007,7 +1007,10 @@ static esp_err_t cand3_mesh_body(const wifi_config_t *station)
     memcpy(cfg.router.ssid, station->sta.ssid, cfg.router.ssid_len);
     memcpy(cfg.router.password, station->sta.password, sizeof cfg.router.password);
     CAND_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK), "cand3 mesh ap authmode");
-    cfg.mesh_ap.max_connection = 1;
+#ifndef C3_MESH_CHILDREN
+#define C3_MESH_CHILDREN 1
+#endif
+    cfg.mesh_ap.max_connection = C3_MESH_CHILDREN;  // C3 reach: more peer nodes as further root children
     cfg.mesh_ap.nonmesh_max_connection = 0;
     memcpy(cfg.mesh_ap.password, "c3cand3mesh01", 13);
     CAND_CHECK(esp_mesh_set_config(&cfg), "cand3 mesh config");
@@ -1022,6 +1025,14 @@ static esp_err_t cand3_mesh_body(const wifi_config_t *station)
         vTaskDelay(pdMS_TO_TICKS(100));
     }
     printf("CAND mesh child joined=%d\n", cand3_mesh_child);
+#if C3_MESH_CHILDREN > 1
+    // Further peer nodes join on their own schedule: wait for the routing table (root + children),
+    // and report the count as info (radio timing, not behaviour).
+    for (unsigned i = 0; i < 300 && esp_mesh_get_routing_table_size() < C3_MESH_CHILDREN + 1; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CANDINFO mesh routing table=%d of %d\n", esp_mesh_get_routing_table_size(), C3_MESH_CHILDREN + 1);
+#endif
     bool up = cand3_mesh_child && cand3_mesh_expect("c3m up", 100);
     unsigned pongs = 0;
     for (unsigned n = 0; n < 4 && cand3_mesh_child; n++) {

@@ -40,6 +40,7 @@ option(C3_REACH_WORKLOADS "With C3_CANDIDATE_WORKLOADS: long power save with hos
 # The candidates-03 peer board (fixtures/candidates-03/peer); empty when no peer is running.
 set(C3_PEER_STA_MAC "" CACHE STRING "Station MAC of the ESP-NOW peer board")
 set(C3_PEER_AP_MAC "" CACHE STRING "SoftAP MAC of the peer board's FTM responder")
+set(C3_MESH_CHILDREN 1 CACHE STRING "With C3_PEER_MESH: how many peer nodes the root accepts as children (1-4)")
 option(C3_PEER_MESH "With C3_CANDIDATE3_WORKLOADS: ESP-WIFI-MESH root with the peer board as a mesh node" OFF)
 # Opt-in rig AP security profile (tools/security_ap.py); empty keeps the WPA2/open default.
 set(C3_AP_SECURITY "" CACHE STRING "wpa3-transition-pmf, wpa3-sae, owe or wpa2-hostapd; empty for the default AP")
