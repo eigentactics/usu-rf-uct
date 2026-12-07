@@ -15,7 +15,16 @@
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pp_register_tx_cb.c",
-  "published_sha256": "73896da191f0b497b41101f1a2ad921e4cf259afbab5b4fde0c3091c66c0a855",
+  "published_rebind": [
+   {
+    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
+    "from": "73896da191f0b497b41101f1a2ad921e4cf259afbab5b4fde0c3091c66c0a855",
+    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D5)",
+    "rv32_object_sha256": "ed1d5ad154793b2789c53f00ace0cf974b39203e3c3d614e2c8fb56e6f29a56c",
+    "to": "d5af3601eee8556a41c298a8810064ca2fedcde2c5bf4a3c56e13b0d5795ee1b"
+   }
+  ],
+  "published_sha256": "d5af3601eee8556a41c298a8810064ca2fedcde2c5bf4a3c56e13b0d5795ee1b",
   "sha256": "4965c1893cd69ec9bffb418fbffdbf5e8fffc33489809f3c2280e2ee6245030e"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
