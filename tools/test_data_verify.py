@@ -115,6 +115,15 @@ class LinkedTest(unittest.TestCase):
         self.assertEqual(len(problems), 1)
         self.assertIn("linked +20: holds 0x40380000, decap is 0x40380100", problems[0])
 
+    def test_trace_route_trampoline_is_the_same_target(self):
+        # tools/wrap_trace.py: --wrap points the slot at __wrap_decap, which jumps straight to decap.
+        symbols = dict(self.SYMBOLS, __wrap_decap={0x40390000}, __wrap_encap={0x40390010})
+        check = lambda words: dv.check_linked(retail_table(), 0x3fc90000, lambda a: words[a - 0x3fc90000],
+                                              lambda n: symbols.get(n, set()), lambda a: b"", lambda a, n: b"")
+        self.assertEqual(check({16: 0x40380000, 20: 0x40390000}), [])
+        # Another symbol's trampoline is still the wrong target.
+        self.assertEqual(len(check({16: 0x40380000, 20: 0x40390010})), 1)
+
     def test_undefined_target(self):
         retail = dv.Obj("t", 4, 4, ".data.t", b"\0" * 4, {0: (R32, ("sym", "nowhere", 0))})
         problems = dv.check_linked(retail, 0, lambda a: 0, lambda n: set(), None, None)
