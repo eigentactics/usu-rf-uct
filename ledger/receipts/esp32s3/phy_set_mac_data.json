@@ -7,28 +7,28 @@
   "section": ".text.phy_set_mac_data"
  },
  "branch_coverage": "2/2",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
-   "libunicorn.so.2": "8c7b2223f9fa243c",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "1cdbba64ab738b8c850d097ffa1ae9be649b9f768056ccf240d2b933b6f7f5fa",
+  "case_set_sha256": "52530aa8171ffc0c906a3e0cd02f7e64538a9660562f9d80aa5ef18cd9938ae1",
   "cases": 14,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 1,
-  "validated": false
+  "digest": "9c0351d6c18b1a8a657e2b65830017344ec3941527e2cd5724d454a3f6955ca8",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "phy_set_mac_data",
@@ -56,21 +56,21 @@
    }
   },
   "caught": 17,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 1,
+   "equivalent": 2,
    "outside-domain": 0
   },
   "survivors": 2,
   "tried": 19,
-  "unreviewed_survivors": 1
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "e62918263a328f9d6816929296ea8cc2cc6d48963a8e500ff143ba27043cca61",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "dd4b3b17448c3a73c2937a4f4671f670f905aa0d83f5110e21c181f7f82c6ac3",
+  "recorded_in_commit": "acda65dca6ad153d8f217ade91064b513cf9bf8b"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "closure_sha256": "6849796a3e65cd5aaf113225ccc1de14ebc8da9b888ff444bc6e6e2a7d1eb3c2",
