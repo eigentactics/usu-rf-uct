@@ -192,6 +192,10 @@ class Domain:
 RING = 0x40000       # ring storage offset in scratch RAM, as the ADDR word's low bits
 DEFAULT_ADDRESSES = bytes([0xff] * 12 + [0] * 24)
 
+# The wake-control body divides 4000000 by the clock rate unless `cbz r0` skips the division.
+TRAP_OFF = ("That gives 0 while the division trap is off: CCR.DIV_0_TRP is clear at reset and no instruction of "
+            "the linked image addresses CCR. `add r4, r3` then adds nothing, as on the path retail takes.")
+
 DOMAINS = {domain.symbol: domain for domain in (
     Domain(
         "sli_rail_8fe50548d7c92364e9952b2618407b80",
@@ -248,7 +252,38 @@ DOMAINS = {domain.symbol: domain for domain in (
         arguments=(),
         scope=("no arguments; the clock frequency is what the linked query returns for any device and RAM state, "
                "or any 32-bit value from an arbitrary callee",
-               "the 64-bit division helper is the linked one in every case"),
+               "the 64-bit division helper is the linked one in every case",
+               "a clock below 4000 Hz fails the body's assertions, which do not return in the linked image"),
+        bounds={
+            "65.4": "r1 at +0x40 is the high word of the quotient that the division at +0x2e returns. Its numerator "
+                    "is 500 * (clock / 1000) * 256 + 500000, below 2^40 for every 32-bit clock value, and its "
+                    "divisor is 1000000, so the quotient is at most 549756 and r1 is 0: `adds r1, #43` gives 43. "
+                    "`adds` also clears C and V where `movs` keeps them; the cases show both clear already, and "
+                    "no instruction reads C or V before `lsrs` at +0x54 and `cmp` at +0x60 rewrite them.",
+            "99.3": "r7 holds the clock value and the body does not read it after this compare; its epilogue "
+                    "restores the caller's r7. In between r7 crosses the call at +0xa0 to the linked 64-bit "
+                    "division helper, which saves r7 on entry, writes it before reading it and restores it on "
+                    "return. The assertion function called at +0x82 for a clock below 1000 Hz reads r0-r2 only.",
+            **{position: "r3 is 1000 and r5 is the precount shifted right by 8. The precount is the quotient at "
+                         "most 549756 from +0x2e, or 1 after the assertion, so r5 is at most 2147. Both operands "
+                         "are below 2^15 with zero high halves, so the signed 16-bit products of SMLABB, SMLAD "
+                         "and SMLSD equal MLA's 32-bit product, and the accumulate cannot overflow and set Q."
+               for position in ("144.4", "144.5", "144.6")},
+            **{position: "The carry that `adc` adds is the one `adds r0, r0, r3` at +0x96 leaves. r0 is the low "
+                         "word of (precount << 24) * 1000, whose low 24 bits are zero, and r3 is half of r6, "
+                         "which is a 32-bit clock value divided by 1000, at most 4294967, or 1 after the "
+                         "assertion, so r3 is below 2^24. The sum stays below 2^32, the carry is clear, and "
+                         "adding it changes nothing."
+               for position in ("152.6", "153.0")},
+            "155.1": "The carry is clear as stated for 152.6, so r1 already holds the value retail writes to it. "
+                     "The mutant writes that value to r3 instead, which `movs r3, #0` at +0x9c overwrites before "
+                     "any read.",
+            "155.2": "The carry is clear as stated for 152.6, so r1 already holds the value retail writes to it. "
+                     "The mutant writes that value to r5 instead. The body does not read r5 after +0x90 and its "
+                     "epilogue restores the caller's r5. In between r5 crosses the call at +0xa0 to the linked "
+                     "64-bit division helper, which saves r5 on entry, writes it before reading it and restores "
+                     "it on return.",
+        },
     ),
     Domain(
         "sli_rail_c56d74b2e97779a8ba6abf73cb41be06",
@@ -278,6 +313,36 @@ DOMAINS = {domain.symbol: domain for domain in (
             "50.7": "r4 is the byte loaded by `ldrb` at +0x26 shifted left by 8 at +0x2e, so its bits 16-31 are "
                     "zero. PKHBT takes bits 0-15 from r4 and bits 16-31 from r1 << 24, whose bits 0-15 are zero: "
                     "the same value as the OR.",
+            "116.0": "r1 is 24 at the site. `mov r1, #24` at +0x42 sets it; the assertion function called at "
+                     "+0x52 returns without writing r1 when its argument is non-zero and does not return "
+                     "otherwise; the linked clock-rate query called at +0x70, and the function it tail-jumps to, "
+                     "do not write r1. So the mutant never skips the division: where r0 is not zero it divides "
+                     "like retail, and where r0 is zero it divides 4000000 by zero. " + TRAP_OFF,
+            "116.1": "After the linked clock-rate query r2 is zero only where r0 is zero too. Its direct return "
+                     "follows `cmp r2, #10; bhi`, so r2 is above 10. The function it tail-jumps to returns "
+                     "after `cmp r2, #2` found r2 above 2, or with r0 = 0 for a zero low half of the word in r2, "
+                     "or with r0 = (clock / 8 * r2) / r0, which is 0 where r2 is 0. So the mutant skips the "
+                     "division only where retail does. Where r0 is zero and r2 is not, it divides 4000000 by "
+                     "zero. " + TRAP_OFF,
+            "116.2": "r4 is at least 90 at the site: `it cc; movcc r4, #90` at +0x68 raises it and the query "
+                     "preserves it. So the mutant never skips the division: where r0 is not zero it divides "
+                     "like retail, and where r0 is zero it divides 4000000 by zero. " + TRAP_OFF,
+            **{position: "The mutant does not branch here, so it divides also where r0 is zero: 4000000 by "
+                         "zero. " + TRAP_OFF + " What it writes instead, r1 and for `adds` the flags, is not "
+                         "read before the body returns or rewrites it."
+               for position in ("117.4", "117.7")},
+            "136.5": "`strcc r2` at +0x90 runs under the flags that `cmp r5, r0` at +0x86 left, like the IT here. "
+                     "Lower implies not equal, so wherever that store runs the mutant's `movne r2, #0` has zeroed "
+                     "r2 as retail's `movcc` does. Where it does not run, r2 is not read before the body returns.",
+            "137.4": "Without the IT, `movcc r2, #0` runs as `movs r2, #0` on every path. It changes N and Z but "
+                     "not C, so `ite cc` at +0x8e decides as in retail, and wherever `strcc r2` at +0x90 stores "
+                     "r2 it is zero as in retail. Where that store does not run, r2 is not read before the body "
+                     "returns. r7 is not read before the epilogue restores it, and N and Z are not read before "
+                     "the return.",
+            "102.0": "`it cc; movcc r4, #90` at +0x68 raises r4 to at least 90. Under `cmp r4, #91` C differs "
+                     "from retail's only for r4 = 90, and there the move writes the value r4 already holds. N, Z "
+                     "and V can differ too; no instruction reads them before `lsls` at +0x6c rewrites N, Z and C "
+                     "and `adds` at +0x84 rewrites V.",
         },
     ),
     Domain(
@@ -298,6 +363,12 @@ DOMAINS = {domain.symbol: domain for domain in (
             **{position: "r1 is a sign-extended 8-bit value at both linked entries (see the scope), so r1 shifted "
                          "right arithmetically by 15, 23, 27, 29, 30 or 31 is the same word: 0 or 0xffffffff."
                for position in ("58.6", "58.7", "59.4", "59.5", "59.6", "62.6", "62.7", "63.4", "63.5", "63.6")},
+            **{position: "The mutant writes r2 where retail truncates r3. r2 is not read before the body returns "
+                         "or rewrites it, and for `adds` neither are the flags, which `cmp r3, #35` at +0x42 "
+                         "rewrites. r3 keeps its value, and that is what UXTB would leave: r3 at +0x40 is the "
+                         "absolute value of the sign-extended byte r1, so 0..128. For an r1 outside a signed byte "
+                         "the untruncated r3 can be 256 or more and the compare at +0x42 goes the other way."
+               for position in ("64.0", "65.4", "65.7")},
             "64.6": "r3 at +0x40 is the absolute value of the sign-extended byte r1, so 0..128; UXTB and UXTH "
                     "leave such a value unchanged.",
             "64.7": "r3 at +0x40 is the absolute value of the sign-extended byte r1, so 0..128. For 0..127 SXTB "

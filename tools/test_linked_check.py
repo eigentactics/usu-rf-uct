@@ -50,9 +50,26 @@ class RuleFromMeasurement(unittest.TestCase):
         self.assertEqual(derive_rule(same, exact=True, bound="count is 6..13")[0], "R-SAMEVAL")
 
     def test_walked_dead_differences_are_deadreg_or_flags(self):
-        self.assertEqual(derive_rule(measured(differing={"r3"}))[0], "R-DEADREG")
-        self.assertEqual(derive_rule(measured(differing={"N", "C"}))[0], "R-FLAGS")
-        self.assertEqual(derive_rule(measured(differing={"r4", "Z"}))[0], "R-DEADREG")
+        self.assertEqual(derive_rule(measured(differing={"r3"}), exact=True)[0], "R-DEADREG")
+        self.assertEqual(derive_rule(measured(differing={"N", "C"}), exact=True)[0], "R-FLAGS")
+        self.assertEqual(derive_rule(measured(differing={"r4", "Z"}), exact=True)[0], "R-DEADREG")
+
+    def test_a_dead_difference_does_not_hide_a_range_dependence(self):
+        # The dead register is all that differs on the cases, but the operand analysis found that
+        # the rest agrees only for some operands: a range claim, whatever is dead.
+        for names in ({"r2"}, {"N", "C"}, {"r2", "Z"}):
+            with self.subTest(names=names):
+                rule, basis = derive_rule(measured(differing=names), exact=False)
+                self.assertIsNone(rule)
+                self.assertIn("over a range of operands: R-RANGE needs a stated bound", basis)
+                self.assertEqual(derive_rule(measured(differing=names), exact=False, bound="|r1| <= 128")[0],
+                                 "R-RANGE")
+                # Without the analysis there is no dead claim either.
+                rule, basis = derive_rule(measured(differing=names))
+                self.assertIsNone(rule)
+                self.assertIn("operand analysis is missing", basis)
+        read = measured(differing={"r5"}, live=Counter({(0x28, "r5"): 8}), consumers={(0x28, "r5"): "data"})
+        self.assertIsNone(derive_rule(read, exact=False, masked=True)[0])
 
     def test_a_walked_live_difference_is_never_a_dead_claim(self):
         flags = measured(differing={"C", "Z"}, live=Counter({(0x86, "C"): 3}),
@@ -89,7 +106,8 @@ class RuleFromMeasurement(unittest.TestCase):
                 # Not even an agreement in every register is a same-value claim then.
                 self.assertIsNone(derive_rule(measured(**fields), exact=True)[0])
         # Decisions that went both ways, or whose inputs change nothing, leave the label alone.
-        self.assertEqual(derive_rule(measured(**dead, decisions={("mutant", 0x6c, 0): {0x38, 0x6e}}))[0], "R-DEADREG")
+        self.assertEqual(derive_rule(measured(**dead, decisions={("mutant", 0x6c, 0): {0x38, 0x6e}}), exact=True)[0],
+                         "R-DEADREG")
 
     def test_a_transfer_that_does_not_come_back_where_it_should_is_found(self):
         from oracle.armv8m.linked_check import strays
@@ -112,6 +130,21 @@ class RuleFromMeasurement(unittest.TestCase):
         # The mutant's form at the site decides what is expected there.
         tail = parse_listing("  10: 4718\tbx r3\n")[0x10]
         self.assertEqual(strays(body, 0x10, tail, [(0x10,), (0x12,)]), [(0, 2)])
+
+    def test_a_divide_by_zero_in_one_run_withholds_the_label(self):
+        from oracle.armv8m.linked_check import divides_by_zero
+        from oracle.armv8m.thumb_flow import parse_listing
+
+        divide = parse_listing("   0: fbb3 f3f0\tudiv r3, r3, r0\n")[0]
+        self.assertTrue(divides_by_zero(divide, state(0, r3=7)))
+        self.assertFalse(divides_by_zero(divide, state(0, r0=2, r3=7)))
+        self.assertFalse(divides_by_zero(parse_listing("   0: 4403\tadd r3, r0\n")[0], state(0)))
+        self.assertFalse(divides_by_zero(None, state(0)))
+        rule, basis = derive_rule(measured(differing={"r3"}, zero_divides=Counter({("mutant", 0x78): 3})))
+        self.assertIsNone(rule)
+        self.assertIn("CCR.DIV_0_TRP", basis)
+        self.assertEqual(derive_rule(measured(differing={"r3"}, zero_divides=Counter({("mutant", 0x78): 3})),
+                                     bound="the trap is off")[0], "R-RANGE")
 
     def test_what_counts_as_a_decision(self):
         from oracle.armv8m.linked_check import decides_on
@@ -171,7 +204,8 @@ class Lockstep(unittest.TestCase):
 
 def outcome(**fields):
     base = {"error": None, "registers": (0,) * 15, "apsr": 0, "masks": (0, 0, 0, 0), "ram": "a", "dead_stack": "b",
-            "peripherals": "c", "traffic": (), "writes": (), "calls": (), "trace": (), "path": (0, "d")}
+            "peripherals": "c", "traffic": (), "writes": (), "calls": (), "trace": (), "path": b"d",
+            "order": b""}
     return SimpleNamespace(**{**base, **fields})
 
 
@@ -196,6 +230,65 @@ class ExitState(unittest.TestCase):
         self.assertEqual(observable_difference(a, outcome(masks=(1, 0, 0, 0)), 1), ["PRIMASK"])
         self.assertEqual(observable_difference(a, outcome(error="budget"), 1), ["completion (budget)"])
         self.assertEqual(observable_difference(a, outcome(dead_stack="x"), 1), [])
+        # The same store and the same call, the other way round.
+        first = outcome(writes=((0x20000000, 1, 0),), calls=((8, 1),), order=b"wc")
+        second = outcome(writes=((0x20000000, 1, 0),), calls=((8, 1),), order=b"cw")
+        self.assertEqual(observable_difference(first, second, 1), ["order of effects"])
+        self.assertEqual(observable_difference(first, first, 1), [])
+
+    def test_a_retail_run_that_does_not_return_is_compared_as_sequences(self):
+        poll, store, failed = (0x40002000, 4), (0x20000010, 4, 1), (8, 7)
+
+        def run(order, **fields):
+            # One log per kind of effect, and the order they happened in.
+            logs = {"traffic": (poll,) * order.count("t"), "writes": (store,) * order.count("w"),
+                    "calls": (failed,) * order.count("c")}
+            return outcome(error="budget", order=order.encode(), **{**logs, **fields})
+
+        cut = run("ctttt")
+
+        def compare(late, early):
+            return observable_difference(cut, late, 1, early)
+
+        # The mutant ran twice as long and went on polling; after half the budget it had done less.
+        self.assertEqual(compare(run("ctttttttt"), run("ctt")), [])
+        # Registers and memory at the cut are not exit state.
+        other = tuple(index + 1 for index in range(15))
+        self.assertEqual(compare(run("ctttttttt", registers=other, ram="x"), run("ctt")), [])
+        self.assertEqual(scratch_difference(cut, run("ctttt", registers=other, apsr=1 << 29), 1), frozenset())
+        # A different effect.
+        self.assertEqual(compare(run("ctttttttt", calls=((8, 5),)), run("ctt", calls=((8, 5),))), ["calls"])
+        # A missing one: with twice the time the mutant has not done what retail did.
+        self.assertEqual(compare(run("cttt"), run("ct")), ["peripheral traffic"])
+        # One retail does not have, among the effects retail does have ...
+        self.assertEqual(compare(run("cttwtttttt"), run("ct")), ["order of effects"])
+        # ... or early in the run, where retail's whole budget shows none.
+        self.assertEqual(compare(run("cttttw"), run("cttttw")), ["memory traffic"])
+        # A mutant that returns or faults where retail keeps running differs in completion.
+        self.assertEqual(observable_difference(cut, outcome(calls=(failed,), order=b"c"), 1),
+                         ["completion (returns)"])
+        self.assertEqual(observable_difference(cut, outcome(error="fault: x"), 1), ["completion (fault: x)"])
+
+    def test_cut_traces_are_put_in_step_where_the_mutant_repeats_retail(self):
+        from oracle.armv8m.linked_check import align_cut
+
+        def trace(*pcs):
+            return [(pc,) for pc in pcs]
+
+        loop = (0x20, 0x22) * 5
+        # No divergence within retail's horizon: the mutant is cut to the same length.
+        self.assertEqual(align_cut(trace(0, 2, *loop), trace(0, 2, *loop, *loop)), 12)
+        # One more instruction before a loop in the body, and before a call that never comes back.
+        self.assertEqual(align_cut(trace(0, 2, *loop), trace(0, 2, 4, *loop, *loop)), 13)
+        self.assertEqual(align_cut(trace(0, 2, 8), trace(0, 2, 4, 8)), 4)
+        # Retail runs something the mutant skips.
+        self.assertEqual(align_cut(trace(0, 2, 4, 6, *loop), trace(0, 2, *loop, *loop)), 12)
+        # The mutant never does what retail went on to do, or stopped earlier.
+        self.assertIsNone(align_cut(trace(0, 2, *loop), trace(0, 2, *(0x30, 0x32) * 10)))
+        self.assertIsNone(align_cut(trace(0, 2, *loop), trace(0, 2, 0x20)))
+        rule, basis = derive_rule(measured(differing={"r3"}, unaligned=1))
+        self.assertIsNone(rule)
+        self.assertIn("could not be put in step", basis)
 
 
 FIRMWARE = """
@@ -397,6 +490,110 @@ spill:
  pop {r4, pc}
  .size spill, .-spill
  .thumb_func
+ .type rate,%function
+rate:
+ ldr r0, =0x20000210
+ ldr r0, [r0]
+ bx lr
+ .pool
+ .size rate, .-rate
+ .thumb_func
+ .type ratio,%function
+ratio:
+ push {r4, lr}
+ orr r4, r0, #1
+ movs r1, #24
+ bl rate
+ cbz r0, 1f
+ ldr r3, =4000000
+ udiv r3, r3, r0
+ add r4, r3
+1:
+ mov r0, r4
+ pop {r4, pc}
+ .pool
+ .size ratio, .-ratio
+ .thumb_func
+ .type clip,%function
+clip:
+ eor r3, r1, r1, asr #31
+ sub r3, r3, r1, asr #31
+ uxtb r3, r3
+ movs r2, #0
+ cmp r3, #35
+ ite hi
+ movhi r0, #33
+ movls r0, #0
+ movs r3, #0
+ bx lr
+ .size clip, .-clip
+ .thumb_func
+ .type steady,%function
+steady:
+ ldr r0, =5000000
+ bx lr
+ .pool
+ .size steady, .-steady
+ .thumb_func
+ .type ratio2,%function
+ratio2:
+ push {r4, lr}
+ orr r4, r0, #1
+ movs r1, #24
+ bl steady
+ cbz r0, 1f
+ ldr r3, =4000000
+ udiv r3, r3, r0
+ add r4, r3
+1:
+ mov r0, r4
+ pop {r4, pc}
+ .pool
+ .size ratio2, .-ratio2
+ .thumb_func
+ .type poll,%function
+poll:
+ ldr r1, =0x40002000
+ str r0, [r1, #4]
+1:
+ ldr r2, [r1]
+ b 1b
+ .pool
+ .size poll, .-poll
+ .thumb_func
+ .type check,%function
+check:
+ push {r4, lr}
+ cbnz r0, 1f
+ movs r0, #7
+ b 2f
+ movs r3, #1
+ movs r3, #2
+2:
+ movs r3, #0
+ bl poll
+1:
+ movs r0, #0
+ pop {r4, pc}
+ .size check, .-check
+ .thumb_func
+ .type spin,%function
+spin:
+ push {r4, lr}
+ ldr r4, =0x40002000
+ cbnz r0, 1f
+ b 2f
+ movs r3, #1
+ movs r3, #2
+2:
+ ldr r2, [r4]
+ b 2b
+1:
+ movs r0, #0
+ pop {r4, pc}
+ .pool
+ .size spin, .-spin
+ .thumb_func
  .type driver,%function
 driver:
  push {r4, lr}
@@ -409,6 +606,16 @@ driver:
  bl spill
  cmp r0, #1
  bl early
+ cmp r0, #1
+ bl check
+ cmp r0, #1
+ bl spin
+ cmp r0, #1
+ bl ratio
+ cmp r0, #1
+ bl ratio2
+ cmp r0, #1
+ bl clip
  cmp r0, #1
  pop {r4, pc}
  .size driver, .-driver
@@ -462,7 +669,7 @@ class LinkedFirmware(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from oracle.armv8m.linked_check import Checker
-        from oracle.armv8m.linked_domains import Any, Buffer, Choice, Domain
+        from oracle.armv8m.linked_domains import Any, Buffer, Choice, Domain, Signed
         from oracle.armv8m.thumb_image import Image
 
         cls.folder = tempfile.TemporaryDirectory()
@@ -487,6 +694,20 @@ class LinkedFirmware(unittest.TestCase):
             return Checker(image, image, symbol, domain, 1)
 
         cls.other = staticmethod(other)
+
+        def hanging(symbol, havoc_share=0):
+            # Zero fails the body's check, and the linked failure path never returns.
+            domain = Domain(symbol, arguments=(Choice((0, 1, 5)),), count=90, havoc_share=havoc_share, budget=2000)
+            return Checker(image, image, symbol, domain, 1)
+
+        cls.hanging = staticmethod(hanging)
+
+        def clipped(bounds):
+            # The second argument is a sign-extended byte, as the body's callers establish.
+            domain = Domain("clip", arguments=(Any(), Signed(8)), count=240, bounds=bounds)
+            return Checker(image, image, "clip", domain, 1)
+
+        cls.clipped = staticmethod(clipped)
 
     @classmethod
     def tearDownClass(cls):
@@ -595,7 +816,17 @@ class LinkedFirmware(unittest.TestCase):
         self.assertEqual(row["mutation"].split(",")[0], "cbnz r0")
         self.assertNotEqual(row["mutation"], row["retail"])
         self.assertGreater(row["control_divergences"], 0)
-        self.assertEqual(row["rule"], "R-DEADREG", row["basis"])
+        self.assertEqual(row["killed"], 0)
+        # In the trips both runs share before they rejoin, the loop's own increments and its
+        # compare read the counters that differ.  A difference that is read is not a dead
+        # register, so the label needs the stated reason that the trips do not matter.
+        self.assertIsNone(row["rule"])
+        self.assertIn("a difference is read", row["basis"])
+        self.assertEqual(set(row["readers"].values()), {"data"})
+        self.assertTrue({name.split(":")[1] for name in row["readers"]} <= {"r4", "r5"})
+        bounded = self.other("skiploop", {f"{byte}.4": "the trips only count; r4 and r5 are restored"})
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 4)["rule"], "R-RANGE")
         branch = self.offset_of(checker, "bne")
         first = row["decisions"][f"mutant +{branch:#x} #0"]
         self.assertEqual(len(first["outcomes"]), 2)
@@ -664,6 +895,146 @@ class LinkedFirmware(unittest.TestCase):
         self.assertIsNone(row["rule"])
         decision = self.offset_of(checker, "cbnz r1")
         self.assertEqual(row["decisions"][f"mutant +{decision:#x} #0"]["finding"], "its inputs could not be traced")
+
+    def test_a_dead_extra_register_does_not_hide_a_lost_truncation(self):
+        # The RSSI-offset shape: r3 is the absolute value of a sign-extended byte, 0..128, and
+        # retail's `uxtb r3, r3` changes nothing.  The mutant writes r2 instead, which is dead, and
+        # leaves r3 untruncated.  On the domain only r2 differs.  For |r1| >= 256 the results do.
+        plain = self.clipped({})
+        self.addCleanup(plain.folder.cleanup)
+        byte = self.offset_of(plain, "uxtb r3")
+        row = plain.measure(byte, 0)
+        self.assertEqual(row["mutation"], "uxtb r2, r3")
+        self.assertEqual((row["killed"], row["ever_differing"], row["walked_live"]), (0, ["r2"], []))
+        self.assertIs(row["operands_exact"], False)
+        self.assertIn("r3", row["operands"]["essential"])
+        self.assertIn("they agree only over a range", row["operands"]["finding"])
+        self.assertIsNone(row["rule"])
+        self.assertIn("only r2 differs on the cases, but the forms agree in everything else only over a range",
+                      row["basis"])
+        bounded = self.clipped({f"{byte}.0": "r3 is the absolute value of a sign-extended byte, 0..128"})
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 0)["rule"], "R-RANGE")
+        # A dead extra write that loses nothing stays a dead-register claim: the compare that also
+        # writes its difference to r3, which the body overwrites before it returns.
+        compare = self.offset_of(plain, "cmp r3, #35")
+        row = plain.measure(compare + 1, 4)
+        self.assertEqual(row["mutation"], "subs r3, #35")
+        self.assertEqual(row["ever_differing"], ["r3"])
+        self.assertIs(row["operands_exact"], True)
+        self.assertEqual(row["rule"], "R-DEADREG")
+
+    def test_a_divide_by_zero_that_only_one_run_executes_needs_a_bound(self):
+        # `rate` is linked in every case and returns a RAM word.  Retail skips the division for a
+        # zero rate.  `cbz r4` never branches, because r4 is odd, so the mutant divides by zero
+        # there.  That gives 0 and the same result only while the division trap is off.
+        options = {"real": ("rate",)}
+        plain = self.other("ratio", {}, **options)
+        self.addCleanup(plain.folder.cleanup)
+        byte = self.offset_of(plain, "cbz r0")
+        row = plain.measure(byte, 2)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r4")
+        self.assertEqual((row["killed"], row["ever_differing"]), (0, ["r3"]))
+        divide = self.offset_of(plain, "udiv")
+        self.assertEqual(list(row["divides_by_zero_in_one_run"]), [f"mutant +{divide:#x}"])
+        self.assertIsNone(row["rule"])
+        self.assertIn("division trap", row["basis"])
+        self.assertNotIn("depends", row["changed_decision"])
+        bounded = self.other("ratio", {f"{byte}.2": "r4 is odd; the division trap is off"}, **options)
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 2)["rule"], "R-RANGE")
+
+    def test_a_changed_decision_is_varied_on_what_the_other_form_reads(self):
+        # `cbz r1` decides on what `rate` leaves in r1.  The linked `rate` does not write r1, which
+        # the body set to 24, so no case shows the mutant skipping a division that retail does.
+        # Varying r1 after the call does.
+        checker = self.other("ratio", {}, real=("rate",))
+        self.addCleanup(checker.folder.cleanup)
+        byte = self.offset_of(checker, "cbz r0")
+        row = checker.measure(byte, 0)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r1")
+        self.assertEqual(row["killed"], 0)
+        self.assertIsNone(row["rule"])
+        call = self.offset_of(checker, "bl ")
+        found = row["changed_decision"]["depends"]
+        self.assertEqual((found["input"], found["value"]),
+                         (f"r1 after the transfer out of the body at +{call:#x} #0", 0))
+        self.assertEqual(found["differs"], ["r0"])
+
+    def test_the_two_forms_of_a_changed_decision_are_varied_together(self):
+        # Here the linked callee returns a constant above the dividend, so the quotient is 0 and
+        # skipping the division or not is the same on every case, and for every single varied
+        # input.  The forms part only for a small r0 together with a zero r1.
+        options = {"real": ("steady",)}
+        plain = self.other("ratio2", {}, **options)
+        self.addCleanup(plain.folder.cleanup)
+        byte = self.offset_of(plain, "cbz r0")
+        row = plain.measure(byte, 0)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r1")
+        self.assertEqual((row["killed"], row["control_divergences"], row["ever_differing"]), (0, 0, []))
+        self.assertEqual(row["divides_by_zero_in_one_run"], {})
+        self.assertIsNone(row["rule"])
+        found = row["changed_decision"]
+        self.assertGreater(found["pairs_varied"], 0)
+        call = self.offset_of(plain, "bl ")
+        self.assertIn(f"r0 after the transfer out of the body at +{call:#x} #0 = ", found["depends"]["input"])
+        self.assertIn(f"r1 after the transfer out of the body at +{call:#x} #0 = 0x0", found["depends"]["input"])
+        self.assertEqual(found["depends"]["differs"], ["r0"])
+        bounded = self.other("ratio2", {f"{byte}.0": "the linked callee does not write r1, which is 24"}, **options)
+        self.addCleanup(bounded.folder.cleanup)
+        self.assertEqual(bounded.measure(byte, 0)["rule"], "R-RANGE")
+
+    def test_a_run_that_does_not_return_is_compared_on_what_it_does(self):
+        # `check` calls a linked function that stores the failure code to a device and then polls
+        # it forever.  Both runs are cut, at unrelated points.  In one case of three the callee is
+        # an arbitrary one, which returns.
+        checker = self.hanging("check", havoc_share=3)
+        self.addCleanup(checker.folder.cleanup)
+        stuck = sum(1 for outcome in checker.outcomes if outcome.error)
+        failing = sum(1 for case in checker.cases if case.registers[0] == 0)
+        self.assertTrue(0 < stuck < failing < len(checker.cases))
+        # One more instruction before the call: the mutant polls once less within the same
+        # budget.  That is not a difference; r3 is, and it dies at the next instruction.
+        byte = self.offset_of(checker, "b ")
+        row = checker.measure(byte, 0)
+        self.assertEqual((row["retail"].split()[0], row["mutation"].split()[0]), ("b", "b"))
+        self.assertEqual((row["killed"], row["cut_runs_not_put_in_step"]), (0, 0))
+        self.assertEqual(row["control_divergences"], failing)
+        self.assertEqual(row["joins"], {f"+{self.offset_of(checker, 'movs r3, #0'):#x}": failing})
+        self.assertEqual((row["rule"], row["ever_differing"]), ("R-DEADREG", ["r3"]))
+        self.assertIsNone(checker.kills(byte, 0))
+        # The failure code reaches the callee and the device: a difference before the cut.
+        code = self.offset_of(checker, "movs r0, #7")
+        row = checker.measure(code, 1)
+        self.assertEqual(row["mutation"], "movs r0, #5")
+        self.assertEqual(row["killed"], failing)
+        self.assertIn("calls", row["witness"]["differs"])
+        self.assertIn("calls", checker.kills(code, 1)["differs"])
+        linked = self.hanging("check")
+        self.addCleanup(linked.folder.cleanup)
+        self.assertEqual(linked.kills(code, 1)["differs"], ["peripheral traffic", "calls"])
+        # Inverting the check returns where retail hangs, and hangs where retail returns.
+        row = checker.measure(self.offset_of(checker, "cbnz r0") + 1, 3)
+        self.assertEqual(row["mutation"].split(",")[0], "cbz r0")
+        self.assertEqual(row["killed"], len(checker.cases))
+        self.assertIn(row["witness"]["differs"][0], ("completion (returns)", "completion (budget)"))
+
+    def test_a_loop_in_the_body_that_never_ends_is_put_in_step(self):
+        checker = self.hanging("spin")
+        self.addCleanup(checker.folder.cleanup)
+        stuck = sum(1 for outcome in checker.outcomes if outcome.error)
+        self.assertGreater(stuck, 0)
+        row = checker.measure(self.offset_of(checker, "b "), 0)
+        self.assertEqual((row["killed"], row["cut_runs_not_put_in_step"]), (0, 0))
+        self.assertEqual(row["control_divergences"], stuck)
+        self.assertEqual(row["joins"], {f"+{self.offset_of(checker, 'ldr r2'):#x}": stuck})
+        self.assertIn("r3", row["ever_differing"])
+        self.assertEqual(row["walked_live"], [])
+        # No run that returns reaches the changed branch, so its operands cannot be varied:
+        # the dead register is not enough for a label.
+        self.assertEqual(row["operands"]["finding"], "the site is reached only in runs that do not return")
+        self.assertIsNone(row["rule"])
+        self.assertIn("the operand analysis is missing", row["basis"])
 
     def test_rules_this_checker_does_not_measure_get_no_label(self):
         row = self.row("scratch")

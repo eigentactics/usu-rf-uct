@@ -157,12 +157,28 @@ python3 -B -m oracle.armv8m.linked_check \
 
 At exit the checker compares everything a caller, the memory or a device can
 see: the result words, `r4`–`r11` and `SP`, the interrupt masks, all RAM
-outside the dead stack, the ordered peripheral reads and writes, and every
-entry to a callee with the argument registers the linked callee reads or the
-grading fixture declares. A difference in any of these is reported as
-killed, with the case as a witness for a new fixture case. The scratch
-registers, `LR`, the flags and the dead stack are compared as well, and
-reported separately.
+outside the dead stack, the ordered peripheral reads and writes, the ordered
+stores to device RAM, every entry to a callee with the argument registers
+the linked callee reads or the grading fixture declares, and the order in
+which those stores, device accesses and calls happened. A difference in any
+of these is reported as killed, with the case as a witness for a new fixture
+case. The scratch registers, `LR`, the flags and the dead stack are compared
+as well, and reported separately.
+
+A retail run that does not return, such as a failed assertion that loops in
+the linked image, is cut at the instruction budget. It has no exit state,
+and the mutant's run stops at an unrelated point, so the two are compared as
+sequences of effects. The mutant runs for twice the budget and must repeat
+every store, device access and call of the retail run in order. After half
+the budget it must have done nothing the retail run does not do. A mutant
+that returns or faults where retail keeps running differs in completion.
+The traces are put in step where the mutant repeats the rest of retail's
+trace, and a position where it never does gets no label. A mutant that
+changes the time before those effects by more than a factor of two counts
+as different, and an effect it adds later than half the budget into its
+run, after everything retail did, is not seen. The analyses below that vary
+a running case use only the cases that return. A case that is merely slow,
+returning within twice the budget, is left out.
 
 A survivor is then traced in lockstep: the register and flag state before
 every executed instruction of the body in both runs, and the path taken
@@ -170,20 +186,33 @@ through code outside the body. The liveness walk described above says, at
 each instruction, whether a differing register or flag can still be read.
 When the two runs take different paths they are compared again from their
 join, the start of the longest common tail in which every difference is dead
-in the walk. Between the divergence and the join the runs are not in
-lockstep, so each run's stretch is examined on its own:
+in the walk. The part of the common tail before the join is checked against
+the walk like the lockstep part: a difference read there is read, and one
+that the walk keeps live but no case reads counts as unexercised. Between
+the divergence and the common tail the runs are not in lockstep, so each
+run's stretch is examined on its own:
 
 - every decision: a conditional branch, an IT block, a compare-and-branch,
   a table branch, and a call or jump through a register. Each is traced to
   the inputs behind it (the entry state, what the code outside the body
   left, a word loaded from writable memory), and those inputs are varied in
-  both runs, also where the domain keeps a callee linked. If the runs then
+  both runs, also where the domain keeps a callee linked, on up to twelve
+  cases spread evenly over those that take the decision. If the runs then
   differ observably, the agreement rests on the domain. A decision whose
   inputs cannot be traced or varied counts the same way;
 - every transfer out of the body, with where it comes back. A callee that
   returns into the body where retail's does not has read a different return
   address;
+- every divide by zero that only that run executes. Its result is 0 only
+  while the division trap (`CCR.DIV_0_TRP`) is off, which is a stated bound;
 - every call, store and load, which the report lists.
+
+Where either form of the changed instruction is itself a decision, its
+inputs are varied in the same way, on cases whose runs parted and on cases
+whose runs did not. The two forms may decide on different registers or
+conditions, and the cases may only show the combinations on which they
+happen to agree. For that reason one input of each form is also varied
+together with one of the other, over a small set of values.
 
 The rule is a function of these measurements.
 
@@ -204,13 +233,26 @@ flags it is called with.
 | --- | --- |
 | No register or flag differs in lockstep or at exit, and the two forms agree for every operand that can reach the site | R-SAMEVAL |
 | No register or flag differs, but only over a range of an operand | R-RANGE, with the stated bound |
-| Every difference is dead in the walk at every instruction where it exists, and a register differs | R-DEADREG |
+| Every difference is dead in the walk at every instruction where it exists, a register differs, and nothing more differs for any operand that can reach the site | R-DEADREG |
 | The same, with only flags differing | R-FLAGS |
+| Only dead differences on the cases, but more differs over a range of an operand | R-RANGE, with the stated bound |
 | A differing register is read, and every reader discards the differing bits whatever its other operands hold | R-MOD |
-| A difference is read by a decision, call, load or other reader, or is live in the walk on a path no case takes, or a callee takes a different path or returns to a different address, or a decision only one run takes rests on the domain | R-RANGE, with the stated bound |
+| A difference is read by a decision, call, load or other reader, or is live in the walk on a path no case takes, or a callee takes a different path or returns to a different address, or a decision that only one run takes or that the substitution changes rests on the domain, or only one run divides by zero | R-RANGE, with the stated bound |
 
-To separate R-SAMEVAL from R-RANGE the checker varies state while a case
-runs. It first varies each register, the flags and any word loaded from
+Whatever differs on the cases, the checker also varies state while a case
+runs, to find whether the two forms agree for every operand or only over a
+range. Two varied runs agree when nothing observable differs and every
+register or flag that differs is one that differs on the cases too, or one
+that the two forms of the changed instruction write, and is dead in the
+walk where it differs or read exactly where the cases showed it read. Dead
+differences that only other operands bring out, such as further flags of a
+flag-setting form, are added to the ones the label names. A state forced
+at the changed instruction itself may be one that no input reaches, so
+there only what differs on the cases is tolerated: it shows which operands
+matter, and the verdict comes from varying what produced them. So a
+substitution that writes a dead register where retail truncates a live one
+agrees only while the truncation changes nothing, and that is a range. It
+first varies each register, the flags and any word loaded from
 writable memory at the site; forms that still agree are the same operation.
 Otherwise it finds the instruction that produced each operand that matters
 and varies what that instruction consumed. A zero implied by a dominating
