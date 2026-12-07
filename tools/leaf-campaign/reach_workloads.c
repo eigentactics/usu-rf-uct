@@ -326,7 +326,7 @@ static void reach_now_recv(const esp_now_recv_info_t *info, const uint8_t *data,
 static esp_err_t reach_espnow_sweep(void)
 {
     static const uint8_t peer_addr[6] = {C3_AP_BSSID_BYTES};
-    static const uint8_t lmk[16] = "c3-reach-lmk-001";
+    static const uint8_t lmk[16] = "c3-reach-lmk-01";
     REACH_CHECK(esp_now_init(), "now init");
     uint32_t version = 0;
     REACH_CHECK(esp_now_get_version(&version), "now version");
