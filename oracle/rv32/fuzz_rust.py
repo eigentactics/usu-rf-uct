@@ -23,9 +23,10 @@ Every input runs on both bodies. One of these is recorded:
                  memory-unsafe on this input and the Rust port mirrors it. Each one is a
                  security-divergence candidate (coordinator policy of 2026-12-06): the Rust port
                  must become safe, with this input as the retail witness.
-  matched-wild   both faulted at a wild address: a garbage pointer, almost always record state the
-                 seed case never set up that the mutated frame made reachable. Triage, not a
-                 finding by itself.
+  matched-wild   both faulted at a wild address within a page of a fixture region (arena, code,
+                 stack): a garbage pointer, almost always record state the seed case never set up.
+  needs-triage   both faulted at a wild address farther than a page from every fixture region: not
+                 assumed to be fixture noise; triage each (fuzz_triage.py).
   retail-fault   only retail faulted: an existing divergence in Rust's favour, to be recorded.
   differs        both returned but the result or arena differs: outside the graded domain, to be
                  classified (in domain -> a port bug; beyond it -> named divergence).
@@ -74,15 +75,22 @@ V = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(V)
 shared = V.shared
 import targets as T  # noqa: E402
+import fuzz_triage as FT  # noqa: E402
 
 ARENA, ARENA_BYTES = shared.ARENA, shared.ARENA_BYTES
 INTERESTING_BYTES = (0x00, 0x01, 0x02, 0x7f, 0x80, 0xfe, 0xff)
 INTERESTING_WORDS = (0, 1, 2, 3, 4, 0x7f, 0x80, 0xff, 0x100, 0x7fff, 0x8000, 0xffff,
                      0x7fffffff, 0x80000000, 0xfffffffe, 0xffffffff)
-CLASSES = ("rust-fault", "matched-fault", "matched-wild", "retail-fault", "differs", "rust-extra-read", "stray-read")
+CLASSES = ("rust-fault", "matched-fault", "matched-wild", "needs-triage", "retail-fault", "differs", "rust-extra-read",
+           "stray-read")
 
 
-NEAR = 0x10000  # a fault this close to the arena is a buffer overrun candidate, not a wild pointer
+NEAR = FT.NEAR  # a fault this close to the arena is a buffer overrun candidate, not a wild pointer
+
+
+def fixture_regions():
+    """The regions a fixture maps: the arena, the code and the stack."""
+    return ((ARENA, ARENA + ARENA_BYTES), (shared.CODE, shared.CODE + 0x20000), (shared.STACK, shared.STACK + 0x4000))
 
 
 class Recorder:
@@ -221,7 +229,7 @@ class Fuzzer:
         for start, end in ranges:
             written.update(range(start, end))
         if actual[0] == "fault" and expected[0] == "fault":
-            kind = "matched-fault" if fault_kind(self.retail_reads.fault) == "near-arena" else "matched-wild"
+            kind = FT.matched_class(self.retail_reads.fault, fixture_regions(), ARENA, ARENA_BYTES)
             return kind, {"retail": expected[1], "rust": actual[1]}
         if actual[0] == "fault":
             return "rust-fault", {"rust": actual[1]}
