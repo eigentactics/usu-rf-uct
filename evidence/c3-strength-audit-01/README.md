@@ -1,0 +1,70 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# C3 strength audit 01 (2026-12-06)
+
+## Why
+
+The C3 reach lane's HCI sweep hung the ROM-override BLE image in `r_bigHexInversion256`. That body
+was labelled "RV32 differential oracle verified", but:
+- its 12 cases gave the input a count of 0, so the inversion loop never ran;
+- the table calls it makes were no-op stubs;
+- the verifier's exemption table excused 24 of its 28 branch sites as "never executed".
+
+This audit applies the ledger README's strength definitions mechanically to every C3 entry outside
+libnet80211, which is the Rust lane's and is only counted here. The coordinator's rulings of
+2026-12-07 set the rules. `tools/strength_audit.py apply` produced `audit.json` and the ledger
+changes from a fresh `tools/regress.py` report.
+
+## Rules
+
+- **R1.** For each of the 238 entries whose exemption line names "never executed" sites, the
+  empty-body negative control was rerun.
+  - 195 were accepted with the control caught, so none became `none`.
+  - The other 43 are not accepted by today's oracle and became `unreproduced`, a new C3 label
+    (`ledger/README.md`).
+  - Their `notes` name the failure class and the case pool involved.
+- **R2.** A `strong` entry with exemption-table sites that have no reviewed proof in
+  `tools/infeasible_sites.json` became `partial`. That applied to 17 entries.
+  - Lines classed "(x) N in another function of the same section" don't count: those sites lie
+    outside the body and outside its branch total.
+  - Three libnet80211 entries have the same problem and are counted, not changed:
+    `ieee80211_setup_basic_htrates`, `ieee80211_setup_phy_mode` and `ieee80211_setup_ratetable`.
+- **R3.** Five `ecc_p256.o` entries are `strong` with no branch coverage. The verifier measures 0
+  sites in each, the retail disassembly has 0 conditional branches, and the negative control is
+  caught. All five stay `strong`: `r_AddP256`, `r_GF_Point_Jacobian_To_Affine256`,
+  `r_MultiplyByU16ModP256`, `r_ecc_gen_new_public_key` and `r_ecc_is_valid_point`.
+- **R4.** Coverage is unchanged: `whole` stays `whole`.
+- **R5.** Every affected entry's `notes` gained a dated line: "oracle cases never executed N of M
+  branch sites", and the reason for any label change.
+
+Only `evidence_strength` (60 entries, all downgrades) and `notes` (255 entries) changed.
+
+## The 43 unreproduced entries (`audit.json`, `unreproduced`)
+
+- **Behaviour, 8.** Today's oracle sees the C differ from retail.
+  - Whole: `esp_mesh_best_effort_tx`, `r_hci_cmd_received` and `r_lld_adv_pkt_rx_connect_ind_hack`.
+  - Candidate: `esp_mesh_ap_list_update_invalid`, `esp_mesh_parse_conflict_assoc_ie`,
+    `mesh_select_parent`, `f_llc_op_phy_upd_ind_handler` and `r_lld_scan_frm_eof_isr`.
+  - Each gets a bounded triage next. A confirmed divergence in the C becomes `revoked`.
+- **Pool regenerates but lacks cases or outcomes, 32.** The searched pool in
+  `oracle/case-manifest.json` was regenerated from your SDK (`oracle/regenerate-cases.py`'s commands),
+  and the fixture then lacks cases, negative-control detection, or both outcomes of a branch.
+  - That the regenerated pools don't reproduce the recorded grades is itself a reproducibility
+    finding.
+- **No pool in manifest, 3.** The three `libopenthread_br` C++ bodies have no searched pool listed.
+
+## Kept from coming back (tier 1)
+
+`tools/strength_audit.py check` keeps all three of these:
+- No `strong` entry outside libnet80211 may have an exemption site without a reviewed proof.
+- The total of "never executed" exemption sites may only go down; it is now 1,318.
+- The count of `unreproduced` entries may only go down; it is now 43.
+
+The ceilings are in `tools/strength_audit_baseline.json`.
+
+## Re-grade queue
+
+`audit.json` `regrade_queue` holds 255 entries, unreproduced first, then whole before candidate.
+Writing new cases to earn back strength is separate work. This audit only lowers labels.
