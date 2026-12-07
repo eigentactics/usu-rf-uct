@@ -141,14 +141,15 @@ def main(argv=None):
              "#include <inttypes.h>", "#include <stdint.h>", "#include <stdio.h>", ""]
     for row in wrapped:
         lines.append(f"extern uint32_t c3w_slot_{row['index']} __attribute__((weak));")
-        lines.append(f"extern char __real_{row['symbol']}[] __attribute__((weak));")
+        # Asm label: dotted clone names (x.isra.0) are valid symbols but not C identifiers.
+        lines.append(f"extern char c3w_real_{row['index']}[] __asm__(\"__real_{row['symbol']}\") __attribute__((weak));")
     lines += ["", "void c3_wrap_trace_dump(void)", "{", "    unsigned seen = 0, linked = 0;"]
     for row in wrapped:
         i, s = row["index"], row["symbol"]
         lines += [f"    if (&c3w_slot_{i}) {{",
                   "        linked++;",
                   f"        if (c3w_slot_{i}) {{",
-                  f"            printf(\"COVER fn=0x%08\" PRIxPTR \" caller=0x%08\" PRIx32 \"\\n\", (uintptr_t)__real_{s}, c3w_slot_{i});",
+                  f"            printf(\"COVER fn=0x%08\" PRIxPTR \" caller=0x%08\" PRIx32 \"\\n\", (uintptr_t)c3w_real_{i}, c3w_slot_{i});",
                   "            seen++;",
                   "        }",
                   "    }"]
