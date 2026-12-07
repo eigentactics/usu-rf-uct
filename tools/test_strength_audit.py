@@ -57,10 +57,41 @@ class StrengthAuditTest(unittest.TestCase):
     def test_partial_entries_are_not_violations(self):
         self.assertEqual(sa.violations(ledger(body_a="partial", body_c="none"), self.table, {}), {})
 
-    def test_libnet80211_is_fenced_and_only_counted(self):
-        led = ledger(wifi_body="strong")
-        self.assertEqual(sa.violations(led, self.table, {}), {})
-        self.assertEqual(sa.violations(led, self.table, {}, fenced=True), {"wifi_body": [0x60]})
+    def test_libnet80211_is_enforced(self):
+        # Enforced since the Rust lane's 2026-12-06 libnet80211 re-grade cleared its strong entries.
+        led_data = ledger(wifi_body="strong")
+        self.assertEqual(sa.violations(led_data, self.table, {}, fenced=True), {"wifi_body": [0x60]})
+        with tempfile.TemporaryDirectory() as tmp:
+            baseline, led = Path(tmp, "baseline.json"), Path(tmp, "ledger.json")
+            led.write_text(json.dumps(led_data))
+            baseline.write_text(json.dumps({"never_executed_sites": 3, "unreproduced_entries": 0}))
+            with mock.patch.object(sa, "BASELINE", baseline), mock.patch.object(sa, "LEDGER", led), \
+                    mock.patch.object(sa, "exemption_table", lambda text=None: self.table), \
+                    mock.patch.object(sa, "reviewed", lambda: {}), mock.patch("builtins.print"):
+                self.assertEqual(sa.check(), 1)
+
+    def test_rust_strength_rules(self):
+        def receipt(**over):
+            row = {"outcome": "accepted", "mutation_sweep": {"caught": 1, "survivors": 0, "tried": 1},
+                   "branch_coverage": "2/2", "evidence_strength": "strong"}
+            return {**row, **over}
+        with tempfile.TemporaryDirectory() as tmp:
+            receipts = Path(tmp)
+            cases = {
+                "good": ({"evidence_strength": "strong", "branch_coverage": "2/2"}, receipt(), 0),
+                "strong_not_full": ({"evidence_strength": "strong", "branch_coverage": "1/2"},
+                                    receipt(branch_coverage="1/2"), 1),
+                "mutant_survives": ({"evidence_strength": "strong", "branch_coverage": "2/2"},
+                                    receipt(mutation_sweep={"caught": 0, "survivors": 1, "tried": 1}), 1),
+                "receipt_disagrees": ({"evidence_strength": "partial", "branch_coverage": "1/2"}, receipt(), 1),
+                "no_receipt": ({"evidence_strength": "partial", "branch_coverage": "1/2"}, None, 1),
+                "unreproduced": ({"evidence_strength": "unreproduced", "branch_coverage": "1/2"}, None, 0),
+            }
+            for name, (entry, row, _) in cases.items():
+                if row is not None:
+                    Path(receipts, f"{name}.json").write_text(json.dumps(row))
+            for name, (entry, _, count) in cases.items():
+                self.assertEqual(len(sa.rust_problems({"entries": {name: entry}}, receipts)), count, name)
 
     def test_never_executed_total_and_ratchet(self):
         self.assertEqual(sa.never_executed(self.table), 3)

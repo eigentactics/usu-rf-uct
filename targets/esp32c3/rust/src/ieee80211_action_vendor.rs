@@ -473,7 +473,8 @@ pub unsafe extern "C" fn ieee80211_recv_action_vendor_esp_now(
                 return REJECT;
             }
             let length = load8(element, 1);
-            if remaining <= i32::from(length) + 1
+            // A u8 length plus one is at most 256: no overflow, stated for the module's deny.
+            if remaining <= i32::from(length).wrapping_add(1)
                 || length <= 4
                 || memcmp(
                     element.add(2).cast(),

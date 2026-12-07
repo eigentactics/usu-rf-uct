@@ -17,7 +17,10 @@
       "coverage": "whole",
       "contract": "Detect empty and all-zero SSID elements.",
       "evidence": "docs/beacon-oracle.md#first-abi-replacement",
-      "reach_receipt": "tools/reach-receipts/scan_check_hidden.json"
+      "reach_receipt": "tools/reach-receipts/scan_check_hidden.json",
+      "branch_coverage": "3/3",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (3/3 both ways, empty-body mutant caught). The standalone oracle could not build it before: the source now holds the body alone (its stock-scan call counter moved to scan_check_hidden_pilot.c for the C3_REPLACE pilot, its self-test to scan_check_hidden_diag.c); the counter's write was what the oracle could not run. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "check_bss_queue": {
       "member": "ieee80211_scan.o",
@@ -27,7 +30,10 @@
       "coverage": "whole",
       "contract": "Look up a six-byte address in the live BSS queue under the Wi-Fi mutex.",
       "evidence": "docs/beacon-oracle.md#bss-queue-lookup",
-      "reach_receipt": "tools/reach-receipts/check_bss_queue.json"
+      "reach_receipt": "tools/reach-receipts/check_bss_queue.json",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (2/2 both ways, empty-body mutant caught). The standalone oracle could not build it before: the source now holds the body alone (call counter to check_bss_queue_pilot.c, self-test to check_bss_queue_diag.c), and scan_queue_abi.h supplies the OSI slot layout when ESP-IDF's header is absent. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "scan_parse_beacon": {
       "member": "ieee80211_scan.o",
@@ -105,7 +111,10 @@
       "candidate_class": "reach-unclear",
       "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "branch_coverage": "3/3",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (3/3 both ways, empty-body mutant caught). The standalone oracle could not build it before: scan_queue_abi.h now supplies the OSI slot layout when ESP-IDF's header is absent. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "clear_bss_queue": {
       "member": "ieee80211_scan.o",
@@ -118,7 +127,10 @@
       "candidate_class": "reach-unclear",
       "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (2/2 both ways, empty-body mutant caught). The standalone oracle could not build it before: scan_queue_abi.h now supplies the OSI slot layout when ESP-IDF's header is absent. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "ieee80211_is_support_rate": {
       "member": "ieee80211_input.o",
@@ -286,8 +298,10 @@
       "contract": "Check whether the channel is between the current regulatory minimum and maximum for its band.",
       "evidence": "evidence/rate-group-firmware/link-audit.json",
       "strict_logs": true,
-      "evidence_strength": "unmeasured",
-      "reach_receipt": "tools/reach-receipts/ieee80211_regdomain_chan_in_range.json"
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/ieee80211_regdomain_chan_in_range.json",
+      "branch_coverage": "1/1",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength unmeasured -> strong: now measured: 1/1 retail branches reached both ways (was unmeasured)."
     },
     "ieee80211_regdomain_check_channel": {
       "member": "ieee80211_regdomain.o",
@@ -298,8 +312,10 @@
       "contract": "Check channel validity and, for a valid channel, the current regulatory range.",
       "evidence": "evidence/rate-group-firmware/link-audit.json",
       "strict_logs": true,
-      "evidence_strength": "unmeasured",
-      "reach_receipt": "tools/reach-receipts/ieee80211_regdomain_check_channel.json"
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/ieee80211_regdomain_check_channel.json",
+      "branch_coverage": "1/1",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength unmeasured -> strong: now measured: 1/1 retail branches reached both ways (was unmeasured)."
     },
     "ieee80211_regdomain_check_ap_channel": {
       "member": "ieee80211_regdomain.o",
@@ -310,8 +326,10 @@
       "contract": "Check channel validity and the configured AP channel limits for its band.",
       "evidence": "evidence/rate-group-firmware/link-audit.json",
       "strict_logs": true,
-      "evidence_strength": "unmeasured",
-      "reach_receipt": "tools/reach-receipts/ieee80211_regdomain_check_ap_channel.json"
+      "evidence_strength": "strong",
+      "reach_receipt": "tools/reach-receipts/ieee80211_regdomain_check_ap_channel.json",
+      "branch_coverage": "3/3",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength unmeasured -> strong: now measured: 3/3 retail branches reached both ways (was unmeasured)."
     },
     "wifi_get_ap_list_process": {
       "member": "ieee80211_ioctl.o",
@@ -353,7 +371,10 @@
       "coverage": "whole",
       "evidence": "evidence/parallel-sol-02-board/link-audit.json",
       "contract": "Acquire channel-manager ownership or cancel the current operation according to priority.",
-      "reach_receipt": "tools/reach-receipts/chm_acquire_lock.json"
+      "reach_receipt": "tools/reach-receipts/chm_acquire_lock.json",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength None -> strong: now measured: 2/2 retail branches reached both ways (was ungraded)."
     },
     "chm_cancel_op": {
       "member": "wl_chm.o",
@@ -364,7 +385,10 @@
       "evidence": "evidence/candidates-01/board-reach.json",
       "contract": "Cancel the active channel operation using the current timer services.",
       "oracle_evidence": "evidence/parallel-sol-02/channel-chm_cancel_op.json",
-      "reach_receipt": "tools/reach-receipts/chm_cancel_op.json"
+      "reach_receipt": "tools/reach-receipts/chm_cancel_op.json",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength None -> strong: now measured: 2/2 retail branches reached both ways (was ungraded)."
     },
     "chm_check_channel_is_valid": {
       "member": "wl_chm.o",
@@ -387,7 +411,10 @@
       "coverage": "whole",
       "evidence": "evidence/parallel-sol-02-board/link-audit.json",
       "contract": "Complete the active channel operation and notify its registered callback.",
-      "reach_receipt": "tools/reach-receipts/chm_end_op.json"
+      "reach_receipt": "tools/reach-receipts/chm_end_op.json",
+      "branch_coverage": "1/1",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength None -> strong: now measured: 1/1 retail branches reached both ways (was ungraded)."
     },
     "chm_get_chan_info": {
       "member": "wl_chm.o",
@@ -584,9 +611,10 @@
       "evidence": "evidence/gemini-trial-01-board/link-audit.json",
       "contract": "See the differential verification receipt for the tested ABI cases.",
       "strict_logs": true,
-      "branch_coverage": "7/7",
-      "evidence_strength": "strong",
-      "reach_receipt": "tools/reach-receipts/ieee80211_setup_basic_htrates.json"
+      "branch_coverage": "6/7",
+      "evidence_strength": "partial",
+      "reach_receipt": "tools/reach-receipts/ieee80211_setup_basic_htrates.json",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength strong -> partial: was strong at 7/7, but today's oracle reaches 6/7 both ways and the remaining one-way site(s) have no reviewed infeasibility proof (tools/infeasible_sites.json), so the earlier full count does not reproduce; the Rust grade of the same retail body agrees."
     },
     "ieee80211_setup_htrates": {
       "member": "ieee80211_ht.o",
@@ -597,9 +625,10 @@
       "evidence": "evidence/parallel-sol-02-board/link-audit.json",
       "contract": "Select supported HT rates for a peer and update its private HT rate fields.",
       "strict_logs": true,
-      "branch_coverage": "14/15",
+      "branch_coverage": "12/15",
       "evidence_strength": "partial",
-      "reach_receipt": "tools/reach-receipts/ieee80211_setup_htrates.json"
+      "reach_receipt": "tools/reach-receipts/ieee80211_setup_htrates.json",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength partial -> partial: branch coverage 14/15 -> 12/15 on today's oracle; strength unchanged (partial)."
     },
     "ieee80211_setup_phy_mode": {
       "member": "ieee80211_input.o",
@@ -610,9 +639,10 @@
       "evidence": "evidence/gemini-trial-01-board/link-audit.json",
       "contract": "See the differential verification receipt for the tested ABI cases.",
       "strict_logs": true,
-      "branch_coverage": "10/10",
-      "evidence_strength": "strong",
-      "reach_receipt": "tools/reach-receipts/ieee80211_setup_phy_mode.json"
+      "branch_coverage": "8/10",
+      "evidence_strength": "partial",
+      "reach_receipt": "tools/reach-receipts/ieee80211_setup_phy_mode.json",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength strong -> partial: was strong at 10/10, but today's oracle reaches 8/10 both ways and the remaining one-way site(s) have no reviewed infeasibility proof (tools/infeasible_sites.json), so the earlier full count does not reproduce; the Rust grade of the same retail body agrees."
     },
     "ieee80211_setup_ratetable": {
       "member": "ieee80211_phy.o",
@@ -623,9 +653,10 @@
       "evidence": "evidence/gemini-trial-01-board/link-audit.json",
       "contract": "See the differential verification receipt for the tested ABI cases.",
       "strict_logs": true,
-      "branch_coverage": "8/8",
-      "evidence_strength": "strong",
-      "reach_receipt": "tools/reach-receipts/ieee80211_setup_ratetable.json"
+      "branch_coverage": "7/8",
+      "evidence_strength": "partial",
+      "reach_receipt": "tools/reach-receipts/ieee80211_setup_ratetable.json",
+      "notes": "2026-12-06 strength-audit-01 (C3 Rust lane, libnet80211 re-grade of all 1,211 bodies on the oracle at main 65776e9b): evidence_strength strong -> partial: was strong at 8/8, but today's oracle reaches 7/8 both ways and the remaining one-way site(s) have no reviewed infeasibility proof (tools/infeasible_sites.json), so the earlier full count does not reproduce; the Rust grade of the same retail body agrees."
     },
     "phymode2str": {
       "member": "ieee80211_phy.o",
@@ -1344,7 +1375,8 @@
       "evidence": "evidence/gemini-trial-01-wave4-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "reach_receipt": "tools/reach-receipts/chm_phy_change_channel.constprop.0.json"
+      "reach_receipt": "tools/reach-receipts/chm_phy_change_channel.constprop.0.json",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade. The C defines the plain name, so tools/regress.py now grades it as verify.py's chm_phy_change_channel target, which renames retail's local chm_phy_change_channel.constprop.0 and runs that 64-byte body (regress.py ORACLE_NAMES). Accepted on 12 cases with the empty-body mutant caught; the retail body has no conditional branch, so strong stands."
     },
     "chm_change_channel": {
       "member": "wl_chm.o",

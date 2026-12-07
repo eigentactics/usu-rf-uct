@@ -28,8 +28,8 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 1,512 have committed raw per-body grading receipts, while 6,809 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,038 are `candidate` (board reach not yet shown). See below. |
-| ESP32-C3 Rust pilot | 614 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 243 `candidate`, 569 `strong`, 45 `partial`, 371 `whole`; 469 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
+| ESP32-C3 | Reconstructed C for every body of 16 pinned archives; Wi-Fi, BLE controller and BLE mesh images link with no retail radio code or data sections. | All 8,321 ledger bodies pass their RV32 oracle. Public reduced receipts exist for all entries; 1,517 have committed raw per-body grading receipts, while 6,804 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt), 6,038 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 Rust pilot | 615 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 244 `candidate`, 570 `strong`, 45 `partial`, 371 `whole`; 484 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
 | ESP32-S3 | The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) compiles for Xtensa and relinks into IDF apps; `libphy`/`libcoexist` bodies are graded by the Xtensa oracle. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate` (304 `strong`, 62 `fixture-held`, 1 `provisional`). See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 9 `fixture-held`, 186 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
 
@@ -41,7 +41,7 @@ build. The ledger marks them with `runs_from: rom`.
 
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 773 | 449 | 1,113 | 97 | 0 | 0 | 0 | 6,763 / 6,949 |
+| libnet80211 | 1,222 | 773 | 449 | 1,120 | 100 | 0 | 0 | 0 | 6,777 / 6,969 |
 | libpp | 920 | 461 | 459 | 894 | 26 | 0 | 0 | 0 | 2,212 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 174 | 119 | 289 | 4 | 0 | 0 | 0 | 711 / 716 |
@@ -57,7 +57,7 @@ build. The ledger marks them with `runs_from: rom`.
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 0 | 0 | 4,296 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 1,167 | 97 | 38 | 0 | 0 | 7,042 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 196 | 6 | 0 | 3 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,283** | **6,038** | **6,668** | **1,470** | **82** | **81** | **8** | |
+| **Total** | **8,321** | **2,283** | **6,038** | **6,675** | **1,473** | **82** | **81** | **8** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -85,8 +85,8 @@ from those images as covering this known-divergent C; tier 1 keeps this list equ
 
 Known-divergent C in the removal images: `r_lld_adv_pkt_rx_connect_ind_hack`, `f_llc_op_phy_upd_ind_handler`, `esp_mesh_best_effort_tx`, `esp_mesh_ap_list_update_invalid`, `mesh_select_parent`
 
-12 entries carry no strength or `unmeasured` (board-only pilots and bodies whose verifier
-reports no branch edges). `libpp`, `libnet80211`, `libcore` are the best-evidenced; `libphy`
+2 entries carry no strength (the board-only scan-record pilots `wifi_copy_ap_record` and
+`wifi_get_ap_record_process`; none is `unmeasured` since strength-audit-01). `libpp`, `libnet80211`, `libcore` are the best-evidenced; `libphy`
 and `libcoexist` were long treated as **selective** (only bodies with strong evidence or
 codegen-identical cleanups are changed), and `libmesh`, `libespnow`, `libsmartconfig` and the
 BLE flash controller still have many `partial` bodies. Read the labels before relying on a body;

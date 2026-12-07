@@ -9,8 +9,8 @@ both ways; each line's comment classifies them (case_exemptions.py): "(a) assert
 section" (sites outside the body, which the body's branch count does not include). Only a reviewed
 proof in tools/infeasible_sites.json makes such a site count toward `strong` (ledger README).
 
-  check     tier 1, hermetic. (1) No `strong` C3 entry outside libnet80211 (the Rust lane's fence; those
-            are only counted) may have an exemption-table site without a
+  check     tier 1, hermetic. (1) No `strong` C3 entry, libnet80211 included (enforced since the
+            Rust lane's 2026-12-06 re-grade cleared it), may have an exemption-table site without a
             reviewed proof, unless its line is "(x)"-only. (2) The total of "never executed" sites
             and the count of `unreproduced` entries may only go down: neither may exceed
             tools/strength_audit_baseline.json (a ratchet; lower the baseline when one drops).
@@ -18,6 +18,11 @@ proof in tools/infeasible_sites.json makes such a site count toward `strong` (le
             (3) A `revoked` body is not linked as C unsaid: a ROM-bound one must not be selected by
             the ROM-override build (the mask ROM copy runs), and README.md's "Known-divergent C in
             the removal images:" line must name exactly the others.
+            (4) The Rust ledger (ledger/esp32c3-rust.json; its coverage is counted from raw branch
+            edges and never uses the exemption table): a `strong` entry has every branch both ways;
+            every entry's reduced receipt is accepted, with the empty-body mutant caught and no
+            survivor, and states the ledger's branch coverage and strength; its `unreproduced` count
+            may only go down (rust_unreproduced_entries).
   apply     the 2026-12-06 audit's downgrade-only rules, from a regress.py report of the affected
             entries: R1 an entry with never-executed sites whose empty-body negative control
             survives -> `none`; R2 a `strong` entry with unproven sites -> `partial`; R3 a `strong`
@@ -39,6 +44,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERIFY = ROOT / "oracle/rv32/verify.py"
 LEDGER = ROOT / "ledger/esp32c3.json"
+RUST_LEDGER = ROOT / "ledger/esp32c3-rust.json"
+RUST_RECEIPTS = ROOT / "ledger/receipts/esp32c3-rust"
 BASELINE = ROOT / "tools/strength_audit_baseline.json"
 LINE = re.compile(r'^\s+"([^"]+)":\s*\{([^}]*)\},?\s*(?:#\s*(.*))?$')
 NEVER = re.compile(r"(\d+) never executed")
@@ -98,6 +105,33 @@ def violations(ledger, table, proven, fenced=False):
             and entry.get("evidence_strength") == "strong" and (sites := unproven(name, entry, table, proven))}
 
 
+def rust_problems(rust, receipts):
+    """Rust ledger strength: strong means every branch both ways; each receipt was accepted with the
+    empty-body mutant caught and no survivor, and agrees with the ledger's coverage and strength."""
+    problems = []
+    for name, entry in sorted(rust["entries"].items()):
+        strength, coverage = entry.get("evidence_strength"), entry.get("branch_coverage")
+        if strength == "strong":
+            both, _, total = (coverage or "").partition("/")
+            if not (both.isdigit() and both == total):
+                problems.append(f"Rust {name}: strong with branch coverage {coverage!r}")
+        if strength in ("unreproduced", "revoked"):
+            continue
+        path = receipts / f"{name}.json"
+        if not path.is_file():
+            problems.append(f"Rust {name}: no reduced receipt")
+            continue
+        receipt = json.loads(path.read_text())
+        sweep = receipt.get("mutation_sweep") or {}
+        if receipt.get("outcome") != "accepted" or sweep.get("caught", 0) < 1 or sweep.get("survivors") != 0:
+            problems.append(f"Rust {name}: receipt not accepted with the empty-body mutant caught "
+                            f"(outcome {receipt.get('outcome')!r}, mutation_sweep {sweep})")
+        if (receipt.get("branch_coverage"), receipt.get("evidence_strength")) != (coverage, strength):
+            problems.append(f"Rust {name}: ledger says {strength} {coverage}, receipt says "
+                            f"{receipt.get('evidence_strength')} {receipt.get('branch_coverage')}")
+    return problems
+
+
 def reviewed():
     sys.path.insert(0, str(ROOT / "tools"))
     import ledger_sync
@@ -135,11 +169,18 @@ def rom_override_selection():
 def check():
     ledger = json.loads(LEDGER.read_text())
     table = exemption_table()
+    proven = reviewed()
+    unproven_strong = {**violations(ledger, table, proven), **violations(ledger, table, proven, fenced=True)}
     problems = [f"{name}: strong with unproven exemption sites {[hex(s) for s in sites]}"
-                for name, sites in sorted(violations(ledger, table, reviewed()).items())]
-    fenced = violations(ledger, table, reviewed(), fenced=True)
+                for name, sites in sorted(unproven_strong.items())]
     problems += revoked_problems(ledger, README.read_text(), rom_override_selection())
     base = json.loads(BASELINE.read_text())
+    rust = json.loads(RUST_LEDGER.read_text())
+    problems += rust_problems(rust, RUST_RECEIPTS)
+    rust_unrep = sum(e.get("evidence_strength") == "unreproduced" for e in rust["entries"].values())
+    rust_ceiling = base.get("rust_unreproduced_entries", 0)
+    if rust_unrep > rust_ceiling:
+        problems.append(f"Rust unreproduced entries rose to {rust_unrep} (ratchet {rust_ceiling}); re-grade, don't add")
     total, ceiling = never_executed(table), base["never_executed_sites"]
     if total > ceiling:
         problems.append(f"never-executed exemption sites rose to {total} (ratchet {ceiling}); add cases, don't add exemptions")
@@ -153,7 +194,7 @@ def check():
         print(p)
     print(f"strength audit: {len(problems)} problem(s); never-executed exemption sites {total} (ratchet {ceiling}); "
           f"unreproduced {unrep} (ratchet {base['unreproduced_entries']}); raw receipts {raw} (floor {base.get('raw_receipts', 0)}); "
-          f"libnet80211 (the Rust lane's, not checked here): {len(fenced)} strong with unproven sites")
+          f"Rust: {len(rust['entries'])} entries, unreproduced {rust_unrep} (ratchet {rust_ceiling})")
     return 1 if problems else 0
 
 
