@@ -6,8 +6,9 @@
 For each graded C3 entry outside libnet80211 (the Rust lane's fence) in REPORT(s):
 
   reproduced (accepted)  its ledger/receipts/esp32c3 receipt becomes a raw-derived one (historical: false):
-                         today's case count, branch coverage and strength (tools/ledger_sync.py's rules,
-                         reviewed infeasibility proofs included), oracle_files_sha256 over every oracle file
+                         today's case count and branch coverage, and the strength the ledger keeps (the weaker
+                         of its label and today's, by tools/ledger_sync.py's rules with reviewed infeasibility
+                         proofs, so receipt and ledger agree), oracle_files_sha256 over every oracle file
                          the grade read, recorded_in_commit COMMIT, and fixture.digest over the generated
                          files among them (searched case pools: not in git, so a reader who regenerates them
                          can compare). The ledger changes only downward: evidence_strength and
@@ -155,6 +156,9 @@ def apply(reports, raw_dir, commit, out, write):
                            "target": old["target"] if old else "ESP32-C3 ESP-IDF v6.1.1"}
                 after = weaker(before, strength)
                 new_bc = lower_branches(entry.get("branch_coverage"), branches)
+                # The receipt states the ledger's label after this run: never more than was measured, and
+                # equal to the ledger (grade_receipts.py check). A stronger measurement is in branch_coverage.
+                receipt["evidence_strength"] = after
                 summary["reproduced"][a] += 1
                 if after != before:
                     summary["strength_lowered"][f"{before}->{after}"] += 1

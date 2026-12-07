@@ -7,16 +7,34 @@
   "section": ".wifislprxiram.34"
  },
  "branch_coverage": "5/5",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_check_state",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_check_state.c",
   "published_sha256": "0ac67f3965202927c59c34d6a4d53349b3761c94f7bd858ff04d4627c6187f23",
-  "sha256": "bd5689f4d1543a470a4de7ceb4a92acb3a5065649581f71f8d9c915e884b8be4"
+  "sha256": "0ac67f3965202927c59c34d6a4d53349b3761c94f7bd858ff04d4627c6187f23"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

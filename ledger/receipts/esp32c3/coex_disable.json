@@ -7,16 +7,34 @@
   "section": ".text.coex_disable"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 16,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "coex_disable",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "2c663388a361157638b2708ebd48c4261713a30fc89b00583c299d09bd392427",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/coex_disable.c",
   "published_sha256": "6c7e342a7b9b033a8d8aac6ce783cbd7847b0d30078d1292ac507ecc247d0264",
-  "sha256": "c9efb342888642c4b3be7890e459751cc2af337524ce7e8b378fdf1f802bd2c3"
+  "sha256": "6c7e342a7b9b033a8d8aac6ce783cbd7847b0d30078d1292ac507ecc247d0264"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -7,16 +7,34 @@
   "section": ".text.rom1_set_noise_floor"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 40,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "rom1_set_noise_floor",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bfa5820f5ff0a0f43700093d4cf388050a2bafe0f02e081f24058088586bb1c7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/rom1_set_noise_floor.c",
   "published_sha256": "f8c91882b2101bd8dd698dbcb634069b4e7b8a8535eef5293c865a41ef58b55d",
-  "sha256": "e708d9094c23ed17078e73ab804f9a7f399add75c58a41d6d6d04fc635895c8f"
+  "sha256": "f8c91882b2101bd8dd698dbcb634069b4e7b8a8535eef5293c865a41ef58b55d"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

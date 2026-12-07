@@ -7,8 +7,8 @@
   "section": ".text.pm_tx_data_done_process"
  },
  "branch_coverage": "13/13",
- "coverage": "candidate",
- "date": "2026-11-29",
+ "coverage": "whole",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,22 +19,22 @@
  },
  "evidence_strength": "strong",
  "fixture": {
-  "cases": 6,
+  "cases": 12,
   "digest": null
  },
  "historical": false,
  "ledger_key": "pm_tx_data_done_process",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "3cec6eb51b1bece27de180fade83c37a8c138ad569dc8c36542439004508ba0f",
-  "recorded_in_commit": "03072ce9595579a8f7fdc0da416fc383a11fd433"
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_tx_data_done_process.c",
   "published_sha256": "d566f09fe2300940efec04d11f774f16cf291dad23dfd3a9f78488076bc8390a",
-  "sha256": "864b1a7d50002cd18d39c6476729bcd9e68311c933439f46d332dc7804a94129"
+  "sha256": "d566f09fe2300940efec04d11f774f16cf291dad23dfd3a9f78488076bc8390a"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

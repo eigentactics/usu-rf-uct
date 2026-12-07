@@ -7,16 +7,34 @@
   "section": ".text.esp_mesh_map_stop_beacon"
  },
  "branch_coverage": "1/10",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 18,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_map_stop_beacon",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "32316b27876dff1100999b22e5cb58c3f6dc7ec64db013755a35cd5cd4222fec",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_map_stop_beacon.c",
   "published_sha256": "692b52e1d972c6fd3a9ce1c522296843d662252a3aeb0c097ab22cf43781c53e",
-  "sha256": "c7961ef08b4a37da5f81a0851ec26e7c56a97d400ea998fa3e886d14e1de155e"
+  "sha256": "692b52e1d972c6fd3a9ce1c522296843d662252a3aeb0c097ab22cf43781c53e"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

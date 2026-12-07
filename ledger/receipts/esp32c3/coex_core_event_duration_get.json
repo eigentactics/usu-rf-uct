@@ -7,16 +7,34 @@
   "section": ".text.coex_core_event_duration_get"
  },
  "branch_coverage": "7/7",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 39,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "coex_core_event_duration_get",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "2c663388a361157638b2708ebd48c4261713a30fc89b00583c299d09bd392427",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/coex_core_event_duration_get.c",
   "published_sha256": "7aed78f81fd4f8c9c88e925281b97b334e1d7639c504dfe1e9e662344219f679",
-  "sha256": "d527ccdd355df7cc76108a93cfcac3503fa46dee1524f56613f854832254ee0b"
+  "sha256": "7aed78f81fd4f8c9c88e925281b97b334e1d7639c504dfe1e9e662344219f679"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

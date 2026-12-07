@@ -7,16 +7,34 @@
   "section": ".text.phy_bbpll_en_usb"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 40,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "phy_bbpll_en_usb",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bfa5820f5ff0a0f43700093d4cf388050a2bafe0f02e081f24058088586bb1c7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/phy_bbpll_en_usb.c",
   "published_sha256": "3cc42aa318035dcc4a750e3bb9bba8c39f607c002126abb5769c458a19cbaaf6",
-  "sha256": "cef3b0d3c7f8c328ef73a9a277ce169587a43a4291555c8547a907a8dd21b69a"
+  "sha256": "3cc42aa318035dcc4a750e3bb9bba8c39f607c002126abb5769c458a19cbaaf6"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

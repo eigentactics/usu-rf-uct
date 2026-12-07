@@ -7,25 +7,34 @@
   "section": ".text.ic_set_ac_param"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 4,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ic_set_ac_param",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ic_set_ac_param.c",
-  "published_rebind": [
-   {
-    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
-    "from": "749e75f75060bc3ed8fb97529b21fa9d5e4511a0779589dc9b77beefbea66b7b",
-    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D7)",
-    "rv32_object_sha256": "f7f74afa5f577eeef15cf514479d72c0eaad30f26899c9446b1e6e9d42a267b1",
-    "to": "f2f3113f1f1f92ed3d9c6fc32de58bd35c1ac59af51ef97d4c9029bbf0ec9655"
-   }
-  ],
   "published_sha256": "f2f3113f1f1f92ed3d9c6fc32de58bd35c1ac59af51ef97d4c9029bbf0ec9655",
-  "sha256": "bfa2df834f84ee275027e16e9e322ea4309d81859aee15dc4be5dbe82902c0f7"
+  "sha256": "f2f3113f1f1f92ed3d9c6fc32de58bd35c1ac59af51ef97d4c9029bbf0ec9655"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
