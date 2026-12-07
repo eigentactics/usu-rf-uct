@@ -103,8 +103,8 @@ negative-control details. Most C3 grades predate committed per-body receipts: th
 The [EFR32 verdict registry](efr32mg21-survivor-verdicts.json) records review approvals for
 reviewed receipts. Each upheld row contains the byte offset, bit index, rule and review ID. The
 review IDs bind the review reports and applicable inputs by SHA-256. The reports themselves are
-not published, and nothing in this tree says who the reviewers were or how they were independent
-of the fixture author, so a reader can check that a verdict exists at every survivor position of a
-`strong` body, but not who wrote it. Tier 1 checks that the upheld positions for a strong receipt
+not published. The reviewers were separate AI model sessions that wrote neither the fixtures nor
+the sources ([survivor rules](../docs/efr32mg21-survivor-rules.md)), so a reader can check that a
+verdict exists at every survivor position of a `strong` body, but not read the argument behind it. Tier 1 checks that the upheld positions for a strong receipt
 hash to its complete measured survivor set. With the pinned SDK, the grading replay recomputes
 that digest from the mutations it runs.

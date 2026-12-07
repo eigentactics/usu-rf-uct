@@ -210,7 +210,7 @@ static void run_sta(void)
  * the final status line; any check that fails prints "=== diagnostic failed ===" instead.
  */
 #if CONFIG_TXRX_RIG_CHANNEL == 11
-#error "channel 11 is the production mesh; rigs never use it"
+#error "channel 11 is reserved; rigs never use it"
 #endif
 
 #define RIG_EV_CONNECTED    BIT2

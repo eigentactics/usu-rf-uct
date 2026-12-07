@@ -5,9 +5,14 @@
 The repository must not carry personal or site-specific data from the lab it was
 developed in. Categories:
 
-  DENY-TOKEN   names of the lab's machines, people and places. Stored only as salted
-               SHA-256 digests of lower-cased words and word pairs, so this file does not
-               itself publish them. Add terms with `privacy_check.py --hash TERM`.
+  DENY-TOKEN   names of the lab's machines, people and places, as salted SHA-256 digests
+               of lower-cased words and word pairs. The salt and digests are NOT in this
+               repository (a public salt made them reversible by dictionary): they are read
+               from the private file named by $USU_PRIVACY_DENY, default
+               ~/.config/usu-rf-uct/privacy-deny.json ({"salt": ..., "tokens": {digest:
+               [category, placeholder]}}). Without that file the rule is skipped and
+               privacy_check.py says so; it runs wherever the maintainer stages and pushes.
+               Add terms with `privacy_check.py --hash TERM`.
   HOME-PATH    /home/<user>/ and /Users/<user>/ paths
   EMAIL        e-mail addresses outside documentation domains
   MAC          globally unique unicast MAC addresses. Locally administered, multicast,
@@ -24,6 +29,8 @@ developed in. Categories:
   LOCATION     home-layout and location words (upstairs, downstairs, house, PV site,
                coordinates, ...)
   GITHUB-USER  github.com/<account> URLs outside an allow-list of upstream projects
+  BOARD-NAME   the lab inventory's device names, <chip>-<last four MAC hex digits> (e.g. a board
+               or AP card), which expose MAC bytes; use neutral names (board-a, ap-card-a)
 
 The owner's public copyright line (OWNER_COPYRIGHT below) is the one exception built in:
 that exact text is allowed wherever it appears whole (licence, NOTICE, SPDX headers); the
@@ -34,37 +41,25 @@ reason) and must be justified one by one.
 """
 import hashlib
 import ipaddress
+import json
+import os
 import re
 
-SALT = b"usu-rf-uct/privacy/v1:"
+DENY_FILE = os.path.expanduser(os.environ.get("USU_PRIVACY_DENY", "~/.config/usu-rf-uct/privacy-deny.json"))
 
-# category, digest (first 128 bits), placeholder used by privacy_scrub.py
-DENY_TOKENS = {
-    "b76cff4fc5d2235de90087fda2509648": ("host", "$DEV_HOST"),
-    "37b1884fb883dd1aaf67cd7da2974ab8": ("host", "$BUILD_HOST"),
-    "0999d744aa914ec795900538896d8011": ("host", "$BUILD_HOST_2"),
-    "fea7cb92ccb9de127df0a10de0752df5": ("host", "$RIG_HOST"),
-    "c44b3d9229bf101cca3aa685054cebca": ("host", "$RIG_HOST_2"),
-    "7a28094d7f4b012a4fd80bb9062fa8f5": ("host", "$RIG_HOST_3"),
-    "7f4f63775deaa2355a4f8597e1d0fdec": ("host", "$HOST_4"),
-    "fdf66d4c4100f6b27c6400def33bed61": ("host", "$DEV_HOST"),
-    "4453c222fc22b03a52bc20f7484a7eae": ("person", "the owner"),
-    "caeda87ab3197f822ed0f1cec5d259d3": ("person", "the owner"),
-    "2134907891a9b68f785ec96538333c94": ("person", "the owner"),
-    "c397f9543bcd0a721a67293735c14ca2": ("person", "<someone>"),
-    "8552f9ffa4fa4481a02c0969a73511d2": ("place", "<place>"),
-    "77d4178cabc095be66f17f09ccf0acff": ("place", "<place>"),
-    "d7aacb042cb698bf588c9bafdfa06c8a": ("place", "<place>"),
-    "fa60d966dd5389ba3c0cad71196fe2f9": ("place", "<place>"),
-    "8df975419a8720927fada3fa438cb0c3": ("place", "<place>"),
-    "5b2f54d175617234ce6c1a094d44eb02": ("place", "<place>"),
-    "5209cce64e2d95122b58a4da0c6cb371": ("place", "<place>"),
-    "52d276bae4c34b7e19c27732bd1d3d6c": ("place", "<place>"),
-    "6657ba6b44156e295ef1836c6b31b803": ("place", "<place>"),
-    "ec802ea309427d7ab412fd46aa6e8895": ("place", "<place>"),
-    "a02a6d568fca7a63c4d3b8b5f6797885": ("place", "<place>"),
-    "d43c2eabe07e65284eb47429b34b7eb1": ("place", "<place>"),
-}
+
+def _load_deny():
+    """(salt, {digest (first 128 bits): (category, placeholder used by privacy_scrub.py)}) or (None, {})."""
+    try:
+        with open(DENY_FILE) as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        return None, {}
+    return data["salt"].encode(), {k: tuple(v) for k, v in data["tokens"].items()}
+
+
+SALT, DENY_TOKENS = _load_deny()
+DENY_LIST_LOADED = SALT is not None
 
 
 OWNER_COPYRIGHT = "Copyright (C) 2026 Bethany Long <bethanylong.x90@gmail.com>"
@@ -74,6 +69,8 @@ OWNER_REUSE = 'SPDX-FileCopyrightText = "2026 Bethany Long <bethanylong.x90@gmai
 
 
 def digest(term):
+    if SALT is None:
+        raise SystemExit(f"privacy: no private deny list at {DENY_FILE}")
     return hashlib.sha256(SALT + term.lower().encode()).hexdigest()[:32]
 
 
@@ -86,6 +83,8 @@ EMAIL_OK_FULL = {"noreply@anthropic.com"}
 MAC = re.compile(r"(?<![0-9A-Fa-f:])([0-9A-Fa-f]{2})((?:[:-][0-9A-Fa-f]{2}){5})(?![0-9A-Fa-f:])")
 # "index:MAC" lists such as macs=0:aa:bb:cc:dd:ee:ff,1:... (the plain MAC rule skips colon runs)
 INDEXED_MAC = re.compile(r"(?<=[=,\s])\d{1,2}:([0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5})(?![0-9A-Fa-f:])")
+BOARD_NAME = re.compile(r"\b(c2|c3|c5|c6|c61|h2|s2|s3|esp32|efr32|ar9271|mt7601|mt7612|mt7921|ath10k|rtl8814|wifi)"
+                        r"-[0-9a-f]{4}\b")
 IFNAME_MAC = re.compile(r"\b(wlx|enx)([0-9a-f]{12})\b")   # predictable interface names embed the MAC
 IPV4 = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.]|\.\d)")
 IP_OK_NETS = [ipaddress.ip_network(n) for n in ("10.0.0.0/16", "192.168.4.0/24", "10.42.0.0/24")]
@@ -117,7 +116,7 @@ GITHUB_OK = {"espressif", "unicorn-engine", "anthropics", "torvalds", "qemu", "h
              "TODO"}
 
 CATEGORIES = ("DENY-TOKEN", "HOME-PATH", "EMAIL", "MAC", "PRIVATE-IP", "SERIAL-ID", "CREDENTIAL",
-              "RADIO-CAPTURE", "LOCATION", "GITHUB-USER")
+              "RADIO-CAPTURE", "LOCATION", "GITHUB-USER", "BOARD-NAME")
 
 
 def mac_ok(text):
@@ -147,6 +146,8 @@ def ip_flag(m):
 
 def deny_hits(line):
     """(start, end, category, placeholder) of every deny-listed word or word pair."""
+    if not DENY_LIST_LOADED:
+        return []
     words = list(WORD.finditer(line))
     out = []
     for i, w in enumerate(words):
@@ -187,6 +188,8 @@ def line_findings(line):
     for m in IPV4.finditer(line):
         if ip_flag(m):
             yield "PRIVATE-IP", ".".join(m.groups()[:2]) + ".x.x"
+    for m in BOARD_NAME.finditer(line):
+        yield "BOARD-NAME", m.group(1) + "-****"
     for m in SERIAL_ID.finditer(line):
         yield "SERIAL-ID", "/dev/serial/by-id/***"
     for m in SERIAL_NAME.finditer(line):

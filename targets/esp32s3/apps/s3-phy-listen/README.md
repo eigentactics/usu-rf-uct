@@ -16,4 +16,4 @@ to run_ab.py runs and phases.
     python -m esptool --chip esp32s3 --port PORT write-flash 0x0 build/bootloader/bootloader.bin \
         0x8000 build/partition_table/partition-table.bin 0x10000 build/s3_phy_listen.bin
 
-Board: `s3-a624` on $BUILD_HOST (inventory role: listener).
+Board: `s3-listener` on $BUILD_HOST (inventory role: listener).

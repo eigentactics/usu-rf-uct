@@ -13,13 +13,13 @@ those paths directly.
 
 | setup | host | board | AP card | channel | SSID | rigs.json entry |
 |---|---|---|---|---|---|---|
-| K | $RIG_HOST | `s3-0bcc` (02:00:00:00:00:05) | `ar9271-63c4` (`wlx02000000001d`), 0 dBm | 1 | `c3p-s3-0bcc` | `s3-0bcc` |
-| P | $RIG_HOST_2 | `s3-a2f8` (02:00:00:00:00:09) | `ar9271-8840` (`wlx02000000001e`), 0 dBm | 6 | `c3p-s3-a2f8` | `s3-a2f8` |
-| listener | $BUILD_HOST | `s3-a624` (02:00:00:00:00:1C) | - | hops 1,6,9 | - | - |
+| K | $RIG_HOST | `s3-board-a` (02:00:00:00:00:05) | `ap-card-a` (`wlx02000000001d`), 0 dBm | 1 | `c3p-s3-board-a` | `s3-board-a` |
+| P | $RIG_HOST_2 | `s3-board-b` (02:00:00:00:00:09) | `ap-card-b` (`wlx02000000001e`), 0 dBm | 6 | `c3p-s3-board-b` | `s3-board-b` |
+| listener | $BUILD_HOST | `s3-listener` (02:00:00:00:00:1C) | - | hops 1,6,9 | - | - |
 
 Each setup's throwaway PSK is in `~/.local/share/c3-boardq/rigs/<rig>/psk.env` (mode 600). It only
 reaches sdkconfig fragments and images (mode-700 build directories) and run_ab.py's environment.
-Never use channel 11 (the production mesh). Boards are capped at 10 dBm (`CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10`,
+Never use channel 11 (reserved). Boards are capped at 10 dBm (`CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10`,
 and the app refuses /txpower above 10); APs run at 0 dBm; the station is forced to HT20.
 
 ## What is measured
@@ -48,9 +48,9 @@ hopping 1/6/9 at 1 s dwell, plus per-dwell all/FCS-failed counts (`F`, `W`, `M` 
 cd ~/code/wt-s3-phy-ab && git reset --hard <branch>
 export PATH=$HOME/.local/bin:$PATH
 # $RIG_HOST
-targets/esp32s3/phy_ab/build.sh ~/scratch/phy-ab/final c3p-s3-0bcc ~/.local/share/c3-boardq/rigs/s3-0bcc/psk.env none
+targets/esp32s3/phy_ab/build.sh ~/scratch/phy-ab/final c3p-s3-board-a ~/.local/share/c3-boardq/rigs/s3-board-a/psk.env none
 # $RIG_HOST_2
-targets/esp32s3/phy_ab/build.sh ~/scratch/phy-ab/final c3p-s3-a2f8 ~/.local/share/c3-boardq/rigs/s3-a2f8/psk.env none
+targets/esp32s3/phy_ab/build.sh ~/scratch/phy-ab/final c3p-s3-board-b ~/.local/share/c3-boardq/rigs/s3-board-b/psk.env none
 ```
 
 `build.sh` needs `ninja` on PATH (`uv tool install ninja` if the host has none). Images in `~/scratch/phy-ab/final/images/none/` (all relinks from the one IDF build of that mode,
@@ -82,7 +82,7 @@ ssh $BUILD_HOST
 cd ~/scratch/s3-phy-listen      # phy_listen.py + listener bins (or ~/code/wt-s3-phy-ab)
 P=/dev/serial/by-id/<your-board>
 PY=~/.espressif/python_env/idf6.1_py3.14_env/bin/python
-# if s3-a624 is not running the listener (e.g. restored to idle):
+# if s3-listener is not running the listener (e.g. restored to idle):
 $PY -m esptool --chip esp32s3 --port $P --after hard-reset write-flash 0x0 bootloader.bin 0x8000 partition-table.bin 0x10000 s3_phy_listen.bin
 nohup $PY phy_listen.py record --port $P --output ~/scratch/phy-ab/listen-final --channels 1,6,9 --dwell-ms 1000 \
     > ~/scratch/phy-ab/listen-final.out 2>&1 &
@@ -112,9 +112,9 @@ COMMON="--rounds 4 --hello 200 --blob 20 --echo 50 --idle-before 10 --stats afte
   --image retail=$I/retail.bin --image ours_phy=$I/ours_phy.bin --image ours_phy_all=$I/ours_phy_all.bin \
   --image ours_full=$I/ours_full.bin --image ours_full_all=$I/ours_full_all.bin"
 # $RIG_HOST
-cd ~/code/wt-s3-phy-ab && targets/esp32s3/phy_ab/run.sh s3-0bcc ~/scratch/phy-ab/ab-main $COMMON
+cd ~/code/wt-s3-phy-ab && targets/esp32s3/phy_ab/run.sh s3-board-a ~/scratch/phy-ab/ab-main $COMMON
 # $RIG_HOST_2 (same command, its rig)
-cd ~/code/wt-s3-phy-ab && targets/esp32s3/phy_ab/run.sh s3-a2f8 ~/scratch/phy-ab/ab-main $COMMON
+cd ~/code/wt-s3-phy-ab && targets/esp32s3/phy_ab/run.sh s3-board-b ~/scratch/phy-ab/ab-main $COMMON
 ```
 
 (`run.sh` reads the rig's port, AP interface, channel, SSID, BSSID and python from rigs.json and the
@@ -130,9 +130,9 @@ CH="--rounds 3 --hello 50 --blob 5 --echo 10 --phy-channel-blob 5 \
   --image retail=$I/retail.bin --image ours_phy=$I/ours_phy.bin --image ours_phy_all=$I/ours_phy_all.bin \
   --image ours_full=$I/ours_full.bin --image ours_full_all=$I/ours_full_all.bin"
 # $RIG_HOST first: 1 -> 6 -> 9 -> back to 1
-targets/esp32s3/phy_ab/run.sh s3-0bcc ~/scratch/phy-ab/ab-chan $CH --phy-channels 6 9
+targets/esp32s3/phy_ab/run.sh s3-board-a ~/scratch/phy-ab/ab-chan $CH --phy-channels 6 9
 # then $RIG_HOST_2: 6 -> 1 -> 9 -> back to 6
-targets/esp32s3/phy_ab/run.sh s3-a2f8 ~/scratch/phy-ab/ab-chan $CH --phy-channels 1 9
+targets/esp32s3/phy_ab/run.sh s3-board-b ~/scratch/phy-ab/ab-chan $CH --phy-channels 1 9
 ```
 
 Total wall time for sections 3-4: about 1.5 h (plus ~10 min of builds).
@@ -149,7 +149,7 @@ python3 bench/app-ab/phy_report.py --label K=local/phy-ab/$RIG_HOST/ab-main --la
 # board-to-board: the listener's frames per (board, image, phase, channel)
 python3 bench/app-ab/phy_listen.py join --listen local/phy-ab/$BUILD_HOST/listen-final \
     --runs local/phy-ab/$RIG_HOST/ab-main local/phy-ab/$RIG_HOST_2/ab-main local/phy-ab/$RIG_HOST/ab-chan local/phy-ab/$RIG_HOST_2/ab-chan \
-    --board s3-0bcc=02:00:00:00:00:05 --board s3-a2f8=02:00:00:00:00:09 --json local/phy-ab/listen-join.json
+    --board s3-board-a=02:00:00:00:00:05 --board s3-board-b=02:00:00:00:00:09 --json local/phy-ab/listen-join.json
 ```
 
 What to compare (ours vs retail, per setup; retail's spread over rounds is the noise yardstick):
@@ -181,7 +181,7 @@ nmcli -t device | grep wlx   # -> disconnected (NM-managed), no c3-prime-* conne
 Retail only, image `coex-station` BLE none with the hooks, on both setups. 18 of 18 runs passed (plus one
 smoke run per setup). `report.md` there has the full tables; the retail baselines and their spread:
 
-| measurement | K (s3-0bcc, ch1) | P (s3-a2f8, ch6) |
+| measurement | K (s3-board-a, ch1) | P (s3-board-b, ch6) |
 |---|---|---|
 | blob KiB/s, 3 runs (txpower+boots set) | 343 (334-351) | 435 (392-451) |
 | AP-side signal of the board at 2 / 6 / 10 dBm | -51 / -46 / -43 dBm | -50 / -45 / -42 dBm |
@@ -199,8 +199,8 @@ smoke run per setup). `report.md` there has the full tables; the retail baseline
 - Channel-change time is dominated by the station's reconnect cadence after the AP drops, not the PHY;
   compare it between images, not in absolute terms. KiB/s on channel 6 at K was lower (255 vs 342 on 1)
   because channel 6 is busy (the listener sees ~160 frames/s there, half of them FCS-failed).
-- **Listener: s3-a624 on $BUILD_HOST heard no frame from either test board** in ~11 minutes covering all 12
+- **Listener: s3-listener on $BUILD_HOST heard no frame from either test board** in ~11 minutes covering all 12
   validation runs (0 of the boards' frames; it does hear other transmitters: ~8 frames/s on 1 and 9,
-  ~165/s on 6). The listener host is out of range of a 10 dBm S3 SuperMini on these benches. Until s3-a624
+  ~165/s on 6). The listener host is out of range of a 10 dBm S3 SuperMini on these benches. Until s3-listener
   moves (same floor, a few metres from both benches, or another listener host), run section 2 anyway
   but expect `phy_listen.py join` to be empty; the AP-side station dump is the TX power measure.

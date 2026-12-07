@@ -677,7 +677,7 @@ def run_soak(host_fn, args, serial_log, restart):
 
 # --- PHY phases (--phy-*; apps/coex-station built with CONFIG_APP_PHY_HOOKS) ---------------------
 
-# Channels a PHY sweep may use. 11 is the owner's production mesh; 12-13 are never used either.
+# Channels a PHY sweep may use. 11 is reserved; 12-13 are never used either.
 PHY_CHANNELS = tuple(range(1, 11))
 # The rig boards' TX power cap; the app refuses anything above it too.
 PHY_TX_POWER_RANGE = (2, 10)
@@ -1332,7 +1332,7 @@ def main():
     if args.phy_channels:
         bad = [c for c in [*args.phy_channels, args.channel] if c not in PHY_CHANNELS]
         if bad:
-            parser.error(f"--phy-channels and --channel must be 1..10 (11 is the production mesh): {bad}")
+            parser.error(f"--phy-channels and --channel must be 1..10 (11 is reserved): {bad}")
     if any(not PHY_TX_POWER_RANGE[0] <= d <= PHY_TX_POWER_RANGE[1] for d in args.phy_txpower):
         parser.error(f"--phy-txpower steps must be {PHY_TX_POWER_RANGE[0]}..{PHY_TX_POWER_RANGE[1]} dBm")
     args.ap_tx_power, args.ap_tx_power_source = resolve_ap_tx_power(args.ap_tx_power, args.interface)

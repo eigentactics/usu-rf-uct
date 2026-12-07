@@ -81,6 +81,9 @@ def main(argv):
             print(R.digest(t), t.lower() if "--show" in argv else "")
         return 0
     verbose = "--verbose" in argv
+    if not R.DENY_LIST_LOADED:
+        print(f"privacy: DENY-TOKEN rule skipped (no private deny list at {R.DENY_FILE}); "
+              "it is enforced where the maintainer stages and pushes")
     args = [a for a in argv if not a.startswith("--")]
     root = Path(args[0] if args else Path(__file__).resolve().parents[1]).resolve()
     rules = load_allow(root)
