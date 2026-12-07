@@ -7,16 +7,34 @@
   "section": ".text.r_llc_le_ping_restart_hack"
  },
  "branch_coverage": "2/2",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "a56ec2a9d68e97ea8c0b3bfd6d3ceb995c39a60cba48b61282769687c62e939f"
+ },
+ "historical": false,
  "ledger_key": "r_llc_le_ping_restart_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "8ace9913040dd421626e1caf41ef9063c1a9429df8bb11677ba65e6e506ce12c",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_le_ping_restart_hack.c",
   "published_sha256": "02b9c6884218e89f145ea6f20352031a6c2826870477d28bd5d85a3718c7a9e3",
-  "sha256": "b5091b1cf136502b06bb092d8aab3891ade7e2b0536c14265312a73506f97985"
+  "sha256": "02b9c6884218e89f145ea6f20352031a6c2826870477d28bd5d85a3718c7a9e3"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

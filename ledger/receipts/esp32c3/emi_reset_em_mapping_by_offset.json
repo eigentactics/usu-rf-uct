@@ -7,8 +7,8 @@
   "section": ".text.emi_reset_em_mapping_by_offset"
  },
  "branch_coverage": "13/13",
- "coverage": "candidate",
- "date": "2026-12-02",
+ "coverage": "whole",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,22 +19,22 @@
  },
  "evidence_strength": "strong",
  "fixture": {
-  "cases": 18,
-  "digest": "fb9c6055ab67453624c28f5cbe0b1626e8a8b64b0b5d9e78d19b5015180ecdc9"
+  "cases": 19,
+  "digest": "1be951c4037f260a02cb8dfc73447712ae3a253d03e54c5c65e87da16be24aea"
  },
  "historical": false,
  "ledger_key": "emi_reset_em_mapping_by_offset",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "f58bcf54667528e00c2983c392fecd4a97bf45ce3ddeb8191baf7f379ebaea1c",
-  "recorded_in_commit": "d1b739c2779b08c7d418f7330acc5307d4ed26bb"
+  "oracle_files_sha256": "779496622efc9c894f5958e17337d91ba79626ae1918e2c4e32a6c85d4f6ce35",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/emi_reset_em_mapping_by_offset.c",
   "published_sha256": "d4010b1a3572171202cb8d4825e7dc900de282dc0cc856cd5110699c9aa249aa",
-  "sha256": "b43295399462816bd20367550e84845327d67b497b3faea862e37cc86677d49a"
+  "sha256": "d4010b1a3572171202cb8d4825e7dc900de282dc0cc856cd5110699c9aa249aa"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

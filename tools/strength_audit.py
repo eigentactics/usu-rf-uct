@@ -14,6 +14,7 @@ proof in tools/infeasible_sites.json makes such a site count toward `strong` (le
             reviewed proof, unless its line is "(x)"-only. (2) The total of "never executed" sites
             and the count of `unreproduced` entries may only go down: neither may exceed
             tools/strength_audit_baseline.json (a ratchet; lower the baseline when one drops).
+            The count of raw-derived C3 grading receipts may only go up (a floor in the same file).
             (3) A `revoked` body is not linked as C unsaid: a ROM-bound one must not be selected by
             the ROM-override build (the mask ROM copy runs), and README.md's "Known-divergent C in
             the removal images:" line must name exactly the others.
@@ -183,15 +184,17 @@ def check():
     total, ceiling = never_executed(table), base["never_executed_sites"]
     if total > ceiling:
         problems.append(f"never-executed exemption sites rose to {total} (ratchet {ceiling}); add cases, don't add exemptions")
+    raw = sum(not json.loads(p.read_text()).get("historical") for p in (ROOT / "ledger/receipts/esp32c3").glob("*.json"))
+    if raw < base.get("raw_receipts", 0):
+        problems.append(f"C3 raw-derived grading receipts fell to {raw} (ratchet {base['raw_receipts']}); don't revert receipts to historical")
     unrep = sum(e.get("evidence_strength") == "unreproduced" for e in ledger["entries"].values())
     if unrep > base["unreproduced_entries"]:
         problems.append(f"unreproduced entries rose to {unrep} (ratchet {base['unreproduced_entries']}); re-grade, don't add")
     for p in problems:
         print(p)
     print(f"strength audit: {len(problems)} problem(s); never-executed exemption sites {total} (ratchet {ceiling}); "
-          f"unreproduced {unrep} (ratchet {base['unreproduced_entries']}); "
-          f"Rust: {len(rust['entries'])} entries, unreproduced {rust_unrep} "
-          f"(ratchet {rust_ceiling})")
+          f"unreproduced {unrep} (ratchet {base['unreproduced_entries']}); raw receipts {raw} (floor {base.get('raw_receipts', 0)}); "
+          f"Rust: {len(rust['entries'])} entries, unreproduced {rust_unrep} (ratchet {rust_ceiling})")
     return 1 if problems else 0
 
 

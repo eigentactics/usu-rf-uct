@@ -7,28 +7,28 @@
   "section": ".text.phy_rx_band_set"
  },
  "branch_coverage": "2/2",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
-   "libunicorn.so.2": "283a71686ddca50f",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "96620e1cf5a10f6063a1203b9b4ad6edc15936c46a8ede0e2e890e9cd72c6127",
-  "cases": 93,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 1,
-  "validated": false
+  "case_set_sha256": "a989ddae259dfc1b56d38675c8666cc8a8cd38ec3952d98ab6470969cdfe824e",
+  "cases": 98,
+  "digest": "5e728c6032c3d7f09fafa6c8526e1fcbb73ab334661003fd900184213f77a1fa",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "phy_rx_band_set",
@@ -56,21 +56,21 @@
    }
   },
   "caught": 185,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 1,
+   "equivalent": 2,
    "outside-domain": 0
   },
   "survivors": 2,
   "tried": 187,
-  "unreviewed_survivors": 1
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "f193365ff1c22a6f59fa4ebaffd9e59e5194c71da694ead0df7145cbf7fc0224",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "337c3e960074e555e9f499126f2510ae824f150cec972149f604f60a282845d7",
+  "recorded_in_commit": "5aaae1d5"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "closure_sha256": "56f9efecd4af47f25dfcf6d329248de6b3efb4dfdc7ea1ca4873e0d2002dc44d",
