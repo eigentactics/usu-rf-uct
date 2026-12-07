@@ -135,3 +135,94 @@ and the scope of the linked firmware. Every survivor of a strong body has
 an upheld verdict at the exact position, with a rule and a review ID.
 The [verdict registry](../ledger/efr32mg21-survivor-verdicts.json) binds
 those decisions to each receipt's survivor digest.
+
+## Linked proposal checker
+
+A proposal for a surviving substitution comes from a measurement in the
+linked control image. The checker runs the retail body where the linker put
+it, and the single-bit mutant of those bytes, on the same cases under
+Unicorn's Arm M33 model. The body's callees are the real linked
+functions. One case in four replaces them by arbitrary AAPCS callees, so a
+label does not rest on what the linked callees happen to return.
+
+```sh
+python3 -B -m oracle.armv8m.linked_check \
+  --sdk "$SIMPLICITY_SDK_PATH" \
+  --retail "$RELINK_DIR/control.out" --retail-map "$RELINK_DIR/control.map" \
+  --replacement "$RELINK_DIR/reconstructed.out" \
+  --replacement-map "$RELINK_DIR/reconstructed.map" \
+  --survivors-dir "$SURVIVORS_DIR" --jobs 16 \
+  "$SYMBOL" > local/efr32mg21/linked-check.json
+```
+
+At exit the checker compares everything a caller, the memory or a device can
+see: the result words, `r4`–`r11` and `SP`, the interrupt masks, all RAM
+outside the dead stack, the ordered peripheral reads and writes, and every
+entry to a callee with the argument registers the linked callee reads or the
+grading fixture declares. A difference in any of these is reported as
+killed, with the case as a witness for a new fixture case. The scratch
+registers, `LR`, the flags and the dead stack are compared as well, and
+reported separately.
+
+A survivor is then traced in lockstep: the register and flag state before
+every executed instruction of the body in both runs, and the path taken
+through code outside the body. The liveness walk described above says, at
+each instruction, whether a differing register or flag can still be read.
+When the two runs take different paths they are compared again from their
+join, the start of the longest common tail in which every difference is dead
+in the walk. Between the divergence and the join the runs are not in
+lockstep, and only a decision, call, store or load on a differing value
+counts there. The rule is a function of these measurements.
+
+The register walk gives up on a return whose caller is reached through a
+pointer, and then counts every flag as read. For the flags the checker uses
+a separate walk, `oracle.armv8m.thumb_flags`. It follows the flags a return
+leaves through every direct continuation of the body and of the functions
+that tail-jump to it. It steps over calls and treats a pointer return as
+closed, which is sound given two image-wide facts that it checks on both
+images: no function reads a flag before writing it, and after an indirect
+call no flag is read before it is written. When both hold and the walk
+finds no reader, the flags are unobserved after the body returns.
+
+| Measured | Rule |
+| --- | --- |
+| No register or flag differs in lockstep or at exit, and the two forms agree for every operand that can reach the site | R-SAMEVAL |
+| No register or flag differs, but only over a range of an operand | R-RANGE, with the stated bound |
+| Every difference is dead in the walk at every instruction where it exists, and a register differs | R-DEADREG |
+| The same, with only flags differing | R-FLAGS |
+| A differing register is read, and every reader discards the differing bits whatever its other operands hold | R-MOD |
+| A difference is read by a decision, call, load or other reader, or is live in the walk on a path no case takes, or a callee takes a different path | R-RANGE, with the stated bound |
+
+To separate R-SAMEVAL from R-RANGE the checker varies state while a case
+runs. It first varies each register, the flags and any word loaded from
+writable memory at the site; forms that still agree are the same operation.
+Otherwise it finds the instruction that produced each operand that matters
+and varies what that instruction consumed. A zero implied by a dominating
+branch, or bits cleared by a shift, survive every such variation that still
+reaches the site. A carry that is clear only for some shift counts, or a
+loop counter that stays below its bound, does not. An operand left by the
+caller or by a callee counts as varying.
+
+A substitution with no stated bound gets no R-RANGE label, and a domain
+restriction is itself a bound: the [domain file](../oracle/armv8m/linked_domains.py)
+lists, for each body, the entry states the linked firmware can produce and
+the conditions they encode. The cases are a differential test over that
+domain. They decide the label and find witnesses; the walk and the stated
+bound carry the argument, and an independent reviewer checks both. The
+checker gives no label for R-PAD, R-BXNS, R-BLXLR and R-SCRATCH positions,
+for a site no case reaches, or for a mutant that runs bytes which are not
+retail instructions.
+
+As a negative control the checker first runs every single-bit mutant of the
+body. Its report counts the positions the grading fixtures catch that it
+kills as well, and lists every one it does not kill with the label that
+position would get. A listed position is one the linked image cannot tell
+apart from retail. A control that is labelled equivalent for any other
+reason is a defect in the cases.
+
+Unicorn restores an instruction's IT state into xPSR before a memory hook
+and does not clear it afterwards. Both the grading engine and the linked
+engine clear it inside each memory hook; otherwise the first instruction
+after a hooked access inside an IT block can be skipped or run without
+setting flags. The linked engine also rebuilds the emulator after any fault
+and discards translated RAM code between runs.
