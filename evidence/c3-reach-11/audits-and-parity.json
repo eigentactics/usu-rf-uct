@@ -1,0 +1,184 @@
+{
+ "_doc": "c3-reach-11 light sleep, console on UART0 (C3_UART_CONSOLE). Coverage round: light-sleep-*/. Parity: the same workload on the archive-out image without C3_COVERAGE. Trace: the same workload with register-neutral --wrap trampolines (tools/wrap_trace.py).",
+ "console_check": {
+  "_doc": "Coordinator check: UART0 carries the same console lines as USB-Serial-JTAG. Compared per image: CAND lines of this parity round over UART against the earlier USB-only parity round of the same workload on another C3 (c3-reach lane, not published).",
+  "retail": {
+   "only_on_uart": [
+    "CAND reach ls explicit 0 err=0x0"
+   ],
+   "only_on_usb": 0,
+   "uart": 82,
+   "usb": 81
+  },
+  "source": {
+   "only_on_uart": [
+    "CAND reach ls explicit 0 err=0x0"
+   ],
+   "only_on_usb": 0,
+   "uart": 82,
+   "usb": 81
+  }
+ },
+ "coverage_build": {
+  "archive_out_failures": [],
+  "archives_required_out": {
+   "archives": [
+    "libbtdm_app.a",
+    "libbtdm_app_flash.a",
+    "libble_mesh.a",
+    "log_compressed/libble_mesh.a",
+    "libcoexist.a",
+    "libbtbb.a",
+    "libphy.a",
+    "libcore.a",
+    "libespnow.a",
+    "libmesh.a",
+    "libnet80211.a",
+    "libpp.a"
+   ],
+   "failures": []
+  },
+  "data_verify_retail_data": 0,
+  "graded_built_failing": 0,
+  "link_owners": {
+   "linked_ledger_bodies": 1604,
+   "owner_unknown": 0,
+   "retail_owned": 0
+  },
+  "retail_wifi_code_bytes": 0,
+  "shadow": {
+   "c_shadows_idf": 0,
+   "idf_default_not_c": 0
+  }
+ },
+ "trace_round": {
+  "attributable": 0,
+  "audits": {
+   "archive_out_failures": [],
+   "archives_required_out": {
+    "archives": [
+     "libbtdm_app.a",
+     "libbtdm_app_flash.a",
+     "libble_mesh.a",
+     "log_compressed/libble_mesh.a",
+     "libcoexist.a",
+     "libbtbb.a",
+     "libphy.a",
+     "libcore.a",
+     "libespnow.a",
+     "libmesh.a",
+     "libnet80211.a",
+     "libpp.a"
+    ],
+    "failures": []
+   },
+   "data_verify_retail_data": 0,
+   "graded_built_failing": 0,
+   "link_owners": {
+    "linked_ledger_bodies": 1604,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_wifi_code_bytes": 0,
+   "shadow": {
+    "c_shadows_idf": 0,
+    "idf_default_not_c": 0
+   }
+  },
+  "cand_lines": 82,
+  "cand_lines_match": true,
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "linked": 57,
+  "outcome": {
+   "retail": "passed",
+   "source": "passed"
+  },
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 3,
+  "t0_scanned": 57,
+  "unattributed": [
+   {
+    "caller": "ppRxProtoProc",
+    "symbol": "pm_rx_data_process",
+    "why": "call to pm_on_data_rx"
+   },
+   {
+    "caller": "ieee80211_ioctl_process",
+    "symbol": "pm_sleep",
+    "why": "jal to another target (4203396e <pm_wake_done>)"
+   },
+   {
+    "caller": "phy_param_track_tot",
+    "symbol": "rom1_txpwr_cal_track",
+    "why": "call to rom_wifi_track_tx_power"
+   }
+  ],
+  "wrapped": 58
+ },
+ "uninstrumented_parity": {
+  "audits": {
+   "archive_out_failures": [],
+   "archives_required_out": {
+    "archives": [
+     "libbtdm_app.a",
+     "libbtdm_app_flash.a",
+     "libble_mesh.a",
+     "log_compressed/libble_mesh.a",
+     "libcoexist.a",
+     "libbtbb.a",
+     "libphy.a",
+     "libcore.a",
+     "libespnow.a",
+     "libmesh.a",
+     "libnet80211.a",
+     "libpp.a"
+    ],
+    "failures": []
+   },
+   "data_verify_retail_data": 0,
+   "graded_built_failing": 0,
+   "link_owners": {
+    "linked_ledger_bodies": 1604,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_wifi_code_bytes": 0,
+   "shadow": {
+    "c_shadows_idf": 0,
+    "idf_default_not_c": 0
+   }
+  },
+  "cand_lines": 82,
+  "cand_lines_match": true,
+  "images": {
+   "images": {
+    "restore": "1f90eddb984445e437b3cee79d9b1c60d643e69e586b10faabc30aa889788e45",
+    "retail": "ad3ec1c73ed65c18353a4379e0d09a343b44e9ccbe3f3eef3b4f90c081b7f677",
+    "source": "251e3e08f5ab1d30ae2d4079b9684c7a1721ac18891b8423b01251581d04723f"
+   }
+  },
+  "light_sleep_info": {
+   "retail": [
+    "CANDINFO reach ls explicit 0 cause=10",
+    "CANDINFO reach ls explicit 1 cause=10",
+    "CANDINFO reach ls explicit 2 cause=10",
+    "CANDINFO reach ls explicit 3 cause=10",
+    "CANDINFO reach ls uplink after auto=200"
+   ],
+   "source": [
+    "CANDINFO reach ls explicit 0 cause=10",
+    "CANDINFO reach ls explicit 1 cause=10",
+    "CANDINFO reach ls explicit 2 cause=10",
+    "CANDINFO reach ls explicit 3 cause=10",
+    "CANDINFO reach ls uplink after auto=200"
+   ]
+  },
+  "outcome": {
+   "retail": "passed",
+   "source": "passed"
+  },
+  "problems": []
+ }
+}

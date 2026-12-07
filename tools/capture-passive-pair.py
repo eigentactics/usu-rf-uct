@@ -203,24 +203,78 @@ def start_sniffer(stack, interface, channel, destination):
     stack.callback(stop)
 
 
-def serial_lines(port, deadline):
+SLEEP_WINDOW = re.compile(rb"^SLEEPWINDOW ms=(\d+)")
+
+
+def serial_lines(port, deadline, assert_lines=False):
+    """Lines from the board's USB serial port until `deadline`.
+
+    The C3's USB-Serial-JTAG link does not survive light sleep. A firmware that announces a bounded
+    sleep with "SLEEPWINDOW ms=N" (N at most 10000) gets N ms plus 5 s of grace: a serial error in that
+    window reopens the port (logged as a "HOST serial reconnected" line) instead of ending the capture.
+    The link can also go silent without an error (the open descriptor stops delivering), so once the
+    announced N ms have passed the port is reopened, and again after each further second of silence
+    while the grace period lasts (the chip may still be waking at the first reopen). Outside an
+    announced window a serial error propagates as before (a board reset)."""
     while not port.exists() and time.monotonic() < deadline:
         time.sleep(0.1)
-    reader = serial.Serial(baudrate=115200, timeout=0.5)
-    reader.port = str(port)
-    reader.dtr = False
-    reader.rts = False
+    grace_until = 0.0
+    reopen_at = None
     pending = b""
-    with reader:
-        while time.monotonic() < deadline:
-            pending += reader.read(reader.in_waiting or 1)
-            while b"\n" in pending:
-                line, pending = pending.split(b"\n", 1)
-                yield line.rstrip(b"\r")
+    first = True
+    first_read_seen = True  # False after a SLEEPWINDOW line until the board is heard again
+    while time.monotonic() < deadline:
+        reader = serial.Serial(baudrate=115200, timeout=0.5)
+        reader.port = str(port)
+        # USB-Serial-JTAG resets the chip when RTS is asserted with DTR deasserted. Opening a port
+        # asserts both and pyserial then drops DTR before RTS, passing through that state. That is
+        # harmless on the first open (the image has just been flashed and reset), but a reopen after a
+        # sleep window must not reset the running firmware: keep both asserted there.
+        # A console adapter (--console-port) has no wired control lines, and the Pico debugprobe forwards
+        # UART data only while the host asserts DTR (the CDC "terminal connected" signal): assert both.
+        reader.dtr = reader.rts = assert_lines or not first
+        first = False
+        try:
+            with reader:
+                opened = time.monotonic()
+                while time.monotonic() < deadline:
+                    now = time.monotonic()
+                    if reopen_at is not None and now >= reopen_at:
+                        reopen_at = None
+                        break  # the announced window has passed: reopen
+                    if reopen_at is None and not first_read_seen and now < grace_until and now - opened > 1.0:
+                        break  # still silent inside the grace period: reopen again
+                    chunk = reader.read(reader.in_waiting or 1)
+                    if chunk:
+                        first_read_seen = True
+                    pending += chunk
+                    while b"\n" in pending:
+                        line, pending = pending.split(b"\n", 1)
+                        line = line.rstrip(b"\r")
+                        if (m := SLEEP_WINDOW.match(line)):
+                            window = min(int(m[1]), 10000) / 1000
+                            grace_until = time.monotonic() + window + 5
+                            reopen_at = time.monotonic() + window
+                            first_read_seen = False
+                        yield line
+                else:
+                    return
+            time.sleep(0.2)
+            yield b"HOST serial reopened after an announced sleep window"
+            continue
+        except (serial.SerialException, OSError):
+            if time.monotonic() > grace_until:
+                raise
+            reopen_at = None
+            pending = b""
+            while not port.exists() and time.monotonic() < grace_until:
+                time.sleep(0.05)
+            time.sleep(0.2)
+            yield b"HOST serial reconnected after an announced sleep window"
 
 
-def capture(port, destination, done, on_line=None, timeout=35):
-    with closing(serial_lines(port, time.monotonic() + timeout)) as lines, destination.open("wb") as stream:
+def capture(port, destination, done, on_line=None, timeout=35, assert_lines=False):
+    with closing(serial_lines(port, time.monotonic() + timeout, assert_lines)) as lines, destination.open("wb") as stream:
         for line in lines:
             stream.write(line + b"\n")
             if on_line:
@@ -576,7 +630,8 @@ def capture_scenario(name, image, args, ap, sta_profile, update, hostapd=None):
         try:
             # The candidate-02 steps (CANDHOST lines) add about 40 s to the STA phase, and the
             # candidate-03 peer and wpa2-hostapd steps (WPS, PEAP, CSA) up to two minutes more.
-            capture(args.port, args.output / f"{name}-serial.log", lambda line: line == STATUS_LINE,
+            capture(args.console_port or args.port, args.output / f"{name}-serial.log", lambda line: line == STATUS_LINE,
+                    assert_lines=bool(args.console_port),
                     on_line=on_line, timeout=(150 if joiner else 35) + 180)
             result = ("passed", None)
         except TimeoutError as exc:
@@ -623,6 +678,9 @@ def main():
     parser.add_argument("--retail", type=Path, help="retail trace application image")
     parser.add_argument("--mixed", type=Path, help="optional intermediate retail/C comparison image")
     parser.add_argument("--source", type=Path, help="source trace application image")
+    parser.add_argument("--console-port", type=Path,
+                        help="read the scenario console here (a USB-UART adapter on the board's UART0, for images "
+                             "built with C3_UART_CONSOLE) instead of --port; flashing and the restore stay on --port")
     parser.add_argument("--restore", type=Path, help="timer platform application image")
     parser.add_argument("--no-restore", action="store_true",
                         help="leave the last test image on the board (a queue restores once it drains)")
