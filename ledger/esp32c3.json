@@ -64508,7 +64508,7 @@
       "member": "llc_con_upd.o",
       "section": ".text.hci_le_rem_con_param_req_reply_cmd_handler",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t hci_le_rem_con_param_req_reply_cmd_handler(void *, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -64517,10 +64517,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/hci_le_rem_con_param_req_reply_cmd_handler.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/hci_le_rem_con_param_req_reply_cmd_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard5-20261207T015334 (2026-12-07), caller r_llc_hci_command_handler_hack"
     },
     "hci_le_rmv_adv_set_cmd_handler": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -65161,7 +65160,7 @@
       "member": "llc_con_upd.o",
       "section": ".text.llc_ll_connection_param_rsp_pdu_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t llc_ll_connection_param_rsp_pdu_send(uint32_t, void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -65169,10 +65168,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/llc_ll_connection_param_rsp_pdu_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/llc_ll_connection_param_rsp_pdu_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_llc_rem_con_upd_proc_continue_hack"
     },
     "llc_ll_connection_update_ind_pdu_send": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -65218,7 +65216,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.llc_ll_enc_rsp_pdu_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t llc_ll_enc_rsp_pdu_send(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -65226,10 +65224,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/llc_ll_enc_rsp_pdu_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/llc_ll_enc_rsp_pdu_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "llc_ll_pause_enc_req_pdu_send": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -65330,7 +65327,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.llc_ll_start_enc_rsp_pdu_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t llc_ll_start_enc_rsp_pdu_send(uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -65338,10 +65335,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/llc_ll_start_enc_rsp_pdu_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/llc_ll_start_enc_rsp_pdu_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_llc_rem_encrypt_proc_continue_eco"
     },
     "llc_llcp_phy_upd_ind_pdu_send": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66284,7 +66280,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_acl_tx_data_received",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_acl_tx_data_received(void *, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66293,10 +66289,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_acl_tx_data_received.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_acl_tx_data_received.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard2-20261207T014143 (2026-12-07), caller r_hci_tl_hci_pkt_handler"
     },
     "r_hci_ble_adv_report_filter_check": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66304,7 +66299,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_ble_adv_report_filter_check",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_ble_adv_report_filter_check(void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66313,10 +66308,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_ble_adv_report_filter_check.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_ble_adv_report_filter_check.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_hci_tl_send"
     },
     "r_hci_ble_adv_report_tx_check": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66342,7 +66336,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_build_acl_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_build_acl_data(void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66350,10 +66344,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_build_acl_data.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_build_acl_data.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_hci_tx_start"
     },
     "r_hci_build_cc_evt": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66361,7 +66354,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_build_cc_evt",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_build_cc_evt(void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66370,10 +66363,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_build_cc_evt.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_build_cc_evt.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard1-20261207T013707 (2026-12-07), caller r_hci_tx_start"
     },
     "r_hci_build_cs_evt": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66455,7 +66447,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_cmd_received",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_cmd_received(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66464,10 +66456,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_cmd_received.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_cmd_received.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller r_hci_tl_cmd_hdr_rx_evt_handler"
     },
     "r_hci_cmd_reject": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66515,7 +66506,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_tl_cmd_hdr_rx_evt_handler",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_tl_cmd_hdr_rx_evt_handler(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66524,10 +66515,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_tl_cmd_hdr_rx_evt_handler.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_tl_cmd_hdr_rx_evt_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller r_ke_event_schedule_impl"
     },
     "r_hci_tl_cmd_pld_rx_evt_handler": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66535,7 +66525,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_tl_cmd_pld_rx_evt_handler",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_tl_cmd_pld_rx_evt_handler(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66544,10 +66534,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_tl_cmd_pld_rx_evt_handler.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_tl_cmd_pld_rx_evt_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_ke_event_schedule_impl"
     },
     "r_hci_tl_env_deinit": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66592,7 +66581,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_tl_get_pkt",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_tl_get_pkt(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66600,10 +66589,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_tl_get_pkt.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_tl_get_pkt.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_hci_tl_cmd_hdr_rx_evt_handler"
     },
     "r_hci_tl_hci_pkt_handler": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66611,7 +66599,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_tl_hci_pkt_handler",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_tl_hci_pkt_handler(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66620,10 +66608,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_tl_hci_pkt_handler.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_tl_hci_pkt_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard1-20261207T013707 (2026-12-07), caller btdm_controller_task"
     },
     "r_hci_tl_hci_tx_done_evt_handler": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66722,7 +66709,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_tx_done",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_tx_done(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66731,10 +66718,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_tx_done.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_tx_done.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard5-20261207T015334 (2026-12-07), caller r_hci_tl_hci_tx_done_evt_handler"
     },
     "r_hci_tx_start": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66742,7 +66728,7 @@
       "member": "hci_tl.o",
       "section": ".text.r_hci_tx_start",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_hci_tx_start(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66751,10 +66737,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_hci_tx_start.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_hci_tx_start.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller r_hci_tl_send"
     },
     "r_hci_tx_trigger": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66802,7 +66787,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.r_llc_aes_res_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_aes_res_cb(void *, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66810,10 +66795,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_aes_res_cb.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_aes_res_cb.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller r_rw_crypto_aes_result_handler"
     },
     "r_llc_con_conflict_check": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66860,7 +66844,7 @@
       "member": "llc_con_upd.o",
       "section": ".text.r_llc_con_plan_set_update",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_con_plan_set_update(uint32_t, void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.; C6-5 (coord-6): forwards the entry registers the slot routine reads; evidence/c6-5/README.md",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66869,10 +66853,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_con_plan_set_update.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_con_plan_set_update.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_llc_hci_con_upd_info_send"
     },
     "r_llc_con_upd_param_in_range_hack": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66899,7 +66882,7 @@
       "member": "llc_phy_upd.o",
       "section": ".text.r_llc_dl_chg_check",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_dl_chg_check(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66908,10 +66891,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_dl_chg_check.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_dl_chg_check.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller 0x40011ef0"
     },
     "r_llc_hci_con_param_req_evt_send": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66919,7 +66901,7 @@
       "member": "llc_con_upd.o",
       "section": ".text.r_llc_hci_con_param_req_evt_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_hci_con_param_req_evt_send(void *, uint32_t, uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66927,10 +66909,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_con_param_req_evt_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_hci_con_param_req_evt_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_llc_rem_con_upd_proc_continue_hack"
     },
     "r_llc_hci_con_upd_info_send": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66938,7 +66919,7 @@
       "member": "llc_con_upd.o",
       "section": ".text.r_llc_hci_con_upd_info_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_hci_con_upd_info_send(uint32_t, uint32_t, void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66947,10 +66928,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_con_upd_info_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_hci_con_upd_info_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard5-20261207T015334 (2026-12-07), caller r_llc_hci_con_upd_info_send_eco"
     },
     "r_llc_hci_con_upd_info_send_eco": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -66976,7 +66956,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.r_llc_hci_enc_evt_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_hci_enc_evt_send(void *, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -66985,10 +66965,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_enc_evt_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_hci_enc_evt_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_llc_rem_encrypt_proc_continue_eco"
     },
     "r_llc_hci_le_phy_upd_cmp_evt_send": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67014,7 +66993,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.r_llc_hci_ltk_request_evt_send",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_hci_ltk_request_evt_send(void *, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67022,10 +67001,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_ltk_request_evt_send.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_hci_ltk_request_evt_send.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "r_llc_iv_skd_rand_gen": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67033,7 +67011,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.r_llc_iv_skd_rand_gen",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_iv_skd_rand_gen(uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67041,10 +67019,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_iv_skd_rand_gen.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_iv_skd_rand_gen.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "r_llc_ll_pause_enc_rsp_ack_handler": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67267,7 +67244,7 @@
       "member": "llc_con_upd.o",
       "section": ".text.r_llc_pref_param_compute",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_pref_param_compute(uint32_t, void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67276,10 +67253,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_pref_param_compute.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_pref_param_compute.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard2-20261207T014143 (2026-12-07), caller r_llc_pref_param_compute_eco"
     },
     "r_llc_pref_param_compute_eco": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67343,7 +67319,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.r_llc_rem_encrypt_proc_continue",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_rem_encrypt_proc_continue(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67352,10 +67328,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_rem_encrypt_proc_continue.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_rem_encrypt_proc_continue.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_llc_rem_encrypt_proc_continue_eco"
     },
     "r_llc_rem_encrypt_proc_continue_eco": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67478,7 +67453,7 @@
       "member": "llc_encrypt.o",
       "section": ".text.r_llc_sk_gen",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llc_sk_gen(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67486,10 +67461,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llc_sk_gen.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llc_sk_gen.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "r_lld_adv_adv_data_set": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67705,7 +67679,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_duration_update",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_duration_update(uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67714,10 +67688,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_duration_update.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_duration_update.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_lld_adv_start_schedule_asap"
     },
     "r_lld_adv_dynamic_pti_process": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -67975,7 +67948,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_frm_cbk",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_frm_cbk(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -67984,10 +67957,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_frm_cbk.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_frm_cbk.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_sch_prog_end_isr_handler"
     },
     "r_lld_adv_frm_isr": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -68148,7 +68120,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_pkt_rx_connect_post",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_pkt_rx_connect_post(uint32_t, uint32_t, uint32_t, uint32_t, void *, void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -68157,10 +68129,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_pkt_rx_connect_post.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_pkt_rx_connect_post.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_lld_adv_pkt_rx_connect_ind_hack"
     },
     "r_lld_adv_pkt_rx_send_scan_req_evt_hack": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -68227,7 +68198,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_scan_rsp_data_set",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_scan_rsp_data_set(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -68236,10 +68207,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_scan_rsp_data_set.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_scan_rsp_data_set.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller r_lld_adv_scan_rsp_data_set_hack"
     },
     "r_lld_adv_scan_rsp_data_set_hack": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -68284,7 +68254,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_set_tx_power",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_set_tx_power(void *, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -68292,10 +68262,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_set_tx_power.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_set_tx_power.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_lld_adv_start"
     },
     "r_lld_adv_start": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -68303,7 +68272,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_start",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_start(uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -68312,10 +68281,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_start.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_start.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_lld_adv_start_eco"
     },
     "r_lld_adv_start_eco": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -68398,7 +68366,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_start_schedule_asap",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_start_schedule_asap(uint32_t, void *, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -68407,10 +68375,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_start_schedule_asap.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_start_schedule_asap.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_lld_adv_start_schedule_asap_hack"
     },
     "r_lld_adv_start_schedule_asap_hack": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -68435,7 +68402,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_adv_start_set_cs",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_adv_start_set_cs(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -68444,10 +68411,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_start_set_cs.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_adv_start_set_cs.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_lld_adv_start"
     },
     "r_lld_adv_start_update_filter_policy_hack": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -69636,7 +69602,7 @@
       "member": "lld_init.o",
       "section": ".text.r_lld_init_init",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_init_init(uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -69645,10 +69611,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_init_init.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_init_init.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_lld_init"
     },
     "r_lld_init_process_pkt_rx": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -69949,7 +69914,7 @@
       "member": "lld_adv.o",
       "section": ".text.r_lld_legacy_adv_dynamic_pti_process",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_legacy_adv_dynamic_pti_process(void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -69958,10 +69923,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_legacy_adv_dynamic_pti_process.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_legacy_adv_dynamic_pti_process.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller 0x4001683a"
     },
     "r_llm_adv_con_len_check": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -69989,7 +69953,7 @@
       "member": "llm_adv.o",
       "section": ".text.r_llm_adv_hdl_to_id",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llm_adv_hdl_to_id(void *, void *)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -69998,10 +69962,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llm_adv_hdl_to_id.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llm_adv_hdl_to_id.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard1-20261207T013707 (2026-12-07), caller hci_le_set_adv_data_cmd_handler"
     },
     "r_llm_adv_set_all_release": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -70009,7 +69972,7 @@
       "member": "llm_adv.o",
       "section": ".text.r_llm_adv_set_all_release",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llm_adv_set_all_release(void)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -70018,10 +69981,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llm_adv_set_all_release.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llm_adv_set_all_release.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard5-20261207T015334 (2026-12-07), caller r_llm_deinit"
     },
     "r_llm_adv_set_dft_params": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -70029,7 +69991,7 @@
       "member": "llm_adv.o",
       "section": ".text.r_llm_adv_set_dft_params",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_llm_adv_set_dft_params(uint32_t)",
       "notes": "Wave 54 GPT-6.2 Sol reconstruction of libbtdm_app.a Part 1 (10 BLE 5.0 controller members retired); RV32 differential oracle verified; the paired ESP32-C3 board run (capture-d6Bq9FO5) ran the mask-ROM copy, not this C.",
       "evidence": "evidence/gemini-trial-01-wave54-board/link-audit.json",
@@ -70038,10 +70000,9 @@
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_llm_adv_set_dft_params.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_llm_adv_set_dft_params.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller hci_le_set_adv_data_cmd_handler"
     },
     "r_llm_adv_set_release": {
       "archive": "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
@@ -71748,17 +71709,16 @@
       "section": ".text.r_aes_alloc",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_aes_alloc.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_aes_alloc(void)",
       "notes": "Wave 55 (libbtdm_app.a Part 2): RV32 differential pass; the paired C3 board run (capture-WlrjuqR1) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave55-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_aes_alloc.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_rw_crypto_aes_encrypt"
     },
     "r_aes_cmac_continue": {
       "archive": "libbtdm_app.a",
@@ -71906,7 +71866,7 @@
       "section": ".text.r_aes_start",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_aes_start.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_aes_start(void)",
       "notes": "Wave 55 (libbtdm_app.a Part 2): RV32 differential pass; the paired C3 board run (capture-WlrjuqR1) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave55-board/link-audit.json",
@@ -71914,10 +71874,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_aes_start.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_rw_crypto_aes_encrypt"
     },
     "r_aes_xor_128": {
       "archive": "libbtdm_app.a",
@@ -77348,7 +77307,7 @@
       "section": ".text.r_rw_crypto_aes_encrypt",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_encrypt.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_rw_crypto_aes_encrypt(void)",
       "notes": "Wave 55 (libbtdm_app.a Part 2): RV32 differential pass; the paired C3 board run (capture-WlrjuqR1) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave55-board/link-audit.json",
@@ -77356,10 +77315,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_rw_crypto_aes_encrypt.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard5-20261207T015334 (2026-12-07), caller r_rw_crypto_aes_rand"
     },
     "r_rw_crypto_aes_init": {
       "archive": "libbtdm_app.a",
@@ -77462,7 +77420,7 @@
       "section": ".text.r_rw_crypto_aes_rand",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_rand.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_rw_crypto_aes_rand(void)",
       "notes": "Wave 55 (libbtdm_app.a Part 2): RV32 differential pass; the paired C3 board run (capture-WlrjuqR1) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave55-board/link-audit.json",
@@ -77470,10 +77428,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_rw_crypto_aes_rand.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_llc_iv_skd_rand_gen"
     },
     "r_rw_crypto_aes_result_handler": {
       "archive": "libbtdm_app.a",
@@ -77482,7 +77439,7 @@
       "section": ".text.r_rw_crypto_aes_result_handler",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_result_handler.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_rw_crypto_aes_result_handler(void)",
       "notes": "Wave 55 (libbtdm_app.a Part 2): RV32 differential pass; the paired C3 board run (capture-WlrjuqR1) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave55-board/link-audit.json",
@@ -77490,10 +77447,9 @@
       "branch_coverage": "5/6",
       "evidence_strength": "partial",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_rw_crypto_aes_result_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_rwip_crypt_evt_handler"
     },
     "r_rw_crypto_aes_s1": {
       "archive": "libbtdm_app.a",
@@ -80527,7 +80483,7 @@
       "section": ".text.r_lld_con_activity_offset_compute",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_activity_offset_compute.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_activity_offset_compute(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -80535,10 +80491,9 @@
       "branch_coverage": "6/6",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_activity_offset_compute.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard1-20261207T013707 (2026-12-07), caller r_llc_pref_param_compute"
     },
     "r_lld_con_ch_map_update": {
       "archive": "libbtdm_app.a",
@@ -80641,7 +80596,7 @@
       "section": ".text.r_lld_con_data_flow_set",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_data_flow_set.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_data_flow_set(uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -80649,10 +80604,9 @@
       "branch_coverage": "9/9",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_data_flow_set.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "r_lld_con_data_len_update": {
       "archive": "libbtdm_app.a",
@@ -80697,7 +80651,7 @@
       "section": ".text.r_lld_con_enc_key_load",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_enc_key_load.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_enc_key_load(uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -80705,10 +80659,9 @@
       "branch_coverage": "3/3",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_enc_key_load.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "r_lld_con_event_counter_get": {
       "archive": "libbtdm_app.a",
@@ -81141,7 +81094,7 @@
       "section": ".text.r_lld_con_offset_get",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_offset_get.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_offset_get(uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -81149,10 +81102,9 @@
       "branch_coverage": "3/3",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_offset_get.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard8-20261207T020409 (2026-12-07), caller r_llc_pref_param_compute"
     },
     "r_lld_con_param_update": {
       "archive": "libbtdm_app.a",
@@ -81161,7 +81113,7 @@
       "section": ".text.r_lld_con_param_update",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_param_update.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_param_update(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -81169,10 +81121,9 @@
       "branch_coverage": "4/4",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_param_update.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard1-20261207T013707 (2026-12-07), caller r_llc_rem_con_upd_proc_continue_hack"
     },
     "r_lld_con_phys_update": {
       "archive": "libbtdm_app.a",
@@ -81277,7 +81228,7 @@
       "section": ".text.r_lld_con_rx_enc",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_rx_enc.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_rx_enc(uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -81285,10 +81236,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_rx_enc.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard6-20261207T015706 (2026-12-07), caller r_llc_rem_encrypt_proc_continue"
     },
     "r_lld_con_rx_hack": {
       "archive": "libbtdm_app.a",
@@ -81568,7 +81518,7 @@
       "section": ".text.r_lld_con_tx_enc",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_tx_enc.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_tx_enc(uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -81576,10 +81526,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_tx_enc.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard7-20261207T020038 (2026-12-07), caller r_llc_rem_encrypt_proc_continue_eco"
     },
     "r_lld_con_tx_hook": {
       "archive": "libbtdm_app.a",
@@ -81643,7 +81592,7 @@
       "section": ".text.r_lld_con_tx_len_update_for_intv",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_tx_len_update_for_intv.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_lld_con_tx_len_update_for_intv(uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -81651,10 +81600,9 @@
       "branch_coverage": "3/3",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_lld_con_tx_len_update_for_intv.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_llc_rem_con_upd_proc_continue_hack"
     },
     "r_lld_con_tx_len_update_for_rate": {
       "archive": "libbtdm_app.a",
@@ -83966,7 +83914,7 @@
       "section": ".text.r_rwip_aes_encrypt",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_rwip_aes_encrypt.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_rwip_aes_encrypt(uint32_t, uint32_t)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -83974,10 +83922,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_rwip_aes_encrypt.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard3-20261207T014553 (2026-12-07), caller r_aes_start"
     },
     "r_rwip_assert_hack": {
       "archive": "libbtdm_app.a",
@@ -84005,17 +83952,16 @@
       "section": ".text.r_rwip_crypt_evt_handler",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_rwip_crypt_evt_handler.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_rwip_crypt_evt_handler(void)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_rwip_crypt_evt_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard4-20261207T015002 (2026-12-07), caller r_ke_event_schedule_impl"
     },
     "r_rwip_crypt_isr_handler": {
       "archive": "libbtdm_app.a",
@@ -84024,7 +83970,7 @@
       "section": ".text.r_rwip_crypt_isr_handler",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/r_rwip_crypt_isr_handler.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "uint32_t r_rwip_crypt_isr_handler(void)",
       "notes": "Wave 56 (libbtdm_app.a Part 3): RV32 differential pass; the paired C3 board run (capture-dBt20vrB) ran the mask-ROM copy, not this C",
       "evidence": "evidence/gemini-trial-01-wave56-board/link-audit.json",
@@ -84032,10 +83978,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/r_rwip_crypt_isr_handler.json",
+      "promoted": "2026-12-06 c3-reach-10: candidate -> whole: coverage observation in c3-reach-10/romov-shard5-20261207T015334 (2026-12-07), caller r_rwip_isr"
     },
     "r_rwip_driver_init": {
       "archive": "libbtdm_app.a",
