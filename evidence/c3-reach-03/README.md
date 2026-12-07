@@ -56,7 +56,6 @@ next BLE workloads.
 Each round directory holds `tools/reach_reduce.py --ble` output: `run.json`, `outcome.json` and
 `coverage.json`. Ports, addresses and serial logs are not published.
 
-**Later result (ledger at main `063c2982`, 2026-12-06, while the reproduction sweep was still
-running).** One of the 58 bodies, `r_llc_llcp_tx_check_hack`, was `unreproduced`: its recorded
+**Later result (ledger at main `726abe2f`, after the reproduction sweep).** One of the 58 bodies, `r_llc_llcp_tx_check_hack`, was `unreproduced`: its recorded
 grade does not reproduce on today's oracle (`evidence/c3-reproduce-01/`). The ledger has the
 current labels. Reach is unaffected.

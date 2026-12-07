@@ -85,7 +85,7 @@ link or an oracle pass as reach; 6,998 of them were demoted to `candidate` when 
 mechanical. `candidate_class` says why a body is still a candidate (for example linked but not
 shown reached, ROM-bound, not linked). The strength columns are the oracle grade and did not change.
 
-What the table does not show (counts at main `063c2982`, 2026-12-06; the table itself is current):
+What the table does not show (counts at main `726abe2f`, after the reproduction sweep; the table itself is current):
 - **`whole` says the C was reached, not that its grade stands.** 59 `whole` bodies were
   `unreproduced` and 4 `revoked`.
 - **Published reach evidence.** 1,083 of the 2,283 reach receipts cite files published under
@@ -100,7 +100,9 @@ labels' own definitions mechanically. 17 `strong` bodies whose verifier exemptio
 sites without a reviewed proof became `partial`, and 43 whose recorded grade does not reproduce on
 today's oracle became `unreproduced`, 7 of which a bounded triage then found diverging from retail
 (`revoked`, the fix queue); tier 1 keeps both from coming back (a strong body may not rest on
-unproven exemptions, and the never-executed exemption count and the `unreproduced` count only go down).
+unproven exemptions, and the never-executed exemption count and the `unreproduced` count may not
+rise above their recorded ceilings; the reproduction sweep below raised the `unreproduced` ceiling
+as it labelled more entries).
 It started from a board finding: a ROM-bound P-256 body graded on cases that never ran its loop hung
 on the first real input (`r_bigHexInversion256`, since fixed and regraded).
 
@@ -108,8 +110,8 @@ The audit's reach was limited. It left out `libnet80211`, which the Rust lane re
 separately afterwards (three more `strong` bodies became `partial` there, and
 `tools/strength_audit.py check` now covers that archive too). Its record holds oracle re-runs for
 243 entries only: the 238 with "never executed" exemption sites and five `ecc_p256.o` bodies.
-Every other entry kept the label of its recorded grade. A reproduction sweep has since been re-grading the
-historical grades archive by archive (`evidence/c3-reproduce-01/`), which is why the table's
+Every other entry kept the label of its recorded grade. A reproduction sweep has since re-graded every entry outside
+`libnet80211` on today's oracle (`evidence/c3-reproduce-01/`), which is why the table's
 `unreproduced` and `revoked` counts are higher than the audit's.
 
 Eight bodies are `revoked`: today's oracle shows their C diverging from retail. The three ROM-bound ones
@@ -262,7 +264,7 @@ the ledger is authoritative.
    Arm M33 model alone (`oracle/armv8m/`).
 2. **Coverage.** Case sets come from searches that try to drive every retail conditional branch
    both ways (`branch_coverage`). They do not always succeed: the C3 table above has the totals per
-   archive, and at main `063c2982` 83% of the measured C3 sites were recorded both ways (33,363 of
+   archive, and at main `726abe2f` 78% of the measured C3 sites were recorded both ways (31,498 of
    40,268). A one-way site needs a reviewed infeasibility proof
    (`tools/infeasible_sites.json`), otherwise the grade is `partial`. On the EFR32 the sites are
    declared by hand in the fixture definitions.
