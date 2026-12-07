@@ -729,12 +729,12 @@
       "source_sha256": "6272b6b2a6e49685249d85943b7d4707cd9b771747194a50ee79061756275da5",
       "source_closure_sha256": "93cfabd2609e8ac70659040be95490608c839f15c67ecc0a6f601156c4eb8370",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "8/8",
       "source_kind": "oracle-author-pilot",
       "contract": "Configure the wake control and optional lead time from the timer parameters, with the original assertion and MMIO order.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_c56d74b2e97779a8ba6abf73cb41be06.json",
-      "notes": "Zeroed fields, signed-byte inputs, predicate boundaries and the exact linked assertion-helper residue kill 25 field, literal and condition mutations; 29 single-bit survivors await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 29 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build. The R-RANGE verdicts at 116.0, 116.1, 116.2, 117.4 and 117.7 hold only with the divide-by-zero trap off (CCR.DIV_0_TRP = 0): each of those mutants divides by zero where retail skips the division. For 117.4 and 117.7 that is the only condition. The other R-RANGE verdicts rely on the one linked caller's stack arguments (a constant 1, a UXTB result and a constant 0, each a byte in a full word) and on the linked clock-rate query and assertion function. A build with the trap enabled, another caller or another query needs a new review. Zeroed fields, signed-byte inputs, predicate boundaries and the exact linked assertion-helper residue kill 25 field, literal and condition mutations."
     },
     "sli_rail_d5b550977201abcbb2803777a2b507a5": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
@@ -2752,12 +2752,12 @@
       "source_sha256": "bfc9498bd863fd4b456c285ec53bfb248c97f74a0b156e3550fef477231220fc",
       "source_closure_sha256": "c39ffb63ba52c712c4c5a147c2d4f2881e8a6f2342f93ef0687756df5880cf4c",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "2/2",
       "source_kind": "oracle-author-pilot",
       "contract": "Compute PROTIMER conversion factors and program the clocks.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_a2bb09bbf0f5a66273c06b6551b0acd9.json",
-      "notes": "One arithmetic-residue case kills the observable rounding-bias survivor. Of the 48 remaining single-bit survivors, 23 were upheld in review-init-6f69d665 and 25 await independent review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 48 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build. The R-RANGE verdicts hold for every 32-bit clock value with the linked 64-bit division helper; a build with another division helper needs a new review. One arithmetic-residue case kills the observable rounding-bias survivor."
     },
     "RAIL_GetTxPowerDbm": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
