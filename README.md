@@ -41,7 +41,7 @@ build. The ledger marks them with `runs_from: rom`.
 
 | Archive | Bodies | Whole | Candidate | `strong` | `partial` | `none` | `unreproduced` | `revoked` | Branch sites both ways |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| libnet80211 | 1,222 | 773 | 449 | 1,116 | 100 | 0 | 0 | 0 | 6,767 / 6,959 |
+| libnet80211 | 1,222 | 773 | 449 | 1,120 | 100 | 0 | 0 | 0 | 6,777 / 6,969 |
 | libpp | 920 | 461 | 459 | 894 | 26 | 0 | 0 | 0 | 2,212 / 2,242 |
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 174 | 119 | 289 | 4 | 0 | 0 | 0 | 711 / 716 |
@@ -57,7 +57,7 @@ build. The ledger marks them with `runs_from: rom`.
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 0 | 0 | 4,296 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 1,170 | 94 | 38 | 0 | 0 | 7,049 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 196 | 6 | 0 | 3 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,283** | **6,038** | **6,692** | **1,498** | **82** | **36** | **7** | |
+| **Total** | **8,321** | **2,283** | **6,038** | **6,696** | **1,498** | **82** | **36** | **7** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`
@@ -75,8 +75,8 @@ unproven exemptions, and the never-executed exemption count and the `unreproduce
 It started from a board finding: a ROM-bound P-256 body graded on cases that never ran its loop hung
 on the first real input (`r_bigHexInversion256`, since fixed and regraded).
 
-12 entries carry no strength or `unmeasured` (board-only pilots and bodies whose verifier
-reports no branch edges). `libpp`, `libnet80211`, `libcore` are the best-evidenced; `libphy`
+2 entries carry no strength (the board-only scan-record pilots `wifi_copy_ap_record` and
+`wifi_get_ap_record_process`; none is `unmeasured` since strength-audit-01). `libpp`, `libnet80211`, `libcore` are the best-evidenced; `libphy`
 and `libcoexist` were long treated as **selective** (only bodies with strong evidence or
 codegen-identical cleanups are changed), and `libmesh`, `libespnow`, `libsmartconfig` and the
 BLE flash controller still have many `partial` bodies. Read the labels before relying on a body;

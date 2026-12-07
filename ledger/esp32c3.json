@@ -17,7 +17,10 @@
       "coverage": "whole",
       "contract": "Detect empty and all-zero SSID elements.",
       "evidence": "docs/beacon-oracle.md#first-abi-replacement",
-      "reach_receipt": "tools/reach-receipts/scan_check_hidden.json"
+      "reach_receipt": "tools/reach-receipts/scan_check_hidden.json",
+      "branch_coverage": "3/3",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (3/3 both ways, empty-body mutant caught). The standalone oracle could not build it before: the source now holds the body alone (its stock-scan call counter moved to scan_check_hidden_pilot.c for the C3_REPLACE pilot, its self-test to scan_check_hidden_diag.c); the counter's write was what the oracle could not run. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "check_bss_queue": {
       "member": "ieee80211_scan.o",
@@ -27,7 +30,10 @@
       "coverage": "whole",
       "contract": "Look up a six-byte address in the live BSS queue under the Wi-Fi mutex.",
       "evidence": "docs/beacon-oracle.md#bss-queue-lookup",
-      "reach_receipt": "tools/reach-receipts/check_bss_queue.json"
+      "reach_receipt": "tools/reach-receipts/check_bss_queue.json",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (2/2 both ways, empty-body mutant caught). The standalone oracle could not build it before: the source now holds the body alone (call counter to check_bss_queue_pilot.c, self-test to check_bss_queue_diag.c), and scan_queue_abi.h supplies the OSI slot layout when ESP-IDF's header is absent. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "scan_parse_beacon": {
       "member": "ieee80211_scan.o",
@@ -105,7 +111,10 @@
       "candidate_class": "reach-unclear",
       "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "branch_coverage": "3/3",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (3/3 both ways, empty-body mutant caught). The standalone oracle could not build it before: scan_queue_abi.h now supplies the OSI slot layout when ESP-IDF's header is absent. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "clear_bss_queue": {
       "member": "ieee80211_scan.o",
@@ -118,7 +127,10 @@
       "candidate_class": "reach-unclear",
       "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
+      "notes": "2026-12-06 strength-audit-01: first oracle grade, evidence_strength None -> strong (2/2 both ways, empty-body mutant caught). The standalone oracle could not build it before: scan_queue_abi.h now supplies the OSI slot layout when ESP-IDF's header is absent. tools/test_scan_queue_abi.py shows the oracle build, the ESP-IDF-header build and the pilot's renamed build give the same function bytes and relocations."
     },
     "ieee80211_is_support_rate": {
       "member": "ieee80211_input.o",

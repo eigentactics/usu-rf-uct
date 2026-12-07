@@ -94,6 +94,8 @@ NEEDS = {
                                  ("DivergenceReplay", "pools", CALLEEARGS)],
     # Runs clippy-driver once per Rust port and holds the counts to clippy-baseline.json.
     "test_rust_clippy_audit": [("Sweep", "clippy", [])],
+    # Compiles the scan-queue bodies with and without ESP-IDF's OSI header and compares the code.
+    "test_scan_queue_abi": [("*", "sdk", [])],
     "test_ret64": [("HighWordMustFail", "pools", CALLEEARGS + BTDM_ARGS)],
     "test_rom_equiv": [("RomEquivTest.test_exact_high_slot_exposes_archive_only_hook", "pools", ROM_TABLES),
                        ("RomEquivTest.test_fixture_matches_the_bodies", "private", ["evidence/rom-equiv-01/pairs.json"])],

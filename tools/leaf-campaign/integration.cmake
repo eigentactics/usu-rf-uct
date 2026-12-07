@@ -512,10 +512,11 @@ foreach(symbol IN LISTS C3_RATE_HELPERS)
         string(APPEND trace_symbols "TRACE_SYMBOL(${symbol})\n")
     endif()
 endforeach()
-if("scan_check_hidden" IN_LIST C3_RUST_HELPERS)
+# Their board self-tests live beside the body (C or Rust), not in the graded C file.
+if("scan_check_hidden" IN_LIST C3_RATE_HELPERS)
     target_sources(${main_lib} PRIVATE "${C3_SUPPORT_DIR}/scan_check_hidden_diag.c")
 endif()
-if("check_bss_queue" IN_LIST C3_RUST_HELPERS)
+if("check_bss_queue" IN_LIST C3_RATE_HELPERS)
     target_sources(${main_lib} PRIVATE "${C3_SUPPORT_DIR}/check_bss_queue_diag.c")
 endif()
 
