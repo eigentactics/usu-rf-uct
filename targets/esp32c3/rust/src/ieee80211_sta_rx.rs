@@ -42,6 +42,28 @@ unsafe extern "C" {
     fn ieee80211_alloc_challenge(vap: *mut u8) -> i32;
     static g_misc_nvs: *mut u8;
     static mut send_wake_null_timer: u8;
+    static mut g_hmac_cnt: u8;
+    static mut gScanStruct: u8;
+    static mut mesh_rxcb: *mut c_void;
+    static mut sta_rxcb: *mut c_void;
+    static esp_mesh_quick_funcs: u8;
+    fn memcmp(first: *const c_void, second: *const c_void, length: usize) -> i32;
+    fn ic_ebuf_recycle_rx(packet: *mut u8);
+    fn check_bss_queue(bssid: *const u8) -> i32;
+    fn ieee80211_gettid(frame: *const u8) -> u8;
+    fn ieee80211_ampdu_reorder(node: *mut u8, receive: *mut u8) -> i32;
+    fn ieee80211_crypto_decap(node: *mut u8, packet: *mut u8, header_length: i32) -> *mut c_void;
+    fn ieee80211_decap(packet: *mut u8, header: *const u8, frame_len: u32, header_len: u32) -> *mut u8;
+    fn ieee80211_decap_amsdu(vap: *mut u8, packet: *mut u8) -> *mut u8;
+    fn pm_hmac_rx_data_process(data: *mut u8, length: u32);
+    #[link_name = "sta_rx_eapol"]
+    fn rx_eapol_external(vap: *mut u8, node: *mut u8, rx: *mut u8) -> i32;
+    #[link_name = "sta_bip_check"]
+    fn bip_check_external(receive: *mut u8) -> i32;
+    #[link_name = "sta_recv_ctl"]
+    fn recv_ctl_external(node: *mut u8, buffer: *mut u8, subtype: u32);
+    #[link_name = "sta_recv_mgmt"]
+    fn recv_mgmt_external(vap: *mut u8, buffer: *mut u8, subtype: u32, rssi: i32, channel: u32);
 }
 
 /// Station state numbers passed to `ieee80211_sta_new_state`.
@@ -765,4 +787,450 @@ pub unsafe extern "C" fn sta_rx_eapol(vap: *mut u8, node: *mut u8, rx: *mut u8) 
         unsafe { wifi_log(1, 36, 5, message.as_ptr().cast()) };
     }
     1
+}
+
+/// `sta_input`: receive-buffer (ebuf) fields beyond those above.
+const EBUF_DATA: usize = 16;
+const EBUF_HDR_LEN: usize = 20;
+const EBUF_FLAGS: usize = 28;
+const EBUF_TXDESC: usize = 44;
+/// VAP fields.
+const VAP_BEACON_TIMER: usize = 24;
+const VAP_STATE: usize = 152;
+const VAP_BSS: usize = 228;
+const VAP_BCAST_NODE: usize = 232;
+const VAP_LAST_RX_CHANNEL: usize = 304;
+const STATE_RUN: u32 = 5;
+/// Node fields: per-TID receive sequence numbers and their reset flags, receive antenna.
+const NODE_RXSEQS: usize = 210;
+const NODE_RXSEQ_RESET: usize = 246;
+const NODE_ANT: usize = 696;
+/// 802.11 header: frame control, addresses, sequence control; 24 bytes without QoS/HT control.
+const FRAME_FC1: usize = 1;
+const FRAME_ADDR1: usize = 4;
+const FRAME_ADDR2: usize = 10;
+const FRAME_ADDR3: usize = 16;
+const FRAME_SEQ: usize = 22;
+const FRAME_HEADER: u32 = 24;
+const FC0_VERSION: u8 = 0x03;
+const FC0_TYPE: u8 = 0x0c;
+const FC0_SUBTYPE: u8 = 0xf0;
+const TYPE_MGT: u8 = 0x00;
+const TYPE_CTL: u8 = 0x04;
+const TYPE_DATA: u8 = 0x08;
+const SUBTYPE_QOS_DATA: u8 = 0x80;
+const SUBTYPE_PROBE_RESP: u8 = 0x50;
+const SUBTYPE_BEACON: u8 = 0x80;
+const SUBTYPE_DISASSOC: u8 = 0xa0;
+const SUBTYPE_AUTH_FRAME: u8 = 0xb0;
+const SUBTYPE_DEAUTH: u8 = 0xc0;
+const SUBTYPE_ACTION: u8 = 0xd0;
+const FC1_DIR: u8 = 0x03;
+const DIR_NODS: u8 = 0;
+const DIR_FROMDS: u8 = 2;
+const DIR_DSTODS: u8 = 3;
+const FC1_RETRY: u8 = 0x08;
+const FC1_PROTECTED: u8 = 0x40;
+const FC1_ORDER: u8 = 0x80;
+/// The management-frame TID slot (IEEE80211_RX_SEQ_SIZE - 1).
+const MGMT_TID: u32 = 17;
+/// g_ic: mesh enabled word, PMF configuration halfword.
+const IC_MESH_ENABLED: usize = 116;
+const IC_PMF_CONFIG: usize = 516;
+/// gScanStruct +70: scan state, bit 0 running.
+const SCAN_SS_STATE: usize = 70;
+/// esp_mesh_quick_funcs slots: +28 peer lookup by address, +40 beacon interval (seconds).
+const MESH_PEER_LOOKUP: usize = 28;
+const MESH_BEACON_INTERVAL: usize = 40;
+/// OSI +224 `_timer_arm`.
+const OSI_TIMER_ARM: usize = 224;
+/// The ESP-NOW vendor action category (127) and OUI.
+const CATEGORY_VENDOR: u8 = 127;
+static ESPNOW_OUI: [u8; 3] = [0x18, 0xfe, 0x34];
+/// What sta_input returns when it hands a data frame on (IEEE80211_FC0_TYPE_DATA).
+const INPUT_DATA: i32 = 8;
+
+fn recycle(buffer: *mut u8, kind: u32) -> i32 {
+    // SAFETY: the receive buffer goes back to the driver; retail returns the frame type.
+    unsafe { ic_ebuf_recycle_rx(buffer) };
+    kind as i32
+}
+
+fn bytes_equal(first: *const u8, second: *const u8, length: usize) -> bool {
+    // SAFETY: callers compare addresses or an OUI inside the frame, node or a static; retail calls memcmp.
+    unsafe { memcmp(first.cast(), second.cast(), length) == 0 }
+}
+
+/// The 802.11 header length: 24, 30 with four addresses, +2 for QoS data, +4 with an HT control.
+fn header_length(frame: *const u8) -> u32 {
+    // SAFETY: the frame holds its frame-control bytes.
+    let (fc0, fc1) = unsafe { (load8(frame, 0), load8(frame, FRAME_FC1)) };
+    let mut length = if fc1 & FC1_DIR == DIR_DSTODS { 30 } else { FRAME_HEADER };
+    if fc0 & (FC0_TYPE | SUBTYPE_QOS_DATA) == TYPE_DATA | SUBTYPE_QOS_DATA {
+        length = length.wrapping_add(2);
+    }
+    if fc1 & FC1_ORDER != 0 {
+        length = length.wrapping_add(4);
+    }
+    length
+}
+
+fn hmac_count16(offset: usize) {
+    // SAFETY: g_hmac_cnt is retail's receive statistics block; halfword counters at +10 and +18.
+    unsafe {
+        let base = &raw mut g_hmac_cnt;
+        store16(base, offset, load16(base, offset).wrapping_add(1));
+    }
+}
+
+fn hmac_count32(offset: usize) {
+    // SAFETY: g_hmac_cnt is retail's receive statistics block; word counters at +0 and +4.
+    unsafe {
+        let base = &raw mut g_hmac_cnt;
+        store32(base, offset, load32(base, offset).wrapping_add(1));
+    }
+}
+
+fn mesh_enabled() -> bool {
+    // SAFETY: g_ic +116 is the mesh-enabled word.
+    unsafe { load32(&raw const g_ic, IC_MESH_ENABLED) != 0 }
+}
+
+/// The function word at `slot` of esp_mesh_quick_funcs.
+fn mesh_function(slot: usize) -> usize {
+    // SAFETY: esp_mesh_quick_funcs is retail's mesh function table.
+    unsafe { load32(&raw const esp_mesh_quick_funcs, slot) as usize }
+}
+
+struct Received {
+    vap: *mut u8,
+    buffer: *mut u8,
+    node: *mut u8,
+    frame: *mut u8,
+    length: u32,
+    header: u32,
+    subtype: u8,
+    direction: u8,
+    same_address: bool,
+}
+
+/// From retail's `data_decap`: decrypt or skip the header, decapsulate, and hand the frame to the
+/// EAPOL path, the mesh receive callback or the station receive callback.
+fn data_decap(rx: Received) -> i32 {
+    let Received { vap, mut buffer, node, frame, length, header, subtype, direction, same_address } = rx;
+    if direction != DIR_FROMDS {
+        return recycle(buffer, u32::from(TYPE_DATA));
+    }
+    let mut key: *mut c_void = ptr::null_mut();
+    // SAFETY: the frame holds its frame-control bytes.
+    if unsafe { load8(frame, FRAME_FC1) } & FC1_PROTECTED != 0 {
+        // SAFETY: crypto_decap takes the node, the receive buffer and the header length.
+        key = unsafe { ieee80211_crypto_decap(node, buffer, header as i32) };
+        if key.is_null() {
+            return recycle(buffer, u32::from(TYPE_DATA));
+        }
+    } else {
+        // SAFETY: the buffer's descriptor (+4) holds the frame pointer at +4; skip the header (+20).
+        unsafe {
+            let descriptor = load32(buffer, EBUF_DESC) as usize as *mut u8;
+            let payload = load32(descriptor, LLDESC_BUF);
+            store32(descriptor, LLDESC_BUF, payload.wrapping_add(u32::from(load16(buffer, EBUF_HDR_LEN))));
+        }
+    }
+    let qos = if subtype == SUBTYPE_QOS_DATA {
+        // SAFETY: a QoS data header carries its QoS control after the 24-byte header.
+        unsafe { load8(frame, FRAME_HEADER as usize) }
+    } else {
+        0
+    };
+    // SAFETY: decap takes the buffer, the 802.11 header, the frame length and the header length.
+    buffer = unsafe { ieee80211_decap(buffer, frame, length, header) };
+    if buffer.is_null() {
+        return INPUT_DATA;
+    }
+    // SAFETY: the EAPOL path takes the VAP, the node and the decapsulated buffer.
+    if unsafe { rx_eapol_external(vap, node, buffer) } == 1 {
+        return recycle(buffer, u32::from(TYPE_DATA));
+    }
+    // SAFETY: g_ic +509 is the station's authentication mode byte (1 = open).
+    if key.is_null() && unsafe { load8(&raw const g_ic, IC_AUTHMODE) } != 1 {
+        return recycle(buffer, u32::from(TYPE_DATA));
+    }
+    if qos & 0x80 != 0 {
+        hmac_count16(18);
+        // SAFETY: decap_amsdu takes the VAP and the buffer, and returns the first subframe or null.
+        buffer = unsafe { ieee80211_decap_amsdu(vap, buffer) };
+        if buffer.is_null() {
+            return INPUT_DATA;
+        }
+    }
+    // SAFETY: the buffer's flag word is at +28; bit 16 marks a mesh frame.
+    if mesh_enabled() && unsafe { load32(buffer, EBUF_FLAGS) } & 0x10000 != 0 {
+        // SAFETY: VAP +152 is its connection state.
+        if unsafe { load32(vap, VAP_STATE) } == STATE_RUN {
+            // SAFETY: the mesh table's +40 slot returns the beacon interval in seconds; OSI +224 is
+            // _timer_arm(timer, ms, repeat) and VAP +24 the beacon timer.
+            unsafe {
+                let interval: unsafe extern "C" fn() -> u32 = core::mem::transmute(mesh_function(MESH_BEACON_INTERVAL));
+                let delay = interval().wrapping_mul(1000);
+                let arm: unsafe extern "C" fn(*mut u8, u32, u32) = core::mem::transmute(osi_word(OSI_TIMER_ARM));
+                arm(vap.wrapping_add(VAP_BEACON_TIMER), delay, 0);
+            }
+        }
+        // SAFETY: mesh_rxcb is the mesh receive callback or null.
+        let receive = unsafe { ptr::read(&raw const mesh_rxcb) };
+        if !receive.is_null() {
+            let data = eapol_frame(buffer);
+            // SAFETY: the mesh callback takes (0, frame, length, source address, flags).
+            unsafe {
+                let receive: unsafe extern "C" fn(u32, *mut u8, u32, *mut u8, u32) = core::mem::transmute(receive);
+                receive(0, data, u32::from(load16(buffer, EBUF_LEN)), data.wrapping_add(ETHER_SRC), u32::from(load16(buffer, EBUF_FLAGS)));
+            }
+        }
+        return recycle(buffer, u32::from(TYPE_DATA));
+    }
+    // SAFETY: sta_rxcb is the station receive callback or null.
+    let receive = unsafe { ptr::read(&raw const sta_rxcb) };
+    if receive.is_null() {
+        return recycle(buffer, u32::from(TYPE_DATA));
+    }
+    // SAFETY: the buffer's length is at +22; the power-management hook takes the frame and length.
+    unsafe { pm_hmac_rx_data_process(eapol_frame(buffer), u32::from(load16(buffer, EBUF_LEN))) };
+    if same_address {
+        return recycle(buffer, u32::from(TYPE_DATA));
+    }
+    // SAFETY: the station callback takes (frame, length, buffer) and owns the buffer from here.
+    unsafe {
+        let receive: unsafe extern "C" fn(*mut u8, u32, *mut u8) = core::mem::transmute(receive);
+        receive(eapol_frame(buffer), u32::from(load16(buffer, EBUF_LEN)), buffer);
+    }
+    INPUT_DATA
+}
+
+/// From retail's `set_lengths`: record the lengths and dispatch control, management and data.
+fn dispatch(rx: Received, kind: u8, rssi: u32, channel: u32) -> i32 {
+    let header = header_length(rx.frame);
+    // SAFETY: the receive buffer holds its payload length at +22 and header length at +20.
+    unsafe {
+        store16(rx.buffer, EBUF_LEN, rx.length.wrapping_sub(4).wrapping_sub(header) as u16);
+        store16(rx.buffer, EBUF_HDR_LEN, header as u16);
+    }
+    let rx = Received { header, ..rx };
+    if kind == TYPE_CTL {
+        // SAFETY: the control path takes the node, the buffer and the subtype.
+        unsafe { recv_ctl_external(rx.node, rx.buffer, u32::from(rx.subtype)) };
+        return recycle(rx.buffer, u32::from(kind));
+    }
+    if kind == TYPE_MGT {
+        hmac_count16(10);
+        if rx.same_address {
+            return recycle(rx.buffer, u32::from(kind));
+        }
+        if rx.direction != DIR_NODS {
+            // SAFETY: wifi_log is variadic; retail passes the direction.
+            unsafe { wifi_log(1, 36, 5, c"mgmt dir=%d not NODS".as_ptr().cast(), u32::from(rx.direction)) };
+            return recycle(rx.buffer, u32::from(kind));
+        }
+        if rx.length <= 23 {
+            return recycle(rx.buffer, u32::from(kind));
+        }
+        // SAFETY: g_ic +516 is the PMF configuration; the frame holds addr1; bip_check takes the buffer.
+        let protected_group = unsafe {
+            load16(&raw const g_ic, IC_PMF_CONFIG) != 0
+                && load8(rx.frame, FRAME_ADDR1) & 1 != 0
+                && bip_check_external(rx.buffer) != 0
+        };
+        if protected_group {
+            return recycle(rx.buffer, u32::from(kind));
+        }
+        // SAFETY: the management path takes the VAP, buffer, subtype, signed RSSI and channel.
+        unsafe { recv_mgmt_external(rx.vap, rx.buffer, u32::from(rx.subtype), rssi as i32, channel) };
+        return recycle(rx.buffer, u32::from(kind));
+    }
+    if kind != TYPE_DATA {
+        return recycle(rx.buffer, u32::from(kind));
+    }
+    hmac_count32(4);
+    // SAFETY: VAP +228 is its BSS node.
+    let no_bss = unsafe { load32(rx.vap, VAP_BSS) } == 0;
+    if no_bss || rx.length < header || (rx.direction != DIR_FROMDS && rx.direction != DIR_DSTODS) {
+        return recycle(rx.buffer, u32::from(TYPE_DATA));
+    }
+    // SAFETY: reorder takes the node and the buffer; nonzero means it kept the buffer.
+    if unsafe { ieee80211_ampdu_reorder(rx.node, rx.buffer) } != 0 {
+        return INPUT_DATA;
+    }
+    data_decap(rx)
+}
+
+/// The duplicate check on a unicast data or management frame. `None` when it is a duplicate
+/// (recycled), `Some(true)` to go on, `Some(false)` when the sequence bookkeeping is skipped.
+fn sequence_check(rx: &Received, fc0: u8, kind: u8) -> Option<bool> {
+    let frame = rx.frame;
+    // SAFETY: gettid takes the frame; the frame holds its sequence control at +22.
+    let (mut tid, sequence) = unsafe { (u32::from(ieee80211_gettid(frame)), load16(frame, FRAME_SEQ)) };
+    let mut check_retry = true;
+    // SAFETY: the receive buffer holds its flags halfword at +28.
+    unsafe { store16(rx.buffer, EBUF_FLAGS, sequence >> 4) };
+    if kind == TYPE_MGT {
+        tid = MGMT_TID;
+        if rx.subtype == SUBTYPE_ACTION {
+            // SAFETY: the frame holds its frame-control bytes.
+            let protected = unsafe { load8(frame, FRAME_FC1) } & FC1_PROTECTED != 0;
+            let body_offset: u32 = if protected { 32 } else { FRAME_HEADER };
+            let body = frame.wrapping_add(body_offset as usize);
+            // SAFETY: reads the frame's category byte, matching the graded retail body.
+            let vendor = unsafe { load8(body, 0) } == CATEGORY_VENDOR
+                && bytes_equal(body.wrapping_add(1), ESPNOW_OUI.as_ptr(), ESPNOW_OUI.len());
+            if vendor {
+                return if rx.length < body_offset.wrapping_add(8) { None } else { Some(false) };
+            }
+        } else if rx.subtype == SUBTYPE_PROBE_RESP {
+            let source = frame.wrapping_add(FRAME_ADDR2);
+            // SAFETY: check_bss_queue takes a BSSID inside the frame.
+            if unsafe { check_bss_queue(source) } != 0 {
+                // SAFETY: the frame holds addr2; wifi_log is variadic with six byte arguments.
+                unsafe {
+                    wifi_log(
+                        1,
+                        36,
+                        5,
+                        c"probe ap already in q: %02x:%02x:%02x:%02x:%02x:%02x, discard".as_ptr().cast(),
+                        u32::from(load8(source, 0)),
+                        u32::from(load8(source, 1)),
+                        u32::from(load8(source, 2)),
+                        u32::from(load8(source, 3)),
+                        u32::from(load8(source, 4)),
+                        u32::from(load8(source, 5)),
+                    )
+                };
+                return None;
+            }
+        } else if rx.subtype == SUBTYPE_AUTH_FRAME {
+            check_retry = false;
+        }
+    } else if kind == TYPE_DATA && fc0 & 0xc0 == 0xc0 {
+        return Some(false);
+    }
+    let slot_offset = NODE_RXSEQS.wrapping_add((tid as usize).wrapping_mul(2));
+    let reset_offset = NODE_RXSEQ_RESET.wrapping_add(tid as usize);
+    // SAFETY: the node holds 18 sequence slots at +210 and their reset flags at +246; tid <= 17
+    // (gettid's range, or the management slot).
+    unsafe {
+        if load8(rx.node, reset_offset) != 0 {
+            store8(rx.node, reset_offset, 0);
+        } else if check_retry
+            && load8(frame, FRAME_FC1) & FC1_RETRY != 0
+            && load16(rx.node, slot_offset) == sequence
+            && load32(rx.vap, VAP_BCAST_NODE) as usize != rx.node as usize
+        {
+            wifi_log(1, 36, 5, c"sta recv dup seq=%d tid=%d, discard".as_ptr().cast(), u32::from(sequence), tid);
+            return None;
+        }
+        store16(rx.node, slot_offset, sequence);
+    }
+    Some(true)
+}
+
+#[cfg(port_name = "sta_input")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_input(vap: *mut u8, buffer: *mut u8, rssi: u32, channel: u32) -> i32 {
+    trace_entry!(sta_input);
+    // SAFETY: the receive buffer's +16 is its RX metadata; the frame length is the low 12 bits of +44.
+    let meta = unsafe { load32(buffer, EBUF_DATA) } as usize as *const u8;
+    // SAFETY: as above.
+    let length = unsafe { load32(meta, 44) } & 0xfff;
+    hmac_count32(0);
+    if vap.is_null() {
+        return recycle(buffer, 255);
+    }
+    // SAFETY: VAP +228 is its BSS node and +232 its broadcast node.
+    let mut node = unsafe { load32(vap, VAP_BSS) } as usize as *mut u8;
+    if node.is_null() {
+        // SAFETY: as above.
+        node = unsafe { load32(vap, VAP_BCAST_NODE) } as usize as *mut u8;
+    }
+    if node.is_null() {
+        // SAFETY: wifi_log is variadic; retail logs its source file and line, then hangs.
+        unsafe { wifi_log(1, 2048, 1, c"%s %d\n".as_ptr().cast(), c"ieee80211_sta.c".as_ptr(), 1067u32) };
+        #[allow(clippy::empty_loop)]
+        loop {}
+    }
+    // SAFETY: node +696 is its receive antenna; metadata bit 31 of +28 carries it.
+    unsafe { store8(node, NODE_ANT, (load32(meta, 28) >> 31) as u8) };
+    // SAFETY: the buffer's +44 is its TX descriptor; bit 5 of its first word marks a frame already
+    // received through the A-MPDU reorder queue.
+    let reordered = unsafe { load32(load32(buffer, EBUF_TXDESC) as usize as *const u8, 0) } & 0x20 != 0;
+    if reordered {
+        let frame = eapol_frame(buffer);
+        // SAFETY: the frame holds its frame-control bytes.
+        let direction = unsafe { load8(frame, FRAME_FC1) } & FC1_DIR;
+        let header = header_length(frame);
+        return data_decap(Received {
+            vap,
+            buffer,
+            node,
+            frame,
+            length,
+            header,
+            subtype: SUBTYPE_QOS_DATA,
+            direction,
+            same_address: false,
+        });
+    }
+    if length <= 15 {
+        return recycle(buffer, 255);
+    }
+    let frame = eapol_frame(buffer);
+    // SAFETY: the frame holds its frame-control bytes.
+    let fc0 = unsafe { load8(frame, 0) };
+    if fc0 & FC0_VERSION != 0 {
+        return recycle(buffer, 255);
+    }
+    // SAFETY: as above.
+    let fc1 = unsafe { load8(frame, FRAME_FC1) };
+    let kind = fc0 & FC0_TYPE;
+    let subtype = fc0 & FC0_SUBTYPE;
+    let direction = fc1 & FC1_DIR;
+    if fc1 & FC1_PROTECTED != 0 {
+        if kind == TYPE_MGT && fc0 & 0xe0 != SUBTYPE_DEAUTH && subtype != SUBTYPE_DISASSOC {
+            return recycle(buffer, u32::from(kind));
+        }
+        if kind == TYPE_DATA && fc0 & 0x70 == 0x40 {
+            // SAFETY: the frame's second byte is writable frame control.
+            unsafe { store8(frame, FRAME_FC1, fc1 & !FC1_PROTECTED) };
+        }
+    }
+    let same_address =
+        direction == DIR_FROMDS && bytes_equal(frame.wrapping_add(FRAME_ADDR1), frame.wrapping_add(FRAME_ADDR3), 6);
+    let mut accepted = false;
+    if mesh_enabled() && kind == TYPE_MGT && subtype == SUBTYPE_BEACON {
+        // SAFETY: the mesh table's +28 slot looks a peer up by address (address, 0, rssi).
+        let found = unsafe {
+            let lookup: unsafe extern "C" fn(*const u8, u32, u32) -> u32 = core::mem::transmute(mesh_function(MESH_PEER_LOOKUP));
+            lookup(frame.wrapping_add(FRAME_ADDR2), 0, rssi)
+        };
+        accepted = found.wrapping_sub(2) & !2 == 0;
+    }
+    if !accepted && !bytes_equal(frame.wrapping_add(FRAME_ADDR2), node.wrapping_add(NODE_MACADDR), 6) {
+        // Retail's order: the scan state is read only after the action test, and mesh_enabled is
+        // read again (the peer lookup may have changed it).
+        let foreign_ok = (kind == TYPE_MGT && subtype == SUBTYPE_ACTION)
+            // SAFETY: gScanStruct +70 is the scan state; bit 0 is set while a scan runs.
+            || (unsafe { load8(&raw const gScanStruct, SCAN_SS_STATE) } & 1 != 0
+                && kind == TYPE_MGT
+                && (subtype == SUBTYPE_BEACON || subtype == SUBTYPE_PROBE_RESP))
+            || (mesh_enabled() && kind == TYPE_MGT && subtype == SUBTYPE_BEACON);
+        if !foreign_ok {
+            return recycle(buffer, u32::from(kind));
+        }
+    }
+    // SAFETY: VAP +304 is the channel of the last received frame.
+    unsafe { store8(vap, VAP_LAST_RX_CHANNEL, channel as u8) };
+    let rx = Received { vap, buffer, node, frame, length, header: 0, subtype, direction, same_address };
+    // SAFETY: the frame holds addr1.
+    if fc0 & TYPE_CTL == 0 && unsafe { load8(frame, FRAME_ADDR1) } & 1 == 0 && sequence_check(&rx, fc0, kind).is_none() {
+        return recycle(buffer, u32::from(kind));
+    }
+    dispatch(rx, kind, rssi, channel)
 }

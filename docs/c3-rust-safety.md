@@ -58,7 +58,7 @@ Migration is incremental, input-facing members first.
 ### Clippy sweep (baseline 2026-12-06)
 
 A `#![deny(clippy::…)]` is only checked when Clippy runs, and one `cargo clippy` sees one
-`port_name` cfg. `tools/rust_clippy_audit.py` runs clippy-driver once per port (616 runs, a few
+`port_name` cfg. `tools/rust_clippy_audit.py` runs clippy-driver once per port (617 runs, a few
 seconds on a build host) with the graded build's crate flags plus the panic and input-path lints as
 warnings. A site seen under several cfgs counts once. `dead_code`, `unused_imports` and
 `unused_macros` are left out: whether an item is used depends on the active cfg.
