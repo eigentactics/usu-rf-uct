@@ -81,7 +81,8 @@ Only `evidence_strength` (60 entries, all downgrades) and `notes` (255 entries) 
 ## Kept from coming back (tier 1)
 
 `tools/strength_audit.py check` keeps all three of these:
-- No `strong` entry outside libnet80211 may have an exemption site without a reviewed proof.
+- No `strong` entry outside libnet80211 may have an exemption site without a reviewed proof
+  (since extended to libnet80211 as well, after the Rust lane re-graded that archive).
 - The total of "never executed" exemption sites may only go down; it is now 1,318.
 - The count of `unreproduced` entries may only go down by this check; it was 36 after this audit
   (43, less the 7 revoked). The reproduction sweep (`evidence/c3-reproduce-01/`) has since labelled
