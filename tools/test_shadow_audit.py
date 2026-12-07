@@ -15,6 +15,16 @@ IDF_PHY = "esp-idf/esp_phy/libesp_phy.a(phy_common.c.obj)"
 
 
 class ShadowAudit(unittest.TestCase):
+    def test_linker_script_symbols_are_not_definitions(self):
+        # __global_pointer$ is assigned by the linker script; attributing it to the input section at
+        # its address named trc_data.c.obj in one layout (C3 reach UART-console build).
+        text = ("                0x3fc94000                        __global_pointer$ = (. + 0x800)\n"
+                "                0x40380000                PROVIDE (_iram_start = ABSOLUTE (.))\n"
+                " .text.foo      0x42000000       0x10 esp-idf/main/libmain.a(foo.c.obj)\n"
+                "                0x42000000                foo\n")
+        assigned = audit_module["linker_assigned"](text)
+        self.assertEqual(assigned, {"__global_pointer$", "_iram_start"})
+
     def test_kinds(self):
         self.assertEqual(kind(C_DATA), "c")
         self.assertEqual(kind(IDF_CAL), "idf")
