@@ -76,6 +76,11 @@ class S3Glue(unittest.TestCase):
                 self.assertTrue(set(sup) <= set(range(6)) and isinstance(sem, bool))
         self.assertEqual(set(OURS) - {"functions"}, {"what", "sources_sha256"})
 
+    def test_the_source_binding_covers_tracked_files_only(self):
+        """The generated retail data (git-ignored, rewritten by tier 2's regen-data.py) never enters the hash."""
+        generated = (s3_glue.REPO / s3_glue.GENERATED).resolve()
+        self.assertFalse([p for p in s3_glue.mac_sources() if p.resolve().is_relative_to(generated)])
+
     # -------------------------------------------------------------------------------------- controls
 
     def test_control_d1_unfixed_pm_process_tim_fails_livein(self):
