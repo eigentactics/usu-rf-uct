@@ -80,6 +80,8 @@ reach=${C3_REACH_WORKLOADS:-OFF}
 ps_bcast=${C3_PS_BCAST_PROBE:-OFF}
 # C3_ESPNOW_SWEEP=ON (with C3_REACH_WORKLOADS=ON): the reach phase runs only the ESP-NOW API sweep.
 espnow_sweep=${C3_ESPNOW_SWEEP:-OFF}
+# C3_WRAP_TRACE_DIR (opt-in): tools/wrap_trace.py output, linked into the source image only.
+wrap_trace=${C3_WRAP_TRACE_DIR:-}
 peer_sta=${C3_PEER_STA_MAC:-} peer_ap=${C3_PEER_AP_MAC:-}
 # C3_PEER_MESH=ON: an ESP-WIFI-MESH root phase with the peer board as a mesh node (peer built
 # with -D C3_PEER_MESH=ON).
@@ -186,12 +188,12 @@ fi
 for role in retail removed; do
     build_dir="$out/$role"
     variant=(-D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_HELPERS= -D C3_RUST_HELPERS= -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE=
-             -D C3_ARCHIVE_OUT=)
+             -D C3_ARCHIVE_OUT= -D C3_WRAP_TRACE_DIR=)
     if [[ $role == removed ]]; then
         variant=(-D C3_BULK_SCAN_API=ON -D C3_QUEUE_WRAPPERS=ON -D "C3_RATE_HELPERS=$selection" -D "C3_RUST_HELPERS=$rust_helpers"
                  -D "C3_FREE_BSS_SOURCE=$PWD/targets/esp32c3/baseline/main/free_bss_info.c"
                  -D "C3_CLEAR_BSS_SOURCE=$PWD/targets/esp32c3/baseline/main/clear_bss_queue.c"
-                 -D "C3_ARCHIVE_OUT=$archive_out"
+                 -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace"
                  -D "C3_ROM_OVERRIDE=$rom_override" -D "C3_ROM_OVERRIDE_TABLES=${C3_ROM_OVERRIDE_TABLES:-rom}"
                  -D "C3_ROM_OVERRIDE_ONLY=${C3_ROM_OVERRIDE_ONLY:-}" -D "C3_ROM_OVERRIDE_EXCLUDE=${C3_ROM_OVERRIDE_EXCLUDE:-}"
                  -D "C3_ROM_OVERRIDE_IRAM=${C3_ROM_OVERRIDE_IRAM:-ON}")

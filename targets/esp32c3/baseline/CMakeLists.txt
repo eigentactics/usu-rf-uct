@@ -34,6 +34,7 @@ option(C3_EXTRA_WORKLOADS "Getters, power save, background scan, reconnect and S
 option(C3_CANDIDATE_WORKLOADS "With C3_EXTRA_WORKLOADS: candidate-reach API steps (vendor IEs, passive scans, promiscuous RX, ROC, action TX, ESP-NOW, raw TX, country)" OFF)
 option(C3_CANDIDATE2_WORKLOADS "With C3_CANDIDATE_WORKLOADS: A-MPDU traffic both ways, esp_netif zero-copy TX, action-frame RX and host-driven PMF steps (fixtures/candidates-02)" OFF)
 option(C3_CANDIDATE3_WORKLOADS "With C3_CANDIDATE_WORKLOADS: peer-board ESP-NOW and FTM, and the wpa2-hostapd profile's CSA, WPS and PEAP steps (fixtures/candidates-03)" OFF)
+set(C3_WRAP_TRACE_DIR "" CACHE PATH "tools/wrap_trace.py output: register-neutral entry trampolines (C3 reach trace route); empty = off")
 option(C3_ESPNOW_SWEEP "With C3_REACH_WORKLOADS: only the ESP-NOW API sweep (evidence/c3-reach-07)" OFF)
 option(C3_PS_BCAST_PROBE "With C3_REACH_WORKLOADS: only the modem-sleep broadcast probe (six rounds, evidence/c3-reach-05)" OFF)
 option(C3_REACH_WORKLOADS "With C3_CANDIDATE_WORKLOADS: long power save with host traffic, TX power steps, fixed rates, receive-only channel changes and a Wi-Fi restart (evidence/c3-reach-02)" OFF)
