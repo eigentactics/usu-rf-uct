@@ -4,9 +4,17 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 Rust timer, FTM, NVS, core and off-channel batch 19
 
-This batch adds 51 independently graded Rust bodies from six linked libnet80211 groups: all
-fourteen selected FTM bodies, all ten NVS bodies, all ten timer bodies, eight core ieee80211
-bodies, all eight off-channel bodies, and the variadic `wifi_log` ABI entry. The Rust ledger now
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the round's commit.
+
+This batch adds 51 independently graded Rust bodies from six linked libnet80211 groups: the
+fourteen selected FTM bodies, ten selected NVS bodies, ten selected timer bodies, eight core
+ieee80211 bodies, eight selected off-channel bodies, and the variadic `wifi_log` ABI entry. "Selected"
+is a subset of each member: after this batch the members stood at FTM 15 of 52, NVS 21 of 29,
+timer 11 of 30, core 21 of 28 and off-channel 12 of 14. The Rust ledger now
 contains 548 of the 1,222 libnet80211 bodies, leaving 674 bodies in its explicit reconstructed-C
 bridge. The default selectable build links 419 Rust bodies and 301 bridge bodies, alongside five
 expected platform overrides. Its ownership audit found no wrong owner, surviving retail

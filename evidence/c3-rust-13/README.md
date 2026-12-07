@@ -4,6 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 Rust member completion 13
 
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the round's commit.
+
 This batch adds 39 differentially graded Rust bodies and completes four `libnet80211.a` members:
 all 25 bodies in `wl_chm.o`, all 21 in `ieee80211_regdomain.o`, both bodies in
 `ieee80211_ets.o`, and all 121 in `ieee80211_supplicant.o`. The selectable Rust implementation

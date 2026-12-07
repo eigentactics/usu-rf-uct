@@ -187,6 +187,7 @@ svg .phase { fill: var(--code-bg); }
   <h1>ESP32-C3 Wi-Fi architecture</h1>
   <p class="meta">How the five reconstructed radio archives fit together, for the ESP32-C3 Prime project.</p>
   <p class="meta">Last generated from commit <code>39ebae5</code>.</p>
+  <p class="meta"><strong>Snapshot.</strong> The ledger grades quoted on this page are from that commit and are out of date. On 2026-12-06 the ledger had: <code>libnet80211</code> 1,120 strong and 100 partial, <code>libpp</code> 894 and 26, <code>libphy</code> 289 and 4, <code>libcoexist</code> 96 and 0. The current counts are in the README's coverage table, which a tier-1 test keeps equal to <code>ledger/esp32c3.json</code>.</p>
 </header>
 
 <div class="legend">
@@ -430,7 +431,7 @@ svg .phase { fill: var(--code-bg); }
 
 <div class="understand">
 <h4>How well we understand it</h4>
-<p>Ledger test-evidence grade: 1,112 bodies <em>strong</em>, 98 <em>partial</em>, 3 <em>unmeasured</em>, and 9 with no grade recorded. All 1,210 graded bodies pass against retail, both normally and with strict log comparison.</p>
+<p>Ledger test-evidence grade at <code>39ebae5</code>: 1,112 bodies <em>strong</em>, 98 <em>partial</em>, 3 <em>unmeasured</em>, and 9 with no grade recorded. At that commit all 1,210 graded bodies were recorded as passing against retail, both normally and with strict log comparison, on the development case pools, which are not published.</p>
 <ul>
   <li><span class="tag st">structural</span> Most of the <code>g_ic</code>, VAP, node, scan, chm, NVS, ioctl, FTM, HT and crypto layouts are named and pinned with <code>_Static_assert</code>, each field citing its evidence. The scan engine is complete typed C, and round 3 refactored the ioctl, input, scan, NVS, FTM, HT and crypto clusters. As a rough measure, a grep finds 147 sources that still index <code>g_ic</code> by byte, against 277 that use typed fields.</li>
   <li><span class="tag me">mechanical-only</span> <code>g_cnxMgr</code> has no header, and all 32 source files that touch it use raw offsets. <code>cnx_auth_done</code>, <code>cnx_do_handoff</code> and <code>sta_rx_eapol</code> still address <code>g_ic</code> by byte; for example, <code>g_ic + 436</code> is <code>wpa_cb</code>. <code>ieee80211_parse_beacon</code>, the partial HT bodies, <code>scan_profile_check</code> and the vendor-IE members are untyped. Several <code>dot11_authmode</code> values are only partly understood, and large node ranges are unnamed (for example +0x15f to +0x244).</li>
@@ -483,7 +484,7 @@ svg .phase { fill: var(--code-bg); }
 
 <div class="understand">
 <h4>How well we understand it</h4>
-<p>Ledger grade: 892 <em>strong</em>, 28 <em>partial</em>.</p>
+<p>Ledger grade at <code>39ebae5</code>: 892 <em>strong</em>, 28 <em>partial</em>.</p>
 <ul>
   <li><span class="tag st">structural</span> The <code>pp.o</code> queue model, <code>esf_buf</code> pools, <code>lmacConfMib</code>, the LMAC retry and completion paths, <code>trc</code> rate control, and the <code>g_pm</code> power-save state are named in headers, mostly with evidence from logs and accessors. Round 3 mapped the LMAC TX paths and the PM beacon/filter cluster. The four-way naming conflicts were resolved in <code>a817b49</code>; for example, TX word 0 bit 22 is now only <code>LMAC_TXDESC_AMPDU</code>.</li>
   <li><span class="tag me">mechanical-only</span> The HAL members (<code>hal_mac</code>, <code>hal_tsf</code>, <code>hal_pwr</code>, <code>hal_coex</code>, <code>hal_sniffer</code>). The registers have names, but the names only describe what the accessor does, not documented hardware semantics. <code>hal_mac_tx.o</code>, <code>esf_buf.o</code> and the rest of <code>pp.o</code> are still mostly raw offsets (partial evidence). <code>TxRxCxt</code>, <code>lmacConfMib</code> and <code>g_pm</code> keep several <code>reserved_*</code> fields that are written but never read in <code>libpp</code>. No libpp or libnet80211 store sets bit 22 on an aggregate's first transmission, so it is unknown where first-pass MPDUs get it.</li>
@@ -536,7 +537,7 @@ svg .phase { fill: var(--code-bg); }
 
 <div class="understand">
 <h4>How well we understand it</h4>
-<p>Ledger grade: 223 <em>strong</em>, 70 <em>partial</em>. The partial share is the highest of the five.</p>
+<p>Ledger grade at <code>39ebae5</code>: 223 <em>strong</em>, 70 <em>partial</em>. The partial share was then the highest of the five; it no longer is (4 of 293 on 2026-12-06).</p>
 <ul>
   <li><span class="tag st">structural</span> The calibration image boundary (<code>phy_param</code> pinned against <code>esp_phy_calibration_data_t</code>), the regi2c call convention and block IDs (from <code>esp_rom_regi2c.h</code>), the IDF-named registers, and the top-level init/wakeup/channel call graph. Round 3 replaced the naked-asm shims with plain C where the code was identical.</li>
   <li><span class="tag me">mechanical-only</span> Nearly all of the calibration and tracking arithmetic. The C reproduces register and analog writes exactly, but most of <code>phy_param</code> is <code>reserved_*</code>, the AGC/BB/FE banks have no names, and most <code>g_phyFuns</code> slots are unnamed with unpinned prototypes. The round-3 brief asks for codegen-identical edits only for PHY and MMIO code.</li>
@@ -575,7 +576,7 @@ svg .phase { fill: var(--code-bg); }
 
 <div class="understand">
 <h4>How well we understand it</h4>
-<p>Ledger grade: 75 <em>strong</em>, 21 <em>partial</em>. The earlier archive brief notes that the diagnostic plain-Wi-Fi image linked no <code>libcoexist</code> code, and that coexistence only appears when BT or coex is enabled. The IDF adapter matches this, because its coex wrappers compile to no-ops otherwise.</p>
+<p>Ledger grade at <code>39ebae5</code>: 75 <em>strong</em>, 21 <em>partial</em>. The earlier archive brief notes that the diagnostic plain-Wi-Fi image linked no <code>libcoexist</code> code, and that coexistence only appears when BT or coex is enabled. The IDF adapter matches this, because its coex wrappers compile to no-ops otherwise.</p>
 <ul>
   <li><span class="tag st">structural</span> The adapter table, <code>coex_env</code>, <code>coex_schm_env</code>, the scheme-table shape, the requester and event model, and the hardware timer word are named from IDF headers and accessors.</li>
   <li><span class="tag me">mechanical-only</span> <code>coex_schm_change_phase</code> still indexes <code>coex_schm_env</code> as bytes and keeps a naked trampoline that forwards <code>a0</code>. The table <em>contents</em> (phase durations and which side owns each phase) are reproduced data, not interpreted policy.</li>

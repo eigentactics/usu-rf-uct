@@ -31,11 +31,14 @@ targets/esp32c3/rust/grade.py rsn_cipher
 
 The raw receipt binds every `src/*.rs` module, `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`,
 exact `rustc -vV` output, the manifest, and the object graded. The reduced receipt publishes an
-aggregate `source_inputs_sha256` for that complete Rust source closure. Generated objects and raw receipts stay
+aggregate `source_inputs_sha256` for that complete Rust source closure where the grade recorded one
+(about a third of the receipts on 2026-12-06; older grades predate it). Generated objects and raw receipts stay
 under ignored `local/`; reduced privacy-safe receipts are in `ledger/receipts/esp32c3-rust/`.
 Each port is compiled under its own `port_name` cfg, so the reduced receipt keeps the per-function
 object hash as its stable identity. Adding an unrelated cfg-gated port does not churn older
-receipts; their source hash continues to name the exact whole-crate snapshot used for that grade.
+receipts; their source hash continues to name the exact whole-crate snapshot used for that grade,
+which for most entries is an earlier `lib.rs` than the one in this tree. The hash that is checked
+against this tree is the object hash (`ledger/README.md`).
 Tier 2 assembles the selectable `libnet80211_rust.a` from a separate rebuild of every published
 port and requires each object hash to match its receipt. The exact bytes checked here are therefore
 also the bytes shipped in firmware; retained grade provenance cannot hide a changed port body and
@@ -71,7 +74,8 @@ Reach images link the complete Rust selection with each port's entry probe compi
 `C3_NET80211_TRACE=ON` image with the same workload. Every traced object's untraced twin must
 first reproduce its receipt hash. The probes record into the diagnostic's `C3_COVERAGE`
 first-caller table, keyed by function address, so the reach image links exactly the bodies the
-shipping image links. `tools/audit_c3_net80211_reach.py` attributes each first return address to
+untraced build of the same workload configuration links (525 in `evidence/c3-rust-21`). The default
+configuration links fewer, so a port reached there is not necessarily in the default image. `tools/audit_c3_net80211_reach.py` attributes each first return address to
 a call site in the ELF, and `promote_reach.py` turns a published audit into Rust reach receipts
 (`evidence/c3-rust-21`).
 

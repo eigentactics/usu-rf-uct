@@ -12,7 +12,9 @@ archive-out, placement, and linked-caller audits passed for every selected port.
 
 The valid paired retail/source run used the open-network and first two candidate-reach phases on
 channel 1. Both images were capped at 10 dBm, the test AP was fixed at 0 dBm, and both scenarios
-passed in 88.6 seconds. The Rust entry probes observed 186 linked ports from attributable callers.
+passed in 88.6 seconds. The published `link-audit.json` lists 294 functions, of which 221 were Rust
+ports at this round and 73 were C leaf bodies. 186 of the 294 had an attributable caller: 156 Rust
+ports (the 153 of round 08 and 3 new ones) and 30 C bodies.
 Three of the four new ports gained their first Rust-specific reach receipt;
 `ieee80211_parse_rsn` was not exercised by this open-AP workload.
 

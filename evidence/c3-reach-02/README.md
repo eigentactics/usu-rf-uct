@@ -44,10 +44,17 @@ libcore. Naked bodies and pass-through bodies (`tools/coverage_unsafe.py`) are l
 
 ## Result
 
-The round gave 16 new candidates a first caller; 15 of them are libpp bodies (block-ack RX
-agreement and teardown, fragment detection, A-MPDU regression, fixed-rate control, keep-alive and
-TX-error paths). The sixteenth, `esp_wifi_internal_free_rx_buffer`, is a libnet80211 body. It is
-left to the Rust lane, which owns that archive's entries.
+The round gave 16 new candidates a first caller, all of them libpp bodies. 15 became whole
+(block-ack RX agreement and teardown, fragment detection, A-MPDU regression, fixed-rate control,
+keep-alive and TX-error paths, and `esp_wifi_internal_free_rx_buffer` in `if_hwctrl.o`). The
+sixteenth, `offchan_in_progress` in `lmac.o`, shares its name with another ledger body and is not
+credited. (An earlier version of this paragraph called `esp_wifi_internal_free_rx_buffer` a
+libnet80211 body left to the Rust lane; it is a libpp body and its reach receipt cites this round.)
+
+**What the published files record.** `outcome.json` has the pass verdicts and the run time, and
+`coverage.json` the reached bodies. The downlink frame counts, the block-ack session, the 161
+matching `CAND` lines, the TX-power read-back values, the caller-audit result and the board's
+10 dBm cap are from the unpublished serial log and build records.
 
 Files follow c3-reach-01: `run.json`, `outcome.json` and `coverage.json` per round, from
 `tools/reach_reduce.py`. Serial logs and local identifiers are not published.
