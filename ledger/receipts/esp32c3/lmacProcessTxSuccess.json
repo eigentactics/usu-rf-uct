@@ -7,16 +7,34 @@
   "section": ".wifiextrairam.6"
  },
  "branch_coverage": "5/5",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 20,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "lmacProcessTxSuccess",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e76253c04a79f133750b87d47ebd4ba834278d458fe7f6540f25b17c89f4c182",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessTxSuccess.c",
   "published_sha256": "cca6c073f09de7365a043f077a3d748a9051e1cab00a5f7e42eb4cbebaf11c4c",
-  "sha256": "e0eaccecb9f8d499ead45bfd2da6ec663f97474c51a27c6b5def444580329b8b"
+  "sha256": "cca6c073f09de7365a043f077a3d748a9051e1cab00a5f7e42eb4cbebaf11c4c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

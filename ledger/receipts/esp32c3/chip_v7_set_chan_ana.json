@@ -7,16 +7,34 @@
   "section": ".text.chip_v7_set_chan_ana"
  },
  "branch_coverage": null,
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 40,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "chip_v7_set_chan_ana",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bfa5820f5ff0a0f43700093d4cf388050a2bafe0f02e081f24058088586bb1c7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/chip_v7_set_chan_ana.c",
   "published_sha256": "62f36ec25f69ef2b77c4dd87dbb370e1effe19af23fb4d5ea39a41067c8e2661",
-  "sha256": "31888959f5e156a0457314ea01491f14effd54da44d245d605d42d69360b1930"
+  "sha256": "62f36ec25f69ef2b77c4dd87dbb370e1effe19af23fb4d5ea39a41067c8e2661"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

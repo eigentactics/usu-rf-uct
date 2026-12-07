@@ -7,16 +7,34 @@
   "section": ".text.esp_mesh_is_same_router"
  },
  "branch_coverage": "2/2",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "b29f5f04b5c5131de84e5d7bec7537304cea2d411215764e40c2371d06e8f866"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_is_same_router",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "21360fd8fdbf04718ea2761a611273317767c31af69f68019315f2d6c83cc46e",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_is_same_router.c",
   "published_sha256": "76e97ff9ac0e08c318b0e376d37d486b0914bc3212118190b756f47ae78a54b4",
-  "sha256": "8160fa1dc39ae84519ac3bbe04bf1e04c2a61a2bce0662f019d254cd97be7b09"
+  "sha256": "76e97ff9ac0e08c318b0e376d37d486b0914bc3212118190b756f47ae78a54b4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

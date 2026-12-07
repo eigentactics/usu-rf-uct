@@ -7,16 +7,34 @@
   "section": ".text.lmacProcessAckTimeout"
  },
  "branch_coverage": "6/6",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 20,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "lmacProcessAckTimeout",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e76253c04a79f133750b87d47ebd4ba834278d458fe7f6540f25b17c89f4c182",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessAckTimeout.c",
   "published_sha256": "cbcca56276b685313fe67c6f1c1c7b8aa648d17a293eb3b04d9e99d748b1dc43",
-  "sha256": "c9bb6b927ff5c4439080e1b0bf681005865609ae6e2a65b4b544872fc9a0e8b4"
+  "sha256": "cbcca56276b685313fe67c6f1c1c7b8aa648d17a293eb3b04d9e99d748b1dc43"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

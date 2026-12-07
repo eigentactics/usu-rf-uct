@@ -7,25 +7,34 @@
   "section": ".wifiextrairam.4"
  },
  "branch_coverage": "26/27",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 72,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "lmacSetTxFrame",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e76253c04a79f133750b87d47ebd4ba834278d458fe7f6540f25b17c89f4c182",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacSetTxFrame.c",
-  "published_rebind": [
-   {
-    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
-    "from": "c95f021a224897bfed35a324bf129250665a999808bc0aba4627c93e31922f24",
-    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D3)",
-    "rv32_object_sha256": "b0215487b98e5d7559d86d3d2754eee6fe71213de808e4bb589821a7f4d89064",
-    "to": "efa48f5bc1bd5eb2433eb3d8d3e9177d45c27d693e099d331bf32c7a7851e860"
-   }
-  ],
   "published_sha256": "efa48f5bc1bd5eb2433eb3d8d3e9177d45c27d693e099d331bf32c7a7851e860",
-  "sha256": "7a3deb671bc96ed68757497734a9e6b17f754d80e0d889daff5b21cb452a021d"
+  "sha256": "efa48f5bc1bd5eb2433eb3d8d3e9177d45c27d693e099d331bf32c7a7851e860"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
