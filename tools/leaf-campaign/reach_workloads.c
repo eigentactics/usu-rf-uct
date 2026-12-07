@@ -413,8 +413,14 @@ static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
         results[i] = esp_light_sleep_start();
         causes[i] = esp_sleep_get_wakeup_cause();
         vTaskDelay(pdMS_TO_TICKS(REACH_USB_BACK_MS));
-        printf("CAND reach ls explicit %d err=0x%x timer=%d\n", i, (unsigned)results[i],
-               causes[i] == ESP_SLEEP_WAKEUP_TIMER);
+    }
+    /* Logged together after the last window: a line printed soon after a wake can be lost while the
+     * USB link recovers. The wake cause depends on the radio (a Wi-Fi event can end the sleep before
+     * the timer), so it is information, not a comparison. */
+    vTaskDelay(pdMS_TO_TICKS(REACH_USB_BACK_MS));
+    for (int i = 0; i < 4; i++) {
+        printf("CAND reach ls explicit %d err=0x%x\n", i, (unsigned)results[i]);
+        printf("CANDINFO reach ls explicit %d cause=%d\n", i, (int)causes[i]);
     }
     wifi_ap_record_t info;
     printf("CAND reach ls explicit associated=%d\n", esp_wifi_sta_get_ap_info(&info) == ESP_OK);
