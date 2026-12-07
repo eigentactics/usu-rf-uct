@@ -220,11 +220,16 @@ def serial_lines(port, deadline):
     grace_until = 0.0
     reopen_at = None
     pending = b""
+    first = True
     while time.monotonic() < deadline:
         reader = serial.Serial(baudrate=115200, timeout=0.5)
         reader.port = str(port)
-        reader.dtr = False
-        reader.rts = False
+        # USB-Serial-JTAG resets the chip when RTS is asserted with DTR deasserted. Opening a port
+        # asserts both and pyserial then drops DTR before RTS, passing through that state. That is
+        # harmless on the first open (the image has just been flashed and reset), but a reopen after a
+        # sleep window must not reset the running firmware: keep both asserted there.
+        reader.dtr = reader.rts = not first
+        first = False
         try:
             with reader:
                 while time.monotonic() < deadline:
