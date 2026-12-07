@@ -123,6 +123,11 @@ class SleepWindowTest(unittest.TestCase):
         self.assertIn(b"HOST serial reconnected after an announced sleep window", out)
         self.assertIn(b"LS after 0", out)
 
+    def test_silent_link_is_reopened_after_the_window(self):
+        out = self.lines([[b"SLEEPWINDOW ms=200\n"], [b"LS after 0\n"]], seconds=1.0)
+        self.assertIn(b"HOST serial reopened after an announced sleep window", out)
+        self.assertIn(b"LS after 0", out)
+
     def test_unannounced_loss_still_raises(self):
         lost = cpp.serial.SerialException("device disconnected")
         with self.assertRaises(cpp.serial.SerialException):

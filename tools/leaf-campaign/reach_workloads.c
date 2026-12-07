@@ -406,7 +406,7 @@ static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
     esp_err_t results[4];
     esp_sleep_wakeup_cause_t causes[4];
     for (int i = 0; i < 4; i++) {
-        printf("SLEEPWINDOW ms=%d\n", 500 + REACH_USB_BACK_MS + 500);
+        printf("SLEEPWINDOW ms=%d\n", 500 + 300);  /* the host reopens the port when this has passed */
         fflush(stdout);
         vTaskDelay(pdMS_TO_TICKS(50));
         esp_sleep_enable_timer_wakeup(500 * 1000);
@@ -422,7 +422,7 @@ static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
     /* Automatic light sleep between beacons, with downlink arriving while the board sleeps. */
     esp_pm_config_t pm = {.max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true};
     reach_host("traffic", mac, 3);
-    printf("SLEEPWINDOW ms=%d\n", 8000 + REACH_USB_BACK_MS);
+    printf("SLEEPWINDOW ms=%d\n", 8000 + 300);
     fflush(stdout);
     vTaskDelay(pdMS_TO_TICKS(50));
     esp_err_t on = esp_pm_configure(&pm);

@@ -212,10 +212,13 @@ def serial_lines(port, deadline):
     The C3's USB-Serial-JTAG link does not survive light sleep. A firmware that announces a bounded
     sleep with "SLEEPWINDOW ms=N" (N at most 10000) gets N ms plus 5 s of grace: a serial error in that
     window reopens the port (logged as a "HOST serial reconnected" line) instead of ending the capture.
-    Outside an announced window a serial error propagates as before (a board reset)."""
+    The link can also go silent without an error (the open descriptor stops delivering), so once the
+    announced N ms have passed the port is reopened once anyway. Outside an announced window a serial
+    error propagates as before (a board reset)."""
     while not port.exists() and time.monotonic() < deadline:
         time.sleep(0.1)
     grace_until = 0.0
+    reopen_at = None
     pending = b""
     while time.monotonic() < deadline:
         reader = serial.Serial(baudrate=115200, timeout=0.5)
@@ -225,17 +228,27 @@ def serial_lines(port, deadline):
         try:
             with reader:
                 while time.monotonic() < deadline:
+                    if reopen_at is not None and time.monotonic() >= reopen_at:
+                        reopen_at = None
+                        break  # the announced window has passed: reopen once
                     pending += reader.read(reader.in_waiting or 1)
                     while b"\n" in pending:
                         line, pending = pending.split(b"\n", 1)
                         line = line.rstrip(b"\r")
                         if (m := SLEEP_WINDOW.match(line)):
-                            grace_until = time.monotonic() + min(int(m[1]), 10000) / 1000 + 5
+                            window = min(int(m[1]), 10000) / 1000
+                            grace_until = time.monotonic() + window + 5
+                            reopen_at = time.monotonic() + window
                         yield line
-            return
+                else:
+                    return
+            time.sleep(0.2)
+            yield b"HOST serial reopened after an announced sleep window"
+            continue
         except (serial.SerialException, OSError):
             if time.monotonic() > grace_until:
                 raise
+            reopen_at = None
             pending = b""
             while not port.exists() and time.monotonic() < grace_until:
                 time.sleep(0.05)
