@@ -66,7 +66,7 @@ including an FTM-enabled build for `ftm_burst_dur_to_usec`. The default final im
 bodies (725 of 1,222 libnet80211 bodies linked: 484 Rust, 236 C bridge, 5 platform overrides). The ownership audit proves each retained Rust object owns the final symbol, no retail
 libnet80211 section survives, and no Rust panic machinery is present. Passing paired board runs
 have reached 371 ports from attributable callers; their
-Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other ports remain
+Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 243 ports remain
 candidates until a board workload actually reaches each one.
 
 Reach images link the complete Rust selection with each port's entry probe compiled in:
