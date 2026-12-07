@@ -8,15 +8,33 @@
  },
  "branch_coverage": "17/19",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 29,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::blob_chunk_transfer",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "9f21a6f91229b3fac898504350a8ed81d75036790fdf44635288cc08494cc232",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/blob_chunk_transfer.c",
   "published_sha256": "1ed7bd14edf05f8cf0035ec09796ed9d70e5b5daf1c5538af886b7a38f8972f1",
-  "sha256": "17eec4785e3b4e92060934c3e8426d9db143fe2e09ad6c41a4e99fa93628687f"
+  "sha256": "1ed7bd14edf05f8cf0035ec09796ed9d70e5b5daf1c5538af886b7a38f8972f1"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

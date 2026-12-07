@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 16,
+  "digest": "2d0a22049cae01ca018ecfc66903f869dd28e7bd653cb8ff29c9cba35fe2d396"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_txupQ_pending_get_xonseq",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "fbd95c6d6e1daa2900bc2b3c9b8214d79d709dde8f0328039f719bdfede9dc8f",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_txupQ_pending_get_xonseq.c",
   "published_sha256": "baf6e12d84e4e6d9a0830fa5fc1ed6741bf03146faff48d4430a1481b6ea6dbc",
-  "sha256": "1835dc5bed87cac2d5cb21b6a16964807f68ab11b7f50fdfcab8e7d5508fd203"
+  "sha256": "baf6e12d84e4e6d9a0830fa5fc1ed6741bf03146faff48d4430a1481b6ea6dbc"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

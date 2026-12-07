@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 15,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_private_beacon_enable",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "ae7dbf3fc5ce47be6bb7245f4fe3986dd62ab79b9a36fa18817c3ac6a967ea25",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_private_beacon_enable.c",
   "published_sha256": "a5198068c22f71bf2ffa0415e994097dfb5d5879ea27eab5b2dd745ed1502203",
-  "sha256": "181b0121e026b824bfea0f4d24b8ff992551e085be3aff47431f71dd82630786"
+  "sha256": "a5198068c22f71bf2ffa0415e994097dfb5d5879ea27eab5b2dd745ed1502203"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

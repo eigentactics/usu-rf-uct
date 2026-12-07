@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.esp_mesh_nwk_redundant_route"
  },
- "branch_coverage": "8/14",
+ "branch_coverage": "11/14",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 20,
+  "digest": "5fb3fa6fbea76cb0eb5aaeb443087f1556f70934bec4c142f38c53596471fa69"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_nwk_redundant_route",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "58e2cfbb2b152030fcfe0e4890c3254614578fd0d16b2362ce89265c4c1478fd",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_nwk_redundant_route.c",
   "published_sha256": "9db13e2845cad857487795154877aab585a44d9421f884f1a44dbffd8dcf0d24",
-  "sha256": "e2bf76ee16cdc51e9d5fcd1a06d81a1a7ed2e417f7fbb933d57af3a2c41f06d1"
+  "sha256": "9db13e2845cad857487795154877aab585a44d9421f884f1a44dbffd8dcf0d24"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

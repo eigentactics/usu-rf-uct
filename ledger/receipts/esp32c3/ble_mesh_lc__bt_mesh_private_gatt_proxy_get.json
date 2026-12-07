@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 22,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_private_gatt_proxy_get",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "49c2e5dd3a8e9401ab5af90ae40e140e8e66e3a2419a90db9704763c7ab26144",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_private_gatt_proxy_get.c",
   "published_sha256": "e05d3afe0e7be66b058cb0866df617364ddf6dbe5a1f238fe0a985a9161f204f",
-  "sha256": "79d8f62ad5190258e96608acc576deaec4a9aa3a7da109138cfebdfdd6bbb444"
+  "sha256": "e05d3afe0e7be66b058cb0866df617364ddf6dbe5a1f238fe0a985a9161f204f"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

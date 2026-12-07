@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/5",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 9,
+  "digest": "98773d177b3d67ce991eef2bae80236666b696d1ee1471bc81e32aef25cb7696"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_lld_con_max_lat_calc",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bd762e4dbabb0bc98f5c05e02a2723b7e58fac2ed90906b79d56b700df95efca",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_max_lat_calc.c",
   "published_sha256": "5aab0ace0b607396d5ac3962637eeed6bcdaadcc4c1e068856ae8806580ded74",
-  "sha256": "d203c08362f651b70c8ec18f4d418e3364dc5877c6ffe0fbf252b100a576e529"
+  "sha256": "5aab0ace0b607396d5ac3962637eeed6bcdaadcc4c1e068856ae8806580ded74"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

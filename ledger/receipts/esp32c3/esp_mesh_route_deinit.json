@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "996c27a67254a5330d71e69fba80a70e53067c97a83f8d58c8c34279330b35a2"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_route_deinit",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "4b200886c7a9f5ad532e49edb4e2af1983e0e65b7d6af576756528d2e8ca063e",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_route_deinit.c",
   "published_sha256": "d2a3c82de5831b652e7ebb8f3626312b6eed9d99e60aa82f2a31d4772753cbac",
-  "sha256": "3fb1b3a3a2001dba1478b2f48a5275c6953cb185ded514d454e42f79a026b939"
+  "sha256": "d2a3c82de5831b652e7ebb8f3626312b6eed9d99e60aa82f2a31d4772753cbac"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

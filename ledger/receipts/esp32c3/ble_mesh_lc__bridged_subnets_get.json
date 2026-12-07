@@ -8,15 +8,33 @@
  },
  "branch_coverage": "14/14",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 22,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bridged_subnets_get",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "98f0a8225eb1a34c2bcf6a9722f58cec0921774e53eda4a666df7629d0b2ef1b",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bridged_subnets_get.c",
   "published_sha256": "bd32c7207e59cc1fa66796413132762e604903d567a48347d719734f534383f0",
-  "sha256": "f7b287feb73571c463f241ac670a585895e5b04cb9149f19ae9b30dda84c3393"
+  "sha256": "bd32c7207e59cc1fa66796413132762e604903d567a48347d719734f534383f0"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

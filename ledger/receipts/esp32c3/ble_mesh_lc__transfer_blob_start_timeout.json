@@ -8,15 +8,33 @@
  },
  "branch_coverage": "7/7",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 11,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::transfer_blob_start_timeout",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d9698d3b958dc5a81a2647acdade615f506284eaa71b73b367b6f9bf628b4a67",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/transfer_blob_start_timeout.c",
   "published_sha256": "25940524f978ae7bb8e8ec1065b8d8fa48b3c70caae9c74d65f8dc1d6dfd6ea9",
-  "sha256": "efb7d832e472467619ed251af80043742074f3d88e7820c8b57afaea9854bd43"
+  "sha256": "25940524f978ae7bb8e8ec1065b8d8fa48b3c70caae9c74d65f8dc1d6dfd6ea9"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

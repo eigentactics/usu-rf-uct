@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 3,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pwr_hal_clear_mac_modem_beacon_miss_intr_filter",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_clear_mac_modem_beacon_miss_intr_filter.c",
   "published_sha256": "551bffc3700fcb383d2afcf98083f7b75d05d6c8967b6305a879998197d998a5",
-  "sha256": "20994fbca16d0778145efa35b3c89e98a7065b4ae553e0a632e0ec5b14d4bbb5"
+  "sha256": "551bffc3700fcb383d2afcf98083f7b75d05d6c8967b6305a879998197d998a5"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

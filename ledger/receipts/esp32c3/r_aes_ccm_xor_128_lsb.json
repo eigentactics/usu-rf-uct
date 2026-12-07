@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "r_aes_ccm_xor_128_lsb",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "c7d6c04fa99adbf152d4f8d5b70f6e9a545abdfc65eac09d78cd1f5d7a69c6fa",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_aes_ccm_xor_128_lsb.c",
   "published_sha256": "12b2a37c5cba3b246a3fa33a0d13863b4473be4dcf24d56a5386ee7a1ac50df4",
-  "sha256": "c41eb3ab771d9620ce535841f214e1f77c5b35dbb296e721e184e212905e6b5a"
+  "sha256": "12b2a37c5cba3b246a3fa33a0d13863b4473be4dcf24d56a5386ee7a1ac50df4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

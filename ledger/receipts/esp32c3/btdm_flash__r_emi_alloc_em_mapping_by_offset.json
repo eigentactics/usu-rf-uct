@@ -8,15 +8,33 @@
  },
  "branch_coverage": "9/13",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "6237cf23a0b3eff3ab278a0a394d39ba0801c6c1f436ede804a04a3aaf18c7f1"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_emi_alloc_em_mapping_by_offset",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "69df0ba9b2bb50a7e5f7f1db5edc9e4bf37bd598d7c2a520540d7172fa92a59f",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_emi_alloc_em_mapping_by_offset.c",
   "published_sha256": "6391d0529c835ef3d7cae532500d1fed284614b1aeae4a5434d0971f4386ae78",
-  "sha256": "c3ce862895b86d1f3726fc5bdc3889b2a0d4188d0863612f703a3210c8c97cda"
+  "sha256": "6391d0529c835ef3d7cae532500d1fed284614b1aeae4a5434d0971f4386ae78"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

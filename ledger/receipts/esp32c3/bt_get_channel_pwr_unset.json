@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "bt_get_channel_pwr_unset",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "96d03acf0dcfec5a92524adae6be4d008bfc1f537159c9c90d0b298abefe32d0",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/bt_get_channel_pwr_unset.c",
   "published_sha256": "c1e7d25a2737d55fab69358b94f2d3a3302a89a3374fb90d66fd94de1e5722ad",
-  "sha256": "3709c1c45f8de39e8d23d3fb8efde262a246beaddbfd79733bf0f2b9bc0e2c0e"
+  "sha256": "c1e7d25a2737d55fab69358b94f2d3a3302a89a3374fb90d66fd94de1e5722ad"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_connectionless_wake_interval_timeout",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_connectionless_wake_interval_timeout.c",
   "published_sha256": "2407042c93fa69444738e688001a3dfb641a1f2b193b4698ebaa6fd37d7dee14",
-  "sha256": "60f3ce8e0235038ca552efc3d4b5d4cc37e4cf407dd7e59411096760c77b49fd"
+  "sha256": "2407042c93fa69444738e688001a3dfb641a1f2b193b4698ebaa6fd37d7dee14"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

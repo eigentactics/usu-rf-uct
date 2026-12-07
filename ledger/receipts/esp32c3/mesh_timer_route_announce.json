@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "mesh_timer_route_announce",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "fc2a7cbee8502c7a100dd92196f0d124320719fedd2fdb4be67507e6fd9b4953",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_timer_route_announce.c",
   "published_sha256": "5117f44774653f28b53ac6e4a3e0dd88a74272c8d4cf30e3a65ef862c6b57ad4",
-  "sha256": "f3546628a84d81f1022bf440fdc641e41ccafe3b8f6ead53b3dc5f970021b05c"
+  "sha256": "5117f44774653f28b53ac6e4a3e0dd88a74272c8d4cf30e3a65ef862c6b57ad4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

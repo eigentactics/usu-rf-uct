@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 11,
+  "digest": "f3ac4d0b45d4f53f2963f19bbc241f53f3c639ed7d55fa5e44f75809c1be0c3c"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_rwip_prevent_sleep_set_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "8997bbf493d3cfde73eccebac187d3e586f3894e40f6506d0723300ac229bae7",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_rwip_prevent_sleep_set_hack.c",
   "published_sha256": "0a34a411da0cb852120f8af661b839e9a0a5fbf1d886908d0e8d0ee3d7035c63",
-  "sha256": "70c1581fe18e7627260360c506f29c9250487fc4a70771f16e4dc6eae86ce705"
+  "sha256": "0a34a411da0cb852120f8af661b839e9a0a5fbf1d886908d0e8d0ee3d7035c63"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

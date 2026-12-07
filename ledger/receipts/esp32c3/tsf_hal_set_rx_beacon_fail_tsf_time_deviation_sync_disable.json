@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 3,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable.c",
   "published_sha256": "675898a41c4bd50cedcddfd186ba4affd7c102b79f9bc81d2c68ae1327e16424",
-  "sha256": "446e293b76de2ca8181f3a2f1ed2cd55ed8d10426d0790b16243c1bb74796ef3"
+  "sha256": "675898a41c4bd50cedcddfd186ba4affd7c102b79f9bc81d2c68ae1327e16424"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

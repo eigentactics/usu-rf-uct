@@ -8,15 +8,33 @@
  },
  "branch_coverage": "49/53",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 28,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::btdm_controller_init",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/btdm_controller_init.c",
   "published_sha256": "c7485567bc41d250e5caace55c4c09f1cf3e8a9ce7c53ae3f0cdc0b7a157c4b9",
-  "sha256": "82c2b92748ce7d0741046e6c5de1813f2374c951240c0210cebfd3c8981e18fd"
+  "sha256": "c7485567bc41d250e5caace55c4c09f1cf3e8a9ce7c53ae3f0cdc0b7a157c4b9"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

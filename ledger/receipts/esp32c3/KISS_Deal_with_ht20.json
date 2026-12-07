@@ -8,15 +8,33 @@
  },
  "branch_coverage": "36/84",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 40,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "KISS_Deal_with_ht20",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "052462d967cc8498fd366c6d8db066afad6ca2808bed7fe4fc261a229cc6556f",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c",
   "published_sha256": "1d604d70cc78a77da58d32fc100682a06e17b47f216a425beef98eaff9cdf680",
-  "sha256": "f0ee9505523ed33407f39a876e35a4e01af21d90c25b389e8cf641805f825ae6"
+  "sha256": "1d604d70cc78a77da58d32fc100682a06e17b47f216a425beef98eaff9cdf680"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.directed_relay_retransmit_act"
  },
- "branch_coverage": "3/3",
+ "branch_coverage": "2/3",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 23,
+  "digest": "ddb7fcecb0ca5c9c8ffe0f930903e44c3f2df102a23a92735e4cbd07f4d0cc92"
+ },
+ "historical": false,
  "ledger_key": "directed_relay_retransmit_act",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "161bd59ea744bb912f85886d6c91914aecd8323d7c81d61bbd6e14e112619e91",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/directed_relay_retransmit_act.c",
   "published_sha256": "fb068e8ce13cf4b4e698361f9bb8e200c2d689e8790cdeddda4b084d5cacaad2",
-  "sha256": "de39aaed0a3686a50989cf81dbf7f0b806b12b8d8f5449a905e14d0fdbad7b14"
+  "sha256": "fb068e8ce13cf4b4e698361f9bb8e200c2d689e8790cdeddda4b084d5cacaad2"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

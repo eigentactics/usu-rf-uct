@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 3,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pwr_hal_set_beacon_filter_force_sync_limit",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_set_beacon_filter_force_sync_limit.c",
   "published_sha256": "75abcffb5e1c1b2e2dd7dce059cd8e4488f6ca9e80c480330d6a67694324d0e8",
-  "sha256": "b48620beba530525a59e8fd3b74bd8b3e9389e69e34c27560d0d0e9df102cd50"
+  "sha256": "75abcffb5e1c1b2e2dd7dce059cd8e4488f6ca9e80c480330d6a67694324d0e8"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

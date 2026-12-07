@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 7,
+  "digest": "664bda9eb9e75cb731e151e755128d977c852dd584d0329de1fb64ea800c82fd"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_lld_white_list_rem",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d0e775a92709422587c1da71d6041b22c174eba48e61a8db353562e2a6832d09",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_lld_white_list_rem.c",
   "published_sha256": "0b3a227946cbc2262e543368ef0ace2f1379563fb6625dc39e0c8a7c498d1904",
-  "sha256": "3e6128c9d0558c68052d10dfc15ead13dbf19f4207b0f64ff8377d035a837d3f"
+  "sha256": "0b3a227946cbc2262e543368ef0ace2f1379563fb6625dc39e0c8a7c498d1904"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 3,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status.c",
   "published_sha256": "0d0fdbf88486bfd7417a78f612958d9e0be1083a6c9ba7efe7b523a34661cb12",
-  "sha256": "9604b4fb4295ac2865bc4a52304453a9e1f9d6d87ad979c87a95b72c1d09e1e4"
+  "sha256": "0d0fdbf88486bfd7417a78f612958d9e0be1083a6c9ba7efe7b523a34661cb12"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

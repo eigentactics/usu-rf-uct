@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 10,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::btdm_switch_phy_coded",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_switch_phy_coded.c",
   "published_sha256": "713ae6092010e5e2e8118dc9c8bb1fa81b170d9ed2df5a33daa14a3841922577",
-  "sha256": "4d23a361452870794fc2b8aad471d3970d8410eecfd8c9d8b51170a9c8c6749c"
+  "sha256": "713ae6092010e5e2e8118dc9c8bb1fa81b170d9ed2df5a33daa14a3841922577"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

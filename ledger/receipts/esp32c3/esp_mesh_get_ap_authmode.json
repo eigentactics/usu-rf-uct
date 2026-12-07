@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_get_ap_authmode",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "fc2a7cbee8502c7a100dd92196f0d124320719fedd2fdb4be67507e6fd9b4953",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_ap_authmode.c",
   "published_sha256": "1dbb0c37f6987886c4e93068d077ab25ebc18a8e7b40f764c5f736e4425ba839",
-  "sha256": "87b1a05e93f772c65cbb1db297ea5e9b03f33d7a52a7a16c6dfe92f16b4b4734"
+  "sha256": "1dbb0c37f6987886c4e93068d077ab25ebc18a8e7b40f764c5f736e4425ba839"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

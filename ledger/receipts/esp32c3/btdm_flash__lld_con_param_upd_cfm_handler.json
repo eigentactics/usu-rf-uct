@@ -8,15 +8,33 @@
  },
  "branch_coverage": "6/9",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 9,
+  "digest": "431b8950a7e0304ce6787f3c5de67c518934830400d9c1763404be844c3e35dc"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::lld_con_param_upd_cfm_handler",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "226e9e53ec9cc09de996f23141bd363c6361254a7d37cb61f19ee814a26a7997",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lld_con_param_upd_cfm_handler.c",
   "published_sha256": "5063d7982c43dad809913560741fa744d2612d74e4b01c11e1c924be661674d4",
-  "sha256": "97e4b43a6a4fe47413c25bac6bb256711d153f1edb4c9e26aabcd63c14dcc480"
+  "sha256": "5063d7982c43dad809913560741fa744d2612d74e4b01c11e1c924be661674d4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

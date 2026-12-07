@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.mesh_malloc_rmv_announcement"
  },
- "branch_coverage": "4/6",
+ "branch_coverage": "5/6",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 35,
+  "digest": "cec9fe81a1203ad69531a4805cf5a6c3c9aec629965695e209aee419cbd4bab3"
+ },
+ "historical": false,
  "ledger_key": "mesh_malloc_rmv_announcement",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "ae62a6874a50e5ec205b1c019142bd95114be4722dbaebe99596535de4d451b6",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_malloc_rmv_announcement.c",
   "published_sha256": "536774bcebbd7eb99b1c8467c6b929990dff8fdbfc0ffb3d0388f3c72b223e90",
-  "sha256": "292cebf84e241bb1499bbe9c94a3a2bad68b6ab000ba61d2ca8a9f4d8720fad9"
+  "sha256": "536774bcebbd7eb99b1c8467c6b929990dff8fdbfc0ffb3d0388f3c72b223e90"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

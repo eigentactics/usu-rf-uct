@@ -8,15 +8,33 @@
  },
  "branch_coverage": "7/9",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 10,
+  "digest": "ddf32b94db9dab92c01caaded6b486bf32dbb348abe09f501fc9b18df306947d"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::ble_txpwr_set",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e3fc786dc7c0fc20a370a0b3af0184202cc198f0be2299d9ffd9f0be9a56f98d",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ble_txpwr_set.c",
   "published_sha256": "564d22c5578152bc891921db6fb25e4f8c42601e7341ab66ec7869170bbb4146",
-  "sha256": "500e85226b7893a20cbb4d0fa47ab52c463fe8a5208d4fa19f52d210ac7943a3"
+  "sha256": "564d22c5578152bc891921db6fb25e4f8c42601e7341ab66ec7869170bbb4146"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

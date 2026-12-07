@@ -8,15 +8,33 @@
  },
  "branch_coverage": "6/6",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 25,
+  "digest": "0414541040db185604926b2ad709239a9311995a9b3f3a780f525c4eba04c96b"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::wanted_lanes_act",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "1e52026b17bdfafcc94d9c0b26818bf6104227d8418be058ef04550d6fd07387",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/wanted_lanes_act.c",
   "published_sha256": "f59dde14f0c5414ab8377165cdbdd2a67cef29453b6eaab0f97c3c0feb870ffe",
-  "sha256": "4ef694c852c597f04ea5e89ff96e798c46badbca7ea399fcd432062f684cf84e"
+  "sha256": "f59dde14f0c5414ab8377165cdbdd2a67cef29453b6eaab0f97c3c0feb870ffe"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

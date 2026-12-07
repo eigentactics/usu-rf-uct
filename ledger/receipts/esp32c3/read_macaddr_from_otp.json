@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "read_macaddr_from_otp",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "027b528b24fccaf1377e7526a23c48adc3aabac219ac9ba583dfdd9a95b20dbc",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/read_macaddr_from_otp.c",
   "published_sha256": "0a0a522d9c441a134a4adaefdeef1451f9c1c867f99ef6e8636c8b1f38c3317f",
-  "sha256": "dca62d89659a29eeded198ec051faccbeaa575241fdfb7e54a53c484b5e359cb"
+  "sha256": "0a0a522d9c441a134a4adaefdeef1451f9c1c867f99ef6e8636c8b1f38c3317f"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

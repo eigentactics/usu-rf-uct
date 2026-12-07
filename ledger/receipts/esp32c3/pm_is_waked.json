@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_is_waked",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_is_waked.c",
   "published_sha256": "17d3dc716ba95b2cd72c8c7d21bef4ddc4630f212f50a5c4f8e009af6ced6d63",
-  "sha256": "bef68802973a92e3732fc9637e25012c30bce5fe9b7182320d7d63d08786f4c0"
+  "sha256": "17d3dc716ba95b2cd72c8c7d21bef4ddc4630f212f50a5c4f8e009af6ced6d63"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
