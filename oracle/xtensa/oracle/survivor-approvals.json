@@ -10876,6 +10876,246 @@
    "argument_sha256": "c396aaadb0bf6055cad53fcf31d0f70bf9c363a2338cf139edae18e1de2407b0",
    "approved_by": "claude-subagent-reviewer (s3-review-03)",
    "at": "2026-12-07T03:05:28.233144+00:00"
+  },
+  {
+   "function": "phy_rfcal_data_sub",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_init.o",
+    ".text.phy_rfcal_data_sub",
+    12
+   ],
+   "offset": "0x16",
+   "replacement": "76980e",
+   "class": "equivalent",
+   "argument_sha256": "12455ffba7c29d07f0a5864b96da063a5f93c25d370fdb2ad59d011f1f17aef0",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548884+00:00"
+  },
+  {
+   "function": "phy_rfcal_data_sub",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_init.o",
+    ".text.phy_rfcal_data_sub",
+    12
+   ],
+   "offset": "0x1e",
+   "replacement": "b0b0b1",
+   "class": "equivalent",
+   "argument_sha256": "e71734feb2297d58f22abfb894a1222ed47c7e018afa08e698ebb1b6b1eb4849",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548909+00:00"
+  },
+  {
+   "function": "phy_rx_band_set",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_api.o",
+    ".text.phy_rx_band_set",
+    8
+   ],
+   "offset": "0x19",
+   "replacement": "20b230",
+   "class": "equivalent",
+   "argument_sha256": "12faa1c74dd0069b762f7b70025e6f1c2c9cf1e86b4d97a84356fb5a3c530170",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548916+00:00"
+  },
+  {
+   "function": "phy_rx_band_set",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_api.o",
+    ".text.phy_rx_band_set",
+    8
+   ],
+   "offset": "0x56",
+   "replacement": "a0a0e4",
+   "class": "equivalent",
+   "argument_sha256": "d14794af34ecd83bf548d721476d3d2b2ff339a1410e699495d870d258a63e35",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548931+00:00"
+  },
+  {
+   "function": "ram_get_rate_fcc_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tx_gain.o",
+    ".text.ram_get_rate_fcc_index",
+    0
+   ],
+   "offset": "0x1b",
+   "replacement": "87240a",
+   "class": "equivalent",
+   "argument_sha256": "8d68b74835414c897e47f3bd240fe0fa0f2851b07322e771a4b2521769d766af",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548936+00:00"
+  },
+  {
+   "function": "ram_get_rate_fcc_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tx_gain.o",
+    ".text.ram_get_rate_fcc_index",
+    0
+   ],
+   "offset": "0x29",
+   "replacement": "e63207",
+   "class": "equivalent",
+   "argument_sha256": "4a09b39cbb5a60e504f4869ad7fb0a4aa2c50af2957fee8ee0c91e20fbce2eed",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548939+00:00"
+  },
+  {
+   "function": "ram_get_rate_fcc_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tx_gain.o",
+    ".text.ram_get_rate_fcc_index",
+    0
+   ],
+   "offset": "0x3",
+   "replacement": "202084",
+   "class": "outside-domain",
+   "argument_sha256": "6c44a431b9137e9d56eb27aa4e986b1b976f854a153c1b26c7125c707cffece4",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548945+00:00"
+  },
+  {
+   "function": "ram_get_rate_fcc_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tx_gain.o",
+    ".text.ram_get_rate_fcc_index",
+    0
+   ],
+   "offset": "0x16",
+   "replacement": "808084",
+   "class": "equivalent",
+   "argument_sha256": "4426a681b9f41e43bb927ab279f0acf9582644e1d34b0accd1958266701697ff",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548957+00:00"
+  },
+  {
+   "function": "ram_get_rate_fcc_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tx_gain.o",
+    ".text.ram_get_rate_fcc_index",
+    0
+   ],
+   "offset": "0x19",
+   "replacement": "0c74",
+   "class": "equivalent",
+   "argument_sha256": "5eb971abcbe571544cafcbf3236412f814be2eec159687fbb2e8aef236385ef3",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548974+00:00"
+  },
+  {
+   "function": "ram_get_rate_fcc_index",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_tx_gain.o",
+    ".text.ram_get_rate_fcc_index",
+    0
+   ],
+   "offset": "0x29",
+   "replacement": "f64207",
+   "class": "equivalent",
+   "argument_sha256": "801e1f85f7fcf12bca717a7f10b1889fa2c40512a1d4b89e7ea986d1ce8e72b9",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548984+00:00"
+  },
+  {
+   "function": "rxiq_set_reg",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_reg.o",
+    ".text.rxiq_set_reg",
+    12
+   ],
+   "offset": "0x6",
+   "replacement": "303084",
+   "class": "outside-domain",
+   "argument_sha256": "e394ecc2050031717d8155b88f304ecb2e8b1dbf9c529014592d47144c52151c",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548992+00:00"
+  },
+  {
+   "function": "rxiq_set_reg",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_reg.o",
+    ".text.rxiq_set_reg",
+    12
+   ],
+   "offset": "0xf",
+   "replacement": "902e05",
+   "class": "equivalent",
+   "argument_sha256": "387c834a42223eda6b3ac229b5172b5e8656fc8b615a5563d46bc2c360b5e874",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.548997+00:00"
+  },
+  {
+   "function": "rxiq_set_reg",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_reg.o",
+    ".text.rxiq_set_reg",
+    12
+   ],
+   "offset": "0xf",
+   "replacement": "902f15",
+   "class": "equivalent",
+   "argument_sha256": "6ed3dcb253a153dca5d0c92eefcf5a4ec8606e1d6413dd280e0522fab955e571",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.549002+00:00"
+  },
+  {
+   "function": "rxiq_set_reg",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_reg.o",
+    ".text.rxiq_set_reg",
+    12
+   ],
+   "offset": "0x14",
+   "replacement": "202184",
+   "class": "equivalent",
+   "argument_sha256": "ef6d6fc51f9a474cb48eef8c838d4b09f9f2f59c95b72cf0521689f1d1600581",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.549017+00:00"
+  },
+  {
+   "function": "rxiq_set_reg",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_reg.o",
+    ".text.rxiq_set_reg",
+    12
+   ],
+   "offset": "0x37",
+   "replacement": "202064",
+   "class": "equivalent",
+   "argument_sha256": "650c3af42dc74a3e09f5e5e3033e762a6f0839782f63840933aa69ca8cf58064",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.549023+00:00"
+  },
+  {
+   "function": "rxiq_set_reg",
+   "body": [
+    "038ac2bc37dc297e295811bc095d2b360a49aa0dddaa51ccb4b60ce2d1b2b73f",
+    "phy_reg.o",
+    ".text.rxiq_set_reg",
+    12
+   ],
+   "offset": "0x37",
+   "replacement": "202084",
+   "class": "equivalent",
+   "argument_sha256": "fa2b5ad3fa03b00ca75dcd37588a7345d70c81ebed41c652882d20a67a62b457",
+   "approved_by": "claude-subagent-reviewer (s3-review-03)",
+   "at": "2026-12-07T05:01:10.549027+00:00"
   }
  ]
 }
