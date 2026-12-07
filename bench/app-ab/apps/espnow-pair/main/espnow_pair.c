@@ -12,6 +12,8 @@
  *                                     burst: each ping waits for the previous one's send callback.
  *   stats                             print and clear what this board received as the echoing side
  *   hello                             reprint the ready line
+ *   reinit                            esp_now_deinit, then init again (callbacks, PMK, broadcast peer); re-add
+ *                                     the peer afterwards
  *
  * Every ping carries magic, phase, sequence number, phase count, the sender's timestamp and a CRC32
  * over the whole packet; the payload is a pattern derived from (phase, seq). A board that receives a
@@ -27,6 +29,9 @@
  *   RX p= count= got= uniq= dup= reorder= rssi_sum= first_us= last_us=
  *   RXBAD n= ECHO ok= fail= nomem= qdrop=
  *   STATS end
+ *   ENOWINIT rc=..          (esp_now_init's result at boot)
+ *   REINIT deinit= init= recv_cb= send_cb= pmk= bcast=
+ *   WAKE window_ms= interval_ms= rc_window= rc_interval=   (CONFIG_APP_ESPNOW_PS only)
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -345,6 +350,33 @@ static void hello(void)
     printf("ENOW ready mac=" MACSTR " ch=%d ver=%lu\n", MAC2STR(mac), primary, (unsigned long)ver);
 }
 
+/* Connectionless power save (opt-in): the radio dozes between ESP-NOW wake windows. */
+static void set_wake(void)
+{
+#if CONFIG_APP_ESPNOW_PS
+    esp_err_t w = esp_now_set_wake_window(CONFIG_APP_ESPNOW_WAKE_WINDOW_MS);
+    esp_err_t i = esp_wifi_connectionless_module_set_wake_interval(CONFIG_APP_ESPNOW_WAKE_INTERVAL_MS);
+    printf("WAKE window_ms=%d interval_ms=%d rc_window=0x%x rc_interval=0x%x\n", CONFIG_APP_ESPNOW_WAKE_WINDOW_MS,
+           CONFIG_APP_ESPNOW_WAKE_INTERVAL_MS, w, i);
+#endif
+}
+
+/* reinit: esp_now_deinit, then the init sequence of app_main; the host re-adds its peer afterwards. */
+static void cmd_reinit(void)
+{
+    esp_err_t d = esp_now_deinit();
+    esp_err_t i = esp_now_init();
+    esp_err_t r = esp_now_register_recv_cb(recv_cb);
+    esp_err_t s = esp_now_register_send_cb(send_cb);
+    esp_err_t k = esp_now_set_pmk(PMK);
+    esp_now_peer_info_t b = {0};
+    memcpy(b.peer_addr, BCAST, 6);
+    b.ifidx = WIFI_IF_STA;
+    esp_err_t p = esp_now_add_peer(&b);
+    set_wake();
+    printf("REINIT deinit=0x%x init=0x%x recv_cb=0x%x send_cb=0x%x pmk=0x%x bcast=0x%x\n", d, i, r, s, k, p);
+}
+
 static void console(void *arg)
 {
     char line[96];
@@ -362,6 +394,7 @@ static void console(void *arg)
         else if (strncmp(line, "run ", 4) == 0) cmd_run(line + 4);
         else if (strcmp(line, "stats") == 0) cmd_stats();
         else if (strcmp(line, "hello") == 0) hello();
+        else if (strcmp(line, "reinit") == 0) cmd_reinit();
         else if (line[0]) printf("CMD? %s\n", line);
     }
 }
@@ -379,11 +412,17 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
     ESP_ERROR_CHECK(esp_wifi_start());
+#if CONFIG_APP_ESPNOW_PS
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_MIN_MODEM));
+#else
     ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
+#endif
     ESP_ERROR_CHECK(esp_wifi_set_channel(CHAN, WIFI_SECOND_CHAN_NONE));
     echo_q = xQueueCreate(8, sizeof(echo_t));
     sent_sem = xSemaphoreCreateBinary();
-    ESP_ERROR_CHECK(esp_now_init());
+    esp_err_t rc = esp_now_init();
+    printf("ENOWINIT rc=0x%x\n", rc);
+    ESP_ERROR_CHECK(rc);
     ESP_ERROR_CHECK(esp_now_register_recv_cb(recv_cb));
     ESP_ERROR_CHECK(esp_now_register_send_cb(send_cb));
     ESP_ERROR_CHECK(esp_now_set_pmk(PMK));
@@ -391,6 +430,7 @@ void app_main(void)
     memcpy(b.peer_addr, BCAST, 6);
     b.ifidx = WIFI_IF_STA;
     ESP_ERROR_CHECK(esp_now_add_peer(&b));
+    set_wake();
     xTaskCreate(echo_task, "echo", 3072, NULL, 6, NULL);
     xTaskCreate(console, "console", 4096, NULL, 5, NULL);
     hello();

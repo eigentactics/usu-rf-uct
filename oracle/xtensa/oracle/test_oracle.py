@@ -605,6 +605,38 @@ class MachineHelpers(unittest.TestCase):
         self.assertEqual(engines.compare_digests(same)["reason"], "different observation sets")
 
 
+class DualEngineValidation(unittest.TestCase):
+    """A grade that ran on one engine (Unicorn "pending") or with the engines disagreeing validates nothing."""
+
+    def test_record_refuses_a_single_engine_receipt(self):
+        from . import validations
+        book = dict(target="t", validations={})
+        for dual in ("pending: Unicorn adapter not landed (agent/s3-unicorn); xtemu only", "disagree"):
+            receipt = dict(outcome="accepted", source_sha256="0" * 64, engines=["xtemu"], dual_engine=dual)
+            with self.assertRaisesRegex(ValueError, "both engines"):
+                validations.record(book, None, [], "c3-unchanged", "x.c", receipt)
+        self.assertEqual(book["validations"], {})
+
+    def test_status_ignores_a_single_engine_row(self):
+        from . import validations
+        import tempfile, json as _json
+        spec = type("S", (), {"name": "f"})()
+        saved = validations.fixture_digest
+        validations.fixture_digest = lambda spec, cases: "d"
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "v.json"
+                row = dict(kind="c3-unchanged", source="x.c", source_sha256="0" * 64, fixture="d", engines=["xtemu"],
+                           dual_engine="pending")
+                path.write_text(_json.dumps(dict(target=validations.catalog.TARGET, validations={"f": [row]})))
+                self.assertFalse(validations.status(spec, [], path)[0])
+                row.update(engines=["xtemu", "unicorn"], dual_engine="agree")
+                path.write_text(_json.dumps(dict(target=validations.catalog.TARGET, validations={"f": [row]})))
+                self.assertTrue(validations.status(spec, [], path)[0])
+        finally:
+            validations.fixture_digest = saved
+
+
 class GradedSourceValidation(unittest.TestCase):
     """The graded-source validation kind (ruling 2026-12-06): base accepted and every wrong-C mutant rejected."""
     SOURCE = ("#include <stdint.h>\n"

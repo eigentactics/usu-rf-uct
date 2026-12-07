@@ -51,6 +51,9 @@ def record(book, spec, cases, kind, source, receipt, substitutions=None, wrong_c
     """Add to `book` that `source` was accepted under the current fixture of `spec`."""
     if kind not in KINDS or receipt.get("outcome") != "accepted":
         raise ValueError("only an accepted grade of a known-correct source validates a fixture")
+    if receipt.get("dual_engine") != "agree":
+        # the dual-engine rule: an engine that is missing ("pending") or disagrees validates nothing
+        raise ValueError(f"a validation needs both engines in agreement, not {receipt.get('dual_engine')!r}")
     if kind == "graded-source":
         if not wrong_c or not wrong_c.get("tried") or wrong_c.get("rejected") != wrong_c["tried"]:
             raise ValueError("a graded-source validation needs every wrong-C mutant of the source rejected")
@@ -74,7 +77,7 @@ def status(spec, cases=None, path=None):
     cases = spec.cases() if cases is None else cases
     rows = load(path)["validations"].get(spec.name, [])
     digest = fixture_digest(spec, list(cases))
-    good = [row for row in rows if row["fixture"] == digest]
+    good = [row for row in rows if row["fixture"] == digest and row.get("dual_engine") == "agree"]
     if good:
         return True, good
     return False, UNVALIDATED + (" (a recorded acceptance is for an earlier version of the fixture)" if rows else "")
