@@ -115,6 +115,8 @@ def rv32_object(source_text, name):
 def verify_objects():
     problems, checked = [], 0
     git = (ROOT / ".git").exists()
+    shallow = git and subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True,
+                                     text=True).stdout.strip() == "true"
     for path, r in receipts():
         chain = r["source"].get("published_rebind")
         if not chain:
@@ -128,7 +130,9 @@ def verify_objects():
         if git:
             before = subprocess.run(["git", "show", f"{chain[0]['commit']}^:{rel}"], cwd=ROOT, capture_output=True)
             if before.returncode:
-                problems.append(f"{key}: cannot read {rel} before {chain[0]['commit'][:10]}")
+                problems.append(f"{key}: cannot read {rel} before {chain[0]['commit'][:10]}"
+                                + (" (shallow clone: verify-objects needs full history, e.g. fetch-depth: 0)"
+                                   if shallow else ""))
             elif rv32_object(before.stdout, name) != chain[0]["rv32_object_sha256"]:
                 problems.append(f"{key}: the source before {chain[0]['commit'][:10]} compiles to another RV32 object")
         checked += 1
