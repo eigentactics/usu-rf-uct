@@ -9,6 +9,7 @@ import importlib.util
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -108,20 +109,32 @@ class FakeSerial:
         return item
 
 
+class FakeSerialException(OSError):
+    pass
+
+
 class SleepWindowTest(unittest.TestCase):
+    # Patch the module's whole `serial` name: in a full discover run, tests of run_ab install a stub
+    # `serial` module before this file loads it, and the stub has neither Serial nor SerialException.
+    def setUp(self):
+        patch = mock.patch.object(cpp, "serial", types.SimpleNamespace(Serial=FakeSerial,
+                                                                     SerialException=FakeSerialException))
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def lines(self, scripts, seconds=1.5, assert_lines=False):
         FakeSerial.scripts = scripts
         FakeSerial.opened = []
         port = mock.Mock()
         port.exists.return_value = True
         out = []
-        with mock.patch.object(cpp.serial, "Serial", FakeSerial), mock.patch.object(cpp.time, "sleep"):
+        with mock.patch.object(cpp.time, "sleep"):
             for line in cpp.serial_lines(port, cpp.time.monotonic() + seconds, assert_lines):
                 out.append(line)
         return out
 
     def test_announced_window_reconnects(self):
-        lost = cpp.serial.SerialException("device disconnected")
+        lost = FakeSerialException("device disconnected")
         out = self.lines([[b"SLEEPWINDOW ms=500\n", lost], [b"LS after 0\n"]])
         self.assertIn(b"HOST serial reconnected after an announced sleep window", out)
         self.assertIn(b"LS after 0", out)
@@ -144,8 +157,8 @@ class SleepWindowTest(unittest.TestCase):
         self.assertEqual(FakeSerial.opened[0], (False, False))  # the board's own port: unchanged
 
     def test_unannounced_loss_still_raises(self):
-        lost = cpp.serial.SerialException("device disconnected")
-        with self.assertRaises(cpp.serial.SerialException):
+        lost = FakeSerialException("device disconnected")
+        with self.assertRaises(FakeSerialException):
             self.lines([[b"ordinary line\n", lost], [b"never read\n"]])
 
 
