@@ -49,11 +49,15 @@ def kind(source):
 # not defined by any object; attributing them to the input section at their address names an
 # arbitrary owner that changes with the layout (C3 reach: __global_pointer$ landed in trc_data.c.obj
 # in a UART-console build). They are left out.
+# The map prints PROVIDE lines whether or not they take effect, so a name is left out only when no
+# input object defines it: an object's definition is a bare "0xADDR  name" line under its input
+# section, with no "=" (fail-closed: an object-defined name that is also PROVIDEd stays audited).
 LINKER_ASSIGNMENT = re.compile(r"^\s+0x[0-9a-f]+\s+(?:PROVIDE \()?([A-Za-z_.$][A-Za-z0-9_.$]*)\s+=", re.M)
+OBJECT_DEFINITION = re.compile(r"^\s+0x[0-9a-f]+\s+([A-Za-z_.$][A-Za-z0-9_.$]*)\s*$", re.M)
 
 
 def linker_assigned(map_text):
-    return set(LINKER_ASSIGNMENT.findall(map_text))
+    return set(LINKER_ASSIGNMENT.findall(map_text)) - set(OBJECT_DEFINITION.findall(map_text))
 
 
 def definitions(build):

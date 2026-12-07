@@ -25,6 +25,15 @@ class ShadowAudit(unittest.TestCase):
         assigned = audit_module["linker_assigned"](text)
         self.assertEqual(assigned, {"__global_pointer$", "_iram_start"})
 
+    def test_object_defined_symbol_that_is_also_provided_stays_audited(self):
+        # PROVIDE lines are printed whether or not they take effect: an object's own definition wins.
+        text = (" .text.esp_log_timestamp\n"
+                "                0x42001000       0x20 esp-idf/main/libmain.a(log_override.c.obj)\n"
+                "                0x42001000                esp_log_timestamp\n"
+                "                0x42001000                PROVIDE (esp_log_timestamp = 0x40000000)\n"
+                "                0x3fc94000                __global_pointer$ = (. + 0x800)\n")
+        self.assertEqual(audit_module["linker_assigned"](text), {"__global_pointer$"})
+
     def test_kinds(self):
         self.assertEqual(kind(C_DATA), "c")
         self.assertEqual(kind(IDF_CAL), "idf")
