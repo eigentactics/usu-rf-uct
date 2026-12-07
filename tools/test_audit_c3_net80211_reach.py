@@ -131,6 +131,28 @@ class PromoteReachTest(unittest.TestCase):
             self.assertEqual(receipt["observations"][0]["caller"], "caller_a")
             self.assertEqual(receipt["observations"][0]["evidence"], "evidence/c3-rust-21/link-audit.json")
 
+    def test_reearned_receipt_drops_observations_of_an_older_object(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = self.fixture(root)
+            # an earlier audit of a different object for port_x, then one of the same object
+            for name, digest in (("old", "e" * 64), ("same", "a" * 64)):
+                earlier = json.loads(path.read_text())
+                earlier["functions"]["port_x"]["object_sha256"] = digest
+                (root / f"evidence/c3-rust-{name}").mkdir(parents=True)
+                (root / f"evidence/c3-rust-{name}/link-audit.json").write_text(json.dumps(earlier))
+            (root / "receipts").mkdir()
+            observation = {"method": "trace", "image_sha256": "b" * 64, "caller": "c", "site": "0x42000000",
+                           "workload": "w", "result": "pass", "date": "2026-12-01"}
+            (root / "receipts/port_x.json").write_text(json.dumps({"observations": [
+                {**observation, "evidence": "evidence/c3-rust-old/link-audit.json"},
+                {**observation, "evidence": "evidence/c3-rust-same/link-audit.json"}]}))
+            self.run_promote(root, path)
+            receipt = json.loads((root / "receipts/port_x.json").read_text())
+            self.assertEqual([o["evidence"] for o in receipt["observations"]],
+                             ["evidence/c3-rust-same/link-audit.json", "evidence/c3-rust-21/link-audit.json"])
+            self.assertEqual(receipt["observations_total"], 2)
+
     def test_failed_run_or_changed_object_promotes_nothing(self):
         for kwargs in ({"outcome": "fail"}, {"object_sha256": "d" * 64}):
             with tempfile.TemporaryDirectory() as tmp:
