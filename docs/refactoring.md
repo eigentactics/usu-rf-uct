@@ -41,19 +41,20 @@ python3 -B tools/regress.py -j 12           # every graded body, ~2 min on 12 co
 
 It dispatches each ledger entry to the verifier that knows it (rv32-capacity,
 leaf-campaign, parallel-rate, parallel-channel, channel-policy, parallel-queue,
-rate-negotiation). As of 2026-12-06 two early scan-record pilots
+rate-negotiation). At main `063c2982` (2026-12-06) two early scan-record pilots
 (`wifi_copy_ap_record`, `wifi_get_ap_record_process`) have no host grade and are
 listed as board-only; the ledger does not credit their board evidence either
-(`candidate`, `reach-unclear`). The other 1,220 `libnet80211.a` bodies are graded:
+(`candidate`, `reach-unclear`). The other 1,220 `libnet80211.a` bodies were graded:
 1,120 `strong` and 100 `partial` (branch sites excused only by the exemption
-table). 1,213 of them are recorded as passing under `C3_STRICT_LOGS=1` with no
-log difference (`--archive libnet80211.a`); the seven graded on 2026-12-06 have
-no strict-log record.
+table). 1,213 of them were recorded as passing under `C3_STRICT_LOGS=1` with no
+log difference (`--archive libnet80211.a`); the seven graded on 2026-12-06 had
+no strict-log record. The README's coverage table has the current split.
 
 These results were obtained on the development case pools, which are not
 published; a regenerated pool is not the graded one (`docs/RELEASE.md`, "Tier 3
-and the case pools"). 38 of the 1,222 bodies have published raw receipts; the
-other grades are historical and cannot be reproduced from this tree.
+and the case pools"). 38 of the 1,222 bodies had published raw receipts at that
+commit; a grade whose receipt is marked historical cannot be reproduced from
+this tree.
 
 Deliberate mutations it catches: a field offset off by one
 (`wifi_set_rx_policy`), `<=` changed to `<` (`cnx_node_search`) and a dropped
