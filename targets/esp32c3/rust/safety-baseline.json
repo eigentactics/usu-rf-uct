@@ -1,0 +1,230 @@
+{
+  "ieee80211_action.rs": {
+    "lines": 73,
+    "unsafe_blocks": 2,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 2,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_action_vendor.rs": {
+    "lines": 641,
+    "unsafe_blocks": 25,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 27,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_core.rs": {
+    "lines": 309,
+    "unsafe_blocks": 60,
+    "undocumented_unsafe": 60,
+    "unsafe_fns": 17,
+    "denies": [
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_crypto.rs": {
+    "lines": 465,
+    "unsafe_blocks": 18,
+    "undocumented_unsafe": 1,
+    "unsafe_fns": 20,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_crypto_ccmp.rs": {
+    "lines": 243,
+    "unsafe_blocks": 10,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 12,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_crypto_gcmp.rs": {
+    "lines": 146,
+    "unsafe_blocks": 8,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 8,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_crypto_legacy.rs": {
+    "lines": 198,
+    "unsafe_blocks": 10,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 10,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_crypto_sms4.rs": {
+    "lines": 150,
+    "unsafe_blocks": 8,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 8,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_debug.rs": {
+    "lines": 270,
+    "unsafe_blocks": 5,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 5,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_ftm.rs": {
+    "lines": 439,
+    "unsafe_blocks": 81,
+    "undocumented_unsafe": 81,
+    "unsafe_fns": 24,
+    "denies": [
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_hostap.rs": {
+    "lines": 691,
+    "unsafe_blocks": 43,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 38,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_ht_member.rs": {
+    "lines": 2199,
+    "unsafe_blocks": 445,
+    "undocumented_unsafe": 445,
+    "unsafe_fns": 54,
+    "denies": [
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_ie_vendor.rs": {
+    "lines": 242,
+    "unsafe_blocks": 13,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 11,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_input.rs": {
+    "lines": 265,
+    "unsafe_blocks": 13,
+    "undocumented_unsafe": 3,
+    "unsafe_fns": 12,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_nvs_member.rs": {
+    "lines": 586,
+    "unsafe_blocks": 97,
+    "undocumented_unsafe": 97,
+    "unsafe_fns": 28,
+    "denies": []
+  },
+  "ieee80211_power.rs": {
+    "lines": 180,
+    "unsafe_blocks": 7,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 7,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_proto.rs": {
+    "lines": 48,
+    "unsafe_blocks": 3,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 1,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_rfid.rs": {
+    "lines": 79,
+    "unsafe_blocks": 5,
+    "undocumented_unsafe": 0,
+    "unsafe_fns": 5,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_sta_member.rs": {
+    "lines": 781,
+    "unsafe_blocks": 150,
+    "undocumented_unsafe": 150,
+    "unsafe_fns": 39,
+    "denies": [
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "ieee80211_timer.rs": {
+    "lines": 238,
+    "unsafe_blocks": 34,
+    "undocumented_unsafe": 34,
+    "unsafe_fns": 17,
+    "denies": [
+      "clippy::arithmetic_side_effects",
+      "clippy::indexing_slicing",
+      "clippy::unwrap_used"
+    ]
+  },
+  "lib.rs": {
+    "lines": 15331,
+    "unsafe_blocks": 2973,
+    "undocumented_unsafe": 2973,
+    "unsafe_fns": 429,
+    "denies": [
+      "unsafe_op_in_unsafe_fn"
+    ]
+  },
+  "wl_offchan.rs": {
+    "lines": 907,
+    "unsafe_blocks": 205,
+    "undocumented_unsafe": 205,
+    "unsafe_fns": 32,
+    "denies": []
+  }
+}

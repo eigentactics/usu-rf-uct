@@ -413,4 +413,113 @@ class SimplicityParity(unittest.TestCase):
             self.assertFalse((output / CONFIG).exists())
 
 
+class EngineFidelity(unittest.TestCase):
+    """A memory hook inside an IT block must not disturb the instructions after it.
+
+    Unicorn restores the IT state into xPSR before a memory hook and never
+    clears it.  Unrepaired, the first instruction of the next translated
+    block runs as a stale IT slot: skipped when the condition has become
+    false, or executed without setting flags.
+    """
+
+    def run_words(self, words, arguments):
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE
+
+        code = b"".join(int(word, 16).to_bytes(2, "little") for word in words.split())
+        return execute(code, bytes(PAGE), arguments, 0x25, instruction_budget=32)
+
+    def test_instruction_after_a_hooked_it_load_is_not_skipped(self):
+        from oracle.armv8m.spec import RAM
+
+        # cmp r0,#0; it hi; ldrhi r3,[r1]; cmp r2,#9 (HI now false); b 1f; nop; 1: movs r0,#5; bx lr
+        observation, visited = self.run_words("2800 bf88 680b 2a09 e000 bf00 2005 4770", (1, RAM + 0x100, 0, 0))
+        self.assertIn(0xc, visited)
+        self.assertEqual(observation.result, 5)
+
+    def test_instruction_after_a_hooked_it_store_sets_flags(self):
+        from oracle.armv8m.spec import RAM
+
+        # cmp r0,#0; it hi; strhi r3,[r1]; b 1f; nop; 1: lsls r0,r2,#31 (Z set); it eq; moveq r0,#7; bx lr
+        for access in ("600b", "680b"):
+            with self.subTest(access=access):
+                observation, _ = self.run_words(f"2800 bf88 {access} e000 bf00 07d0 bf08 2007 4770",
+                                                (1, RAM + 0x100, 0, 0))
+                self.assertEqual(observation.result, 7)
+
+    # The cases below put a hooked access before later slots of its IT block.  Each runs unsplit
+    # and with the instruction after an access on a translation-page boundary, where Unicorn
+    # must start a new block and take the remaining IT state from xPSR.  r0 points at a RAM
+    # word holding 0x100 (the next word holds 0x77), r1 = 0x1000, r2 = 5, and r3 picks the
+    # condition: `cmp r3, #0` is EQ for 0.  Every sequence ends in
+    # `ite eq; moveq r0,#0x10; movne r0,#0x20; adds r0,r0,r2`, so the result also says whether
+    # the flags of the compare survived the block.
+    BOUNDARY = 0x11000      # a page boundary for 1 KiB and for 4 KiB translation pages
+    TAIL = "bf0c 2010 2020 1880"
+
+    def run_placed(self, words, split, condition):
+        """Run with the instruction at byte offset `split` on a page boundary (None: unsplit).
+        Returns the result and the two RAM words."""
+        from unicorn import UC_ARCH_ARM, UC_HOOK_BLOCK, UC_MODE_MCLASS, UC_MODE_THUMB, UC_PROT_EXEC, UC_PROT_READ, Uc
+        from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_R0, UC_ARM_REG_R3, UC_ARM_REG_SP
+        from oracle.armv8m.engine import ARM_M33_MODEL, CODE, RETURN_OFFSET, execute
+        from oracle.armv8m.spec import PAGE, RAM
+
+        code = b"".join(int(word, 16).to_bytes(2, "little") for word in words.split())
+        base = CODE if split is None else self.BOUNDARY - split
+        ram = bytearray(PAGE)
+        ram[0x100:0x108] = (0x100).to_bytes(4, "little") + (0x77).to_bytes(4, "little")
+        arguments = (RAM + 0x100, 0x1000, 5, condition)
+        if split is not None:
+            # The premise of the split cases: the translator does start a block at the boundary.
+            plain = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+            plain.ctl_set_cpu_model(ARM_M33_MODEL)
+            plain.mem_map(base & -PAGE, 3 * PAGE, UC_PROT_READ | UC_PROT_EXEC)
+            plain.mem_write(base, code)
+            plain.mem_map(RAM, PAGE)
+            plain.mem_write(RAM, bytes(ram))
+            starts = []
+            plain.hook_add(UC_HOOK_BLOCK, lambda core, address, size, _: starts.append(address))
+            for register, value in zip(range(UC_ARM_REG_R0, UC_ARM_REG_R3 + 1), arguments):
+                plain.reg_write(register, value)
+            plain.reg_write(UC_ARM_REG_SP, RAM + PAGE - 16)
+            plain.reg_write(UC_ARM_REG_LR, (base + RETURN_OFFSET) | 1)
+            plain.emu_start(base | 1, base + RETURN_OFFSET, count=32)
+            self.assertIn(self.BOUNDARY, starts)
+        observation, _ = execute(code, bytes(ram), arguments, 0x25, instruction_budget=32, code_base=base)
+        return (observation.result, int.from_bytes(observation.memory[0x100:0x104], "little"),
+                int.from_bytes(observation.memory[0x104:0x108], "little"))
+
+    def check_placements(self, words, splits, expected):
+        for split in (None, *splits):
+            for condition, wanted in expected.items():
+                with self.subTest(split=split, condition=condition):
+                    self.assertEqual(self.run_placed(words, split, condition), wanted)
+
+    def test_later_then_slot_after_a_hooked_load(self):
+        # cmp r3,#0; itt eq; ldreq r1,[r0]; addeq r2,#1; ...; add r0,r1; bx lr
+        # EQ: r1 = 0x100 and r2 = 6, and the 16-bit add inside the block leaves Z set.
+        self.check_placements(f"2b00 bf04 6801 3201 {self.TAIL} 4408 4770", (6,),
+                              {0: (0x10 + 6 + 0x100, 0x100, 0x77), 1: (0x20 + 5 + 0x1000, 0x100, 0x77)})
+
+    def test_else_slot_after_a_hooked_store(self):
+        # cmp r3,#0; ite ne; strne r1,[r0]; addeq r2,#1; ...; bx lr
+        # NE stores and must skip the add; EQ skips the store and must add.
+        self.check_placements(f"2b00 bf14 6001 3201 {self.TAIL} 4770", (6,),
+                              {0: (0x10 + 6, 0x100, 0x77), 1: (0x20 + 5, 0x1000, 0x77)})
+
+    def test_four_slots_with_two_hooked_accesses(self):
+        # cmp r3,#0; itttt eq; ldreq r1,[r0]; addeq r2,#1; streq r2,[r0,#4]; addeq r2,#1; ...; add r0,r1; bx lr
+        # Split after the load, and after the store.  EQ: 6 is stored, then r2 = 7.
+        self.check_placements(f"2b00 bf01 6801 3201 6042 3201 {self.TAIL} 4408 4770", (6, 10),
+                              {0: (0x10 + 7 + 0x100, 0x100, 6), 1: (0x20 + 5 + 0x1000, 0x100, 0x77)})
+
+    def test_block_split_after_a_hooked_last_slot(self):
+        # cmp r3,#0; it eq; ldreq r1,[r0]; adds r2,#1; ...; add r0,r1; bx lr
+        # The add is outside the block: it must run and clear Z, so the tail takes its NE arm.
+        # Unrepaired, the split case ran it as a stale EQ slot that keeps Z, and returned 0x116.
+        self.check_placements(f"2b00 bf08 6801 3201 {self.TAIL} 4408 4770", (6,),
+                              {0: (0x20 + 6 + 0x100, 0x100, 0x77), 1: (0x20 + 6 + 0x1000, 0x100, 0x77)})
+
+
 _needs.apply(globals())
