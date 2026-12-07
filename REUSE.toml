@@ -22,7 +22,7 @@ SPDX-License-Identifier = "LicenseRef-Palladium-Rule-1.0"
 # Pinned SHA-256 lists. Their bytes feed verifier fingerprints and line parsers that take every
 # line as "<digest>  <path>", so they carry no comment header.
 [[annotations]]
-path = ["sdk/*.sha256", "oracle/xtensa/oracle-proto/inputs.sha256"]
+path = ["sdk/*.sha256", "oracle/xtensa/oracle-proto/inputs.sha256", "evidence/*/*.sha256"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Bethany Long <bethanylong.x90@gmail.com>"
 SPDX-License-Identifier = "LicenseRef-Palladium-Rule-1.0"

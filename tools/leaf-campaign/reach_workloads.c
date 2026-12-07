@@ -33,6 +33,13 @@
  * own BSSID as the one peer. Every operation stays on the rig channel: the one switch-channel TX
  * frame goes to the rig AP on C3_SCAN_CHANNEL.
  *
+ * C3_LIGHT_SLEEP (opt-in; then only this phase runs; the build enables CONFIG_PM_ENABLE and tickless
+ * idle in both images): Wi-Fi with light sleep. Four timer-bounded esp_light_sleep_start() windows of
+ * 500 ms while associated in modem sleep, then an 8 s window of automatic light sleep with host
+ * traffic. The C3's USB-Serial-JTAG link drops during light sleep, so each window is announced first
+ * ("SLEEPWINDOW ms=N": capture-passive-pair reopens the port inside it) and results are logged only
+ * after the link is back.
+ *
  * "CAND reach ..." lines carry results both stacks must agree on (verify-candidate-workloads.py
  * compares them with retail line by line); "CANDINFO reach ..." lines carry RF-dependent counts.
  */
@@ -385,6 +392,59 @@ static esp_err_t reach_espnow_sweep(void)
 }
 #endif
 
+#ifdef C3_LIGHT_SLEEP
+#include "esp_pm.h"
+#include "esp_sleep.h"
+
+/* Light sleep drops the USB-Serial-JTAG link: give the host time to reopen the port before logging. */
+#define REACH_USB_BACK_MS 1500
+
+static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
+{
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "ls ps min-modem");
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    esp_err_t results[4];
+    esp_sleep_wakeup_cause_t causes[4];
+    for (int i = 0; i < 4; i++) {
+        printf("SLEEPWINDOW ms=%d\n", 500 + 300);  /* the host reopens the port when this has passed */
+        fflush(stdout);
+        vTaskDelay(pdMS_TO_TICKS(50));
+        esp_sleep_enable_timer_wakeup(500 * 1000);
+        results[i] = esp_light_sleep_start();
+        causes[i] = esp_sleep_get_wakeup_cause();
+        vTaskDelay(pdMS_TO_TICKS(REACH_USB_BACK_MS));
+    }
+    /* Logged together after the last window: a line printed soon after a wake can be lost while the
+     * USB link recovers. The wake cause depends on the radio (a Wi-Fi event can end the sleep before
+     * the timer), so it is information, not a comparison. */
+    vTaskDelay(pdMS_TO_TICKS(REACH_USB_BACK_MS));
+    for (int i = 0; i < 4; i++) {
+        printf("CAND reach ls explicit %d err=0x%x\n", i, (unsigned)results[i]);
+        printf("CANDINFO reach ls explicit %d cause=%d\n", i, (int)causes[i]);
+    }
+    wifi_ap_record_t info;
+    printf("CAND reach ls explicit associated=%d\n", esp_wifi_sta_get_ap_info(&info) == ESP_OK);
+
+    /* Automatic light sleep between beacons, with downlink arriving while the board sleeps. */
+    esp_pm_config_t pm = {.max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true};
+    reach_host("traffic", mac, 3);
+    printf("SLEEPWINDOW ms=%d\n", 8000 + 300);
+    fflush(stdout);
+    vTaskDelay(pdMS_TO_TICKS(50));
+    esp_err_t on = esp_pm_configure(&pm);
+    vTaskDelay(pdMS_TO_TICKS(8000));
+    pm.light_sleep_enable = false;
+    esp_err_t off = esp_pm_configure(&pm);
+    vTaskDelay(pdMS_TO_TICKS(REACH_USB_BACK_MS));
+    printf("CAND reach ls auto on err=0x%x off err=0x%x\n", (unsigned)on, (unsigned)off);
+    printf("CAND reach ls auto associated=%d\n", esp_wifi_sta_get_ap_info(&info) == ESP_OK);
+    unsigned up = reach_uplink(ap, mac, 200, 1500, 600);
+    printf("CANDINFO reach ls uplink after auto=%u\n", up);
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "ls ps none");
+    return ESP_OK;
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -392,7 +452,9 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
     REACH_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac), "sta mac");
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, reach_on_event, NULL), "connected handler");
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, reach_on_event, NULL), "disconnected handler");
-#if defined(C3_ESPNOW_SWEEP)
+#if defined(C3_LIGHT_SLEEP)
+    esp_err_t err = reach_light_sleep(ap, mac);
+#elif defined(C3_ESPNOW_SWEEP)
     esp_err_t err = reach_espnow_sweep();
     (void)ap;
 #elif defined(C3_PS_BCAST_PROBE)

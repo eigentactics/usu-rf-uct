@@ -1,0 +1,255 @@
+{
+ "elf_sha256": "ec0c3a474b51c82a628c364f35c501cf79e8ecd628638a5ed8b3957d0a6fec7c",
+ "probe": {
+  "functions": 66,
+  "overflow": 0
+ },
+ "reached": 40,
+ "reached_bodies": [
+  {
+   "caller": "esp_ble_switch_phy_coded",
+   "coverage": "whole",
+   "key": "btdm_switch_phy_coded_impl",
+   "member": "lld.o"
+  },
+  {
+   "caller": "r_llc_rem_con_upd_proc_continue_hack",
+   "coverage": "candidate",
+   "key": "llc_ll_connection_param_rsp_pdu_send",
+   "member": "llc_con_upd.o"
+  },
+  {
+   "caller": "r_rw_crypto_aes_encrypt",
+   "coverage": "candidate",
+   "key": "r_aes_start",
+   "member": "aes.o"
+  },
+  {
+   "caller": "0x40010390",
+   "coverage": "whole",
+   "key": "r_ble_util_buf_acl_tx_elt_get",
+   "member": "ble_util_buf.o"
+  },
+  {
+   "caller": "r_lld_core_init",
+   "coverage": "whole",
+   "key": "r_ble_util_buf_get_rx_buf_nb",
+   "member": "ble_util_buf.o"
+  },
+  {
+   "caller": "r_bt_rma_get_ant_by_act",
+   "coverage": "whole",
+   "key": "r_bt_rma_apply_rule_cs_fmt",
+   "member": "rf_multi_antena.o"
+  },
+  {
+   "caller": "r_rwbtdm_isr_wrapper_hack",
+   "coverage": "whole",
+   "key": "r_btdm_isr",
+   "member": "intc.o"
+  },
+  {
+   "caller": "drain_queue",
+   "coverage": "whole",
+   "key": "r_co_list_pop_front",
+   "member": "co_list.o"
+  },
+  {
+   "caller": "unpack_params",
+   "coverage": "whole",
+   "key": "r_co_util_unpack",
+   "member": "co_utils.o"
+  },
+  {
+   "caller": "r_hci_tl_send",
+   "coverage": "candidate",
+   "key": "r_hci_ble_adv_report_filter_check",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_hci_tx_start",
+   "coverage": "whole",
+   "key": "r_hci_build_le_evt",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_hci_tx_start",
+   "coverage": "whole",
+   "key": "r_hci_fc_check_host_available_nb_acl_packets",
+   "member": "hci_fc.o"
+  },
+  {
+   "caller": "r_llm_cmd_cmp_send",
+   "coverage": "whole",
+   "key": "r_hci_send_2_host",
+   "member": "hci.o"
+  },
+  {
+   "caller": "r_hci_send_2_host",
+   "coverage": "whole",
+   "key": "r_hci_tl_send",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_ke_sleep_check",
+   "coverage": "whole",
+   "key": "r_ke_event_get_all",
+   "member": "ke_event.o"
+  },
+  {
+   "caller": "r_ke_msg_alloc",
+   "coverage": "whole",
+   "key": "r_ke_malloc",
+   "member": "ke_mem.o"
+  },
+  {
+   "caller": "r_rwip_sleep",
+   "coverage": "whole",
+   "key": "r_ke_sleep_check",
+   "member": "ke.o"
+  },
+  {
+   "caller": "ke_state_set_impl",
+   "coverage": "whole",
+   "key": "r_ke_task_saved_update",
+   "member": "ke_task.o"
+  },
+  {
+   "caller": "r_llc_hci_con_upd_info_send",
+   "coverage": "candidate",
+   "key": "r_llc_con_plan_set_update",
+   "member": "llc_con_upd.o"
+  },
+  {
+   "caller": "r_llc_rem_con_upd_proc_continue_hack",
+   "coverage": "candidate",
+   "key": "r_llc_hci_con_param_req_evt_send",
+   "member": "llc_con_upd.o"
+  },
+  {
+   "caller": "0x40010592",
+   "coverage": "whole",
+   "key": "r_llc_hci_nb_cmp_pkts_evt_send",
+   "member": "llc_hci.o"
+  },
+  {
+   "caller": "0x4000d546",
+   "coverage": "whole",
+   "key": "r_llc_proc_err_ind",
+   "member": "llc.o"
+  },
+  {
+   "caller": "r_llc_loc_phy_upd_proc_continue_hack",
+   "coverage": "whole",
+   "key": "r_llc_proc_unreg",
+   "member": "llc.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "candidate",
+   "key": "r_llc_sk_gen",
+   "member": "llc_encrypt.o"
+  },
+  {
+   "caller": "r_sch_prog_end_isr_handler",
+   "coverage": "candidate",
+   "key": "r_lld_adv_frm_cbk",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_lld_adv_start",
+   "coverage": "candidate",
+   "key": "r_lld_adv_start_set_cs",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "candidate",
+   "key": "r_lld_con_data_flow_set",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_start",
+   "coverage": "whole",
+   "key": "r_lld_con_set_tx_power",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "0x40011f3e",
+   "coverage": "whole",
+   "key": "r_lld_con_tx_len_update_for_rate",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_evt_start_cbk",
+   "coverage": "whole",
+   "key": "r_lld_instant_proc_end",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "hci_le_add_dev_to_rslv_list_cmd_handler",
+   "coverage": "whole",
+   "key": "r_lld_res_list_add",
+   "member": "lld.o"
+  },
+  {
+   "caller": "r_lld_rxdesc_check_hack",
+   "coverage": "whole",
+   "key": "r_lld_rxdesc_check",
+   "member": "lld.o"
+  },
+  {
+   "caller": "hci_le_set_addr_resol_en_cmd_handler",
+   "coverage": "whole",
+   "key": "r_llm_is_non_con_act_ongoing_check",
+   "member": "llm_hci.o"
+  },
+  {
+   "caller": "lld_con_estab_ind_handler_hack",
+   "coverage": "whole",
+   "key": "r_llm_plan_elt_get",
+   "member": "llm.o"
+  },
+  {
+   "caller": "r_rwip_init",
+   "coverage": "whole",
+   "key": "r_misc_init",
+   "member": "misc.o"
+  },
+  {
+   "caller": "r_rwip_crypt_evt_handler",
+   "coverage": "candidate",
+   "key": "r_rw_crypto_aes_result_handler",
+   "member": "aes.o"
+  },
+  {
+   "caller": "r_ke_event_schedule_impl",
+   "coverage": "candidate",
+   "key": "r_rwip_crypt_evt_handler",
+   "member": "rwip_driver.o"
+  },
+  {
+   "caller": "r_rwip_reset",
+   "coverage": "whole",
+   "key": "r_sch_plan_init",
+   "member": "sch_plan.o"
+  },
+  {
+   "caller": "r_rwip_reset",
+   "coverage": "whole",
+   "key": "r_sch_prog_init",
+   "member": "sch_prog.o"
+  },
+  {
+   "caller": "btdm_controller_init",
+   "coverage": "whole",
+   "key": "r_sdk_config_set_hl_derived_opts",
+   "member": "sdk_config_hl.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 11,
+  "whole": 29
+ },
+ "schema": "c3-reach-coverage/1"
+}

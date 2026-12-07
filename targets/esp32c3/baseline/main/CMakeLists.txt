@@ -60,7 +60,8 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     $<$<BOOL:${C3_CANDIDATE3_WORKLOADS}>:C3_CANDIDATE3_WORKLOADS>
     $<$<BOOL:${C3_REACH_WORKLOADS}>:C3_REACH_WORKLOADS>
     $<$<BOOL:${C3_PS_BCAST_PROBE}>:C3_PS_BCAST_PROBE>
-    $<$<BOOL:${C3_ESPNOW_SWEEP}>:C3_ESPNOW_SWEEP>)
+    $<$<BOOL:${C3_ESPNOW_SWEEP}>:C3_ESPNOW_SWEEP>
+    $<$<BOOL:${C3_LIGHT_SLEEP}>:C3_LIGHT_SLEEP>)
 if(C3_CANDIDATE3_WORKLOADS)
     # esp_wps.h and esp_eap_client.h for the wpa2-hostapd steps.
     target_link_libraries(${COMPONENT_LIB} PRIVATE idf::wpa_supplicant)

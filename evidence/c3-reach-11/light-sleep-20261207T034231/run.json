@@ -1,0 +1,25 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": 0.0,
+  "set": 0
+ },
+ "channel": 1,
+ "images": {
+  "retail": "2c1b2844c10697ee4acb567f177ec434377bfe3c46e86a441dce2ebb8b4f52b9",
+  "source": "8d8c9f405b048726ea5fcfe0dc32f1c43351e728542bf52f7abee80c363fe228"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "open",
+ "softap_client": false,
+ "workload_flags": [
+  "cand",
+  "cand2",
+  "console=uart0",
+  "coverage=libpp.a,libphy.a,libcoexist.a,libcore.a",
+  "extra",
+  "host-traffic",
+  "light-sleep",
+  "reach",
+  "uninstrumented=naked+coverage_unsafe"
+ ]
+}

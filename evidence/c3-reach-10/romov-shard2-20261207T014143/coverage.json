@@ -1,0 +1,201 @@
+{
+ "elf_sha256": "386cdfb3849359b10605e1e570004ec3ca8d5af8288fce76a9cae19f6f6e02ba",
+ "probe": {
+  "functions": 60,
+  "overflow": 0
+ },
+ "reached": 31,
+ "reached_bodies": [
+  {
+   "caller": "r_llc_hci_command_handler_hack",
+   "coverage": "whole",
+   "key": "hci_rd_rem_ver_info_cmd_handler",
+   "member": "llc_ver_exch.o"
+  },
+  {
+   "caller": "r_llc_loc_dl_upd_proc_continue",
+   "coverage": "whole",
+   "key": "llc_ll_length_req_pdu_send",
+   "member": "llc_dl_upd.o"
+  },
+  {
+   "caller": "r_lld_llcp_rx_ind_handler_hack",
+   "coverage": "whole",
+   "key": "r_ble_util_buf_rx_free",
+   "member": "ble_util_buf.o"
+  },
+  {
+   "caller": "bt_rf_coex_cfg_overwrite",
+   "coverage": "whole",
+   "key": "r_bt_rf_coex_cfg_set",
+   "member": "rf_coexist.o"
+  },
+  {
+   "caller": "r_rwip_init",
+   "coverage": "whole",
+   "key": "r_bt_rma_init",
+   "member": "rf_multi_antena.o"
+  },
+  {
+   "caller": "recalculate_duration",
+   "coverage": "whole",
+   "key": "r_co_ble_pkt_dur_in_us",
+   "member": "co_utils.o"
+  },
+  {
+   "caller": "r_hci_build_cc_evt",
+   "coverage": "whole",
+   "key": "r_co_util_pack",
+   "member": "co_utils.o"
+  },
+  {
+   "caller": "r_rf_em_init",
+   "coverage": "whole",
+   "key": "r_emi_get_mem_addr_by_offset",
+   "member": "emi.o"
+  },
+  {
+   "caller": "r_hci_tl_hci_pkt_handler",
+   "coverage": "candidate",
+   "key": "r_hci_acl_tx_data_received",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_hci_tx_start",
+   "coverage": "whole",
+   "key": "r_hci_build_cs_evt",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_ke_event_schedule_impl",
+   "coverage": "whole",
+   "key": "r_hci_tl_hci_tx_done_evt_handler",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_hci_tl_cmd_hdr_rx_evt_handler",
+   "coverage": "whole",
+   "key": "r_ke_event_clear",
+   "member": "ke_event.o"
+  },
+  {
+   "caller": "r_rwip_init",
+   "coverage": "whole",
+   "key": "r_ke_init",
+   "member": "ke.o"
+  },
+  {
+   "caller": "r_ke_task_saved_update",
+   "coverage": "whole",
+   "key": "r_ke_queue_extract",
+   "member": "ke_queue.o"
+  },
+  {
+   "caller": "r_ke_init",
+   "coverage": "whole",
+   "key": "r_ke_task_init",
+   "member": "ke_task.o"
+  },
+  {
+   "caller": "r_llm_init",
+   "coverage": "whole",
+   "key": "r_ke_timer_clear",
+   "member": "ke_timer.o"
+  },
+  {
+   "caller": "hci_rd_rem_ver_info_cmd_handler",
+   "coverage": "whole",
+   "key": "r_llc_cmd_stat_send",
+   "member": "llc_hci.o"
+  },
+  {
+   "caller": "0x40011ee0",
+   "coverage": "whole",
+   "key": "r_llc_hci_le_phy_upd_cmp_evt_send",
+   "member": "llc_phy_upd.o"
+  },
+  {
+   "caller": "0x4000e35a",
+   "coverage": "whole",
+   "key": "r_llc_loc_dl_upd_proc_continue",
+   "member": "llc_dl_upd.o"
+  },
+  {
+   "caller": "r_llc_pref_param_compute_eco",
+   "coverage": "candidate",
+   "key": "r_llc_pref_param_compute",
+   "member": "llc_con_upd.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "whole",
+   "key": "r_llc_proc_timer_pause_set",
+   "member": "llc.o"
+  },
+  {
+   "caller": "r_lld_adv_adv_data_set_hack",
+   "coverage": "whole",
+   "key": "r_lld_adv_adv_data_set",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_lld_con_frm_isr_eco",
+   "coverage": "whole",
+   "key": "r_lld_con_frm_isr",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "0x40011fee",
+   "coverage": "whole",
+   "key": "r_lld_con_phys_update",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_rx_hack",
+   "coverage": "whole",
+   "key": "r_lld_con_rx_llcp_check",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_data_len_update",
+   "coverage": "whole",
+   "key": "r_lld_con_tx_len_update",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_res_list_add",
+   "coverage": "whole",
+   "key": "r_lld_ral_search",
+   "member": "lld.o"
+  },
+  {
+   "caller": "lld_adv_end_ind_handler_hack",
+   "coverage": "whole",
+   "key": "r_llm_is_dev_connected",
+   "member": "llm.o"
+  },
+  {
+   "caller": "r_lld_con_sched_hack",
+   "coverage": "whole",
+   "key": "r_rwip_active_check",
+   "member": "rwip_driver.o"
+  },
+  {
+   "caller": "r_rwip_timer_hus_handler_hack",
+   "coverage": "whole",
+   "key": "r_rwip_timer_hus_handler",
+   "member": "rwip_driver.o"
+  },
+  {
+   "caller": "r_llc_con_plan_set_update",
+   "coverage": "whole",
+   "key": "r_sch_plan_rem",
+   "member": "sch_plan.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 2,
+  "whole": 29
+ },
+ "schema": "c3-reach-coverage/1"
+}

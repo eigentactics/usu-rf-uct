@@ -30,6 +30,12 @@ class S3FillVariants(unittest.TestCase):
         self.assertEqual(summary["entries"], len(self.run["entries"]))
         self.assertEqual(summary["stack_fill_runs"], sum(r["stack_fill_runs"] for r in self.run["entries"].values()))
 
+    def test_supplements_name_their_rows_commit_and_engines(self):
+        for sup in self.run.get("supplements", []):
+            self.assertEqual(set(sup), {"entries", "recorded_in_commit", "date", "reason", "engine_identities"})
+            self.assertTrue(sup["entries"] and set(sup["entries"]) <= set(self.run["entries"]))
+            self.assertEqual(set(sup["engine_identities"]), set(self.run["engine_identities"]))
+
     def test_every_strong_entry_was_in_the_run_or_graded_since_with_the_variants(self):
         # grades recorded from 2026-12-06 on (oracle/xtensa/oracle/receipt.py) run the variants themselves
         later = []

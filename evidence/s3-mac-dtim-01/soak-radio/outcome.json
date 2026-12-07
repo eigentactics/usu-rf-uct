@@ -1,0 +1,1304 @@
+{
+ "labels": {
+  "retail": "retail coex-station",
+  "ours_radio": "retail MAC with strong libphy and all libcoexist (7b671e56): the recommended configuration"
+ },
+ "images": {
+  "ours_radio": {
+   "runs": 12,
+   "failed": 0,
+   "image_sha256": [
+    "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0"
+   ],
+   "probes": 36,
+   "probe_failures": 0,
+   "load_failures": 0,
+   "runs_with_missed_unicast_arp": 0
+  },
+  "retail": {
+   "runs": 12,
+   "failed": 0,
+   "image_sha256": [
+    "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8"
+   ],
+   "probes": 36,
+   "probe_failures": 0,
+   "load_failures": 0,
+   "runs_with_missed_unicast_arp": 0
+  }
+ },
+ "runs": [
+  {
+   "round": 1,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.17,
+     "ok": true
+    },
+    {
+     "seconds": 0.25,
+     "ok": true
+    },
+    {
+     "seconds": 0.33,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.1,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 1,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.17,
+     "ok": true
+    },
+    {
+     "seconds": 1.06,
+     "ok": true
+    },
+    {
+     "seconds": 0.23,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.15,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 2,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.11,
+     "ok": true
+    },
+    {
+     "seconds": 0.3,
+     "ok": true
+    },
+    {
+     "seconds": 0.26,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.11,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 2,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.18,
+     "ok": true
+    },
+    {
+     "seconds": 0.23,
+     "ok": true
+    },
+    {
+     "seconds": 0.27,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.11,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 3,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.12,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.21,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 3,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.19,
+     "ok": true
+    },
+    {
+     "seconds": 0.21,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.21,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 4,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.3,
+     "ok": true
+    },
+    {
+     "seconds": 0.12,
+     "ok": true
+    },
+    {
+     "seconds": 0.2,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.21,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 4,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.11,
+     "ok": true
+    },
+    {
+     "seconds": 1.63,
+     "ok": true
+    },
+    {
+     "seconds": 0.12,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.21,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 5,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.2,
+     "ok": true
+    },
+    {
+     "seconds": 0.26,
+     "ok": true
+    },
+    {
+     "seconds": 0.27,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.11,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 5,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.08,
+     "ok": true
+    },
+    {
+     "seconds": 0.25,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.11,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 6,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.07,
+     "ok": true
+    },
+    {
+     "seconds": 0.33,
+     "ok": true
+    },
+    {
+     "seconds": 0.28,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 6,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.08,
+     "ok": true
+    },
+    {
+     "seconds": 0.28,
+     "ok": true
+    },
+    {
+     "seconds": 0.26,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.11,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 7,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.26,
+     "ok": true
+    },
+    {
+     "seconds": 0.27,
+     "ok": true
+    },
+    {
+     "seconds": 0.21,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 7,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.25,
+     "ok": true
+    },
+    {
+     "seconds": 0.25,
+     "ok": true
+    },
+    {
+     "seconds": 0.17,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.22,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 8,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.26,
+     "ok": true
+    },
+    {
+     "seconds": 0.22,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 8,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.16,
+     "ok": true
+    },
+    {
+     "seconds": 0.29,
+     "ok": true
+    },
+    {
+     "seconds": 0.19,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 9,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.29,
+     "ok": true
+    },
+    {
+     "seconds": 0.25,
+     "ok": true
+    },
+    {
+     "seconds": 0.18,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 9,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.15,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    },
+    {
+     "seconds": 0.85,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 10,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.17,
+     "ok": true
+    },
+    {
+     "seconds": 0.23,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 10,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.17,
+     "ok": true
+    },
+    {
+     "seconds": 0.23,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.23,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 11,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.14,
+     "ok": true
+    },
+    {
+     "seconds": 0.33,
+     "ok": true
+    },
+    {
+     "seconds": 0.19,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.12,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 11,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.39,
+     "ok": true
+    },
+    {
+     "seconds": 0.16,
+     "ok": true
+    },
+    {
+     "seconds": 0.19,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.23,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 12,
+   "image": "ours_radio",
+   "image_sha256": "9f35c11897ef4382f0849471a7a77b8476f5c07d5145da67a22f40de39def0b0",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.1,
+     "ok": true
+    },
+    {
+     "seconds": 0.26,
+     "ok": true
+    },
+    {
+     "seconds": 0.21,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 1,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.13,
+    "missed_unicast": 0
+   }
+  },
+  {
+   "round": 12,
+   "image": "retail",
+   "image_sha256": "5bdb13ad5af431d2c499c40795bbe3dc52c42892ecd41b41ae60e1c1e4a189c8",
+   "outcome": "passed",
+   "load": {
+    "hello": {
+     "requests": 30,
+     "ok": 30,
+     "failures": {}
+    },
+    "blob": {
+     "requests": 2,
+     "ok": 2,
+     "failures": {}
+    },
+    "echo": {
+     "requests": 5,
+     "ok": 5,
+     "failures": {}
+    },
+    "delay": {
+     "requests": 0,
+     "ok": 0,
+     "failures": {}
+    }
+   },
+   "idle_probes": [
+    {
+     "seconds": 0.13,
+     "ok": true
+    },
+    {
+     "seconds": 0.23,
+     "ok": true
+    },
+    {
+     "seconds": 0.24,
+     "ok": true
+    }
+   ],
+   "disconnects": 0,
+   "resets": 0,
+   "panics": 0,
+   "arp_from_idle": {
+    "host_requests": {
+     "unicast": 1,
+     "broadcast": 0
+    },
+    "first_reply_s": 0.13,
+    "missed_unicast": 0
+   }
+  }
+ ]
+}
