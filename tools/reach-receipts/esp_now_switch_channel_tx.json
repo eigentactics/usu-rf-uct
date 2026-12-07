@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "esp_now_switch_channel_tx",
+ "body": {
+  "archive": "libespnow.a",
+  "archive_sha256": "5e12275896a7d56ca2cef900ad8a0a8a6dc8a0279c58bf4a7bf55f996620c226",
+  "member": "espnow.o",
+  "section": ".text.esp_now_switch_channel_tx",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "93d2102720ad869e34a1fe3f5caaed5665d05e765e5f1a83874a06cfd37978f4",
+   "caller": "reach_espnow_sweep",
+   "site": null,
+   "workload": "c3-reach-07/espnow-sweep-20261207T001457",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-07/espnow-sweep-20261207T001457/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

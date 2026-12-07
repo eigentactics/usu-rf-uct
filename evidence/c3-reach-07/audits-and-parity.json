@@ -1,0 +1,50 @@
+{
+ "coverage_build": {
+  "archive_out_failures": [],
+  "data_verify_retail_data": 0,
+  "graded_built_failing": 0,
+  "libespnow_out": true,
+  "link_owners": {
+   "linked_ledger_bodies": 1616,
+   "owner_unknown": 0,
+   "retail_owned": 0
+  },
+  "retail_wifi_code_bytes": 0,
+  "shadow": {
+   "c_shadows_idf": 0,
+   "idf_default_not_c": 0
+  },
+  "source_image_sha256": "93d2102720ad869e34a1fe3f5caaed5665d05e765e5f1a83874a06cfd37978f4"
+ },
+ "uninstrumented_parity": {
+  "_doc": "The same workload on the archive-out source image built without C3_COVERAGE (coordinator ruling).",
+  "audits": {
+   "archive_out_failures": [],
+   "data_verify_retail_data": 0,
+   "graded_built_failing": 0,
+   "libespnow_out": true,
+   "link_owners": {
+    "linked_ledger_bodies": 1616,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_wifi_code_bytes": 0,
+   "shadow": {
+    "c_shadows_idf": 0,
+    "idf_default_not_c": 0
+   },
+   "source_image_sha256": "09af409b04976161f7519104dcb90168b427df0cb2570b52b2829a179cbcf013"
+  },
+  "cand_lines": 102,
+  "cand_lines_match": true,
+  "images": {
+   "retail": "2f1ac3a19adc3f8b72382701539130785013979c39fadc471e7214b0ea369aa6",
+   "source": "09af409b04976161f7519104dcb90168b427df0cb2570b52b2829a179cbcf013"
+  },
+  "outcome": {
+   "retail": "passed",
+   "source": "passed"
+  },
+  "problems": []
+ }
+}
