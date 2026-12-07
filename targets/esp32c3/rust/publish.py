@@ -53,6 +53,13 @@ def source_inputs_sha256(inputs):
     return hashlib.sha256(encoded).hexdigest()
 
 
+def mutation_sweep(raw):
+    """The negative control as the raw receipt records it: verify.py tries one empty-body mutant per
+    body and accepts only if a case catches it (negative_control_case)."""
+    caught = raw.get("negative_control_case") is not None
+    return {"caught": int(caught), "survivors": int(not caught), "tried": 1}
+
+
 def reduced_receipt(name, row, raw, manifest_sha256):
     build = raw["candidate_build"]
     inputs = build["inputs"]
@@ -82,7 +89,7 @@ def reduced_receipt(name, row, raw, manifest_sha256):
         "historical": False,
         "language": "rust",
         "ledger_key": name,
-        "mutation_sweep": {"caught": 1, "survivors": 0, "tried": 1},
+        "mutation_sweep": mutation_sweep(raw),
         "oracle": {
             "family": "rv32",
             "oracle_files_sha256": hashlib.sha256(
@@ -139,6 +146,8 @@ def main():
         raw = json.loads(raw_path.read_text())
         if raw.get("outcome") != "accepted" or raw.get("function") != name:
             raise SystemExit(f"{raw_path}: not an accepted receipt for {name}")
+        if raw.get("negative_control_case") is None:
+            raise SystemExit(f"{raw_path}: accepted without a caught empty-body mutant")
         build = raw["candidate_build"]
         inputs = build["inputs"]
         coverage = old.get(name, {}).get("coverage", "candidate")

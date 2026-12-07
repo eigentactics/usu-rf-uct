@@ -11,16 +11,21 @@ in this repository.
 
 ## The rules (coordinator, 2026-12-06)
 
-- **Match retail on its defined input domain.** Every port keeps the full RV32 differential oracle
-  and mutation gate. No verifier is relaxed.
+- **Match retail on its defined input domain.** Every port passes the RV32 differential oracle in
+  its normal mode, with its negative control: one empty-body mutant per body, caught. No verifier is
+  relaxed for Rust. Strict-log mode, which most C entries record, is **not yet run for Rust**: a
+  2026-12-06 audit regrade found three ports whose log output differs from retail
+  (`addba_response_txcb`, `get_channel_max_bandwidth`, `scan_add_ssid_do.constprop.0`). Open.
 - **Where retail is memory-unsafe on malformed input, Rust is safe instead.** Out-of-bounds reads
   and writes, and overflow, are examples. Each such case is a *named security divergence*, with:
   - a witness input showing retail's unsafe behaviour;
   - a test of the Rust behaviour.
 
   It is graded as a divergence, never as a match.
-- **No panics in shipped code.** `unsafe` is confined to a documented ABI boundary per member.
-  Input-facing code is linted against panicking indexing, unchecked arithmetic and unwraps.
+- **No panics in shipped code** (checked on every tier-2 archive build). The goal beyond that is
+  `unsafe` confined to a documented ABI boundary per member, and input-facing code linted against
+  panicking indexing, unchecked arithmetic and unwraps. That is not yet true of most of the crate:
+  see the unsafe posture and the Clippy sweep below.
 
 ## What is enforced now
 
@@ -38,10 +43,13 @@ in this repository.
 `python3 -B tools/rust_safety_audit.py report` counts each module's `unsafe {` blocks. It counts
 a block as undocumented when no `// SAFETY:` comment is within the four lines above it.
 
-- At the baseline, **4,049 of 4,215 blocks were undocumented.**
-- 14 small modules are fully documented and carry all three input-path denies
-  (`clippy::arithmetic_side_effects`, `clippy::indexing_slicing`, `clippy::unwrap_used`). They
-  cover the action, vendor-IE, crypto, input, power, RFID, hostap and debug ports.
+- At the baseline, **4,049 of 4,215 blocks were undocumented** (4,049 of 4,395 on 2026-12-06,
+  after the station ports).
+- 12 small modules were fully documented and carried all three input-path denies
+  (`clippy::arithmetic_side_effects`, `clippy::indexing_slicing`, `clippy::unwrap_used`); 13
+  today, with `ieee80211_sta_rx.rs`. Three more carry the denies with undocumented blocks left:
+  `ieee80211_crypto.rs` (1), `ieee80211_input.rs` (3) and `ieee80211_timer.rs` (34).
+- `lib.rs`, which holds most ports, declares no input-path deny.
 - Most undocumented blocks are in:
   - `lib.rs` (2,973);
   - `ieee80211_ht_member.rs` (445);
@@ -130,7 +138,14 @@ The ports covered:
 - CSA, cipher selectors, and the STA/AP receive callbacks.
 
 **Results.**
-- **No `rust-fault` in any scope**, on any of the 41 ports.
+- **No `rust-fault` in the `frame` or `null-pointer` scope**, on any of the 41 ports. In the
+  `arguments` scope a 60 s seed-1 re-run (claims audit, 2026-12-06) finds `rust-fault` in
+  `ccmp_decap` (1), `gcmp_decap` (2) and `tkip_decap` (1), and `differs` in those three and
+  `sms4_decap` and `ieee80211_decap`. See the triage table: on the inputs replayed so far, the
+  frame-descriptor pointer is null and the header-length argument is 64 KiB or more, a value no
+  caller passes. Both bodies then read wild addresses; retail's happens to be mapped in the
+  emulator. Classified out of domain; still open until every example is replayed. The campaign's
+  own reports are not published.
 - **Two port-fidelity defects found and fixed**, by the `differs` class:
   - `ieee80211_parse_wapi`, reachable from a peer's element length;
   - `scan_parse_ht2040_coex`, a state-word width mismatch.
@@ -154,6 +169,7 @@ The ports covered:
 | `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture hole is closed: see Fuzzer-found oracle cases. |
 | `ieee80211_parse_rsn` | `differs` | Driven by arena 0x8c4–0x8c6, which looks like configuration state, not frame bytes. To classify. |
 | `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | **Port overread, fixed; first named divergence.** The port read each element's length before its ID, so with one byte left it read one past the frame where retail did not. Retail itself reads that byte when the last byte is a lone ID 221: see `DIV-recv_action_vendor_esp_now-1` below. The port now rejects first. Regraded and accepted; a 60 s re-fuzz shows no overread. |
+| `ccmp_decap`, `gcmp_decap`, `tkip_decap` (and `differs` in these, `sms4_decap`, `ieee80211_decap`) | `rust-fault`, `differs` (arguments scope) | **Out of domain; open.** Found by the claims audit's 60 s re-run. In each example replayed so far (2026-12-06) the receive buffer's descriptor pointer is null and the header-length argument is at least 0x10000; callers pass the 802.11 header length. Masked to its low 16 bits, both bodies fault at the same wild address. Unmasked, both read `null + header length`, which lands in memory the emulator maps for retail's code path but not at the address Rust computes. Replaying every example and the `ieee80211_decap` `differs` rows is still to do. |
 
 ## Fuzzer-found oracle cases
 

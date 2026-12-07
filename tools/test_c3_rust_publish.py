@@ -91,5 +91,14 @@ class StableObjectReceiptTest(unittest.TestCase):
         self.assertNotIn("source_inputs_sha256", row)
 
 
+class MutationSweepTest(unittest.TestCase):
+    def test_reduced_receipt_states_the_raw_negative_control(self):
+        self.assertEqual(publish.mutation_sweep({"negative_control_case": 3}),
+                         {"caught": 1, "survivors": 0, "tried": 1})
+        self.assertEqual(publish.mutation_sweep({"negative_control_case": None}),
+                         {"caught": 0, "survivors": 1, "tried": 1})
+        self.assertEqual(publish.mutation_sweep({}), {"caught": 0, "survivors": 1, "tried": 1})
+
+
 if __name__ == "__main__":
     unittest.main()
