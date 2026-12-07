@@ -8,15 +8,33 @@
  },
  "branch_coverage": "7/7",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_beacon_monitor_tbtt_allowed",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_beacon_monitor_tbtt_allowed.c",
   "published_sha256": "56f606e734bfc6d03b5fe0e47876a8469c62923bd77ba533c9ef32c5b02e5a18",
-  "sha256": "68a1f2c2139b7691bbc608c88aa7966fa303140d6d60a49d0571fc32366648e1"
+  "sha256": "56f606e734bfc6d03b5fe0e47876a8469c62923bd77ba533c9ef32c5b02e5a18"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

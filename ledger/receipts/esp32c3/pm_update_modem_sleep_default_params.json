@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_update_modem_sleep_default_params",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_update_modem_sleep_default_params.c",
   "published_sha256": "0c343ec002bf04a5991288613ec4ee07bc1791c3c2a41b786071f4a3bccb424b",
-  "sha256": "5e2773bf4ed546af0c6b23b2e519f3145b5005fc61c57eacd3ea106e5016b699"
+  "sha256": "0c343ec002bf04a5991288613ec4ee07bc1791c3c2a41b786071f4a3bccb424b"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

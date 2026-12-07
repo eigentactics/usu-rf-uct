@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 3,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_beacon_offset_add_total_counter",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_beacon_offset_add_total_counter.c",
   "published_sha256": "4a2cd0f9d2bf085d12f94ac6785ef7189d46c1dbb644c6a6f6a480237a61a373",
-  "sha256": "b09b8b0266c86c552fe2622e30bc2d104633e7b6e9efd4e2b99c43e5b626feda"
+  "sha256": "4a2cd0f9d2bf085d12f94ac6785ef7189d46c1dbb644c6a6f6a480237a61a373"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

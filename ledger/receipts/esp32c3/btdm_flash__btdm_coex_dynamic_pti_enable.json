@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 10,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::btdm_coex_dynamic_pti_enable",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_coex_dynamic_pti_enable.c",
   "published_sha256": "bf162af04f31f168197a3fe81e418da9e0ec841c35aac4a4fd07144506e18e7e",
-  "sha256": "1e3e24818814fbb99f1ba187d802419699824e0f83deb53654973d2507a8be61"
+  "sha256": "bf162af04f31f168197a3fe81e418da9e0ec841c35aac4a4fd07144506e18e7e"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

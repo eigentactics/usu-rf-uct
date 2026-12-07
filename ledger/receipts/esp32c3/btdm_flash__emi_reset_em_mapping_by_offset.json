@@ -8,15 +8,33 @@
  },
  "branch_coverage": "10/14",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "a53a44d7df121c57cfa76d5003ce11677853a5ef616d1460ef2e60bf1392fdec"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::emi_reset_em_mapping_by_offset",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "a7c1c10d2e3a50267af66f329a12912c441c151945b6295103cd4db04fd09f32",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/emi_reset_em_mapping_by_offset.c",
   "published_sha256": "35ba7c75a455e8fd6318f0b01a3c28f4c98e185ae29f30b5187c929fd8a25f98",
-  "sha256": "73c4190880de48ea0c02ad03ee97ba8c28c090ef6e23d39bede533e35d5cc3c9"
+  "sha256": "35ba7c75a455e8fd6318f0b01a3c28f4c98e185ae29f30b5187c929fd8a25f98"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

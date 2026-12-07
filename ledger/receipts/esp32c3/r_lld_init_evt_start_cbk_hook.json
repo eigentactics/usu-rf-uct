@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "r_lld_init_evt_start_cbk_hook",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "c7d6c04fa99adbf152d4f8d5b70f6e9a545abdfc65eac09d78cd1f5d7a69c6fa",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_init_evt_start_cbk_hook.c",
   "published_sha256": "1b01d14194dcde7ba5fc8b886b8051047b8692dc71fd2f508a661eb250830732",
-  "sha256": "6ccd8c6f4fbb29f9f3a808ad51df5c1286ac8f30ee74f55041d83bdca6086feb"
+  "sha256": "1b01d14194dcde7ba5fc8b886b8051047b8692dc71fd2f508a661eb250830732"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

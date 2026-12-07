@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_enable_send_wake_null_on_channel",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_enable_send_wake_null_on_channel.c",
   "published_sha256": "9cacde8e3053134ff8d04cd6b36a73ca1eebbd2103f67823cabd75e24b62aebb",
-  "sha256": "0d6deef4200f9c51257ed533c5be33397e36f0354bbbbf497a9b15d585f121c8"
+  "sha256": "9cacde8e3053134ff8d04cd6b36a73ca1eebbd2103f67823cabd75e24b62aebb"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

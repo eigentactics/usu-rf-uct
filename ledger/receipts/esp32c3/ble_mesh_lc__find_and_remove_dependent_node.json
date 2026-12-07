@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.find_and_remove_dependent_node"
  },
- "branch_coverage": "8/8",
+ "branch_coverage": "7/8",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 13,
+  "digest": "b00c1907ed989d1090b203edb44c9eeebfd1717839e45344b48ca2242a8bc339"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::find_and_remove_dependent_node",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7dba41bdf57fb133c8d656335349862db5c14fed2d5abfe3c3eae8e3a445da92",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/find_and_remove_dependent_node.c",
   "published_sha256": "6e19e73b5706c7ec084a46b2a62563ccc22d08f5016e6f25c20a6092bcc4d098",
-  "sha256": "bf8b29f49a2452ca6321ea50cf8628ec960bdd6ed988e827a53233dde7662597"
+  "sha256": "6e19e73b5706c7ec084a46b2a62563ccc22d08f5016e6f25c20a6092bcc4d098"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

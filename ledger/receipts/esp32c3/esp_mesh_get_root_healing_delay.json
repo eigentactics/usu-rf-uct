@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_get_root_healing_delay",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "fc2a7cbee8502c7a100dd92196f0d124320719fedd2fdb4be67507e6fd9b4953",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_root_healing_delay.c",
   "published_sha256": "e79dfc66def9f78f2ac905017104e518bae4339adc2d2e3b18ade98d133158f6",
-  "sha256": "50b7e115a7bb98e22a9b3d69fe3f71419253920ad94f2ba9d3b05606ca3e2330"
+  "sha256": "e79dfc66def9f78f2ac905017104e518bae4339adc2d2e3b18ade98d133158f6"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

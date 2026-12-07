@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/8",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "route_announce_timeout_process",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "32316b27876dff1100999b22e5cb58c3f6dc7ec64db013755a35cd5cd4222fec",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/route_announce_timeout_process.c",
   "published_sha256": "ce6f2c04d1cba5f011dec1867a52441bedc1ed993dcaf81e17721f71b00d1b63",
-  "sha256": "1a0776f3b04e142967154a39b0565253d7a77038a86764102261560d18286688"
+  "sha256": "ce6f2c04d1cba5f011dec1867a52441bedc1ed993dcaf81e17721f71b00d1b63"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

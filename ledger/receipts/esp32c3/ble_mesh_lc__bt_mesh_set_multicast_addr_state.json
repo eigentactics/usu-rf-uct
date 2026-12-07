@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.bt_mesh_set_multicast_addr_state"
  },
- "branch_coverage": "5/5",
+ "branch_coverage": "2/5",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 23,
+  "digest": "e69515b9dd423b76bd42d15ff36a82cf25e2809d3c641642e296f1d2197ecf7b"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_set_multicast_addr_state",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "a33d5afe524a4edd24f3149769e25153ca9bd9b23179444c0989227ada0d89a0",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_set_multicast_addr_state.c",
   "published_sha256": "b2fee5c9f159e87289a79cb62cde159cc88d307a76552f0520d895c51e2257e9",
-  "sha256": "6b410adba74d3d2f5a6139ae3f1bd98bd39329df148c35328f13efa7327a9230"
+  "sha256": "b2fee5c9f159e87289a79cb62cde159cc88d307a76552f0520d895c51e2257e9"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

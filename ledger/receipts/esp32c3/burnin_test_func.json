@@ -8,15 +8,33 @@
  },
  "branch_coverage": "9/10",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 19,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "burnin_test_func",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "027b528b24fccaf1377e7526a23c48adc3aabac219ac9ba583dfdd9a95b20dbc",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/burnin_test_func.c",
   "published_sha256": "2fbfeae65fbf92bab3538482f3b5fcede6357b1e4adf0d08b22eeadeddd30e2f",
-  "sha256": "eca16754d268341585e0da3fb6245b8ad67a8a28af5e0d2d83a7f56b94dbf07c"
+  "sha256": "2fbfeae65fbf92bab3538482f3b5fcede6357b1e4adf0d08b22eeadeddd30e2f"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

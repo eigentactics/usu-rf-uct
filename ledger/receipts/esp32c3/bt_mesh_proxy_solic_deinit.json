@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 8,
+  "digest": "69c419ee4205c469436469f3e6aa64416c3fed5bf92ceec2d44bf394bba7da5a"
+ },
+ "historical": false,
  "ledger_key": "bt_mesh_proxy_solic_deinit",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "a347ec135d82e673c15091514ec023acb523e06d04ae3860edab0b238751972c",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_proxy_solic_deinit.c",
   "published_sha256": "cc46cf7611cf192830d709701f24960ddad09b6c8580aec62698fd41c98b9473",
-  "sha256": "697516601d27dc0c178e103679ad84c4cab001660e1fbc29bfef3a937eb69b4c"
+  "sha256": "cc46cf7611cf192830d709701f24960ddad09b6c8580aec62698fd41c98b9473"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

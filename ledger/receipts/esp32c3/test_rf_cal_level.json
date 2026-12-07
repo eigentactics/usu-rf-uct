@@ -8,7 +8,7 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
- "date": "2026-11-29",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -26,15 +26,15 @@
  "ledger_key": "test_rf_cal_level",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "f94c73eba004b7715a688415043e3794743654b3ad8379a5a9a9d8658356d0e8",
-  "recorded_in_commit": "a1ae882d6f1bcd7fa289fb68e508bbe29bf06de8"
+  "oracle_files_sha256": "027b528b24fccaf1377e7526a23c48adc3aabac219ac9ba583dfdd9a95b20dbc",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/test_rf_cal_level.c",
   "published_sha256": "f8acf8695d4537bfad7fc0954b87549ce90f04ea84cf7c9e7d5035368bc8d025",
-  "sha256": "5492492ad5b00db0780cb217e70a36c76d891051f4f91c1cf07ea6c754d5abdf"
+  "sha256": "f8acf8695d4537bfad7fc0954b87549ce90f04ea84cf7c9e7d5035368bc8d025"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

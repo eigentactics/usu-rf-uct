@@ -990,6 +990,22 @@ def verify_fixture(fn, d, rm, cm, cases, evidence=None, alt_pair=None, alt_recor
     return fn, "accepted", f"fixture_cases={len(cases)} coverage=all mutant=killed " + evidence_summary(evidence)
 
 
+def oracle_identity(fn, candidate):
+    """The files this grade read, as verify.py's receipts record them (C3 reproducibility, 2026-12-07): this
+    verifier, its assembly support, the repo modules it loaded, and the case file it replayed; plus the
+    candidate's bytes."""
+    import hashlib
+    repo = HERE.parents[1]
+    files = {HERE / "verify_btdm_flash.py", HERE / "support.S", CASE_DIR / f"{fn}.json"}
+    for module in list(sys.modules.values()):
+        path = getattr(module, "__file__", None)
+        if path and Path(path).resolve().is_relative_to(repo) and "site-packages" not in path:
+            files.add(Path(path).resolve())
+    return {"oracle_files": {str(f.relative_to(repo)): hashlib.sha256(f.read_bytes()).hexdigest()
+                             for f in sorted(files) if f.is_file()},
+            "source_sha256": hashlib.sha256(candidate.read_bytes()).hexdigest()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scan-all", action="store_true")
@@ -1005,7 +1021,8 @@ def main():
         evidence = {}
         fn, st, msg = verify_one(args.fn, member, Path(args.cand), args.section, evidence)
         if args.receipt:
-            Path(args.receipt).write_text(json.dumps({"target": fn, "outcome": st, "diagnostic": msg, **evidence},
+            Path(args.receipt).write_text(json.dumps({"target": fn, "outcome": st, "diagnostic": msg, **evidence,
+                                                      **oracle_identity(args.fn, Path(args.cand))},
                                                      indent=2) + "\n")
             raise SystemExit(0 if st == "accepted" else 1)
         print(json.dumps([fn, st, msg], indent=2))

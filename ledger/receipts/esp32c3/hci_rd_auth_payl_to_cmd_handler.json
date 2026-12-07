@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "98f7b90c7a0ba2e36d7f7d2ebf08862d57d20ce666e0ff41dacc889647be1bb2"
+ },
+ "historical": false,
  "ledger_key": "hci_rd_auth_payl_to_cmd_handler",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "1290176a7ea0a30ae357200ff15f3854af1f3c1d817ed80c15cacb329fe19977",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/hci_rd_auth_payl_to_cmd_handler.c",
   "published_sha256": "712837e258eedefec2573c3ff20d8eb04c909fa4b21c892a16a5cf20f40874a6",
-  "sha256": "6123647ebd620d0d607205eae7c3771e3b23cb12818e1cabd999da7a849868db"
+  "sha256": "712837e258eedefec2573c3ff20d8eb04c909fa4b21c892a16a5cf20f40874a6"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

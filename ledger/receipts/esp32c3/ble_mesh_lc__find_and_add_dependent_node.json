@@ -8,15 +8,33 @@
  },
  "branch_coverage": "8/8",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "149cb779f8234d321a6cd3c8bd2699df8d1f9d3be2717f45ca0a2affba02826d"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::find_and_add_dependent_node",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "9962f876efa4a3906e36cab8d3b614e8d4b1c88273d6e8be8e1702baf20e5e32",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/find_and_add_dependent_node.c",
   "published_sha256": "3d1e1d75ad1c63052eb0aec97effcf744c17784134d7c5fc46927d91c86700c0",
-  "sha256": "8faa0aa5502325ad2cc237ede375721056ffdc092ce45487dcb5e8940be31ff2"
+  "sha256": "3d1e1d75ad1c63052eb0aec97effcf744c17784134d7c5fc46927d91c86700c0"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

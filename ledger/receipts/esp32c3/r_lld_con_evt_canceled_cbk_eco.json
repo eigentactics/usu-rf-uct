@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "8e0ad331111c3eec80bc8c51b5c5cab55dc9f6e96eeeb0e27c021fcb6392009b"
+ },
+ "historical": false,
  "ledger_key": "r_lld_con_evt_canceled_cbk_eco",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7d500e8349b8a9dffec9bc43f35acc2219a8599c9fbf875c2cd4d2756ef90074",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_evt_canceled_cbk_eco.c",
   "published_sha256": "e22d97738525ebf2dfdfee79cdf793c4e292e0918a602813ba80d04dbea057ca",
-  "sha256": "5ccc6c4019627b07a32563728907cc14af70ead4ea099a4a41cc28825e0845fc"
+  "sha256": "e22d97738525ebf2dfdfee79cdf793c4e292e0918a602813ba80d04dbea057ca"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

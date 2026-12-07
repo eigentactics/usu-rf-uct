@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 15,
+  "digest": "bbf41ffa203f085f9b9a1b1f1e05331cbd36777cb3f2826e39501d2d1c8fb821"
+ },
+ "historical": false,
  "ledger_key": "hci_vs_set_pref_slave_latency_cmd_handler",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d9385588e7d3d754b360736ac661d7f8c7a3179db42b4356100b338edda4ab80",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/hci_vs_set_pref_slave_latency_cmd_handler.c",
   "published_sha256": "e9125218aafa6adda6d64e151594235d998ad4f0ccc90182ac5d91f279fd47cd",
-  "sha256": "98775baf0ee7a3fb89c085933c1706b0c30819e5e36e5fe034af4774d0d98ae7"
+  "sha256": "e9125218aafa6adda6d64e151594235d998ad4f0ccc90182ac5d91f279fd47cd"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

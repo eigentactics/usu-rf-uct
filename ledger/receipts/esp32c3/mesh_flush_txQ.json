@@ -8,15 +8,33 @@
  },
  "branch_coverage": "5/8",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 17,
+  "digest": "abdb1838762d06defcc3bffcbc30bb78aa5fb516eead61498120bb5d2875965a"
+ },
+ "historical": false,
  "ledger_key": "mesh_flush_txQ",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "54917b8c2159acb951d876f62aececcd44736b74131ef240cbd2bafc69203c50",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_flush_txQ.c",
   "published_sha256": "679b13ab816015c9bcd87d0b64e197b0b728b88a68472e20dc5408bcbc3ba07c",
-  "sha256": "31fa88355798e41b9c65f674bfae45a19ddd75a4c7dcb4b2031485a0e5538f0a"
+  "sha256": "679b13ab816015c9bcd87d0b64e197b0b728b88a68472e20dc5408bcbc3ba07c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

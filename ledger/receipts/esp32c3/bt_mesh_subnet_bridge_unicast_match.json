@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.bt_mesh_subnet_bridge_unicast_match"
  },
- "branch_coverage": "13/13",
+ "branch_coverage": "7/13",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 11,
+  "digest": "76c035cea1e98f88a6a93960804583e11374e2491eee89f389ff3e3c200e9f18"
+ },
+ "historical": false,
  "ledger_key": "bt_mesh_subnet_bridge_unicast_match",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "dbaa0f17e70ce583d3e3036d6361b603e79e5221185a0dba3a23349744593f39",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_subnet_bridge_unicast_match.c",
   "published_sha256": "f822be5ee4f01009e57a076384f522d2806bdb4a3a2c17714e5b551af7c27aea",
-  "sha256": "4b9ed3910051b3958e7515fa8fce5c563fa426a5d20980b26fd3ea6f431d61bc"
+  "sha256": "f822be5ee4f01009e57a076384f522d2806bdb4a3a2c17714e5b551af7c27aea"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

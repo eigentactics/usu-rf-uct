@@ -8,15 +8,33 @@
  },
  "branch_coverage": "9/15",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 10,
+  "digest": "ec63145262223f62e0c176e0b67de5a3fd4123e7796271b090ed1e8749900a52"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_GF_Jacobian_Point_Addition256",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "75a56d1d4f4c1427aca6dd497adb905a4d4d5e51b461069e1dd694b2957c9318",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_GF_Jacobian_Point_Addition256.c",
   "published_sha256": "dddb329d0923ba2e324d32782ecc62b36fbc3e8395acac91901beeec84e537ca",
-  "sha256": "d74144e3149f2e3a31977611bcaf585276812fedb89bf551c9d5617931b12de2"
+  "sha256": "dddb329d0923ba2e324d32782ecc62b36fbc3e8395acac91901beeec84e537ca"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "CMDSTOP_GPIO",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "027b528b24fccaf1377e7526a23c48adc3aabac219ac9ba583dfdd9a95b20dbc",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/CMDSTOP_GPIO.c",
   "published_sha256": "375f0836c7ae6cf14203d619b5177286df4c8df00e1e0c2788dc90cd801cb474",
-  "sha256": "94116130c06fbc1190f7c2538a6ccfb476603d6f34fe7cfd1a169f94234dbf2b"
+  "sha256": "375f0836c7ae6cf14203d619b5177286df4c8df00e1e0c2788dc90cd801cb474"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

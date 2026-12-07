@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.bt_mesh_agg_items_valid"
  },
- "branch_coverage": "8/8",
+ "branch_coverage": "7/8",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 15,
+  "digest": "8027e7b3a77ea17027f54a6ce034d9dbc54c7656acc39f42d926c6869e1e1e28"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_agg_items_valid",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "2c0c3a88589156aad1ffeb582053b853540464bedbcfd74e26ef2dbc680837fb",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_agg_items_valid.c",
   "published_sha256": "1e3358a954d925ab1ea3119d31adcb47d765aad3410d36221afca5e99c383470",
-  "sha256": "d6579d3065dea5fa66d5f02442ab660248e31df12bf11f25dc68e9c74e85548b"
+  "sha256": "1e3358a954d925ab1ea3119d31adcb47d765aad3410d36221afca5e99c383470"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

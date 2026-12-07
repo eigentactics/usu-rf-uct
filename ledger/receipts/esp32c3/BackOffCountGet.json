@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 44,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "BackOffCountGet",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "027b528b24fccaf1377e7526a23c48adc3aabac219ac9ba583dfdd9a95b20dbc",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/BackOffCountGet.c",
   "published_sha256": "8734db70a02a217589ee0dd3be9676c2b2f760fa5b77a6150623f08b2656b522",
-  "sha256": "a8babbe393d7b0a3bd105d5a40e6120127fc1b111792c834b88825b9b043a586"
+  "sha256": "8734db70a02a217589ee0dd3be9676c2b2f760fa5b77a6150623f08b2656b522"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

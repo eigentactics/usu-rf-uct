@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/6",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 6,
+  "digest": "4274fdf98ae989c757ea57b1dfd425bb122e149497fed10c21f1c9499182b36d"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_lld_con_tx_prog_new_packet_coex",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "0e6c8718c627d1580c99754836048e79c33ab8bfbf26ee9d3c469d54b671b0e4",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_tx_prog_new_packet_coex.c",
   "published_sha256": "0bd5596e74a95043423c1dfad5a70e2fa672600eacec3f69daf4065cbca8b214",
-  "sha256": "d5d0c1d48dc8cfa947b670b9eb6ee654cb8ff07edec0fd0127793e2551930b1f"
+  "sha256": "0bd5596e74a95043423c1dfad5a70e2fa672600eacec3f69daf4065cbca8b214"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

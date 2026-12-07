@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.mesh_nwk_manual_networking"
  },
- "branch_coverage": "16/20",
+ "branch_coverage": "18/20",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 47,
+  "digest": "c136fec9b4429b2b19a02bada16c3411ae40cdd635efd72a708408583ed544cd"
+ },
+ "historical": false,
  "ledger_key": "mesh_nwk_manual_networking",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "3d6bc4c0d1341cc4a1fcde21e982aa760451011ce253c446222ed86bb0e7df71",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_nwk_manual_networking.c",
   "published_sha256": "40ddd99d927dd59bdf53e4c12fa71da2a8186744db2d6316b12103d0be2e67f1",
-  "sha256": "f3f08ab75f5c5236db2e2b99926593aa5d2305eda25a0920174d467fd5cd2fe9"
+  "sha256": "40ddd99d927dd59bdf53e4c12fa71da2a8186744db2d6316b12103d0be2e67f1"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

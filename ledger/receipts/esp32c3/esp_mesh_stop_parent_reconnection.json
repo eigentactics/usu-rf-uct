@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "56c62735e9d7cd414f388d339cc98afa04a2269f1ce0b6323b445b1e09039cfd"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_stop_parent_reconnection",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "84f6dc0e16ccb204efaaa194d88d7d45a97fc65d9728ac1fb02d33f042769ab2",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_stop_parent_reconnection.c",
   "published_sha256": "51147ab4bb3ad05c847f582710a559830d333fe1ba6f81cb1d36b7557e5f8eac",
-  "sha256": "e92203bbd0ddf077ddba414778ea0da756e78af522bda297af919392444a8755"
+  "sha256": "51147ab4bb3ad05c847f582710a559830d333fe1ba6f81cb1d36b7557e5f8eac"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

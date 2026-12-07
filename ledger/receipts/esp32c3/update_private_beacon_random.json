@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.update_private_beacon_random"
  },
- "branch_coverage": "4/4",
+ "branch_coverage": "2/4",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 3,
+  "digest": "04c06442e0d4ea50995632eccdc5fed5e8a13f664e7ff4eeaf760eac3ec58777"
+ },
+ "historical": false,
  "ledger_key": "update_private_beacon_random",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "0a1c8ba53bb46d015f79be2ef341e7e08f29d1f2244147952bc9cb9bb85a1ef3",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/update_private_beacon_random.c",
   "published_sha256": "cd34ec8122358c60312d844c1264737e879c5848a4fdc4c5e124e7df063dcbc3",
-  "sha256": "81333f8f8598c1fd610093bb157444cc1c4728228f438464aeef439b4960e0be"
+  "sha256": "cd34ec8122358c60312d844c1264737e879c5848a4fdc4c5e124e7df063dcbc3"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

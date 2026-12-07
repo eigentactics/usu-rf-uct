@@ -8,7 +8,7 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
- "date": "2026-12-02",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -26,15 +26,15 @@
  "ledger_key": "vnd_hci_command_handler_wrapper",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "8cb8ef85b36ee150d708757ef711f0c8957378b65d64c61e892231f1c0e692c7",
-  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+  "oracle_files_sha256": "ab19fa72318f34135dc58e30e512258aaae5ec9f4cdb8ce50e0cb3c47a4632c3",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/vnd_hci_command_handler_wrapper.c",
   "published_sha256": "5d222203dae9ceb1ea97a9e8215f1c0c1957bfb615710917a29ff899a4ab00c3",
-  "sha256": "c2a1428fdc8af2b984329ce3e095892a4eacbcbb0e155220f14073f0c5118a19"
+  "sha256": "5d222203dae9ceb1ea97a9e8215f1c0c1957bfb615710917a29ff899a4ab00c3"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
