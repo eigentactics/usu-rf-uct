@@ -7,28 +7,28 @@
   "section": ".text.get_tone_sar_dout"
  },
  "branch_coverage": "2/2",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
-   "libunicorn.so.2": "283a71686ddca50f",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "1c01b5b5b2e93794e2cb3995a13adcf313352dfbd0ea544782022934b9acd0a4",
+  "case_set_sha256": "5712af6939545a498e946a352f05a94b73617179b575e52c84af3a17318d19df",
   "cases": 46,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 1,
-  "validated": false
+  "digest": "f0777e590d64db1781eb2ba39c19612df15929557f5d401516e1f2fe5ded0625",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "get_tone_sar_dout",
@@ -56,21 +56,21 @@
    }
   },
   "caught": 69,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 0,
+   "equivalent": 1,
    "outside-domain": 1
   },
   "survivors": 2,
   "tried": 71,
-  "unreviewed_survivors": 1
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "897634cf0be26036c8672eeae9fa26598be4b6a84aef8c0312855574c5acccd8",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "bf73d7fd941a6c520a558a35cdf278fc67bf735164395d6ad83479cb4581918e",
+  "recorded_in_commit": "acda65dca6ad153d8f217ade91064b513cf9bf8b"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "closure_sha256": "e1e9693bacd3222c96af821721e8649a5f2885bde07a010dbbd0567f1aab5859",

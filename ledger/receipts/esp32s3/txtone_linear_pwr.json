@@ -7,28 +7,28 @@
   "section": ".text.txtone_linear_pwr"
  },
  "branch_coverage": "4/4",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "a025a9936ab51d77 (commit 03093ea266a4, cc 15.2.0)",
-   "libunicorn.so.2": "8c7b2223f9fa243c",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "844786835137c54041a8fe8e45da6c5d1b78b96447e1bf10f7450b82beac67db",
-  "cases": 109,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 3,
-  "validated": false
+  "case_set_sha256": "546dc5ab2d85d444aca8ab4ac3c67053415fb5abc07e0e64d17772ec9553c53c",
+  "cases": 111,
+  "digest": "bee1547ca5676ed00ddbf5068b1aac42b3ae5f679c47beb005dbe5c00eda84cf",
+  "held": false,
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "txtone_linear_pwr",
@@ -56,21 +56,21 @@
    }
   },
   "caught": 47,
-  "survivor_approval": "none",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 0,
+   "equivalent": 3,
    "outside-domain": 0
   },
   "survivors": 3,
   "tried": 50,
-  "unreviewed_survivors": 3
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "3d3d71fd5f2552aac46f88f433a9e6f90da876dcb302f68db222302866d4701b",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "1adfbc51ad5216f0afa53078fa965231006e5b9c44f5700f527c4bf3eb3a72f9",
+  "recorded_in_commit": "acda65dca6ad153d8f217ade91064b513cf9bf8b"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "closure_sha256": "b37310e644f6e0a03bf95be7dcda4e826aecc6929854dec2076d2922e8abf87d",

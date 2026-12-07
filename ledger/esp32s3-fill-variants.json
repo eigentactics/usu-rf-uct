@@ -15,11 +15,11 @@
   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)"
  },
  "summary": {
-  "entries": 292,
-  "accepted": 292,
-  "dual_engine_agree": 292,
-  "stack_fill_runs": 18264,
-  "arena_seed_runs": 17972,
+  "entries": 299,
+  "accepted": 299,
+  "dual_engine_agree": 299,
+  "stack_fill_runs": 18946,
+  "arena_seed_runs": 18654,
   "arena_seed_skipped": 292
  },
  "entries": {
@@ -148,6 +148,15 @@
    "outcome": "accepted",
    "source_sha256": "0752fa4d9bf71ffd258b2c81b9d157c503587f953067a58bcaf64cb79ba712d3",
    "stack_fill_runs": 110
+  },
+  "bt_txpwr_freq": {
+   "source_sha256": "ea96f12906560309c03268bd9128289ac3a1c87e7e3e041e125f58b078d86274",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 41,
+   "stack_fill_runs": 82,
+   "arena_seed_runs": 82,
+   "arena_seed_skipped": 0
   },
   "btbb_wifi_bb_cfg2": {
    "arena_seed_runs": 26,
@@ -1130,6 +1139,15 @@
    "source_sha256": "279dd559e8e6c43361f898539549f1f676889414ffcf537362e0abc65aa3f106",
    "stack_fill_runs": 80
   },
+  "get_rfrx_sat": {
+   "source_sha256": "7b267dec6362902d92daac6523fbd490c1065e2280ea5d9119da8370de1f87f4",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 18,
+   "stack_fill_runs": 36,
+   "arena_seed_runs": 36,
+   "arena_seed_skipped": 0
+  },
   "get_sar_sig_ref": {
    "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
    "outcome": "accepted",
@@ -1147,6 +1165,15 @@
    "outcome": "accepted",
    "source_sha256": "ebeeb16f8d857ccd1c78ec314f2d989b50589d7fd01119ae85ae8edf03e6de20",
    "stack_fill_runs": 168
+  },
+  "get_tone_sar_dout": {
+   "source_sha256": "d117af7b6216f74917f7b29534857c9341b75d27054d482c55996d1b1d1be03b",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 46,
+   "stack_fill_runs": 92,
+   "arena_seed_runs": 92,
+   "arena_seed_skipped": 0
   },
   "get_txcap_data": {
    "arena_seed_runs": 4,
@@ -1598,6 +1625,15 @@
    "source_sha256": "8a2bafc0ddf5868e8c5d5456f1a6c4c0a1820d4cd1dc2688102b09182ce55389",
    "stack_fill_runs": 28
   },
+  "phy_i2c_init2": {
+   "source_sha256": "7592db4a4b4ff02ca7974816f150b623fd8237ffa341bc9b1da84c549c7b801f",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 75,
+   "stack_fill_runs": 150,
+   "arena_seed_runs": 150,
+   "arena_seed_skipped": 0
+  },
   "phy_init_flag": {
    "arena_seed_runs": 24,
    "arena_seed_skipped": 0,
@@ -1633,6 +1669,15 @@
    "outcome": "accepted",
    "source_sha256": "abc97d523ffc7625a8dd2cd0b242049ab6116bafe0d3242081bf166cbd7aae8e",
    "stack_fill_runs": 70
+  },
+  "phy_param_track": {
+   "source_sha256": "b21a967a9100de9fff2c0bfab41f39f5c5f722565b3df2272b8d6a1139842512",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 36,
+   "stack_fill_runs": 72,
+   "arena_seed_runs": 72,
+   "arena_seed_skipped": 0
   },
   "phy_reg_check": {
    "arena_seed_runs": 36,
@@ -1714,6 +1759,15 @@
    "outcome": "accepted",
    "source_sha256": "f1776446f565485792f159d04e8e9c9a9645c3c21ac742a264432ac157962464",
    "stack_fill_runs": 56
+  },
+  "phy_set_mac_data": {
+   "source_sha256": "b59e94ac7b2deab3ec0665560fb8a9c276795fcd585d69efe7808e26dbd15067",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 14,
+   "stack_fill_runs": 28,
+   "arena_seed_runs": 28,
+   "arena_seed_skipped": 0
   },
   "phy_set_most_tpw": {
    "arena_seed_runs": 48,
@@ -2579,6 +2633,15 @@
    "source_sha256": "d1c42584de46c0eca542d97d8d64b5a237e2274b30b7c04a7d0ddc2c42de7adf",
    "stack_fill_runs": 254
   },
+  "txtone_linear_pwr": {
+   "source_sha256": "a6c2d6ff039071c5dc17407ec61117a732a19bf2b9d9684d77f373f8342fdf1c",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 111,
+   "stack_fill_runs": 222,
+   "arena_seed_runs": 222,
+   "arena_seed_skipped": 0
+  },
   "ulp_ext_code_set": {
    "arena_seed_runs": 80,
    "arena_seed_skipped": 0,
@@ -2669,6 +2732,26 @@
     "ucxt": "ba8ee6d9a0538437",
     "libunicorn.so.2": "05f4cb3b6cf81f78",
     "BUILD_INFO": "c907982f47f85525 (commit 03093ea266a4, cc 13.3.0)"
+   }
+  },
+  {
+   "entries": [
+    "bt_txpwr_freq",
+    "get_rfrx_sat",
+    "get_tone_sar_dout",
+    "phy_i2c_init2",
+    "phy_param_track",
+    "phy_set_mac_data",
+    "txtone_linear_pwr"
+   ],
+   "recorded_in_commit": "acda65dc",
+   "date": "2026-12-06",
+   "reason": "promoted in survivor review 03; the variants ran inside their promotion grades",
+   "engine_identities": {
+    "xtemu": "abf8260eeec7df42",
+    "ucxt": "ba8ee6d9a0538437",
+    "libunicorn.so.2": "fc75d81d05801e84",
+    "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)"
    }
   }
  ]

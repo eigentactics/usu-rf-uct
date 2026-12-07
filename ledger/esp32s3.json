@@ -965,18 +965,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/bt_txpwr_freq.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/bt_txpwr_freq.json",
+   "evidence_strength": "strong",
    "member": "phy_tx_cal.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x23",
+     "replacement": "808b30"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
      "class": "equivalent",
      "offset": "0x45",
      "replacement": "80aa30"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 206/208 caught; 1 survivor(s) classified (1 equivalent), review pending. Graded with --held under a fixture held by 1 unclassified mutation survivor(s); fixture-held, never strong.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Survivors approved in survivor review 03. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 206/208 caught; 2 survivor(s) classified (2 equivalent), review approved.",
    "offset": 20,
    "provisional_questions": [],
    "section": ".text.bt_txpwr_freq",
@@ -984,20 +990,8 @@
    "source_closure_sha256": "c4795c5bf48b2fb1dbe0dacc408cb2f6153979e9a09dd8dd9ed27875ac92859e",
    "source_kind": "claude-writer",
    "source_sha256": "ea96f12906560309c03268bd9128289ac3a1c87e7e3e041e125f58b078d86274",
-   "strength_blockers": [
-    "survivor-review-pending",
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "pending",
-   "unclassified_survivors": [
-    {
-     "kind": "instruction",
-     "now": "xor a8, a11, a8",
-     "offset": "0x23",
-     "replacement": "808b30",
-     "was": "or a8, a11, a8"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "btbb_wifi_bb_cfg2": {
    "archive": "libphy.a",
@@ -5383,24 +5377,36 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/get_rfrx_sat.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/get_rfrx_sat.json",
+   "evidence_strength": "strong",
    "member": "phy_rx_cal.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-03)",
      "class": "equivalent",
      "offset": "0xb",
      "replacement": "20a230"
     },
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-03)",
      "class": "equivalent",
      "offset": "0x11",
      "replacement": "769914"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x26",
+     "replacement": "202064"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x26",
+     "replacement": "202084"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 62/66 caught; 2 survivor(s) classified (2 equivalent), review pending. Graded with --held under a fixture held by 2 unclassified mutation survivor(s); fixture-held, never strong.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Survivors approved in survivor review 03. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 62/66 caught; 4 survivor(s) classified (4 equivalent), review approved.",
    "offset": 4,
    "provisional_questions": [],
    "section": ".text.get_rfrx_sat",
@@ -5408,27 +5414,8 @@
    "source_closure_sha256": "4cf52735d51bb69c8b7b1a829393e2fd12c9bd19b1d2a635e4bdcbc86adc86e1",
    "source_kind": "claude-writer",
    "source_sha256": "7b267dec6362902d92daac6523fbd490c1065e2280ea5d9119da8370de1f87f4",
-   "strength_blockers": [
-    "survivor-review-pending",
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "pending",
-   "unclassified_survivors": [
-    {
-     "kind": "immediate",
-     "now": "extui a2, a2, 0, 7",
-     "offset": "0x26",
-     "replacement": "202064",
-     "was": "extui a2, a2, 0, 8"
-    },
-    {
-     "kind": "immediate",
-     "now": "extui a2, a2, 0, 9",
-     "offset": "0x26",
-     "replacement": "202084",
-     "was": "extui a2, a2, 0, 8"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "get_sar_sig_ref": {
    "archive": "libphy.a",
@@ -5519,18 +5506,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/ledger_coordinator-smoke/get_tone_sar_dout.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/get_tone_sar_dout.json",
+   "evidence_strength": "strong",
    "member": "phy_pwdet.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-03)",
      "class": "outside-domain",
      "offset": "0x5",
      "replacement": "204084"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x27",
+     "replacement": "202084"
     }
    ],
-   "notes": "COORDINATOR-AUTHORED SMOKE SOURCE (written by the coordinator, Claude, from the retail disassembly to validate the harness; not a worker submission). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 69/71 caught; 1 survivor(s) classified (1 outside-domain), review pending. Graded with --held under a fixture held by 1 unclassified mutation survivor(s); fixture-held, never strong.",
+   "notes": "COORDINATOR-AUTHORED SMOKE SOURCE (written by the coordinator, Claude, from the retail disassembly to validate the harness; not a worker submission). COORDINATOR-AUTHORED SMOKE SOURCE (written by the coordinator, Claude, from the retail disassembly to validate the harness; not a worker submission). Survivors approved in survivor review 03. Class (b) domain limit (review 03): arg0 < 2^8, from a caller scan over all 9 pinned archives (the sixth caller, librftest run_rftest_case, is a caller scan only). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 69/71 caught; 2 survivor(s) classified (1 equivalent, 1 outside-domain), review approved.",
    "offset": 8,
    "provisional_questions": [],
    "section": ".text.get_tone_sar_dout",
@@ -5538,20 +5531,8 @@
    "source_closure_sha256": "e1e9693bacd3222c96af821721e8649a5f2885bde07a010dbbd0567f1aab5859",
    "source_kind": "coordinator-smoke",
    "source_sha256": "d117af7b6216f74917f7b29534857c9341b75d27054d482c55996d1b1d1be03b",
-   "strength_blockers": [
-    "survivor-review-pending",
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "pending",
-   "unclassified_survivors": [
-    {
-     "kind": "immediate",
-     "now": "extui a2, a2, 0, 9",
-     "offset": "0x27",
-     "replacement": "202084",
-     "was": "extui a2, a2, 0, 8"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "get_tx_gain_value": {
    "archive": "libphy.a",
@@ -8880,8 +8861,8 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/phy_i2c_init2.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/phy_i2c_init2.json",
+   "evidence_strength": "strong",
    "member": "phy_i2c.o",
    "mutation_survivors": [
     {
@@ -8895,9 +8876,15 @@
      "class": "equivalent",
      "offset": "0xd1",
      "replacement": "d0bd30"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x10f",
+     "replacement": "4040e4"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 724/727 caught; 2 survivor(s) classified (2 equivalent), review approved. Graded with --held under a fixture held by 1 unclassified mutation survivor(s); fixture-held, never strong.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Survivors approved in survivor review 03. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 724/727 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 8,
    "provisional_questions": [],
    "section": ".text.phy_i2c_init2",
@@ -8905,19 +8892,8 @@
    "source_closure_sha256": "2cc74d1e0c6377e4fb13d8583fce9ca661f4156efe391d4edfcb0e93429c7235",
    "source_kind": "claude-writer",
    "source_sha256": "7592db4a4b4ff02ca7974816f150b623fd8237ffa341bc9b1da84c549c7b801f",
-   "strength_blockers": [
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "approved",
-   "unclassified_survivors": [
-    {
-     "kind": "immediate",
-     "now": "extui a4, a4, 0, 15",
-     "offset": "0x10f",
-     "replacement": "4040e4",
-     "was": "extui a4, a4, 0, 16"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "phy_init_flag": {
    "archive": "libphy.a",
@@ -9035,11 +9011,11 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/phy_param_track.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/phy_param_track.json",
+   "evidence_strength": "strong",
    "member": "phy_track.o",
    "mutation_survivors": [],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 69/70 caught; 0 survivor(s) classified (none), review none. Graded with --held under a fixture held by 1 unclassified mutation survivor(s); fixture-held, never strong.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Survivors approved in survivor review 03. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 70/70 caught; 0 survivor(s) classified (none), review none.",
    "offset": 12,
    "provisional_questions": [],
    "section": ".text.phy_param_track",
@@ -9047,19 +9023,8 @@
    "source_closure_sha256": "de0838fe9256bb940d9a02bba6efb89c255f6d334fe717b1f0bac83f5e715ded",
    "source_kind": "claude-writer",
    "source_sha256": "b21a967a9100de9fff2c0bfab41f39f5c5f722565b3df2272b8d6a1139842512",
-   "strength_blockers": [
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "none",
-   "unclassified_survivors": [
-    {
-     "kind": "instruction",
-     "now": "mov.n a11, a5",
-     "offset": "0x34",
-     "replacement": "bd05",
-     "was": "mov.n a10, a5"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "none"
   },
   "phy_reg_check": {
    "archive": "libphy.a",
@@ -10058,18 +10023,24 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/phy_set_mac_data.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/phy_set_mac_data.json",
+   "evidence_strength": "strong",
    "member": "phy_init.o",
    "mutation_survivors": [
     {
-     "approval": "pending",
+     "approval": "claude-subagent-reviewer (s3-review-03)",
      "class": "equivalent",
      "offset": "0x9",
      "replacement": "76980c"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0xf",
+     "replacement": "30a0b1"
     }
    ],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 17/19 caught; 1 survivor(s) classified (1 equivalent), review pending. Graded with --held under a fixture held by 1 unclassified mutation survivor(s); fixture-held, never strong.",
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Survivors approved in survivor review 03. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 17/19 caught; 2 survivor(s) classified (2 equivalent), review approved.",
    "offset": 0,
    "provisional_questions": [],
    "section": ".text.phy_set_mac_data",
@@ -10077,20 +10048,8 @@
    "source_closure_sha256": "6849796a3e65cd5aaf113225ccc1de14ebc8da9b888ff444bc6e6e2a7d1eb3c2",
    "source_kind": "claude-writer",
    "source_sha256": "b59e94ac7b2deab3ec0665560fb8a9c276795fcd585d69efe7808e26dbd15067",
-   "strength_blockers": [
-    "survivor-review-pending",
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "pending",
-   "unclassified_survivors": [
-    {
-     "kind": "instruction",
-     "now": "sra a10, a3",
-     "offset": "0xf",
-     "replacement": "30a0b1",
-     "was": "srl a10, a3"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "phy_set_most_tpw": {
    "archive": "libphy.a",
@@ -41034,11 +40993,30 @@
     "xtemu",
     "unicorn"
    ],
-   "evidence": "oracle/xtensa/oracle/evidence/s3-oracle-fix-02/receipts/claude-writer/txtone_linear_pwr.json",
-   "evidence_strength": "fixture-held",
+   "evidence": "local/s3-lane/promo4/txtone_linear_pwr.json",
+   "evidence_strength": "strong",
    "member": "phy_pwdet.o",
-   "mutation_survivors": [],
-   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 47/50 caught; 0 survivor(s) classified (none), review none. Graded with --held under a fixture held by 3 unclassified mutation survivor(s); fixture-held, never strong.",
+   "mutation_survivors": [
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x25",
+     "replacement": "824100"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x38",
+     "replacement": "303064"
+    },
+    {
+     "approval": "claude-subagent-reviewer (s3-review-03)",
+     "class": "equivalent",
+     "offset": "0x38",
+     "replacement": "303084"
+    }
+   ],
+   "notes": "Written by a Claude writer subagent from the retail disassembly and packet (header in the file). Survivors approved in survivor review 03. Scope condition (review 03): the +0x25 class relies on the caller stack pointer being 16-byte aligned (windowed ABI), so the frame bytes written at a1+0 are not compared as a write set. Graded on xtemu, unicorn only; dual-engine: agree. Retail mutation sweep 47/50 caught; 3 survivor(s) classified (3 equivalent), review approved.",
    "offset": 8,
    "provisional_questions": [],
    "section": ".text.txtone_linear_pwr",
@@ -41046,33 +41024,8 @@
    "source_closure_sha256": "b37310e644f6e0a03bf95be7dcda4e826aecc6929854dec2076d2922e8abf87d",
    "source_kind": "claude-writer",
    "source_sha256": "a6c2d6ff039071c5dc17407ec61117a732a19bf2b9d9684d77f373f8342fdf1c",
-   "strength_blockers": [
-    "fixture-not-ready"
-   ],
-   "survivor_approval": "none",
-   "unclassified_survivors": [
-    {
-     "kind": "instruction",
-     "now": "s8i a8, a1, 0",
-     "offset": "0x25",
-     "replacement": "824100",
-     "was": "s16i a8, a1, 0"
-    },
-    {
-     "kind": "immediate",
-     "now": "extui a3, a3, 0, 7",
-     "offset": "0x38",
-     "replacement": "303064",
-     "was": "extui a3, a3, 0, 8"
-    },
-    {
-     "kind": "immediate",
-     "now": "extui a3, a3, 0, 9",
-     "offset": "0x38",
-     "replacement": "303084",
-     "was": "extui a3, a3, 0, 8"
-    }
-   ]
+   "strength_blockers": [],
+   "survivor_approval": "approved"
   },
   "ulp_code_track": {
    "archive": "libphy.a",

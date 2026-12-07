@@ -197,6 +197,25 @@
     "dual_engine": "agree"
    }
   ],
+  "bt_txpwr_freq": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/bt_txpwr_freq.c",
+    "source_sha256": "ea96f12906560309c03268bd9128289ac3a1c87e7e3e041e125f58b078d86274",
+    "fixture": "70de3853549b4a146e3a1b05347e800ae1d02a7efd79b5df238f8e3e108bf079",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 23,
+     "rejected": 23,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
+    }
+   }
+  ],
   "btbb_wifi_bb_cfg2": [
    {
     "kind": "coordinator-smoke",
@@ -1776,6 +1795,25 @@
     "dual_engine": "agree"
    }
   ],
+  "get_rfrx_sat": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_rfrx_sat.c",
+    "source_sha256": "7b267dec6362902d92daac6523fbd490c1065e2280ea5d9119da8370de1f87f4",
+    "fixture": "f258e2ca1b27fa50c2510e6449c204de8102062a63d5b332917f90b1370cd57a",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 11,
+     "rejected": 11,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
+    }
+   }
+  ],
   "get_sar_sig_ref": [
    {
     "kind": "graded-source",
@@ -1806,6 +1844,25 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "get_tone_sar_dout": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/get_tone_sar_dout.c",
+    "source_sha256": "d117af7b6216f74917f7b29534857c9341b75d27054d482c55996d1b1d1be03b",
+    "fixture": "f0777e590d64db1781eb2ba39c19612df15929557f5d401516e1f2fe5ded0625",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 9,
+     "rejected": 9,
+     "identical_object": 2,
+     "reviewed_equivalent": 0
+    }
    }
   ],
   "get_txcap_data": [
@@ -2496,6 +2553,25 @@
     "dual_engine": "agree"
    }
   ],
+  "phy_i2c_init2": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_i2c_init2.c",
+    "source_sha256": "7592db4a4b4ff02ca7974816f150b623fd8237ffa341bc9b1da84c549c7b801f",
+    "fixture": "f03aa2681b3e15e21ecd9577b8a7849c0cd58200ac960ed94ca18ab604f249df",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 173,
+     "rejected": 173,
+     "identical_object": 3,
+     "reviewed_equivalent": 0
+    }
+   }
+  ],
   "phy_init_flag": [
    {
     "kind": "c3-unchanged",
@@ -2548,6 +2624,25 @@
     "dual_engine": "agree"
    }
   ],
+  "phy_param_track": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_param_track.c",
+    "source_sha256": "b21a967a9100de9fff2c0bfab41f39f5c5f722565b3df2272b8d6a1139842512",
+    "fixture": "750b3db064310544069f290874e1fe275f927d354075df62927019f6bd26bb29",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 6,
+     "rejected": 6,
+     "identical_object": 3,
+     "reviewed_equivalent": 0
+    }
+   }
+  ],
   "phy_reg_check": [
    {
     "kind": "coordinator-smoke",
@@ -2585,6 +2680,25 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "phy_rfcal_data_sub": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_rfcal_data_sub_r.c",
+    "source_sha256": "a40e16bf56006b3d4fffe54f6572f0cc5a32ffd2ed39630ac3ef0d56b86e2cff",
+    "fixture": "20b91df7fb9cd2501bdff85b9fb61ad111503d3eb5bd24a4fc75f2708afe8b84",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 19,
+     "rejected": 19,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
+    }
    }
   ],
   "phy_rx11blr_cfg": [
@@ -2663,6 +2777,25 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   }
+  ],
+  "phy_set_mac_data": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/phy_set_mac_data.c",
+    "source_sha256": "b59e94ac7b2deab3ec0665560fb8a9c276795fcd585d69efe7808e26dbd15067",
+    "fixture": "9c0351d6c18b1a8a657e2b65830017344ec3941527e2cd5724d454a3f6955ca8",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 5,
+     "rejected": 5,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
+    }
    }
   ],
   "phy_set_most_tpw": [
@@ -3283,6 +3416,23 @@
      "tried": 17,
      "rejected": 17,
      "identical_object": 4,
+     "reviewed_equivalent": 0
+    }
+   },
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/ram_tx_pwctrl_background_r.c",
+    "source_sha256": "d6b622b2d8b81c6c9c6e377e9476d624c5d5006b2041afa51a13a9847c7c98a0",
+    "fixture": "c172a52ef3381a161a7f3ce2fbc29ecca709ce75cb0a6c44eea78d57911c1b9c",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 18,
+     "rejected": 18,
+     "identical_object": 1,
      "reviewed_equivalent": 0
     }
    }
@@ -4028,6 +4178,25 @@
     "dual_engine": "agree"
    }
   ],
+  "txtone_linear_pwr": [
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/txtone_linear_pwr.c",
+    "source_sha256": "a6c2d6ff039071c5dc17407ec61117a732a19bf2b9d9684d77f373f8342fdf1c",
+    "fixture": "bee1547ca5676ed00ddbf5068b1aac42b3ae5f679c47beb005dbe5c00eda84cf",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 20,
+     "rejected": 20,
+     "identical_object": 1,
+     "reviewed_equivalent": 0
+    }
+   }
+  ],
   "ulp_ext_code_set": [
    {
     "kind": "coordinator-smoke",
@@ -4078,6 +4247,23 @@
      "unicorn"
     ],
     "dual_engine": "agree"
+   },
+   {
+    "kind": "graded-source",
+    "source": "oracle/xtensa/oracle/candidates/phy/wait_rfpll_cal_end_r.c",
+    "source_sha256": "bb24331e9b2083df4af98a4e798f3d9132c3654648a75867283c628e9b91f32e",
+    "fixture": "de00877b19095b57569ca7a91ad5b4905711701cb15f6744735acb902803611b",
+    "engines": [
+     "xtemu",
+     "unicorn"
+    ],
+    "dual_engine": "agree",
+    "wrong_c": {
+     "tried": 18,
+     "rejected": 18,
+     "identical_object": 0,
+     "reviewed_equivalent": 0
+    }
    }
   ],
   "wifi_rifs_mode_en": [

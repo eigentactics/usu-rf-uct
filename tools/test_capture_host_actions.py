@@ -9,6 +9,7 @@ import importlib.util
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -81,6 +82,84 @@ class HostActionsTest(unittest.TestCase):
         source = (HERE / "capture-passive-pair.py").read_text()
         self.assertIn('if host.failures and result and result[0] == "passed":', source)
         self.assertIn('result = ("inconclusive", "host action failed: "', source)
+
+
+class FakeSerial:
+    """Each opened port reads from the next script: bytes chunks, or an exception to raise."""
+    scripts = []
+    opened = []
+
+    def __init__(self, *args, **kwargs):
+        self.script = list(FakeSerial.scripts.pop(0))
+        self.in_waiting = 0
+
+    def __enter__(self):
+        FakeSerial.opened.append((self.dtr, self.rts))
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, n):
+        if not self.script:
+            return b""
+        item = self.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+class FakeSerialException(OSError):
+    pass
+
+
+class SleepWindowTest(unittest.TestCase):
+    # Patch the module's whole `serial` name: in a full discover run, tests of run_ab install a stub
+    # `serial` module before this file loads it, and the stub has neither Serial nor SerialException.
+    def setUp(self):
+        patch = mock.patch.object(cpp, "serial", types.SimpleNamespace(Serial=FakeSerial,
+                                                                     SerialException=FakeSerialException))
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def lines(self, scripts, seconds=1.5, assert_lines=False):
+        FakeSerial.scripts = scripts
+        FakeSerial.opened = []
+        port = mock.Mock()
+        port.exists.return_value = True
+        out = []
+        with mock.patch.object(cpp.time, "sleep"):
+            for line in cpp.serial_lines(port, cpp.time.monotonic() + seconds, assert_lines):
+                out.append(line)
+        return out
+
+    def test_announced_window_reconnects(self):
+        lost = FakeSerialException("device disconnected")
+        out = self.lines([[b"SLEEPWINDOW ms=500\n", lost], [b"LS after 0\n"]])
+        self.assertIn(b"HOST serial reconnected after an announced sleep window", out)
+        self.assertIn(b"LS after 0", out)
+
+    def test_silent_link_is_reopened_after_the_window(self):
+        out = self.lines([[b"SLEEPWINDOW ms=200\n"], [b"LS after 0\n"]], seconds=1.0)
+        self.assertIn(b"HOST serial reopened after an announced sleep window", out)
+        self.assertIn(b"LS after 0", out)
+
+    def test_silent_reopen_is_retried(self):
+        # The first reopen lands while the chip is still waking: retry while silent within the grace.
+        out = self.lines([[b"SLEEPWINDOW ms=200\n"], [], [b"LS after 0\n"]], seconds=2.5)
+        self.assertGreaterEqual(out.count(b"HOST serial reopened after an announced sleep window"), 2)
+        self.assertIn(b"LS after 0", out)
+
+    def test_console_adapter_asserts_dtr_from_the_first_open(self):
+        self.lines([[b"x\n"]], seconds=0.2, assert_lines=True)
+        self.assertEqual(FakeSerial.opened[0], (True, True))
+        self.lines([[b"x\n"]], seconds=0.2)
+        self.assertEqual(FakeSerial.opened[0], (False, False))  # the board's own port: unchanged
+
+    def test_unannounced_loss_still_raises(self):
+        lost = FakeSerialException("device disconnected")
+        with self.assertRaises(FakeSerialException):
+            self.lines([[b"ordinary line\n", lost], [b"never read\n"]])
 
 
 if __name__ == "__main__":

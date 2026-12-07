@@ -22,6 +22,7 @@ Exit 1 when C shadows an ESP-IDF definition.
 """
 import argparse
 import bisect
+import re
 import json
 import runpy
 import subprocess
@@ -44,15 +45,33 @@ def kind(source):
     return "other"
 
 
+# Symbols the linker script assigns ("0x... __global_pointer$ = (. + 0x800)", "PROVIDE (sym = ...)") are
+# not defined by any object; attributing them to the input section at their address names an
+# arbitrary owner that changes with the layout (C3 reach: __global_pointer$ landed in trc_data.c.obj
+# in a UART-console build). They are left out.
+# The map prints PROVIDE lines whether or not they take effect, so a name is left out only when no
+# input object defines it: an object's definition is a bare "0xADDR  name" line under its input
+# section, with no "=" (fail-closed: an object-defined name that is also PROVIDEd stays audited).
+LINKER_ASSIGNMENT = re.compile(r"^\s+0x[0-9a-f]+\s+(?:PROVIDE \()?([A-Za-z_.$][A-Za-z0-9_.$]*)\s+=", re.M)
+OBJECT_DEFINITION = re.compile(r"^\s+0x[0-9a-f]+\s+([A-Za-z_.$][A-Za-z0-9_.$]*)\s*$", re.M)
+
+
+def linker_assigned(map_text):
+    return set(LINKER_ASSIGNMENT.findall(map_text)) - set(OBJECT_DEFINITION.findall(map_text))
+
+
 def definitions(build):
-    """{symbol: (nm type, owning object)} for the global definitions of a build's ELF."""
-    ranges = owners["map_ranges"]((build / "c3_diagnostic.map").read_text())
+    """{symbol: (nm type, owning object)} for the global definitions of a build's ELF, without the
+    symbols the linker script assigns."""
+    map_text = (build / "c3_diagnostic.map").read_text()
+    ranges = owners["map_ranges"](map_text)
+    assigned = linker_assigned(map_text)
     starts = [r[0] for r in ranges]
     table = {}
     for line in subprocess.check_output([owners["tool"]("nm"), "--defined-only", str(build / "c3_diagnostic.elf")],
                                         text=True).splitlines():
         parts = line.split()
-        if len(parts) == 3 and parts[1] in "TDBRGSVWv":
+        if len(parts) == 3 and parts[1] in "TDBRGSVWv" and parts[2] not in assigned:
             index = bisect.bisect_right(starts, int(parts[0], 16)) - 1
             source = None
             if index >= 0 and ranges[index][0] <= int(parts[0], 16) < ranges[index][1]:
