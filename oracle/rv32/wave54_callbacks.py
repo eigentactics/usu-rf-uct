@@ -48,6 +48,69 @@ from pathlib import Path as _Path
 LIVE_ARGS = _json.loads((_Path(__file__).resolve().parent / "btdm_live_args.json").read_text())
 
 
+# r_bigHexInversion256 (ecc_p256.o): the 17-limb BigHex256 layout its r_modules_funcs_p callees
+# share. Limbs are big-endian 16-bit words (limb[16] least significant), +36 the count of
+# significant limbs, +40 the sign (1: negative).
+P256 = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
+P256_GX = 0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296
+P256_GY = 0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5
+# (modulus, value) per case index: small primes (one- and multi-limb compares, both subtraction
+# directions, halving of odd and even coefficients) and P-256 itself, with known vectors.
+INVERSION_CASES = (
+    (17, 3), (17, 2), (19, 4), (3, 1), (0x10003, 0x10002), (65537, 40000),
+    (P256, 1), (P256, 2), (P256, P256 - 1), (P256, P256_GX), (P256, P256_GY),
+    (P256, 0x0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF),
+)
+
+
+def bighex(value, sign=0):
+    limbs = [(abs(value) >> (16 * (16 - i))) & 0xFFFF for i in range(17)]
+    first = next((i for i, limb in enumerate(limbs) if limb), 17)
+    return b"".join(limb.to_bytes(2, "little") for limb in limbs) + bytes(2) + \
+        (17 - first).to_bytes(4, "little") + sign.to_bytes(4, "little")
+
+
+def _bighex_read(cpu, address):
+    raw = bytes(cpu.mem_read(address, 44))
+    magnitude = 0
+    for i in range(17):
+        magnitude = (magnitude << 16) | int.from_bytes(raw[2 * i:2 * i + 2], "little")
+    sign = int.from_bytes(raw[40:44], "little")
+    return -magnitude if sign else magnitude, magnitude
+
+
+def _bighex_write(cpu, address, value, keep_sign=False):
+    old = bytes(cpu.mem_read(address + 40, 4))
+    data = bighex(value % (1 << 272) if value >= 0 or keep_sign else value, 1 if value < 0 and not keep_sign else 0)
+    cpu.mem_write(address, data[:40])
+    cpu.mem_write(address + 40, old if keep_sign else data[40:])
+
+
+def inversion_slot(callback, cpu, arena, a0, a1):
+    """The arithmetic of the four r_modules_funcs_p slots r_bigHexInversion256 calls; both the
+    retail body and the candidate see the same results. Returns True when it handled the call."""
+    if callback == "mod_slot_952":      # r_SubtractFromSelfBigHex256(d, s): d -= s, magnitudes; sign kept
+        _, d = _bighex_read(cpu, a0)
+        _, s = _bighex_read(cpu, a1)
+        _bighex_write(cpu, a0, (d - s) % (1 << 272), keep_sign=True)
+    elif callback == "mod_slot_956":    # r_SubtractFromSelfBigHexSign256(a, b): a -= b, signed
+        a, _ = _bighex_read(cpu, a0)
+        b, _ = _bighex_read(cpu, a1)
+        _bighex_write(cpu, a0, a - b)
+    elif callback == "mod_slot_860":    # r_AddPdiv2_256(x): x = (x + P) / 2, signed
+        x, _ = _bighex_read(cpu, a0)
+        modulus, _ = _bighex_read(cpu, arena + LAYOUT["bigHexP256"][1])
+        _bighex_write(cpu, a0, (x + modulus) // 2)
+    elif callback == "mod_slot_936":    # r_specialModP256(b): b mod P, non-negative
+        b, _ = _bighex_read(cpu, a0)
+        modulus, _ = _bighex_read(cpu, arena + LAYOUT["bigHexP256"][1])
+        _bighex_write(cpu, a0, b % modulus if modulus else b)
+    else:
+        return False
+    return True
+
+
+
 def stub_asm(selected):
     lines = ['.section .wave54_callbacks, "ax", @progbits']
     for i, name in enumerate(CALLBACKS):
@@ -84,6 +147,10 @@ def observe(machine, callback, arena, cpu, rv_mod):
     a1 = cpu.reg_read(rv.UC_RISCV_REG_A1)
     a2 = cpu.reg_read(rv.UC_RISCV_REG_A2)
     a3 = cpu.reg_read(rv.UC_RISCV_REG_A3)
+    if machine.name == "r_bigHexInversion256" and inversion_slot(callback, cpu, arena, a0, a1):
+        machine.band_calls.append((callback, "SP" if 0x700000 <= a0 <= 0x900000 else a0))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, a0)
+        return
     if callback == "__popcountsi2":
         cpu.reg_write(rv.UC_RISCV_REG_A0, bin(a0 & 0xffffffff).count("1"))
         return
