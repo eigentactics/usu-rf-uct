@@ -143,6 +143,7 @@ def main(argv=None):
     ledger = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
     table, by_name = symbols(args.elf)
     by_symbol = {row["symbol"]: row for row in wrapped}
+    by_key_symbol = {row["key"]: row["symbol"] for row in wrapped if row["key"]}
     address_to_symbol = {by_name[s]: s for s in by_symbol if s in by_name}
     lines = args.serial.read_bytes().decode(errors="replace").splitlines()
     linked = seen = None
@@ -151,7 +152,10 @@ def main(argv=None):
         if (m := WRAPTRACE.match(line.strip())):
             linked, seen = int(m[1]), int(m[2])
         elif (m := COVER.match(line.strip())):
-            observations.append((int(m[1], 16), int(m[2], 16)))
+            pair = (int(m[1], 16), int(m[2], 16))
+            # Images without the probe dump every 2 s (c3w_task.c): count each (body, return address) once.
+            if pair not in observations:
+                observations.append(pair)
     if linked is None:
         raise SystemExit("no WRAPTRACE line: was the image built with C3_WRAP_TRACE_DIR and did the probe finish?")
     reached, unattributed, unknown = [], [], []
@@ -177,6 +181,18 @@ def main(argv=None):
                 reached.append({"control": symbol, "caller": caller, "how": how})
         else:
             unattributed.append({"symbol": symbol, "caller": caller, "why": how})
+    # One row per body: the first attributable caller; a body is unattributed only if no observation
+    # of it was attributable.
+    first = {}
+    for r in reached:
+        first.setdefault(r.get("key") or r.get("control"), r)
+    reached = list(first.values())
+    seen_ok = {r.get("control") or by_key_symbol.get(r.get("key")) for r in reached}
+    merged = {}
+    for u in unattributed:
+        if u["symbol"] not in seen_ok:
+            merged.setdefault(u["symbol"], u)
+    unattributed = list(merged.values())
     controls = {row["symbol"]: ("reached" if any(r.get("control") == row["symbol"] for r in reached) or
                                 any(u["symbol"] == row["symbol"] for u in unattributed) else "empty")
                 for row in wrapped if row.get("control")}
@@ -195,7 +211,7 @@ def main(argv=None):
                 funcs = retail_arity.load(coverage_unsafe.archive_path(archive))
                 archives[archive] = {(f.member, f.name): f for f in funcs}
             t0[row["key"]] = temps_read_first(archives[archive], entry["member"], row["key"].split("::")[-1].split("@")[0])
-    result = {"schema": "c3-wrap-trace-coverage/1", "probe": {"functions": len(observations), "overflow": 0},
+    result = {"schema": "c3-wrap-trace-coverage/1", "probe": {"functions": len({fn for fn, _ in observations}), "overflow": 0},
               "reached": len(reached), "reached_bodies": [r for r in reached if "key" in r],
               "wrap_trace": {"wrapped": len(wrapped), "linked": linked, "seen": seen,
                              "unattributed": unattributed, "unknown_addresses": unknown,
