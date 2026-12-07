@@ -99,6 +99,11 @@ The ports covered:
 
 **Results.**
 - **No `rust-fault` in any scope**, on any of the 41 ports.
+- **Two port-fidelity defects found and fixed**, by the `differs` class:
+  - `ieee80211_parse_wapi`, reachable from a peer's element length;
+  - `scan_parse_ht2040_coex`, a state-word width mismatch.
+
+  The differential oracle's fixed cases had missed both.
 - The element-search family (`ieee80211_find_elem`, `_find_ie`, `_find_elem_match`) is clean
   under frame mutation: 0.6–0.9 M inputs each, no fault and no overread.
 - The cipher selectors, SA query, RFID, off-channel and block-ack receive paths are clean.
@@ -110,9 +115,11 @@ The ports covered:
 | `ccmp_decap`, `gcmp_decap`, `tkip_decap`, `sms4_decap`, `ieee80211_ccmp_decrypt` | `matched-fault` | The driving byte (arena 0x865) feeds the fixture's TID stub. Real `ieee80211_gettid` returns at most 15, so this is out of domain, not a frame overrun. The fixture field needs typing before these counts mean anything. |
 | `ftm_parse_data` | `matched-fault` at the arena end | A length word in the parsed record drives the read. To do: show whether a peer controls it. |
 | `ieee80211_crypto_aes_128_cmac_decrypt`, `ieee80211_crypto_gmac_decrypt` | `matched-fault` | Mutated record bytes produce an offset. To do: frame field or caller metadata? |
-| `ieee80211_parse_beacon` | `matched-fault` just past the arena; `retail-fault` with a NULL record | The leading candidate for a frame-length overrun. |
+| `ieee80211_parse_beacon` | `matched-fault` just past the arena; `retail-fault` with a NULL record | **Triaged.** Every overrun is driven by `rx+0x16`, the receive descriptor's frame length, set above the buffer the fixture wrote. The driver sets this field from the received buffer, so it is a driver-contract field, not peer input. Mutating the beacon's IE bytes alone never faulted. The NULL-record `retail-fault` is still open. |
 | `ieee80211_recv_action`, `scan_parse_beacon`, `sta_rx_csa` | `retail-fault` | Retail faults and Rust does not. Each needs a witness and a named entry. |
-| `ieee80211_parse_rsn`, `ieee80211_parse_wapi`, `scan_parse_ht2040_coex` | `differs` | To classify as in domain (a port bug) or beyond it (a divergence). |
+| `scan_parse_ht2040_coex` | `differs` | **Port defect, fixed.** Retail compares the whole 32-bit station state word at `sta+0x98` with 5 (`lw`), but the port read one byte. With nonzero upper bytes, retail returned early and the port went on to update `bss+0x2e0`. Valid states have zero upper bytes, so the graded domain never exposed it. Now a 32-bit read; regraded and accepted; a 60 s re-fuzz shows no difference. |
+| `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture never had an element length ≥ 254, which is a case-pool gap to close. |
+| `ieee80211_parse_rsn` | `differs` | Driven by arena 0x8c4–0x8c6, which looks like configuration state, not frame bytes. To classify. |
 | `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | Possible eager overread in the port. To fix if confirmed. |
 
 ## Divergence record
