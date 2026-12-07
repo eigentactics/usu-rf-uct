@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "rom1_read_sar2_code",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_pwdet.o",
+  "section": ".text.rom1_read_sar2_code",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "496b580ffecf7b37eba5e331e85dfbf17e4a32c8a57f36f3fbbfc2d2db2d6fa7",
+   "caller": "0x4003a362",
+   "site": null,
+   "workload": "c3-reach-08/trace-wifi-20261207T004428",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-08/trace-wifi-20261207T004428/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

@@ -1,0 +1,163 @@
+{
+ "elf_sha256": "1a919ee35ef195f5cabeee4904fd5d1bea71516801d283fd4e75cfdff1228f28",
+ "probe": {
+  "functions": 20,
+  "overflow": 0
+ },
+ "reached": 20,
+ "reached_bodies": [
+  {
+   "caller": "bt_tx_gain_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_tx_pwctrl_init",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "bt_tx_gain_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_txiq_cal",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "rx_11b_opt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "btbb_wifi_bb_cfg2",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "set_rx_gain_table",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "gen_rx_gain_table",
+   "member": "phy_rx_gain.o"
+  },
+  {
+   "caller": "set_chan_freq_hw_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "get_rf_freq_init",
+   "member": "phy_hw_freq.o"
+  },
+  {
+   "caller": "chip_v7_set_chan",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "get_txcap_data",
+   "member": "phy_init.o"
+  },
+  {
+   "caller": "ram_iq_est_enable",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_force_rx_gain_trig",
+   "member": "phy_rx_cal.o"
+  },
+  {
+   "caller": "rf_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_get_i2c_data",
+   "member": "phy_i2c.o"
+  },
+  {
+   "caller": "esp_phy_disable",
+   "coverage": "candidate",
+   "how": "call",
+   "key": "phy_xpd_tsens",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "pwdet_code_cal",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "rf_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rc_cal",
+   "member": "phy_analog_cal.o"
+  },
+  {
+   "caller": "chip_v7_set_chan",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "rom1_disable_wifi_agc",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "ram2_rfpll_cap_track",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rom2_wait_hw_freq_busy_new",
+   "member": "phy_track.o"
+  },
+  {
+   "caller": "rx_11b_opt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "rx_agc_reg_opt",
+   "member": "phy_reg.o"
+  },
+  {
+   "caller": "set_pbus_mem",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "save_pbus_reg",
+   "member": "phy_pbus.o"
+  },
+  {
+   "caller": "reset_cs_thres",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "set_rx_sense",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "tx_cap_init",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "tx_pwctrl_init",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "txiq_cal_init",
+   "member": "phy_tx_cal.o"
+  },
+  {
+   "caller": "bb_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "txpwr_offset",
+   "member": "phy_track.o"
+  }
+ ],
+ "reached_by_status": null,
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {
+   "hal_set_sta_light_sleep_wake_ahead_time": "empty"
+  },
+  "linked": 21,
+  "retail_reads_t0_on_entry": [],
+  "seen": 20,
+  "t0_scanned": 20,
+  "unattributed": [],
+  "wrapped": 21
+ }
+}
