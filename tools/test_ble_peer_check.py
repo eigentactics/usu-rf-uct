@@ -56,5 +56,40 @@ class PeerCheckTest(unittest.TestCase):
         self.assertIn('extra.startswith(b"COVER done")', source)
 
 
+
+def hci_comparison():
+    """ble-board-pair.py's hci_comparison, compiled alone (the script imports serial at load)."""
+    import ast
+    source = (HERE / "ble-board-pair.py").read_text()
+    node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "hci_comparison")
+    namespace = {}
+    exec(compile(ast.Module([node], []), "ble-board-pair.py", "exec"), namespace)
+    return namespace["hci_comparison"]
+
+
+class HciComparisonTest(unittest.TestCase):
+    def scenarios(self, **lines):
+        return {name: {"markers": {"hci": got}} for name, got in lines.items()}
+
+    def test_no_sweep_is_not_compared(self):
+        self.assertIsNone(hci_comparison()(self.scenarios(retail=[], removed=[])))
+
+    def test_identical_lines_match(self):
+        same = ["le_rd_supp_states rc=0x0", "le_encrypt rc=0x0"]
+        result = hci_comparison()(self.scenarios(retail=same, removed=list(same)))
+        self.assertEqual((result["hci_lines"], result["hci_lines_match"]), (2, True))
+
+    def test_a_differing_line_is_reported(self):
+        result = hci_comparison()(self.scenarios(retail=["a rc=0x0", "b rc=0x0"], removed=["a rc=0x0", "b rc=0x20c"]))
+        self.assertFalse(result["hci_lines_match"])
+        self.assertEqual(result["hci_differences"][0]["index"], 1)
+        self.assertEqual(result["hci_differences"][0]["got"], "b rc=0x20c")
+
+    def test_a_missing_sweep_is_a_difference(self):
+        result = hci_comparison()(self.scenarios(retail=["a rc=0x0"], removed=[]))
+        self.assertFalse(result["hci_lines_match"])
+        self.assertIsNone(result["hci_differences"][0]["got"])
+
+
 if __name__ == "__main__":
     unittest.main()

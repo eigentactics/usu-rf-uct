@@ -20,6 +20,8 @@
  *   BLE READY name=... addr=... token=...
  *   BLE PASS <step> / BLE FAIL <reason>
  *   === BLE diagnostic finished without test errors ===   (or === BLE diagnostic failed ===)
+ * With C3_BLE_HCI_REACH (opt-in), a radio-free HCI command sweep runs after a completed exchange
+ * and before the completion line (ble_reach_hci.c; BLE HCI lines).
  */
 #include <inttypes.h>
 #include <stdio.h>
@@ -71,6 +73,14 @@ static void fail(const char *reason, int rc)
     failures++;
     printf("BLE FAIL %s rc=%d\n", reason, rc);
 }
+
+#if C3_BLE_HCI_REACH
+void c3_ble_reach_hci(void);
+void c3_ble_hci_fail(const char *reason, int rc)
+{
+    fail(reason, rc);
+}
+#endif
 
 static int gatt_access(uint16_t conn_handle, uint16_t attr_handle, struct ble_gatt_access_ctxt *ctxt, void *arg)
 {
@@ -317,6 +327,11 @@ void app_main(void)
         fail("timeout", C3_BLE_TIMEOUT_S);
         printf("BLE state connected=%d token_read=%d echo_written=%d\n", connected, token_read, echo_written);
     }
+#if C3_BLE_HCI_REACH
+    if (failures == 0 && connected && token_read && echo_written && disconnected) {
+        c3_ble_reach_hci();
+    }
+#endif
     printf("BLE heap internal_free=%u\n", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
     if (failures == 0 && connected && token_read && echo_written && disconnected) {
         printf("=== BLE diagnostic finished without test errors ===\n");

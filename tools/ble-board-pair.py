@@ -169,8 +169,28 @@ def capture_scenario(args, name, image, update):
         "pass": [m.decode() for m in re.findall(rb"^BLE PASS (\S+)", text, re.M)],
         "fail": [m.decode() for m in re.findall(rb"^BLE FAIL (.+)$", text, re.M)],
         "probe": [m.decode() for m in re.findall(rb"^BLE probe (.+)$", text, re.M)],
+        # C3_BLE_HCI_REACH images: every HCI sweep line, compared across scenarios (hci_lines_match)
+        "hci": [m.decode() for m in re.findall(rb"^BLE HCI (.+?)\r?$", text, re.M)],
     }
     return record
+
+
+def hci_comparison(scenarios):
+    """None when no scenario ran the HCI sweep; else whether every scenario printed the same BLE HCI lines.
+    A scenario without the sweep's lines, beside one with them, is a difference."""
+    lines = {name: (s.get("markers") or {}).get("hci") or [] for name, s in scenarios.items()}
+    if not any(lines.values()):
+        return None
+    reference_name = next(iter(lines))
+    reference = lines[reference_name]
+    differences = []
+    for name, got in lines.items():
+        if got != reference:
+            first = next((i for i, (a, b) in enumerate(zip(reference, got)) if a != b), min(len(reference), len(got)))
+            differences.append({"scenario": name, "against": reference_name, "index": first,
+                                "expected": reference[first] if first < len(reference) else None,
+                                "got": got[first] if first < len(got) else None})
+    return {"hci_lines": len(reference), "hci_lines_match": not differences, "hci_differences": differences}
 
 
 def main():
@@ -252,6 +272,14 @@ def main():
             outcome["restore_timer_check"] = b"timer_check=pass" in restore_log.read_bytes()
         (args.output / "outcome.json").write_text(json.dumps(outcome, indent=2) + "\n")
     results = {name: s["outcome"] for name, s in outcome["scenarios"].items()}
+    hci = hci_comparison(outcome["scenarios"])
+    if hci is not None:
+        outcome.update(hci)
+        (args.output / "outcome.json").write_text(json.dumps(outcome, indent=2) + "\n")
+        if not hci["hci_lines_match"]:
+            for name in results:
+                results[name] = "failed" if results[name] == "passed" else results[name]
+            print(f"HCI sweep lines differ: {hci['hci_differences'][:5]}", flush=True)
     print(json.dumps({"results": results, "restore_timer_check": outcome.get("restore_timer_check")}))
     if outcome["rig_error"] or "inconclusive" in results.values():
         raise SystemExit(f"inconclusive: {outcome['rig_error'] or results}")
