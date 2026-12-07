@@ -259,10 +259,14 @@ def collect(entries, root=ROOT, dates=None):
         image = json.loads(run.read_text())["images"]["source"]
         workload = str(directory.relative_to(fixtures)).replace("/rounds/", "/")
         path = str(cov.relative_to(root))
-        for row in json.loads(cov.read_text()).get("reached_bodies", []):
+        report = json.loads(cov.read_text())
+        # tools/wrap_trace_report.py output: a --wrap trampoline's return address, kept only when the
+        # instruction before it calls the body: a caller trace, not a -finstrument-functions record.
+        method = "trace" if report.get("schema") == "c3-wrap-trace-coverage/1" else "coverage"
+        for row in report.get("reached_bodies", []):
             key, caller = row["key"], row.get("caller") or ""
             if key in entries and entries[key]["member"] == row["member"] and valid_caller(caller):
-                add(key, observation("coverage", image, caller, None, workload, "pass",
+                add(key, observation(method, image, caller, None, workload, "pass",
                                      job_date(directory, dates.get(path)), path))
     # trace: link-audit observed callers on the entry's own source object
     for audit in sorted(fixtures.rglob("link-audit.json")):

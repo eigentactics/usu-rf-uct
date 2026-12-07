@@ -9,7 +9,7 @@ import struct
 from unicorn import (Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_READ,
                      UC_HOOK_MEM_WRITE, UC_MEM_WRITE, UC_MODE_MCLASS,
                      UC_MODE_THUMB, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE)
-from unicorn.arm_const import (UC_ARM_REG_APSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_SP,
+from unicorn.arm_const import (UC_ARM_REG_APSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_SP, UC_ARM_REG_XPSR,
                                UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
                                UC_ARM_REG_R3, UC_ARM_REG_R4,
                                UC_ARM_REG_R11, UC_ARM_REG_R12)
@@ -17,6 +17,7 @@ from unicorn.arm_const import (UC_ARM_REG_APSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC
 from .spec import PAGE, RAM
 
 ARM_M33_MODEL = 11  # Arm M33 CPU model ID in Unicorn 2.1.4.
+IT_STATE = 0x0600fc00  # xPSR IT[1:0] and IT[7:2]
 CODE = 0x10000
 RETURN_OFFSET = 0x800
 RETURN = CODE + RETURN_OFFSET
@@ -209,6 +210,11 @@ def execute(code, ram, arguments, fill, mmio=(), call_results=(), callbacks=(), 
 
     def memory(core, access, address, size, value, _):
         nonlocal pause_after_it
+        # Unicorn restores the accessing instruction's IT state into xPSR before this hook and
+        # never clears it.  Left alone, the first instruction of the next translated block runs
+        # as a stale IT slot: skipped, or executed without setting flags.  Translated code does
+        # not read these bits again within the block.
+        core.reg_write(UC_ARM_REG_XPSR, core.reg_read(UC_ARM_REG_XPSR) & ~IT_STATE)
         write = access == UC_MEM_WRITE
         if write and it_end is not None:
             pause_after_it = True

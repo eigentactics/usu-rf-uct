@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_aes_start",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "aes.o",
+  "section": ".text.r_aes_start",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "cb3c6c85a4eee00aec261efa2d4eb935810a94fc3bf63add37bef2c166135bda",
+   "caller": "r_rw_crypto_aes_encrypt",
+   "site": null,
+   "workload": "c3-reach-10/romov-shard4-20261207T015002",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-10/romov-shard4-20261207T015002/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

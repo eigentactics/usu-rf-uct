@@ -150,7 +150,9 @@ def check_linked(obj, address, word_at, resolve, read_string, read_bytes):
             continue
         value = word_at(address + offset)
         if target[0] == "sym":
-            candidates = {a + target[2] for a in resolve(target[1])}
+            # In a trace-route image (tools/wrap_trace.py), --wrap points the slot at the symbol's
+            # register-neutral trampoline, which jumps straight to the symbol: the same target.
+            candidates = {a + target[2] for a in resolve(target[1]) | resolve("__wrap_" + target[1])}
             if not candidates:
                 problems.append(f"linked +{offset}: {target[1]} is not defined in the image")
             elif value not in candidates:

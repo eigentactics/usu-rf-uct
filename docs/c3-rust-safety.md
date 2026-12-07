@@ -1,0 +1,143 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# ESP32-C3 Rust libnet80211: safety architecture and divergence record
+
+The owner's goal is a robust and secure Rust libnet80211 that plugs in at link time
+(`C3_NET80211=retail|c|rust`). This page states what that claim rests on today, what is
+measured, and what is not yet done. Reviewers should be able to check each line against a tool
+in this repository.
+
+## The rules (coordinator, 2026-12-06)
+
+- **Match retail on its defined input domain.** Every port keeps the full RV32 differential oracle
+  and mutation gate. No verifier is relaxed.
+- **Where retail is memory-unsafe on malformed input, Rust is safe instead.** Out-of-bounds reads
+  and writes, and overflow, are examples. Each such case is a *named security divergence*, with:
+  - a witness input showing retail's unsafe behaviour;
+  - a test of the Rust behaviour.
+
+  It is graded as a divergence, never as a match.
+- **No panics in shipped code.** `unsafe` is confined to a documented ABI boundary per member.
+  Input-facing code is linted against panicking indexing, unchecked arithmetic and unwraps.
+
+## What is enforced now
+
+| Property | Tool | When |
+|---|---|---|
+| The shipped `libnet80211_rust.a` is the graded bytes | the archive build rebuilds every port with `--expect-object-sha256` (`tools/net80211.cmake`) | tier 2 |
+| No panic machinery in the shipped archive | `tools/audit_c3_net80211.py`: no symbol naming `panic`, `unwrap_failed`, `slice_index_fail` or `bounds_check`, across all 599 objects (built with `overflow-checks=on`, `panic=abort`) | tier 2 |
+| Every libnet80211 body comes from the selected implementation; no retail section survives | `tools/audit_c3_net80211.py` | tier 2 |
+| The `unsafe` documentation and lint posture only improves | `tools/rust_safety_audit.py check` against `targets/esp32c3/rust/safety-baseline.json` | tier 1 |
+| Rust ports are robust on malformed frames beside retail | `oracle/rv32/fuzz_rust.py` (below) | campaigns on a build host; not a gate yet |
+
+### Unsafe posture (baseline 2026-12-06)
+
+`python3 -B tools/rust_safety_audit.py report` counts each module's `unsafe {` blocks. It counts
+a block as undocumented when no `// SAFETY:` comment is within the four lines above it.
+
+- At the baseline, **4,049 of 4,215 blocks were undocumented.**
+- 14 small modules are fully documented and carry all three input-path denies
+  (`clippy::arithmetic_side_effects`, `clippy::indexing_slicing`, `clippy::unwrap_used`). They
+  cover the action, vendor-IE, crypto, input, power, RFID, hostap and debug ports.
+- Most undocumented blocks are in:
+  - `lib.rs` (2,973);
+  - `ieee80211_ht_member.rs` (445);
+  - `wl_offchan.rs` (205);
+  - `ieee80211_sta_member.rs` (150);
+  - `ieee80211_nvs_member.rs` (97).
+
+The ratchet makes those numbers monotone:
+- a module may not gain undocumented blocks or lose a deny;
+- a new module must start fully documented with all three denies.
+
+Migration is incremental, input-facing members first.
+
+## Robustness fuzzing on the exact graded objects
+
+`oracle/rv32/fuzz_rust.py` runs a port's graded RV32 object, the bytes the archive ships, beside
+the pinned retail body. Both run in the verifier's Unicorn machines. Unmapped memory there is a
+hard fault, so out-of-bounds reads outside the emulated regions are detected, not hidden.
+
+**Inputs.** They start from the port's own fixture cases. Mutations touch:
+- the bytes each case writes: frames, IEs and records;
+- the non-pointer arguments of the catalog prototype.
+
+Pointer fields are typed from the seed cases (any seed storing an address in or near a mapped
+region). They are never byte-mutated, only set to NULL. A garbage pointer is not something a
+peer can send.
+
+**Scopes.** Every finding is counted in one of three scopes:
+- `frame`: only non-pointer bytes were mutated;
+- `null-pointer`: a pointer field was also set to NULL;
+- `arguments`: an integer argument was also mutated. These are caller-contract cases.
+
+**Classes.**
+
+| Class | Meaning | Action |
+|---|---|---|
+| `rust-fault` | Rust faults where retail does not | a defect: fix the port |
+| `matched-fault` | both fault just past the arena | retail overrun candidate: a divergence-record entry once the field is shown peer-controlled |
+| `matched-wild` | both fault at a wild address | almost always record state the seed never set up: triage only |
+| `retail-fault` | retail faults, Rust does not | an existing divergence in Rust's favour: record it |
+| `differs` | both return, but results differ | in domain: port bug; beyond it: named divergence |
+| `rust-extra-read` | Rust reads outside the written bytes where retail does not | an eager overread: fix |
+| `stray-read` | retail reads background bytes the case never wrote | fixture coverage note |
+
+### Campaign 3 (2026-12-06; 41 receive-side ports; 120 s each; 17.4 M inputs)
+
+The ports covered:
+- IE and frame parsers: RSN, WPA, WAPI, HT capability, WME, action, beacon, scan beacon,
+  HT 20/40 coexistence, OWE operating class, hidden-SSID check, FTM;
+- element search;
+- action receive: generic, vendor, ESP-NOW, the block-ack trio, SA query, off-channel;
+- RFID;
+- decap for WEP, TKIP, CCMP, GCMP and SMS4, and the generic decap;
+- CCMP, CMAC and GMAC decrypt, and ESP-NOW decrypt;
+- CSA, cipher selectors, and the STA/AP receive callbacks.
+
+**Results.**
+- **No `rust-fault` in any scope**, on any of the 41 ports.
+- **Two port-fidelity defects found and fixed**, by the `differs` class:
+  - `ieee80211_parse_wapi`, reachable from a peer's element length;
+  - `scan_parse_ht2040_coex`, a state-word width mismatch.
+
+  The differential oracle's fixed cases had missed both.
+- The element-search family (`ieee80211_find_elem`, `_find_ie`, `_find_elem_match`) is clean
+  under frame mutation: 0.6–0.9 M inputs each, no fault and no overread.
+- The cipher selectors, SA query, RFID, off-channel and block-ack receive paths are clean.
+
+**Open triage.** None of these is yet a recorded divergence.
+
+| Port | Class (frame scope) | Status |
+|---|---|---|
+| `ccmp_decap`, `gcmp_decap`, `tkip_decap`, `sms4_decap`, `ieee80211_ccmp_decrypt` | `matched-fault` | The driving byte (arena 0x865) feeds the fixture's TID stub. Real `ieee80211_gettid` returns at most 15, so this is out of domain, not a frame overrun. The fixture field needs typing before these counts mean anything. |
+| `ftm_parse_data` | `matched-fault` at the arena end | A length word in the parsed record drives the read. To do: show whether a peer controls it. |
+| `ieee80211_crypto_aes_128_cmac_decrypt`, `ieee80211_crypto_gmac_decrypt` | `matched-fault` | Mutated record bytes produce an offset. To do: frame field or caller metadata? |
+| `ieee80211_parse_beacon` | `matched-fault` just past the arena; `retail-fault` with a NULL record | **Triaged.** Every overrun is driven by `rx+0x16`, the receive descriptor's frame length, set above the buffer the fixture wrote. The driver sets this field from the received buffer, so it is a driver-contract field, not peer input. Mutating the beacon's IE bytes alone never faulted. The NULL-record `retail-fault` is still open. |
+| `ieee80211_recv_action`, `scan_parse_beacon`, `sta_rx_csa` | `retail-fault` | Retail faults and Rust does not. Each needs a witness and a named entry. |
+| `scan_parse_ht2040_coex` | `differs` | **Port defect, fixed.** Retail compares the whole 32-bit station state word at `sta+0x98` with 5 (`lw`), but the port read one byte. With nonzero upper bytes, retail returned early and the port went on to update `bss+0x2e0`. Valid states have zero upper bytes, so the graded domain never exposed it. Now a 32-bit read; regraded and accepted; a 60 s re-fuzz shows no difference. |
+| `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture never had an element length ≥ 254, which is a case-pool gap to close. |
+| `ieee80211_parse_rsn` | `differs` | Driven by arena 0x8c4–0x8c6, which looks like configuration state, not frame bytes. To classify. |
+| `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | Possible eager overread in the port. To fix if confirmed. |
+
+## Divergence record
+
+No named security divergence has been accepted yet. The format is fixed:
+
+- **Name:** `DIV-<port>-<n>`.
+- **Retail witness:** the input (arguments plus arena writes) and retail's faulting address.
+- **Rust behaviour:** what the port returns instead. It must be safe, and the domain test must
+  still match retail.
+- **Test:** a fixture case marked beyond-domain (`domain_label.py`) that the verifier runs on
+  both bodies, and that expects the named difference.
+- **Grade:** `divergence`, never `match`.
+
+## Not yet done
+
+- Fuzzing is a campaign tool, not a gate. A short, fixed-seed smoke run per input-facing port
+  could join tier 2 once the open triage is closed.
+- Whole-crate lint runs: Clippy with the input-path denies, built for every `port_name` cfg.
+  Today Clippy covers the 14 documented modules only.
+- Migrating `lib.rs` and the large member modules to documented ABI boundaries.

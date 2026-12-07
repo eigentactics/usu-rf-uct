@@ -1,0 +1,323 @@
+{
+ "_doc": "c3-reach-10: reached ROM-bound libbtdm_app bodies that tools/coverage_unsafe.py flagged but were instrumented in the ROM-override coverage build (coordinator ruling, 2026-12-06). Parity: audits-and-parity.json.",
+ "bodies": {
+  "hci_le_rem_con_param_req_reply_cmd_handler": {
+   "rounds": [
+    "romov-shard5-20261207T015334"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "llc_ll_connection_param_rsp_pdu_send": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "llc_ll_enc_rsp_pdu_send": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "llc_ll_start_enc_rsp_pdu_send": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_aes_alloc": {
+   "rounds": [
+    "romov-shard8-20261207T020409"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_aes_start": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_acl_tx_data_received": {
+   "rounds": [
+    "romov-shard2-20261207T014143"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_ble_adv_report_filter_check": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_build_cc_evt": {
+   "rounds": [
+    "romov-shard1-20261207T013707"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_cmd_received": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_tl_cmd_hdr_rx_evt_handler": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_tl_cmd_pld_rx_evt_handler": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_tl_hci_pkt_handler": {
+   "rounds": [
+    "romov-shard1-20261207T013707"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_tx_done": {
+   "rounds": [
+    "romov-shard5-20261207T015334"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_hci_tx_start": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_aes_res_cb": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_con_plan_set_update": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_dl_chg_check": {
+   "rounds": [
+    "romov-shard8-20261207T020409"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_hci_con_param_req_evt_send": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_hci_con_upd_info_send": {
+   "rounds": [
+    "romov-shard5-20261207T015334"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_hci_enc_evt_send": {
+   "rounds": [
+    "romov-shard8-20261207T020409"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_hci_ltk_request_evt_send": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_iv_skd_rand_gen": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_pref_param_compute": {
+   "rounds": [
+    "romov-shard2-20261207T014143"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_rem_encrypt_proc_continue": {
+   "rounds": [
+    "romov-shard8-20261207T020409"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llc_sk_gen": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_duration_update": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_frm_cbk": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_pkt_rx_connect_post": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_scan_rsp_data_set": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_set_tx_power": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_start": {
+   "rounds": [
+    "romov-shard8-20261207T020409"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_start_schedule_asap": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_adv_start_set_cs": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_activity_offset_compute": {
+   "rounds": [
+    "romov-shard1-20261207T013707"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_data_flow_set": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_enc_key_load": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_offset_get": {
+   "rounds": [
+    "romov-shard8-20261207T020409"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_param_update": {
+   "rounds": [
+    "romov-shard1-20261207T013707"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_rx_enc": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_tx_enc": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_con_tx_len_update_for_intv": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_init_init": {
+   "rounds": [
+    "romov-shard7-20261207T020038"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_lld_legacy_adv_dynamic_pti_process": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llm_adv_hdl_to_id": {
+   "rounds": [
+    "romov-shard1-20261207T013707"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llm_adv_set_all_release": {
+   "rounds": [
+    "romov-shard5-20261207T015334"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_llm_adv_set_dft_params": {
+   "rounds": [
+    "romov-shard6-20261207T015706"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_rw_crypto_aes_encrypt": {
+   "rounds": [
+    "romov-shard5-20261207T015334"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_rw_crypto_aes_rand": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_rw_crypto_aes_result_handler": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_rwip_aes_encrypt": {
+   "rounds": [
+    "romov-shard3-20261207T014553"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_rwip_crypt_evt_handler": {
+   "rounds": [
+    "romov-shard4-20261207T015002"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  },
+  "r_rwip_crypt_isr_handler": {
+   "rounds": [
+    "romov-shard5-20261207T015334"
+   ],
+   "why": "tools/coverage_unsafe.py: retail reads or forwards more argument registers than the C declares"
+  }
+ }
+}

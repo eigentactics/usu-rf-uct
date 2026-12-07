@@ -1,0 +1,237 @@
+{
+ "elf_sha256": "d6965366a92a4a937086bdb0621b8a80cefc7b39f458b3c61b61431891072825",
+ "probe": {
+  "functions": 59,
+  "overflow": 0
+ },
+ "reached": 37,
+ "reached_bodies": [
+  {
+   "caller": "esp_ble_enable_scan_forever",
+   "coverage": "whole",
+   "key": "btdm_enable_scan_forever_impl",
+   "member": "lld_scan.o"
+  },
+  {
+   "caller": "r_lld_llcp_rx_ind_handler_hack",
+   "coverage": "whole",
+   "key": "ll_length_req_handler",
+   "member": "llc_dl_upd.o"
+  },
+  {
+   "caller": "r_rw_crypto_aes_encrypt",
+   "coverage": "candidate",
+   "key": "r_aes_alloc",
+   "member": "aes.o"
+  },
+  {
+   "caller": "r_lld_core_init",
+   "coverage": "whole",
+   "key": "r_ble_util_buf_rx_alloc",
+   "member": "ble_util_buf.o"
+  },
+  {
+   "caller": "r_rwip_wlcoex_set",
+   "coverage": "whole",
+   "key": "r_bt_rf_coex_pti_table_get",
+   "member": "rf_coexist.o"
+  },
+  {
+   "caller": "r_llm_activity_free_get",
+   "coverage": "whole",
+   "key": "r_bt_rma_deregister_rule_cs_idx",
+   "member": "rf_multi_antena.o"
+  },
+  {
+   "caller": "r_llm_activity_free_get",
+   "coverage": "whole",
+   "key": "r_bt_rtp_deregister_rule_cs_idx",
+   "member": "rf_txpwr.o"
+  },
+  {
+   "caller": "r_ke_queue_extract",
+   "coverage": "whole",
+   "key": "r_cmp_timer_id",
+   "member": "ke_timer.o"
+  },
+  {
+   "caller": "llm_duplicate_list_init",
+   "coverage": "whole",
+   "key": "r_co_list_size",
+   "member": "co_list.o"
+  },
+  {
+   "caller": "r_ble_util_buf_acl_tx_free",
+   "coverage": "whole",
+   "key": "r_emi_free_em_mapping_by_offset",
+   "member": "emi.o"
+  },
+  {
+   "caller": "r_hci_tx_start",
+   "coverage": "candidate",
+   "key": "r_hci_build_acl_data",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_hci_send_2_host",
+   "coverage": "whole",
+   "key": "r_hci_evt_mask_check",
+   "member": "hci.o"
+  },
+  {
+   "caller": "r_hci_build_le_evt",
+   "coverage": "whole",
+   "key": "r_hci_look_for_le_evt_desc",
+   "member": "hci_msg.o"
+  },
+  {
+   "caller": "r_hci_tl_cmd_hdr_rx_evt_handler",
+   "coverage": "candidate",
+   "key": "r_hci_tl_get_pkt",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_ke_msg_free",
+   "coverage": "whole",
+   "key": "r_ke_free",
+   "member": "ke_mem.o"
+  },
+  {
+   "caller": "r_hci_cmd_received",
+   "coverage": "whole",
+   "key": "r_ke_msg_alloc",
+   "member": "ke_msg.o"
+  },
+  {
+   "caller": "r_hci_cmd_received",
+   "coverage": "whole",
+   "key": "r_ke_msg_send",
+   "member": "ke_msg.o"
+  },
+  {
+   "caller": "0x4000d652",
+   "coverage": "whole",
+   "key": "r_llc_cleanup",
+   "member": "llc.o"
+  },
+  {
+   "caller": "0x40011ef0",
+   "coverage": "candidate",
+   "key": "r_llc_dl_chg_check",
+   "member": "llc_phy_upd.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue_eco",
+   "coverage": "candidate",
+   "key": "r_llc_hci_enc_evt_send",
+   "member": "llc_encrypt.o"
+  },
+  {
+   "caller": "r_llc_proc_timer_set",
+   "coverage": "whole",
+   "key": "r_llc_llcp_trans_timer_set",
+   "member": "llc.o"
+  },
+  {
+   "caller": "0x40012ed0",
+   "coverage": "whole",
+   "key": "r_llc_proc_state_get",
+   "member": "llc.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue_eco",
+   "coverage": "candidate",
+   "key": "r_llc_rem_encrypt_proc_continue",
+   "member": "llc_encrypt.o"
+  },
+  {
+   "caller": "r_lld_llcp_rx_ind_handler_hack",
+   "coverage": "whole",
+   "key": "r_llcp_pdu_handler_tab_p_get",
+   "member": "llc_llcp.o"
+  },
+  {
+   "caller": "r_lld_adv_start",
+   "coverage": "whole",
+   "key": "r_lld_adv_coex_env_reset",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_lld_init",
+   "coverage": "whole",
+   "key": "r_lld_adv_init",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_lld_adv_start_eco",
+   "coverage": "candidate",
+   "key": "r_lld_adv_start",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_llc_rem_con_upd_proc_continue_hack",
+   "coverage": "whole",
+   "key": "r_lld_con_event_counter_get",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_deinit",
+   "coverage": "whole",
+   "key": "r_lld_con_free_all_tx_buf",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_llc_pref_param_compute",
+   "coverage": "candidate",
+   "key": "r_lld_con_offset_get",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_frm_cbk",
+   "coverage": "whole",
+   "key": "r_lld_con_rx_isr",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_init",
+   "coverage": "whole",
+   "key": "r_lld_per_adv_init",
+   "member": "lld_per_adv.o"
+  },
+  {
+   "caller": "r_lld_init",
+   "coverage": "whole",
+   "key": "r_lld_scan_init",
+   "member": "lld_scan.o"
+  },
+  {
+   "caller": "r_sch_arb_insert",
+   "coverage": "whole",
+   "key": "r_sch_arb_prog_timer",
+   "member": "sch_arb.o"
+  },
+  {
+   "caller": "r_sch_plan_offset_req",
+   "coverage": "whole",
+   "key": "r_sch_plan_offset_req_hook",
+   "member": "sch_plan.o"
+  },
+  {
+   "caller": "rwble_isr_hack_body",
+   "coverage": "whole",
+   "key": "r_sch_prog_tx_isr",
+   "member": "sch_prog.o"
+  },
+  {
+   "caller": "r_hci_cmd_received",
+   "coverage": "whole",
+   "key": "r_sdk_config_get_hl_derived_opts",
+   "member": "sdk_config_hl.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 8,
+  "whole": 29
+ },
+ "schema": "c3-reach-coverage/1"
+}

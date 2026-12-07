@@ -108,6 +108,9 @@ for variant in "${variants[@]}"; do
             cmp -s "$mesh_main.new" "$mesh_main" && rm "$mesh_main.new" || mv "$mesh_main.new" "$mesh_main" ;;
         *) echo "unknown variant $variant" >&2; exit 2 ;;
     esac
+    # C3_WRAP_TRACE_DIR (opt-in, tools/wrap_trace.py): the trace route, reconstructed variants only.
+    wrap_trace=
+    if [[ -n $helpers && $mesh_retail == OFF ]]; then wrap_trace=${C3_WRAP_TRACE_DIR:-}; fi
     # Archive-out (tools/archive-out/archive_out.cmake): reconstructed variants only.
     archive_out=
     if [[ -n $helpers && $mesh_retail == OFF ]]; then archive_out=$archive_out_default; fi
@@ -122,7 +125,7 @@ for variant in "${variants[@]}"; do
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
-        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" "${extra[@]}" build
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
