@@ -628,7 +628,7 @@ def capture_scenario(name, image, args, ap, sta_profile, update, hostapd=None):
         try:
             # The candidate-02 steps (CANDHOST lines) add about 40 s to the STA phase, and the
             # candidate-03 peer and wpa2-hostapd steps (WPS, PEAP, CSA) up to two minutes more.
-            capture(args.port, args.output / f"{name}-serial.log", lambda line: line == STATUS_LINE,
+            capture(args.console_port or args.port, args.output / f"{name}-serial.log", lambda line: line == STATUS_LINE,
                     on_line=on_line, timeout=(150 if joiner else 35) + 180)
             result = ("passed", None)
         except TimeoutError as exc:
@@ -675,6 +675,9 @@ def main():
     parser.add_argument("--retail", type=Path, help="retail trace application image")
     parser.add_argument("--mixed", type=Path, help="optional intermediate retail/C comparison image")
     parser.add_argument("--source", type=Path, help="source trace application image")
+    parser.add_argument("--console-port", type=Path,
+                        help="read the scenario console here (a USB-UART adapter on the board's UART0, for images "
+                             "built with C3_UART_CONSOLE) instead of --port; flashing and the restore stay on --port")
     parser.add_argument("--restore", type=Path, help="timer platform application image")
     parser.add_argument("--no-restore", action="store_true",
                         help="leave the last test image on the board (a queue restores once it drains)")

@@ -83,6 +83,10 @@ espnow_sweep=${C3_ESPNOW_SWEEP:-OFF}
 # C3_LIGHT_SLEEP=ON (with C3_REACH_WORKLOADS=ON): the reach phase runs only the light-sleep phase; both
 # images get CONFIG_PM_ENABLE and tickless idle (set before the first build of a fresh build directory).
 light_sleep=${C3_LIGHT_SLEEP:-OFF}
+# C3_UART_CONSOLE=ON (opt-in): UART0 is the primary console and USB-Serial-JTAG the secondary, in both
+# images, so a USB-UART adapter on GPIO21/20 sees the console through light sleep. With
+# C3_CONSOLE_PORT=<adapter's serial path> direct board runs read the console from that port.
+uart_console=${C3_UART_CONSOLE:-OFF}
 # C3_WRAP_TRACE_DIR (opt-in): tools/wrap_trace.py output, linked into the source image only.
 wrap_trace=${C3_WRAP_TRACE_DIR:-}
 peer_sta=${C3_PEER_STA_MAC:-} peer_ap=${C3_PEER_AP_MAC:-}
@@ -171,11 +175,15 @@ set_kconfig() {
     [[ $ftm == ON ]] && lines+=(CONFIG_ESP_WIFI_FTM_ENABLE=y CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT=y
                                 CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT=y)
     [[ $light_sleep == ON ]] && lines+=(CONFIG_PM_ENABLE=y CONFIG_FREERTOS_USE_TICKLESS_IDLE=y)
+    [[ $uart_console == ON ]] && lines+=(CONFIG_ESP_CONSOLE_UART_DEFAULT=y CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=n
+                                         CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y CONFIG_ESP_CONSOLE_SECONDARY_NONE=n)
     [[ ${#lines[@]} == 0 ]] && return 0
     for line in "${lines[@]}"; do
-        grep -qx "$line" "$config" 2>/dev/null && continue
-        sed -i "/^${line%%=*}=/d; /^# ${line%%=*} is not set/d" "$config" 2>/dev/null || true
-        echo "$line" >> "$config"
+        local name=${line%%=*} text=$line
+        [[ $line == *=n ]] && text="# $name is not set"
+        grep -qx "$text" "$config" 2>/dev/null && continue
+        sed -i "/^${name}=/d; /^# ${name} is not set/d" "$config" 2>/dev/null || true
+        echo "$text" >> "$config"
     done
 }
 common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$C3_AP_BSSID"
@@ -210,6 +218,11 @@ for role in retail removed; do
         -D "C3_GETTER_PILOT=$role" "${common[@]}" "${variant[@]}" build
     grep -qx "CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=${tx_power:-20}" "$build_dir/sdkconfig" ||
         { echo "$build_dir/sdkconfig does not have max TX power ${tx_power:-20} dBm" >&2; exit 1; }
+    if [[ $uart_console == ON ]]; then
+        grep -qx CONFIG_ESP_CONSOLE_UART_DEFAULT=y "$build_dir/sdkconfig" &&
+            grep -qx CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y "$build_dir/sdkconfig" ||
+            { echo "$build_dir/sdkconfig does not make UART0 the console (use a fresh C3_CHECK_OUT)" >&2; exit 1; }
+    fi
     if [[ $light_sleep == ON ]]; then
         grep -qx CONFIG_PM_ENABLE=y "$build_dir/sdkconfig" && grep -qx CONFIG_FREERTOS_USE_TICKLESS_IDLE=y "$build_dir/sdkconfig" ||
             { echo "$build_dir/sdkconfig does not enable PM and tickless idle (use a fresh C3_CHECK_OUT)" >&2; exit 1; }
@@ -361,6 +374,7 @@ if [[ $# == 2 ]]; then
         --task "Cumulative Wi-Fi regression" --channel "$channel" --security "$security" --ssid "$ap_ssid" \
         --probe-ssid "$probe_ssid" $([[ $softap_client == ON ]] && echo --softap-client) \
         ${C3_AP_TX_POWER_DBM:+--ap-tx-power "$C3_AP_TX_POWER_DBM"} \
+        ${C3_CONSOLE_PORT:+--console-port "$C3_CONSOLE_PORT"} \
         --retail "$out/retail/c3_diagnostic.bin" --source "$out/removed/c3_diagnostic.bin" \
         --restore build/esp32c3_prime.bin --output "$capture"
     audit_capture "$capture"

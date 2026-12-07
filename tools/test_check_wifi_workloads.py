@@ -46,6 +46,25 @@ class BoardqDryRunTest(unittest.TestCase):
         script = SCRIPT.read_text()
         self.assertIn("$([[ -n $peer_sta || $espnow_sweep == ON ]] && echo --source-caller mt_set_lmk_impl)", script)
 
+    def test_uart_console_kconfig_flips_the_choice(self):
+        script = SCRIPT.read_text()
+        start = script.index("set_kconfig() {")
+        function = script[start:script.index("\n}\n", start) + 3]
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp, "sdkconfig")
+            config.write_text("CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\nCONFIG_ESP_CONSOLE_SECONDARY_NONE=y\nCONFIG_X=1\n")
+            run = subprocess.run(["bash", "-c", f"set -euo pipefail; ftm=OFF light_sleep=OFF uart_console=ON\n{function}\nset_kconfig {tmp}"],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            lines = config.read_text().splitlines()
+        self.assertIn("CONFIG_ESP_CONSOLE_UART_DEFAULT=y", lines)
+        self.assertIn("CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y", lines)
+        self.assertIn("# CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG is not set", lines)
+        self.assertIn("# CONFIG_ESP_CONSOLE_SECONDARY_NONE is not set", lines)
+        self.assertNotIn("CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y", lines)
+        self.assertIn("CONFIG_X=1", lines)
+
     def test_every_combination_queues(self):
         flags = ["C3_SOFTAP_CLIENT", "C3_EXTRA_WORKLOADS", "C3_COVERAGE", "C3_API_LINK_SMOKE"]
         labels = ["+softap", "+extra", "+coverage", "+api"]
