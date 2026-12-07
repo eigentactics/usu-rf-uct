@@ -1,0 +1,219 @@
+{
+ "elf_sha256": "d4bbf8e787484e6b82f903ad84e82d75ed2f48ebd55d210516efa4f719d36e48",
+ "probe": {
+  "functions": 60,
+  "overflow": 0
+ },
+ "reached": 34,
+ "reached_bodies": [
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "candidate",
+   "key": "llc_ll_enc_rsp_pdu_send",
+   "member": "llc_encrypt.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue_eco",
+   "coverage": "candidate",
+   "key": "llc_ll_start_enc_rsp_pdu_send",
+   "member": "llc_encrypt.o"
+  },
+  {
+   "caller": "hci_le_set_adv_data_cmd_handler",
+   "coverage": "whole",
+   "key": "r_ble_util_buf_adv_tx_alloc",
+   "member": "ble_util_buf.o"
+  },
+  {
+   "caller": "r_lld_con_tx",
+   "coverage": "whole",
+   "key": "r_ble_util_buf_llcp_tx_free",
+   "member": "ble_util_buf.o"
+  },
+  {
+   "caller": "r_hci_tl_init",
+   "coverage": "whole",
+   "key": "r_co_list_init",
+   "member": "co_list.o"
+  },
+  {
+   "caller": "r_sch_arb_insert",
+   "coverage": "whole",
+   "key": "r_co_list_push_front",
+   "member": "co_list.o"
+  },
+  {
+   "caller": "r_ble_util_buf_adv_tx_alloc",
+   "coverage": "whole",
+   "key": "r_emi_alloc_em_mapping_by_offset",
+   "member": "emi.o"
+  },
+  {
+   "caller": "r_llm_link_disc",
+   "coverage": "whole",
+   "key": "r_hci_ble_conhdl_unregister",
+   "member": "hci.o"
+  },
+  {
+   "caller": "r_hci_build_evt",
+   "coverage": "whole",
+   "key": "r_hci_look_for_evt_desc",
+   "member": "hci_msg.o"
+  },
+  {
+   "caller": "r_ke_event_schedule_impl",
+   "coverage": "candidate",
+   "key": "r_hci_tl_cmd_pld_rx_evt_handler",
+   "member": "hci_tl.o"
+  },
+  {
+   "caller": "r_rwip_reset",
+   "coverage": "whole",
+   "key": "r_ke_flush",
+   "member": "ke.o"
+  },
+  {
+   "caller": "r_ke_free",
+   "coverage": "whole",
+   "key": "r_ke_mem_is_in_heap",
+   "member": "ke_mem.o"
+  },
+  {
+   "caller": "r_vshci_init",
+   "coverage": "whole",
+   "key": "r_ke_task_create",
+   "member": "ke_task.o"
+  },
+  {
+   "caller": "r_ke_timer_set",
+   "coverage": "whole",
+   "key": "r_ke_time_past",
+   "member": "ke_timer.o"
+  },
+  {
+   "caller": "r_llc_rem_dl_upd_proc",
+   "coverage": "whole",
+   "key": "r_llc_hci_dl_upd_info_send",
+   "member": "llc_dl_upd.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "candidate",
+   "key": "r_llc_iv_skd_rand_gen",
+   "member": "llc_encrypt.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "whole",
+   "key": "r_llc_llcp_state_set",
+   "member": "llc.o"
+  },
+  {
+   "caller": "0x40012ee2",
+   "coverage": "whole",
+   "key": "r_llc_proc_reg",
+   "member": "llc.o"
+  },
+  {
+   "caller": "ll_length_req_handler",
+   "coverage": "whole",
+   "key": "r_llc_rem_dl_upd_proc",
+   "member": "llc_dl_upd.o"
+  },
+  {
+   "caller": "0x40013304",
+   "coverage": "whole",
+   "key": "r_llc_ver_exch_loc_proc_continue",
+   "member": "llc_ver_exch.o"
+  },
+  {
+   "caller": "r_lld_adv_start",
+   "coverage": "candidate",
+   "key": "r_lld_adv_set_tx_power",
+   "member": "lld_adv.o"
+  },
+  {
+   "caller": "r_lld_con_rx_channel_assess_hack",
+   "coverage": "whole",
+   "key": "r_lld_channel_assess",
+   "member": "lld.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue",
+   "coverage": "candidate",
+   "key": "r_lld_con_enc_key_load",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_evt_time_update_eco",
+   "coverage": "whole",
+   "key": "r_lld_con_evt_time_update",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_con_start",
+   "coverage": "whole",
+   "key": "r_lld_con_max_lat_calc",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_llc_rem_encrypt_proc_continue_eco",
+   "coverage": "candidate",
+   "key": "r_lld_con_tx_enc",
+   "member": "lld_con.o"
+  },
+  {
+   "caller": "r_lld_init",
+   "coverage": "candidate",
+   "key": "r_lld_init_init",
+   "member": "lld_init.o"
+  },
+  {
+   "caller": "r_lld_deinit",
+   "coverage": "whole",
+   "key": "r_lld_test_cleanup",
+   "member": "lld_test.o"
+  },
+  {
+   "caller": "0x4000d65e",
+   "coverage": "whole",
+   "key": "r_llm_link_disc",
+   "member": "llm.o"
+  },
+  {
+   "caller": "r_llc_start",
+   "coverage": "whole",
+   "key": "r_phy_upd_proc_start",
+   "member": "llc_phy_upd.o"
+  },
+  {
+   "caller": "r_ke_timer_set",
+   "coverage": "whole",
+   "key": "r_rwip_timer_10ms_set",
+   "member": "rwip_driver.o"
+  },
+  {
+   "caller": "r_rwip_reset",
+   "coverage": "whole",
+   "key": "r_sch_alarm_init",
+   "member": "sch_alarm.o"
+  },
+  {
+   "caller": "r_sch_arb_insert",
+   "coverage": "whole",
+   "key": "r_sch_arb_insert_hook",
+   "member": "sch_arb.o"
+  },
+  {
+   "caller": "r_sch_plan_req",
+   "coverage": "whole",
+   "key": "r_sch_plan_offset_req",
+   "member": "sch_plan.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 8,
+  "whole": 26
+ },
+ "schema": "c3-reach-coverage/1"
+}

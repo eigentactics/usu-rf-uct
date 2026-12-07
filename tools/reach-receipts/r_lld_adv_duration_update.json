@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_lld_adv_duration_update",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_adv.o",
+  "section": ".text.r_lld_adv_duration_update",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "618b34a6d09a9214fb800b69344ff487f4305eb249ad86a05eed91cb06d7bf86",
+   "caller": "r_lld_adv_start_schedule_asap",
+   "site": null,
+   "workload": "c3-reach-10/romov-shard3-20261207T014553",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-10/romov-shard3-20261207T014553/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "r_lld_init_init",
+ "body": {
+  "archive": "libbtdm_app.a",
+  "archive_sha256": "2c503e2f86294f7284cec7c879abb2ad3d3c76252b27d85d682cb643880f08e7",
+  "member": "lld_init.o",
+  "section": ".text.r_lld_init_init",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "5b3289be6b76615c10fdfc33ad6ba1709720c81334d571fbd1a1308480a811f4",
+   "caller": "r_lld_init",
+   "site": null,
+   "workload": "c3-reach-10/romov-shard7-20261207T020038",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-10/romov-shard7-20261207T020038/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

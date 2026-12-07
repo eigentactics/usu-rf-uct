@@ -203,7 +203,8 @@ def validate(name, source=None, engine_names=None):
     code, base = verify.run(name, source, engine_names)
     shown = str(source.relative_to(layout.REPO)) if layout.REPO in source.parents else str(source)
     result = dict(function=name, source=shown, source_sha256=digest,
-                  base=base["outcome"], mutants={}, holes=[], passed=False, receipt=None)
+                  base=base["outcome"], dual_engine=base.get("dual_engine"), engines=base.get("engines"),
+                  mutants={}, holes=[], passed=False, receipt=None)
     if code:
         result["detail"] = mutants.describe(base)
         return result
@@ -228,7 +229,8 @@ def validate(name, source=None, engine_names=None):
                 else:
                     result["holes"].append(label)
                     result["hole_sha256"][mutated_sha256(mutated)] = label
-    result["passed"] = bool(result["mutants"]) and not result["holes"]
+    # the dual-engine rule: a base grade without both engines in agreement (Unicorn "pending") passes nothing
+    result["passed"] = bool(result["mutants"]) and not result["holes"] and base.get("dual_engine") == "agree"
     result["receipt"] = base
     return result
 
@@ -271,7 +273,8 @@ def main():
     for result in results:
         rejected = len(result["mutants"]) - len(result["holes"])
         print(f"{result['function']:28s} base {result['base']:18s} wrong C {rejected}/{len(result['mutants'])} rejected"
-              f" ({len(result.get('identical_object', ()))} identical object){'  PASSED' if result['passed'] else ''}")
+              f" ({len(result.get('identical_object', ()))} identical object); engines {result.get('dual_engine')}"
+              f"{'  PASSED' if result['passed'] else ''}")
         for label in result["holes"]:
             print(f"    hole: {label}")
         if result.get("detail") and result["base"] != "accepted":

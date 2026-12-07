@@ -1,7 +1,7 @@
 {
  "schema": "usu-s3-fill-variants/1",
  "target": "ESP32-S3 ESP-IDF v6.1.1",
- "description": "Re-grading of every S3 ledger entry that was strong at the recorded commit, with the candidate run under other stack fills and arena seeds (oracle/xtensa/oracle/verify.py _grade_fills, s3-cal-anomaly). Each compared clean case runs again on the candidate with the stack holding the two other fills (0xA5 and 0x5A xor the case's own), whose observation must stay retail's, and, for two other arena seeds, on retail and on the candidate, whose observations must agree; a case that faults or turns layout-dependent on retail under a seed is skipped for that seed. Full grade otherwise: both engines, mutation sweep, window passes.",
+ "description": "Re-grading of every S3 ledger entry that was strong at the recorded commit, with the candidate run under other stack fills and arena seeds (oracle/xtensa/oracle/verify.py _grade_fills, s3-cal-anomaly). Each compared clean case runs again on the candidate with the stack holding the two other fills (0xA5 and 0x5A xor the case's own), whose observation must stay retail's, and, for two other arena seeds, on retail and on the candidate, whose observations must agree; a case that faults or turns layout-dependent on retail under a seed is skipped for that seed. Full grade otherwise: both engines, mutation sweep, window passes. Entries listed under `supplements` were run later, by the same procedure, at the commit and with the engine builds named there; recorded_in_commit, date and engine_identities above describe the main run.",
  "recorded_in_commit": "541cb816",
  "date": "2026-12-06",
  "engines": [
@@ -15,11 +15,11 @@
   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)"
  },
  "summary": {
-  "entries": 287,
-  "accepted": 287,
-  "dual_engine_agree": 287,
-  "stack_fill_runs": 17434,
-  "arena_seed_runs": 17142,
+  "entries": 292,
+  "accepted": 292,
+  "dual_engine_agree": 292,
+  "stack_fill_runs": 18264,
+  "arena_seed_runs": 17972,
   "arena_seed_skipped": 292
  },
  "entries": {
@@ -1130,6 +1130,15 @@
    "source_sha256": "279dd559e8e6c43361f898539549f1f676889414ffcf537362e0abc65aa3f106",
    "stack_fill_runs": 80
   },
+  "get_sar_sig_ref": {
+   "source_sha256": "3aa3b080591f6edf17c78f0c16e57e1ec95246befb613536524c8b6f3409e83c",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 53,
+   "stack_fill_runs": 106,
+   "arena_seed_runs": 106,
+   "arena_seed_skipped": 0
+  },
   "get_temp_init": {
    "arena_seed_runs": 168,
    "arena_seed_skipped": 0,
@@ -1913,6 +1922,15 @@
    "source_sha256": "4945e2baf69f6b15b23d1bd11e6076ea33b93808aff8b10d2f7e8757e24d06f9",
    "stack_fill_runs": 54
   },
+  "ram_bt_track_pll_cap": {
+   "source_sha256": "59eaf397f317e4efb68e149dca178672421eaa57f35b576a82eaf786db23c0de",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 115,
+   "stack_fill_runs": 230,
+   "arena_seed_runs": 230,
+   "arena_seed_skipped": 0
+  },
   "ram_bt_track_tx_power": {
    "arena_seed_runs": 52,
    "arena_seed_skipped": 0,
@@ -2264,6 +2282,15 @@
    "source_sha256": "c011e871c5b2e24428852f2b0d2fdf8b852989f6a83d687eda8604975d717c80",
    "stack_fill_runs": 76
   },
+  "rom_phy_reg_init": {
+   "source_sha256": "f5d263461ee6d242c53874b867290c1944d065eb856a4b71be9be1fb3b58bcae",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 75,
+   "stack_fill_runs": 150,
+   "arena_seed_runs": 150,
+   "arena_seed_skipped": 0
+  },
   "rom_phy_xpd_rf": {
    "arena_seed_runs": 36,
    "arena_seed_skipped": 0,
@@ -2453,6 +2480,15 @@
    "source_sha256": "add7deb27d76f124837cb8520e9942e08d30f04e71ef36bece3a11ffc5515579",
    "stack_fill_runs": 52
   },
+  "tsens_dac_to_index": {
+   "source_sha256": "ce57eec09097d6cda8211ec40685cb01f4d65d65eea66548b9f3a96f96840d3b",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 118,
+   "stack_fill_runs": 236,
+   "arena_seed_runs": 236,
+   "arena_seed_skipped": 0
+  },
   "tsens_read_init_new": {
    "arena_seed_runs": 46,
    "arena_seed_skipped": 0,
@@ -2515,6 +2551,15 @@
    "outcome": "accepted",
    "source_sha256": "26ea9a2f245bf4ef9819871bc5a6540a3890a70f613f0aca58047536b35f30df",
    "stack_fill_runs": 162
+  },
+  "txiq_cal_init": {
+   "source_sha256": "b72a634e6bb58b0c0620f5cd0cc094264672547cc20449f777a44aab3f85ad0e",
+   "outcome": "accepted",
+   "dual_engine": "agree",
+   "cases": 54,
+   "stack_fill_runs": 108,
+   "arena_seed_runs": 108,
+   "arena_seed_skipped": 0
   },
   "txiq_get_mis_pwr": {
    "arena_seed_runs": 60,
@@ -2606,5 +2651,25 @@
    "source_sha256": "389fdaf28fda63d00d9eb1084d7ba4e03765e93609b0e9ce8ee8e02b3fef74dc",
    "stack_fill_runs": 60
   }
- }
+ },
+ "supplements": [
+  {
+   "entries": [
+    "get_sar_sig_ref",
+    "ram_bt_track_pll_cap",
+    "rom_phy_reg_init",
+    "tsens_dac_to_index",
+    "txiq_cal_init"
+   ],
+   "recorded_in_commit": "20e50a93",
+   "date": "2026-12-06",
+   "reason": "strong entries promoted after the main run (survivor review 02); the same regrade, run for them alone",
+   "engine_identities": {
+    "xtemu": "abf8260eeec7df42",
+    "ucxt": "ba8ee6d9a0538437",
+    "libunicorn.so.2": "05f4cb3b6cf81f78",
+    "BUILD_INFO": "c907982f47f85525 (commit 03093ea266a4, cc 13.3.0)"
+   }
+  }
+ ]
 }

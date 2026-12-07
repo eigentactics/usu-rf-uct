@@ -1,0 +1,106 @@
+{
+ "audits": {
+  "romov-shard1": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard2": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard3": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard4": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard5": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard6": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard7": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  },
+  "romov-shard8": {
+   "bt_regions": "PASS",
+   "data_verify": "PASS",
+   "graded_built": "PASS",
+   "link_owners": {
+    "linked_ledger_bodies": 1512,
+    "owner_unknown": 0,
+    "retail_owned": 0
+   },
+   "retail_radio_code_bytes": 0
+  }
+ },
+ "negative_control": {
+  "instrumented_in": "romov-shard1",
+  "reached": false,
+  "symbol": "r_lld_sync_frm_rx_isr"
+ },
+ "uninstrumented_parity": {
+  "data_verify": "PASS",
+  "graded_built": "PASS",
+  "removed_passed": true,
+  "retail_passed": true,
+  "rich_steps": 12,
+  "rich_steps_identical": true,
+  "round": "romov-plain-20261207T013122"
+ }
+}
