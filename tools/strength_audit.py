@@ -14,6 +14,9 @@ proof in tools/infeasible_sites.json makes such a site count toward `strong` (le
             reviewed proof, unless its line is "(x)"-only. (2) The total of "never executed" sites
             and the count of `unreproduced` entries may only go down: neither may exceed
             tools/strength_audit_baseline.json (a ratchet; lower the baseline when one drops).
+            (3) A `revoked` body is not linked as C unsaid: a ROM-bound one must not be selected by
+            the ROM-override build (the mask ROM copy runs), and README.md's "Known-divergent C in
+            the removal images:" line must name exactly the others.
   apply     the 2026-12-06 audit's downgrade-only rules, from a regress.py report of the affected
             entries: R1 an entry with never-executed sites whose empty-body negative control
             survives -> `none`; R2 a `strong` entry with unproven sites -> `partial`; R3 a `strong`
@@ -100,12 +103,41 @@ def reviewed():
     return ledger_sync.reviewed_infeasible()
 
 
+README = ROOT / "README.md"
+DIVERGENT = re.compile(r"(?m)^Known-divergent C in the removal images: (.*)$")
+
+
+def revoked_problems(ledger, readme_text, rom_selected):
+    """A revoked body (today's oracle shows its C diverging from retail) may not be linked as C
+    without saying so. ROM-bound ones fall back to the mask ROM: the ROM-override build must not select
+    them. The others have no fallback that keeps their archive out of the link, so README.md's
+    "Known-divergent C in the removal images:" line must name exactly them."""
+    problems = []
+    revoked = {k: e for k, e in ledger["entries"].items() if e.get("evidence_strength") == "revoked"}
+    for name in sorted(k for k, e in revoked.items() if e.get("runs_from") == "rom" and k in rom_selected):
+        problems.append(f"{name}: revoked but selected for the ROM override (it must stay on mask ROM)")
+    linked = {k for k, e in revoked.items() if e.get("runs_from") != "rom"}
+    m = DIVERGENT.search(readme_text)
+    named = set(re.findall(r"`([^`]+)`", m[1])) if m else set()
+    if named != linked:
+        problems.append(f"README 'Known-divergent C in the removal images' names {sorted(named)}; "
+                        f"the revoked bodies linked as C are {sorted(linked)}")
+    return problems
+
+
+def rom_override_selection():
+    sys.path.insert(0, str(ROOT / "tools/rom-override"))
+    import rom_override
+    return set(rom_override.select(rom_override.load_bodies(bt=True))) | set(rom_override.select(rom_override.load_bodies()))
+
+
 def check():
     ledger = json.loads(LEDGER.read_text())
     table = exemption_table()
     problems = [f"{name}: strong with unproven exemption sites {[hex(s) for s in sites]}"
                 for name, sites in sorted(violations(ledger, table, reviewed()).items())]
     fenced = violations(ledger, table, reviewed(), fenced=True)
+    problems += revoked_problems(ledger, README.read_text(), rom_override_selection())
     base = json.loads(BASELINE.read_text())
     total, ceiling = never_executed(table), base["never_executed_sites"]
     if total > ceiling:
