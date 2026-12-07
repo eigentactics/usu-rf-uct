@@ -62,6 +62,15 @@ The latest cumulative archive-out integration rebuilds and receipt-hash-checks a
 including an FTM-enabled build for `ftm_burst_dur_to_usec`. The default final image retains 469 Rust
 bodies. The ownership audit proves each retained Rust object owns the final symbol, no retail
 libnet80211 section survives, and no Rust panic machinery is present. Passing paired board runs
-have reached 223 ports from attributable callers; their
-Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 376 ports remain
+have reached 371 ports from attributable callers; their
+Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 228 ports remain
 candidates until a board workload actually reaches each one.
+
+Reach images link the complete Rust selection with each port's entry probe compiled in:
+`tools/check-c3-net80211-reach.sh` builds a retail reference and a `C3_NET80211=rust`,
+`C3_NET80211_TRACE=ON` image with the same workload. Every traced object's untraced twin must
+first reproduce its receipt hash. The probes record into the diagnostic's `C3_COVERAGE`
+first-caller table, keyed by function address, so the reach image links exactly the bodies the
+shipping image links. `tools/audit_c3_net80211_reach.py` attributes each first return address to
+a call site in the ELF, and `promote_reach.py` turns a published audit into Rust reach receipts
+(`evidence/c3-rust-21`).

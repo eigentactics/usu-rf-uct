@@ -238,8 +238,16 @@ def rust_reach(entries, root=ROOT):
                     evidence.get("workload") != observation["workload"] or \
                     any((evidence.get("outcomes") or {}).get(role) != "pass" for role in ("retail", "source")):
                 problems.append(f"{label} does not match its passing link audit")
+            # Rust objects are linked either beside the C reconstruction in libmain (C3_RUST_HELPERS)
+            # or inside the selectable Rust libnet80211 (C3_NET80211=rust, entry-traced). The
+            # archive form must also name the graded object its traced twin was rebuilt beside.
+            archive_object = function.get("source_object") == f"c3-net80211/libnet80211_rust.a({key}.o)"
+            if archive_object and (function.get("object_sha256") != row.get("object_sha256") or
+                                   not HEX64.match(function.get("traced_object_sha256") or "")):
+                problems.append(f"{label} does not bind the graded and traced Rust objects")
             if function.get("member") != row.get("member") or \
-                    function.get("source_object") != f"esp-idf/main/libmain.a({key}.o)" or \
+                    (function.get("source_object") != f"esp-idf/main/libmain.a({key}.o)" and
+                     not archive_object) or \
                     not HEX_ADDRESS.match(function.get("source_address") or "") or \
                     function.get("observed_caller") != observation["caller"] or \
                     function.get("call_address") != observation["site"]:
