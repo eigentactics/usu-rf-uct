@@ -17,7 +17,7 @@
   },
   "oracle": {
     "family": "schedule-radio-hal-timer",
-    "oracle_files_sha256": "6df72ee247146626e59fb299de193f0f2974915d0d404bcdc27e8311dc2946ae"
+    "oracle_files_sha256": "088fbf79a6db1d465048aad95066ac1f4f4fb85610ffc7cda9c9a969988a857e"
   },
   "engines": {
     "used": [
@@ -30,22 +30,23 @@
   },
   "fixture": {
     "cases": 54,
-    "held": true,
-    "unclassified_survivors": 1
+    "held": false,
+    "unclassified_survivors": 0
   },
   "mutation_sweep": {
     "tried": 1376,
     "caught": 1347,
     "survivors": 29,
     "survivor_positions_sha256": "a7347b017c333810c92810dea417880126cc15ab4522eed86808eac8fcb9c073",
-    "unreviewed_survivors": 1,
+    "unreviewed_survivors": 0,
     "survivors_reviewed": {
-      "count": 28,
+      "count": 29,
       "rules": {
         "R-BXNS": 2,
         "R-DEADREG": 1,
         "R-FLAGS": 3,
         "R-PAD": 16,
+        "R-RANGE": 1,
         "R-SAMEVAL": 6
       },
       "review_date": "2026-12-06",
@@ -53,7 +54,7 @@
     }
   },
   "outcome": "accepted",
-  "evidence_strength": "fixture-held",
+  "evidence_strength": "strong",
   "branch_coverage": "5/5",
   "coverage": "whole",
   "date": "2026-12-06"
