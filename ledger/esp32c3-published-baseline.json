@@ -1,0 +1,250 @@
+{
+ "_doc": "C3 receipts whose published file already differed from its graded bytes (beyond the SPDX header) at the release commit 33c3c288, with their published_sha256 then. tools/c3_published_rebinds.py: any later change to one of these sources needs a published_rebind record, like every other C3 source.",
+ "receipts": {
+  "KISS_Init_Glob_Trans": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_Glob_Trans.c",
+   "published_sha256": "3e70234d06997b43c4ca2d95f84d842bd43cbf95856812b5aae644a15572af67"
+  },
+  "TOUCH_Init_guide_glob": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Init_guide_glob.c",
+   "published_sha256": "010c9973e9f2f222c64e42d81c79af0947e021d1f11b7905986a84ddd0f3ed8b"
+  },
+  "btdm_flash::hci_le_rd_phy_cmd_handler": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/hci_le_rd_phy_cmd_handler.c",
+   "published_sha256": "5ee98f0effcf6f2232b7e0815fb07e6f2fe1aaa9047060fa9fa20ef04674e5cb"
+  },
+  "btdm_flash::r_ble_log_internal_x2": {
+   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_ble_log_internal_x2.c",
+   "published_sha256": "8a738de507741cc9246ec2a76b845724eb3395d8abf4ba98e056c66e8854341f"
+  },
+  "btdm_flash::r_llc_hci_cmd_handler_tab_p_get": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_cmd_handler_tab_p_get.c",
+   "published_sha256": "b82a73332d4c5dd47299f834baf461e9c218c43f44db2fd3583267a88f6cc97f"
+  },
+  "btdm_flash::r_lld_adv_dynamic_pti_process": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_dynamic_pti_process.c",
+   "published_sha256": "375238367a135b4fe6a9e16b1a5c72912da1e3bcd4c3c680b700fc507a89a796"
+  },
+  "btdm_flash::r_lld_adv_start_schedule_asap_hack": {
+   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_lld_adv_start_schedule_asap_hack.c",
+   "published_sha256": "4bf75f4582183f2754e1f372fc7bf3fd8c8a90f7b99865ae90c272d02b875e17"
+  },
+  "btdm_flash::r_lld_cca_data_handle_lbt": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_cca_data_handle_lbt.c",
+   "published_sha256": "89f8f7da9955cc9d2bfe1df22c2b69e90b4e511e891020c3d0ebf0b6ad12aa35"
+  },
+  "btdm_flash::r_lld_scan_process_pkt_rx_aux_chain_ind": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_process_pkt_rx_aux_chain_ind.c",
+   "published_sha256": "bc9359ad52c4b96a16ba5dfbfb408f70a664c4e893db4c42a245f6cb55a0041e"
+  },
+  "btdm_flash::r_lld_scan_process_pkt_rx_aux_scan_rsp": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_process_pkt_rx_aux_scan_rsp.c",
+   "published_sha256": "27c2740271c9e696e9682a90969faad3069e32115e8a423ae697eb6d614c3516"
+  },
+  "btdm_flash::r_rw_crypto_aes_ccm": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_ccm.c",
+   "published_sha256": "c4eb0c5c5da91f7a06f89cc9786af0d6bbdb0be33a85d872f3d4929436848056"
+  },
+  "btdm_flash::r_vhci_flow_on": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_vhci_flow_on.c",
+   "published_sha256": "f1b3cfb4000bb3c93f3ebce15b4317f00a244dc858ab04e8f547896a3b1ad99b"
+  },
+  "coex_core_timer_idx_get": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/coex_core_timer_idx_get.c",
+   "published_sha256": "cc245281b609e627e2a87f43438bc44f4d8605584454e299f27b95d4b8558e73"
+  },
+  "esf_buf_alloc_dynamic": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/esf_buf_alloc_dynamic.c",
+   "published_sha256": "eaf44d49a492176321e9567ab0cd8841e882e1700dc21c5b9d8e32f6a39f7a17"
+  },
+  "esp_mesh_create_mbox": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_create_mbox.c",
+   "published_sha256": "26dedb6b4095efcb60f33a9729ef72f397f38f5f2fdf705da33863f00444c660"
+  },
+  "esp_wifi_sta_get_negotiated_phymode_local": {
+   "path": "targets/esp32c3/candidates/parallel-rate/esp_wifi_sta_get_negotiated_phymode_local.c",
+   "published_sha256": "7c27cdfd1f62fde30f52de1cdb8e285024ae2b6e5d9023244ea89df4fc66d5ab"
+  },
+  "fcc_le_v9_tx_hoope": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/fcc_le_v9_tx_hoope.c",
+   "published_sha256": "144a83b0a7ed135e859a13f708a878925f591049fbe9b477efb7443d241d9501"
+  },
+  "force_txon_mode": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/force_txon_mode.c",
+   "published_sha256": "9b2bb634c1131f1e9ae553a2997fae5524cca3106740023cf3a50b4e67895569"
+  },
+  "gen_rx_gain_table": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/gen_rx_gain_table.c",
+   "published_sha256": "66935363f9a2794f3ba0301459aecc3418199fd8c2a9e7f88439ae6fc9aa474e"
+  },
+  "hci_le_rd_phy_cmd_handler": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/hci_le_rd_phy_cmd_handler.c",
+   "published_sha256": "5ee98f0effcf6f2232b7e0815fb07e6f2fe1aaa9047060fa9fa20ef04674e5cb"
+  },
+  "ieee80211_output_do": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_output_do.c",
+   "published_sha256": "4cf9906edec28c9a041e7f640b5dccd705ec50cbda2c9bfd8db598269168f500"
+  },
+  "ieee80211_setup_ratetable": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_setup_ratetable.c",
+   "published_sha256": "11103d97f6fe6731d7aacbc4964272951397b59e2dde7c417e339a843ea79300"
+  },
+  "lmacDisableTransmit": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacDisableTransmit.c",
+   "published_sha256": "7211d1a4a9ea49e2a5f6c63568ae75da666c8c6cea4a03b996497fe401c1bf72"
+  },
+  "lmacStopTransmit": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacStopTransmit.c",
+   "published_sha256": "0fdb8c7afb3ab7cd1e32cce485d71b0db531aa9e099637d6fde10f66b128ab27"
+  },
+  "mesh_xon_process_no_wnd": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_xon_process_no_wnd.c",
+   "published_sha256": "6f62693b88d00ba7fd6831f5c649fe71df45e7c61f6a3e0dbc8546ecb215730f"
+  },
+  "pm_connectionless_wake_window_timeout_process": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_connectionless_wake_window_timeout_process.c",
+   "published_sha256": "5010d4d598750401408a967635e69e1598dd2096c1f740f7db6ba610f5b204ab"
+  },
+  "pm_disconnected_wake": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_disconnected_wake.c",
+   "published_sha256": "1169dfb064ef5b1b1f6fc735262c3c8c97b65f994b1d40bfd6a5b0dddcfcb3ad"
+  },
+  "pm_enable_active_timer": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_enable_active_timer.c",
+   "published_sha256": "72018385fb486b79ef39ce63d8a784fd3d9f0466e76345c16659a7ea124b4e44"
+  },
+  "pm_on_sample_beacon": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_on_sample_beacon.c",
+   "published_sha256": "90e21a0c13330d811cee5806c632d44b0eaf2b1135c390307f62b884cd63b9e8"
+  },
+  "pm_rx_data_process": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_rx_data_process.c",
+   "published_sha256": "4d30984aa028002542be5edee6f47c0e83f6db8f78504c8242e60ab688ed9e7e"
+  },
+  "pm_send_probe_stop": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_send_probe_stop.c",
+   "published_sha256": "9f29db6d1eda2d91920c43d581c6354b223210bbe53ceaafec79097e8221c1ed"
+  },
+  "pm_tx_null_data_done_quick_wake_process": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_tx_null_data_done_quick_wake_process.c",
+   "published_sha256": "49b31631ea9f97128e62477415ddc41dc1fd971e1ef47df2ae44c66ce06f7961"
+  },
+  "r_llc_hci_cmd_handler_tab_p_get": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_hci_cmd_handler_tab_p_get.c",
+   "published_sha256": "b82a73332d4c5dd47299f834baf461e9c218c43f44db2fd3583267a88f6cc97f"
+  },
+  "r_llc_rem_encrypt_proc_err_cb": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_rem_encrypt_proc_err_cb.c",
+   "published_sha256": "47bab95c941a6f913896408fe08b100d22eb2071c32b2f2360b6bf31b0c3a6a6"
+  },
+  "r_lld_adv_dynamic_pti_process": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_adv_dynamic_pti_process.c",
+   "published_sha256": "375238367a135b4fe6a9e16b1a5c72912da1e3bcd4c3c680b700fc507a89a796"
+  },
+  "r_lld_cca_data_handle_lbt": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_cca_data_handle_lbt.c",
+   "published_sha256": "89f8f7da9955cc9d2bfe1df22c2b69e90b4e511e891020c3d0ebf0b6ad12aa35"
+  },
+  "r_lld_scan_process_pkt_rx_aux_chain_ind": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_process_pkt_rx_aux_chain_ind.c",
+   "published_sha256": "bc9359ad52c4b96a16ba5dfbfb408f70a664c4e893db4c42a245f6cb55a0041e"
+  },
+  "r_lld_scan_process_pkt_rx_aux_scan_rsp": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_scan_process_pkt_rx_aux_scan_rsp.c",
+   "published_sha256": "27c2740271c9e696e9682a90969faad3069e32115e8a423ae697eb6d614c3516"
+  },
+  "r_rw_crypto_aes_ccm": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_ccm.c",
+   "published_sha256": "c4eb0c5c5da91f7a06f89cc9786af0d6bbdb0be33a85d872f3d4929436848056"
+  },
+  "r_vhci_flow_on": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/r_vhci_flow_on.c",
+   "published_sha256": "f1b3cfb4000bb3c93f3ebce15b4317f00a244dc858ab04e8f547896a3b1ad99b"
+  },
+  "rc11GRate2SchedIdx": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rc11GRate2SchedIdx.c",
+   "published_sha256": "25a6ce5b14f14c94cdf9e4384e4a656e3c5c462c31fbcb9997592a0d7c77fdb1"
+  },
+  "rom2_tsens_read_init1": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rom2_tsens_read_init1.c",
+   "published_sha256": "ce08b88a20aa2a2c1588aab55f8b2bdca500d9e99c4b38012c900d0d64d4bc43"
+  },
+  "rssi_margin": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rssi_margin.c",
+   "published_sha256": "38c4be6956e708de7470c6e6cbfad78db13f4acb96b9975387069203310e03bc"
+  },
+  "rw_bt_v9_rxstat_unpack": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_bt_v9_rxstat_unpack.c",
+   "published_sha256": "3e619fa83375fbd771a47a4c7f86c72b961f63fe71c68151fc12727b3cea117b"
+  },
+  "rw_evtv9_cntl_fsm_print": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_evtv9_cntl_fsm_print.c",
+   "published_sha256": "52026bb9ca93ef4aa157ef07bc64623eb53c98dcc9c879f1a4b9d00b1522062b"
+  },
+  "rw_init_tx_descriptor": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_init_tx_descriptor.c",
+   "published_sha256": "b44459b288440badbc4ebd9f8e597873d151c09388d8bdf06f926c8bfb2be9ed"
+  },
+  "rw_le_pq_adv_evt": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_le_pq_adv_evt.c",
+   "published_sha256": "d40536255ad9a632703af1a3a7be2006e8e9c5105f85adb7bf270c6cf51ff554"
+  },
+  "rw_le_rxstat_unpack": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_le_rxstat_unpack.c",
+   "published_sha256": "fe0611ab7fb5b6d4c9ac939198830e6219a06d800fc0f51df427710aacfdabc8"
+  },
+  "rw_le_v9_adv_init": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_le_v9_adv_init.c",
+   "published_sha256": "d8e567e20e2796d2be072ebcb26d0232ef761c65997f3e346beadb860d884f8f"
+  },
+  "rw_le_v9_rxstat_unpack_adv": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/rw_le_v9_rxstat_unpack_adv.c",
+   "published_sha256": "f4b1955a3d4f5797e86e153220e281647292b37d0e35e211d5e2131c3ecd61da"
+  },
+  "scan_next_channel": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/scan_next_channel.c",
+   "published_sha256": "661fece4e768b0e7e4b0e3ec9020d4ca74eba7e84c923a4fd5e10ce3d8d608a6"
+  },
+  "scan_op_start": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/scan_op_start.c",
+   "published_sha256": "fe12b4e09ae40b08196ffe615f48d2e6a655af29491b1f1ab7f1a46539f95654"
+  },
+  "second_netif_status_handler": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/second_netif_status_handler.c",
+   "published_sha256": "9f406b048fb88f33089bb12a16ca24864141ab28dc1193bf3b5fb3a115cfbdf2"
+  },
+  "set_pbus_mem": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/set_pbus_mem.c",
+   "published_sha256": "1ef9f5089e9ba4d32386803206e6670d3345ebf624c9b6f0b976e7777042d90c"
+  },
+  "set_rx_gain_table": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/set_rx_gain_table.c",
+   "published_sha256": "86553679ee586558d1c588d055f61483bc792c5c82a6aeb3770c39e65ba1d846"
+  },
+  "tsens_dac_cal1": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/tsens_dac_cal1.c",
+   "published_sha256": "c730953b09b8bc67296f4fa9972f06ab61eea9bcf23fccdfe67d97d24ac150f5"
+  },
+  "tx_ack_test": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/tx_ack_test.c",
+   "published_sha256": "57964c338fa32f9fc7ae85e2ac178de5b7ccb6629f100bd4ae2fde704f5af1ec"
+  },
+  "txcal_gain_check": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/txcal_gain_check.c",
+   "published_sha256": "34675eb84dc3b5cdbabf217bb49e2b77ca37d23a1e8a6abb8cb9d3d98b42b81a"
+  },
+  "wapi_set_key": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/wapi_set_key.c",
+   "published_sha256": "3f4b9bedc0fd8a93e50e900d921b388da0f486296444832664987ba0edd91795"
+  },
+  "wifi_pti_toggle_service_polling": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/wifi_pti_toggle_service_polling.c",
+   "published_sha256": "eefea267b1eaffdbe003f5279564186bbfccb76034c32e5af5cc8d80efa9adbd"
+  },
+  "wr_rx_gain_mem": {
+   "path": "targets/esp32c3/baseline/main/rate_helpers/wr_rx_gain_mem.c",
+   "published_sha256": "1b81117b725d32ca1470e53e06528068e12f072b61f9a13e37d6ea55a6d75d56"
+  }
+ },
+ "release_commit": "33c3c2880d8ef14a9d116229ab9460c7817ed9d9"
+}

@@ -15,6 +15,15 @@
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_process_tim.c",
+  "published_rebind": [
+   {
+    "commit": "4a33f68a755c05fb3dd803ad4a806fdfefb3b650",
+    "from": "95a76791453b96344c809852bac9b68c655334ea3eba48b4da3d50132e0bd8d2",
+    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D1: the wrapper forwards the multicast flag)",
+    "rv32_object_sha256": "7569f2f50e15c688610f81de6e504b52c9fd87dda34ca28406fa9a994003adfd",
+    "to": "caa858d950cc1de38b6e33f2e16b0311f4df6c82da360f065576a6f2a07fe877"
+   }
+  ],
   "published_sha256": "caa858d950cc1de38b6e33f2e16b0311f4df6c82da360f065576a6f2a07fe877",
   "sha256": "877bc33c6962d538d93f7d196c9091a8baca5ce084519c23fbb231cc4b08d1a0"
  },
