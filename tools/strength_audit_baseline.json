@@ -2,7 +2,7 @@
  "_doc": "tools/strength_audit.py ratchets (2026-12-06 audit): never_executed_sites, unreproduced_entries and rust_unreproduced_entries may only go down (lower them when they drop); raw_receipts may only go up (raise it when it rises).",
  "never_executed_sites": 1318,
  "unreproduced_entries": 302,
- "raw_receipts": 6825,
+ "raw_receipts": 6830,
  "history": [
   {
    "date": "2026-12-07",
@@ -21,6 +21,11 @@
    "unreproduced_entries": 302,
    "raw_receipts": 6825,
    "why": "reproduction batches B (strong candidates) and C (the rest), every archive outside libnet80211"
+  },
+  {
+   "date": "2026-12-07",
+   "raw_receipts": 6830,
+   "why": "merge of main 33c4e30e: the Rust lane's 5 C3 raw receipts"
   }
  ],
  "rust_unreproduced_entries": 0
