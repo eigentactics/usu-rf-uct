@@ -203,20 +203,44 @@ def start_sniffer(stack, interface, channel, destination):
     stack.callback(stop)
 
 
+SLEEP_WINDOW = re.compile(rb"^SLEEPWINDOW ms=(\d+)")
+
+
 def serial_lines(port, deadline):
+    """Lines from the board's USB serial port until `deadline`.
+
+    The C3's USB-Serial-JTAG link does not survive light sleep. A firmware that announces a bounded
+    sleep with "SLEEPWINDOW ms=N" (N at most 10000) gets N ms plus 5 s of grace: a serial error in that
+    window reopens the port (logged as a "HOST serial reconnected" line) instead of ending the capture.
+    Outside an announced window a serial error propagates as before (a board reset)."""
     while not port.exists() and time.monotonic() < deadline:
         time.sleep(0.1)
-    reader = serial.Serial(baudrate=115200, timeout=0.5)
-    reader.port = str(port)
-    reader.dtr = False
-    reader.rts = False
+    grace_until = 0.0
     pending = b""
-    with reader:
-        while time.monotonic() < deadline:
-            pending += reader.read(reader.in_waiting or 1)
-            while b"\n" in pending:
-                line, pending = pending.split(b"\n", 1)
-                yield line.rstrip(b"\r")
+    while time.monotonic() < deadline:
+        reader = serial.Serial(baudrate=115200, timeout=0.5)
+        reader.port = str(port)
+        reader.dtr = False
+        reader.rts = False
+        try:
+            with reader:
+                while time.monotonic() < deadline:
+                    pending += reader.read(reader.in_waiting or 1)
+                    while b"\n" in pending:
+                        line, pending = pending.split(b"\n", 1)
+                        line = line.rstrip(b"\r")
+                        if (m := SLEEP_WINDOW.match(line)):
+                            grace_until = time.monotonic() + min(int(m[1]), 10000) / 1000 + 5
+                        yield line
+            return
+        except (serial.SerialException, OSError):
+            if time.monotonic() > grace_until:
+                raise
+            pending = b""
+            while not port.exists() and time.monotonic() < grace_until:
+                time.sleep(0.05)
+            time.sleep(0.2)
+            yield b"HOST serial reconnected after an announced sleep window"
 
 
 def capture(port, destination, done, on_line=None, timeout=35):

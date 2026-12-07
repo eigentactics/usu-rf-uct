@@ -83,5 +83,51 @@ class HostActionsTest(unittest.TestCase):
         self.assertIn('result = ("inconclusive", "host action failed: "', source)
 
 
+class FakeSerial:
+    """Each opened port reads from the next script: bytes chunks, or an exception to raise."""
+    scripts = []
+
+    def __init__(self, *args, **kwargs):
+        self.script = list(FakeSerial.scripts.pop(0))
+        self.in_waiting = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self, n):
+        if not self.script:
+            return b""
+        item = self.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+class SleepWindowTest(unittest.TestCase):
+    def lines(self, scripts, seconds=1.5):
+        FakeSerial.scripts = scripts
+        port = mock.Mock()
+        port.exists.return_value = True
+        out = []
+        with mock.patch.object(cpp.serial, "Serial", FakeSerial), mock.patch.object(cpp.time, "sleep"):
+            for line in cpp.serial_lines(port, cpp.time.monotonic() + seconds):
+                out.append(line)
+        return out
+
+    def test_announced_window_reconnects(self):
+        lost = cpp.serial.SerialException("device disconnected")
+        out = self.lines([[b"SLEEPWINDOW ms=500\n", lost], [b"LS after 0\n"]])
+        self.assertIn(b"HOST serial reconnected after an announced sleep window", out)
+        self.assertIn(b"LS after 0", out)
+
+    def test_unannounced_loss_still_raises(self):
+        lost = cpp.serial.SerialException("device disconnected")
+        with self.assertRaises(cpp.serial.SerialException):
+            self.lines([[b"ordinary line\n", lost], [b"never read\n"]])
+
+
 if __name__ == "__main__":
     unittest.main()
