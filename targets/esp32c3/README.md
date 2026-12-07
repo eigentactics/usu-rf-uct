@@ -17,7 +17,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 . $IDF_PATH/export.sh                 # ESP-IDF v6.1.1, checked by sdk/fetch-and-verify.sh
 targets/esp32c3/gen/regen-data.py
 tools/check-wifi-workloads.sh         # builds local/cumulative-check/{retail,removed} and audits them
-tools/check-ble-workload.sh           # the BLE controller variants
+tools/check-ble-workload.sh           # the BLE controller variants (the flash-only ones do not build at present, docs/ble-workload.md)
 ```
 
 The diagnostic also has a fenced libnet80211 implementation switch:
@@ -36,8 +36,9 @@ counts. Every Rust object must reproduce its receipt hash before the archive is 
 surviving retail section, or Rust panic machinery. Tier 2 builds and audits this Rust selection.
 
 `check-wifi-workloads.sh` with no arguments builds the retail image and the "removed" image
-(whose edited archives no longer contain the reconstructed bodies, so the C must supply
-them), then runs the ownership, placement, data and shadow audits. With two arguments
+(which leaves the archives marked `out` in `tools/archive-out/archives.json` out of the link
+entirely, so the C must supply their bodies), then runs the ownership, placement, data and shadow
+audits. With two arguments
 (`/dev/serial/by-id/<your-board>` and the interface of a test AP you control) it also runs the
 paired workload on a board. The AP identity defaults (`C3_AP_SSID`, `C3_AP_BSSID`,
 `C3_SCAN_CHANNEL`) are project test values; override them for your own setup.

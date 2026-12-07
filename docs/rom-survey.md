@@ -5,9 +5,15 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # ESP32-C3 Mask ROM Survey
 
 **Primary target:** `esp32c3_rev3_rom.elf` (`ESP-ROM:esp32c3-api1-20210207`, `_rom_eco_version = 3`), compared with `rev0` (`esp32c3-20200918`) and `rev101` (`esp32c3-eco7-20230720`).
-**Reproducible data & scripts:**
-- [generate_rom_tables.py](generate_rom_tables.py) → [rom_tables.json](rom_tables.json) (18 RAM/ROM function-pointer tables)
-- [generate_rom_functions.py](generate_rom_functions.py) → [rom_functions.json](rom_functions.json) (all 2,040 `rev3` ROM functions)
+**Scripts (the JSON outputs are regenerated, not shipped):**
+- [generate_rom_tables.py](../tools/rom-survey/generate_rom_tables.py) → `rom_tables.json` (18 RAM/ROM function-pointer tables)
+- [generate_rom_functions.py](../tools/rom-survey/generate_rom_functions.py) → `rom_functions.json` (all 2,040 `rev3` ROM functions)
+- What regenerates from the ROM ELFs alone: the function, `.text` and closed-subgraph figures per
+  subsystem and the indirect-call counts. The "called by Wi-Fi/BLE", "ROM-only" and "dead in a
+  Wi-Fi + BLE app" figures also need your own built Wi-Fi and BLE images (tier 2 and
+  `tools/check-ble-workload.sh`). The scripts' default paths for the Wi-Fi images do not exist in
+  this tree: pass `--wifi-elf`/`--ble-elf` to `generate_rom_tables.py` and set `elf_paths` in
+  `generate_rom_functions.py`, or those figures do not regenerate.
 - [rom-architecture.html](rom-architecture.html) (self-contained visual explainer, light/dark)
 
 ---
@@ -21,7 +27,7 @@ Four findings matter most for deciding whether reconstructing any part of ROM is
 1. **Nearly 70% of the mask ROM is radio firmware — and Wi-Fi still runs out of ROM today.**
    The BLE controller alone is **54.5%** of ROM `.text` (**870 functions, 194,798 B**). Wi-Fi PP/LMAC (**187 functions, 29,202 B**), PHY/RF (**176 functions, 14,900 B**), Wi-Fi `net80211` (**39 functions, 8,622 B**), and Coexistence (**24 functions, 958 B**) bring the radio total to **1,296 functions (248,480 B, 69.5%)**. Crucially, even though ESP32-C3 Prime links **0 retail blob code bytes**, `esp32c3.rom.ld` binds ~100 Wi-Fi `pp`/`lmac`/`net80211`/`coex` functions with hard `=` assignments (`ppTask = 0x40001720`, `lmacRxDone = 0x40001624`, `ieee80211_crypto_encap = 0x40001898`, `coex_core_request = 0x400018c8`). Both retail and our reconstructed Wi-Fi images execute **235–238 ROM functions** directly (including 100 `wifi_pp_lmac`, 27 `wifi_net80211`, 15 `coexist`, and 24–30 `phy_rf`) plus **146 PHY** and **128 Wi-Fi/coex** functions through live RAM tables.
 2. **ROM radio code is architected for runtime replacement: 97.2% of it is in closed subgraphs.**
-   Across the entire `rev3` ROM, there are only **1,162 direct call edges** versus **3,988 resolved indirect calls through RAM tables** (`r_plf_funcs_p`, `r_ip_funcs_p`, `r_modules_funcs_p`, `r_osi_funcs_p`, `pp_wdev_funcs`, `rom_phyFuns`, `net80211_funcs`, `coexist_funcs`, `g_osi_funcs_p`, `syscall_table_ptr`, etc.). Consequently, **1,640 of 2,040 ROM functions (80.4%, 284,804 B)** have **zero ROM-internal direct callers** — every caller is outside ROM or goes through a RAM table slot. Inside the five radio subsystems, **1,260 of 1,296 functions (97.2%, 245,044 B)** are closed and *could* be replaced in flash/IRAM without touching ROM text. The flash-only BLE build (`CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY=y`) already proves this for BLE: it omits `esp32c3.rom.bt_funcs.ld` and calls **0** BLE controller ROM functions.
+   Across the entire `rev3` ROM, there are only **1,162 direct call edges** versus **3,988 resolved indirect calls through RAM tables** (`r_plf_funcs_p`, `r_ip_funcs_p`, `r_modules_funcs_p`, `r_osi_funcs_p`, `pp_wdev_funcs`, `rom_phyFuns`, `net80211_funcs`, `coexist_funcs`, `g_osi_funcs_p`, `syscall_table_ptr`, etc.). Consequently, **1,640 of 2,040 ROM functions (80.4%, 284,804 B)** have **zero ROM-internal direct callers** — every caller is outside ROM or goes through a RAM table slot. Inside the five radio subsystems, **1,260 of 1,296 functions (97.2%, 244,944 B)** are closed and *could* be replaced in flash/IRAM without touching ROM text. The flash-only BLE build (`CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY=y`) already proves this for BLE: it omits `esp32c3.rom.bt_funcs.ld` and calls **0** BLE controller ROM functions.
 3. **40.8% of ROM (898 functions, 145,774 B) is dead in a Wi-Fi + BLE app build.**
    ROM's entire SPI flash driver (167 funcs, 17.6 KiB), `miniz` (12.0 KiB), `tjpgd` (3.5 KiB), secure boot/crypto/serial loader (17.5 KiB), and 129 BLE + 87 Wi-Fi + 28 PHY functions overridden by RAM/flash patches never run after the 2nd-stage bootloader hands off to the app.
 4. **ROM's permanent RAM tax is tiny: 4,000 bytes (3.91 KiB) of 400 KiB SRAM.**
@@ -32,7 +38,7 @@ Four findings matter most for deciding whether reconstructing any part of ROM is
 ## 1. Subsystem Inventory (`esp32c3_rev3_rom.elf`)
 
 ### Classification Method
-`esp32c3_rev3_rom.elf` contains **0 `FILE` symbols** (`riscv32-esp-elf-readelf -sW`), **2,058 `FUNC` symbols** at **2,040 unique addresses** (18 aliases, 0 zero-size functions), **353 `OBJECT` symbols**, and **1,803 `__call_*` trampoline symbols** in `.fixed.text`. Because Espressif linked ROM objects contiguously by component, every function was assigned to a subsystem in [generate_rom_functions.py](generate_rom_functions.py) (`classify_subsystem()`) using three deterministic rules:
+`esp32c3_rev3_rom.elf` contains **0 `FILE` symbols** (`riscv32-esp-elf-readelf -sW`), **2,058 `FUNC` symbols** at **2,040 unique addresses** (18 aliases, 0 zero-size functions), **353 `OBJECT` symbols**, and **1,803 `__call_*` trampoline symbols** in `.fixed.text`. Because Espressif linked ROM objects contiguously by component, every function was assigned to a subsystem in [generate_rom_functions.py](../tools/rom-survey/generate_rom_functions.py) (`classify_subsystem()`) using three deterministic rules:
 1. **ELF section:** `.fixed.text` and `.init.text` → `boot_and_vectors`; `.bt_text` (`0x40001f4c`–`0x40038dec`) splits cleanly by address into `ble_controller` (`< 0x40031800`), `newlib_stdio_stdlib` (`0x40031800`–`0x40036800` excluding `tdefl_`/`tinfl_`), `miniz` (`tdefl_*`/`tinfl_*`), and `libgcc` (`>= 0x40036800`).
 2. **Contiguous `.text` address bands:** `.text` (`0x40038dec`–`0x40059590`) lays out `phy_rf` (`< 0x4003c800`), `wifi_pp_lmac` (`< 0x40043880`), `wifi_net80211` (`< 0x40045a40`), `coexist` (`< 0x40045f60`), ETS/crypto/efuse/boot/tjpgd/UART (`< 0x4004c980`), `spi_flash` (`< 0x40050e40`), `cache_mmu` (`< 0x40051a70`), `gpio` (`< 0x40052600`), `newlib_stubs_and_heap` (`< 0x40052920`), `riscv_intc` (`< 0x40052b00`), `libgcc` (`< 0x40058570`), and `libc_string_ctype` (`>= 0x40058570`).
 3. **Symbol prefixes** inside the mixed `0x40045f60`–`0x4004c980` ETS/boot band (`ets_aes_*`/`ets_bigint_*`/`ets_ds_*`/`ets_hmac_*`/`ets_sha_*`/`ets_secure_boot*` → `crypto_and_secboot`, `ets_efuse_*` → `efuse`, `crc*`/`MD5*` → `crc_md5`, `jd_*` → `tjpgd`, `uart*`/`Uart*`/`usb_uart*` → `uart_usb_serial_loader`, `rtc_*` → `rtc_and_reset`, `ets_loader_*`/`check_condCOUNTER.*`/`main` → `boot_and_vectors`).
@@ -159,7 +165,7 @@ Scanning the disassembly of our linked ELFs (`generate_rom_functions.py`):
   - **Difference:** only 4 PHY functions (`rom_bt_filter_reg`, `rom_phy_ant_init`, `rom_phy_freq_mem_backup`, `rom_wifi_agc_sat_gain`) called directly in retail vs via C/`g_phyFuns` in ours, plus `uart_tx_flush` in `wifi_removed`. **100% agreement on all 100 `wifi_pp_lmac`, 27 `wifi_net80211`, and 15 `coexist` ROM functions.**
 - **BLE IRAM (`local/ble-check/{retail,removed}/c3_diagnostic.elf`):**
   - `ble_retail`: **153** distinct ROM functions called directly (60 `ble_controller` + 29 `phy_rf` + 18 `libgcc` + 11 `coexist` + 9 `cache_mmu` + 26 system/libc); `ble_removed`: **149** (exact same 4 PHY functions differ, **0** other differences!).
-  - Additionally, **753 BLE ROM functions** (`496` in `r_ip_funcs_p` + `215` in `r_modules_funcs_p` + `42` in `r_plf_funcs_p`) are called indirectly through the RAM tables — matching `graded_built_audit.py`'s **"774 ROM"** bodies (753 table + direct/helper overlap).
+  - Additionally, **753 BLE ROM functions** (`496` in `r_ip_funcs_p` + `215` in `r_modules_funcs_p` + `42` in `r_plf_funcs_p`) are called indirectly through the RAM tables — matching `graded_built_audit.py`'s **"774 ROM"** bodies (753 table + direct/helper overlap) when the survey was written; the ledger now marks 810 `libbtdm_app.a` bodies `runs_from: rom`.
 - **BLE Flash-Only (`local/ble-check/retail-flash/c3_diagnostic.elf`):**
   - Only **94** distinct ROM functions called directly — **0 `ble_controller` functions**! Only `phy_rf` (29), `libgcc` (18), `coexist` (11), `cache_mmu` (9), and system/libc remain in ROM.
 
@@ -174,7 +180,7 @@ At hardware reset, `_start` (`0x40000000`) jumps to `_init` (`0x40001e90` in `.i
 3. **`clearloop` (`0x40001f2a`):** Walks a 12-byte-stride descriptor table at `0x40059410`–`0x40059590` zeroing **20 `.bss*` sections** (including all `.bss.interface.*` pointer slots so uninitialized table pointers start as `NULL`).
 4. Jumps to `main` (`0x40047e3c`), the 1st-stage ROM bootloader. **IDF never re-runs `_init`**; instead, IDF preserves `0x3fcdf060`–`0x3fce0000` across the 2nd-stage bootloader and app startup, and subsystem init functions (`phy_get_romfunc_addr`, `btdm_controller_init`, `wdev_funcs_init`, `net80211_funcs_init`, `coex_rom_osi_funcs_init`, `esp_libc_init`, `esp_flash_init_os_functions`) allocate or patch the RAM tables at runtime.
 
-### Complete Inventory of ROM Function-Pointer Tables (18 Tables, see [rom_tables.json](rom_tables.json))
+### Complete Inventory of ROM Function-Pointer Tables (18 Tables, see `rom_tables.json`, regenerated)
 
 | Table / Pointer | RAM Address | Size (Slots) | ROM Default | Initialized / Patched By | Retail Slot Split (ROM / Patched / Null) | ROM Indirect Call Sites |
 |---|---|---:|---|---|---|---:|
@@ -203,7 +209,7 @@ At hardware reset, `_start` (`0x40000000`) jumps to `_init` (`0x40001e90` in `.i
 
 ## 5. Call Graph and Closed Subgraphs
 
-From full RV32IMC disassembly of `esp32c3_rev3_rom.elf` ([generate_rom_functions.py](generate_rom_functions.py)):
+From full RV32IMC disassembly of `esp32c3_rev3_rom.elf` ([generate_rom_functions.py](../tools/rom-survey/generate_rom_functions.py)):
 - **1,162 direct ROM-internal call edges** (`jal`/`j`/tail-calls, resolving all 1,803 `.fixed.text` trampolines).
 - **3,988 resolved indirect table-slot calls** (plus 106 `.rodata` switch jumps and 1,032 dynamic callback/struct-pointer calls).
 
@@ -216,7 +222,7 @@ A ROM function with **0 ROM-internal direct callers** has every caller either ou
   - `phy_rf`: **175 / 176 (99.4%) — 14,886 B** (~14.5 KiB to replace all ROM PHY!)
   - `wifi_net80211`: **39 / 39 (100.0%) — 8,622 B** (~8.4 KiB to replace all ROM `net80211`!)
   - `coexist`: **22 / 24 (91.7%) — 874 B** (<1 KiB to replace all ROM coexist!)
-  - **All non-BLE radio ROM combined (`wifi_pp_lmac` + `phy_rf` + `wifi_net80211` + `coexist`):** only **~51.5 KiB** of closed `.text`!
+  - **All non-BLE radio ROM combined (`wifi_pp_lmac` + `phy_rf` + `wifi_net80211` + `coexist`):** only **~50.3 KiB** (51,478 B) of closed `.text`!
 
 ### ROM-Internal-Only Functions (Cannot Be Redirected)
 **347 functions (52,078 B, 14.6% of `.text`)** have `>= 1` ROM-internal direct caller, `0` external calls in our linked images, and appear in `0` patch tables. These are concentrated in `spi_flash` (73 funcs), `ets_sys_and_boot` (41), `uart_usb_serial_loader` (31), `crypto_and_secboot` (25), `boot_and_vectors` (24), `efuse` (22), `newlib_stdio_stdlib` (22), `gpio` (17), and `newlib_stubs_and_heap` (16). Only **24** of them live in radio subsystems (`17` tiny internal helpers in `ble_controller`, `5` in `wifi_pp_lmac`, `2` in `coexist`, `0` in `phy_rf` and `wifi_net80211`).
@@ -243,7 +249,7 @@ ESP32-C3 has **400 KiB (`0x64000` B)** of internal SRAM mapped as dual-bus D/IRA
 ## 7. Notable Findings
 
 1. **Wi-Fi still executes 100+ MAC/PP/net80211/coex functions from mask ROM in both retail and ESP32-C3 Prime.**
-   Because `esp32c3.rom.ld` uses hard `=` assignments (not `PROVIDE`), `ppTask`, `lmacRxDone`, `ieee80211_crypto_encap`, `coex_core_request`, and ~100 siblings resolve to ROM `0x4000xxxx` even when our C or the retail archives define identically named symbols! Those ROM bodies then call back into our reconstructed C through `pp_wdev_funcs` (100 IRAM/flash slots), `net80211_funcs` (20 IRAM/flash slots), and `coexist_funcs` (2 IRAM/flash slots). Replacing all non-BLE Wi-Fi/PHY/Coex ROM code would only require ~51.5 KiB of flash/IRAM and changing `esp32c3.rom.ld` to `PROVIDE` (or omitting those lines).
+   Because `esp32c3.rom.ld` uses hard `=` assignments (not `PROVIDE`), `ppTask`, `lmacRxDone`, `ieee80211_crypto_encap`, `coex_core_request`, and ~100 siblings resolve to ROM `0x4000xxxx` even when our C or the retail archives define identically named symbols! Those ROM bodies then call back into our reconstructed C through `pp_wdev_funcs` (100 IRAM/flash slots), `net80211_funcs` (20 IRAM/flash slots), and `coexist_funcs` (2 IRAM/flash slots). Replacing all non-BLE Wi-Fi/PHY/Coex ROM code would only require ~50.3 KiB of flash/IRAM and changing `esp32c3.rom.ld` to `PROVIDE` (or omitting those lines).
 2. **Massive ROM-vs-blob symbol duplication (1,859 overlapping names across 7 archives).**
    - `libbtdm_app.a` (795 duplicates, 302 same size) and `libbtdm_app_flash.a` (796 duplicates, 141 same size): the flash archive deliberately re-implements the entire ROM BLE controller in flash; the IRAM archive includes patched copies and fallback objects.
    - `libpp.a` (188 duplicates, 39 same size), `libnet80211.a` (33, 3 same size), `libphy.a` (28, 20 same size), `libcoexist.a` (17, 2 same size). Same-size duplicates (e.g. `rom_phy_xpd_rf` 51 insns, `RC_GetAckTime` 9 insns) match in instruction count and differ only in linker relaxation / compiler version, whereas size-divergent duplicates (`ieee80211_crypto_encap` 112 B ROM vs 148 B blob) reflect post-tapeout patches.

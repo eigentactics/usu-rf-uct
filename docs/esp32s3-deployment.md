@@ -17,7 +17,9 @@ to it.
 
 - **Ship:** retail Wi-Fi MAC, retail BLE, all of our `libcoexist`, and only the `strong` entries of
   our `libphy`. Build with `build_radio.py --phy --phy-set strong --coex`, check that the audit
-  says `clean`, and run the soak below on the image you will ship.
+  says `clean`, and run the soak below on the image you will ship. Every board run on this page
+  used an image built when 193 or fewer `libphy` entries were `strong`; the 14 promoted since
+  have not run on a board, and a build from today's ledger would link our C for 10 of them.
 - **Do not ship our S3 Wi-Fi MAC: it is not recommended for deployment.** An independent audit
   found 9 definite port-glue bugs, and they are fixed now (deliverable 4b). The fixed MAC passes the
   10 s idle soak at 0/24, against 9/36 failures before the fixes. Two things remain open: soaks
@@ -38,14 +40,19 @@ to it.
 | BLE (`libbtbb`, `libbtdm_app`) | Retail | Not covered |
 
 What the grades mean:
-- **`strong`:** the C was graded against the retail object code on two emulators (xtemu and a
-  Unicorn build). Each graded case also ran with stack-fill and arena-seed variants
+- **`strong`:** the C was graded against the retail object code on two emulators: xtemu and our
+  own Unicorn fork, which is not published yet (`docs/unicorn-xtensa.md`), so only the xtemu half
+  can be reproduced. Each graded case also ran with stack-fill and arena-seed variants
   (`ledger/esp32s3-fill-variants.json`; entries promoted after the main run were graded the same way
   and are listed under `supplements`). The fixture rejected every mutant of the full mutation
-  gate, except survivors a reviewer approved as equivalent or outside the domain. And the fixture
-  itself is validated:
+  gate, except survivors approved as equivalent or outside the domain by a session other than
+  the one that classified them (`oracle/xtensa/oracle/survivor-approvals.json`; all are Claude
+  sessions, and the review reports are not published). And the fixture itself is validated:
   - by a C3 source or a coordinator smoke source, or
   - by the graded source plus wrong-C mutants of it (`graded-source`).
+- **Who wrote the sources** (`source_kind`): 152 of the 304 `strong` entries, and 77 of the 125
+  `whole` ones, are coordinator smoke sources, written by the author of the harness and
+  fixtures. 92 come from the C3 reconstruction, 56 were written blind and 4 are coordinator fixes.
 - **`whole`:** `strong`, and in addition a board ran exactly the graded source and reached the body
   from a caller the link map and a `call8`/`callx8` audit confirm (`evidence/s3-reach-01`).
 - **A `strong` entry that is not `whole`** was graded but never seen running on silicon in our
@@ -60,6 +67,11 @@ Ledger states are as of 2026-12-06 (207 `strong`). The second column is from the
 deliverable 4b at commit `4a33f68a`, when 193 bodies were strong. Its audit is `clean`: 0 replaced
 functions resolve to retail code, and 0 retail sections hold only replaced functions. No image has
 been built or run since with the 14 bodies promoted after it (deliverable 3 is deferred, below).
+That audit is not published. The published ones (`evidence/s3-reach-01/*/audits.json`) are for the
+earlier reach images, built when 190 bodies were strong; they agree with this page on the 289
+functions, the 212 the app references, the 22 ROM-bound, the 6 superseded and the whole
+`libcoexist` table. The per-row split below, the "9 such functions" and the override counts under
+"Conditions" come from the unpublished audit.
 
 | Ledger state | How the body ends up in the image | Bodies |
 |---|---|---|
@@ -116,14 +128,15 @@ and they are unreachable.
 
 ## Conditions on the evidence
 
-- **The g_phyFuns slot table.** The approved survivor classes of 7 `strong` libphy entries assume
+- **The g_phyFuns slot table.** The approved survivor classes of 8 `strong` libphy entries assume
   that some `g_phyFuns` slots keep the ROM functions `phy_get_romfunc_addr` installs. The entries
   are `chip_v7_set_chan`, `chip_v7_set_chan_offset`, `ram_bt_track_pll_cap`,
-  `ram_chip_i2c_readReg`, `ram_chip_i2c_writeReg`, `rom_phy_reg_init` and `rom_phy_xpd_rf`, and the
-  slots are listed in each entry's notes. Nothing in the pinned archives, the ROM or ESP-IDF v6.1.1
+  `ram_chip_i2c_readReg`, `ram_chip_i2c_writeReg`, `rom_phy_reg_init`, `rom_phy_xpd_rf` and, since
+  its rewrite was promoted in survivor review 04, `ram_tx_pwctrl_background`; the slots are listed
+  in each entry's notes. Nothing in the pinned archives, the ROM or ESP-IDF v6.1.1
   rewrites those slots at run time. **Firmware that patches `g_phyFuns`, or an ESP-IDF that
-  installs different overrides, voids those seven grades.** In the shipped image, 18 overrides
-  resolve to our C and 12 to retail; the audit checks this
+  installs different overrides, voids those eight grades.** In the 4b image, 18 overrides
+  resolve to our C and 12 to retail (unpublished audit); the audit checks this
   (`g_phyFuns_overrides_installed`).
 - **Domain limits (class (b) survivors).** Some grades hold only for argument ranges the retail
   callers use: for example, a TX-gain index inside the table, or a channel number in range. The
@@ -150,6 +163,12 @@ The board is one ESP32-S3 SuperMini against the lane's test AP:
 | 10 s idle soak, 12 rounds (`evidence/s3-mac-dtim-01`) | retail vs our MAC (with our libphy and libcoexist), before and after 4b | 10 s idle, HTTP load, then 3 cycles of 10 s idle and a probe | our MAC with every 4b fix: 0/24 runs failed; before 4b: 9/36; retail: 0/36 |
 | 10 s idle soak, recommended configuration, 12 rounds (`evidence/s3-mac-dtim-01/soak-radio`) | retail vs `ours_radio` (retail MAC, `strong` libphy, all libcoexist; built at 7b671e56) | as above | ours: 0/12 runs failed, 0 missed ARP probes, 0 probe or load failures; retail: 0/12 |
 
+**A passing run does not show that every reached body is correct.** The `s3-reach-01` images were
+built when 190 `libphy` entries were `strong`. Two of them, `pwr_limit_force` and
+`wait_rfpll_cal_end`, were reached in every phase and revoked later the same day because their C
+returned a wrong value (`docs/esp32s3-result-policy-01.md`). All 12 runs passed with them in the
+image.
+
 **Wi-Fi only:**
 - Covered by `reach1` and `reach2-none`, and by the recommended configuration's 10 s idle soak
   with modem sleep on (the ESP-IDF default `WIFI_PS_MIN_MODEM`).
@@ -170,6 +189,8 @@ The reachability anomaly (deliverable 4) was in **our S3 MAC**, not in `libphy` 
   `libcoexist`, 0/4. The recommended configuration (`strong` libphy only) has its own soak in the
   board-evidence table.
 - With modem sleep off, our MAC passed too: 0/8, and retail 0/8.
+- The 0/4 and 0/8 soaks are not published; `evidence/s3-mac-dtim-01/` holds `soak-1` to `soak-3`,
+  `soak-radio` and the ESP-NOW runs.
 
 The first cause found was `pm_process_tim`'s Xtensa wrapper. The C3 source enters the body through
 an RV32 `tail` call that forwards every argument register. The hand-written S3 wrapper passed a
@@ -204,8 +225,10 @@ compares our linked S3 MAC with retail S3 on every change.
   fix 0/24** (p = 0.006).
 - **The failure signature:** a dozing board that does not answer the host's unicast ARP probes. It
   occurred in 12 of 36 runs before the fixes and in 0 of 24 after.
-- **ESP-NOW:** fixed, unfixed and retail images behaved identically, sending with re-initialisation
-  and receiving while in power save.
+- **ESP-NOW:** fixed, unfixed and retail images showed no difference beyond run-to-run spread,
+  sending with re-initialisation and receiving while in power save (3 rounds per image; the
+  fixed image has 2 complete sender runs). Median RTT varied several-fold between runs of the
+  same image.
 - **Not observed on the board:** D2, D5 and D6. In this build the stale registers happened to hold
   workable values ("register luck"), so these three rest on the static check, and the board shows no
   regression from them.
@@ -272,4 +295,8 @@ compares our linked S3 MAC with retail S3 on every change.
    `phy_param_track` is `strong` but has not run on the board. Of the tracking helpers, `ram_wifi_track_tx_power` and
    `ram_bt_track_tx_power` are `whole`, but only over minutes, not across temperature.
 5. **The two emulators share the decoder model of this lane.** The Unicorn build is an independent
-   engine, but both run the same fixtures.
+   engine for integer, memory and register-window behaviour, but both run the same fixtures, and
+   for floating point the two are not independent. It is our own fork and not published yet, so
+   the second-engine half of each grade cannot be reproduced (`docs/unicorn-xtensa.md`).
+6. **Half of the `strong` sources were written by the harness author** (152 of 304; see "What the
+   grades mean").
