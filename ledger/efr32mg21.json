@@ -3092,12 +3092,12 @@
       "source_sha256": "3e84b2e4c6744064a88b645ef73b59ea5afb57dab5c16c744a068e72775e9526",
       "source_closure_sha256": "d2f150640fc78942a0cac59a8ab8ae4a211c0ab47a14f37143e0452d582f8570",
       "coverage": "whole",
-      "evidence_strength": "fixture-held",
+      "evidence_strength": "strong",
       "branch_coverage": "6/6",
       "source_kind": "oracle-author-pilot",
       "contract": "Validate and save the RSSI offset or set its live RAC field while the radio is idle.",
       "reach_receipt": "tools/reach-receipts/efr32mg21/sli_rail_d02596bebc40577addedcb0f3fcccabb.json",
-      "notes": "Cases with other old values of the RAC field kill five mask mutations that the linked proposal checker found observable. Independent review upheld 53 of 56 survivors; three corrected R-RANGE labels await review. The STYRBAR trace reached the C body in the cumulative driver image."
+      "notes": "Independent reviews upheld all 56 surviving substitutions under the published rules. The STYRBAR trace reached the C body in the cumulative driver image. Approval applies to the pinned Secure-only STYRBAR build. The R-RANGE verdicts rely on the offset argument being a sign-extended byte at both linked entries: the caller that sign-extends it from a byte, and the one call of RAIL_SetRssiOffset, with the constant -11. A build with another caller needs a new review. Fixture cases with other old values of the RAC field kill five mask mutations that the linked proposal checker found observable."
     },
     "sli_rail_2a4da4d01b26a7f90998f094ef0d126c": {
       "archive": "librail_module_efr32xg21_gcc_release.a",
