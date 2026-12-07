@@ -14,7 +14,7 @@
 use core::{ffi::c_void, ptr};
 
 unsafe extern "C" {
-    static g_ic: u8;
+    static mut g_ic: u8;
     static g_wifi_menuconfig: u8;
     static mut g_osi_funcs_p: *mut u8;
     static mut g_dynamic_cs: u8;
@@ -38,6 +38,8 @@ unsafe extern "C" {
     fn sa_query_process_timeout_external();
     fn ieee80211_send_action(node: *mut u8, category: u32, action: u32, argument: *mut c_void) -> i32;
     fn set_rx_sense(value: i32);
+    fn ieee80211_send_mgmt(node: *mut u8, subtype: u32, argument: u32) -> i32;
+    fn ieee80211_alloc_challenge(vap: *mut u8) -> i32;
 }
 
 /// Station state numbers passed to `ieee80211_sta_new_state`.
@@ -432,5 +434,140 @@ pub unsafe extern "C" fn update_cs_thres(sample: i32) {
             store8(cs, 8, load8(cs, 1));
         }
         set_rx_sense(sign(load8(cs, 8)));
+    }
+}
+
+/// Shared-key authentication (`sta_auth_shared`): element ID and fixed challenge length.
+const ELEMENT_CHALLENGE: u8 = 16;
+const CHALLENGE_LENGTH: u8 = 128;
+/// VAP +0xa4 flag: privacy (WEP) is configured.
+const VAP_FLAG_PRIVACY: u32 = 0x10;
+/// Management subtype of an authentication frame.
+const SUBTYPE_AUTH: u32 = 176;
+/// Status 13: the AP does not support the requested authentication algorithm.
+const STATUS_UNSUPPORTED_ALGORITHM: u32 = 13;
+/// g_ic +0x1fc: the station's dot11 authentication mode byte (2 = shared key, 4 = auto).
+const IC_DOT11_AUTHMODE: usize = 0x1fc;
+
+/// The challenge-text element at `element`, if the frame body from `element` to `end` holds a
+/// whole element; `Err(())` when it holds a truncated one (retail rejects the frame).
+fn challenge_element(element: *const u8, end: *const u8) -> Result<Option<*const u8>, ()> {
+    let span = (end as usize).wrapping_sub(element as usize) as i32;
+    // Retail reads the length only once two bytes are present (start + 1 < end, unsigned).
+    if (element as usize).wrapping_add(1) >= end as usize {
+        return Ok(None);
+    }
+    // SAFETY: two bytes of the element are inside the frame body (checked above).
+    let length = i32::from(unsafe { load8(element, 1) });
+    if length.wrapping_add(1) >= span {
+        return Err(());
+    }
+    // SAFETY: as above; the element ID is the first of those bytes.
+    let id = unsafe { load8(element, 0) };
+    Ok((id == ELEMENT_CHALLENGE).then_some(element))
+}
+
+fn shared_auth_reject(vap: *const u8) {
+    // SAFETY: VAP +0x98 is its connection state.
+    if unsafe { load32(vap, 0x98) } == STATE_AUTH {
+        new_state(STATE_INIT, 1536);
+    }
+}
+
+#[cfg(port_name = "sta_auth_shared")]
+#[unsafe(no_mangle)]
+#[allow(clippy::too_many_arguments)]
+pub unsafe extern "C" fn sta_auth_shared(
+    node: *mut u8,
+    _first: u32,
+    element: *const u8,
+    end: *const u8,
+    _fourth: u32,
+    _fifth: u32,
+    sequence: u32,
+    status: u32,
+) {
+    trace_entry!(sta_auth_shared);
+    if node.is_null() {
+        return;
+    }
+    // SAFETY: a node's VAP pointer is its first word.
+    let vap = unsafe { load32(node, 0) } as usize as *mut u8;
+    if vap.is_null() {
+        return;
+    }
+    if status == STATUS_UNSUPPORTED_ALGORITHM {
+        // SAFETY: g_ic +0x1fc is the station's dot11 authentication mode byte; retail falls back to 2.
+        unsafe { store8(&raw mut g_ic, IC_DOT11_AUTHMODE, 2) };
+        // SAFETY: wifi_log is variadic; retail passes the status word.
+        unsafe {
+            wifi_log(
+                1,
+                4,
+                4,
+                c"invalid status %d in shared auth response, retry auth request".as_ptr().cast(),
+                STATUS_UNSUPPORTED_ALGORITHM,
+            )
+        };
+        // SAFETY: send_mgmt takes the node, the management subtype and the authentication sequence.
+        let _ = unsafe { ieee80211_send_mgmt(node, SUBTYPE_AUTH, 1) };
+        return;
+    }
+    // SAFETY: VAP +0xa4 is its flag word.
+    let privacy = unsafe { load32(vap, 0xa4) } & VAP_FLAG_PRIVACY != 0;
+    // SAFETY: g_ic +0x1fc is the station's dot11 authentication mode byte.
+    let mode = unsafe { load8(&raw const g_ic, IC_DOT11_AUTHMODE) };
+    if !privacy || (mode != 2 && mode != 4) {
+        shared_auth_reject(vap);
+        return;
+    }
+    let challenge = match challenge_element(element, end) {
+        Err(()) => {
+            shared_auth_reject(vap);
+            return;
+        }
+        Ok(found) => found,
+    };
+    if challenge.is_none() && element == end && sequence == 2 && status == 0 {
+        return;
+    }
+    if sequence == 2 || sequence == 3 {
+        // SAFETY: a found challenge element has its two header bytes inside the frame.
+        let whole = challenge.is_some_and(|c| unsafe { load8(c, 1) } == CHALLENGE_LENGTH);
+        if !whole {
+            shared_auth_reject(vap);
+            return;
+        }
+    }
+    if sequence == 2 {
+        // SAFETY: alloc_challenge takes the VAP and allocates its 128-byte challenge buffer.
+        if unsafe { ieee80211_alloc_challenge(vap) } != 0 {
+            if let Some(text) = challenge {
+                // SAFETY: VAP +0xb0 is the 128-byte challenge buffer just allocated; the element
+                // holds 128 bytes after its header, inside the frame (length + 1 < span above).
+                unsafe {
+                    let buffer = load32(vap, 0xb0) as usize as *mut c_void;
+                    memcpy(buffer, text.wrapping_add(2).cast(), usize::from(CHALLENGE_LENGTH));
+                }
+            }
+            // SAFETY: wifi_log is variadic; retail passes the sequence number 3.
+            unsafe { wifi_log(1, 4, 4, c"auth_shared: sta send auth, seq=%d".as_ptr().cast(), 3u32) };
+            // SAFETY: send_mgmt takes the node, the management subtype and the authentication sequence.
+            let _ = unsafe { ieee80211_send_mgmt(node, SUBTYPE_AUTH, 3) };
+        }
+    } else if sequence == 4 {
+        // SAFETY: VAP +0xb0 is the challenge buffer pointer (or null).
+        let buffer = unsafe { load32(vap, 0xb0) } as usize as *mut c_void;
+        if !buffer.is_null() {
+            // SAFETY: OSI +176 is _free; it takes the buffer ieee80211_alloc_challenge allocated.
+            unsafe {
+                let free: unsafe extern "C" fn(*mut c_void) = core::mem::transmute(osi_word(176));
+                free(buffer);
+                store32(vap, 0xb0, 0);
+            }
+        }
+        if status == 0 {
+            new_state(STATE_ASSOC, 0);
+        }
     }
 }

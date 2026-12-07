@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # ESP32-C3 Rust radio pilot
 
-This `no_std` crate contains ABI-compatible Rust ports of 614 functions from the reconstructed
+This `no_std` crate contains ABI-compatible Rust ports of 615 functions from the reconstructed
 ESP32-C3 Wi-Fi stack. Each function is compiled into its own RV32IMC relocatable object because an
 oracle fixture may define the other functions as callbacks. The public Rust ledger keeps a port at
 `candidate` until the Rust body is linked into firmware and reached by a real caller on a board.

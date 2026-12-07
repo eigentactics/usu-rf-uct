@@ -629,6 +629,7 @@ FUNCTIONS = (
     "sta_sa_query_process_timeout",
     "sta_try_sa_query_process",
     "update_cs_thres",
+    "sta_auth_shared",
 )
 
 

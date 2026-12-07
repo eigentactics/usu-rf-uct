@@ -914,6 +914,7 @@ mod ieee80211_sta_member;
     port_name = "sta_sa_query_process_timeout",
     port_name = "sta_try_sa_query_process",
     port_name = "update_cs_thres",
+    port_name = "sta_auth_shared",
 ))]
 mod ieee80211_sta_rx;
 
