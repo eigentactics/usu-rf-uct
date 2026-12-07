@@ -254,7 +254,7 @@ compares our linked S3 MAC with retail S3 on every change.
 1. **The MAC is retail.** Our S3 MAC is fixed but not recommended: it has had no long soak, it
    runs the C3 power-save defaults on the S3, light sleep is unverified, and D2/D5/D6 and several
    other fixes are evidenced statically only.
-2. **96 of 289 `libphy` bodies run retail code.** 73 wait on a fixture, 19 have no entry, 1 is
+2. **89 of 289 `libphy` bodies run retail code.** 66 wait on a fixture, 19 have no entry, 1 is
    provisional and 3 are revoked.
 3. **Only 91 `libphy` bodies and 34 `libcoexist` bodies were seen running on silicon.**
 4. **One board, one AP, short runs.** No temperature sweep, and no long soak (hours or days).
