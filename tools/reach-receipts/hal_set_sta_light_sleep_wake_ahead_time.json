@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "hal_set_sta_light_sleep_wake_ahead_time",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_tsf.o",
+  "section": ".wifislpiram.7",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "8d8c9f405b048726ea5fcfe0dc32f1c43351e728542bf52f7abee80c363fe228",
+   "caller": "ic_update_light_sleep_wake_ahead_time",
+   "site": null,
+   "workload": "c3-reach-11/light-sleep-20261207T034231",
+   "result": "pass",
+   "date": "2026-12-07",
+   "evidence": "evidence/c3-reach-11/light-sleep-20261207T034231/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
