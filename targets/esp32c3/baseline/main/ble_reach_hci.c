@@ -10,6 +10,9 @@
  * and the controller's P-256 commands (NimBLE does Secure Connections crypto on the host, so the
  * controller's ECC code runs only through LE Read Local P-256 Public Key and LE Generate DHKey).
  *
+ * The P-256 commands run only with C3_BLE_HCI_P256 as well: the ROM-override build's
+ * r_bigHexInversion256 hangs on them (reported 2026-12-07), and the rest of the sweep must not wait on it.
+ *
  * Nothing here makes the radio transmit or receive: no command enables advertising, scanning,
  * periodic sync, connection creation or a test mode. Addresses are fixed static-random test values
  * that are never put on the air.
@@ -196,6 +199,7 @@ static void crypto(void)
         hex(v, sizeof v, out, 16, true);
         printf("BLE HCI le_encrypt ciphertext=%s expect=69c4e0d86a7b0430d8cdb78070b4c55a\n", v);
     }
+#if C3_BLE_HCI_P256
     /* the controller's P-256: its own key pair, then a DHKey against the specification's debug key */
     hci("le_rd_p256_pubkey", LE(BLE_HCI_OCF_LE_RD_P256_PUBKEY), NULL, 0, NULL, 0, NULL);
     vTaskDelay(pdMS_TO_TICKS(3000));
@@ -206,6 +210,10 @@ static void crypto(void)
     }
     hci("le_gen_dhkey", LE(BLE_HCI_OCF_LE_GEN_DHKEY), key, 64, NULL, 0, NULL);
     vTaskDelay(pdMS_TO_TICKS(3000));
+#else
+    (void)debug_pub_x_be;
+    (void)debug_pub_y_be;
+#endif
 }
 
 void c3_ble_reach_hci(void)

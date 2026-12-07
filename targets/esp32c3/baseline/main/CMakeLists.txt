@@ -47,7 +47,8 @@ if(C3_BLE_WORKLOAD)
                            LDFRAGMENTS ${ble_fragments})
     target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_BLE_VARIANT=\"${C3_BLE_VARIANT}\""
-                               $<$<BOOL:${C3_BLE_HCI_REACH}>:C3_BLE_HCI_REACH=1>)
+                               $<$<BOOL:${C3_BLE_HCI_REACH}>:C3_BLE_HCI_REACH=1>
+                               $<$<BOOL:${C3_BLE_HCI_P256}>:C3_BLE_HCI_P256=1>)
     return()
 endif()
 idf_component_register(SRCS "diagnostic.c"
