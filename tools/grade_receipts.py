@@ -361,7 +361,42 @@ def check(closure=True):
                         problems.append(f"{name}: historical receipt carries grade fields {sorted(GRADE_FIELDS & set(r))}")
                 elif r.get("outcome") != "accepted" or not (r.get("oracle") or {}).get("oracle_files_sha256"):
                     problems.append(f"{name}: a non-historical receipt needs an accepted outcome and its oracle identity")
+                else:
+                    problems += claim_problems(name, r, row)
     return problems
+
+
+STRENGTH_CHANGE = r"(?:audit|reproduction)[^.]*evidence_strength [\w-]+ -> {}\b"
+
+
+def claim_problems(name, receipt, row):
+    """A non-historical C3 receipt states the ledger's strength and coverage, unless the ledger records the
+    change: its notes name the audit or reproduction that set the current strength, and its `promoted` or
+    `demoted` field the coverage change (claims audit R13, 2026-12-07)."""
+    problems = []
+    strength, coverage = row.get("evidence_strength"), row.get("coverage")
+    if receipt.get("evidence_strength") != strength and not re.search(
+            STRENGTH_CHANGE.format(re.escape(str(strength))), row.get("notes") or ""):
+        problems.append(f"{name}: receipt says {receipt.get('evidence_strength')}, the ledger {strength}, "
+                        "and no audit note names the change")
+    if receipt.get("coverage") != coverage and not (
+            (coverage == "whole" and row.get("promoted")) or (coverage == "candidate" and row.get("demoted"))):
+        problems.append(f"{name}: receipt says coverage {receipt.get('coverage')}, the ledger {coverage}, "
+                        "and no promoted/demoted record names the change")
+    return problems
+
+
+def historical_mismatches():
+    """Historical C3 receipts whose stated strength or coverage differs from the ledger (exempt; counted)."""
+    ledger = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
+    count = 0
+    for path in (RECEIPTS / "esp32c3").glob("*.json"):
+        r = json.loads(path.read_text())
+        row = ledger.get(r.get("ledger_key"))
+        if r.get("historical") and row and (r.get("evidence_strength") != row.get("evidence_strength")
+                                            or r.get("coverage") != row.get("coverage")):
+            count += 1
+    return count
 
 
 def main(argv=None):
@@ -372,6 +407,7 @@ def main(argv=None):
     problems = check(closure=not a.no_closure)
     for p in problems[:60]:
         print(p)
+    print(f"historical C3 receipts whose claims differ from the ledger (exempt): {historical_mismatches()}")
     counts = {}
     for target in TARGETS:
         rs = [json.loads(p.read_text()) for p in (RECEIPTS / target).glob("*.json")]
