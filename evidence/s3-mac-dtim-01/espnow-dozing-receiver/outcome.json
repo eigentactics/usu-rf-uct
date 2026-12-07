@@ -1,0 +1,504 @@
+{
+ "labels": {
+  "R": "C3 retail sends to the S3 retail, power save on",
+  "U": "... to S3 ours before the glue fixes",
+  "F": "... to S3 ours with the glue fixes"
+ },
+ "runs": [
+  {
+   "round": 1,
+   "pair": "F",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "fixed",
+    "sha256": "b4f79f60e3981888277c666bc7070a2aaae579a7724aa3f60d12e8b2bf307181"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 497,
+     "cb_fail": 3,
+     "cb_timeout": 0,
+     "received_unique": 497,
+     "echoed": 497,
+     "loss_pct": 0.6,
+     "rtt_p50_ms": 58.75
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 198,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 198,
+     "echoed": 198,
+     "loss_pct": 1.0,
+     "rtt_p50_ms": 14.55
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "pair": "R",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "retail",
+    "sha256": "f12eb843ec9ca3d081ee386d4c9fe485cb503c7323abb0f5358254ff0418f703"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 497,
+     "cb_fail": 3,
+     "cb_timeout": 0,
+     "received_unique": 497,
+     "echoed": 497,
+     "loss_pct": 0.6,
+     "rtt_p50_ms": 58.9
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 199,
+     "cb_fail": 1,
+     "cb_timeout": 0,
+     "received_unique": 199,
+     "echoed": 199,
+     "loss_pct": 0.5,
+     "rtt_p50_ms": 14.54
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "pair": "U",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "unfixed",
+    "sha256": "4a716d3c512a250bcc6adbeb65e47160f844a1d7a06ccd2e5247a5b7205b851f"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 498,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 498,
+     "echoed": 498,
+     "loss_pct": 0.4,
+     "rtt_p50_ms": 59.08
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 199,
+     "cb_fail": 1,
+     "cb_timeout": 0,
+     "received_unique": 199,
+     "echoed": 199,
+     "loss_pct": 0.5,
+     "rtt_p50_ms": 14.43
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "pair": "F",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "fixed",
+    "sha256": "b4f79f60e3981888277c666bc7070a2aaae579a7724aa3f60d12e8b2bf307181"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 495,
+     "cb_fail": 5,
+     "cb_timeout": 0,
+     "received_unique": 495,
+     "echoed": 495,
+     "loss_pct": 1.0,
+     "rtt_p50_ms": 60.77
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 198,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 198,
+     "echoed": 198,
+     "loss_pct": 1.0,
+     "rtt_p50_ms": 15.3
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "pair": "R",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "retail",
+    "sha256": "f12eb843ec9ca3d081ee386d4c9fe485cb503c7323abb0f5358254ff0418f703"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 498,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 498,
+     "echoed": 498,
+     "loss_pct": 0.4,
+     "rtt_p50_ms": 59.17
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 197,
+     "cb_fail": 3,
+     "cb_timeout": 0,
+     "received_unique": 197,
+     "echoed": 197,
+     "loss_pct": 1.5,
+     "rtt_p50_ms": 13.12
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "pair": "U",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "unfixed",
+    "sha256": "4a716d3c512a250bcc6adbeb65e47160f844a1d7a06ccd2e5247a5b7205b851f"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 497,
+     "cb_fail": 3,
+     "cb_timeout": 0,
+     "received_unique": 497,
+     "echoed": 497,
+     "loss_pct": 0.6,
+     "rtt_p50_ms": 56.51
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 198,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 198,
+     "echoed": 198,
+     "loss_pct": 1.0,
+     "rtt_p50_ms": 14.66
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "pair": "F",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "fixed",
+    "sha256": "b4f79f60e3981888277c666bc7070a2aaae579a7724aa3f60d12e8b2bf307181"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 498,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 498,
+     "echoed": 498,
+     "loss_pct": 0.4,
+     "rtt_p50_ms": 59.51
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 198,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 198,
+     "echoed": 198,
+     "loss_pct": 1.0,
+     "rtt_p50_ms": 16.64
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "pair": "R",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "retail",
+    "sha256": "f12eb843ec9ca3d081ee386d4c9fe485cb503c7323abb0f5358254ff0418f703"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 497,
+     "cb_fail": 3,
+     "cb_timeout": 0,
+     "received_unique": 497,
+     "echoed": 497,
+     "loss_pct": 0.6,
+     "rtt_p50_ms": 56.7
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 200,
+     "cb_fail": 0,
+     "cb_timeout": 0,
+     "received_unique": 200,
+     "echoed": 200,
+     "loss_pct": 0.0,
+     "rtt_p50_ms": 12.7
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "pair": "U",
+   "image_a": {
+    "name": "peer-c3",
+    "sha256": "de1141c5ecb5a06381700fe45ca8afd952a81221b2523c3cfb744f1f7ec3ec57"
+   },
+   "image_b": {
+    "name": "unfixed",
+    "sha256": "4a716d3c512a250bcc6adbeb65e47160f844a1d7a06ccd2e5247a5b7205b851f"
+   },
+   "phase_set": "ps",
+   "ok": true,
+   "error_class": null,
+   "reinit_a": null,
+   "panics": 0,
+   "boots": {
+    "a": 0,
+    "b": 1
+   },
+   "phases": [
+    {
+     "phase": 1,
+     "kind": "uni",
+     "enc": false,
+     "count": 500,
+     "len": 250,
+     "interval_ms": 20,
+     "sent": 500,
+     "cb_ok": 498,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 498,
+     "echoed": 498,
+     "loss_pct": 0.4,
+     "rtt_p50_ms": 66.72
+    },
+    {
+     "phase": 2,
+     "kind": "uni",
+     "enc": false,
+     "count": 200,
+     "len": 250,
+     "interval_ms": 100,
+     "sent": 200,
+     "cb_ok": 198,
+     "cb_fail": 2,
+     "cb_timeout": 0,
+     "received_unique": 198,
+     "echoed": 198,
+     "loss_pct": 1.0,
+     "rtt_p50_ms": 14.49
+    }
+   ]
+  }
+ ]
+}
