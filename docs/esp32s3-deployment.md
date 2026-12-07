@@ -33,7 +33,7 @@ to it.
 | Piece | What to ship | Evidence |
 |---|---|---|
 | `libcoexist` | All 97 bodies from C (`--coex`). 14 of them are bound to the mask ROM by the stock ROM script, as in retail, so the ROM copy runs. | 97/97 `strong`, 34 `whole` |
-| `libphy` | The `strong` entries only (`--phy --phy-set strong`). Every other body stays retail. | 193 `strong`, 91 `whole` (table below) |
+| `libphy` | The `strong` entries only (`--phy --phy-set strong`). Every other body stays retail. | 200 `strong`, 91 `whole`. The table below accounts for the image built when 193 were strong; the 7 promoted since (survivor review 03) were fixture-held in it |
 | Wi-Fi MAC (`libnet80211`, `libpp`, `libcore`) | **Retail** | Not covered. See "Our S3 MAC" |
 | BLE (`libbtbb`, `libbtdm_app`) | Retail | Not covered |
 

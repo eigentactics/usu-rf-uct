@@ -7,28 +7,34 @@
   "section": ".text.bt_txpwr_freq"
  },
  "branch_coverage": "2/2",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "engines": {
   "dual_engine": "agree",
   "identities": {
-   "BUILD_INFO": "faa4de972286db33 (commit 03093ea266a4, cc 13.3.0)",
-   "libunicorn.so.2": "283a71686ddca50f",
-   "ucxt": "c4013fcd64da7452",
-   "xtemu": "a4cb59f6e0edae10"
+   "BUILD_INFO": "b75f715ccc535509 (commit 03093ea266a4, cc 13.3.0)",
+   "libunicorn.so.2": "fc75d81d05801e84",
+   "ucxt": "ba8ee6d9a0538437",
+   "xtemu": "abf8260eeec7df42"
   },
   "used": [
    "xtemu",
    "unicorn"
   ]
  },
- "evidence_strength": "fixture-held",
+ "evidence_strength": "strong",
  "fixture": {
-  "case_set_sha256": "1c48be70ecc4e878dbb58ba5230d1799f1e2fc72be861875784e0b81c5ab0d6a",
-  "cases": 39,
-  "digest": null,
-  "held": true,
-  "unclassified_survivors": 1,
-  "validated": false
+  "case_set_sha256": "5071bba541661cfbd830a135511b8589fd0caea2409091c0c456c30b17a7936d",
+  "cases": 41,
+  "digest": "70de3853549b4a146e3a1b05347e800ae1d02a7efd79b5df238f8e3e108bf079",
+  "held": false,
+  "result_basis": {
+   "address_taken": false,
+   "basis": "callers-discard",
+   "callers_reading_a10": 0,
+   "calls": 2
+  },
+  "unclassified_survivors": 0,
+  "validated": true
  },
  "historical": false,
  "ledger_key": "bt_txpwr_freq",
@@ -56,21 +62,21 @@
    }
   },
   "caught": 206,
-  "survivor_approval": "pending",
+  "survivor_approval": "approved",
   "survivor_classes": {
-   "equivalent": 1,
+   "equivalent": 2,
    "outside-domain": 0
   },
   "survivors": 2,
   "tried": 208,
-  "unreviewed_survivors": 1
+  "unreviewed_survivors": 0
  },
  "oracle": {
   "family": "phy_auto",
-  "oracle_files_sha256": "2bd34899093d94671ced396cd0b5f99517d3c758859a5caf1778107c3dd60d0d",
-  "recorded_in_commit": "5390c1c2c68662a8524f3f370d077d3904199f7b"
+  "oracle_files_sha256": "96519809377122c7b92728e180c5a68efde448771f00c972eea2d9e637490abb",
+  "recorded_in_commit": "acda65dca6ad153d8f217ade91064b513cf9bf8b"
  },
- "outcome": "accepted_held",
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "closure_sha256": "c4795c5bf48b2fb1dbe0dacc408cb2f6153979e9a09dd8dd9ed27875ac92859e",
