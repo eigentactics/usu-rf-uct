@@ -246,10 +246,19 @@ class RomOverrideTest(unittest.TestCase):
         self.assertEqual(set(tool["PENDING_EQUIV"]) | set(tool["PENDING_HIGH_SLOT"]),
                          {n for n, r in rows.items() if r["disposition"] in {"pending", "second-read"}})
 
+    def test_revoked_bodies_are_never_selected(self):
+        # evidence/c3-strength-audit-01: a revoked body's C diverges from retail; the mask ROM copy runs.
+        rows = [{"symbol": "a"}, {"symbol": "b"}]
+        self.assertEqual(tool["select"](rows, revoked_keys={"b"}), ["a"])
+        with self.assertRaises(SystemExit):
+            tool["select"](rows, only=["b"], revoked_keys={"b"})
+        bt = tool["load_bodies"](bt=True)
+        self.assertNotIn("r_hci_cmd_received", tool["select"](bt))
+
     def test_rom_only_bodies_are_never_selected(self):
         rows = tool["load_bodies"](bt=True)
         chosen = set(tool["select"](rows))
-        held = {r["symbol"] for r in rows} & (set(tool["ROM_ONLY"]) | tool["PENDING"])
+        held = {r["symbol"] for r in rows} & (set(tool["ROM_ONLY"]) | tool["PENDING"] | tool["revoked"]())
         self.assertEqual(len(chosen), len(rows) - len(held))
         for name in tool["ROM_ONLY"]:
             if name.startswith("r_lld_cca_") and name in tool["TRIAGE_03_ALL"]:

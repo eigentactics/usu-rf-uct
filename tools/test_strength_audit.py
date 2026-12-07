@@ -72,7 +72,9 @@ class StrengthAuditTest(unittest.TestCase):
                 baseline.write_text(json.dumps({"never_executed_sites": ceiling, "unreproduced_entries": 0}))
                 with mock.patch.object(sa, "BASELINE", baseline), mock.patch.object(sa, "LEDGER", led), \
                         mock.patch.object(sa, "exemption_table", lambda text=None: self.table), \
-                        mock.patch.object(sa, "reviewed", lambda: {}), mock.patch("builtins.print"):
+                        mock.patch.object(sa, "reviewed", lambda: {}), mock.patch("builtins.print"), \
+                        mock.patch.object(sa, "revoked_problems", lambda *a: []), \
+                        mock.patch.object(sa, "rom_override_selection", set):
                     self.assertEqual(sa.check(), expected)
 
     def test_unreproduced_ratchet(self):
@@ -84,7 +86,9 @@ class StrengthAuditTest(unittest.TestCase):
                 baseline.write_text(json.dumps({"never_executed_sites": 3, "unreproduced_entries": ceiling}))
                 with mock.patch.object(sa, "BASELINE", baseline), mock.patch.object(sa, "LEDGER", led), \
                         mock.patch.object(sa, "exemption_table", lambda text=None: self.table), \
-                        mock.patch.object(sa, "reviewed", lambda: {}), mock.patch("builtins.print"):
+                        mock.patch.object(sa, "reviewed", lambda: {}), mock.patch("builtins.print"), \
+                        mock.patch.object(sa, "revoked_problems", lambda *a: []), \
+                        mock.patch.object(sa, "rom_override_selection", set):
                     self.assertEqual(sa.check(), expected)
 
     def test_failure_classes_name_the_pool(self):
@@ -100,6 +104,18 @@ class StrengthAuditTest(unittest.TestCase):
         self.assertFalse(sa.weaker("none", "partial"))
         self.assertTrue(sa.weaker("partial", "unreproduced"))
         self.assertTrue(sa.weaker("unreproduced", "revoked"))
+
+    def test_revoked_bodies_are_never_linked_unsaid(self):
+        led = {"entries": {"rom_body": {"evidence_strength": "revoked", "runs_from": "rom"},
+                           "ram_body": {"evidence_strength": "revoked"},
+                           "fine": {"evidence_strength": "partial"}}}
+        named = "Known-divergent C in the removal images: `ram_body`\n"
+        self.assertEqual(sa.revoked_problems(led, named, rom_selected={"fine"}), [])
+        # a ROM-bound revoked body the ROM-override build would link as C
+        self.assertEqual(len(sa.revoked_problems(led, named, rom_selected={"rom_body"})), 1)
+        # the README must name exactly the revoked bodies linked as C
+        self.assertEqual(len(sa.revoked_problems(led, "", rom_selected=set())), 1)
+        self.assertEqual(len(sa.revoked_problems(led, named.replace("`ram_body`", "`ram_body`, `fine`"), set())), 1)
 
     def test_the_tree_passes(self):
         with mock.patch("builtins.print"):

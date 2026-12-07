@@ -75,6 +75,16 @@ unproven exemptions, and the never-executed exemption count and the `unreproduce
 It started from a board finding: a ROM-bound P-256 body graded on cases that never ran its loop hung
 on the first real input (`r_bigHexInversion256`, since fixed and regraded).
 
+Seven bodies are `revoked`: today's oracle shows their C diverging from retail. The two ROM-bound ones
+(`r_hci_cmd_received`, `r_lld_scan_frm_eof_isr`) run the chip's mask ROM in every image, including
+the ROM-override build, which no longer selects revoked bodies. The other five have no fallback that
+keeps their archive out of the link (linking the retail body would put retail radio code back in), so
+they still run as C in the images that link them: the BLE images for the two `libbtdm_app` bodies,
+the ESP-WIFI-MESH peer image for the three `libmesh` ones. Until they are fixed, treat board results
+from those images as covering this known-divergent C; tier 1 keeps this list equal to the ledger's.
+
+Known-divergent C in the removal images: `r_lld_adv_pkt_rx_connect_ind_hack`, `f_llc_op_phy_upd_ind_handler`, `esp_mesh_best_effort_tx`, `esp_mesh_ap_list_update_invalid`, `mesh_select_parent`
+
 12 entries carry no strength or `unmeasured` (board-only pilots and bodies whose verifier
 reports no branch edges). `libpp`, `libnet80211`, `libcore` are the best-evidenced; `libphy`
 and `libcoexist` were long treated as **selective** (only bodies with strong evidence or
