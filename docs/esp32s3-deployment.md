@@ -261,7 +261,9 @@ compares our linked S3 MAC with retail S3 on every change.
    runs the C3 power-save defaults on the S3, light sleep is unverified, and D2/D5/D6 and several
    other fixes are evidenced statically only.
 2. **82 of 289 `libphy` bodies have no `strong` entry, so they run retail code.** 62 wait on a
-   fixture, 19 have no entry and 1 is provisional.
+   fixture, 19 have no entry and 1 is provisional. `docs/esp32s3-libphy-triage.md` lists each one:
+   6 are cheap next closes, the rest are parked with a reason and stay retail (64 of the 82 are
+   linked by the test app).
 3. **Only 91 `libphy` bodies and 34 `libcoexist` bodies were seen running on silicon.** Reach
    work (deliverable 3) is deferred by the owner until there is deployment firmware worth testing,
    so the 14 bodies promoted after the 4b image have no board run at all.
