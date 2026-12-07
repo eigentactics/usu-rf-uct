@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.r_sch_plan_offset_max_calc"
  },
- "branch_coverage": "8/9",
+ "branch_coverage": "9/9",
  "coverage": "whole",
- "evidence_strength": "partial",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "strong",
+ "fixture": {
+  "cases": 18,
+  "digest": "9577fce09576ed6e24e943d51c3c7fb3fb28b507bf5e1c98a39e2edcfd2c2f07"
+ },
+ "historical": false,
  "ledger_key": "r_sch_plan_offset_max_calc",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bcb47af5131eb329f7ca008fe6ce0beb0fbda76e8f976044801f4e90a1c837a0",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_sch_plan_offset_max_calc.c",
   "published_sha256": "cf4177ae65d792c627f3de71e90e95b1e8e6e17a9ce130dadab2a7aa52591515",
-  "sha256": "f0218cbc63a4001cd675934610db0f7cdd3bd2b6e9fac2fa817ef3d71b815d13"
+  "sha256": "cf4177ae65d792c627f3de71e90e95b1e8e6e17a9ce130dadab2a7aa52591515"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

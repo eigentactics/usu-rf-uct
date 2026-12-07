@@ -7,16 +7,34 @@
   "section": ".iram1.20"
  },
  "branch_coverage": "3/3",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "f9bb11bd98cdd06d1b9245d4b7e5edb5ff4727af7e2a4731d5e4fe5e8b1e1894"
+ },
+ "historical": false,
  "ledger_key": "r_lld_con_rx_channel_assess_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "8b4a530c8fe75303aa585dad29d5f960c6daaaaa5c3cc515ccf38e73f0dbc2e7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_con_rx_channel_assess_hack.c",
   "published_sha256": "20dfb07e30909d405255d7ac2bb49bdc6d8978c306c9560e42b5a0ce336bc2fe",
-  "sha256": "94d8da1cf28e7f8e926d4ee752d411660caf5abed489a333eab8d0d08dbb9f1d"
+  "sha256": "20dfb07e30909d405255d7ac2bb49bdc6d8978c306c9560e42b5a0ce336bc2fe"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

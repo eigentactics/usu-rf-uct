@@ -7,16 +7,34 @@
   "section": ".text.lld_ral_valid_count"
  },
  "branch_coverage": "4/4",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 15,
+  "digest": "3e3afb93bbbfab6ac831e14cc043a4792d6f35300937869d0c504b0b7d2c38d0"
+ },
+ "historical": false,
  "ledger_key": "lld_ral_valid_count",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "a41bae014f767b4ae8616ba5bda1d76b984a1b2c47242ed92e5bd4c1936fd57a",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lld_ral_valid_count.c",
   "published_sha256": "21330a186ac806ac990acb8959bf2f65bfedc97d2c4fb01a68c2f3630d7f707c",
-  "sha256": "2807e31d8beb2510487749c69e804dfccf0140499fc6267f8c164ddf3c1f4165"
+  "sha256": "21330a186ac806ac990acb8959bf2f65bfedc97d2c4fb01a68c2f3630d7f707c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

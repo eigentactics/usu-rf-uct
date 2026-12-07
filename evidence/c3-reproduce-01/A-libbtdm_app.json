@@ -1,0 +1,7461 @@
+{
+ "reproduced": {
+  "libbtdm_app.a": 542
+ },
+ "unreproduced": {
+  "pool": {
+   "libbtdm_app.a": 39
+  },
+  "behaviour": {
+   "libbtdm_app.a": 3
+  },
+  "harness": {
+   "libbtdm_app.a": 1
+  }
+ },
+ "strength_lowered": {},
+ "whole_behaviour": [
+  "r_hci_cmd_received",
+  "r_lld_adv_pkt_rx_connect_ind_hack",
+  "r_llm_scan_start"
+ ],
+ "skipped_fenced": 0,
+ "rows": [
+  {
+   "key": "API_vhci_host_check_send_available",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "API_vhci_host_register_callback",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "API_vhci_host_send_packet",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "6/8",
+    "6/8"
+   ]
+  },
+  {
+   "key": "advFilter_stack_enableDupExcListVsCmd",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "adv_stack_enableClearLegacyAdvVsCmd",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "bb_int_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "ble_42_adv_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_base_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_cmd_handler_register",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "ble_con_evt_status_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/1",
+    "0/1"
+   ]
+  },
+  {
+   "key": "ble_con_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_dtm_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_enc_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_evt_kick_delay_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_ext_adv_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_ext_config_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_ext_scan_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_init_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_min_conn_interval_enable",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_scan_funcs_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ble_txpwr_set_inter",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "9/10",
+    "9/10"
+   ]
+  },
+  {
+   "key": "ble_util_buf_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "bt_controller_txpwr_level_2_index",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "bt_rf_coex_cfg_overwrite",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "bt_rf_coex_hook_register",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "bt_rf_coex_hook_st_param_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "15/15",
+    "15/15"
+   ]
+  },
+  {
+   "key": "bt_rf_coex_hook_st_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "8/8",
+    "8/8"
+   ]
+  },
+  {
+   "key": "btdm_controller_enable",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "btdm_controller_get_compile_version",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_controller_get_mode",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_controller_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "53/56",
+    "53/56"
+   ]
+  },
+  {
+   "key": "btdm_controller_on_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/2",
+    "0/2"
+   ]
+  },
+  {
+   "key": "btdm_controller_task",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "12/13",
+    "12/13"
+   ]
+  },
+  {
+   "key": "btdm_dis_privacy_err_report_impl",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_disable_adv_delay_impl",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_enable_scan_forever_impl",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_hli_funcs_register",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/6",
+    "5/6"
+   ]
+  },
+  {
+   "key": "btdm_hli_get_null_funcs",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_lpclk_select_src",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "btdm_lpclk_set_div",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "btdm_osi_funcs_register",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/6",
+    "5/6"
+   ]
+  },
+  {
+   "key": "btdm_rom_ref_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "btdm_rw_run",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "8/9",
+    "8/9"
+   ]
+  },
+  {
+   "key": "btdm_switch_phy_coded_impl",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "btdm_vnd_offload_task_register",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "chanSel_stack_enableSetCsaVsCmd",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "coex_hook_check_coex_schm_st",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "coex_hook_check_wifi_sleep",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "emi_reset_em_mapping_by_offset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "13/13",
+    "13/13"
+   ]
+  },
+  {
+   "key": "esp_ble_dis_privacy_err_report",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "esp_ble_disable_adv_delay",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "esp_ble_enable_scan_forever",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "esp_ble_internal_test_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "esp_ble_switch_phy_coded",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "esp_vshci_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "f_ll_phy_update_ind_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x48', '0xf4']"
+  },
+  {
+   "key": "hci_disconnect_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "hci_le_add_dev_to_rslv_list_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "hci_le_clear_rslv_list_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "hci_le_rand_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_le_rd_buff_size_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_le_rd_local_supp_feats_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_le_rd_rem_feats_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "6/8",
+    "6/8"
+   ]
+  },
+  {
+   "key": "hci_le_rem_con_param_req_reply_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x88', '0x98']"
+  },
+  {
+   "key": "hci_le_set_addr_resol_en_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "hci_le_set_adv_data_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "6/8",
+    "6/8"
+   ]
+  },
+  {
+   "key": "hci_le_set_adv_en_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "25/25",
+    "25/25"
+   ]
+  },
+  {
+   "key": "hci_le_set_adv_param_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "25/26",
+    "25/26"
+   ]
+  },
+  {
+   "key": "hci_le_set_data_len_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "7/11",
+    "7/11"
+   ]
+  },
+  {
+   "key": "hci_le_set_data_len_cmd_pre_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "hci_le_set_evt_mask_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_le_set_priv_mode_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "hci_le_set_scan_rsp_data_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "6/8",
+    "6/8"
+   ]
+  },
+  {
+   "key": "hci_rd_bd_addr_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_rd_local_supp_cmds_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_rd_local_supp_feats_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_rd_local_ver_info_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_rd_rem_ver_info_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "hci_reset_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_set_evt_mask_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "hci_set_evt_mask_page_2_cmd_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ll_connection_param_req_handler_pre",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "ll_connection_update_ind_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xf4', '0x152', '0x1a"
+  },
+  {
+   "key": "ll_feature_req_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "ll_feature_rsp_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "ll_length_req_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "8/8",
+    "8/8"
+   ]
+  },
+  {
+   "key": "ll_length_rsp_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/9",
+    "4/9"
+   ]
+  },
+  {
+   "key": "ll_phy_update_ind_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "ll_terminate_ind_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "ll_version_ind_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "llc_ll_connection_param_rsp_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_enc_rsp_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_feature_req_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "llc_ll_feature_rsp_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_length_req_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_length_rsp_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_phy_req_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_start_enc_rsp_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_ll_terminate_ind_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_llcp_ch_map_update_ind_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llc_llcp_phy_upd_ind_pdu_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "lld_acl_rx_ind_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "8/9",
+    "8/9"
+   ]
+  },
+  {
+   "key": "lld_adv_end_ind_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x21e']"
+  },
+  {
+   "key": "lld_con_estab_ind_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/5",
+    "4/5"
+   ]
+  },
+  {
+   "key": "lld_ral_valid_count",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "lld_rpa_renew_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "lld_rpa_res_list_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llm_csa_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llm_csa_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "llm_duplicate_list_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/4",
+    "2/4"
+   ]
+  },
+  {
+   "key": "llm_exception_list_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "llm_ext_adv_get_own_addr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "llm_hci_env_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_aes_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_aes_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_ble_ll_qa_config_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_acl_tx_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/5",
+    "4/5"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_acl_tx_elt_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_acl_tx_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_acl_tx_free_in_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_adv_tx_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x5c']"
+  },
+  {
+   "key": "r_ble_util_buf_adv_tx_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_env_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_get_rx_buf_nb",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_llcp_tx_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_llcp_tx_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_rx_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_rx_alloc_in_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_rx_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "r_ble_util_buf_rx_free_in_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_cfg_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_conn_dynamic_pti_en_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_ext_adv_dynamic_pti_en_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_ext_scan_dynamic_pti_en_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_legacy_adv_dynamic_pti_en_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_per_adv_dynamic_pti_en_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_pti_table_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_st_param_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_bt_rf_coex_sync_scan_dynamic_pti_en_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_bt_rma_apply_rule_cs_fmt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/5",
+    "0/5"
+   ]
+  },
+  {
+   "key": "r_bt_rma_apply_rule_cs_idx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_bt_rma_deregister_rule_cs_idx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_bt_rma_get_ant_by_act",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x26', '0x38']"
+  },
+  {
+   "key": "r_bt_rma_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_bt_rtp_apply_rule_cs_fmt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/3",
+    "0/3"
+   ]
+  },
+  {
+   "key": "r_bt_rtp_apply_rule_cs_idx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_bt_rtp_deregister_rule_cs_idx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_bt_rtp_get_txpwr_idx_by_act_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x22', '0x34']"
+  },
+  {
+   "key": "r_bt_rtp_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_bt_rtp_register_rule_cs_idx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_btdm_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_btdm_task_post_from_isr_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_btdm_task_post_from_isr_impl",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/4",
+    "2/4"
+   ]
+  },
+  {
+   "key": "r_btdm_task_post_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_btdm_task_post_impl",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x50', '0x7a']"
+  },
+  {
+   "key": "r_btdm_task_recycle_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x12']"
+  },
+  {
+   "key": "r_btdm_vnd_ol_task_env_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_cali_phase_match_p",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "19/24",
+    "19/24"
+   ]
+  },
+  {
+   "key": "r_cmp_abs_time",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_cmp_dest_id",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_cmp_timer_id",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_co_bdaddr_compare",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_co_ble_pkt_dur_in_us",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_co_list_extract",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xac']"
+  },
+  {
+   "key": "r_co_list_extract_sublist",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/4",
+    "2/4"
+   ]
+  },
+  {
+   "key": "r_co_list_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_co_list_insert_after",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/5",
+    "4/5"
+   ]
+  },
+  {
+   "key": "r_co_list_pool_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_co_list_pop_front",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_co_list_push_back",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/2",
+    "0/2"
+   ]
+  },
+  {
+   "key": "r_co_list_push_back_sublist",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_co_list_push_front",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "r_co_list_size",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_co_nb_good_le_channels",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_co_util_pack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "27/29",
+    "27/29"
+   ]
+  },
+  {
+   "key": "r_co_util_read_array_size",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "r_co_util_unpack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "31/32",
+    "31/32"
+   ]
+  },
+  {
+   "key": "r_ecc_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_emi_alloc_em_mapping_by_offset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "13/13",
+    "13/13"
+   ]
+  },
+  {
+   "key": "r_emi_em_base_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "unreproduced",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x8e', '0xf2', '0x158"
+  },
+  {
+   "key": "r_emi_free_em_mapping_by_offset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "13/13",
+    "13/13"
+   ]
+  },
+  {
+   "key": "r_emi_get_em_mapping_idx_by_offset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_emi_get_mem_addr_by_offset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_emi_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_hci_acl_tx_data_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/4",
+    "3/4"
+   ]
+  },
+  {
+   "key": "r_hci_acl_tx_data_received",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_hci_ble_adv_report_filter_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "14/14",
+    "14/14"
+   ]
+  },
+  {
+   "key": "r_hci_ble_adv_report_tx_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_hci_ble_conhdl_register",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_ble_conhdl_unregister",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_build_acl_data",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_hci_build_cc_evt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x5a']"
+  },
+  {
+   "key": "r_hci_build_cs_evt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_hci_build_evt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x78']"
+  },
+  {
+   "key": "r_hci_build_le_evt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/7",
+    "3/7"
+   ]
+  },
+  {
+   "key": "r_hci_cmd_received",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "behaviour",
+   "before": "revoked",
+   "after": "revoked",
+   "detail": "{'return_expected': 4348415, 'return_observed': 4348415, 'different_arena_bytes': 0, 'first_arena_di"
+  },
+  {
+   "key": "r_hci_evt_mask_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "7/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_hci_evt_mask_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_hci_fc_check_host_available_nb_acl_packets",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_look_for_cmd_desc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "8/9",
+    "8/9"
+   ]
+  },
+  {
+   "key": "r_hci_look_for_evt_desc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_look_for_le_evt_desc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_pack_bytes",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_register_vendor_desc_tab_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_hci_send_2_host",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "16/16",
+    "16/16"
+   ]
+  },
+  {
+   "key": "r_hci_tl_cmd_hdr_rx_evt_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_hci_tl_cmd_pld_rx_evt_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_hci_tl_env_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_hci_tl_get_pkt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_hci_tl_hci_pkt_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/7",
+    "5/7"
+   ]
+  },
+  {
+   "key": "r_hci_tl_hci_tx_done_evt_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_hci_tl_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_hci_tl_save_pkt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_hci_tl_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_hci_tx_done",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_hci_tx_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/9",
+    "3/9"
+   ]
+  },
+  {
+   "key": "r_intc_enable",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_intc_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/5",
+    "2/5"
+   ]
+  },
+  {
+   "key": "r_ke_event_callback_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_ke_event_clear",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_ke_event_get_all",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_event_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_event_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_ke_flush",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/3",
+    "0/3"
+   ]
+  },
+  {
+   "key": "r_ke_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "10/17",
+    "10/17"
+   ]
+  },
+  {
+   "key": "r_ke_handler_search",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_ke_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_is_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_malloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "14/17",
+    "14/17"
+   ]
+  },
+  {
+   "key": "r_ke_mem_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_mem_is_in_heap",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_ke_msg_alloc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/1",
+    "0/1"
+   ]
+  },
+  {
+   "key": "r_ke_msg_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_msg_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_queue_extract",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/4",
+    "3/4"
+   ]
+  },
+  {
+   "key": "r_ke_queue_insert",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_ke_sleep_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_state_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/4",
+    "0/4"
+   ]
+  },
+  {
+   "key": "r_ke_task_create",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_ke_task_handler_end",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_task_handler_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/5",
+    "0/5"
+   ]
+  },
+  {
+   "key": "r_ke_task_handler_get_overwrite",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/5",
+    "4/5"
+   ]
+  },
+  {
+   "key": "r_ke_task_handler_pre",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_ke_task_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_task_saved_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/1",
+    "0/1"
+   ]
+  },
+  {
+   "key": "r_ke_task_schedule_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/8",
+    "2/8"
+   ]
+  },
+  {
+   "key": "r_ke_time",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_time_cmp",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_time_past",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_timer_clear",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/7",
+    "5/7"
+   ]
+  },
+  {
+   "key": "r_ke_timer_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_ke_timer_schedule",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_ke_timer_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x74', '0xf4']"
+  },
+  {
+   "key": "r_llc_aes_res_cb",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_cleanup",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llc_cmd_cmp_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_cmd_stat_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_con_plan_set_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "10/12",
+    "10/12"
+   ]
+  },
+  {
+   "key": "r_llc_disconnect",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llc_disconnect_end",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_disconnect_proc_continue",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_llc_dl_chg_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x74', '0x11c']"
+  },
+  {
+   "key": "r_llc_enc_state_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_feats_exch_proc_err_cb",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "10/10",
+    "10/10"
+   ]
+  },
+  {
+   "key": "r_llc_hci_cmd_handler_tab_p_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_command_handler_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_command_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "r_llc_hci_command_handler_pre",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_hci_command_handler_search",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_hci_con_param_req_evt_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_con_upd_info_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "6/8",
+    "6/8"
+   ]
+  },
+  {
+   "key": "r_llc_hci_con_upd_info_send_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llc_hci_dl_upd_info_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_enc_evt_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llc_hci_feats_info_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_le_phy_upd_cmp_evt_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_hci_ltk_request_evt_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_nb_cmp_pkts_evt_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_hci_version_info_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llc_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_llc_iv_skd_rand_gen",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_le_ping_restart_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_llcp_pdu_handler_end",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_llcp_pdu_handler_get_overwrite",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llc_llcp_pdu_handler_pre",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_llcp_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x90']"
+  },
+  {
+   "key": "r_llc_llcp_send_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_llc_llcp_state_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "13/13",
+    "13/13"
+   ]
+  },
+  {
+   "key": "r_llc_llcp_trans_timer_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/4",
+    "3/4"
+   ]
+  },
+  {
+   "key": "r_llc_llcp_tx_check_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x92', '0x94', '0x11a"
+  },
+  {
+   "key": "r_llc_loc_dl_upd_proc_continue",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "31/32",
+    "31/32"
+   ]
+  },
+  {
+   "key": "r_llc_loc_feats_exch_proc_continue",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x44']"
+  },
+  {
+   "key": "r_llc_loc_phy_upd_proc_continue_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x11c', '0x278', '0x2"
+  },
+  {
+   "key": "r_llc_pref_param_compute",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "11/12",
+    "11/12"
+   ]
+  },
+  {
+   "key": "r_llc_pref_param_compute_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x4a']"
+  },
+  {
+   "key": "r_llc_proc_err_ind",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_llc_proc_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_proc_id_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llc_proc_reg",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llc_proc_state_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_proc_state_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_proc_timer_pause_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "11/11",
+    "11/11"
+   ]
+  },
+  {
+   "key": "r_llc_proc_timer_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "11/11",
+    "11/11"
+   ]
+  },
+  {
+   "key": "r_llc_proc_unreg",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llc_rem_ch_map_proc_continue",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/4",
+    "1/4"
+   ]
+  },
+  {
+   "key": "r_llc_rem_con_upd_proc_continue_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "15/15",
+    "15/15"
+   ]
+  },
+  {
+   "key": "r_llc_rem_dl_upd_proc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x1be']"
+  },
+  {
+   "key": "r_llc_rem_encrypt_proc_continue",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x52', '0x5a', '0xbe'"
+  },
+  {
+   "key": "r_llc_rem_encrypt_proc_continue_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "7/8",
+    "7/8"
+   ]
+  },
+  {
+   "key": "r_llc_rem_phy_upd_proc_continue_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llc_sk_gen",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llc_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "harness",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "TypeError: 'NoneType' object is not iterable"
+  },
+  {
+   "key": "r_llc_start_eco_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llc_stop",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llc_ver_exch_loc_proc_continue",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/4",
+    "3/4"
+   ]
+  },
+  {
+   "key": "r_llcp_pdu_handler_tab_p_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_aa_gen",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_adv_adv_data_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "12/12",
+    "12/12"
+   ]
+  },
+  {
+   "key": "r_lld_adv_adv_data_set_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_adv_coex_check_ext_adv_synced",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/6",
+    "5/6"
+   ]
+  },
+  {
+   "key": "r_lld_adv_coex_env_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_adv_duration_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_adv_end",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_lld_adv_ext_chain_construct",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "r_lld_adv_frm_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_adv_frm_isr_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "16/16",
+    "16/16"
+   ]
+  },
+  {
+   "key": "r_lld_adv_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_adv_pkt_rx_connect_ind_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "behaviour",
+   "before": "revoked",
+   "after": "revoked",
+   "detail": "{'return_expected': 0, 'return_observed': 0, 'different_arena_bytes': 0, 'first_arena_difference': N"
+  },
+  {
+   "key": "r_lld_adv_pkt_rx_connect_post",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/7",
+    "5/7"
+   ]
+  },
+  {
+   "key": "r_lld_adv_scan_rsp_data_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "9/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_lld_adv_scan_rsp_data_set_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_adv_set_tx_power",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_adv_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/8",
+    "3/8"
+   ]
+  },
+  {
+   "key": "r_lld_adv_start_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x4a']"
+  },
+  {
+   "key": "r_lld_adv_start_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x158']"
+  },
+  {
+   "key": "r_lld_adv_start_schedule_asap",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xaa']"
+  },
+  {
+   "key": "r_lld_adv_start_schedule_asap_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_adv_start_set_cs",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "19/21",
+    "19/21"
+   ]
+  },
+  {
+   "key": "r_lld_adv_start_update_filter_policy_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "8/8",
+    "8/8"
+   ]
+  },
+  {
+   "key": "r_lld_adv_stop",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_ch_assess_data_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_ch_idx_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_ch_map_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_channel_assess",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_con_activity_offset_compute",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_lld_con_ch_map_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_con_cntl_pkt_info_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_con_data_flow_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "9/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_lld_con_data_len_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_data_tx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "7/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_lld_con_enc_key_load",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_event_counter_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_evt_max_eff_time_cal",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_evt_start_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "19/19",
+    "19/19"
+   ]
+  },
+  {
+   "key": "r_lld_con_evt_start_cbk_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "23/26",
+    "23/26"
+   ]
+  },
+  {
+   "key": "r_lld_con_evt_time_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x228']"
+  },
+  {
+   "key": "r_lld_con_evt_time_update_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_con_free_all_tx_buf",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_frm_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_frm_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "11/11",
+    "11/11"
+   ]
+  },
+  {
+   "key": "r_lld_con_frm_isr_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/2",
+    "1/2"
+   ]
+  },
+  {
+   "key": "r_lld_con_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_con_llcp_ind_info_clear",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_con_llcp_tx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "8/8",
+    "8/8"
+   ]
+  },
+  {
+   "key": "r_lld_con_max_lat_calc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_con_offset_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_param_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_con_phys_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_rx_channel_assess_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_rx_enc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_rx_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x8a', '0x11a', '0x12"
+  },
+  {
+   "key": "r_lld_con_rx_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_rx_link_info_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "7/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_lld_con_rx_llcp_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_con_rx_sync_time_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "10/10",
+    "10/10"
+   ]
+  },
+  {
+   "key": "r_lld_con_set_tx_power",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_con_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x5b4', '0x8c2']"
+  },
+  {
+   "key": "r_lld_con_start_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "unreproduced",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x72', '0x98', '0xaa'"
+  },
+  {
+   "key": "r_lld_con_start_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_con_stop_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_con_terminate_max_evt_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "10/13",
+    "10/13"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_eco",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_enc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_len_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_len_update_for_intv",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_len_update_for_rate",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_prog",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "10/10",
+    "10/10"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_prog_new_packet_coex",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_lld_con_tx_prog_new_packet_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "31/32",
+    "31/32"
+   ]
+  },
+  {
+   "key": "r_lld_con_update_terminte_info_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_conn_dynamic_pti_process_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "19/19",
+    "19/19"
+   ]
+  },
+  {
+   "key": "r_lld_core_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "11/18",
+    "11/18"
+   ]
+  },
+  {
+   "key": "r_lld_deinit",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_env_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_ext_scan_dynamic_pti_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "8/9",
+    "8/9"
+   ]
+  },
+  {
+   "key": "r_lld_ext_scan_dynamic_pti_process",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "8/14",
+    "8/14"
+   ]
+  },
+  {
+   "key": "r_lld_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xdc', '0xf6']"
+  },
+  {
+   "key": "r_lld_init_compute_winoffset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_init_connect_req_pack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_init_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_lld_instant_proc_end",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_legacy_adv_dynamic_pti_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_legacy_adv_dynamic_pti_process",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/13",
+    "5/13"
+   ]
+  },
+  {
+   "key": "r_lld_llcp_rx_ind_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "17/27",
+    "17/27"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_chain_construct",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/4",
+    "3/4"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_cleanup",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_coex_env_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_dynamic_pti_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_dynamic_pti_process",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "7/15",
+    "7/15"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_evt_start_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_evt_start_cbk_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_evt_start_chm_upd",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "7/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_ext_pkt_prepare",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "20/20",
+    "20/20"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_frm_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_init_info_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_set_tx_power",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x21c', '0x240', '0x2"
+  },
+  {
+   "key": "r_lld_per_adv_start_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_stop",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_per_adv_sync_info_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_ral_search",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_read_clock",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_res_list_add",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/6",
+    "5/6"
+   ]
+  },
+  {
+   "key": "r_lld_res_list_peer_update_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_res_list_priv_mode_update_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_rxdesc_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/6",
+    "3/6"
+   ]
+  },
+  {
+   "key": "r_lld_rxdesc_check_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_rxdesc_free",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/5",
+    "1/5"
+   ]
+  },
+  {
+   "key": "r_lld_scan_create_sync",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_scan_create_sync_cancel",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_scan_end",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "7/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_lld_scan_evt_start_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_scan_frm_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_scan_frm_rx_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_lld_scan_frm_skip_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "9/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_lld_scan_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_lld_scan_process_pkt_rx_aux_adv_ind",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "30/34",
+    "30/34"
+   ]
+  },
+  {
+   "key": "r_lld_scan_process_pkt_rx_ext_adv",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "9/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_lld_scan_process_pkt_rx_ext_adv_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_scan_process_pkt_rx_legacy_adv",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/6",
+    "3/6"
+   ]
+  },
+  {
+   "key": "r_lld_scan_sched",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "unreproduced",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xce']"
+  },
+  {
+   "key": "r_lld_scan_sched_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_scan_set_tx_power",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_scan_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "unreproduced",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xbbe']"
+  },
+  {
+   "key": "r_lld_scan_stop",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_scan_sync_accept",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "9/15",
+    "9/15"
+   ]
+  },
+  {
+   "key": "r_lld_scan_sync_info_unpack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_sync_cleanup",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_sync_evt_start_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_sync_evt_start_cbk_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_sync_frm_cbk",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_lld_sync_frm_rx_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_lld_sync_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_lld_sync_insert",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "12/12",
+    "12/12"
+   ]
+  },
+  {
+   "key": "r_lld_sync_process_pkt_rx",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/2",
+    "0/2"
+   ]
+  },
+  {
+   "key": "r_lld_sync_process_pkt_rx_aux_sync_ind",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "7/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_lld_sync_process_pkt_rx_pkt_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0xa2', '0xc6', '0xf2'"
+  },
+  {
+   "key": "r_lld_sync_process_pkt_rx_pkt_check_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_sync_scan_dynamic_pti_process",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "18/19",
+    "18/19"
+   ]
+  },
+  {
+   "key": "r_lld_sync_sched",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "19/19",
+    "19/19"
+   ]
+  },
+  {
+   "key": "r_lld_sync_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x2f6', '0x38e', '0x4"
+  },
+  {
+   "key": "r_lld_sync_stop",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_sync_trunc_ind",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_lld_test_cleanup",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_lld_test_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llm_activity_free_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llm_activity_syncing_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llm_adv_hdl_to_id",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/6",
+    "1/6"
+   ]
+  },
+  {
+   "key": "r_llm_adv_rep_flow_control_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/4",
+    "3/4"
+   ]
+  },
+  {
+   "key": "r_llm_adv_rep_flow_control_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_llm_adv_set_all_release",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_llm_adv_set_dft_params",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_llm_adv_set_release",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "9/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_llm_ch_map_update",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "12/17",
+    "12/17"
+   ]
+  },
+  {
+   "key": "r_llm_cmd_cmp_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llm_cmd_stat_send",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llm_deinit",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llm_dev_list_search",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_llm_env_adv_dup_filt_deinit",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llm_env_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "unreproduced",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x56', '0x68']"
+  },
+  {
+   "key": "r_llm_hci_command_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_llm_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x1be', '0x208', '0x2"
+  },
+  {
+   "key": "r_llm_init_ble_adv_report_flow_contol",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_llm_is_dev_connected",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x68']"
+  },
+  {
+   "key": "r_llm_is_dev_synced",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/5",
+    "4/5"
+   ]
+  },
+  {
+   "key": "r_llm_is_non_con_act_ongoing_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_llm_le_evt_mask_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llm_le_features_get_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_llm_le_scan_duplicate_opt_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llm_link_disc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "pool",
+   "before": "partial",
+   "after": "unreproduced",
+   "detail": "fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x54']"
+  },
+  {
+   "key": "r_llm_master_ch_map_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llm_plan_elt_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_llm_scan_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "behaviour",
+   "before": "strong",
+   "after": "unreproduced",
+   "detail": "Invalid memory read (UC_ERR_READ_UNMAPPED)"
+  },
+  {
+   "key": "r_misc_free_em_buf_in_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_misc_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_nvds_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_phy_upd_proc_start",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_register_esp_vendor_cmd_handler_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_rf_em_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_rf_pwr_tbl_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_rf_rssi_convert",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_rf_rw_v9_le_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_rw_crypto_aes_encrypt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rw_crypto_aes_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "r_rw_crypto_aes_rand",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rw_crypto_aes_result_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/6",
+    "5/6"
+   ]
+  },
+  {
+   "key": "r_rw_rf_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwble_hw_disable",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "2/3",
+    "2/3"
+   ]
+  },
+  {
+   "key": "r_rwble_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_rwble_isr_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "22/25",
+    "22/25"
+   ]
+  },
+  {
+   "key": "r_rwbtdm_isr_wrapper_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_rwip_active_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_rwip_aes_encrypt",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_crypt_evt_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_rwip_crypt_isr_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_rwip_driver_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "17/18",
+    "17/18"
+   ]
+  },
+  {
+   "key": "r_rwip_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_rwip_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "9/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_rwip_prevent_sleep_clear_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_prevent_sleep_set_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_sleep",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "19/25",
+    "19/25"
+   ]
+  },
+  {
+   "key": "r_rwip_sw_int_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_time_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_timer_10ms_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_timer_10ms_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_rwip_timer_hus_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_rwip_timer_hus_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/6",
+    "6/6"
+   ]
+  },
+  {
+   "key": "r_rwip_wlcoex_set",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_sch_alarm_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_sch_arb_conflict_check",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "9/10",
+    "9/10"
+   ]
+  },
+  {
+   "key": "r_sch_arb_elt_cancel",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "11/11",
+    "11/11"
+   ]
+  },
+  {
+   "key": "r_sch_arb_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_sch_arb_insert",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "35/36",
+    "35/36"
+   ]
+  },
+  {
+   "key": "r_sch_arb_insert_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_arb_prog_timer",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "4/5",
+    "4/5"
+   ]
+  },
+  {
+   "key": "r_sch_arb_remove",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "r_sch_arb_sw_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/3",
+    "1/3"
+   ]
+  },
+  {
+   "key": "r_sch_plan_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_sch_plan_interval_req",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "8/12",
+    "8/12"
+   ]
+  },
+  {
+   "key": "r_sch_plan_offset_max_calc",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "8/9",
+    "9/9"
+   ]
+  },
+  {
+   "key": "r_sch_plan_offset_req",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "37/44",
+    "37/44"
+   ]
+  },
+  {
+   "key": "r_sch_plan_offset_req_hook",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_plan_rem",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_plan_req",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_sch_plan_set_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_prog_ble_push_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "17/17",
+    "17/17"
+   ]
+  },
+  {
+   "key": "r_sch_prog_end_isr_hack",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_prog_end_isr_handler",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "6/7",
+    "7/7"
+   ]
+  },
+  {
+   "key": "r_sch_prog_et_state_reset",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/7",
+    "1/7"
+   ]
+  },
+  {
+   "key": "r_sch_prog_hw_reset_try",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/3",
+    "3/3"
+   ]
+  },
+  {
+   "key": "r_sch_prog_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "r_sch_prog_push",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "10/10",
+    "10/10"
+   ]
+  },
+  {
+   "key": "r_sch_prog_rx_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_sch_prog_skip_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "5/8",
+    "5/8"
+   ]
+  },
+  {
+   "key": "r_sch_prog_state_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_prog_tx_isr",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "strong",
+   "branch_coverage": [
+    "3/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_sch_slice_bg_add",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_slice_bg_remove",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sch_slice_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "0/2",
+    "0/2"
+   ]
+  },
+  {
+   "key": "r_sch_slice_per_remove",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "r_sdk_cfg_priv_opts_ext_get",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sdk_config_get_hl_derived_opts",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sdk_config_get_opts",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sdk_config_get_opts_ext",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sdk_config_set_hl_derived_opts",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_sdk_config_set_opts",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "r_vhci_check_packet_allow",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "r_vshci_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "rtp_pwr_tbl_desc_init",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "rw_em_show",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/21",
+    "1/21"
+   ]
+  },
+  {
+   "key": "rw_pre_main",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "3/6",
+    "3/6"
+   ]
+  },
+  {
+   "key": "rw_rf_le_exit_test_mode",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "2/2",
+    "2/2"
+   ]
+  },
+  {
+   "key": "rw_schedule",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "partial",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "1/5",
+    "1/5"
+   ]
+  },
+  {
+   "key": "scan_stack_enableAdvFlowCtrlVsCmd",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "sdk_config_extend_set_pll_track",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "sdk_config_get_mask",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "sdk_config_overwrite_priv_opts",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "sdk_config_set_derived_opts",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "sdk_config_set_mask",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "sdk_config_set_opts_ext",
+   "archive": "libbtdm_app.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  }
+ ],
+ "triage": {
+  "r_llm_scan_start": "revoked: retail preflight passes every case; the candidate reads unmapped memory on case 13 (ROM-bound: mask ROM runs in every image)"
+ }
+}
