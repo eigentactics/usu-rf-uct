@@ -26,6 +26,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 KINDS = {
     "simplicity": (2, "pinned Simplicity SDK (SIMPLICITY_SDK_PATH), Arm GNU tools, pyelftools and Unicorn"),
+    "armemu": (2, "Arm GNU tools, pyelftools and Unicorn (no SDK)"),
     "sdk": (2, "ESP-IDF v6.1.1 (IDF_PATH) with riscv32-esp-elf-gcc on PATH"),
     "uv": (2, "uv on PATH (runs a PEP 723 script with pinned pyelftools/unicorn)"),
     "romelf": (2, "the ESP32-C3 ROM ELF from esp-rom-elfs (ESP-IDF's install.sh installs it; ESP_ROM_ELF_DIR)"),
@@ -50,7 +51,7 @@ NEEDS = {
         "Net80211PlanTest.test_real_plan_partitions_all_bodies",
         "Net80211PlanTest.test_c_mode_is_a_complete_c_bridge",
         "Net80211PlanTest.test_cmake_records_hash_bearing_rust_objects")],
-    "test_efr32mg21": [("SimplicityParity", "simplicity", [])],
+    "test_efr32mg21": [("SimplicityParity", "simplicity", []), ("EngineFidelity", "armemu", [])],
     "test_ble_flash_altfill": [("FocusedEvidence", "private", ["evidence/blemesh-flash-altfill-01/focused.json"]),
                                ("Exemptions", "romelf", [])],
     "test_btdm_flash_auto_seeds": [("Pass2Choices.test_discovery_refinds_the_hand_seeds", "romelf", [])],
@@ -162,6 +163,10 @@ def missing(kind, paths):
             return "SIMPLICITY_SDK_PATH"
         tools = (tool for tool in ("arm-none-eabi-ar", "arm-none-eabi-gcc", "arm-none-eabi-ld",
                                    "arm-none-eabi-objcopy") if not shutil.which(tool))
+        packages = (name for name in ("elftools", "unicorn") if find_spec(name) is None)
+        return ", ".join((*tools, *packages)) or None
+    if kind == "armemu":
+        tools = (tool for tool in ("arm-none-eabi-gcc", "arm-none-eabi-objdump") if not shutil.which(tool))
         packages = (name for name in ("elftools", "unicorn") if find_spec(name) is None)
         return ", ".join((*tools, *packages)) or None
     if kind == "uv":

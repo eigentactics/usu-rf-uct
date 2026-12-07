@@ -413,4 +413,39 @@ class SimplicityParity(unittest.TestCase):
             self.assertFalse((output / CONFIG).exists())
 
 
+class EngineFidelity(unittest.TestCase):
+    """A memory hook inside an IT block must not disturb the instructions after it.
+
+    Unicorn restores the IT state into xPSR before a memory hook and never
+    clears it.  Unrepaired, the first instruction of the next translated
+    block runs as a stale IT slot: skipped when the condition has become
+    false, or executed without setting flags.
+    """
+
+    def run_words(self, words, arguments):
+        from oracle.armv8m.engine import execute
+        from oracle.armv8m.spec import PAGE
+
+        code = b"".join(int(word, 16).to_bytes(2, "little") for word in words.split())
+        return execute(code, bytes(PAGE), arguments, 0x25, instruction_budget=32)
+
+    def test_instruction_after_a_hooked_it_load_is_not_skipped(self):
+        from oracle.armv8m.spec import RAM
+
+        # cmp r0,#0; it hi; ldrhi r3,[r1]; cmp r2,#9 (HI now false); b 1f; nop; 1: movs r0,#5; bx lr
+        observation, visited = self.run_words("2800 bf88 680b 2a09 e000 bf00 2005 4770", (1, RAM + 0x100, 0, 0))
+        self.assertIn(0xc, visited)
+        self.assertEqual(observation.result, 5)
+
+    def test_instruction_after_a_hooked_it_store_sets_flags(self):
+        from oracle.armv8m.spec import RAM
+
+        # cmp r0,#0; it hi; strhi r3,[r1]; b 1f; nop; 1: lsls r0,r2,#31 (Z set); it eq; moveq r0,#7; bx lr
+        for access in ("600b", "680b"):
+            with self.subTest(access=access):
+                observation, _ = self.run_words(f"2800 bf88 {access} e000 bf00 07d0 bf08 2007 4770",
+                                                (1, RAM + 0x100, 0, 0))
+                self.assertEqual(observation.result, 7)
+
+
 _needs.apply(globals())
