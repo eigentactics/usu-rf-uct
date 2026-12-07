@@ -108,7 +108,7 @@ The ports covered:
   under frame mutation: 0.6–0.9 M inputs each, no fault and no overread.
 - The cipher selectors, SA query, RFID, off-channel and block-ack receive paths are clean.
 
-**Open triage.** None of these is yet a recorded divergence.
+**Triage.**
 
 | Port | Class (frame scope) | Status |
 |---|---|---|
@@ -116,15 +116,43 @@ The ports covered:
 | `ftm_parse_data` | `matched-fault` at the arena end | A length word in the parsed record drives the read. To do: show whether a peer controls it. |
 | `ieee80211_crypto_aes_128_cmac_decrypt`, `ieee80211_crypto_gmac_decrypt` | `matched-fault` | Mutated record bytes produce an offset. To do: frame field or caller metadata? |
 | `ieee80211_parse_beacon` | `matched-fault` just past the arena; `retail-fault` with a NULL record | **Triaged.** Every overrun is driven by `rx+0x16`, the receive descriptor's frame length, set above the buffer the fixture wrote. The driver sets this field from the received buffer, so it is a driver-contract field, not peer input. Mutating the beacon's IE bytes alone never faulted. The NULL-record `retail-fault` is still open. |
-| `ieee80211_recv_action`, `scan_parse_beacon`, `sta_rx_csa` | `retail-fault` | Retail faults and Rust does not. Each needs a witness and a named entry. |
+| `ieee80211_recv_action` | `retail-fault`, `matched-wild` | **Triaged: out of domain.** Driven by arena 0x3a04–0x3a07, a slot of the static block-ack receive action table. Retail jumps through the corrupted code pointer and loops. Static tables are not peer input; the fixture's table words need pointer typing. |
+| `scan_parse_beacon`, `sta_rx_csa` | `retail-fault` (null-pointer scope only) | Retail dereferences a record pointer the fuzzer set to NULL, and Rust does not. That's a caller-state case, not peer input. To confirm per field before any entry. |
 | `scan_parse_ht2040_coex` | `differs` | **Port defect, fixed.** Retail compares the whole 32-bit station state word at `sta+0x98` with 5 (`lw`), but the port read one byte. With nonzero upper bytes, retail returned early and the port went on to update `bss+0x2e0`. Valid states have zero upper bytes, so the graded domain never exposed it. Now a 32-bit read; regraded and accepted; a 60 s re-fuzz shows no difference. |
-| `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture never had an element length ≥ 254, which is a case-pool gap to close. |
+| `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture hole is closed: see Fuzzer-found oracle cases. |
 | `ieee80211_parse_rsn` | `differs` | Driven by arena 0x8c4–0x8c6, which looks like configuration state, not frame bytes. To classify. |
-| `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | Possible eager overread in the port. To fix if confirmed. |
+| `ieee80211_recv_action_vendor_esp_now` | `rust-extra-read` | **Port overread, fixed; first named divergence.** The port read each element's length before its ID, so with one byte left it read one past the frame where retail did not. Retail itself reads that byte when the last byte is a lone ID 221: see `DIV-recv_action_vendor_esp_now-1` below. The port now rejects first. Regraded and accepted; a 60 s re-fuzz shows no overread. |
+
+## Fuzzer-found oracle cases
+
+Every fuzz finding that exposes a fixture hole becomes a permanent oracle case, so the
+differential oracle itself would catch the defect again, without the fuzzer:
+- `oracle/rv32/fuzz_cases/<target>.json` holds sparse byte diffs on the target's own fixture
+  cases, each with its origin;
+- `targets.cases()` appends them after the family's cases, for every grade, C or Rust;
+- `oracle/rv32/fuzz_cases.py` adds cases by hand or straight from a `fuzz_rust.py` report.
+
+| Target | Cases | Origin | Proof |
+|---|---:|---|---|
+| `ieee80211_parse_wapi` | 21 | campaign 3 `differs`: WAPI element length 253, 254 and 255, on every base case whose profile points at the frame and sets the WAPI callbacks (case 1 leaves them unset, so it is excluded) | The pre-fix Rust object (`865dc42e…`) is now rejected: case 22, the notify-callback trace differs. The fixed object and the C reconstruction are accepted, 30 cases each. |
+| `scan_parse_ht2040_coex` | 20 | campaign 3 `differs`: station state word 0x105, 0xff05, 0x10005 and 0x80000005 on every base case in the RUN state | The pre-fix Rust object (`06a3306a…`) is now rejected: case 10, the arena and the log trace differ. The fixed object and the C reconstruction are accepted, 26 cases. |
 
 ## Divergence record
 
-No named security divergence has been accepted yet. The format is fixed:
+Entries live in `targets/esp32c3/rust/divergences.json`. `oracle/rv32/rust_divergences.py check`
+replays each witness on the pinned retail body and on the port rebuilt to its graded object hash.
+`tools/test_c3_rust_divergences.py` checks the record in tier 1. It runs the replay wherever the
+oracle's generated tables exist (tier 3, `_needs.py`), as grading does.
+
+| Id | Port | Retail behaviour (witness) | Rust behaviour | Peer-reachable |
+|---|---|---|---|---|
+| `DIV-recv_action_vendor_esp_now-1` | `ieee80211_recv_action_vendor_esp_now` | An ESP-NOW vendor action frame whose last byte is a lone element ID 221. Retail reads that element's length one byte past the frame end (witness: fixture case 18, element ID 0xdd at body+8 and as the last byte; retail reads `end`). It then always rejects, since `length + 1 >= 1 >= remaining`. | Rejects with the same result (0x306a) without reading past the frame. | yes |
+
+The return value and memory are identical on every input. The divergence is only the
+out-of-bounds read, so the differential oracle grades the port as a match. The record states the
+difference, and the replay proves the read still happens in retail and never in Rust.
+
+The format for each entry:
 
 - **Name:** `DIV-<port>-<n>`.
 - **Retail witness:** the input (arguments plus arena writes) and retail's faulting address.

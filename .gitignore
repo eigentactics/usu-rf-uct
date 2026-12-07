@@ -23,6 +23,8 @@ __pycache__/
 /tools/rom-survey/*.json
 uv.lock
 # ... except the authored inputs that are published (hand-written cases, the call-site label table)
+# Standing fuzzer-found cases: authored input diffs with their origin, no retail observations.
+!/oracle/rv32/fuzz_cases/*.json
 !/oracle/rv32/calleeargs_label_sites.json
 !/oracle/rv32/ble_mesh_cases/add_forwarding_table_entry.json
 !/oracle/rv32/ble_mesh_cases/blob_block_status.json

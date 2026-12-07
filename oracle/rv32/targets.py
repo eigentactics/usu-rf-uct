@@ -226,7 +226,23 @@ def _family_cases(fam, *args):
     return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
 
 
+FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases.py)
+
+
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
+    """Every fixture case of name: its family's cases, then any standing fuzzer-found cases
+    (oracle/rv32/fuzz_cases/<name>.json), each a sparse byte diff on one of those cases."""
+    from pathlib import Path
+    family_cases = _cases(name, arena, nvs, ic, case, mesh_base_only, base_only)
+    if base_only or not (Path(__file__).resolve().parent / FUZZ_CASES / f"{name}.json").is_file():
+        yield from family_cases
+        return
+    base = list(family_cases)
+    yield from base
+    yield from searched_cases(FUZZ_CASES, name, base)
+
+
+def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     _, _, params, family, _ = TARGETS[name]
     base_only = base_only or mesh_base_only
     if family == "leaf":

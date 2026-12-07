@@ -614,6 +614,21 @@ FUNCTIONS = (
     "cnx_can_do_obss_scan",
     "cnx_update_bss",
     "ieee80211_cnx_attach",
+    "send_wake_null_timeout",
+    "sta_sa_query_timeout",
+    "sta_try_sa_query",
+    "sta_assoc_comeback",
+    "send_wake_null_timeout_process",
+    "sta_is_11r_enabled",
+    "sta_recv_ctl",
+    "ieee80211_parse_obss_scan_param",
+    "ieee80211_set_bss_max_idle_period",
+    "sta_michael_mic_failure",
+    "sta_auth_ft",
+    "sta_retry_assoc",
+    "sta_sa_query_process_timeout",
+    "sta_try_sa_query_process",
+    "update_cs_thres",
 )
 
 
