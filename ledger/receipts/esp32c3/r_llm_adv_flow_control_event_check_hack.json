@@ -8,15 +8,33 @@
  },
  "branch_coverage": "0/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "r_llm_adv_flow_control_event_check_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "61daf195020e5ab296bf67ecf6d0604f50220f5ac52131f926a5ede47d9652d3",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_llm_adv_flow_control_event_check_hack.c",
   "published_sha256": "a9c3e455c9fb5a3a2ae1771457f706f53f66f47a60765ae5f2e3cd3b2967abd4",
-  "sha256": "c84a79afe5a2a1902d03294ee5a1a799f9a7c66c2da08a1edfa993316c418164"
+  "sha256": "a9c3e455c9fb5a3a2ae1771457f706f53f66f47a60765ae5f2e3cd3b2967abd4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 11,
+  "digest": "d7015a530be4e5fa282009fd2a97a009092c8bc0de589f5abd60ad45b37f91e9"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_llc_le_ping_proc_err_cb",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "628d2caeb738857cdaa3b551d66203df746e3afa61fbdc83946307e5748f06be",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_llc_le_ping_proc_err_cb.c",
   "published_sha256": "387769773bbaadfbe1b095b281a0cd725e603fb4daf8a9d62a35f01db26da318",
-  "sha256": "d3ed648ad63b7c7f6e9c50d363c6f0415cb0a65814e033e6224e6a4439d3236c"
+  "sha256": "387769773bbaadfbe1b095b281a0cd725e603fb4daf8a9d62a35f01db26da318"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

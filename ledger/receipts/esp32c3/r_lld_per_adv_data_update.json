@@ -8,7 +8,7 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
- "date": "2026-12-02",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "strong",
  "fixture": {
   "cases": 14,
-  "digest": "2e0feb980bd3696f54b40b8760794aa41a4ab35b0b2b9f24539e6e70810afde3"
+  "digest": "ef25eaae6622751a1465152127f03f3462411905c89c612136c018f6698a4833"
  },
  "historical": false,
  "ledger_key": "r_lld_per_adv_data_update",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "c3e506d240d4e81e7d15886863aee4282e1140c4287ebd550f36eea0fdc40c10",
-  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+  "oracle_files_sha256": "fda0959481a1c042ffa45c18dc1cfb971c06819994e09e71f3f8d40777d7c6ff",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_per_adv_data_update.c",
   "published_sha256": "1e691d14dfb9d9a009343bc899bccf176fa5cd0cdf7580f020df79b3268380c6",
-  "sha256": "6c5640257a0d97fcc514b74e2fe5fb04350f28bc09d75f5fe6271a3033662e93"
+  "sha256": "1e691d14dfb9d9a009343bc899bccf176fa5cd0cdf7580f020df79b3268380c6"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

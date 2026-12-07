@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "edfb6bccd657002bdb38434f719d3629ded260117e5f847ed1864fce298c82e9"
+ },
+ "historical": false,
  "ledger_key": "r_Add2SelfBigHex256",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "df54da89337b880935e84e73e24f58e68d13b4cb51c67c5e5a241887d15dacba",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_Add2SelfBigHex256.c",
   "published_sha256": "d37fa4ee106bc96ffa027b04ee6a0e84c01a20f6981510539717e02b05bf8712",
-  "sha256": "8b399116e5679baf5bc79b807dbf1d78e3ff3d1b00ed2711ca67695c587b05dd"
+  "sha256": "d37fa4ee106bc96ffa027b04ee6a0e84c01a20f6981510539717e02b05bf8712"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

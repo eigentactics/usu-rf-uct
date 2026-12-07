@@ -8,15 +8,33 @@
  },
  "branch_coverage": "5/5",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 17,
+  "digest": "84fb0da8cef397aa24060cef6de9ec2dc08bd835c710be5e2037549ea7c9f35d"
+ },
+ "historical": false,
  "ledger_key": "ble_chan_trans_to_normal",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "0711fa553c4803f496fd4745bc6c2ba52a57318268be64c308707ceca1f24442",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ble_chan_trans_to_normal.c",
   "published_sha256": "3e46ed52757c3aaffe93ff0f1f19074336914d9355dbd873beca27329975dcec",
-  "sha256": "157f02abda96f84131216a7e3440c0d969350e10c98aa352b664908b7db6e21a"
+  "sha256": "3e46ed52757c3aaffe93ff0f1f19074336914d9355dbd873beca27329975dcec"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

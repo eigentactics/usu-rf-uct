@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": "fd546350df424e673bec22c580f83a2abb8b415a608d54fdd9f453b55e26f56f"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_lld_con_stop_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "a07da64a1684bc06ae95af957b3c718d78e78e0a98fdaeecc9b0569d1872878c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_lld_con_stop_hack.c",
   "published_sha256": "b2789f67bd8c752a9b4e697ad89ae30df77be23f78f1a6461fe54fb18f5a4964",
-  "sha256": "c3e121940775662a15665cb74a5b484388fb58b78d25bdd4726d6f79d1b9d02f"
+  "sha256": "b2789f67bd8c752a9b4e697ad89ae30df77be23f78f1a6461fe54fb18f5a4964"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

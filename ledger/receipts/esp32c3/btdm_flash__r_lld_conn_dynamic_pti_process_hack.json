@@ -8,15 +8,33 @@
  },
  "branch_coverage": "5/19",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 9,
+  "digest": "e72ee9551051f107cbdf35c4dcee45a4729f58964d2f6681b000e2b22f2c7108"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_lld_conn_dynamic_pti_process_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "008ac1f8c21dae7cac8cf2c82dc86ea79dfda32e55ac26025b79e6843310b860",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_lld_conn_dynamic_pti_process_hack.c",
   "published_sha256": "e01d3b2101a522b6728e6874a6e4eabf5f9e32ac2a7c39085589d572c5f9f5ea",
-  "sha256": "a3a93ff3603c5b1918cfa912ff9c3da9e43163660e21faa67a34dd0796f4b380"
+  "sha256": "e01d3b2101a522b6728e6874a6e4eabf5f9e32ac2a7c39085589d572c5f9f5ea"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

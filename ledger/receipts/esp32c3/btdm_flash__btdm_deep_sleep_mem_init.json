@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": "6bfae79fbf37eaca4dea655bc5ec924e35f9f4962044cceb8f49d3d653c70d94"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::btdm_deep_sleep_mem_init",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "5e25aaa7208238ed341d0e2b218329c202c56b0cf24d2016760c1ed53a04d11a",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_deep_sleep_mem_init.c",
   "published_sha256": "da7e747ccc8f0410ae5f044f7fe7342c5e0abd2e76bb7e8a8cd8dadc672ee3db",
-  "sha256": "26eafc53131542f0068eb55cc10f0636cfa6fb325892abe684138bdb8f3435c4"
+  "sha256": "da7e747ccc8f0410ae5f044f7fe7342c5e0abd2e76bb7e8a8cd8dadc672ee3db"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

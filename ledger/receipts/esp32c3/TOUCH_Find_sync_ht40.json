@@ -8,15 +8,33 @@
  },
  "branch_coverage": "25/37",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 21,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "TOUCH_Find_sync_ht40",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "052462d967cc8498fd366c6d8db066afad6ca2808bed7fe4fc261a229cc6556f",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht40.c",
   "published_sha256": "f8867f31201330417c11acf72390251415834acc8b0acc1f85fa8de90db46b10",
-  "sha256": "70ac73a4fc3cee331c8d568b10c1e2f09be9f566ac6326cdbc220aa0893efb80"
+  "sha256": "f8867f31201330417c11acf72390251415834acc8b0acc1f85fa8de90db46b10"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

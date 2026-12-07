@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 7,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_lld_con_evt_canceled_cbk_hack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_lld_con_evt_canceled_cbk_hack.c",
   "published_sha256": "0e22927fe824b9cca2eb531b6613c3b6c868c8fb0b4d7538a3ab3a72a82286c8",
-  "sha256": "4bca8db723005f606c54e3c0d1cafd7b8d0ceddd0214c8a04772a4166c77e5ed"
+  "sha256": "0e22927fe824b9cca2eb531b6613c3b6c868c8fb0b4d7538a3ab3a72a82286c8"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

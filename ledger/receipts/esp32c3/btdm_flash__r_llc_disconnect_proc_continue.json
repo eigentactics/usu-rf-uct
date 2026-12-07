@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 6,
+  "digest": "ce8963f6906d9cb68ea9a18b9becdf77dc771372862ae8c5d4e09de0aa03f0f9"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_llc_disconnect_proc_continue",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "5f6831997da136becddbb6846c670a7cccd923ddbfdf5488ca7579b8f65695e7",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_llc_disconnect_proc_continue.c",
   "published_sha256": "cf2b9ff8f0c9502347d9244cebf146662fca2c6de78aacb53a141f7410702754",
-  "sha256": "16bada49f1c30634a29d81c7610d1d599a0f328d096dc564a6a8de91ef3566fe"
+  "sha256": "cf2b9ff8f0c9502347d9244cebf146662fca2c6de78aacb53a141f7410702754"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

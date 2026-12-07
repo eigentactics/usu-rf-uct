@@ -8,7 +8,7 @@
  },
  "branch_coverage": "12/13",
  "coverage": "candidate",
- "date": "2026-11-29",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,22 +19,22 @@
  },
  "evidence_strength": "partial",
  "fixture": {
-  "cases": 15,
+  "cases": 17,
   "digest": null
  },
  "historical": false,
  "ledger_key": "ESP_TEST_GPIO",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "f94c73eba004b7715a688415043e3794743654b3ad8379a5a9a9d8658356d0e8",
-  "recorded_in_commit": "a1ae882d6f1bcd7fa289fb68e508bbe29bf06de8"
+  "oracle_files_sha256": "027b528b24fccaf1377e7526a23c48adc3aabac219ac9ba583dfdd9a95b20dbc",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ESP_TEST_GPIO.c",
   "published_sha256": "25bc2f2151c3f2e711ab5177bfe246ad72e2873a9b845276a185e46a2f57216d",
-  "sha256": "364282be31321404f8b1378b97a7f076a4785883ac398150cdbfe1f040c6acd6"
+  "sha256": "25bc2f2151c3f2e711ab5177bfe246ad72e2873a9b845276a185e46a2f57216d"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

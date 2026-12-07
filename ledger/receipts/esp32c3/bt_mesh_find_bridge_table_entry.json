@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.bt_mesh_find_bridge_table_entry"
  },
- "branch_coverage": "10/10",
+ "branch_coverage": "4/10",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 8,
+  "digest": "2efd44dedc0aa03910c460045ba862c53ee11ff1d80caba581e73a89d5fbeda0"
+ },
+ "historical": false,
  "ledger_key": "bt_mesh_find_bridge_table_entry",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "a80e8e038aa5bdc1fb13cd91b1feedc251b3e2e7926525ff11658ede5f963a14",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_find_bridge_table_entry.c",
   "published_sha256": "969de113dd582defad17ee08def4a09c97b01adbd82bce20515531ed076d662d",
-  "sha256": "cb4a0942971f6ce32cbf7e4b4e68a887c119995754274ec4a34a1d383ebefb04"
+  "sha256": "969de113dd582defad17ee08def4a09c97b01adbd82bce20515531ed076d662d"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

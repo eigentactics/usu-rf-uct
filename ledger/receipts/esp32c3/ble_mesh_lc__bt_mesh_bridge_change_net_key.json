@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.bt_mesh_bridge_change_net_key"
  },
- "branch_coverage": "6/6",
+ "branch_coverage": "3/6",
  "coverage": "candidate",
- "evidence_strength": "strong",
- "historical": true,
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
+ "evidence_strength": "partial",
+ "fixture": {
+  "cases": 16,
+  "digest": "36f83941ba37beb203796b71ba0de58803c41212bfb7fcd96f5d4b84a3fae07e"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_bridge_change_net_key",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "82dc62fc03d7ea6cca90d7e658bb4c439e13ff1ea2ae1467d7247c5385487c41",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_bridge_change_net_key.c",
   "published_sha256": "1738d002319a03d374432517fa7bc3c184f46994f9003984d1be02495a3a97f3",
-  "sha256": "c2ba1a8cbeab2e5a8032f4b88f6a521e8f856c02820cdb9e822ac0155321d836"
+  "sha256": "1738d002319a03d374432517fa7bc3c184f46994f9003984d1be02495a3a97f3"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

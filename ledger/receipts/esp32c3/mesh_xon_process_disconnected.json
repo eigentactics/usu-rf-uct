@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.mesh_xon_process_disconnected"
  },
- "branch_coverage": "28/40",
+ "branch_coverage": "33/40",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 62,
+  "digest": "f513d2e04b171ea2ef915d8e6311a61957a58d796c64274f7eb5780a6dff5bea"
+ },
+ "historical": false,
  "ledger_key": "mesh_xon_process_disconnected",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "ace42eff721f285b0c40ac3592656764eb81d4ebecb3929ee254d1870a1802d2",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_xon_process_disconnected.c",
   "published_sha256": "d5c01ec194c34ba9f8af837eb61be63aa6e78786b79f9ed853dcda014ce144e0",
-  "sha256": "68357e3b8964010ee0f3ea67286c9b35e10e8b303df12c81698f71ea55066b3f"
+  "sha256": "d5c01ec194c34ba9f8af837eb61be63aa6e78786b79f9ed853dcda014ce144e0"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

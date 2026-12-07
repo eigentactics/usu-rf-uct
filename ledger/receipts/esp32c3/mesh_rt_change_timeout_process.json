@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 39,
+  "digest": "469402ae3ca9e646be0798cc0e779c8d4e77f67905b1e3ad72ab49f5fb041014"
+ },
+ "historical": false,
  "ledger_key": "mesh_rt_change_timeout_process",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "ee4fbc6585d89b276d7b4c8ec6573a9e60122d79ebbcc48954ea808e69ccecf5",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_rt_change_timeout_process.c",
   "published_sha256": "3e8b0f9b70e500c04f53b6772a57eb3b21725280ba49f4b856768855f9ee759b",
-  "sha256": "3b8a0c7cfba25fc288b44c8ae4a7a1827d6396546a1f65e748676c06fcb92393"
+  "sha256": "3e8b0f9b70e500c04f53b6772a57eb3b21725280ba49f4b856768855f9ee759b"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

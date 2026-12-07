@@ -8,15 +8,33 @@
  },
  "branch_coverage": "5/6",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 17,
+  "digest": "260529af8b7edbf1967049601d4fab28d20b0520c8b0f4fe3be62b1bbba91b0f"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_flush_tcpip_queue",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "18ce78a82a5057a2b6918a7d67678f485a3cd5dd0cde4cadd9db9fc979b0d39e",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_flush_tcpip_queue.c",
   "published_sha256": "615aa1fd4cd896c501b604dfc42ab68f2a08f0693096dc44bfb6efd8f7040591",
-  "sha256": "7f8a393afa1d3ecfa1ceed09f3535b0c74d7560941dec87777908e415ee723fc"
+  "sha256": "615aa1fd4cd896c501b604dfc42ab68f2a08f0693096dc44bfb6efd8f7040591"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.esp_mesh_combine_multi_redundant_ack"
  },
- "branch_coverage": "4/13",
+ "branch_coverage": "9/13",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 20,
+  "digest": "7e2bc83c50dafaedb83860a61e4921e073aa8b47851e59bb771072fe2778e9c9"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_combine_multi_redundant_ack",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "1cf5b36b581d180e32680c542287fb29b9a1f0f8eb8352ec3f460c3a1278c2f7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_combine_multi_redundant_ack.c",
   "published_sha256": "b39c01724bc4c05606c8dcdc97d8c30c27695dbc92a0144b9af535be5469ed63",
-  "sha256": "213630237e2e3b60ee21cbaa19e89dd0e5e614a61d8ecac3a93283bd4f3374e6"
+  "sha256": "b39c01724bc4c05606c8dcdc97d8c30c27695dbc92a0144b9af535be5469ed63"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

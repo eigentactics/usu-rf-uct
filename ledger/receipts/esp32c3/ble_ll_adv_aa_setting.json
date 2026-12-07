@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "4a4ceea57306061b4ab311ae33cee36d722ff98b48468325e364321a5aa0ba76"
+ },
+ "historical": false,
  "ledger_key": "ble_ll_adv_aa_setting",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "6ad94be8cb65653287bb9e7324730999e4f290adc80ba39e925c31c450996be1",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ble_ll_adv_aa_setting.c",
   "published_sha256": "fd8751c60200cbe599ef6f46868eb2123930a8890b09a8aec0a58f9b4939cefd",
-  "sha256": "6fcb2a1d3c4e34cffb15e298f7fdc996ab783d211dd80f96b342395ed6280e7f"
+  "sha256": "fd8751c60200cbe599ef6f46868eb2123930a8890b09a8aec0a58f9b4939cefd"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

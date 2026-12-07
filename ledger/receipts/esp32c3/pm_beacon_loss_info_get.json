@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 32,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "pm_beacon_loss_info_get",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_beacon_loss_info_get.c",
   "published_sha256": "8b12eac927f7037d2820a5d660ae04a80cd131d17a163f2e7f1b4a55046fa3e4",
-  "sha256": "0ba39a6185704476fe7a2a7bca54ac9c3075e6363045809b939560b5d7724103"
+  "sha256": "8b12eac927f7037d2820a5d660ae04a80cd131d17a163f2e7f1b4a55046fa3e4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

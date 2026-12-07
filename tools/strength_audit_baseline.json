@@ -1,8 +1,8 @@
 {
  "_doc": "tools/strength_audit.py ratchets (2026-12-06 audit): never_executed_sites and unreproduced_entries may only go down (lower them when they drop); raw_receipts may only go up (raise it when it rises).",
  "never_executed_sites": 1318,
- "unreproduced_entries": 81,
- "raw_receipts": 1512,
+ "unreproduced_entries": 302,
+ "raw_receipts": 6825,
  "history": [
   {
    "date": "2026-12-07",
@@ -15,6 +15,12 @@
    "unreproduced_entries": 81,
    "raw_receipts": 1512,
    "why": "reproduction batch A (whole) libpp, libmesh, libphy, libespnow, libcoexist, libble_mesh, libcore"
+  },
+  {
+   "date": "2026-12-07",
+   "unreproduced_entries": 302,
+   "raw_receipts": 6825,
+   "why": "reproduction batches B (strong candidates) and C (the rest), every archive outside libnet80211"
   }
  ]
 }

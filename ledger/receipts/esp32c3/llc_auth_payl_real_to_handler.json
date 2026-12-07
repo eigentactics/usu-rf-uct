@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "96a3e2c13a55eece6ae88924a28ab9ae496b6b778dc3b8c1075a8ff0d3b00326"
+ },
+ "historical": false,
  "ledger_key": "llc_auth_payl_real_to_handler",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "851e449d3bd75e3097c46ec227ff26bba4a63a4292962dbac4742a0079f994ca",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/llc_auth_payl_real_to_handler.c",
   "published_sha256": "988509e1ab521453988d3a4dc7ff7c057f4493f4f8c9e72bf2e4bea034a1b2ab",
-  "sha256": "4eed61a126c76ca22cc9ea279e17e4f10b249b72b188b973cdc420865a4b83df"
+  "sha256": "988509e1ab521453988d3a4dc7ff7c057f4493f4f8c9e72bf2e4bea034a1b2ab"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

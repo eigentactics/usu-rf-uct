@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "f5dd57efeab4914a57595832b86a9b69786170f421c1ba641c8f4f53ef7c883b"
+ },
+ "historical": false,
  "ledger_key": "r_rwble_sleep_enter",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "28d2b0537deb5058240f6184a18c7721972dea019ece4f9b8071ad27e69c8db5",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_rwble_sleep_enter.c",
   "published_sha256": "d5bfc8ec52b9ccc8591c1bf0ea9c430aa66f97f471c4fe73a870c4e94adb8890",
-  "sha256": "e2310c1c740e2e8908880863a2f7e3d8e039d522944dfd6339f26e756038b913"
+  "sha256": "d5bfc8ec52b9ccc8591c1bf0ea9c430aa66f97f471c4fe73a870c4e94adb8890"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

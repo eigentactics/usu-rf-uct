@@ -8,24 +8,33 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 7,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "wDev_record_ftm_data",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "26633c3c2e63c4ad5051c0d6fe6fe7c87391c6cd087e795d2fc9665a1eb0d7e0",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/wDev_record_ftm_data.c",
-  "published_rebind": [
-   {
-    "commit": "3c2a0557e8949bf787db4abdeed6a39b4a67f2f3",
-    "from": "30333f5c8e6bbdb85958324047040c781dd7fd434bcc584eba2d145192b21573",
-    "reason": "Xtensa-only #ifndef __riscv branch; RV32 object byte-identical (S3 port-glue fix D9)",
-    "rv32_object_sha256": "33d8e4cb5a2c4c689400b3f28fea1fbbd56959e2389600ebdf8bcb6d5fa7d597",
-    "to": "aace6635295daceb0963353699243e08d601350a2104f3d9beb04e29ab0f7654"
-   }
-  ],
   "published_sha256": "aace6635295daceb0963353699243e08d601350a2104f3d9beb04e29ab0f7654",
-  "sha256": "061aa49efb0b4d57ad772ab3d23b6cd2fa24d36e6c649e902af2dc1aa603a6d0"
+  "sha256": "aace6635295daceb0963353699243e08d601350a2104f3d9beb04e29ab0f7654"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

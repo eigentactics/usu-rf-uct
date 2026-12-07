@@ -66,13 +66,20 @@ def clean(detail):
     return PATH.sub(r"\1", text)[:100]
 
 
-def failure_class(row):
+def failure_class(row, has_pool=True):
+    """behaviour; pool (the manifest lists a searched pool, it regenerated, and the fixture still lacks cases
+    or outcomes); harness (anything else, including a fixture that needs searched cases the manifest has no
+    pool for, which a public tree cannot regenerate)."""
     detail = str(row.get("diagnostic") or "")
     if row["outcome"] == "behavior_failure":
         return "behaviour"
     if "fixture lacks cases" in detail:
-        return "pool"
+        return "pool" if has_pool else "harness"
     return "harness"
+
+
+def manifest_functions():
+    return {r["function"] for r in json.loads((ROOT / "oracle/case-manifest.json").read_text())["rv32"]}
 
 
 _TRACKED = []
@@ -119,6 +126,7 @@ def apply(reports, raw_dir, commit, out, write):
     ledger = json.loads(LEDGER.read_text())
     entries = ledger["entries"]
     paths = receipt_paths()
+    pooled = manifest_functions()
     summary = {"reproduced": collections.Counter(), "unreproduced": collections.defaultdict(collections.Counter),
                "strength_lowered": collections.Counter(), "whole_behaviour": [], "skipped_fenced": 0, "rows": []}
     for report in reports:
@@ -135,7 +143,8 @@ def apply(reports, raw_dir, commit, out, write):
             if row["outcome"] == "accepted":
                 # regress.py names receipts by key, with "::" as "__" and "@" as "_"
                 raw_path = next((p for p in (Path(raw_dir) / f"{n}.json" for n in
-                                             (key, key.replace("::", "__"), key.replace("@", "_")))
+                                             (key, key.replace("::", "__"), key.replace("@", "_"),
+                                              key.replace("::", "__").replace("@", "_")))
                                  if p.is_file()), Path(raw_dir) / f"{key}.json")
                 raw = json.loads(raw_path.read_text())
                 strength, branches = measured(key, entry, row)
@@ -181,9 +190,11 @@ def apply(reports, raw_dir, commit, out, write):
                         entry["notes"] = ((entry.get("notes") or "") +
                                           f" {DATE} reproduction: {'; '.join(note)} (today's oracle, raw receipt).").strip()
             else:
-                cls = failure_class(row)
+                cls = failure_class(row, key.split("::")[-1] in pooled)
                 summary["unreproduced"][cls][a] += 1
                 detail = clean(row.get("diagnostic"))
+                if cls == "harness" and "fixture lacks cases" in str(row.get("diagnostic")):
+                    detail = "no searched pool in oracle/case-manifest.json; " + detail
                 summary["rows"].append({"key": key, "archive": a, "coverage": entry["coverage"], "result": cls,
                                         "before": before, "after": weaker(before, "unreproduced"), "detail": detail})
                 if cls == "behaviour" and entry["coverage"] == "whole":

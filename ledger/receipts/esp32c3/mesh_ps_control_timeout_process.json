@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.mesh_ps_control_timeout_process"
  },
- "branch_coverage": "8/15",
+ "branch_coverage": "10/15",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 19,
+  "digest": "8013f3bfd51322a136f3efeb4f40afafb28339482709347af0d8f49d3606dc9b"
+ },
+ "historical": false,
  "ledger_key": "mesh_ps_control_timeout_process",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "3ae9c16c6d18a52f536c4eed839ca35a73048d236e49586deb209948e85ec7e8",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_ps_control_timeout_process.c",
   "published_sha256": "cbadbea4442eb117b26a13d3d62c9cb861e00c62b61182d38383371a0b4dd854",
-  "sha256": "a23de21a5396de8ddfd6168613e8ef6d0ae639f641d2f45a755ede8a8c59108a"
+  "sha256": "cbadbea4442eb117b26a13d3d62c9cb861e00c62b61182d38383371a0b4dd854"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
