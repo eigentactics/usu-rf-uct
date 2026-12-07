@@ -3,6 +3,12 @@
 
 # ESP32-C3 selectable libnet80211 evidence
 
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the commit of this note.
+
 The diagnostic firmware was built with each `C3_NET80211` selection. The generated plan covers all
 50 members and 1,222 bodies in the pinned ESP-IDF `libnet80211.a`. The Rust plan contains 349
 receipt-bound Rust bodies and an explicit 873-body reconstructed-C bridge; the C plan bridges all

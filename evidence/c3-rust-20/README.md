@@ -4,6 +4,12 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 Rust HT and station batch 20
 
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the round's commit.
+
 This batch adds 51 independently graded Rust bodies from two linked libnet80211 members: 31 HT,
 block-ack and aggregation bodies from `ieee80211_ht.o`, and 20 station helpers from
 `ieee80211_sta.o`. Five much larger station receive and state machines from the initial selection

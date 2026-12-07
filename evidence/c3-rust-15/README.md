@@ -4,6 +4,15 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # ESP32-C3 Rust safety-architecture batch 15
 
+> **Unpublished records.** This directory holds only this README. The linked-body counts,
+> ownership-audit results, board results, durations and line-match counts below come from build and
+> run records that are not published, so they cannot be checked from this repository. The ledger
+> arithmetic (ports of 1,222, and bridge bodies) can be recomputed from `ledger/esp32c3-rust.json`
+> at the round's commit.
+>
+> "Deny ... under Clippy" below means the modules declare the `#![deny]` attributes. No check ran
+> Clippy until the sweep of 2026-12-06 (`docs/c3-rust-safety.md`).
+
 This batch adds 20 differentially graded Rust bodies in five focused modules. It completes the
 eight-body vendor-IE member and the four previously unported action bodies, then adds protocol,
 HMAC diagnostic, and legacy WEP/TKIP framing bodies. The new modules deny panicking indexing,
