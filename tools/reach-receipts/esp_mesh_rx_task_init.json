@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "esp_mesh_rx_task_init",
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_wifi.o",
+  "section": ".text.esp_mesh_rx_task_init",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "b49529456874b6a8e03cadc15448da423ad2926dde86f279cfd921600547cf7c",
+   "caller": "esp_mesh_start",
+   "site": null,
+   "workload": "c3-reach-06/libmesh-root-20261206T235109",
+   "result": "pass",
+   "date": "2026-12-06",
+   "evidence": "evidence/c3-reach-06/libmesh-root-20261206T235109/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

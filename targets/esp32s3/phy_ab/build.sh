@@ -12,6 +12,8 @@
 #   ours_radio      our libphy (strong) + our libcoexist, retail MAC (the reach image of the S3 lane)
 #   ours_radio_all  EXPERIMENTAL: the all-accepted libphy + our libcoexist, retail MAC (anomaly attribution)
 #   ours_mac        our pure-C MAC only: retail libphy and libcoexist (anomaly attribution)
+#   ours_mac_pp     our libpp only, retail libnet80211 and libcore (MAC bisection)
+#   ours_mac_net    our libnet80211 + libcore (our libnet80211 build carries libcore's data), retail libpp
 #   ours_mac_coex   our MAC + our libcoexist, retail libphy;  ours_mac_phy  our MAC + strong libphy, retail libcoexist
 #
 #   build.sh OUT_DIR SSID PSK_ENV_FILE [MODE ...]          MODE: none (default), adv, scan
@@ -94,6 +96,13 @@ for mode in "${modes[@]}"; do
                 flags=(--phy --phy-set "$set_" "${coex_flag[@]}" --mac-libs "$macs");;
             ours_radio) flags=(--phy --phy-set strong "${coex_flag[@]}");;
             ours_radio_all) flags=(--phy --phy-set all-accepted "${coex_flag[@]}");;
+            ours_mac_pp|ours_mac_net)
+                if [[ ! -f $macs/libpp.a ]]; then
+                    ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \
+                        -j "${JOBS:-16}" >"$out/build_libs.log" 2>&1 )
+                fi
+                if [[ $image == ours_mac_pp ]]; then archives=libpp.a; else archives=libnet80211.a,libcore.a; fi
+                flags=(--mac-libs "$macs" --mac-archives "$archives");;
             ours_mac_coex|ours_mac_phy)
                 if [[ ! -f $macs/libpp.a ]]; then
                     ( cd "$app" && python3 -B "$repo/targets/esp32s3/build_libs.py" "$macs" --idf-build build \

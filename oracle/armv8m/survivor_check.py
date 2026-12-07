@@ -211,7 +211,8 @@ def branch_implied_zero_proof(flow, original, mutant, body, entries):
                 return {"rule": measured_effect_rule(value_equal=True),
                         "classification": "equivalent", "path_fact": f"{destination}=0",
                         "guard": instruction.pc}
-            if destination in effect(instruction).writes:
+            # EQ at the site means destination == 0 only if Z still comes from that CMP.
+            if destination in effect(instruction).writes or "Z" in effect(instruction).writes:
                 break
             current = prior
 
