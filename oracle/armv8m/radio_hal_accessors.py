@@ -114,18 +114,22 @@ def seq_globals_case(restore, fill):
     return Fixture(bytes(ram), (), fill, (*profile, initialized))
 
 
-def rssi_case(handle, active, factory, offset, state, fill):
+def rssi_case(handle, active, factory, offset, state, fill, control=0x73b9cc02):
     ram = data(fill)
     word(ram, ACTIVE.address, active)
     ram[FACTORY_RSSI.address - RAM] = factory & 0xff
     return Fixture(bytes(ram), (handle, offset & 0xffffffff), fill,
-                   (Register(0xb800c01c, 0x73b9cc02, writable=True),),
+                   (Register(0xb800c01c, control, writable=True),),
                    ((RADIO_STATE, state), (ENTER_CRITICAL, 0x94762318)))
 
 
 def rssi_cases():
     yield from sweep(rssi_case, (0,), (0, HANDLE), (0,), (-128, -36, -35, -1, 0, 1, 35, 36, 127), (1,))
     yield from sweep(rssi_case, (HANDLE,), (HANDLE,), (-35, 0, 35), (-36, -35, -1, 0, 1, 35, 36), (0, 1, 2))
+    # An offset of 28 minus the factory value writes a zero field, so every bit of the old field
+    # that the mask fails to clear shows; the all-ones and all-zeros words check the bits around it.
+    for control in (0xffffffff, 0x0007f800, 0xfff807ff, 0):
+        yield from sweep(partial(rssi_case, control=control), (HANDLE,), (HANDLE,), (0, 3), (28, 25, -7), (1,))
 
 
 def event_mask_case(flags, current_h, mask_l, mask_h, set_l, set_h, event, fill):

@@ -34,9 +34,9 @@ from random import Random
 import sys
 import tempfile
 
-from .thumb_flags import unobserved_after_return
-from .thumb_flow import (CONDITIONS, GENERAL, IT, LOADS, MACHINE, NZCV, OPAQUE, STORES, effect, immediate,
-                         registers)
+from .thumb_flags import closure, unobserved_after_return
+from .thumb_flow import (CONDITIONS, GENERAL, IT, LOADS, MACHINE, NZCV, OPAQUE, STORES, Effect, effect, immediate,
+                         is_return, registers)
 
 FLAG_NAMES = ("N", "Z", "C", "V", "Q", "GE")
 FLAG_MASKS = (1 << 31, 1 << 30, 1 << 29, 1 << 28, 1 << 27, 0xf << 16)
@@ -135,6 +135,12 @@ class Measurement:
     callee_paths: int = 0                             # cases where code outside the body ran a different path
     joins: Counter = field(default_factory=Counter)   # instruction offset (or "return") where diverged runs rejoin
     transient: set = field(default_factory=set)       # names that differ only between a divergence and its join
+    # What each run did on its own between a divergence and the join:
+    decisions: dict = field(default_factory=dict)     # (side, offset, occurrence) -> offsets it went to next
+    examples: dict = field(default_factory=dict)      # the same key -> [(case index, trace index, shared start)]
+    one_sided: Counter = field(default_factory=Counter)   # (side, offset, kind): calls, stores and loads there
+    returns: dict = field(default_factory=dict)       # (offset left from, offset come back to): only the mutant does
+    dependent: list = field(default_factory=list)     # decisions there whose outcome rests on the domain
 
 
 def derive_rule(measured, *, exact=None, masked=None, bound=None):
@@ -155,6 +161,18 @@ def derive_rule(measured, *, exact=None, masked=None, bound=None):
         if bound:
             return "R-RANGE", "a callee takes a different path, and the result agrees on the stated domain"
         return None, "a callee takes a different path, so it reads a difference: needs a stated bound"
+    if measured.returns:
+        if bound:
+            return "R-RANGE", ("a callee returns into the body where retail's does not, so the return address "
+                               "is read; the result agrees on the stated domain")
+        return None, ("a callee returns into the body where retail's does not, so the return address is read: "
+                      "R-RANGE needs a stated bound")
+    if measured.dependent:
+        if bound:
+            return "R-RANGE", ("a decision that only one run takes rests on an input that changes the result "
+                               "when varied; the result agrees on the stated domain")
+        return None, ("a decision that only one run takes rests on an input that changes the result when "
+                      "varied, or that could not be varied: R-RANGE needs a stated bound")
     names = measured.differing
     where = "where the runs are in lockstep" if measured.diverged else "at any instruction"
     if not names:
@@ -208,6 +226,14 @@ class Body:
                                  and unobserved_after_return(replacement, other))
         if self.flags_unobserved:
             self.exits -= NZCV
+        if closure(retail)["holds"] and closure(replacement)["holds"]:
+            # No function in either image reads a flag before writing it, so no callee of this
+            # body reads the flags it is called with, whatever else an unsummarized callee reads.
+            for instruction in self.instructions.values():
+                leaves = instruction.op == "b" and instruction.target not in self.instructions
+                if instruction.target is not None and (instruction.op in {"bl", "blx"} or leaves):
+                    known = self.callees.get(instruction.target, OPAQUE)
+                    self.callees[instruction.target] = Effect(known.reads - NZCV, known.writes)
         self.indirect = retail.indirect_calls(function)
         self.flow = analyze(self.instructions, function.pc, exits=self.exits, callees=self.callees,
                             indirect=self.indirect, entries=retail.alternate_entries(function),
@@ -259,15 +285,61 @@ class Body:
         return live
 
 
-def accumulate(measured, body, site, mutant_instruction, retail, mutant):
+def leaves_body(body, instruction):
+    """An instruction that hands control to code outside the body."""
+    if instruction.op in {"bl", "blx", "blxns", "bx", "bxns"} or is_return(instruction):
+        return True
+    return instruction.op == "b" and instruction.target is not None and instruction.target not in body.instructions
+
+
+def decides_on(instruction):
+    """Registers and flags that choose where control goes after an instruction; empty when nothing does.
+
+    A conditional branch, an IT instruction, a compare-and-branch, a table
+    branch, and a call or jump through a register other than LR.
+    """
+    op = instruction.op
+    if IT.fullmatch(op) or op in {"cbz", "cbnz", "tbb", "tbh"} or (op == "b" and instruction.predicate):
+        return effect(instruction).reads & (GENERAL | NZCV)
+    if op in {"bx", "blx", "bxns", "blxns"} and instruction.target is None and instruction.operands != ("lr",):
+        return (registers(",".join(instruction.operands)) & GENERAL) | frozenset(
+            CONDITIONS.get(instruction.predicate, ""))
+    return frozenset()
+
+
+def strays(body, site, mutant_instruction, trace):
+    """Out-of-body transfers of one run that do not come back where they should: (from, to) offsets.
+
+    A call comes back to the next instruction and a return or tail transfer does not come back.
+    Anything else means the code outside returned through a different address.
+    """
+    found = []
+    for index, entry in enumerate(trace):
+        instruction = mutant_instruction if (mutant_instruction is not None and entry[0] == site) else (
+            body.instructions.get(entry[0]))
+        if instruction is None or not leaves_body(body, instruction):
+            continue
+        call = instruction.op in {"bl", "blx", "blxns"}
+        actual = trace[index + 1][0] if index + 1 < len(trace) else None
+        if actual == (instruction.next if call else None) or (actual is None and call):
+            continue
+        if instruction.predicate and actual == instruction.next:
+            continue                             # a conditional transfer that was not taken
+        found.append((entry[0] - body.start, None if actual is None else actual - body.start))
+    return found
+
+
+def accumulate(measured, body, site, mutant_instruction, retail, mutant, index=0):
     """Fold one case's lockstep comparison into the measurement.  Both outcomes carry traces.
 
     While the runs execute the same instructions every difference is checked
     against the walk.  After a control divergence the runs are compared again
     from their join: the start of the longest common tail in which every
     difference is walked dead.  Between the divergence and the join the runs
-    are not in lockstep (a loop may run a different number of trips), so only
-    a decision, call, store or load on a difference counts there.
+    are not in lockstep (a loop may run a different number of trips), so each
+    run's stretch is examined on its own: every decision with where it went,
+    every call, store and load, and every transfer out of the body with
+    where it came back.  `index` identifies the case for later analysis.
     """
     step = lockstep(retail.trace, mutant.trace)
     measured.reached += any(entry[0] == site for entry in retail.trace)
@@ -320,6 +392,31 @@ def accumulate(measured, body, site, mutant_instruction, retail, mutant):
         measured.differing |= names
     if step.diverged:
         measured.joins[step.suffix[join][1] - body.start if join < len(step.suffix) else "return"] += 1
+        tail = len(step.suffix) - join
+        for side, trace in (("retail", retail.trace), ("mutant", mutant.trace)):
+            seen = Counter()
+            for at in range(len(step.prefix), len(trace) - tail):
+                pc = trace[at][0]
+                instruction = mutant_instruction if (side == "mutant" and pc == site) else known.get(pc)
+                if instruction is None:
+                    measured.off_boundary = True
+                    continue
+                key = (side, pc - body.start, seen[pc])
+                seen[pc] += 1
+                if decides_on(instruction):
+                    following = trace[at + 1][0] - body.start if at + 1 < len(trace) else "end"
+                    measured.decisions.setdefault(key, set()).add(following)
+                    if len(measured.examples.setdefault(key, [])) < 4:
+                        measured.examples[key].append((index, at, len(step.prefix)))
+                kind = body.reads(instruction)[1]
+                if kind in ("call", "store", "load", "opaque"):
+                    measured.one_sided[side, pc - body.start, kind] += 1
+    expected = strays(body, site, None, retail.trace)
+    for stray in strays(body, site, mutant_instruction, mutant.trace):
+        if stray in expected:
+            expected.remove(stray)
+        else:
+            measured.returns[stray] = measured.returns.get(stray, 0) + 1
     scratch = scratch_difference(retail, mutant, body.result_words)
     measured.exit |= scratch
     measured.differing |= scratch
@@ -450,12 +547,14 @@ class Checker:
                     measured.witness = {"case": case.tag, "differs": found,
                                         "retail_r0": expected.registers[0], "mutant_r0": result.registers[0]}
                 continue
-            accumulate(measured, body, site, mutant, expected, result)
+            accumulate(measured, body, site, mutant, expected, result, index)
             if any(entry[0] == site for entry in expected.trace):
                 reaching.append(index)
         exact = masked = None
         evidence = {}
         if not measured.killed and measured.reached and not measured.off_boundary:
+            if measured.decisions:
+                evidence["decisions"] = self.lone_decisions(byte, bit, site, mutant, measured, results)
             if not measured.differing:
                 exact, evidence["operands"] = self.operand_facts(byte, bit, site, instruction, mutant, reaching)
             elif measured.consumers and set(measured.consumers.values()) <= {"data", "store"}:
@@ -470,6 +569,10 @@ class Checker:
                 "dead_stack_differs": measured.dead_stack, "callee_paths_differ": measured.callee_paths,
                 "joins": {(f"+{pc:#x}" if pc != "return" else pc): count for pc, count in measured.joins.items()},
                 "differing_only_before_join": sorted(measured.transient),
+                "effects_before_join": {f"{side} +{offset:#x} {kind}": count
+                                        for (side, offset, kind), count in sorted(measured.one_sided.items())},
+                "returns_elsewhere": {f"+{left:#x} -> " + ("no return" if back is None else f"+{back:#x}"): count
+                                      for (left, back), count in measured.returns.items()},
                 "walked_live": sorted(f"+{pc:#x}:{name}" if pc != "return" else f"return:{name}"
                                       for pc, name in measured.live),
                 "readers": {f"+{pc:#x}:{name}": kind for (pc, name), kind in sorted(measured.consumers.items())},
@@ -499,6 +602,163 @@ class Checker:
         finally:
             if mutant is not None:
                 self.machine.set_patch()
+
+    def instruction_at(self, pc, site, mutant):
+        """The instruction a run executes at `pc`; the mutant's form at the site when `mutant` is given."""
+        return mutant if (mutant is not None and pc == site) else self.body.instructions.get(pc)
+
+    def roots(self, trace, at, names, site, mutant):
+        """The inputs behind the named registers and flags before the trace's `at`-th instruction.
+
+        Follows each value back through the instructions that produced it to
+        where it entered the run: the entry state, what a transfer out of the
+        body left behind, or a word loaded from writable memory.  Constants
+        and flash contents are not inputs.  None when a producer is not modeled.
+        """
+        found, seen = [], set()
+        pending = [(at, name) for name in sorted(names)]
+        while pending:
+            index, name = pending.pop()
+            if (index, name) in seen:
+                continue
+            seen.add((index, name))
+            if len(seen) > 400:
+                return None
+            for earlier in range(index - 1, -1, -1):
+                pc = trace[earlier][0]
+                step = self.instruction_at(pc, site, mutant)
+                if step is None:
+                    return None
+                if leaves_body(self.body, step):
+                    if name in ("r0", "r1", "r2", "r3", "r12", "lr", "N", "Z", "C", "V"):
+                        occurrence = sum(entry[0] == pc for entry in trace[:earlier])
+                        found.append(("after", pc, occurrence, "flags" if name in NZCV else name))
+                        break
+                    continue
+                action = effect(step)
+                if action is OPAQUE:
+                    return None
+                if name not in action.writes:
+                    continue
+                if step.op in LOADS | {"pop", "ldm", "ldmia", "ldmdb"}:
+                    located = self.loaded_from(step, trace[earlier])
+                    if located is None or step.operands[0] != name or earlier + 1 >= len(trace):
+                        return None
+                    if located[0] >= 0x100000:
+                        found.append(("memory", *located, earlier, name))
+                else:
+                    pending.extend((earlier, operand) for operand in action.reads if operand in GENERAL | NZCV | {"lr"})
+                break
+            else:
+                found.append(("entry", "flags" if name in NZCV else name))
+        return sorted(set(found), key=repr)
+
+    LONE_DECISIONS = 64
+
+    def lone_decisions(self, byte, bit, site, mutant, measured, results):
+        """Examine the decisions a run takes on its own between a divergence and the join.
+
+        Each is traced to the inputs behind it, and those are varied in both
+        runs: the entry state, what the code outside the body left (whether or
+        not the domain keeps that callee linked), or the loaded word.  If the
+        runs then differ observably, the agreement rests on the domain and is
+        recorded as such.  So is a decision whose inputs could not be traced
+        or varied, and any decision past the number examined.
+        """
+        random = Random(f"{self.body.symbol}:{byte}.{bit}:decisions")
+        values = [*self.body.dictionary, *(value + delta for value in self.body.dictionary for delta in (-1, 1)),
+                  0, 1, 2, 3, 0x7f, 0x80, 0xff, 0x80000000, 0xffffffff, *(self.boundary(random) for _ in range(6))]
+        values = list(dict.fromkeys(value & 0xffffffff for value in values))
+        report = {}
+        keys = sorted(measured.decisions, key=repr)
+        for key in keys[:self.LONE_DECISIONS]:
+            side, offset, occurrence = key
+            name = f"{side} +{offset:#x} #{occurrence}"
+            went = sorted(f"+{target:#x}" if target != "end" else target for target in measured.decisions[key])
+            found = self.vary_inputs(key, byte, bit, site, mutant, measured, results, values)
+            report[name] = {"outcomes": went, **found}
+            if "depends" in found:
+                measured.dependent.append({"decision": name, **found["depends"]})
+        if len(keys) > self.LONE_DECISIONS:
+            reason = f"{len(keys) - self.LONE_DECISIONS} more decisions were not examined"
+            report["not examined"] = {"finding": reason}
+            measured.dependent.append({"decision": "not examined", "reason": reason})
+        return report
+
+    def vary_inputs(self, key, byte, bit, site, mutant, measured, results, values):
+        """Vary the inputs of one lone decision in both runs; say whether the runs then differ."""
+        from dataclasses import replace
+
+        side = key[0]
+        varied = 0
+        inputs_seen = set()
+        start = self.body.start
+        for index, at, shared in measured.examples[key]:
+            case = self.cases[index]
+            originals = {"retail": self.outcomes[index], "mutant": results[index]}
+            form = mutant if side == "mutant" else None
+            own = originals[side].trace
+            inputs = self.roots(own, at, decides_on(self.instruction_at(own[at][0], site, form)), site, form)
+            if inputs is None:
+                reason = "its inputs could not be traced"
+                return {"finding": reason, "depends": {"reason": reason}}
+            for root in inputs:
+                kind, name = root[0], root[-1]
+                if kind == "memory":
+                    address, size, load = root[1], root[2], root[3]
+                    original = own[load + 1][1 + STATE_NAMES.index(name)]
+                    what = f"the {size}-byte word at {address:#x} that +{own[load][0] - start:#x} loads"
+                elif kind == "entry":
+                    what = f"{name} at entry"
+                else:
+                    what = f"{name} after the transfer out of the body at +{root[1] - start:#x} #{root[2]}"
+                inputs_seen.add(what)
+                effective = 0
+                for value in (range(16) if name == "flags" else values):
+                    runs = {}
+                    for which in ("retail", "mutant"):
+                        trace, changes, memory, point, varied_case = originals[which].trace, {}, (), 0, case
+                        if kind == "memory":
+                            if address >= 0x40000000:
+                                word = (value << (8 * (address & 3))) & 0xffffffff
+                                varied_case = replace(case, peripherals=(*case.peripherals, (address & -4, word)))
+                            else:
+                                # The word as both runs find it: at the load while they run together,
+                                # and where they part for a load that only this run executes.
+                                memory = ((address, (value & ((1 << (8 * size)) - 1)).to_bytes(size, "little")),)
+                                point = min(load, shared - 1)
+                        else:
+                            changes = {name: value}
+                            if kind == "after":
+                                arrivals = [number for number, entry in enumerate(trace) if entry[0] == root[1]]
+                                if root[2] >= len(arrivals) or arrivals[root[2]] + 1 >= len(trace):
+                                    runs[which] = originals[which]       # this run has no such transfer
+                                    continue
+                                point = arrivals[root[2]] + 1
+                        runs[which] = self.perturbed(varied_case, point, trace, changes, memory=memory,
+                                                     mutant=(byte, bit) if which == "mutant" else None)
+                    if runs["retail"].error:
+                        continue                 # not a state retail completes on: nothing to compare with
+                    if kind == "memory":
+                        seen = runs[side].trace
+                        if (len(seen) <= load + 1 or [entry[0] for entry in seen[:load + 2]] != [
+                                entry[0] for entry in own[:load + 2]]
+                                or seen[load + 1][1 + STATE_NAMES.index(name)] == original):
+                            continue             # the load did not see the varied word
+                    effective += 1
+                    differs = observable_difference(runs["retail"], runs["mutant"], self.body.result_words)
+                    if differs:
+                        return {"inputs": sorted(inputs_seen), "varied": varied + effective,
+                                "finding": f"with {what} = {value:#x} the runs differ in {', '.join(differs)}",
+                                "depends": {"input": what, "value": value, "differs": differs, "case": case.tag}}
+                varied += effective
+                if not effective:
+                    reason = f"{what} could not be varied"
+                    return {"inputs": sorted(inputs_seen), "varied": varied, "finding": reason,
+                            "depends": {"reason": reason}}
+        if not inputs_seen:
+            return {"inputs": [], "varied": 0, "finding": "it rests on constants only"}
+        return {"inputs": sorted(inputs_seen), "varied": varied, "finding": "no varied input changes the result"}
 
     @staticmethod
     def agree(old, new, first, second):

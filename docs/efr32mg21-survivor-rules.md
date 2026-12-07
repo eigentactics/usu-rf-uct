@@ -171,8 +171,21 @@ each instruction, whether a differing register or flag can still be read.
 When the two runs take different paths they are compared again from their
 join, the start of the longest common tail in which every difference is dead
 in the walk. Between the divergence and the join the runs are not in
-lockstep, and only a decision, call, store or load on a differing value
-counts there. The rule is a function of these measurements.
+lockstep, so each run's stretch is examined on its own:
+
+- every decision: a conditional branch, an IT block, a compare-and-branch,
+  a table branch, and a call or jump through a register. Each is traced to
+  the inputs behind it (the entry state, what the code outside the body
+  left, a word loaded from writable memory), and those inputs are varied in
+  both runs, also where the domain keeps a callee linked. If the runs then
+  differ observably, the agreement rests on the domain. A decision whose
+  inputs cannot be traced or varied counts the same way;
+- every transfer out of the body, with where it comes back. A callee that
+  returns into the body where retail's does not has read a different return
+  address;
+- every call, store and load, which the report lists.
+
+The rule is a function of these measurements.
 
 The register walk gives up on a return whose caller is reached through a
 pointer, and then counts every flag as read. For the flags the checker uses
@@ -181,8 +194,11 @@ leaves through every direct continuation of the body and of the functions
 that tail-jump to it. It steps over calls and treats a pointer return as
 closed, which is sound given two image-wide facts that it checks on both
 images: no function reads a flag before writing it, and after an indirect
-call no flag is read before it is written. When both hold and the walk
-finds no reader, the flags are unobserved after the body returns.
+call no flag is read before it is written. A function here is any sized
+function, any function symbol without a size and any direct call target.
+When both facts hold and the walk finds no reader, the flags are unobserved
+after the body returns, and no callee of the body counts as a reader of the
+flags it is called with.
 
 | Measured | Rule |
 | --- | --- |
@@ -191,7 +207,7 @@ finds no reader, the flags are unobserved after the body returns.
 | Every difference is dead in the walk at every instruction where it exists, and a register differs | R-DEADREG |
 | The same, with only flags differing | R-FLAGS |
 | A differing register is read, and every reader discards the differing bits whatever its other operands hold | R-MOD |
-| A difference is read by a decision, call, load or other reader, or is live in the walk on a path no case takes, or a callee takes a different path | R-RANGE, with the stated bound |
+| A difference is read by a decision, call, load or other reader, or is live in the walk on a path no case takes, or a callee takes a different path or returns to a different address, or a decision only one run takes rests on the domain | R-RANGE, with the stated bound |
 
 To separate R-SAMEVAL from R-RANGE the checker varies state while a case
 runs. It first varies each register, the flags and any word loaded from

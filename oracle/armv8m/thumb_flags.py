@@ -9,7 +9,9 @@ returning function can return to.  Two image-wide facts make stepping over a
 call and returning through a pointer sound, and `closure` checks both:
 
   entry  no function reads a flag before writing it, so a callee (or the
-         target of a tail jump) never reads its caller's flags;
+         target of a tail jump) never reads its caller's flags; a function
+         here is any sized function, unsized function symbol or direct call
+         target;
   call   after every indirect call no flag is read before it is written, so
          a function entered through a pointer returns to a place that does
          not read the flags it leaves.
@@ -20,9 +22,13 @@ the walk from the point that left the flag reaches it through steps that are
 all modeled here.  Exception entry and return save and restore the flags.
 """
 
+from bisect import bisect_right
+from collections import namedtuple
 from dataclasses import dataclass, field
 
 from .thumb_flow import CONDITIONS, IT, NZCV, OPAQUE, effect, is_return
+
+Entry = namedtuple("Entry", "pc size names")
 
 CALLS = frozenset(("bl", "blx", "blxns"))
 CARRY_IN = frozenset(("adc", "adcs", "sbc", "sbcs", "rsc", "rscs", "rrx", "rrxs"))
@@ -39,8 +45,10 @@ def flag_use(instruction):
         reads |= {"C"}
     if op.split(".")[0] in SELECT:
         reads |= frozenset(CONDITIONS[SELECT[op.split(".")[0]]])
-    if op == "mrs" and len(instruction.operands) == 2 and "psr" in instruction.operands[1]:
-        reads |= NZCV
+    if op == "mrs":
+        # Only the program status registers hold the flags; MSP, PSP, CONTROL and the masks do not.
+        special = instruction.operands[1] if len(instruction.operands) == 2 else "psr"
+        return reads | (NZCV if "psr" in special else frozenset()), frozenset()
     if op == "vmrs" and instruction.operands and instruction.operands[0].startswith("apsr"):
         return reads, frozenset() if instruction.predicate else NZCV
     if op == "msr" and instruction.operands and "apsr" in instruction.operands[0]:
@@ -61,6 +69,50 @@ class Walk:
     @property
     def clean(self):
         return self.complete and not self.reads and not self.escapes
+
+
+def entries(image):
+    """Every place the image enters code as a function, by address.
+
+    Besides the functions with a size these are the function symbols without
+    one (hand-written helpers) and every direct call target; such an entry
+    runs to the next one.  An unsized symbol inside a sized function is left
+    to that function.
+    """
+    cached = image.__dict__.get("_flag_entries")
+    if cached is not None:
+        return cached
+    sized = sorted(image.functions)
+
+    def inside(pc):
+        index = bisect_right(sized, pc) - 1
+        return index >= 0 and pc < sized[index] + image.functions[sized[index]].size
+
+    names = {}
+    for name, addresses in getattr(image, "symbols", {}).items():
+        for pc in addresses:
+            names.setdefault(pc, name)
+    for instruction in image.instructions.values():
+        if instruction.op in CALLS and instruction.target is not None:
+            names.setdefault(instruction.target, f"call target {instruction.target:#x}")
+    starts = sorted(set(sized) | {pc for pc in names if pc in image.instructions and not inside(pc)})
+    table = {}
+    for index, pc in enumerate(starts):
+        if pc in image.functions:
+            table[pc] = image.functions[pc]
+        else:
+            end = starts[index + 1] if index + 1 < len(starts) else max(image.instructions) + 4
+            table[pc] = Entry(pc, end - pc, (names[pc],))
+    image.__dict__["_flag_entries"] = (table, starts)
+    return table, starts
+
+
+def owner(image, pc):
+    table, starts = entries(image)
+    index = bisect_right(starts, pc) - 1
+    if index >= 0 and pc < starts[index] + table[starts[index]].size:
+        return table[starts[index]]
+    return None
 
 
 def continuations(image, function):
@@ -86,7 +138,7 @@ def _continuations(image, function):
                 pointer = True
                 reached = True
             for site in image.inbound[entry]:
-                parent = image.owner(site.pc)
+                parent = owner(image, site.pc)
                 if parent is not None and parent.pc == current.pc:
                     continue
                 reached = True
@@ -117,7 +169,7 @@ def walk(image, starts, flags=NZCV, *, follow_returns=True, budget=200000):
             break
         pc, live = state
         instruction = image.instructions.get(pc)
-        function = image.owner(pc)
+        function = owner(image, pc)
         if instruction is None or function is None or instruction.op.startswith("."):
             result.escapes.add(("not an instruction", pc))
             continue
@@ -185,14 +237,16 @@ def closure(image):
     cached = getattr(image, "_flag_closure", None)
     if cached is not None:
         return cached
-    entries = walk(image, sorted(image.functions), follow_returns=False, budget=4000000)
+    table, starts = entries(image)
+    entered = walk(image, starts, follow_returns=False, budget=4000000)
     after = [instruction.next for pc, instruction in sorted(image.instructions.items())
-             if instruction.op in {"blx", "blxns"} and instruction.target is None and image.owner(pc) is not None]
+             if instruction.op in {"blx", "blxns"} and instruction.target is None and owner(image, pc) is not None]
     calls = walk(image, after, budget=4000000)
     image._flag_closure = {
-        "entry_reads": entries.reads, "call_reads": calls.reads, "escapes": entries.escapes | calls.escapes,
-        "complete": entries.complete and calls.complete, "indirect_calls": len(after),
-        "holds": entries.clean and calls.clean}
+        "entry_reads": entered.reads, "call_reads": calls.reads, "escapes": entered.escapes | calls.escapes,
+        "complete": entered.complete and calls.complete, "entries": len(starts),
+        "unsized_entries": sum(1 for pc in starts if pc not in image.functions), "indirect_calls": len(after),
+        "holds": entered.clean and calls.clean}
     return image._flag_closure
 
 
