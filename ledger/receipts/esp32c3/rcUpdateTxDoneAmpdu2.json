@@ -7,16 +7,34 @@
   "section": ".wifi0iram.9"
  },
  "branch_coverage": "31/31",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 57,
+  "digest": "7db14dbb5baf165d624731b53bbf1ba91b71e7a31a86e3b58660f3d32ea35d89"
+ },
+ "historical": false,
  "ledger_key": "rcUpdateTxDoneAmpdu2",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "1c693183f3695505d0464407aa254426164c115865019bf4020f4939e0e4ebaa",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/rcUpdateTxDoneAmpdu2.c",
   "published_sha256": "988669243fdf33f966ad04b91714a3933a540269643cfe16ee05e921433579c2",
-  "sha256": "7c9cbdc6cdf0c0f9fe1743ce4a425b9bbecf343268cf4b41daa4b1cd39f88dcc"
+  "sha256": "988669243fdf33f966ad04b91714a3933a540269643cfe16ee05e921433579c2"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

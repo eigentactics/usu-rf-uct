@@ -7,16 +7,34 @@
   "section": ".text.freq_get_i2c_data"
  },
  "branch_coverage": "2/2",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 41,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "freq_get_i2c_data",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bfa5820f5ff0a0f43700093d4cf388050a2bafe0f02e081f24058088586bb1c7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/freq_get_i2c_data.c",
   "published_sha256": "972995dc04f55fa2c914b1da0c2cf942c821908c717196808fccec72ebf2913c",
-  "sha256": "33c31cb54a499f8a3895a1cb0184343de0d920580a5130289736e02c4d5293e5"
+  "sha256": "972995dc04f55fa2c914b1da0c2cf942c821908c717196808fccec72ebf2913c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

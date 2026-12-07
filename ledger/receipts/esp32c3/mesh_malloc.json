@@ -7,16 +7,34 @@
   "section": ".text.mesh_malloc"
  },
  "branch_coverage": "1/1",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "mesh_malloc",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "fc2a7cbee8502c7a100dd92196f0d124320719fedd2fdb4be67507e6fd9b4953",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_malloc.c",
   "published_sha256": "31d3f4b9604197296004fb9385daf99b33e70513c5804d88cb72339aed8597df",
-  "sha256": "7ef95a4e70b441bfb7746d0cb6b2416ae12a30d8c0df4348ab9ac12e8e5007fc"
+  "sha256": "31d3f4b9604197296004fb9385daf99b33e70513c5804d88cb72339aed8597df"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

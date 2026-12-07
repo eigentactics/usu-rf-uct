@@ -7,16 +7,34 @@
   "section": ".wifiextrairam.4"
  },
  "branch_coverage": "10/11",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 17,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "esf_buf_alloc_dynamic",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esf_buf_alloc_dynamic.c",
   "published_sha256": "eaf44d49a492176321e9567ab0cd8841e882e1700dc21c5b9d8e32f6a39f7a17",
-  "sha256": "3b70eae84031685d711b53cd4960548f207d1ce3ef6375e4d09b81e15b620d12"
+  "sha256": "eaf44d49a492176321e9567ab0cd8841e882e1700dc21c5b9d8e32f6a39f7a17"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

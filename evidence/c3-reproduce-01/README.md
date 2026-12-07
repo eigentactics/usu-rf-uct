@@ -28,12 +28,22 @@ The order is `whole` entries first, then strong candidates, then the rest, one a
     every case confirms a C divergence, and the entry becomes `revoked`.
 - **Coverage** never changes.
 
+The libble_mesh verifier didn't record its oracle files until 8aebc924, so the libble_mesh entries
+were re-graded at that commit, and their receipts name it.
+
 One summary per batch (`<tier>-<archive>.json`) lists every entry, its result, the labels before and
 after, and the triage.
 
 | Batch | Graded | Reproduced | Pool | Behaviour | Harness | Newly revoked |
 |---|---:|---:|---:|---:|---:|---|
 | A (whole) libbtdm_app | 585 | 542 | 39 | 3 | 1 | `r_llm_scan_start`: retail completes every case, ours reads unmapped memory; ROM-bound, so the mask ROM runs |
+| A (whole) libpp | 461 | 461 | 0 | 0 | 0 | |
+| A (whole) libmesh | 185 | 165 | 19 | 1 | 0 | none (`esp_mesh_best_effort_tx` was already revoked) |
+| A (whole) libphy | 174 | 174 | 0 | 0 | 0 | |
+| A (whole) libespnow | 49 | 49 | 0 | 0 | 0 | |
+| A (whole) libcoexist | 34 | 34 | 0 | 0 | 0 | |
+| A (whole) libble_mesh | 18 | 18 | 0 | 0 | 0 | 3 measured weaker today: strong to partial |
+| A (whole) libcore | 4 | 4 | 0 | 0 | 0 | |
 
 The other two `whole` behaviour failures, `r_hci_cmd_received` and
 `r_lld_adv_pkt_rx_connect_ind_hack`, were already revoked (`evidence/c3-strength-audit-01`).

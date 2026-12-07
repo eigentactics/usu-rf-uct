@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.esp_mesh_get_beacon_interval"
  },
- "branch_coverage": "2/4",
- "coverage": "candidate",
+ "branch_coverage": "3/4",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 15,
+  "digest": "da00fdd09a444933d6a46927da910ee2c70ae0465d3cf6f98c0e81c0308b5cfd"
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_get_beacon_interval",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e49114819ca8ac3b774fd0d05b2a43f4c1cd89af747d679b0de42df39d59fee3",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_beacon_interval.c",
   "published_sha256": "949d257d3c19bcf656c710c2e641824ca2439696241b2a39bf66f2e4ce396b52",
-  "sha256": "47113a879efda1ad28cee12dacc33730611d1d3888d20e88f438fd0a217b1930"
+  "sha256": "949d257d3c19bcf656c710c2e641824ca2439696241b2a39bf66f2e4ce396b52"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

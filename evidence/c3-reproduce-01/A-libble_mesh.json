@@ -1,0 +1,247 @@
+{
+ "reproduced": {
+  "libble_mesh.a": 18
+ },
+ "unreproduced": {},
+ "strength_lowered": {
+  "strong->partial": 3
+ },
+ "whole_behaviour": [],
+ "skipped_fenced": 0,
+ "rows": [
+  {
+   "key": "bt_mesh_choose_better_security_cred",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "13/13",
+    "13/13"
+   ]
+  },
+  {
+   "key": "bt_mesh_comp_page_check",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "17/17",
+    "15/17"
+   ]
+  },
+  {
+   "key": "bt_mesh_ext_config_get",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_get_comp_data",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "13/13",
+    "13/13"
+   ]
+  },
+  {
+   "key": "bt_mesh_net_adv_xmit_update",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "7/7",
+    "3/7"
+   ]
+  },
+  {
+   "key": "bt_mesh_prov_conf_epa",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_prov_conf_key_epa",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  },
+  {
+   "key": "bt_mesh_prov_conf_salt_epa",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_prov_salt_epa",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_tag_friendship",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_tag_immutable_cred",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_tag_relay",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_tag_send_segmented",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    null,
+    null
+   ]
+  },
+  {
+   "key": "bt_mesh_v11_init",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "21/21",
+    "21/21"
+   ]
+  },
+  {
+   "key": "bt_mesh_valid_security_cred",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "4/4",
+    "4/4"
+   ]
+  },
+  {
+   "key": "fetch_comp_data",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "5/5",
+    "5/5"
+   ]
+  },
+  {
+   "key": "get_comp_data",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "partial",
+   "measured": "partial",
+   "branch_coverage": [
+    "9/9",
+    "8/9"
+   ]
+  },
+  {
+   "key": "get_comp_data_size",
+   "archive": "libble_mesh.a",
+   "coverage": "whole",
+   "result": "reproduced",
+   "before": "strong",
+   "after": "strong",
+   "measured": "strong",
+   "branch_coverage": [
+    "1/1",
+    "1/1"
+   ]
+  }
+ ]
+}

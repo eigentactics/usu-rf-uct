@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 43,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "rom_pbus_xpd_tx_on",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bfa5820f5ff0a0f43700093d4cf388050a2bafe0f02e081f24058088586bb1c7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/rom_pbus_xpd_tx_on.c",
   "published_sha256": "40120e05776d253e2e4000179b50c1cb4f2a0615a901a4908e34b5fce6e99933",
-  "sha256": "99d933b60cceb9b34c3ab294da5d82d792d8ada8db274afb61ac2a3b002769f9"
+  "sha256": "40120e05776d253e2e4000179b50c1cb4f2a0615a901a4908e34b5fce6e99933"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -7,16 +7,34 @@
   "section": ".text.coex_rom_osi_funcs_init"
  },
  "branch_coverage": "2/2",
- "coverage": "candidate",
+ "coverage": "whole",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 18,
+  "digest": "7db14dbb5baf165d624731b53bbf1ba91b71e7a31a86e3b58660f3d32ea35d89"
+ },
+ "historical": false,
  "ledger_key": "coex_rom_osi_funcs_init",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "72c32f51c7cdb07a5e307e4f3ba4d14f0f6b02c4e9cc0294d9389ea9212f0cde",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/coex_rom_osi_funcs_init.c",
   "published_sha256": "11d7da8eea79ae3909802b2aac25ea36bd824bd71fe917b2478e98038688cbf8",
-  "sha256": "5865bf7241bb74c0812f8e16385396086b8c304416840aa6ea15bfadebc259b5"
+  "sha256": "11d7da8eea79ae3909802b2aac25ea36bd824bd71fe917b2478e98038688cbf8"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
