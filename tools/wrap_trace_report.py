@@ -57,8 +57,19 @@ def containing(table, address):
     return None
 
 
+ROM = (0x40000000, 0x40060000)
+# The mask ROM is not in the application ELF; ESP-IDF ships its code as esp-rom-elfs. Chip revision
+# v0.3/v0.4 boards run the rev3 ROM.
+ROM_ELF = sorted(Path.home().glob(".espressif/tools/esp-rom-elfs/*/esp32c3_rev3_rom.elf"))
+
+
 def call_before(elf, ra):
-    """The instruction(s) ending at RA: [(address, mnemonic, operand text)] from objdump."""
+    """The instruction(s) ending at RA: [(address, mnemonic, operand text)] from objdump (the ROM ELF
+    for a return address inside the mask ROM)."""
+    if ROM[0] <= ra < ROM[1]:
+        if not ROM_ELF:
+            return []
+        elf = ROM_ELF[-1]
     out = subprocess.run([str(BIN[-1] / "riscv32-esp-elf-objdump"), "-d", "--no-show-raw-insn",
                           f"--start-address={ra - 8:#x}", f"--stop-address={ra:#x}", str(elf)],
                          capture_output=True, text=True).stdout
@@ -150,7 +161,8 @@ def main(argv=None):
         ok, how = attributable(call_before(args.elf, ra), ra, targets)
         caller = containing(table, ra - 2)
         caller = SUFFIX.sub("", caller) if caller else hex(ra)
-        if ok and not caller.startswith("0x"):
+        in_rom = ROM[0] <= ra < ROM[1]
+        if ok and (not caller.startswith("0x") or in_rom):
             key = row["key"]
             if key and key in ledger:
                 reached.append({"key": key, "member": ledger[key]["member"], "coverage": ledger[key]["coverage"],
