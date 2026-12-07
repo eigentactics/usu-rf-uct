@@ -1,0 +1,20 @@
+{
+ "ble_peer": "c3-central",
+ "channel": null,
+ "images": {
+  "retail": "7c4c80da88bc7cd8859aefaf0fbd153541de3f98aa14845dddc6daa2eb76afcb",
+  "source": "d4d2905335770600a8f8bb1d51b5e2302e5df2112f408443bda366ee02022ef2"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-rich",
+  "ble-tx=0dBm",
+  "c3-peer",
+  "coverage=rom-override-bt-shard-6-of-8",
+  "rom-override-bt",
+  "smp",
+  "uninstrumented=naked"
+ ]
+}
