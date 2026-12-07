@@ -106,24 +106,30 @@ def attributable(rows, ra, targets):
 TARGET_NAMES = set()
 
 
-def t0_read_first(archive_funcs, member, name):
-    """True if the retail body reads t0 before writing it on its straight entry path (up to the first
-    branch or jump); None if the body is not found."""
+TEMPS = ("t0", "t1", "t2", "t3", "t4", "t5", "t6")
+
+
+def temps_read_first(archive_funcs, member, name):
+    """The temporaries (t0-t6) the retail body reads before writing them on its straight entry path,
+    up to the first branch or jump. A body that relied on a caller's t-register would use a
+    non-standard convention. Returns None if the body is not found."""
     fn = archive_funcs.get((member, name))
     if fn is None:
         return None
+    written, read = set(), set()
     for ins in fn.insns:
         regs = ins.ops
         dest, sources = (regs[0], regs[1:]) if regs else (None, [])
         if ins.op.startswith(("s", "c.s")) and not ins.op.startswith(("sl", "sr", "su", "c.sl", "c.sr", "c.su")):
-            sources = regs  # stores read every register operand
-        if any(re.search(r"\bt0\b", s) for s in sources):
-            return True
-        if dest == "t0":
-            return False
+            dest, sources = None, regs  # stores read every register operand
+        for t in TEMPS:
+            if t not in written and any(re.search(r"\b%s\b" % t, s) for s in sources):
+                read.add(t)
+        if dest in TEMPS:
+            written.add(dest)
         if ins.op.startswith(("b", "c.b", "j", "c.j", "ret", "c.jr", "jr", "tail", "call", "mret")):
-            return False
-    return False
+            break
+    return sorted(read)
 
 
 def main(argv=None):
@@ -137,6 +143,7 @@ def main(argv=None):
     ledger = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
     table, by_name = symbols(args.elf)
     by_symbol = {row["symbol"]: row for row in wrapped}
+    by_key_symbol = {row["key"]: row["symbol"] for row in wrapped if row["key"]}
     address_to_symbol = {by_name[s]: s for s in by_symbol if s in by_name}
     lines = args.serial.read_bytes().decode(errors="replace").splitlines()
     linked = seen = None
@@ -145,7 +152,10 @@ def main(argv=None):
         if (m := WRAPTRACE.match(line.strip())):
             linked, seen = int(m[1]), int(m[2])
         elif (m := COVER.match(line.strip())):
-            observations.append((int(m[1], 16), int(m[2], 16)))
+            pair = (int(m[1], 16), int(m[2], 16))
+            # Images without the probe dump every 2 s (c3w_task.c): count each (body, return address) once.
+            if pair not in observations:
+                observations.append(pair)
     if linked is None:
         raise SystemExit("no WRAPTRACE line: was the image built with C3_WRAP_TRACE_DIR and did the probe finish?")
     reached, unattributed, unknown = [], [], []
@@ -171,6 +181,18 @@ def main(argv=None):
                 reached.append({"control": symbol, "caller": caller, "how": how})
         else:
             unattributed.append({"symbol": symbol, "caller": caller, "why": how})
+    # One row per body: the first attributable caller; a body is unattributed only if no observation
+    # of it was attributable.
+    first = {}
+    for r in reached:
+        first.setdefault(r.get("key") or r.get("control"), r)
+    reached = list(first.values())
+    seen_ok = {r.get("control") or by_key_symbol.get(r.get("key")) for r in reached}
+    merged = {}
+    for u in unattributed:
+        if u["symbol"] not in seen_ok:
+            merged.setdefault(u["symbol"], u)
+    unattributed = list(merged.values())
     controls = {row["symbol"]: ("reached" if any(r.get("control") == row["symbol"] for r in reached) or
                                 any(u["symbol"] == row["symbol"] for u in unattributed) else "empty")
                 for row in wrapped if row.get("control")}
@@ -188,18 +210,20 @@ def main(argv=None):
             if archive not in archives:
                 funcs = retail_arity.load(coverage_unsafe.archive_path(archive))
                 archives[archive] = {(f.member, f.name): f for f in funcs}
-            t0[row["key"]] = t0_read_first(archives[archive], entry["member"], row["key"].split("::")[-1].split("@")[0])
-    result = {"schema": "c3-wrap-trace-coverage/1", "probe": {"functions": len(observations), "overflow": 0},
+            t0[row["key"]] = temps_read_first(archives[archive], entry["member"], row["key"].split("::")[-1].split("@")[0])
+    result = {"schema": "c3-wrap-trace-coverage/1", "probe": {"functions": len({fn for fn, _ in observations}), "overflow": 0},
               "reached": len(reached), "reached_bodies": [r for r in reached if "key" in r],
               "wrap_trace": {"wrapped": len(wrapped), "linked": linked, "seen": seen,
                              "unattributed": unattributed, "unknown_addresses": unknown,
                              "controls": controls,
-                             "retail_reads_t0_on_entry": sorted(k for k, v in t0.items() if v),
+                             "retail_reads_t0_on_entry": sorted(k for k, v in t0.items() if v and "t0" in v),
+                             "retail_reads_temporaries_on_entry": {k: v for k, v in sorted(t0.items()) if v},
                              "t0_scanned": len(t0)}}
     args.output.write_text(json.dumps(result, indent=1) + "\n")
     print(f"wrap trace: {linked} linked of {len(wrapped)} wrapped, {seen} seen; {len(result['reached_bodies'])} "
           f"attributable, {len(unattributed)} unattributed; controls {controls}; "
-          f"t0 read on entry: {len(result['wrap_trace']['retail_reads_t0_on_entry'])} of {len(t0)}")
+          f"t0 read on entry: {len(result['wrap_trace']['retail_reads_t0_on_entry'])} of {len(t0)}; "
+          f"any t0-t6 read on entry: {len(result['wrap_trace']['retail_reads_temporaries_on_entry'])}")
     return 0
 
 
