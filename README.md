@@ -36,7 +36,7 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 | ESP32-C3 | Reconstructed C for the 17 pinned archives (16 libraries; `libble_mesh` is pinned in two build variants): 8,315 of their 8,353 function bodies have a ledger entry (8,321 entries, because six C++ constructor/destructor alias pairs are listed twice). The other 38 bodies, compiler-split fragments and one helper, have no entry or grade of their own. Wi-Fi, BLE controller (ROM+IRAM build) and BLE mesh images link with no retail radio code or data sections; the two flash-only BLE image variants do not compile from this tree at present (`docs/ble-workload.md`). | Every ledger entry carries a label from the RV32 oracle, and the labels are not all passes: besides `strong` and `partial` there are `none`, `unreproduced` and `revoked` bodies and a few with no measured strength (the table below counts them; `ledger/README.md` defines them). Most grades are historical. Public reduced receipts exist for all entries; 1,517 have committed raw per-body grading receipts, while 6,804 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt; for ROM-bound bodies that run was an opt-in ROM-override build, see below), 6,038 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 615 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 244 `candidate`, 570 `strong`, 45 `partial`, 371 `whole`; 484 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
 | ESP32-S3 | `libphy`/`libcoexist` bodies are graded by the Xtensa oracle; the configuration the evidence covers is the retail Wi-Fi MAC with our `libcoexist` and the `strong` entries of our `libphy` ([deployment page](docs/esp32s3-deployment.md)). The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) also compiles for Xtensa and relinks into IDF apps, but **do not ship our S3 Wi-Fi MAC**: nothing grades its S3 build per function, 9 port-glue bugs were found and fixed on 2026-12-06, and known C3-versus-S3 differences remain. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate`. By strength, over all 367: 304 `strong`, 62 `fixture-held`, 1 `provisional`. `libphy` has 289 bodies, 270 of them with an entry; `libcoexist` has 97, all with one. See below. |
-| EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 7 `fixture-held`, 188 `strong`, 194 `whole`. 8 data sections match the pinned objects and their firmware relinks, including the coherent 2.4 GHz channel config and shared metadata. |
+| EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 7 `fixture-held`, 188 `strong`, 194 `whole`, of the driver archive's 1,234 bodies. On this target `strong` has its own definition and conditions (one emulator, sources by the fixture author, unpublished review verdicts for surviving mutants): see "Evidence (EFR32MG21)" below. 8 data sections match the pinned objects (342 bytes: the PA curves and the coherent 2.4 GHz channel descriptor, entry array and shared metadata); the modem tables they point at stay vendor data. |
 
 The chips' mask ROMs stay in place. Some ledger bodies (982 on the C3) have copies in ROM
 that a normal link uses instead of the C; that C runs only in the opt-in `C3_ROM_OVERRIDE`
@@ -211,17 +211,18 @@ one board (`evidence/s3-reach-01/`).
 ### Evidence (EFR32MG21, from `ledger/efr32mg21.json`)
 
 The EFR32 labels follow that target's own rules (`ledger/README.md`,
-`docs/efr32mg21-survivor-rules.md`). The counts below were taken at main `72061c7b` (2026-12-06),
-when 186 bodies were `strong` and 9 `fixture-held`; the status row has the current split.
+`docs/efr32mg21-survivor-rules.md`). The counts below were taken at main `063c2982` (2026-12-06),
+after the survivor review closed, with 188 bodies `strong` and 7 `fixture-held`.
 
 - **Scope.** 195 of the 1,234 function bodies of the pinned RAIL driver archive have an entry.
 - **Most `strong` bodies depend on review verdicts.** A body is `strong` when its fixture drives every
   declared branch site both ways, rejects an empty body, and every single-bit mutation of the
   retail body is either caught or excused by a recorded review verdict; `fixture-held` means some
-  surviving mutants have no verdict yet. 36 of the 186 `strong` bodies caught every mutant. The
-  other 150 had 1,946 surviving mutants (of 72,640 tried) that no fixture case tells from retail,
-  each excused by a verdict in `ledger/efr32mg21-survivor-verdicts.json`. The 9 `fixture-held`
-  bodies had 891 survivors without a verdict.
+  surviving mutants have no verdict yet. 36 of the 188 `strong` bodies catch every mutant. The
+  other 152 have 2,023 surviving mutants (of 75,808 tried) that no fixture case tells from retail,
+  each excused by a verdict in `ledger/efr32mg21-survivor-verdicts.json`. The 7 `fixture-held`
+  bodies have 837 survivors without a verdict
+  (`docs/efr32mg21-survivor-rules.md`, "Where the review stands").
 - **The verdicts hold for one linked firmware:** the Secure-only, non-TrustZone STYRBAR Thread
   image, its callers and its configuration (`docs/efr32mg21-survivor-rules.md`, "Scope").
 - **The review reports are not published.** The registry holds review ids and SHA-256 digests of
