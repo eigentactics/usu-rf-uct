@@ -887,7 +887,15 @@ def split(value):
     return [s for s in re.split(r"[;,\s]+", value or "") if s]
 
 
-def select(rows, only=(), exclude=()):
+def revoked(ledger_path=LEDGER):
+    """Ledger keys whose evidence_strength is `revoked`: today's oracle shows their C diverging from
+    retail (evidence/c3-strength-audit-01). The override never links them; the mask ROM copy runs."""
+    entries = json.loads(Path(ledger_path).read_text())["entries"]
+    return {k for k, e in entries.items() if e.get("evidence_strength") == "revoked"}
+
+
+def select(rows, only=(), exclude=(), revoked_keys=None):
+    revoked_keys = revoked() if revoked_keys is None else revoked_keys
     names = [r["symbol"] for r in rows]
     unknown = sorted((set(only) | set(exclude)) - set(names))
     if unknown:
@@ -905,8 +913,11 @@ def select(rows, only=(), exclude=()):
         if set(pending) & PENDING_HIGH_SLOT:
             reasons.append(PENDING_HIGH_SLOT_REASON)
         raise SystemExit(f"PENDING bodies stay on mask ROM ({'; '.join(reasons)}): {', '.join(pending)}")
+    refused = sorted(set(only) & revoked_keys)
+    if refused:
+        raise SystemExit(f"revoked bodies stay on mask ROM (their C diverges from retail): {', '.join(refused)}")
     chosen = [n for n in names if (not only or n in only) and n not in exclude and n not in ROM_ONLY
-              and n not in PENDING]
+              and n not in PENDING and n not in revoked_keys]
     return chosen
 
 
