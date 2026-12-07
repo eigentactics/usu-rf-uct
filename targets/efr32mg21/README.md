@@ -119,6 +119,11 @@ python3 -B -m oracle.armv8m relink-accessors local/efr32mg21/batch \
 
 ## Evidence and scope
 
+- The grades in the batch notes below are those of each batch when it
+  landed. The current grades are in the [ledger](../../ledger/efr32mg21.json).
+  The survivor review has since closed most of the `fixture-held` bodies;
+  [Where the review stands](../../docs/efr32mg21-survivor-rules.md#where-the-review-stands)
+  lists the ones that remain and every surviving substitution still open.
 - The driver archive has 79 members and 1,234 ELF function starts, with
   aliases at the same section offset counted once. The three-member
   module configuration archive has zero functions. These are archive
