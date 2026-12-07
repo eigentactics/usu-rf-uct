@@ -84,7 +84,9 @@ NEEDS = {
                              "test_receipts_match_the_committed_evidence")],
     "test_regress_archive": [("EmptySelection.test_pattern_selecting_nothing_fails", "uv", [])],
     # Replays each witness on the pinned retail archive and the rebuilt graded Rust object.
-    "test_c3_rust_divergences": [("DivergenceReplay", "sdk", []), ("DivergenceReplay", "uv", [])],
+    # The oracle machines also read the generated call-argument table (tier 3), as grading does.
+    "test_c3_rust_divergences": [("DivergenceReplay", "sdk", []), ("DivergenceReplay", "uv", []),
+                                 ("DivergenceReplay", "pools", CALLEEARGS)],
     "test_ret64": [("HighWordMustFail", "pools", CALLEEARGS + BTDM_ARGS)],
     "test_rom_equiv": [("RomEquivTest.test_exact_high_slot_exposes_archive_only_hook", "pools", ROM_TABLES),
                        ("RomEquivTest.test_fixture_matches_the_bodies", "private", ["evidence/rom-equiv-01/pairs.json"])],

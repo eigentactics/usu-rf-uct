@@ -116,7 +116,8 @@ The ports covered:
 | `ftm_parse_data` | `matched-fault` at the arena end | A length word in the parsed record drives the read. To do: show whether a peer controls it. |
 | `ieee80211_crypto_aes_128_cmac_decrypt`, `ieee80211_crypto_gmac_decrypt` | `matched-fault` | Mutated record bytes produce an offset. To do: frame field or caller metadata? |
 | `ieee80211_parse_beacon` | `matched-fault` just past the arena; `retail-fault` with a NULL record | **Triaged.** Every overrun is driven by `rx+0x16`, the receive descriptor's frame length, set above the buffer the fixture wrote. The driver sets this field from the received buffer, so it is a driver-contract field, not peer input. Mutating the beacon's IE bytes alone never faulted. The NULL-record `retail-fault` is still open. |
-| `ieee80211_recv_action`, `scan_parse_beacon`, `sta_rx_csa` | `retail-fault` | Retail faults and Rust does not. Each needs a witness and a named entry. |
+| `ieee80211_recv_action` | `retail-fault`, `matched-wild` | **Triaged: out of domain.** Driven by arena 0x3a04–0x3a07, a slot of the static block-ack receive action table. Retail jumps through the corrupted code pointer and loops. Static tables are not peer input; the fixture's table words need pointer typing. |
+| `scan_parse_beacon`, `sta_rx_csa` | `retail-fault` (null-pointer scope only) | Retail dereferences a record pointer the fuzzer set to NULL, and Rust does not. That's a caller-state case, not peer input. To confirm per field before any entry. |
 | `scan_parse_ht2040_coex` | `differs` | **Port defect, fixed.** Retail compares the whole 32-bit station state word at `sta+0x98` with 5 (`lw`), but the port read one byte. With nonzero upper bytes, retail returned early and the port went on to update `bss+0x2e0`. Valid states have zero upper bytes, so the graded domain never exposed it. Now a 32-bit read; regraded and accepted; a 60 s re-fuzz shows no difference. |
 | `ieee80211_parse_wapi` | `differs` | **Port defect, fixed (peer-reachable).** Retail passes the WAPI parser `zext.b(len + 2)` but the notify callback the untruncated `len + 2`. The port passed the byte-wrapped value to both, so a peer-sent element with length 254 or 255 gave notify 0 or 1 instead of 256 or 257. The C reconstruction was already right. Fixed, regraded and accepted; a 60 s re-fuzz shows no difference. The fixture never had an element length ≥ 254, which is a case-pool gap to close. |
 | `ieee80211_parse_rsn` | `differs` | Driven by arena 0x8c4–0x8c6, which looks like configuration state, not frame bytes. To classify. |
@@ -126,7 +127,8 @@ The ports covered:
 
 Entries live in `targets/esp32c3/rust/divergences.json`. `oracle/rv32/rust_divergences.py check`
 replays each witness on the pinned retail body and on the port rebuilt to its graded object hash.
-`tools/test_c3_rust_divergences.py` runs it in tier 2.
+`tools/test_c3_rust_divergences.py` checks the record in tier 1. It runs the replay wherever the
+oracle's generated tables exist (tier 3, `_needs.py`), as grading does.
 
 | Id | Port | Retail behaviour (witness) | Rust behaviour | Peer-reachable |
 |---|---|---|---|---|
