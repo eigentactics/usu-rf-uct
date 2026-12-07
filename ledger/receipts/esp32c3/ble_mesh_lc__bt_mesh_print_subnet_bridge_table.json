@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 7,
+  "digest": "2c92f6cae5b8f0e4b592e9d2d68c3d1da31ce80ac0b3059e26ab1b3db6fdf68b"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_print_subnet_bridge_table",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "c24487efe19e8bb44d3d932567bc28b9d57e8ce25c7930e9aaef6571aa842109",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_print_subnet_bridge_table.c",
   "published_sha256": "ac91eaa0e4911f6c6327dfd0ab95fb27bb515b5bbdc01fa360842ec2f50b48a8",
-  "sha256": "c8e250d49cd3e5073620e5cd247aedbc7e3af769298c70773853b3122ef761b6"
+  "sha256": "ac91eaa0e4911f6c6327dfd0ab95fb27bb515b5bbdc01fa360842ec2f50b48a8"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

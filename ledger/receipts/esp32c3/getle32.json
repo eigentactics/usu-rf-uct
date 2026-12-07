@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 4,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "getle32",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/getle32.c",
   "published_sha256": "45cd9345786da0257a738930a7a3c6007837317948bdf8341483c98233f676a5",
-  "sha256": "30317dbb5681f8947bbb6e8d670bd76e95f64004e36948cfb1cc133303efe5bf"
+  "sha256": "45cd9345786da0257a738930a7a3c6007837317948bdf8341483c98233f676a5"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

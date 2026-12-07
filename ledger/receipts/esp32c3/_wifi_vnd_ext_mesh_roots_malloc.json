@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "01e6b7bc934abb9eacdbde0e15755dd1a018d8b2b6b58fd1815637d0ef487a2b"
+ },
+ "historical": false,
  "ledger_key": "_wifi_vnd_ext_mesh_roots_malloc",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "3478c44c9fc860e01b5c338a0c0bab6cbd6c0aec7e793dfb22c4675295becb9d",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/_wifi_vnd_ext_mesh_roots_malloc.c",
   "published_sha256": "736ba763906752a0025fb9234c98243db0a718ce232cd3b7bea652517db251e6",
-  "sha256": "bda1c9353ee7c48e92d725abec1b5b7add20c9b14f7e95b93e9615565a64f913"
+  "sha256": "736ba763906752a0025fb9234c98243db0a718ce232cd3b7bea652517db251e6"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

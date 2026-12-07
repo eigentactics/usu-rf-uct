@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 10,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::ble_evt_kick_delay_get",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ble_evt_kick_delay_get.c",
   "published_sha256": "e9cd4a69b33c9391348ae436df39230f8fb44338e4bc6054f5b2f448ff7c4b88",
-  "sha256": "f8b6797878f80f58dc400e0852beac727b430a711cd29749cc5e7bad9a4acae1"
+  "sha256": "e9cd4a69b33c9391348ae436df39230f8fb44338e4bc6054f5b2f448ff7c4b88"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

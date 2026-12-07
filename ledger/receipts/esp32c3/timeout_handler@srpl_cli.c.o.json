@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 23,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "timeout_handler@srpl_cli.c.o",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e2434d04b51a2fbd985e3d347f5c62feaf6ee3aa6f14d944633102f4782da3b1",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/w60_srpl_cli_timeout_handler.c",
   "published_sha256": "435590dddc0e8207fc95efcd4657c9f2eb85e35252e664b83338a2e1c5b43384",
-  "sha256": "c301ad3e2084fd8048080c4cab3f24e698ed446cbc69ec3d01d72409af7a537a"
+  "sha256": "435590dddc0e8207fc95efcd4657c9f2eb85e35252e664b83338a2e1c5b43384"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

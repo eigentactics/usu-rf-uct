@@ -8,15 +8,33 @@
  },
  "branch_coverage": "12/16",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 20,
+  "digest": "c249cbef497b9e26f6412d55ad29f9a0583222d411ce87f9b1c895c619477ce4"
+ },
+ "historical": false,
  "ledger_key": "btdm_controller_deinit_internal",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "ab6c3f750f6f25db8ad683557265ae14d49896cb3d4b81aabb24d2af5e82e313",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_controller_deinit_internal.c",
   "published_sha256": "05e0a1b8dc48fa99111522ef72e97077023361fda932e4c9cb83c713f0a58cb2",
-  "sha256": "413738b6b58797b2fc4d9fa088c623dc8aa2cba997953b2616de1d008682fd43"
+  "sha256": "05e0a1b8dc48fa99111522ef72e97077023361fda932e4c9cb83c713f0a58cb2"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

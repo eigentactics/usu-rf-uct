@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.r_llm_adv_reports_list_check"
  },
- "branch_coverage": "12/14",
+ "branch_coverage": "1/14",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 11,
+  "digest": "a73a2fe0f66c0d4396219bad354a6409d0522df57e592056eab9a20365e51cf9"
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::r_llm_adv_reports_list_check",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "f4f4d71e2226b01f369a5258f975b8a03dc0dd3e89bb2a43c2e8479c865781fa",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/btdm_flash_helpers/r_llm_adv_reports_list_check.c",
   "published_sha256": "889ec96c0df467d7b20a6a4b93a832847b524e1f8120c799fe1abaf775d17648",
-  "sha256": "7805f08c4d12964ac1bbd0b03203c2ef59c0d454d4d55ba5adcc9c8d6a956534"
+  "sha256": "889ec96c0df467d7b20a6a4b93a832847b524e1f8120c799fe1abaf775d17648"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

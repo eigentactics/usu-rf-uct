@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.mesh_send_roots_gone"
  },
- "branch_coverage": "2/4",
+ "branch_coverage": "3/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 13,
+  "digest": "8b114a02842b368933155d950dd360f1b1aa77a4a235115bf755404358e68bd6"
+ },
+ "historical": false,
  "ledger_key": "mesh_send_roots_gone",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "9321d507c74d10b2795e366c8fea1f43d7fe24e5ac05f16a3c33931d79cea679",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_send_roots_gone.c",
   "published_sha256": "f50f342701540fd7732f99cc3aae4d6cb70ed720372f5ef370a0a8e23bd9ced1",
-  "sha256": "e388e975b52efce961879595deec20248580d1e6c8b494451db1a2982798938a"
+  "sha256": "f50f342701540fd7732f99cc3aae4d6cb70ed720372f5ef370a0a8e23bd9ced1"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

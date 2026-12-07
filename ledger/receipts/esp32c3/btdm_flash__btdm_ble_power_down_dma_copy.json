@@ -8,15 +8,33 @@
  },
  "branch_coverage": "2/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 4,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::btdm_ble_power_down_dma_copy",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_ble_power_down_dma_copy.c",
   "published_sha256": "d97ca659a6b7e4803301024b146d2f647f4d5921fb971d742165a3249c61c254",
-  "sha256": "0e502199560258eca73e8d48c8c16b294067e7890d69c3da52c1973a28751450"
+  "sha256": "d97ca659a6b7e4803301024b146d2f647f4d5921fb971d742165a3249c61c254"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

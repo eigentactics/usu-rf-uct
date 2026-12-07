@@ -8,7 +8,7 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
- "date": "2026-12-02",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -26,15 +26,15 @@
  "ledger_key": "r_rw_crypto_aes_s1",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "7e5f07d68240accc9d4c8c6e067a999e58acbc79fb0e3a6026a624eda44dfbdb",
-  "recorded_in_commit": "ffac931b8cb61c834357c017b23f6d12b5b7888d"
+  "oracle_files_sha256": "e5cc6b7273d724eba325c524baa4402f567f65fbf009c000911575803371647c",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/r_rw_crypto_aes_s1.c",
   "published_sha256": "5a1590378c805906da565252b5c852256fe5d7366c16b9a75ecef22dfea5fa62",
-  "sha256": "6c8bf3e51aef800e3cb19bd5fdc100d8577ce63b2709ded5aea47b9e3342b1ed"
+  "sha256": "5a1590378c805906da565252b5c852256fe5d7366c16b9a75ecef22dfea5fa62"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

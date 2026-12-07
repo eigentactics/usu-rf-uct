@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 11,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "lmacProcessTBSuccess",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e76253c04a79f133750b87d47ebd4ba834278d458fe7f6540f25b17c89f4c182",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/lmacProcessTBSuccess.c",
   "published_sha256": "c40267451121c893178f54bc5c086ff9dfbbdfe72b5e8f923fd65c4e6ae1e658",
-  "sha256": "a1a296add7197cfdfbac84ce3222fde79b54d573876685304f75dd6b32173532"
+  "sha256": "c40267451121c893178f54bc5c086ff9dfbbdfe72b5e8f923fd65c4e6ae1e658"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

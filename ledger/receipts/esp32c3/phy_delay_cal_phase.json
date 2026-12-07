@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 40,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "phy_delay_cal_phase",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bfa5820f5ff0a0f43700093d4cf388050a2bafe0f02e081f24058088586bb1c7",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/phy_delay_cal_phase.c",
   "published_sha256": "9db779fe6679c2d1aa1cdd78b9d3f6dcff15d48a1a97f3e1099dc5fbff76e313",
-  "sha256": "2461ad320c8aa5c7579058deea27b542c3c44a6ad7994fcf85a6c7c3a4dc9259"
+  "sha256": "9db779fe6679c2d1aa1cdd78b9d3f6dcff15d48a1a97f3e1099dc5fbff76e313"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

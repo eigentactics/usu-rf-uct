@@ -8,15 +8,33 @@
  },
  "branch_coverage": "14/14",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 47,
+  "digest": "81360fa583166aade913083c0a4c1fbfa441c69cef50997846d994378545792c"
+ },
+ "historical": false,
  "ledger_key": "ble_xtal_freq_cal",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "76dac3e52d4fc81fa1d2d0b939aa256eda82ef6ded60bb77e21f026387c35bab",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/ble_xtal_freq_cal.c",
   "published_sha256": "971b2aebe24dab7fa4f177962f18c57ca942d2cc4c38977892637e51e7a1b51a",
-  "sha256": "bec3668503fecb323dbdb4e5793c3a83137322aefa0d56932fddb41c374b8cc2"
+  "sha256": "971b2aebe24dab7fa4f177962f18c57ca942d2cc4c38977892637e51e7a1b51a"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

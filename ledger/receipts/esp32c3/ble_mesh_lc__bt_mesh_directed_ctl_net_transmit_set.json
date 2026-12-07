@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 22,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::bt_mesh_directed_ctl_net_transmit_set",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "49c2e5dd3a8e9401ab5af90ae40e140e8e66e3a2419a90db9704763c7ab26144",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_directed_ctl_net_transmit_set.c",
   "published_sha256": "992c0e4c0c1ffcc9661a7b366e5754c3ef077a935e40702fecfb96499828811a",
-  "sha256": "c0e3e306470c6b56c2cbce7555dd8ea56c1d3103b167a79c74d9e780521e8c1d"
+  "sha256": "992c0e4c0c1ffcc9661a7b366e5754c3ef077a935e40702fecfb96499828811a"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

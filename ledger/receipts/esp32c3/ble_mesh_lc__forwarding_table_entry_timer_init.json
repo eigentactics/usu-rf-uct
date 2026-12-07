@@ -8,15 +8,33 @@
  },
  "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 23,
+  "digest": "fa79046a6ad636e7848dd86a2ecb5b3b0e594eda0515fccfd17fae425c437c43"
+ },
+ "historical": false,
  "ledger_key": "ble_mesh_lc::forwarding_table_entry_timer_init",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "38de53a8199be7eec566b28c6e9c03892233902ba02af1aee8f8392bc1c2cb12",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/forwarding_table_entry_timer_init.c",
   "published_sha256": "5fdedff3ddf87aa411931314f91558a3041e74ec528600fc4ef25a7ec3126bf4",
-  "sha256": "69042328fc72fcbf19c8dac852095bb40826208a79a49d9f214d4caed2203f06"
+  "sha256": "5fdedff3ddf87aa411931314f91558a3041e74ec528600fc4ef25a7ec3126bf4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "esp_mesh_get_xon_qsize",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "fc2a7cbee8502c7a100dd92196f0d124320719fedd2fdb4be67507e6fd9b4953",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_xon_qsize.c",
   "published_sha256": "110514b0b216c1026eb87a4c1ef0d5f01e901d13ec25243999eab7e5c47865e5",
-  "sha256": "8397830b0f8c7caf4018e153b13724ea6fffc07046380d1ba456e7471686f28e"
+  "sha256": "110514b0b216c1026eb87a4c1ef0d5f01e901d13ec25243999eab7e5c47865e5"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

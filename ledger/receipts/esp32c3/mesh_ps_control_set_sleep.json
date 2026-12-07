@@ -6,17 +6,35 @@
   "offset": 0,
   "section": ".text.mesh_ps_control_set_sleep"
  },
- "branch_coverage": "0/4",
+ "branch_coverage": "4/4",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "partial",
- "historical": true,
+ "fixture": {
+  "cases": 14,
+  "digest": "29509ade010aae521ae7f6b1fb45e26fa224c0ac76693f547f03e49d696a3961"
+ },
+ "historical": false,
  "ledger_key": "mesh_ps_control_set_sleep",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "bc43ad14e3b2e109a46f528240e95271bc804f0024a7019541014a1ef28cc959",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_ps_control_set_sleep.c",
   "published_sha256": "52dccbef002fd4d61674686fef70b2ea2f8b91015d2039ca9b1d3144903c1dc4",
-  "sha256": "ca0c7ad72a850d429cb732ebbefbe2674f4d6b603be4b28c665b0767b4da4a46"
+  "sha256": "52dccbef002fd4d61674686fef70b2ea2f8b91015d2039ca9b1d3144903c1dc4"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

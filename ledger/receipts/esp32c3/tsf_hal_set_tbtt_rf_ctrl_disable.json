@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 5,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "tsf_hal_set_tbtt_rf_ctrl_disable",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "d537d9714ccfed0da731524215e4473ab8685b2d847cc612eef7369f3d2fb978",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/tsf_hal_set_tbtt_rf_ctrl_disable.c",
   "published_sha256": "55db41c55a3f252296fee5daf3a95b063501a4a4d2d08f6df3aecee5092f348f",
-  "sha256": "7d6329ac9e119ef62a0b60d95a1e9fbf953bcd668e9ba0a031522b8c9072fa8d"
+  "sha256": "55db41c55a3f252296fee5daf3a95b063501a4a4d2d08f6df3aecee5092f348f"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

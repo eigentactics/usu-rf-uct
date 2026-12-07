@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "force_coex_timer0_wifi_v2",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "96d03acf0dcfec5a92524adae6be4d008bfc1f537159c9c90d0b298abefe32d0",
+  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/force_coex_timer0_wifi_v2.c",
   "published_sha256": "2cbe9ee662531714213aacc28e7abaf326885e612207f86a3aaa29e60bf41f76",
-  "sha256": "0c7504be0b3de53100c6c8fae1fcf48b581801e669e84142d678f9858eab19f3"
+  "sha256": "2cbe9ee662531714213aacc28e7abaf326885e612207f86a3aaa29e60bf41f76"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

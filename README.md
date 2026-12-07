@@ -33,7 +33,7 @@ own ESP-IDF or Simplicity SDK checkout, whose archives are checked against pinne
 
 | Target | What works | Strength |
 |---|---|---|
-| ESP32-C3 | Reconstructed C for the 17 pinned archives (16 libraries; `libble_mesh` is pinned in two build variants): 8,315 of their 8,353 function bodies have a ledger entry (8,321 entries, because six C++ constructor/destructor alias pairs are listed twice). The other 38 bodies, compiler-split fragments and one helper, have no entry or grade of their own. Wi-Fi, BLE controller (ROM+IRAM build) and BLE mesh images link with no retail radio code or data sections; the two flash-only BLE image variants do not compile from this tree at present (`docs/ble-workload.md`). | Every ledger entry carries a label from the RV32 oracle, and the labels are not all passes: besides `strong` and `partial` there are `none`, `unreproduced` and `revoked` bodies and a few with no measured strength (the table below counts them; `ledger/README.md` defines them). Most grades are historical. Public reduced receipts exist for all entries; 1,517 have committed raw per-body grading receipts, while 6,804 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt; for ROM-bound bodies that run was an opt-in ROM-override build, see below), 6,038 are `candidate` (board reach not yet shown). See below. |
+| ESP32-C3 | Reconstructed C for the 17 pinned archives (16 libraries; `libble_mesh` is pinned in two build variants): 8,315 of their 8,353 function bodies have a ledger entry (8,321 entries, because six C++ constructor/destructor alias pairs are listed twice). The other 38 bodies, compiler-split fragments and one helper, have no entry or grade of their own. Wi-Fi, BLE controller (ROM+IRAM build) and BLE mesh images link with no retail radio code or data sections; the two flash-only BLE image variants do not compile from this tree at present (`docs/ble-workload.md`). | Every ledger entry carries a label from the RV32 oracle, and the labels are not all passes: besides `strong` and `partial` there are `none`, `unreproduced` and `revoked` bodies and a few with no measured strength (the table below counts them; `ledger/README.md` defines them). Most grades were re-run on today's oracle on 2026-12-07 and reproduced (`evidence/c3-reproduce-01`); the rest are labelled `unreproduced` or remain historical. Public reduced receipts exist for all entries; 6,830 have committed raw per-body grading receipts, while 1,491 are explicitly marked historical and need regenerated case pools plus regrading for full public receipts (`ledger/README.md`). 2,283 are `whole` (a board run showed a real caller reaching the C, recorded in a reach receipt; for ROM-bound bodies that run was an opt-in ROM-override build, see below), 6,038 are `candidate` (board reach not yet shown). See below. |
 | ESP32-C3 Rust pilot | 615 Wi-Fi bodies are implemented in pinned `no_std` Rust and graded as separate RV32IMC objects by the same differential oracle as the C. | 244 `candidate`, 570 `strong`, 45 `partial`, 371 `whole`; 484 link in the default selectable Rust firmware and 371 have Rust-specific board caller receipts. |
 | ESP32-S3 | `libphy`/`libcoexist` bodies are graded by the Xtensa oracle; the configuration the evidence covers is the retail Wi-Fi MAC with our `libcoexist` and the `strong` entries of our `libphy` ([deployment page](docs/esp32s3-deployment.md)). The C3 Wi-Fi MAC C (`libnet80211`, `libpp`, `libcore`) also compiles for Xtensa and relinks into IDF apps, but **do not ship our S3 Wi-Fi MAC**: nothing grades its S3 build per function, 9 port-glue bugs were found and fixed on 2026-12-06, and known C3-versus-S3 differences remain. | Experimental: 367 S3 ledger entries, 125 `whole` (a board run reached the C from a verified call site) and 242 `candidate`. By strength, over all 367: 304 `strong`, 62 `fixture-held`, 1 `provisional`. `libphy` has 289 bodies, 270 of them with an entry; `libcoexist` has 97, all with one. See below. |
 | EFR32MG21 (IKEA STYRBAR) | The [RAIL target](targets/efr32mg21/) has 195 reimplemented driver bodies. Cumulative Thread firmware tests reached radio HAL, PA, channel-control, timer, packet, FIFO and IEEE 802.15.4 replacements during startup, channel-25 scans and HTTP requests. | 1 `candidate`, 7 `fixture-held`, 188 `strong`, 194 `whole`, of the driver archive's 1,234 bodies. On this target `strong` has its own definition and conditions (one emulator, sources by the fixture author, unpublished review verdicts for surviving mutants): see "Evidence (EFR32MG21)" below. 8 data sections match the pinned objects (342 bytes: the PA curves and the coherent 2.4 GHz channel descriptor, entry array and shared metadata); the modem tables they point at stay vendor data. |
@@ -65,18 +65,18 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libcore | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 9 / 9 |
 | libphy | 293 | 174 | 119 | 289 | 4 | 0 | 0 | 0 | 711 / 716 |
 | libcoexist | 96 | 34 | 62 | 96 | 0 | 0 | 0 | 0 | 259 / 259 |
-| libmesh | 560 | 185 | 375 | 235 | 291 | 0 | 31 | 3 | 3,715 / 6,256 |
+| libmesh | 560 | 185 | 375 | 233 | 280 | 0 | 44 | 3 | 3,715 / 6,256 |
 | libespnow | 51 | 49 | 2 | 7 | 44 | 0 | 0 | 0 | 194 / 423 |
-| libsmartconfig | 102 | 0 | 102 | 66 | 36 | 0 | 0 | 0 | 818 / 1,357 |
+| libsmartconfig | 102 | 0 | 102 | 66 | 35 | 0 | 1 | 0 | 818 / 1,357 |
 | libwapi | 42 | 0 | 42 | 27 | 15 | 0 | 0 | 0 | 131 / 158 |
 | libbtbb | 35 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 11 / 11 |
-| librftest | 218 | 0 | 218 | 202 | 16 | 0 | 0 | 0 | 768 / 792 |
-| libbttestmode | 217 | 0 | 217 | 199 | 18 | 0 | 0 | 0 | 394 / 451 |
-| libbtdm_app | 1,515 | 585 | 930 | 1,165 | 298 | 0 | 47 | 5 | 5,371 / 6,262 |
-| libbtdm_app_flash | 1,539 | 0 | 1,539 | 973 | 522 | 44 | 0 | 0 | 4,296 / 6,342 |
-| libble_mesh | 1,302 | 18 | 1,284 | 1,167 | 97 | 38 | 0 | 0 | 7,042 / 7,353 |
-| libopenthread_br | 205 | 0 | 205 | 196 | 6 | 0 | 3 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,283** | **6,038** | **6,675** | **1,473** | **82** | **81** | **8** | |
+| librftest | 218 | 0 | 218 | 202 | 15 | 0 | 1 | 0 | 768 / 792 |
+| libbttestmode | 217 | 0 | 217 | 196 | 16 | 0 | 5 | 0 | 394 / 451 |
+| libbtdm_app | 1,515 | 585 | 930 | 1,138 | 273 | 0 | 99 | 5 | 5,371 / 6,262 |
+| libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 3,893 / 6,342 |
+| libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 5,580 / 7,353 |
+| libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 655 / 668 |
+| **Total** | **8,321** | **2,283** | **6,038** | **6,142** | **1,772** | **95** | **302** | **8** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`

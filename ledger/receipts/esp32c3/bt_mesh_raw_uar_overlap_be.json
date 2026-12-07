@@ -8,15 +8,33 @@
  },
  "branch_coverage": "3/3",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 15,
+  "digest": "8db12032a5aa5656ba583b6082f94a87c90b731b4abe7bd93d8b10d71a4d4f26"
+ },
+ "historical": false,
  "ledger_key": "bt_mesh_raw_uar_overlap_be",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "24dc4546036cc811281c4c13f3f7a95f1c2b88fdfc80fdf6cc39652d47257015",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/bt_mesh_raw_uar_overlap_be.c",
   "published_sha256": "3dee655a5faf7f9fa9c1652cc21f81e3e6b620287ab96bfef4c4eedaae19b9d7",
-  "sha256": "ae7a95d34fd725b8175f249de411464415dd90c10914c98d99650f7b1c419f9a"
+  "sha256": "3dee655a5faf7f9fa9c1652cc21f81e3e6b620287ab96bfef4c4eedaae19b9d7"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

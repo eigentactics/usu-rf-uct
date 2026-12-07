@@ -8,15 +8,33 @@
  },
  "branch_coverage": "1/1",
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 12,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "retrieve_capabilities_timeout",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "49c2e5dd3a8e9401ab5af90ae40e140e8e66e3a2419a90db9704763c7ab26144",
+  "recorded_in_commit": "8aebc92463d56024337e99ce46666705eeae1b2e"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/ble_mesh_helpers/retrieve_capabilities_timeout.c",
   "published_sha256": "8492c3f8915a5958352d349e199a8e9bec6e996a5548457c6378327e9323ee22",
-  "sha256": "cc9ccf7f4102f497ea3c987c3e6ea0ff02a00c7396e55f9ca858f18ce39f160d"
+  "sha256": "8492c3f8915a5958352d349e199a8e9bec6e996a5548457c6378327e9323ee22"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

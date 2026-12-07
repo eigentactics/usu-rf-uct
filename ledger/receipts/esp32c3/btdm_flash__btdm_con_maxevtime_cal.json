@@ -8,15 +8,33 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
+ "date": "2026-12-07",
+ "engines": {
+  "identities": {
+   "unicorn": "2.1.4"
+  },
+  "used": [
+   "unicorn"
+  ]
+ },
  "evidence_strength": "strong",
- "historical": true,
+ "fixture": {
+  "cases": 10,
+  "digest": null
+ },
+ "historical": false,
  "ledger_key": "btdm_flash::btdm_con_maxevtime_cal",
- "receipt_unavailable": "no RV32 verify receipt for this body was committed; the grade predates committed receipts (regrade with tools/regress.py after regenerating the case pools)",
+ "mutation_sweep": null,
+ "oracle": {
+  "oracle_files_sha256": "e8ae4bbf4d7680ab7155921169b45b2bbda3f362a779e9ef381559059693468c",
+  "recorded_in_commit": "15d5282394ef4fb1da92518c8f1d75e9b19823ac"
+ },
+ "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/btdm_con_maxevtime_cal.c",
   "published_sha256": "25a15642de8c91843dc0cc821711053a282c4dd0db4fb1619a1ef66e3f01b51c",
-  "sha256": "2d72fe0b6f4e6d36d48d7320b757562fca22f78750a848d14c74afca5103535b"
+  "sha256": "25a15642de8c91843dc0cc821711053a282c4dd0db4fb1619a1ef66e3f01b51c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
