@@ -1,0 +1,265 @@
+{
+ "target": "scan_parse_ht2040_coex",
+ "cases": [
+  {
+   "base": 0,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05010000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 0,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05ff0000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 0,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000100"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 0,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000080"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 2,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05010000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 2,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05ff0000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 2,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000100"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 2,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000080"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 3,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05010000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 3,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05ff0000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 3,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000100"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 3,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000080"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 4,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05010000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 4,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05ff0000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 4,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000100"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 4,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000080"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 5,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05010000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 5,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05ff0000"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 5,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000100"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  },
+  {
+   "base": 5,
+   "args": [
+    4198400
+   ],
+   "diff": [
+    [
+     8344,
+     "05000080"
+    ]
+   ],
+   "origin": "fuzz_rust campaign 3 (differs): station state word differs from 5 only above bit 7"
+  }
+ ]
+}

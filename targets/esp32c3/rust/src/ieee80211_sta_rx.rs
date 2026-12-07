@@ -1,0 +1,436 @@
+// SPDX-FileCopyrightText: Espressif Systems (Shanghai) CO LTD
+// SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+// SPDX-License-Identifier: Apache-2.0
+// Derived from Espressif ESP-IDF v6.1.1 prebuilt radio libraries; modified. See NOTICE.
+
+//! The remaining `ieee80211_sta.o` bodies: station timers, SA query, control-frame and
+//! management-element handling. Raw ABI access is confined to the small documented accessors
+//! below; the logic between them is checked integer code.
+
+#![deny(clippy::arithmetic_side_effects)]
+#![deny(clippy::indexing_slicing)]
+#![deny(clippy::unwrap_used)]
+
+use core::{ffi::c_void, ptr};
+
+unsafe extern "C" {
+    static g_ic: u8;
+    static g_wifi_menuconfig: u8;
+    static mut g_osi_funcs_p: *mut u8;
+    static mut g_dynamic_cs: u8;
+
+    fn wifi_log(first: u32, module: u32, level: u32, format: *const u8, ...);
+    fn ieee80211_timer_process(group: u32, event: u32, argument: *mut c_void);
+    fn is_off_channel() -> i32;
+    fn pm_enable_send_wake_null_on_channel();
+    fn pm_send_nullfunc(argument: u32);
+    fn ieee80211_recv_bar(node: *mut u8, buffer: *mut u8);
+    fn memcpy(destination: *mut c_void, source: *const c_void, length: usize) -> *mut c_void;
+    #[link_name = "ieee80211_sta_new_state"]
+    fn sta_new_state_external(ic: *const u8, state: u32, reason: u32);
+    #[link_name = "sta_is_wpa3_enabled"]
+    fn wpa3_enabled_external() -> u32;
+    #[link_name = "sta_sa_query_timeout"]
+    fn sa_query_timeout_external();
+    #[link_name = "sta_try_sa_query"]
+    fn try_sa_query_external();
+    #[link_name = "sta_sa_query_process_timeout"]
+    fn sa_query_process_timeout_external();
+    fn ieee80211_send_action(node: *mut u8, category: u32, action: u32, argument: *mut c_void) -> i32;
+    fn set_rx_sense(value: i32);
+}
+
+/// Station state numbers passed to `ieee80211_sta_new_state`.
+const STATE_INIT: u32 = 0;
+const STATE_AUTH: u32 = 2;
+const STATE_ASSOC: u32 = 3;
+/// SA query procedure limits and timers (milliseconds).
+const SA_QUERY_MAX_ATTEMPTS: u32 = 10;
+const SA_QUERY_TIMEOUT_MS: u32 = 1024;
+const SA_QUERY_RETRY_MS: u32 = 200;
+const SA_QUERY_ID_MODULUS: u16 = 0xfff5;
+
+/// Station timer group of `ieee80211_timer_process`.
+const STA_TIMER_GROUP: u32 = 7;
+
+#[inline(always)]
+unsafe fn load8(base: *const u8, offset: usize) -> u8 {
+    // SAFETY: callers pass a pointer to a retail object at least `offset + 1` bytes long.
+    unsafe { ptr::read(base.wrapping_add(offset)) }
+}
+
+#[inline(always)]
+unsafe fn load32(base: *const u8, offset: usize) -> u32 {
+    // SAFETY: callers pass a retail object holding a (possibly unaligned) word at `offset`.
+    unsafe { ptr::read_unaligned(base.wrapping_add(offset).cast()) }
+}
+
+#[inline(always)]
+unsafe fn store8(base: *mut u8, offset: usize, value: u8) {
+    // SAFETY: callers pass a writable retail object at least `offset + 1` bytes long.
+    unsafe { ptr::write(base.wrapping_add(offset), value) }
+}
+
+#[inline(always)]
+unsafe fn load16(base: *const u8, offset: usize) -> u16 {
+    // SAFETY: callers pass a retail object holding a (possibly unaligned) halfword at `offset`.
+    unsafe { ptr::read_unaligned(base.wrapping_add(offset).cast()) }
+}
+
+#[inline(always)]
+unsafe fn store32(base: *mut u8, offset: usize, value: u32) {
+    // SAFETY: callers pass a writable retail object holding a word at `offset`.
+    unsafe { ptr::write_unaligned(base.wrapping_add(offset).cast(), value) }
+}
+
+/// The station VAP's BSS node (g_ic +16 -> vap, vap +228 -> bss), or null.
+#[inline(always)]
+fn station_bss() -> *mut u8 {
+    // SAFETY: g_ic holds the station VAP pointer at +16, and the VAP its BSS node at +228.
+    unsafe {
+        let vap = load32(&raw const g_ic, 16) as usize as *const u8;
+        load32(vap, 228) as usize as *mut u8
+    }
+}
+
+/// The OSI function table word at `offset`.
+#[inline(always)]
+fn osi_word(offset: usize) -> usize {
+    // SAFETY: g_osi_funcs_p points to the retail OSI function table.
+    unsafe { load32(ptr::read(&raw const g_osi_funcs_p).cast_const(), offset) as usize }
+}
+
+fn timer_stop(timer: *mut u8) {
+    // SAFETY: OSI +228 is _timer_disarm and +232 _timer_done; both take the timer.
+    unsafe {
+        let disarm: unsafe extern "C" fn(*mut u8) = core::mem::transmute(osi_word(228));
+        disarm(timer);
+        let done: unsafe extern "C" fn(*mut u8) = core::mem::transmute(osi_word(232));
+        done(timer);
+    }
+}
+
+fn timer_start(timer: *mut u8, function: unsafe extern "C" fn(), milliseconds: u32, repeat: u32) {
+    // SAFETY: OSI +236 is _timer_setfn(timer, fn, arg) and +224 _timer_arm(timer, ms, repeat).
+    unsafe {
+        let setfn: unsafe extern "C" fn(*mut u8, unsafe extern "C" fn(), *mut c_void) =
+            core::mem::transmute(osi_word(236));
+        setfn(timer, function, ptr::null_mut());
+        let arm: unsafe extern "C" fn(*mut u8, u32, u32) = core::mem::transmute(osi_word(224));
+        arm(timer, milliseconds, repeat);
+    }
+}
+
+fn new_state(state: u32, reason: u32) {
+    // SAFETY: the station state machine takes g_ic, a state number and a reason code.
+    unsafe { sta_new_state_external(&raw const g_ic, state, reason) }
+}
+
+#[inline(always)]
+unsafe fn store16(base: *mut u8, offset: usize, value: u16) {
+    // SAFETY: callers pass a writable retail object holding a halfword at `offset`.
+    unsafe { ptr::write_unaligned(base.wrapping_add(offset).cast(), value) }
+}
+
+#[inline(always)]
+fn station_timer(event: u32) {
+    // SAFETY: the station timer group takes a null argument for these events, as retail does.
+    unsafe { ieee80211_timer_process(STA_TIMER_GROUP, event, ptr::null_mut()) }
+}
+
+#[cfg(port_name = "send_wake_null_timeout")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn send_wake_null_timeout() {
+    trace_entry!(send_wake_null_timeout);
+    station_timer(26);
+}
+
+#[cfg(port_name = "sta_sa_query_timeout")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_sa_query_timeout() {
+    trace_entry!(sta_sa_query_timeout);
+    station_timer(15);
+}
+
+#[cfg(port_name = "sta_try_sa_query")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_try_sa_query() {
+    trace_entry!(sta_try_sa_query);
+    station_timer(14);
+}
+
+#[cfg(port_name = "sta_assoc_comeback")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_assoc_comeback() {
+    trace_entry!(sta_assoc_comeback);
+    station_timer(16);
+}
+
+#[cfg(port_name = "send_wake_null_timeout_process")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn send_wake_null_timeout_process() {
+    trace_entry!(send_wake_null_timeout_process);
+    // SAFETY: argument-free power-management entry points of the retail image.
+    unsafe {
+        if is_off_channel() != 0 {
+            pm_enable_send_wake_null_on_channel();
+        } else {
+            pm_send_nullfunc(0);
+        }
+    }
+}
+
+#[cfg(port_name = "sta_is_11r_enabled")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_is_11r_enabled() -> u32 {
+    trace_entry!(sta_is_11r_enabled);
+    // SAFETY: g_wifi_menuconfig's feature word is at +64 in the pinned layout.
+    let features = unsafe { load32(&raw const g_wifi_menuconfig, 64) };
+    (features >> 6) & 1
+}
+
+#[cfg(port_name = "sta_recv_ctl")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_recv_ctl(node: *mut u8, buffer: *mut u8, subtype: u32) {
+    trace_entry!(sta_recv_ctl);
+    if subtype == 0x80 {
+        // SAFETY: the receive path's node and buffer go to the block-ack request handler unchanged.
+        unsafe { ieee80211_recv_bar(node, buffer) };
+    }
+}
+
+#[cfg(port_name = "ieee80211_parse_obss_scan_param")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_parse_obss_scan_param(node: *mut u8, element: *const u8) {
+    trace_entry!(ieee80211_parse_obss_scan_param);
+    if node.is_null() || element.is_null() {
+        return;
+    }
+    // SAFETY: the node's 16-byte OBSS scan parameter block starts at +697; the caller passes the
+    // element's 16 bytes, as retail copies them.
+    unsafe { memcpy(node.wrapping_add(697).cast(), element.cast(), 16) };
+}
+
+#[cfg(port_name = "ieee80211_set_bss_max_idle_period")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ieee80211_set_bss_max_idle_period(node: *mut u8, element: *const u8) {
+    trace_entry!(ieee80211_set_bss_max_idle_period);
+    if element.is_null() {
+        return;
+    }
+    // SAFETY: the BSS max idle period element holds the little-endian period at +2 and options
+    // at +4; the node's period and keep-alive flag are at +818 and +820.
+    unsafe {
+        let period = u16::from(load8(element, 2)) | (u16::from(load8(element, 3)) << 8);
+        store16(node, 818, period);
+        store8(node, 820, load8(element, 4) & 1);
+        let protected = if load8(element, 4) & 1 != 0 { c"TRUE" } else { c"FALSE" };
+        wifi_log(
+            1,
+            1,
+            3,
+            c"BSS max idle period:%d(1000TU), protected keep alive:%s".as_ptr().cast(),
+            u32::from(period),
+            protected.as_ptr(),
+        );
+    }
+}
+
+#[cfg(port_name = "sta_michael_mic_failure")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_michael_mic_failure(address: *mut u8, first: u32, second: u32) -> i32 {
+    trace_entry!(sta_michael_mic_failure);
+    // SAFETY: g_ic's WPA callback table pointer is at +0x1b4; its Michael MIC failure hook is at
+    // +68 and takes the three argument registers retail forwards.
+    unsafe {
+        let table = load32(&raw const g_ic, 0x1b4) as usize as *const u8;
+        if !table.is_null() {
+            let hook = load32(table, 68) as usize;
+            if hook != 0 {
+                let handler: unsafe extern "C" fn(*mut u8, u32, u32) -> i32 = core::mem::transmute(hook);
+                return handler(address, first, second);
+            }
+        }
+        wifi_log(1, 32, 1, c"wpa michael mic failure cb empty".as_ptr().cast());
+    }
+    -1
+}
+
+#[cfg(port_name = "sta_auth_ft")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_auth_ft(
+    node: *mut u8,
+    _first: u32,
+    _second: u32,
+    _third: u32,
+    sequence: u32,
+    status: u32,
+) {
+    trace_entry!(sta_auth_ft);
+    // SAFETY: a node's VAP pointer is its first word.
+    if node.is_null() || unsafe { load32(node, 0) } == 0 {
+        return;
+    }
+    if sequence == 2 {
+        new_state(STATE_ASSOC, 0);
+    } else {
+        // SAFETY: wifi_log is variadic; retail passes the sequence and status words.
+        unsafe { wifi_log(1, 4, 4, c"invaild seq=%d or status %d".as_ptr().cast(), sequence, status) };
+        new_state(STATE_INIT, 0xcab0);
+    }
+}
+
+#[cfg(port_name = "sta_retry_assoc")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_retry_assoc() {
+    trace_entry!(sta_retry_assoc);
+    // SAFETY: g_ic +16 is the station VAP; +228 its BSS node; +84 its association comeback timer.
+    let vap = unsafe { load32(&raw const g_ic, 16) as usize as *mut u8 };
+    if unsafe { load32(vap, 228) } == 0 {
+        return;
+    }
+    timer_stop(vap.wrapping_add(84));
+    // SAFETY: argument-free retail query.
+    let wpa3 = unsafe { wpa3_enabled_external() } != 0;
+    // SAFETY: g_ic +508 is the station's 802.11 authentication mode byte (6 = SAE).
+    if wpa3 && unsafe { load8(&raw const g_ic, 508) } == 6 {
+        // SAFETY: g_ic +436 is the WPA callback table; +100 clears the current PMKSA.
+        unsafe {
+            let table = load32(&raw const g_ic, 436) as usize as *const u8;
+            let clear: unsafe extern "C" fn() = core::mem::transmute(load32(table, 100) as usize);
+            clear();
+        }
+        new_state(STATE_AUTH, 0xb0);
+    } else {
+        new_state(STATE_ASSOC, 0);
+    }
+}
+
+#[cfg(port_name = "sta_sa_query_process_timeout")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_sa_query_process_timeout() {
+    trace_entry!(sta_sa_query_process_timeout);
+    let bss = station_bss();
+    if bss.is_null() {
+        // SAFETY: wifi_log with a constant format.
+        unsafe { wifi_log(1, 0x10004, 2, c"BSS already removed, simply leave...".as_ptr().cast()) };
+        return;
+    }
+    timer_stop(bss.wrapping_add(772));
+    // SAFETY: the BSS node holds the SA query count at +768 and the pending flag at +764.
+    unsafe {
+        wifi_log(
+            1,
+            64,
+            3,
+            c"No response to %d SA Queries, reset connection sending disassoc".as_ptr().cast(),
+            load32(bss, 768),
+        );
+        store32(bss, 768, 0);
+        store8(bss, 764, 0);
+    }
+    new_state(STATE_INIT, 0xd100);
+}
+
+#[cfg(port_name = "sta_try_sa_query_process")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn sta_try_sa_query_process() {
+    trace_entry!(sta_try_sa_query_process);
+    let bss = station_bss();
+    if bss.is_null() {
+        // SAFETY: wifi_log with a constant format.
+        unsafe { wifi_log(1, 0x10004, 2, c"BSS already removed, simply leave...".as_ptr().cast()) };
+        return;
+    }
+    let timeout_timer = bss.wrapping_add(792);
+    let retry_timer = bss.wrapping_add(772);
+    // SAFETY: the BSS node's SA query count is the word at +768.
+    if unsafe { load32(bss, 768) } == 0 {
+        // SAFETY: the node's MAC address is at +4..+10; the pending flag is the byte at +764.
+        unsafe {
+            wifi_log(
+                1,
+                64,
+                3,
+                c"starting SA query procedure with AP(%02x:%02x:%02x:%02x:%02x:%02x)".as_ptr().cast(),
+                u32::from(load8(bss, 4)),
+                u32::from(load8(bss, 5)),
+                u32::from(load8(bss, 6)),
+                u32::from(load8(bss, 7)),
+                u32::from(load8(bss, 8)),
+                u32::from(load8(bss, 9)),
+            );
+            store8(bss, 764, 1);
+        }
+        timer_stop(timeout_timer);
+        timer_start(timeout_timer, sa_query_timeout_external, SA_QUERY_TIMEOUT_MS, 0);
+        timer_stop(retry_timer);
+        timer_start(retry_timer, try_sa_query_external, SA_QUERY_RETRY_MS, 1);
+    }
+    // SAFETY: as above; the transaction id is the halfword at +766.
+    let count = unsafe { load32(bss, 768) };
+    let id = if count == 0 {
+        // SAFETY: OSI +316 is _get_random(buffer, length).
+        unsafe {
+            let random: unsafe extern "C" fn(*mut u8, u32) = core::mem::transmute(osi_word(316));
+            random(bss.wrapping_add(766), 2);
+            load16(bss, 766) % SA_QUERY_ID_MODULUS
+        }
+    } else if count == SA_QUERY_MAX_ATTEMPTS {
+        timer_stop(timeout_timer);
+        // SAFETY: argument-free retail handler.
+        unsafe { sa_query_process_timeout_external() };
+        return;
+    } else {
+        // SAFETY: as above.
+        unsafe { load16(bss, 766) }.wrapping_add(1)
+    };
+    // SAFETY: as above; category 8 (SA query), action 0 (request), argument the id's address.
+    unsafe {
+        store16(bss, 766, id);
+        ieee80211_send_action(bss, 8, 0, bss.wrapping_add(766).cast());
+        store32(bss, 768, load32(bss, 768).wrapping_add(1));
+    }
+}
+
+#[cfg(port_name = "update_cs_thres")]
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn update_cs_thres(sample: i32) {
+    trace_entry!(update_cs_thres);
+    // The dynamic carrier-sense block: lower +0, upper +1, average +2, margin +3 (signed bytes
+    // except the margin), last update +4 (word), current threshold +8. The MAC timer is read
+    // at 0x6003_5000 in retail's order and count.
+    let cs = (&raw mut g_dynamic_cs).cast::<u8>();
+    let timer = 0x6003_5000usize as *const u32;
+    let sign = |value: u8| i32::from(value as i8);
+    // SAFETY: g_dynamic_cs is the retail carrier-sense block described above; the MAC timer is
+    // a readable MMIO word.
+    unsafe {
+        let previous = sign(load8(cs, 2));
+        let filtered = if previous == 0 {
+            sample
+        } else {
+            sign((previous.wrapping_mul(4).wrapping_add(sample).wrapping_div(5)) as u8)
+        };
+        store8(cs, 2, filtered as u8);
+        let first = ptr::read_volatile(timer);
+        let last = load32(cs, 4);
+        if first < last {
+            store32(cs, 4, ptr::read_volatile(timer));
+            return;
+        }
+        if ptr::read_volatile(timer).wrapping_sub(last) <= 999_999 {
+            return;
+        }
+        store32(cs, 4, ptr::read_volatile(timer));
+        let threshold = sign(filtered.wrapping_sub(i32::from(load8(cs, 3))) as u8);
+        let lower = sign(load8(cs, 0));
+        store8(cs, 8, threshold as u8);
+        if threshold < lower {
+            store8(cs, 8, lower as u8);
+        } else if sign(load8(cs, 1)) < threshold {
+            store8(cs, 8, load8(cs, 1));
+        }
+        set_rx_sense(sign(load8(cs, 8)));
+    }
+}

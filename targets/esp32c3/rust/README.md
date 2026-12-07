@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # ESP32-C3 Rust radio pilot
 
-This `no_std` crate contains ABI-compatible Rust ports of 599 functions from the reconstructed
+This `no_std` crate contains ABI-compatible Rust ports of 614 functions from the reconstructed
 ESP32-C3 Wi-Fi stack. Each function is compiled into its own RV32IMC relocatable object because an
 oracle fixture may define the other functions as callbacks. The public Rust ledger keeps a port at
 `candidate` until the Rust body is linked into firmware and reached by a real caller on a board.
@@ -63,7 +63,7 @@ including an FTM-enabled build for `ftm_burst_dur_to_usec`. The default final im
 bodies. The ownership audit proves each retained Rust object owns the final symbol, no retail
 libnet80211 section survives, and no Rust panic machinery is present. Passing paired board runs
 have reached 371 ports from attributable callers; their
-Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 228 ports remain
+Rust-specific receipts are under `tools/reach-receipts/esp32c3-rust/`. The other 243 ports remain
 candidates until a board workload actually reaches each one.
 
 Reach images link the complete Rust selection with each port's entry probe compiled in:
