@@ -5,13 +5,14 @@
 #include <stdint.h>
 #include "phy/regs.h"
 
-extern uint32_t phy_i2c_enter_critical(void) __attribute__((weak));
+extern uint32_t phy_i2c_enter_critical(uint32_t incoming_a0) __attribute__((weak));
 extern uint32_t phy_i2c_exit_critical(uint32_t state) __attribute__((weak));
 
 __attribute__((section(".iram1")))
-uint32_t rom1_i2c_master_reset(void)
+/* Retail calls phy_i2c_enter_critical with its own incoming a0 still in place. */
+uint32_t rom1_i2c_master_reset(uint32_t incoming_a0)
 {
-    uint32_t state = phy_i2c_enter_critical();
+    uint32_t state = phy_i2c_enter_critical(incoming_a0);
     volatile uint32_t *const reg0 =
         (volatile uint32_t *)(uintptr_t)DR_REG_RTC_I2C_BASE;
     volatile uint32_t *const reg1 =

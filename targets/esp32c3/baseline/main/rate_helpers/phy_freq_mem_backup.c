@@ -4,10 +4,11 @@
  */
 #include <stdint.h>
 
-extern uint32_t rom_phy_freq_mem_backup(void);
+extern uint32_t rom_phy_freq_mem_backup(uint32_t mode, uint32_t buffer_addr);
 
 __attribute__((section(".iram1")))
-uint32_t phy_freq_mem_backup(void)
+/* Retail tail-calls with a0/a1 unchanged: both arguments pass through. */
+uint32_t phy_freq_mem_backup(uint32_t mode, uint32_t buffer_addr)
 {
-    return rom_phy_freq_mem_backup();
+    return rom_phy_freq_mem_backup(mode, buffer_addr);
 }
