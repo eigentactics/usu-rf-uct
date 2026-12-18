@@ -65,6 +65,26 @@ class PublicDryRunTest(unittest.TestCase):
         self.assertLess(names.index("generate_rom_tables.py"), names.index("generate_rom_functions.py"))
         self.assertLess(names.index("generate_rom_functions.py"), names.index("classify_rom_exec.py"))
 
+    def test_entry_args_pin_the_search_budget(self):
+        # evidence/c3-snowball-02: an iteration-bound case_search.py run regenerates the same pool.
+        mod = load()
+        rows = [{"file": "espnow_cases/a.json", "function": "a", "generator": "case_search.py", "seed": 1,
+                 "args": ["--iters", "20000", "--seconds", "1800"]},
+                {"file": "espnow_cases/b.json", "function": "b", "generator": "case_search.py", "seed": 1}]
+        cmds = {c[3]: c for c in mod.rv32_commands(rows)}
+        self.assertEqual(cmds["a"][-4:], ["--iters", "20000", "--seconds", "1800"])
+        self.assertEqual(cmds["b"][-1], "--write")
+        with self.assertRaises(SystemExit):
+            list(mod.rv32_commands([dict(rows[0], args="--iters 1")]))
+
+    def test_committed_espnow_entries_are_iteration_bound(self):
+        manifest = json.loads((HERE / "case-manifest.json").read_text())
+        espnow = [e for e in manifest["rv32"] if e["file"].startswith("espnow_cases/")]
+        self.assertTrue(espnow)
+        for e in espnow:
+            self.assertEqual(e.get("args"), ["--iters", "20000", "--seconds", "1800", "--require-iteration-bound"],
+                             e["file"])
+
     def test_searched_case_without_seed_is_rejected(self):
         mod = load()
         rows = [{"file": "x_cases/a.json", "function": "a", "generator": "case_search.py", "seed": None}]

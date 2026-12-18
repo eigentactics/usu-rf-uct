@@ -127,6 +127,29 @@ def fetch_then_end(found):
     return FETCH_SEQ_TAG | found
 
 
+# A return-slot value meaning "answer call k with bit k of the word at arena + CALLBITS_OFF"
+# (bit 31 for every call from the 32nd on): call_bits(). The low half counts the calls made.
+# For a callee one body calls more than once whose answers must differ between calls
+# (mt_get_key_idx's two ieee80211_mt_key_is_mask calls per index). evidence/c3-snowball-02.
+CALLBITS_TAG = 0xa55c0000
+CALLBITS_OFF = 0x3fa0
+
+
+def call_bits():
+    return CALLBITS_TAG
+
+
+# A return-slot value for the mt_get_peer stub meaning "found (ESP_OK), and the
+# esp_now_peer_info_t at a1 (36 bytes) holds the peer at a0 with ifidx = the low byte":
+# peer_found(ifidx). The real mt_get_peer copies the listed peer's record; esp_now_set_peer_rate_config
+# reads its ifidx (+24). evidence/c3-snowball-02.
+PEERFILL_TAG = 0xa55d0000
+
+
+def peer_found(ifidx):
+    return PEERFILL_TAG | (ifidx & 0xff)
+
+
 def stub_asm(selected):
     lines = ['.section .wave48_callbacks, "ax", @progbits']
     for i, name in enumerate(CALLBACKS):
@@ -231,6 +254,22 @@ def observe(machine, callback, arena, cpu, rv_mod):
         if left:
             cpu.mem_write(RET_MAP[callback], (FETCH_SEQ_TAG | (left - 1)).to_bytes(4, "little"))
         cpu.reg_write(rv.UC_RISCV_REG_A0, 0 if left else 0x3069)
+        return
+    if callback in RET_MAP and _u32(cpu, RET_MAP[callback]) >> 16 == CALLBITS_TAG >> 16:
+        # Opt-in per case (call_bits): call k answers bit k of the CALLBITS word.
+        slot = _u32(cpu, RET_MAP[callback])
+        k = min(slot & 0xffff, 31)
+        cpu.mem_write(RET_MAP[callback], (slot + 1 if slot & 0xffff < 0xffff else slot).to_bytes(4, "little"))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, (_u32(cpu, arena + CALLBITS_OFF) >> k) & 1)
+        return
+    if callback == "mt_get_peer" and _u32(cpu, RET_MAP[callback]) >> 16 == PEERFILL_TAG >> 16:
+        # Opt-in per case (peer_found): fill the caller's esp_now_peer_info_t.
+        a1 = cpu.reg_read(rv.UC_RISCV_REG_A1)
+        info = bytearray(36)
+        info[0:6] = bytes(cpu.mem_read(a0, 6)) if a0 else bytes(6)
+        info[24:28] = (_u32(cpu, RET_MAP[callback]) & 0xff).to_bytes(4, "little")
+        cpu.mem_write(a1, bytes(info))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, 0)
         return
     if callback in RET_MAP:
         cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]))

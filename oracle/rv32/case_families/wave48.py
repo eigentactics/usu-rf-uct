@@ -192,6 +192,17 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                         ret("mt_get_peer", found), ret("mt_set_peer_rate_config", 0x55),
                         ret("osi_slot_360", 1)]))
         extra.append(((bufs[0], bufs[1]), [(bufs[1], pack("<IIBB", 1, 5, 0, 0)), ret("osi_slot_360", 0)]))
+        # evidence/c3-snowball-02: phymode 0 (accepted only with rate 41/42 and a long-range
+        # NVS byte set) with the found peer's ifidx (esp_now_peer_info_t +24, filled by
+        # mt_get_peer) STA (0), SoftAP (1) or neither (2), against the STA and SoftAP
+        # long-range bytes: the 0x1f0 and 0x23c tests.
+        for ifidx in (0, 1, 2):
+            for sta_lr, ap_lr in ((1, 0), (0, 1), (1, 1)):
+                extra.append(((bufs[0], bufs[1]), [
+                    (bufs[1], pack("<IIBB", 0, 41, 0, 0)),
+                    (nvs_obj + 1185, bytes([sta_lr])), (nvs_obj + 1341, bytes([ap_lr])),
+                    ret("mt_get_peer", w48.peer_found(ifidx)), ret("mt_set_peer_rate_config", 0x55),
+                    ret("osi_slot_360", 1)]))
     if name == "esp_now_switch_channel_tx":
         for data_len, peer, alloc in ((0, 1, 1), (1471, 1, 1), (1470, 1, 1), (10, 0, 1),
                                       (10, 1, 0), (10, 1, 1), (37, 1, 1)):
@@ -200,6 +211,21 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 ret("mt_get_peer_info", peer_node if peer else 0),
                 ret("osi_slot_372", alloc), ret("ieee80211_ioctl", 0x99)]))
         extra.append(((0,), []))
+        # evidence/c3-snowball-02: the first _wifi_zalloc succeeds and a later one fails (0x18c).
+        for successes in (1, 2):
+            extra.append(((bufs[0],), [
+                (bufs[0] + 24, pack("<H", 10)),
+                ret("mt_get_peer_info", peer_node),
+                ret("osi_slot_372", w48.alloc_then_fail(successes)), ret("ieee80211_ioctl", 0x99)]))
+    if name == "mt_get_key_idx.constprop.0":
+        # evidence/c3-snowball-02: ieee80211_mt_key_is_mask answers per call (call_bits):
+        # index 24 free on iface 0 but used on iface 1 (0x28), then free on both; used on both
+        # once, then free; and every index used on iface 1 only.
+        for bits in (0b0010, 0b001110, 0b0101):
+            extra.append(((bufs[0],), [(arena + w48.CALLBITS_OFF, pack("<I", bits)),
+                                       ret("ieee80211_mt_key_is_mask", w48.call_bits())]))
+        extra.append(((bufs[0],), [(arena + w48.CALLBITS_OFF, pack("<I", 0xaaaaaaaa)),
+                                   ret("ieee80211_mt_key_is_mask", w48.call_bits())]))
     if name == "mt_fetch_peer":
         # esp_now_fetch_peer and esp_now_send's broadcast loop: (from_head,
         # out). List A (unicast) -> B (multicast, skipped) -> C (unicast);
