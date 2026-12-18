@@ -32,6 +32,7 @@ A restored entry whose prior coverage was "whole" but which has no receipt comes
 "candidate" (reach-unclear), and the tool refuses to write a ledger that breaks the reach invariant.
 
     python3 -B tools/ledger_sync.py local/regress/normal.json [--strict local/regress/strict.json] [--apply]
+        [--without-evidence]   (a tree without the unpublished evidence archive, as tier 1 checks it)
 """
 import argparse
 import collections
@@ -160,6 +161,9 @@ def main():
     parser.add_argument("normal", help="regress.py --report from a normal run")
     parser.add_argument("--strict", help="regress.py --report from a C3_STRICT_LOGS=1 run")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--without-evidence", action="store_true",
+                        help="check the reach invariant as tier 1 does in a tree without the unpublished evidence "
+                             "archive (reach_receipts.py check --without-evidence): evidence paths by form only")
     args = parser.parse_args()
     ledger = json.loads(LEDGER.read_text())
     changes = sync(ledger, outcomes(args.normal), outcomes(args.strict) if args.strict else None,
@@ -167,7 +171,7 @@ def main():
     counts = collections.Counter(entry["coverage"] for entry in ledger["entries"].values())
     print(("applied: " if args.apply else "would apply: ") + (", ".join(f"{k} {v}" for k, v in sorted(changes.items())) or "nothing"))
     print("coverage now: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
-    violations = reach_receipts.check(ledger)
+    violations = reach_receipts.check(ledger, evidence_files=not args.without_evidence)
     if violations:
         for key, problem in violations[:20]:
             print(f"  reach invariant: {key}: {problem}")

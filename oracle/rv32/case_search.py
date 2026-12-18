@@ -489,7 +489,39 @@ PP = [MacConfig("libpp", ("wave31", "wave39"), "pp_cases", [(0x60033000, 0x60036
       MacConfig("libpp", ("wave42",), "pp_cases", [(0x60033000, 0x60036000)])]
 COEX = MacConfig("libcoexist", ("wave45",), "coex_cases", [(0x60000000, 0x60041000)])
 
-CONFIGS = [MeshConfig(), BtdmConfig(), ScanBeaconConfig(), PHY43, PHY44, RFTEST, *PP, COEX]
+
+class EspnowConfig(MacConfig):
+    """libespnow (wave48; evidence/c3-snowball-02).
+
+    Same domain as MacConfig (wave48 maps no MMIO): any scalar argument, any callee result
+    (one RET_MAP slot per callback), any non-pointer arena word; a pointer word may become
+    NULL where ESP-IDF itself can leave it NULL: the ESP-NOW lock before esp_now_init
+    creates it, an empty peer list or link, an unregistered send/receive callback, a
+    failed allocation.
+
+    Never NULL (a NULL there is outside the input domain: esp_wifi_init always installs
+    them, and wave49 labels such cases beyond-domain): the g_osi_funcs_p and g_wifi_nvs
+    pointers, the OS adapter jump table they point to, and the fixture's CCMP function
+    tables. Mutations never write wave48's model tags (ALLOC_SEQ_TAG, FETCH_SEQ_TAG, CALLBITS_TAG, PEERFILL_TAG):
+    those values switch the fixture's callback model, not the body's input."""
+
+    ABI_NEVER_NULL = [(0x810, 0x814), (0x840, 0x844), (0x2400, 0x2600), (0x37c0, 0x3800), (0x3f40, 0x3f80)]
+    SEQ_TAGS = [(0xa55a0000, 0xa55e0000)]  # ALLOC_SEQ_TAG .. PEERFILL_TAG (wave48_callbacks)
+
+    def forbidden(self, name):
+        return super().forbidden(name) + self.SEQ_TAGS
+
+    def protected(self, name, base):
+        return sorted(set(super().protected(name, base)) | set(self.ABI_NEVER_NULL))
+
+    def nullable(self, name, base):
+        return {lo for lo in super().nullable(name, base)
+                if not any(a <= lo < b for a, b in self.ABI_NEVER_NULL)}
+
+
+ESPNOW = EspnowConfig("libespnow", ("wave48",), "espnow_cases", [])
+
+CONFIGS = [MeshConfig(), BtdmConfig(), ScanBeaconConfig(), PHY43, PHY44, RFTEST, *PP, COEX, ESPNOW]
 
 
 def config_for(name):
@@ -748,6 +780,9 @@ def mutate(rng, s, memory, args, reads, called_slots, nargs, bufs, guard=(), ove
     cfg = s.cfg
     mem = bytearray(memory)
     args = list(args)
+    # Base cases of one body can differ in argument count (wave48's targeted cases): mutate
+    # only arguments this case has.
+    nargs = min(nargs, len(args))
     overlay = dict(overlay or {})
     rbc = {k: (list(v) if isinstance(v, list) else v) for k, v in (rbc or {}).items()}
     strict = s.strict
@@ -1064,10 +1099,13 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         t0 = time.monotonic()
         stale = 0
         it = -1
+        stop = "iterations"  # why the search ended: iterations, complete, stale or time
         for it in range(iters):
             if time.monotonic() - t0 > time_limit:
+                stop = "time"
                 break
             if all(len(e) == 2 for e in s.m.edges.values()) or stale > STALE[0]:
+                stop = "complete" if stale <= STALE[0] else "stale"
                 break
             # Prefer recent finds: they tend to sit deeper in the body.
             pick = corpus[-1 - min(int(rng.expovariate(0.15)), len(corpus) - 1)] if rng.random() < 0.6 else rng.choice(corpus)
@@ -1117,7 +1155,7 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         out = dict(function=name, base_cases=len(base), total=total, both_before=start_both, both_after=both,
                    resumed_cases=resumed, both_resumed=resumed_both,
                    cases=accepted, unreached=unreached, divergences=base_divergences + divergences,
-                   iterations=it + 1, seconds=round(time.monotonic() - t0, 1))
+                   iterations=it + 1, seconds=round(time.monotonic() - t0, 1), stop=stop)
         if cfg.overlay:
             out.update(rejected=rejected, base_faults=base_faults)
         return out
@@ -1140,6 +1178,9 @@ def main(argv=None, cfg=None, out_default=None):
     p.add_argument("--strict-domain", action="store_true",
                    help="libbtdm_app round 2: per-callback results, no forged pointers, argument classes; "
                         "reject new cases on which retail asserts or loads from .text")
+    p.add_argument("--require-iteration-bound", action="store_true",
+                   help="fail (exit 2, write no pool) if the --seconds cap ends the search before its iteration "
+                        "budget, stale limit or full coverage: such a pool would depend on host speed")
     a = p.parse_args(argv)
     cfg = cfg or config_for(a.name)
     out = a.out or HERE / cfg.directory
@@ -1156,6 +1197,10 @@ def main(argv=None, cfg=None, out_default=None):
         print(json.dumps(r["divergences"][:3], default=str)[:3000], file=sys.stderr)
     if a.divergences:
         a.divergences.write_text(json.dumps(r["divergences"], default=str) + "\n")
+    if a.require_iteration_bound and r.get("stop") == "time":
+        print(f"{a.name}: the {a.seconds:g} s cap ended the search after {r['iterations']} of "
+              f"{a.iters} iterations; no pool written (--require-iteration-bound)", file=sys.stderr)
+        raise SystemExit(2)
     if a.write and r["cases"]:
         out.mkdir(exist_ok=True)
         (out / f"{a.name}.json").write_text(json.dumps(

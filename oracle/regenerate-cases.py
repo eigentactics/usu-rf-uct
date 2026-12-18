@@ -77,6 +77,7 @@ def rv32_commands(entries):
     (the manifest may say "seed": null) and are never regenerated."""
     hand = [e for e in entries if e["generator"] == "hand"]
     groups = collections.defaultdict(list)
+    extra = {}
     for e in entries:
         if e["generator"] == "hand":
             continue
@@ -85,6 +86,10 @@ def rv32_commands(entries):
             raise SystemExit(f"case-manifest.json: {e['file']}: generator {e['generator']!r} needs an "
                              f"integer seed, not {seed!r}")
         groups[(e["generator"], str(Path(e["file"]).parent), seed)].append(e["function"])
+        if e.get("args"):
+            if not (isinstance(e["args"], list) and all(isinstance(a, str) for a in e["args"])):
+                raise SystemExit(f"case-manifest.json: {e['file']}: \"args\" must be a list of strings")
+            extra[e["function"]] = list(e["args"])
     if hand:
         yield ["#", f"{len(hand)} hand-written RV32 case file(s) are shipped in the tree (not searched)"]
     for (gen, directory, seed), names in sorted(groups.items()):
@@ -92,7 +97,9 @@ def rv32_commands(entries):
         py = [sys.executable, "-B"]
         if gen == "case_search.py":
             for n in names:
-                yield [*py, str(RV / gen), n, "--seed", str(seed), "--out", str(out), "--write"]
+                # An entry may pin the search budget ("args", e.g. ["--iters", "20000", "--seconds", "1800"]):
+                # an iteration-bound search regenerates the same pool on any host (evidence/c3-snowball-02).
+                yield [*py, str(RV / gen), n, "--seed", str(seed), "--out", str(out), "--write", *extra.get(n, [])]
         elif gen in ("mesh_cases.py", "sc_cases.py"):
             for n in names:
                 src = ledger_source(n)

@@ -181,7 +181,10 @@ BTDM_SEARCH_FAMILIES = ("wave53", "wave54", "wave55", "wave56", "wave57")
 PHY_SEARCH_DIRS = {"wave43": "phy_cases", "wave44": "phy_cases", "wave52": "rftest_cases",
                    # libpp (wave31, wave39..42) and libcoexist (wave45)
                    **dict.fromkeys(("wave31", "wave39", "wave40", "wave41", "wave42"), "pp_cases"),
-                   "wave45": "coex_cases"}
+                   "wave45": "coex_cases",
+                   # libespnow (wave48; the family also holds a few smartconfig bodies, which
+                   # have no file there and so get no searched cases)
+                   "wave48": "espnow_cases"}
 
 
 def phy_bufs(family, arena):

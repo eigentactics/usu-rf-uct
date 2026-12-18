@@ -42349,16 +42349,22 @@
       "section": ".text.esp_now_add_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_add_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_add_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_add_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_add_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_add_peer.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_deinit": {
       "archive": "libespnow.a",
@@ -42367,16 +42373,22 @@
       "section": ".text.esp_now_deinit",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_deinit) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_deinit) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_deinit.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/8",
-      "evidence_strength": "partial",
+      "branch_coverage": "4/8",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_deinit.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_deinit.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x36",
+        "0x3c",
+        "0x86",
+        "0x8c"
+      ]
     },
     "esp_now_del_peer": {
       "archive": "libespnow.a",
@@ -42385,16 +42397,22 @@
       "section": ".text.esp_now_del_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_del_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_del_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_del_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_del_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_del_peer.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_fetch_peer": {
       "archive": "libespnow.a",
@@ -42403,16 +42421,22 @@
       "section": ".text.esp_now_fetch_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_fetch_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_fetch_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_fetch_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_fetch_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_fetch_peer.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x42",
+        "0x48",
+        "0x96",
+        "0x9c"
+      ]
     },
     "esp_now_get_peer": {
       "archive": "libespnow.a",
@@ -42421,16 +42445,22 @@
       "section": ".text.esp_now_get_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_get_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_get_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_get_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_get_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_get_peer.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x42",
+        "0x48",
+        "0x96",
+        "0x9c"
+      ]
     },
     "esp_now_get_peer_num": {
       "archive": "libespnow.a",
@@ -42439,16 +42469,22 @@
       "section": ".text.esp_now_get_peer_num",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_get_peer_num) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_get_peer_num) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_get_peer_num.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/7",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_get_peer_num.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_get_peer_num.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_get_user_oui": {
       "archive": "libespnow.a",
@@ -42457,16 +42493,20 @@
       "section": ".text.esp_now_get_user_oui",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_get_user_oui) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_get_user_oui) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_get_user_oui.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "1/4",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/4",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_get_user_oui.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_get_user_oui.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44"
+      ]
     },
     "esp_now_get_version": {
       "archive": "libespnow.a",
@@ -42475,16 +42515,20 @@
       "section": ".text.esp_now_get_version",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_get_version) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_get_version) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_get_version.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "1/4",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/4",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_get_version.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_get_version.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44"
+      ]
     },
     "esp_now_init": {
       "archive": "libespnow.a",
@@ -42493,16 +42537,26 @@
       "section": ".text.esp_now_init",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "5/14",
-      "evidence_strength": "partial",
+      "branch_coverage": "6/14",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_init.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_init.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x11c",
+        "0x122",
+        "0x38",
+        "0x3e",
+        "0x8c",
+        "0x92",
+        "0xd2",
+        "0xd8"
+      ]
     },
     "esp_now_is_peer_exist": {
       "archive": "libespnow.a",
@@ -42511,16 +42565,22 @@
       "section": ".text.esp_now_is_peer_exist",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_is_peer_exist) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_is_peer_exist) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_is_peer_exist.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_is_peer_exist.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_is_peer_exist.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x34",
+        "0x3a",
+        "0x86",
+        "0x8c"
+      ]
     },
     "esp_now_mod_peer": {
       "archive": "libespnow.a",
@@ -42529,16 +42589,22 @@
       "section": ".text.esp_now_mod_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_mod_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_mod_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_mod_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_mod_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_mod_peer.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_register_recv_cb": {
       "archive": "libespnow.a",
@@ -42547,16 +42613,22 @@
       "section": ".text.esp_now_register_recv_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_register_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_register_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_register_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_register_recv_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_register_recv_cb.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_register_send_cb": {
       "archive": "libespnow.a",
@@ -42565,16 +42637,22 @@
       "section": ".text.esp_now_register_send_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_register_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_register_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_register_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_register_send_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_register_send_cb.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_remain_on_channel": {
       "archive": "libespnow.a",
@@ -42601,16 +42679,24 @@
       "section": ".text.esp_now_send",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_send.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "6/13",
-      "evidence_strength": "partial",
+      "branch_coverage": "7/13",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_send.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_send.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand_sta_workloads",
+      "infeasible_sites": [
+        "0x11c",
+        "0x122",
+        "0x48",
+        "0x4e",
+        "0xa4",
+        "0xaa"
+      ]
     },
     "esp_now_set_peer_rate_config": {
       "archive": "libespnow.a",
@@ -42619,16 +42705,32 @@
       "section": ".text.esp_now_set_peer_rate_config",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_set_peer_rate_config) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_set_peer_rate_config) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 1 of 31 branch sites",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "14/31",
-      "evidence_strength": "partial",
+      "branch_coverage": "17/31",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_set_peer_rate_config.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_set_peer_rate_config.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x13e",
+        "0x144",
+        "0x16a",
+        "0x170",
+        "0x19e",
+        "0x1a4",
+        "0x204",
+        "0x20a",
+        "0x42",
+        "0x48",
+        "0x98",
+        "0x9e",
+        "0xec",
+        "0xf2"
+      ]
     },
     "esp_now_set_pmk": {
       "archive": "libespnow.a",
@@ -42637,16 +42739,22 @@
       "section": ".text.esp_now_set_pmk",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_set_pmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_set_pmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_pmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_set_pmk.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_set_pmk.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_set_user_oui": {
       "archive": "libespnow.a",
@@ -42655,16 +42763,20 @@
       "section": ".text.esp_now_set_user_oui",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_set_user_oui) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_set_user_oui) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_user_oui.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "1/4",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/4",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_set_user_oui.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_set_user_oui.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44"
+      ]
     },
     "esp_now_set_wake_window": {
       "archive": "libespnow.a",
@@ -42673,16 +42785,22 @@
       "section": ".text.esp_now_set_wake_window",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_set_wake_window) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_set_wake_window) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_set_wake_window.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_set_wake_window.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_set_wake_window.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x3e",
+        "0x44",
+        "0x90",
+        "0x96"
+      ]
     },
     "esp_now_switch_channel_tx": {
       "archive": "libespnow.a",
@@ -42691,16 +42809,20 @@
       "section": ".text.esp_now_switch_channel_tx",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_switch_channel_tx) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_switch_channel_tx) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_switch_channel_tx.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 3 of 10 branch sites",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "5/10",
-      "evidence_strength": "partial",
+      "branch_coverage": "8/10",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_switch_channel_tx.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_switch_channel_tx.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x8a",
+        "0x90"
+      ]
     },
     "esp_now_unregister_recv_cb": {
       "archive": "libespnow.a",
@@ -42709,16 +42831,22 @@
       "section": ".text.esp_now_unregister_recv_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_unregister_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_unregister_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_unregister_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_unregister_recv_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_unregister_recv_cb.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller cand3_espnow",
+      "infeasible_sites": [
+        "0x3a",
+        "0x40",
+        "0x88",
+        "0x8e"
+      ]
     },
     "esp_now_unregister_send_cb": {
       "archive": "libespnow.a",
@@ -42727,16 +42855,22 @@
       "section": ".text.esp_now_unregister_send_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole espnow.o(esp_now_unregister_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole espnow.o(esp_now_unregister_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_unregister_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/7",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/7",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_unregister_send_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_now_unregister_send_cb.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller reach_espnow_sweep",
+      "infeasible_sites": [
+        "0x3a",
+        "0x40",
+        "0x88",
+        "0x8e"
+      ]
     },
     "mt_add_peer": {
       "archive": "libespnow.a",
@@ -42780,16 +42914,20 @@
       "section": ".text.mt_copy_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_copy_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_copy_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_copy_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_copy_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_copy_peer.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller mt_get_peer"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller mt_get_peer",
+      "infeasible_sites": [
+        "0x84",
+        "0x8a"
+      ]
     },
     "mt_deinit": {
       "archive": "libespnow.a",
@@ -42816,16 +42954,20 @@
       "section": ".text.mt_del_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_del_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_del_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_del_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "9/11",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_del_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_del_peer.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_del_peer"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_del_peer",
+      "infeasible_sites": [
+        "0x20",
+        "0x26"
+      ]
     },
     "mt_fetch_peer": {
       "archive": "libespnow.a",
@@ -42834,16 +42976,20 @@
       "section": ".text.mt_fetch_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_fetch_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_fetch_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_fetch_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "6/8",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_fetch_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_fetch_peer.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_fetch_peer"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_fetch_peer",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_get_key_idx.constprop.0": {
       "archive": "libespnow.a",
@@ -42852,16 +42998,20 @@
       "section": ".text.mt_get_key_idx.constprop.0",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_key_idx.constprop.0) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_key_idx.constprop.0) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_key_idx.constprop.0.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/5",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/5",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_key_idx.constprop.0.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_key_idx.constprop.0.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller mt_set_lmk_impl"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller mt_set_lmk_impl",
+      "infeasible_sites": [
+        "0x4a",
+        "0x56"
+      ]
     },
     "mt_get_lmk": {
       "archive": "libespnow.a",
@@ -42870,16 +43020,20 @@
       "section": ".text.mt_get_lmk",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c; 0 remaining exec sections in libespnow.a. 2026-12-06 audit: oracle cases never executed 2 of 5 branch sites",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/5",
-      "evidence_strength": "partial",
+      "branch_coverage": "3/5",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_lmk.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_lmk.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller get_iav_key"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller get_iav_key",
+      "infeasible_sites": [
+        "0x14",
+        "0x1a"
+      ]
     },
     "mt_get_peer": {
       "archive": "libespnow.a",
@@ -42888,16 +43042,20 @@
       "section": ".text.mt_get_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "3/6",
-      "evidence_strength": "partial",
+      "branch_coverage": "4/6",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_peer.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_get_peer"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_get_peer",
+      "infeasible_sites": [
+        "0x22",
+        "0x28"
+      ]
     },
     "mt_get_peer_info": {
       "archive": "libespnow.a",
@@ -42906,16 +43064,20 @@
       "section": ".text.mt_get_peer_info",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_peer_info) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_peer_info) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_info.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_info.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_peer_info.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_switch_channel_tx"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_switch_channel_tx",
+      "infeasible_sites": [
+        "0x12",
+        "0x18"
+      ]
     },
     "mt_get_peer_num": {
       "archive": "libespnow.a",
@@ -42924,16 +43086,20 @@
       "section": ".text.mt_get_peer_num",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_peer_num) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_peer_num) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_num.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_peer_num.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_peer_num.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_get_peer_num"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_get_peer_num",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_get_user_oui": {
       "archive": "libespnow.a",
@@ -42942,16 +43108,20 @@
       "section": ".text.mt_get_user_oui",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_user_oui) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_user_oui) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_user_oui.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_user_oui.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_user_oui.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_get_user_oui"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_get_user_oui",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_get_version": {
       "archive": "libespnow.a",
@@ -42960,16 +43130,20 @@
       "section": ".text.mt_get_version",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_get_version) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_get_version) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_get_version.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_get_version.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_get_version.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_get_version"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_get_version",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_init": {
       "archive": "libespnow.a",
@@ -42978,16 +43152,22 @@
       "section": ".text.mt_init",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_init) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_init.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/6",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_init.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_init.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_init"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_init",
+      "infeasible_sites": [
+        "0x5e",
+        "0x64",
+        "0xcc",
+        "0xd2"
+      ]
     },
     "mt_is_peer_exist": {
       "archive": "libespnow.a",
@@ -42996,16 +43176,20 @@
       "section": ".text.mt_is_peer_exist",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_is_peer_exist) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_is_peer_exist) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_is_peer_exist.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_is_peer_exist.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_is_peer_exist.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller mt_add_peer"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller mt_add_peer",
+      "infeasible_sites": [
+        "0x14",
+        "0x1a"
+      ]
     },
     "mt_mod_peer": {
       "archive": "libespnow.a",
@@ -43014,16 +43198,24 @@
       "section": ".text.mt_mod_peer",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_mod_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_mod_peer) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_mod_peer.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "10/16",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_mod_peer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_mod_peer.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_mod_peer"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_mod_peer",
+      "infeasible_sites": [
+        "0x156",
+        "0x15c",
+        "0x19c",
+        "0x1a2",
+        "0x1e",
+        "0x24"
+      ]
     },
     "mt_recv_cb": {
       "archive": "libespnow.a",
@@ -43050,16 +43242,20 @@
       "section": ".text.mt_register_recv_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_register_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_register_recv_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_register_recv_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_register_recv_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_register_recv_cb.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_register_recv_cb"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_register_recv_cb",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_register_send_cb": {
       "archive": "libespnow.a",
@@ -43068,16 +43264,20 @@
       "section": ".text.mt_register_send_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_register_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_register_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_register_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_register_send_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_register_send_cb.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_register_send_cb"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_register_send_cb",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_send": {
       "archive": "libespnow.a",
@@ -43086,16 +43286,22 @@
       "section": ".text.mt_send",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_send) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "11/15",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_send.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_send"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_send",
+      "infeasible_sites": [
+        "0x32",
+        "0x38",
+        "0xbe",
+        "0xc4"
+      ]
     },
     "mt_send_cb": {
       "archive": "libespnow.a",
@@ -43104,16 +43310,22 @@
       "section": ".text.mt_send_cb",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_send_cb) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/7",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_send_cb.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller 0x40041658"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller 0x40041658",
+      "infeasible_sites": [
+        "0x2e",
+        "0x34",
+        "0x6c",
+        "0x72"
+      ]
     },
     "mt_set_lmk": {
       "archive": "libespnow.a",
@@ -43122,17 +43334,21 @@
       "section": ".text.mt_set_lmk",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 48: retired whole manatick.o(mt_set_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_set_lmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "6/8",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_lmk.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0xa8",
+        "0xae"
+      ]
     },
     "mt_set_peer_rate_config": {
       "archive": "libespnow.a",
@@ -43141,16 +43357,32 @@
       "section": ".text.mt_set_peer_rate_config",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_set_peer_rate_config) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_set_peer_rate_config) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "38/52",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_set_peer_rate_config.json",
-      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_set_peer_rate_config"
+      "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_set_peer_rate_config",
+      "infeasible_sites": [
+        "0x14a",
+        "0x152",
+        "0x1a6",
+        "0x1ae",
+        "0x1ee",
+        "0x1f6",
+        "0x23c",
+        "0x244",
+        "0x282",
+        "0x28a",
+        "0x86",
+        "0x8c",
+        "0xc8",
+        "0xce"
+      ]
     },
     "mt_set_pmk": {
       "archive": "libespnow.a",
@@ -43159,16 +43391,20 @@
       "section": ".text.mt_set_pmk",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_set_pmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_set_pmk) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_pmk.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_pmk.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_set_pmk.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_set_pmk"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_set_pmk",
+      "infeasible_sites": [
+        "0x1a",
+        "0x20"
+      ]
     },
     "mt_set_user_oui": {
       "archive": "libespnow.a",
@@ -43195,12 +43431,12 @@
       "section": ".text.mt_set_wake_window",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_set_wake_window) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
+      "contract": "Wave 48: retired whole manatick.o(mt_set_wake_window) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_wake_window.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "1/2",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_wake_window.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_set_wake_window.json",
