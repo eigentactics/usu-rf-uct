@@ -267,3 +267,40 @@ mesh ID).
 - libpp's offchan_in_progress@lmac.o was also reached. It is outside this archive's fence, so it is
   not promoted here.
 - Strength labels are unchanged.
+
+## Two-node mesh rounds: scenario b (2026-12-18)
+
+The plan, radio limits and privacy are the same as for scenario a.
+
+**Workload.** `C3_MESH_SCENARIO=b`: the roles are swapped. The peer is the fixed root (`C3_PEER_MESH_ROOT`,
+no router), and the board under test joins as its layer-2 child. Steps:
+- the board pings the root;
+- the root stops its mesh for 25 s ("c3m leave soft 25"); the board loses its parent, scans on
+  channel 1 and rejoins, then pings;
+- the root resets abruptly ("c3m leave hard"); the board loses its parent and rejoins, then pings;
+- parent-BSSID, layer and node-count queries.
+
+**Round `meshscen-b-20261218T183611`.**
+- Retail, the archive-out source image with `C3_COVERAGE=libmesh.a`, and the uninstrumented
+  archive-out image all passed, with 19/19 `CAND` lines matching (`meshscen/audits-and-parity.json`,
+  which now holds both rounds).
+- Builds: 2,011 linked ledger bodies, 0 retail-owned, 0 retail Wi-Fi code bytes; shadow, data and
+  graded-built audits: 0 findings.
+- The 25 s outage did not reach the stack's no-parent-found event (CANDINFO `no_parent=0`). That arm
+  needs a longer outage, in a later round.
+
+**Result.** 43 libmesh candidates are now `whole` (`reach_receipts.py promote`):
+- parent selection and scanning: esp_mesh_parent_select, mesh_select_parent,
+  mesh_select_parent_try_rssi, mesh_select_router, mesh_select_set_ignore, mesh_parent_insert_candidate,
+  mesh_parent_select_done, esp_mesh_scan_done, esp_mesh_scan_done_get_channel;
+- network events: mesh_nwk_process_look_for_network, mesh_nwk_check_no_parent_found,
+  mesh_nwk_process_rootless, mesh_nwk_process_scan_done, mesh_nwk_process_scan_request,
+  mesh_nwk_change_layer, mesh_nwk_process_ie_change, mesh_node_process_disconnect;
+- the AP list and the IE: esp_mesh_ap_enqueue, esp_mesh_ap_list_find, mesh_update_ie_rssi;
+- route announce: route_announce_timer_start, route_announce_timeout_process, mesh_timer_route_announce,
+  mesh_route_announce_timeout;
+- xon: mesh_xon_process_disconnected, mesh_xon_process_expired;
+- and 19 more. The receipts in `tools/reach-receipts/` list every body.
+
+mesh_select_parent is `revoked` (known-divergent C, as the top-level README lists). Its board reach is
+real, but its strength stays `revoked`. No strength label changed.

@@ -15,4 +15,7 @@ if(C3_PEER_MESH)
         target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_PEER_MESH_ID_BYTES=${mesh_id}"
             "C3_PEER_MESH_PSK=\"${C3_PEER_MESH_PSK}\"")
     endif()
+    if(C3_PEER_MESH_ROOT)
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_MESH_ROOT)
+    endif()
 endif()

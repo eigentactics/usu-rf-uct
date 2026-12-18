@@ -102,6 +102,9 @@ mesh_children=${C3_MESH_CHILDREN:-1}
 # environment (random per round, never committed) and C3_SCAN_CHANNEL 1 or 6.
 mesh_scenarios=${C3_MESH_SCENARIOS:-OFF}
 mesh_scenario=${C3_MESH_SCENARIO:-a}
+# C3_STATE_DUMP_DIR (opt-in, c3-snowball-08 option ii): tools/mesh_state_dump/gen.py output, linked into
+# the RETAIL image only, so the dumped entry state is retail's own.
+state_dump=${C3_STATE_DUMP_DIR:-}
 ftm=${C3_FTM:-OFF}
 api_smoke=${C3_API_LINK_SMOKE:-OFF}
 # Optional semicolon-separated subset of the cumulative selection to build from the Rust pilot.
@@ -209,12 +212,12 @@ fi
 for role in retail removed; do
     build_dir="$out/$role"
     variant=(-D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_HELPERS= -D C3_RUST_HELPERS= -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE=
-             -D C3_ARCHIVE_OUT= -D C3_WRAP_TRACE_DIR=)
+             -D C3_ARCHIVE_OUT= -D C3_WRAP_TRACE_DIR= -D "C3_STATE_DUMP_DIR=$state_dump")
     if [[ $role == removed ]]; then
         variant=(-D C3_BULK_SCAN_API=ON -D C3_QUEUE_WRAPPERS=ON -D "C3_RATE_HELPERS=$selection" -D "C3_RUST_HELPERS=$rust_helpers"
                  -D "C3_FREE_BSS_SOURCE=$PWD/targets/esp32c3/baseline/main/free_bss_info.c"
                  -D "C3_CLEAR_BSS_SOURCE=$PWD/targets/esp32c3/baseline/main/clear_bss_queue.c"
-                 -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace"
+                 -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D C3_STATE_DUMP_DIR=
                  -D "C3_ROM_OVERRIDE=$rom_override" -D "C3_ROM_OVERRIDE_TABLES=${C3_ROM_OVERRIDE_TABLES:-rom}"
                  -D "C3_ROM_OVERRIDE_ONLY=${C3_ROM_OVERRIDE_ONLY:-}" -D "C3_ROM_OVERRIDE_EXCLUDE=${C3_ROM_OVERRIDE_EXCLUDE:-}"
                  -D "C3_ROM_OVERRIDE_IRAM=${C3_ROM_OVERRIDE_IRAM:-ON}")

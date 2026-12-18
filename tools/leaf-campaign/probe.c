@@ -1241,10 +1241,20 @@ static const uint8_t scen_mesh_id[6] = {C3_MESH_SCEN_ID_BYTES};
 static volatile unsigned scen_child_joins, scen_child_leaves;
 static volatile bool scen_child;
 static uint8_t scen_child_mac[6];
+static volatile bool scen_parent;
+static volatile unsigned scen_parent_joins, scen_parent_losses, scen_no_parent;
 static void scen_on_mesh(void *arg, esp_event_base_t base, int32_t id, void *data)
 {
     (void)arg; (void)base;
-    if (id == MESH_EVENT_CHILD_CONNECTED) {
+    if (id == MESH_EVENT_PARENT_CONNECTED) {
+        scen_parent = true;
+        scen_parent_joins++;
+    } else if (id == MESH_EVENT_PARENT_DISCONNECTED) {
+        scen_parent = false;
+        scen_parent_losses++;
+    } else if (id == MESH_EVENT_NO_PARENT_FOUND) {
+        scen_no_parent++;
+    } else if (id == MESH_EVENT_CHILD_CONNECTED) {
         memcpy(scen_child_mac, ((const mesh_event_child_connected_t *)data)->mac, 6);
         scen_child = true;
         scen_child_joins++;
@@ -1356,12 +1366,77 @@ static esp_err_t mesh_scenario_a(void)
     return ESP_OK;
 }
 
+// Scenario b: roles swapped. The peer is the fixed root and this board joins as its child; then
+// the parent goes away, gracefully for 25 s (long enough for no-parent-found and parent reselection
+// scans on channel 1) and then abruptly (peer reset), and this board rejoins each time.
+static esp_err_t scen_send_root(const char *text)
+{
+    mesh_data_t data = {.data = (uint8_t *)text, .size = strlen(text) + 1, .proto = MESH_PROTO_BIN,
+                        .tos = MESH_TOS_P2P};
+    return esp_mesh_send(NULL, &data, MESH_DATA_P2P, NULL, 0);
+}
+
+static unsigned scen_root_pings(unsigned base, unsigned count)
+{
+    unsigned pongs = 0;
+    for (unsigned n = base; n < base + count && scen_parent; n++) {
+        char text[24];
+        snprintf(text, sizeof text, "c3m ping %u", n);
+        if (scen_send_root(text) == ESP_OK) {
+            snprintf(text, sizeof text, "c3m pong %u", n);
+            pongs += scen_expect(text, 30);
+        }
+    }
+    return pongs;
+}
+
+static void scen_child_queries(const char *when)
+{
+    mesh_addr_t parent = {0};
+    esp_err_t err = esp_mesh_get_parent_bssid(&parent);
+    printf("CANDINFO mesh %s parent err=0x%x layer=%d root=%d active=%d total=%d\n", when, (unsigned)err,
+           esp_mesh_get_layer(), esp_mesh_is_root(), esp_mesh_is_device_active(), esp_mesh_get_total_node_num());
+}
+
+static esp_err_t mesh_scenario_b(void)
+{
+    bool joined = scen_wait(&scen_parent, true, 900);
+    printf("CAND scen-b parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    unsigned pongs = scen_root_pings(0, 3);
+    printf("CAND scen-b data pongs=%d\n", pongs > 0);
+    scen_child_queries("joined");
+    printf("CAND scen-b root stop err=0x%x\n", (unsigned)scen_send_root("c3m leave soft 25"));
+    bool lost = scen_wait(&scen_parent, false, 300);
+    scen_child_queries("parent lost");
+    bool back = scen_wait(&scen_parent, true, 1200);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    unsigned pongs2 = scen_root_pings(10, 3);
+    printf("CAND scen-b soft lost=%d rejoined=%d pongs=%d\n", lost, back, pongs2 > 0);
+    printf("CAND scen-b root reset err=0x%x\n", (unsigned)scen_send_root("c3m leave hard"));
+    bool lost2 = scen_wait(&scen_parent, false, 600);
+    scen_child_queries("parent reset");
+    bool back2 = scen_wait(&scen_parent, true, 1200);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    unsigned pongs3 = scen_root_pings(20, 3);
+    printf("CAND scen-b hard lost=%d rejoined=%d pongs=%d\n", lost2, back2, pongs3 > 0);
+    scen_child_queries("end");
+    printf("CANDINFO scen-b parent joins=%u losses=%u no_parent=%u\n", scen_parent_joins, scen_parent_losses,
+           scen_no_parent);
+    ESP_RETURN_ON_FALSE(pongs && lost && back && pongs2 && lost2 && back2 && pongs3, ESP_FAIL, "scen",
+                        "scenario b incomplete");
+    return ESP_OK;
+}
+
 static esp_err_t mesh_scenario_body(void)
 {
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
+#if !defined(C3_MESH_SCENARIO_B)  // scenario b: this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
+#endif
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
     SCEN_CHECK(esp_mesh_set_max_layer(2), "scen mesh max layer");
     SCEN_CHECK(esp_mesh_disable_ps(), "scen mesh ps off");
@@ -1387,6 +1462,8 @@ static esp_err_t mesh_scenario_body(void)
     esp_err_t status = ESP_ERR_NOT_SUPPORTED;
 #if defined(C3_MESH_SCENARIO_A)
     status = mesh_scenario_a();
+#elif defined(C3_MESH_SCENARIO_B)
+    status = mesh_scenario_b();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);
@@ -1589,6 +1666,10 @@ esp_err_t rate_probe(void)
 #ifdef C3_WRAP_TRACE
     extern void c3_wrap_trace_dump(void);  // generated by tools/wrap_trace.py
     c3_wrap_trace_dump();
+#endif
+#ifdef C3_STATE_DUMP
+    extern void c3_state_dump_print(void);  // generated by tools/mesh_state_dump/gen.py
+    c3_state_dump_print();
 #endif
     return status;
 }

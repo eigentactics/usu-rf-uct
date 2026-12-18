@@ -44,5 +44,6 @@ set(C3_PEER_MESH_PSK "$ENV{C3_PEER_MESH_PSK}" CACHE STRING "Mesh-AP password for
 if(NOT C3_PEER_MESH_ID STREQUAL "" AND (NOT C3_PEER_MESH_ID MATCHES "^[0-9a-f][26ae]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$" OR C3_PEER_MESH_PSK STREQUAL ""))
     message(FATAL_ERROR "C3_PEER_MESH_ID must be a locally administered lower-case MAC and needs C3_PEER_MESH_PSK")
 endif()
+option(C3_PEER_MESH_ROOT "Mesh scenarios: the peer is the fixed root (scenario b)" OFF)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)
