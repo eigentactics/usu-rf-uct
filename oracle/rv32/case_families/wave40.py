@@ -395,6 +395,19 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w40.RET_MAP["hal_mac_rx_read_rxdscrnext"], pack("<I", rxdscrnext)),
                 (w40.RET_MAP["hal_mac_rx_get_last_dscr"], pack("<I", last_dscr)),
             ])
+        # The reload poll never sees the reload (hal_mac_rx_is_dscr_reload's return slot reads 1 on
+        # every poll, verify.py read_seq): the 100001-poll budget runs out, 0xc0 falls through and
+        # wdev_dump_rx_linked_list runs. In domain: the C3 TRM does not bound the reload time
+        # (hardware ruling, coordinator 2026-12-18).
+        yield _targets.with_read_seq(case((rx_dscr, rx_dscr2), [
+            *wdev_base,
+            (arena + 0x2020, pack("<I", rx_dscr)),
+            (rx_dscr, pack("<IIII", 0x80080040, rx_buf, rx_dscr2, 0)),
+            (rx_dscr2, pack("<IIII", 0x80080040, rx_buf, 0, 0)),
+            (w40.RET_MAP["hal_mac_rx_is_dscr_reload"], pack("<I", 1)),
+            (w40.RET_MAP["hal_mac_rx_read_rxdscrnext"], pack("<I", rx_dscr2)),
+            (w40.RET_MAP["hal_mac_rx_get_last_dscr"], pack("<I", rx_dscr2)),
+        ]), {w40.RET_MAP["hal_mac_rx_is_dscr_reload"]: [1]})
         # Round 3: descriptor words with bits 30/29 and bit 0 set and odd size fields, so the
         # owner/eof/suberr masks and the size masks show in the rewritten word and in the
         # sentinel written at buf + size; two buffers so each descriptor's sentinel lands apart.

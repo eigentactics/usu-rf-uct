@@ -138,7 +138,17 @@ READ_SEQ_TARGETS = frozenset({
     # getters (coex_schm_lock) between 0x46 and 0x68 and the esp_timer task's pm_off_channel clears
     # +15 meanwhile (strength/DOMAINS.md).
     "pm_coex_tbtt_process",
+    # wDev_AppendRxBlocks's rx-descriptor reload poll (0xb4..0xc0): the MAC never reports the reload
+    # within the 100001-poll budget (register values unconstrained by the C3 TRM: hardware ruling,
+    # coordinator 2026-12-18), so the budget runs out and 0xc0 falls through to the list dump.
+    "wDev_AppendRxBlocks",
 })
+# Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
+# poll loop whose budget runs out in a case needs the whole budget emulated.
+INSTRUCTION_BOUNDS = {
+    # wDev_AppendRxBlocks: 100001 reload polls (0xb4..0xc0) in the budget-exhausted read_seq case.
+    "wDev_AppendRxBlocks": 2_000_000,
+}
 # Opt-out only: body name -> (written reason, ((lo, hi), ...) inclusive address ranges whose
 # loads are left out of the comparison for that body). Empty: the whole-ledger survey found
 # no body whose MMIO load trace differs. An entry may only mask a nondeterministic or
@@ -770,6 +780,8 @@ class Machine(shared.Machine):
         if self._rom:
             self._rom.finish()
         self.read_seq, self._read_seq_n = None, {}
+        if name in INSTRUCTION_BOUNDS:
+            self.instruction_bound = INSTRUCTION_BOUNDS[name]
         if name in READ_SEQ_TARGETS:
             # After every family read model, before record_mmio_load: the sequence wins.
             self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self.read_seq_read, begin=1, end=0)
@@ -6250,7 +6262,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x26e, 0x274},  # libnet80211: 6 one-way, not reached by fixture cases (no case_search.py config)
         "rcReachRetryLimit": {0xa, 0x44},  # libpp: 2 one-way, not reached by case_search.py search
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
-        "wDev_AppendRxBlocks": {0xc0},  # libpp: 1 one-way, not reached by case_search.py search
         "wDev_IndicateAmpdu": {0x6c},  # libpp: 1 one-way, not reached by case_search.py search
         "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0
         "ppRecycleRxPkt": {0x32},  # libpp: (a) assert/hang exit 0x32

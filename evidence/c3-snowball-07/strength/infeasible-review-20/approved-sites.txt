@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, pm_coex.o,
+# .text.pm_coex_recalculate_wifi_time_slice, offsets from section start. Reviewer: independent reviewer (infeasible-review-20).
+0x34  bnez s1,.L38      fall-through arm (force==0, -> 0x36) infeasible; taken arm live
+0x4c  bltu s4,a5,.L36   instruction unreachable: both arms infeasible
+0x50  bne a5,s4,.L38    instruction unreachable: both arms infeasible
+0x54  bltu s3,a4,.L36   instruction unreachable: both arms infeasible
