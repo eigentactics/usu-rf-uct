@@ -19158,11 +19158,12 @@
       "evidence": "evidence/gemini-trial-01-wave33-board/link-audit.json",
       "contract": "RV32-verified replacement for pm_coex_recalculate_wifi_time_slice in libpp.a(pm_coex.o) (Wave 33); the paired ESP32-C3 board run of wave33 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "9/10",
+      "branch_coverage": "5/10",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/pm_coex_recalculate_wifi_time_slice.json",
-      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: trace observation in c3-snowball-07/libpp-coex-trace-wpa2-20261218T114119 (2026-12-18), caller pm_coex_update_wifi_time_slice_state"
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: trace observation in c3-snowball-07/libpp-coex-trace-wpa2-20261218T114119 (2026-12-18), caller pm_coex_update_wifi_time_slice_state",
+      "notes": "2026-12-18 reproduction: branch_coverage 9/10 -> 5/10 (today's oracle, raw receipt)."
     },
     "pm_coex_update_wifi_time_slice_state": {
       "archive": "libpp.a",
