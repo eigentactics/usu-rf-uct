@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Independent reviewer approvals, package 3 (started / on_channel), review 11
+# Identity: libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, member pm.o,
+#           section .text.pm_coex_tbtt_process, function pm_coex_tbtt_process (section offset 0)
+# Domain: after esp_wifi_init() returned ESP_OK (default OS adapter and crypto table), with the coordinator rulings.
+#         Lemma M is assumed (g_mesh_is_started == 0).
+pm_coex_tbtt_process+0x7c  taken (lbu 14(s0)==0 -> 0x8a)    INFEASIBLE  approved
+pm_coex_tbtt_process+0xf8  taken (lbu 14(s0)==0 -> 0x106)   INFEASIBLE  approved
+pm_coex_tbtt_process+0x11e taken (lbu 15(s0)==0 -> 0x13a)   INFEASIBLE  approved
+# Conditions on the approval: see REVIEW.md "Required amendments". The proof must be amended before these count as
+# strong, so that its non-ppTask indirect-call enumeration is complete. The conclusion does not change.

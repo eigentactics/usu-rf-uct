@@ -1,0 +1,355 @@
+[
+ {
+  "func": "wifi_gpio_debug",
+  "entry": {
+   "a4": 0
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "ppRegisterTxCallback",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pp.o",
+  "entry": {
+   "a4": 384
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_set_state",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a3": 128
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".text.pm_set_state",
+    "addr": "0x2c",
+    "detail": "call wifi_gpio_debug a3=[('P', 128)]"
+   }
+  ]
+ },
+ {
+  "func": "wifi_gpio_debug",
+  "entry": {
+   "a3": 128
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "pm_save_tbtt_info",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.23",
+    "addr": "0x18",
+    "detail": "sb a5,470(s0) ea=470 w=1"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.23",
+    "addr": "0x1e",
+    "detail": "sb a5,471(s0) ea=471 w=1"
+   }
+  ]
+ },
+ {
+  "func": "pm_on_coex_schm_status_config",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".text.pm_on_coex_schm_status_config",
+    "addr": "0x10",
+    "detail": "call pm_get_connectionless_status a5=[('P', 0)]"
+   }
+  ]
+ },
+ {
+  "func": "pm_get_connectionless_status",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_go_to_wake",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_enable_dream_timer",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_enable_disconnected_sleep_delay_timer",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_enable_beacon_monitor_timer",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.28",
+    "addr": "0x64",
+    "detail": "call indirect:a5[ptr_beacon_offset_funcs->16] a0=[('P', 0)]"
+   },
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.28",
+    "addr": "0xd8",
+    "detail": "call pm_beacon_miss_exceeded_wakeup_disabled a0=[('P', 0)]"
+   },
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.28",
+    "addr": "0x10e",
+    "detail": "call indirect:a5[g_osi_funcs_p->240] a0=[('P', 364)]"
+   },
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.28",
+    "addr": "0x116",
+    "detail": "call pm_beacon_monitor_tbtt_allowed a0=[('P', 0)]"
+   },
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.28",
+    "addr": "0x124",
+    "detail": "call pm_beacon_monitor_tbtt_start a0=[('P', 0)]"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.28",
+    "addr": "0x12a",
+    "detail": "sh zero,388(s0) ea=388 w=2"
+   }
+  ]
+ },
+ {
+  "func": "pm_beacon_monitor_tbtt_start",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.26",
+    "addr": "0xc8",
+    "detail": "call indirect:a5[ptr_beacon_offset_funcs->16] a0=[('P', 0)]"
+   }
+  ]
+ },
+ {
+  "func": "pm_beacon_monitor_tbtt_allowed",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.25",
+    "addr": "0xe",
+    "detail": "call pm_beacon_miss_exceeded_wakeup_disabled a0=[('P', 0)]"
+   }
+  ]
+ },
+ {
+  "func": "pm_beacon_miss_exceeded_wakeup_disabled",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_enable_active_timer",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_disable_dream_timer",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_disable_beacon_monitor_timer",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.29",
+    "addr": "0x2a",
+    "detail": "call indirect:a5[g_osi_funcs_p->228] a0=[('P', 364)]"
+   },
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.29",
+    "addr": "0x32",
+    "detail": "call pm_beacon_monitor_tbtt_stop a0=[('P', 0)]"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.29",
+    "addr": "0x36",
+    "detail": "sh zero,388(s0) ea=388 w=2"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.29",
+    "addr": "0x3a",
+    "detail": "sb zero,385(s0) ea=385 w=1"
+   },
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".wifislprxiram.29",
+    "addr": "0x44",
+    "detail": "a0=[('P', 0)]"
+   },
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".wifislprxiram.29",
+    "addr": "0x46",
+    "detail": "a0=[('P', 0)]"
+   }
+  ]
+ },
+ {
+  "func": "pm_beacon_monitor_tbtt_stop",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_coex_separate_connectionless_window",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm.o",
+  "entry": {
+   "a4": 384
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".text.pm_coex_separate_connectionless_window",
+    "addr": "0x22",
+    "detail": "call indirect:a5[g_osi_funcs_p->400] a4=[('P', 384)]"
+   }
+  ]
+ },
+ {
+  "func": "pm_beacon_offset_get_average",
+  "obj": "esp_wifi_lib_esp32c3_libpp/pm_beacon_offset.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislpiram.2",
+    "addr": "0x34",
+    "detail": "call __floatunsisf a5=[('P', 0)]"
+   }
+  ]
+ },
+ {
+  "func": "__floatunsisf",
+  "entry": {
+   "a5": 0
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "memset",
+  "entry": {
+   "a3": 0
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "memset",
+  "entry": {
+   "a0": 0
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "memcpy",
+  "entry": {
+   "a0": 3
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "memcmp",
+  "entry": {
+   "a1": 3
+  },
+  "status": "LIBRARY"
+ },
+ {
+  "func": "hal_set_sta_tbtt",
+  "obj": "esp_wifi_lib_esp32c3_libpp/hal_tsf.o",
+  "entry": {
+   "a5": 256
+  },
+  "findings": []
+ },
+ {
+  "func": "hal_set_sta_beacon_filter",
+  "obj": "esp_wifi_lib_esp32c3_libpp/hal_mac.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "hal_disable_sta_beacon_filter",
+  "obj": "esp_wifi_lib_esp32c3_libpp/hal_mac.o",
+  "entry": {
+   "a5": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "__umoddi3",
+  "entry": {
+   "a5": 0
+  },
+  "status": "LIBRARY"
+ }
+]

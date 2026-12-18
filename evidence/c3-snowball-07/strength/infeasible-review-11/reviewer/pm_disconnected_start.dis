@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+pp/pm.o:     file format elf32-littleriscv
+00000000 <pm_disconnected_start>:
+   0:	1141                	addi	sp,sp,-16
+   2:	c422                	sw	s0,8(sp)
+   4:	00000437          	lui	s0,0x0
+			4: R_RISCV_HI20	.LANCHOR0
+   8:	00040793          	mv	a5,s0
+			8: R_RISCV_LO12_I	.LANCHOR0
+   c:	c606                	sw	ra,12(sp)
+   e:	4501                	li	a0,0
+  10:	1207a223          	sw	zero,292(a5)
+  14:	00000097          	auipc	ra,0x0
+			14: R_RISCV_CALL	pm_on_coex_schm_status_config
+  18:	000080e7          	jalr	ra # 14 <pm_disconnected_start+0x14>
+  1c:	000007b7          	lui	a5,0x0
+			1c: R_RISCV_HI20	g_osi_funcs_p
+  20:	0007a783          	lw	a5,0(a5) # 0 <pm_disconnected_start>
+			20: R_RISCV_LO12_I	g_osi_funcs_p
+  24:	00040413          	mv	s0,s0
+			24: R_RISCV_LO12_I	.LANCHOR0
+  28:	1907a783          	lw	a5,400(a5)
+  2c:	9782                	jalr	a5
+  2e:	c509                	beqz	a0,38 <.L1213>
+			2e: R_RISCV_RVC_BRANCH	.L1213
+  30:	00000097          	auipc	ra,0x0
+			30: R_RISCV_CALL	pm_coex_schm_process_restart
+  34:	000080e7          	jalr	ra # 30 <pm_disconnected_start+0x30>
+00000038 <.L1213>:
+  38:	12442783          	lw	a5,292(s0) # 124 <.L599>
+  3c:	0785                	addi	a5,a5,1
+  3e:	12f42223          	sw	a5,292(s0)
+  42:	12144783          	lbu	a5,289(s0)
+  46:	cba1                	beqz	a5,96 <.L1212>
+			46: R_RISCV_RVC_BRANCH	.L1212
+  48:	00000097          	auipc	ra,0x0
+			48: R_RISCV_CALL	pm_disable_disconnected_sleep_delay_timer
+  4c:	000080e7          	jalr	ra # 48 <.L1213+0x10>
+  50:	4785                	li	a5,1
+  52:	00f407a3          	sb	a5,15(s0)
+  56:	4585                	li	a1,1
+  58:	4789                	li	a5,2
+  5a:	450d                	li	a0,3
+  5c:	12f400a3          	sb	a5,289(s0)
+  60:	00040823          	sb	zero,16(s0)
+  64:	18040623          	sb	zero,396(s0)
+  68:	00000097          	auipc	ra,0x0
+			68: R_RISCV_CALL	wifi_gpio_debug
+  6c:	000080e7          	jalr	ra # 68 <.L1213+0x30>
+  70:	4585                	li	a1,1
+  72:	4511                	li	a0,4
+  74:	00000097          	auipc	ra,0x0
+			74: R_RISCV_CALL	wifi_gpio_debug
+  78:	000080e7          	jalr	ra # 74 <.L1213+0x3c>
+  7c:	4581                	li	a1,0
+  7e:	4515                	li	a0,5
+  80:	00000097          	auipc	ra,0x0
+			80: R_RISCV_CALL	wifi_gpio_debug
+  84:	000080e7          	jalr	ra # 80 <.L1213+0x48>
+  88:	4422                	lw	s0,8(sp)
+  8a:	40b2                	lw	ra,12(sp)
+  8c:	0141                	addi	sp,sp,16
+  8e:	00000317          	auipc	t1,0x0
+			8e: R_RISCV_CALL	pm_update_by_connectionless_status
+  92:	00030067          	jr	t1 # 8e <.L1213+0x56>
+00000096 <.L1212>:
+  96:	40b2                	lw	ra,12(sp)
+  98:	4422                	lw	s0,8(sp)
+  9a:	0141                	addi	sp,sp,16
+  9c:	8082                	ret

@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts for package 3, written BEFORE reading ~/scratch/infeasible-review-11/proofs/
+libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, member pm.o
+pm_coex_tbtt_process (.text.pm_coex_tbtt_process, section offset 0), caller pm_tbtt_process (.wifislprxiram.45)
+g_pm = .bss.g_pm (.LANCHOR0 in pm.o), size 0x248. started = +14 (u8), on_channel = +15 (u8).
+
+SITE 0x7c  (beqz a5 after lbu 14(s0) at 0x78; taken <=> started==0)       : APPROVE (infeasible)
+SITE 0xf8  (beqz a5 after lbu 14(s0) at 0xf4; taken <=> started==0)       : APPROVE (infeasible)
+SITE 0x11e (beqz a5 after lbu 15(s0) at 0x11a; taken <=> on_channel==0)   : APPROVE (infeasible)
+
+Agreement is with the conclusions. The author's argument has gaps that I closed independently, listed below.
+
+(a) Writers (gpmflow over every member that references g_pm, plus ipa over every escaped &g_pm,
+    plus ROM through g_pm_ptr for rev0/rev3/rev101):
+    +14: pm_start+0x216 sb 1; pm_stop+0x11a sb zero; pm_attach memset(&g_pm,0,0x248) at +0x1e.
+    +15: pm_attach+0x80 sb 1 (after memset 0); pm_start+0x66 sb 1; pm_disconnected_start+0x52 sb 1;
+         pm_on_channel+0x2c/+0x38 sb 1; pm_off_channel+0x2c and +0xc8 sb zero.
+    No derived-base, bulk or callee writer: ipa over 26 escape seeds found no hit. memcpy(&g_pm+3, 6 bytes) in pm_start covers +3..+8.
+    ROM: romflow-gpm (review-10) has STORE_THROUGH offsets {1,11,17,18,19,20,26,27,30,...}, with no 12..15, in all three revisions.
+    My own grep of ROM sb/sh at 12..15 and sw at 12: none use a g_pm base (pm_local_tsf_process is MMIO 0x6003500c; pm_process_tim uses g_pm_cnt_ptr).
+
+(b) Contexts of the zero-writers:
+    pm_attach <- ic_init <- wifi_lmac_init <- wifi_init_process, which runs through ieee80211_ioctl from esp_wifi_init_internal.
+      The caller task is not the wifi task, so the request is pp_post'ed and runs in ppTask.
+    pm_stop: direct-call ancestor closure has 94 functions. Its address-taken frontier is the net80211 rx table, the softap table,
+      the g_timer_info table (dispatched by ieee80211_timer_do_process in ppTask), the IPC/ioctl handlers (ppTask),
+      the mesh quick-funcs table (gated by g_mesh_is_started, Lemma M), wapi rx cb, sta_rx_cb,
+      and cnx_connect_op, which is the chm owner/start callback.
+      IDF source: only esp_wifi_deauthenticate_internal, reached from wpa_sm_deauthenticate. Its callers are the EAPOL-key rx
+      processing in ppTask and eapol_txcb, a tx-done callback whose closure has only ppTask roots.
+      The pmksa free_cb path is compiled out (#ifndef ESP_SUPPLICANT).
+      The wpa2T task (prio 7) never reaches it.
+    pm_off_channel: the same roots plus esp_timer (cnx_obss_scan_timeout, registered by osi _timer_setfn; established).
+    ISR (wDev_ProcessFiq), coex callbacks (esp_wifi_internal_on_coex_*), pm/pp osi timer callbacks, and the TX path from
+      app/tcpip tasks: their forward closures contain no writer. They only reach pp_post / esp_wifi_ipc_internal.
+    GAP IN AUTHOR'S ARGUMENT: the esp_timer task runs net80211 scan/chm/offchan code without wifi_api_lock and makes indirect calls:
+      scan-done cb (scan_done jalr s4), chm cancel cb (chm_cancel_op), chm start/end cb (chm_change_channel/chm_end_op),
+      offchan ready cb (pm_offchan_execute_ready_cb), roc user cb, and wpa_cb->disconnected/connect (cnx_do_handoff).
+      Of these targets, only cnx_connect_op reaches pm_stop.
+      In the esp_timer context it is reachable only as the chm *cancel* callback with a1=4.
+      cnx_connect_op moves a1 into s2 at +0x10 and returns at +0x50 (bnez s2) before ieee80211_mlme_connect_bss.
+      As a chm *start* callback it is installed only by cnx_connect_to_bss itself, and the esp_timer closure never contains cnx_connect_to_bss.
+      Every other enumerated target closure (scan/roc/offchan/ftm/espnow/handoff cbs) lacks pm_stop and pm_attach.
+      So the author's "only in ppTask" premise holds for +14 writers, but only after this indirect-call analysis.
+    pm_coex_tbtt_process has exactly one live caller: flash pm_tbtt_process.
+      wdev slot 628 is loaded only by ROM pm_tbtt_process, which is reachable only via __call_pm_tbtt_process.
+      That vector has no ROM caller, and the linker script comments it out.
+
+(c) ppTask = "wifi", prio osi_task_get_max_priority()-2 = 25-2 = 23 (pp_create_task +0x148).
+    Tasks at prio >= 23: the BT controller (ESP_TASK_BT_CONTROLLER_PRIO=23, which time-slices with ppTask) and application tasks
+    (up to 24, through public xTaskCreate). There is no IPC task on unicore C3. esp_timer is 22 and the event task is 20.
+    ppTask CAN block in the 0x36->0x78/0xf4 window. pm_dream -> esp_wifi_get_mode -> wifi_api_lock (mutex) is a second block point
+      besides esp_phy_enable. wifi_log and wifi_event_post (via beacon-offset funcs) are further possible block points.
+    While it is blocked, any lower task may run, so every context matters. No non-ppTask context reaches pm_stop or pm_attach (b).
+    Hence started cannot go 1->0 between 0x32 and 0x78/0xf4: 0x7c and 0xf8 are infeasible.
+
+(d) 0xfe..0x11a: lbu 542; hal_pm_unblock_txq (MMIO RMW); ppCheckTxConnTrafficIdle -> lmacGetTxFrame, ppCheckIsConnTraffic, __ctzsi2.
+    These are five pure, non-blocking functions with no osi calls (confirmed by disassembly), so only ISRs or a prio >= 23 task can interleave.
+    ISR closures contain no +15 writer. No BT/app task reaches pm_off_channel inline: public APIs post through ieee80211_ioctl,
+    and coex callbacks use esp_wifi_ipc_internal.
+    esp_timer (22) cannot run because ppTask is ready, not blocked.
+    With 0xf8 infeasible, 0x11e needs +15 to go 1->0 inside that window: infeasible.
+
+(e) Controls (controls/):
+    - gpmflow: known positive pm_attach sb zero,468 found. A planted asm object (derived-base sb to g_pm+14 and sh 14) gives 2 STORE_HITs.
+    - rcg/closure/fwd: a planted CALL edge pm_dream_timeout -> pm_stop is detected both ways: closure frontier shows
+      pm_dream_timeout by pm_attach (osi timer_setfn), and the forward search from the esp_timer callbacks finds pm_stop.
+      Unplanted, it is absent.
+    - The established positive esp_timer -> pm_off_channel is reproduced by fwd.py from cnx_obss_scan_timeout.
+    - The ROM slot-load grep reproduces ROM pm_tbtt_process lw 628 and ROM pm_on_tbtt lw 632.
+    - awk filters use [ \t] (mawk lacks \s). One mawk \s filter silently returned nothing and was caught and redone.
+
+Residual assumptions (not counter-paths):
+  - The default sdkconfig is assumed (configMAX_PRIORITIES=25, ESP_TASK_TIMER_PRIO=22).
+  - IDF-source callbacks: the wpa_supplicant functions were read; application callbacks can use only public APIs, which post to ppTask.
+  - wifi_gpio_debug hook pointer and crypto/esf jump tables were not chased (no plausible g_pm reach).
+
+--- Post-proof correction (added after reading PROOF-started.md; verdicts unchanged) ---
+Point (c) wrongly named wifi_api_lock as a ppTask block point. Retail wifi_api_lock +0x18..0x22 calls
+current_task_is_wifi_task and skips the osi mutex (slot 84) when it returns non-zero, so ppTask does not block there.
+ppTask can still block in the window through pm_dream -> wifi_rf_phy_enable -> esp_phy_enable (s_phy_access_lock),
+and possibly in wifi_log or wifi_event_post. The conclusion does not depend on which block point is used.

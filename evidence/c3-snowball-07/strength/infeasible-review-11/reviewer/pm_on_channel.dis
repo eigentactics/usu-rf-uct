@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+pp/pm.o:     file format elf32-littleriscv
+00000000 <pm_on_channel>:
+   0:	1141                	addi	sp,sp,-16
+   2:	c422                	sw	s0,8(sp)
+   4:	00000437          	lui	s0,0x0
+			4: R_RISCV_HI20	.LANCHOR0
+   8:	00040793          	mv	a5,s0
+			8: R_RISCV_LO12_I	.LANCHOR0
+   c:	c606                	sw	ra,12(sp)
+   e:	1217c703          	lbu	a4,289(a5)
+  12:	4785                	li	a5,1
+  14:	00040413          	mv	s0,s0
+			14: R_RISCV_LO12_I	.LANCHOR0
+  18:	00e7e563          	bltu	a5,a4,22 <.L850>
+			18: R_RISCV_BRANCH	.L850
+  1c:	00e44783          	lbu	a5,14(s0) # e <pm_on_channel+0xe>
+  20:	c781                	beqz	a5,28 <.L851>
+			20: R_RISCV_RVC_BRANCH	.L851
+00000022 <.L850>:
+  22:	00f44783          	lbu	a5,15(s0)
+  26:	cb81                	beqz	a5,36 <.L852>
+			26: R_RISCV_RVC_BRANCH	.L852
+00000028 <.L851>:
+  28:	4785                	li	a5,1
+  2a:	40b2                	lw	ra,12(sp)
+  2c:	00f407a3          	sb	a5,15(s0)
+  30:	4422                	lw	s0,8(sp)
+  32:	0141                	addi	sp,sp,16
+  34:	8082                	ret
+00000036 <.L852>:
+  36:	4785                	li	a5,1
+  38:	00f407a3          	sb	a5,15(s0)
+  3c:	00e44783          	lbu	a5,14(s0)
+  40:	eb81                	bnez	a5,50 <.L854>
+			40: R_RISCV_RVC_BRANCH	.L854
+  42:	4422                	lw	s0,8(sp)
+  44:	40b2                	lw	ra,12(sp)
+  46:	0141                	addi	sp,sp,16
+  48:	00000317          	auipc	t1,0x0
+			48: R_RISCV_CALL	pm_wake_done
+  4c:	00030067          	jr	t1 # 48 <.L852+0x12>
+00000050 <.L854>:
+  50:	01a44783          	lbu	a5,26(s0)
+  54:	c789                	beqz	a5,5e <.L855>
+			54: R_RISCV_RVC_BRANCH	.L855
+  56:	00000097          	auipc	ra,0x0
+			56: R_RISCV_CALL	hal_pm_unblock_txq
+  5a:	000080e7          	jalr	ra # 56 <.L854+0x6>
+0000005e <.L855>:
+  5e:	4505                	li	a0,1
+  60:	00000097          	auipc	ra,0x0
+			60: R_RISCV_CALL	pm_coex_update_rx_beacon_pti
+  64:	000080e7          	jalr	ra # 60 <.L855+0x2>
+  68:	12044783          	lbu	a5,288(s0)
+  6c:	cb85                	beqz	a5,9c <.L856>
+			6c: R_RISCV_RVC_BRANCH	.L856
+0000006e <.L859>:
+  6e:	4581                	li	a1,0
+  70:	4501                	li	a0,0
+  72:	00000097          	auipc	ra,0x0
+			72: R_RISCV_CALL	pm_go_to_wake
+  76:	000080e7          	jalr	ra # 72 <.L859+0x4>
+  7a:	ed0d                	bnez	a0,b4 <.L858>
+			7a: R_RISCV_RVC_BRANCH	.L858
+0000007c <.L857>:
+  7c:	24044783          	lbu	a5,576(s0)
+  80:	c399                	beqz	a5,86 <.L860>
+			80: R_RISCV_RVC_BRANCH	.L860
+  82:	24040023          	sb	zero,576(s0)
+00000086 <.L860>:
+  86:	00000097          	auipc	ra,0x0
+			86: R_RISCV_CALL	pm_wake_done
+  8a:	000080e7          	jalr	ra # 86 <.L860>
+  8e:	4422                	lw	s0,8(sp)
+  90:	40b2                	lw	ra,12(sp)
+  92:	0141                	addi	sp,sp,16
+  94:	00000317          	auipc	t1,0x0
+			94: R_RISCV_CALL	pm_enable_active_timer
+  98:	00030067          	jr	t1 # 94 <.L860+0xe>
+0000009c <.L856>:
+  9c:	1c844783          	lbu	a5,456(s0)
+  a0:	f7f9                	bnez	a5,6e <.L859>
+			a0: R_RISCV_RVC_BRANCH	.L859
+  a2:	01b44783          	lbu	a5,27(s0)
+  a6:	f7e1                	bnez	a5,6e <.L859>
+			a6: R_RISCV_RVC_BRANCH	.L859
+  a8:	4505                	li	a0,1
+  aa:	00000097          	auipc	ra,0x0
+			aa: R_RISCV_CALL	ppCheckTxConnTrafficIdle
+  ae:	000080e7          	jalr	ra # aa <.L856+0xe>
+  b2:	fd55                	bnez	a0,6e <.L859>
+			b2: R_RISCV_RVC_BRANCH	.L859
+000000b4 <.L858>:
+  b4:	12040023          	sb	zero,288(s0)
+  b8:	b7d1                	j	7c <.L857>
+			b8: R_RISCV_RVC_JUMP	.L857

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Rejected sites, package 3, review 11
+# None. No counter-path was found for 0x7c, 0xf8 or 0x11e.
+# The proof's text has non-fatal gaps, listed in REVIEW.md "Disagreements with the proof":
+#  (1) the esp_timer indirect-call enumeration is incomplete;
+#  (2) the window's non-osi indirect calls are not discussed;
+#  (3) the mesh-task contexts and the BT controller time-slicing context are not named.
+# None of them yields a counter-path.

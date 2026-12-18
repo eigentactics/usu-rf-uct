@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+pm_beacon_add_total_counter              jr a5  <=  lw a5,36(a5)  | lw a5,0(a5) ptr_beacon_offset_funcs | lui a5,0x0 ptr_beacon_offset_funcs
+pm_beacon_monitor_tbtt_allowed           jalr a5  <=  lw a5,12(a5)  | lw a5,0(a5) ptr_beacon_offset_funcs | lui a5,0x0 ptr_beacon_offset_funcs
+pm_beacon_monitor_tbtt_start             jalr a5  <=  jr a5 
+pm_enable_beacon_monitor_timer           jalr a5  <=  lbu a5,360(s0) 
+pm_enable_beacon_monitor_timer           jalr a5  <=  jalr a5 
+wifi_gpio_debug                          jr a5  <=  lw a5,0(a5) .LANCHOR0 | lui a5,0x0 .LANCHOR0

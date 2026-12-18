@@ -1,0 +1,261 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+pp/pm.o:     file format elf32-littleriscv
+00000000 <pm_stop>:
+   0:	715d                	addi	sp,sp,-80
+   2:	c4a2                	sw	s0,72(sp)
+   4:	00000437          	lui	s0,0x0
+			4: R_RISCV_HI20	.LANCHOR0
+   8:	00040793          	mv	a5,s0
+			8: R_RISCV_LO12_I	.LANCHOR0
+   c:	00e7c783          	lbu	a5,14(a5)
+  10:	c686                	sw	ra,76(sp)
+  12:	c2a6                	sw	s1,68(sp)
+  14:	c0ca                	sw	s2,64(sp)
+  16:	de4e                	sw	s3,60(sp)
+  18:	dc52                	sw	s4,56(sp)
+  1a:	22078f63          	beqz	a5,258 <.L1246>
+			1a: R_RISCV_BRANCH	.L1246
+  1e:	00000097          	auipc	ra,0x0
+			1e: R_RISCV_CALL	hal_pm_unblock_txq
+  22:	000080e7          	jalr	ra # 1e <pm_stop+0x1e>
+  26:	00000097          	auipc	ra,0x0
+			26: R_RISCV_CALL	pm_disable_sleep_delay_timer
+  2a:	000080e7          	jalr	ra # 26 <pm_stop+0x26>
+  2e:	00000097          	auipc	ra,0x0
+			2e: R_RISCV_CALL	pm_disable_active_timer
+  32:	000080e7          	jalr	ra # 2e <pm_stop+0x2e>
+  36:	00000097          	auipc	ra,0x0
+			36: R_RISCV_CALL	hal_disable_sta_tbtt
+  3a:	000080e7          	jalr	ra # 36 <pm_stop+0x36>
+  3e:	4501                	li	a0,0
+  40:	00000097          	auipc	ra,0x0
+			40: R_RISCV_CALL	hal_set_sta_tsf_wakeup
+  44:	000080e7          	jalr	ra # 40 <pm_stop+0x40>
+  48:	00000937          	lui	s2,0x0
+			48: R_RISCV_HI20	.LANCHOR4
+  4c:	00000097          	auipc	ra,0x0
+			4c: R_RISCV_CALL	hal_clear_sta_tsf_active_state
+  50:	000080e7          	jalr	ra # 4c <pm_stop+0x4c>
+  54:	00090793          	mv	a5,s2
+			54: R_RISCV_LO12_I	.LANCHOR4
+  58:	0027c783          	lbu	a5,2(a5)
+  5c:	00040413          	mv	s0,s0
+			5c: R_RISCV_LO12_I	.LANCHOR0
+  60:	00090913          	mv	s2,s2
+			60: R_RISCV_LO12_I	.LANCHOR4
+  64:	c789                	beqz	a5,6e <.L1248>
+			64: R_RISCV_RVC_BRANCH	.L1248
+  66:	00000097          	auipc	ra,0x0
+			66: R_RISCV_CALL	hal_disable_sta_beacon_filter
+  6a:	000080e7          	jalr	ra # 66 <pm_stop+0x66>
+0000006e <.L1248>:
+  6e:	4501                	li	a0,0
+  70:	00000097          	auipc	ra,0x0
+			70: R_RISCV_CALL	pm_coex_update_rx_beacon_pti
+  74:	000080e7          	jalr	ra # 70 <.L1248+0x2>
+  78:	000004b7          	lui	s1,0x0
+			78: R_RISCV_HI20	g_osi_funcs_p
+  7c:	0004a783          	lw	a5,0(s1) # 0 <pm_stop>
+			7c: R_RISCV_LO12_I	g_osi_funcs_p
+  80:	0b440513          	addi	a0,s0,180 # b4 <.L1249+0x6>
+  84:	0e47a783          	lw	a5,228(a5)
+  88:	9782                	jalr	a5
+  8a:	00144783          	lbu	a5,1(s0)
+  8e:	00041e23          	sh	zero,28(s0)
+  92:	cf91                	beqz	a5,ae <.L1249>
+			92: R_RISCV_RVC_BRANCH	.L1249
+  94:	00000097          	auipc	ra,0x0
+			94: R_RISCV_CALL	pm_dream
+  98:	000080e7          	jalr	ra # 94 <.L1248+0x26>
+  9c:	4501                	li	a0,0
+  9e:	00000097          	auipc	ra,0x0
+			9e: R_RISCV_CALL	pm_set_state
+  a2:	000080e7          	jalr	ra # 9e <.L1248+0x30>
+  a6:	00000097          	auipc	ra,0x0
+			a6: R_RISCV_CALL	ppProcessWaitingQueue
+  aa:	000080e7          	jalr	ra # a6 <.L1248+0x38>
+000000ae <.L1249>:
+  ae:	0004a683          	lw	a3,0(s1)
+			ae: R_RISCV_LO12_I	g_osi_funcs_p
+  b2:	09842703          	lw	a4,152(s0)
+  b6:	09c42783          	lw	a5,156(s0)
+  ba:	1086a683          	lw	a3,264(a3)
+  be:	cc3a                	sw	a4,24(sp)
+  c0:	ce3e                	sw	a5,28(sp)
+  c2:	9682                	jalr	a3
+  c4:	09042803          	lw	a6,144(s0)
+  c8:	09442683          	lw	a3,148(s0)
+  cc:	47f2                	lw	a5,28(sp)
+  ce:	41050833          	sub	a6,a0,a6
+  d2:	4762                	lw	a4,24(sp)
+  d4:	01053533          	sltu	a0,a0,a6
+  d8:	40d588b3          	sub	a7,a1,a3
+  dc:	000006b7          	lui	a3,0x0
+			dc: R_RISCV_HI20	.LANCHOR24
+  e0:	40a888b3          	sub	a7,a7,a0
+  e4:	00068693          	mv	a3,a3
+			e4: R_RISCV_LO12_I	.LANCHOR24
+  e8:	460d                	li	a2,3
+  ea:	6585                	lui	a1,0x1
+  ec:	4519                	li	a0,6
+  ee:	00000097          	auipc	ra,0x0
+			ee: R_RISCV_CALL	wifi_log
+  f2:	000080e7          	jalr	ra # ee <.L1249+0x40>
+  f6:	01044783          	lbu	a5,16(s0)
+  fa:	c789                	beqz	a5,104 <.L1250>
+			fa: R_RISCV_RVC_BRANCH	.L1250
+  fc:	00000097          	auipc	ra,0x0
+			fc: R_RISCV_CALL	pm_wake_done
+ 100:	000080e7          	jalr	ra # fc <.L1249+0x4e>
+00000104 <.L1250>:
+ 104:	4785                	li	a5,1
+ 106:	00f405a3          	sb	a5,11(s0)
+ 10a:	00f41d23          	sh	a5,26(s0)
+ 10e:	000307b7          	lui	a5,0x30
+ 112:	18f42223          	sw	a5,388(s0)
+ 116:	00041823          	sh	zero,16(s0)
+ 11a:	00040723          	sb	zero,14(s0)
+ 11e:	16040423          	sb	zero,360(s0)
+ 122:	180400a3          	sb	zero,385(s0)
+ 126:	1c0400a3          	sb	zero,449(s0)
+ 12a:	1c040423          	sb	zero,456(s0)
+ 12e:	00000097          	auipc	ra,0x0
+			12e: R_RISCV_CALL	pm_coex_pwr_update
+ 132:	000080e7          	jalr	ra # 12e <.L1250+0x2a>
+ 136:	4501                	li	a0,0
+ 138:	00000097          	auipc	ra,0x0
+			138: R_RISCV_CALL	pm_on_coex_schm_status_config
+ 13c:	000080e7          	jalr	ra # 138 <.L1250+0x34>
+ 140:	0004a783          	lw	a5,0(s1)
+			140: R_RISCV_LO12_I	g_osi_funcs_p
+ 144:	1907a783          	lw	a5,400(a5) # 30190 <.L742+0x2fea8>
+ 148:	9782                	jalr	a5
+ 14a:	c509                	beqz	a0,154 <.L1251>
+			14a: R_RISCV_RVC_BRANCH	.L1251
+ 14c:	00000097          	auipc	ra,0x0
+			14c: R_RISCV_CALL	pm_coex_schm_process_restart
+ 150:	000080e7          	jalr	ra # 14c <.L1250+0x48>
+00000154 <.L1251>:
+ 154:	000007b7          	lui	a5,0x0
+			154: R_RISCV_HI20	ptr_beacon_offset_funcs
+ 158:	0007a783          	lw	a5,0(a5) # 0 <pm_stop>
+			158: R_RISCV_LO12_I	ptr_beacon_offset_funcs
+ 15c:	5bdc                	lw	a5,52(a5)
+ 15e:	c391                	beqz	a5,162 <.L1252>
+			15e: R_RISCV_RVC_BRANCH	.L1252
+ 160:	9782                	jalr	a5
+00000162 <.L1252>:
+ 162:	12144783          	lbu	a5,289(s0)
+ 166:	cb99                	beqz	a5,17c <.L1254>
+			166: R_RISCV_RVC_BRANCH	.L1254
+ 168:	4789                	li	a5,2
+ 16a:	12f400a3          	sb	a5,289(s0)
+ 16e:	12442783          	lw	a5,292(s0)
+ 172:	e789                	bnez	a5,17c <.L1254>
+			172: R_RISCV_RVC_BRANCH	.L1254
+ 174:	00000097          	auipc	ra,0x0
+			174: R_RISCV_CALL	pm_enable_disconnected_sleep_delay_timer
+ 178:	000080e7          	jalr	ra # 174 <.L1252+0x12>
+0000017c <.L1254>:
+ 17c:	00000097          	auipc	ra,0x0
+			17c: R_RISCV_CALL	pm_update_by_connectionless_status
+ 180:	000080e7          	jalr	ra # 17c <.L1254>
+ 184:	000007b7          	lui	a5,0x0
+			184: R_RISCV_HI20	g_mesh_is_started
+ 188:	0007c783          	lbu	a5,0(a5) # 0 <pm_stop>
+			188: R_RISCV_LO12_I	g_mesh_is_started
+ 18c:	c7e1                	beqz	a5,254 <.L1256>
+			18c: R_RISCV_RVC_BRANCH	.L1256
+ 18e:	000007b7          	lui	a5,0x0
+			18e: R_RISCV_HI20	g_mesh_is_root
+ 192:	0007c783          	lbu	a5,0(a5) # 0 <pm_stop>
+			192: R_RISCV_LO12_I	g_mesh_is_root
+ 196:	efdd                	bnez	a5,254 <.L1256>
+			196: R_RISCV_RVC_BRANCH	.L1256
+ 198:	000007b7          	lui	a5,0x0
+			198: R_RISCV_HI20	g_mesh_init_ps_type
+ 19c:	0007a783          	lw	a5,0(a5) # 0 <pm_stop>
+			19c: R_RISCV_LO12_I	g_mesh_init_ps_type
+ 1a0:	cbd5                	beqz	a5,254 <.L1256>
+			1a0: R_RISCV_RVC_BRANCH	.L1256
+ 1a2:	0004a783          	lw	a5,0(s1)
+			1a2: R_RISCV_LO12_I	g_osi_funcs_p
+ 1a6:	1087a783          	lw	a5,264(a5)
+ 1aa:	9782                	jalr	a5
+ 1ac:	08040713          	addi	a4,s0,128
+ 1b0:	4b5c                	lw	a5,20(a4)
+ 1b2:	01072983          	lw	s3,16(a4)
+ 1b6:	40f584b3          	sub	s1,a1,a5
+ 1ba:	4f5c                	lw	a5,28(a4)
+ 1bc:	4f18                	lw	a4,24(a4)
+ 1be:	413509b3          	sub	s3,a0,s3
+ 1c2:	00c79693          	slli	a3,a5,0xc
+ 1c6:	8351                	srli	a4,a4,0x14
+ 1c8:	8f55                	or	a4,a4,a3
+ 1ca:	83d1                	srli	a5,a5,0x14
+ 1cc:	01353533          	sltu	a0,a0,s3
+ 1d0:	d63a                	sw	a4,44(sp)
+ 1d2:	d43e                	sw	a5,40(sp)
+ 1d4:	8c89                	sub	s1,s1,a0
+ 1d6:	00000097          	auipc	ra,0x0
+			1d6: R_RISCV_CALL	esp_mesh_get_running_active_duty_cycle
+ 1da:	000080e7          	jalr	ra # 1d6 <.L1254+0x5a>
+ 1de:	09c42583          	lw	a1,156(s0)
+ 1e2:	8a2a                	mv	s4,a0
+ 1e4:	09842503          	lw	a0,152(s0)
+ 1e8:	00c49693          	slli	a3,s1,0xc
+ 1ec:	0149d813          	srli	a6,s3,0x14
+ 1f0:	0106e833          	or	a6,a3,a6
+ 1f4:	0144d893          	srli	a7,s1,0x14
+ 1f8:	d242                	sw	a6,36(sp)
+ 1fa:	cc46                	sw	a7,24(sp)
+ 1fc:	00000097          	auipc	ra,0x0
+			1fc: R_RISCV_CALL	__floatundisf
+ 200:	000080e7          	jalr	ra # 1fc <.L1254+0x80>
+ 204:	842a                	mv	s0,a0
+ 206:	85a6                	mv	a1,s1
+ 208:	854e                	mv	a0,s3
+ 20a:	00000097          	auipc	ra,0x0
+			20a: R_RISCV_CALL	__floatundisf
+ 20e:	000080e7          	jalr	ra # 20a <.L1254+0x8e>
+ 212:	85aa                	mv	a1,a0
+ 214:	8522                	mv	a0,s0
+ 216:	00000097          	auipc	ra,0x0
+			216: R_RISCV_CALL	__divsf3
+ 21a:	000080e7          	jalr	ra # 216 <.L1254+0x9a>
+ 21e:	00000097          	auipc	ra,0x0
+			21e: R_RISCV_CALL	__extendsfdf2
+ 222:	000080e7          	jalr	ra # 21e <.L1254+0xa2>
+ 226:	5812                	lw	a6,36(sp)
+ 228:	48e2                	lw	a7,24(sp)
+ 22a:	5732                	lw	a4,44(sp)
+ 22c:	57a2                	lw	a5,40(sp)
+ 22e:	000006b7          	lui	a3,0x0
+			22e: R_RISCV_HI20	.LANCHOR25
+ 232:	c42a                	sw	a0,8(sp)
+ 234:	c62e                	sw	a1,12(sp)
+ 236:	4519                	li	a0,6
+ 238:	c052                	sw	s4,0(sp)
+ 23a:	00068693          	mv	a3,a3
+			23a: R_RISCV_LO12_I	.LANCHOR25
+ 23e:	460d                	li	a2,3
+ 240:	6585                	lui	a1,0x1
+ 242:	00000097          	auipc	ra,0x0
+			242: R_RISCV_CALL	wifi_log
+ 246:	000080e7          	jalr	ra # 242 <.L1254+0xc6>
+ 24a:	4501                	li	a0,0
+ 24c:	00000097          	auipc	ra,0x0
+			24c: R_RISCV_CALL	ieee80211_hostapd_beacon_txcb
+ 250:	000080e7          	jalr	ra # 24c <.L1254+0xd0>
+00000254 <.L1256>:
+ 254:	02090a23          	sb	zero,52(s2) # 34 <pm_stop+0x34>
+00000258 <.L1246>:
+ 258:	40b6                	lw	ra,76(sp)
+ 25a:	4426                	lw	s0,72(sp)
+ 25c:	4496                	lw	s1,68(sp)
+ 25e:	4906                	lw	s2,64(sp)
+ 260:	59f2                	lw	s3,60(sp)
+ 262:	5a62                	lw	s4,56(sp)
+ 264:	6161                	addi	sp,sp,80
+ 266:	8082                	ret

@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+<local>     file format elf32-littleriscv
+00000000 <scan_pm_offchan>:
+   0:	000007b7          	lui	a5,0x0
+			0: R_RISCV_HI20	g_ic
+   4:	00078793          	mv	a5,a5
+			4: R_RISCV_LO12_I	g_ic
+   8:	5bfc                	lw	a5,116(a5)
+   a:	1141                	addi	sp,sp,-16
+   c:	c422                	sw	s0,8(sp)
+   e:	c606                	sw	ra,12(sp)
+  10:	842a                	mv	s0,a0
+  12:	cb89                	beqz	a5,24 <.L113>
+			12: R_RISCV_RVC_BRANCH	.L113
+00000014 <.L115>:
+  14:	4501                	li	a0,0
+  16:	4581                	li	a1,0
+  18:	9402                	jalr	s0
+  1a:	4501                	li	a0,0
+0000001c <.L112>:
+  1c:	40b2                	lw	ra,12(sp)
+  1e:	4422                	lw	s0,8(sp)
+  20:	0141                	addi	sp,sp,16
+  22:	8082                	ret
+00000024 <.L113>:
+  24:	4581                	li	a1,0
+  26:	00000097          	auipc	ra,0x0
+			26: R_RISCV_CALL	pm_offchan_ready_or_defer
+  2a:	000080e7          	jalr	ra # 26 <.L113+0x2>
+  2e:	87aa                	mv	a5,a0
+  30:	d175                	beqz	a0,14 <.L115>
+			30: R_RISCV_RVC_BRANCH	.L115
+  32:	4709                	li	a4,2
+  34:	4501                	li	a0,0
+  36:	fee793e3          	bne	a5,a4,1c <.L112>
+			36: R_RISCV_BRANCH	.L112
+  3a:	000006b7          	lui	a3,0x0
+			3a: R_RISCV_HI20	.LANCHOR22
+  3e:	4505                	li	a0,1
+  40:	00068693          	mv	a3,a3
+			40: R_RISCV_LO12_I	.LANCHOR22
+  44:	4609                	li	a2,2
+  46:	45a1                	li	a1,8
+  48:	00000097          	auipc	ra,0x0
+			48: R_RISCV_CALL	wifi_log
+  4c:	000080e7          	jalr	ra # 48 <.L113+0x24>
+  50:	557d                	li	a0,-1
+  52:	b7e9                	j	1c <.L112>
+			52: R_RISCV_RVC_JUMP	.L112

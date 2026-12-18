@@ -155,3 +155,6 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
     (`pm_on_tbtt`) → +632 (`pm_tbtt_process`) → `pm_coex_tbtt_process` and sees +542 = 1 with
     +14 and +15 set.
   - Concurrency races are in domain (ruling 1).
+  - **Assumes default task priorities** (coordinator ruling on priority-dependent arguments, under the
+    pinned default sdkconfig): `configMAX_PRIORITIES` 25, `ppTask` 23, `esp_timer` 22, BT controller
+    23. The race needs the timer task to be preemptible by `ppTask`, that is 22 < 23.
