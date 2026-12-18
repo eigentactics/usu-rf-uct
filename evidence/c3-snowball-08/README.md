@@ -153,3 +153,16 @@ esp_mesh_set_ie_crypto_funcs, esp_mesh_set_ie_crypto_key and esp_mesh_switch_cha
   esp_mesh_set_config +0x4ae and cleared by esp_mesh_init's memset.
 - Graded at 9131a72c, after narrowing their verify.py exemption entries to the one-way review-05 log
   guards. The never-executed ratchet is now 1280.
+
+## 11 more sites reviewed infeasible (infeasible-review-08)
+
+- 9 pointer-argument NULL tests whose non-NULL chain passes through parameters of other libmesh
+  functions (argaddr_verify v2 with the wider fixpoint), plus 2 hand proofs
+  (`infeasible-review-08/PROOFS-hand.md`):
+  - mesh_set_id 0x8 (path-sensitive);
+  - esp_mesh_set_non_mesh_connections 0xa (`bltz` on an `lbu` argument).
+- The reviewer re-derived every chain link and both hand proofs, and checked argaddr_verify v2's
+  controls. It found further tool gaps, none affecting this batch; they will be fixed before the
+  tool is reused.
+- By the coordinator's ruling, an untyped local anchor at offset 0 of a defined .bss section counts
+  as a defined address.
