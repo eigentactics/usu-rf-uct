@@ -353,3 +353,25 @@ retail image only 24 of the 84 wrapped bodies can record at all.
 The tooling, the opt-in oracle hook (`oracle/rv32/targets.py` `mesh_board_cases`) and its
 byte-identical test are kept, with no case files. The RET arms go to a targeted callee-return
 (`ret_by_cb`) case search instead (coordinator ruling of 2026-12-18).
+
+## 10 argument-chain sites reviewed infeasible (infeasible-review-16)
+
+`infeasible-review-16/` holds the material:
+- `PROOFS.md` (the hand proofs, with the review's two fold-ins), `REVIEW.md` and `approved-sites.txt`;
+- `argaddr_verify/`: v4, with its controls and rerun commands.
+
+Each site is a NULL test whose arm no real caller can reach (`tools/infeasible_sites.json`, reviewer
+"infeasible-review-16"):
+- esp_mesh_send_rtable_request +0x8: stack+432+10 through an own-frame spill;
+- mesh_malloc_rmv_announcement +0x2a;
+- esp_mesh_get_optlen +0x0: a guarded, dereferenced pointer + 14, under the coordinator's guarded value
+  + constant ruling;
+- esp_mesh_create_mbox +0xa and esp_mesh_free_mbox +0x8: anchors and bounded loop pointers;
+- ieee80211_vnd_mesh_quick_get +0xe and mesh_set_ie_crypto_config +0x0: callers in libnet80211, read
+  only;
+- mesh_find_root_competitor +0x1a, mesh_select_parent_try_rssi +0x42 and mesh_select_set_ignore +0x2e.
+
+The review also checked argaddr_verify v3. It is fit as supporting evidence for libmesh, and it found
+four soundness gaps that affect no libmesh result. v4 fixes all four and adds a site-kind check. The
+review's gap controls ship with it, and v4 rejects every one. v4 accepts exactly v3's 67 earlier
+sites. No strength changes in this batch; the affected bodies are promoted in a later graded batch.

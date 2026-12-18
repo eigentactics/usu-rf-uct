@@ -1,0 +1,52 @@
+{
+ "meta": {
+  "note": "control run; archive paths omitted"
+ },
+ "results": [
+  {
+   "body": "t_g1",
+   "member": "g1.o",
+   "site": "0x0",
+   "insn": "bnez a0,6",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at t_g1+0xc defined by `a0,0` (not an accepted address form)"
+  },
+  {
+   "body": "t_g2",
+   "member": "g1.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C5 symbol: zabs is undefined in g1.o and defined in no pinned archive"
+  },
+  {
+   "body": "t_g3",
+   "member": "g1.o",
+   "site": "0x2",
+   "insn": "bnez a0,a",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "verdict": "REJECT: C1 site-param: tested register not solely the entry value of one parameter"
+  },
+  {
+   "body": "t_g4",
+   "member": "g1.o",
+   "site": "0x2",
+   "insn": "bnez a0,a",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "verdict": "REJECT: C1 site-param: tested register not solely the entry value of one parameter"
+  },
+  {
+   "body": "t_g5",
+   "site": "0x0",
+   "verdict": "REJECT: C2 not-taken: gaps.a:g1.o:.text.t_g5 R_RISCV_HI20; gaps.a:g1.o:.text.t_g5 R_RISCV_LO12_I"
+  }
+ ],
+ "params": {},
+ "caller_map": {}
+}

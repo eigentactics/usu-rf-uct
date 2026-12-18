@@ -2985,6 +2985,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Pointer-argument NULL test (`bnez a0`): all 11 calls pass a local .bss anchor (offset 0 of a defined section, rule b), .LANCHOR4+24, or the esp_mesh_tx_task_init loop pointer .LANCHOR0+12k with k <= 13 (c <= 156), so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "esp_mesh_delete_group_addr": [
@@ -3391,6 +3401,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0`): all 11 calls pass local .bss anchors or mesh_tx_task_deinit loop pointers .LANCHOR0+12k (k <= 13), .LANCHOR0+144/+156, .LANCHOR4+0/+24 (c <= 156), so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "esp_mesh_get_attempts": [
@@ -3565,6 +3585,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x0",
+        "argument": "Pointer-argument NULL test (`bnez a0`): only caller mesh_process_mcast_cover_node +0x16a passes s3+14 where s3 (the mesh context's packet-data pointer, lw 0(a0) at +0xde) is tested bnez at +0xe2 with no other entry into +0x118..+0x16a and is dereferenced (lbu 15(s3) at +0x18a); guarded pointer + 14 cannot wrap to 0 (coordinator ruling 2026-12-18, guarded value + constant), so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "esp_mesh_get_parent_bssid": [
@@ -6057,6 +6087,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0`): only caller esp_mesh_nwk_redundant_route +0xcc passes `lw 44(sp)`, whose only reaching store (+0x7e, own frame, no stack address escapes) holds that function's parameter + 10; its only caller mesh_nwk_task_main +0x22b8 passes sp+432. So the argument is stack+442 and the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "esp_mesh_send_xon": [
@@ -7881,6 +7921,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2a",
+        "argument": "Pointer-argument NULL test (`beqz a0`): only caller mesh_pack_rmv_announcement +0x26 passes either its bnez-tested a1 or sp+30 (+0x1a/+0x1e), so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "mesh_node_process_cycle": [
@@ -12585,6 +12635,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-08, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every chain link independently (per-site chain logs) and checked argaddr_verify v2's controls. Untyped local anchors at offset 0 of a defined .bss section count as defined addresses (coordinator ruling 2026-12-18)."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x42",
+        "argument": "Pointer-argument NULL test (`beqz a3`): the only call (mesh_select_parent +0x108) passes sp+24, so the taken arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "mesh_select_set_ignore": [
@@ -12597,6 +12657,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-08, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every chain link independently (per-site chain logs) and checked argaddr_verify v2's controls. Untyped local anchors at offset 0 of a defined .bss section count as defined addresses (coordinator ruling 2026-12-18)."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2e",
+        "argument": "Pointer-argument NULL test (`beqz a2`): the only call (mesh_select_parent +0x76) passes sp+28, so the taken arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
     "pm_allow_tx": [
@@ -12893,6 +12963,42 @@
         "reviewer": "infeasible-review-15",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer emulated the retail body (emu.py) and fuzzed 40k states including wrapped slice_end values with 0 fall-throughs; a mutation control is caught; it independently confirmed the ppTask-only slice_end store set (including pm_attach's memset). Approved, with the stated residuals."
+      }
+    ],
+    "ieee80211_vnd_mesh_quick_get": [
+      {
+        "archive": "libmesh.a",
+        "site": "0xe",
+        "argument": "Pointer-argument NULL test (`beqz a0`): the only reference in the pinned archives is libnet80211 wifi_mesh_ie_get_progress +0xa, a tail call after `beqz a0` at +0x6 returns 258 for NULL (libnet80211 read only), so the taken arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
+      }
+    ],
+    "mesh_set_ie_crypto_config": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x0",
+        "argument": "Pointer-argument NULL test (`beqz a0`): the only references are libnet80211 wifi_mesh_ie_crypto_funcs_set_progress +0x1e and wifi_mesh_ie_crypto_key_set_progress +0x36, both passing sp+12, so the taken arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
+      }
+    ],
+    "mesh_find_root_competitor": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x1a",
+        "argument": "Pointer-argument NULL test (`bnez a4`): the three calls pass sp+250 (esp_mesh_parent_select +0x7d0) and sp+210 (mesh_vote_root_candidate +0x142, +0x45a), so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-16/REVIEW.md; evidence/c3-snowball-08/infeasible-review-16/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ]
   }
