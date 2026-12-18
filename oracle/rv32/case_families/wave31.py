@@ -815,6 +815,28 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         desc = arena + 0x1000
         alloc_buf = arena + 0x1100
         src_buf = arena + 0x1500
+        # Domain (C3 snowball 07 audit, strength/audit-B.md; checked against libpp esf_buf.o):
+        # callers are esf_buf_alloc (jump table: types 2/3/4/7 dynamic, 1 and 8 by config, 5/6/9/10
+        # static; 0 and >10 go to esf_buf_alloc_default_handler, which always returns 0) and
+        # esf_buf_setup_static (types 1/8/9/10, src 0). The descriptor is g_eb_list_desc[type]:
+        # pad 36 for types 1/9/10, else 0; limit 32 for types 2/3/4, a config value (or 64) for 7,
+        # (or 10) for 8, a config value (or 32) for 1, 2 for 10, 0 for 9 (only with the cache-tx
+        # feature cap, not settable from Kconfig). Cases outside that are labelled beyond-domain.
+        import domain_label
+
+        def in_domain(btype, lim, pad):
+            if btype in (2, 3, 4):
+                return lim == 32 and pad == 0
+            if btype in (1, 7, 8):
+                return lim > 0 and pad == (36 if btype == 1 else 0)
+            if btype == 10:
+                return lim == 2 and pad == 36
+            return False
+
+        def dom(item, btype, lim, pad):
+            if in_domain(btype, lim, pad):
+                return item
+            return item[0], domain_label.label(item[1], "type/limit/pad not a g_eb_list_desc entry reaching this function")
         for btype, cur, lim, pad, length, src, alloc_ret in (
             (1, 5, 5, 36, 64, 0, alloc_buf),        # limit reached
             (1, 0, 10, 36, 64, src_buf, alloc_buf), # normal internal + memcpy + deadbeef
@@ -826,14 +848,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (2, 0xffff, 0xffff, 0, 32, 0, 0),       # limit reached edge
         ):
             d = pack("<IIBBHHHHI", 0, 0x00002000, btype, 0, 0, pad, cur, lim, 0)[:20]
-            yield case((desc, length, src), [
+            yield dom(case((desc, length, src), [
                 *base,
                 (desc, d),
                 (src_buf, bytes(range(64))),
                 (w31.RET_MAP["osi_malloc_internal"], pack("<I", alloc_ret)),
                 (w31.RET_MAP["osi_malloc"], pack("<I", alloc_ret)),
                 (w31.RET_MAP["esf_buf_alloc_dynamic_default_handler"], pack("<I", 0)),
-            ])
+            ]), btype, lim, pad)
         # Type boundaries 4/5, 6/7 and 9 (with headroom on the +360 path), a used
         # count whose high byte is set while the limit is zero (both limit loads),
         # a descriptor word with its top byte set (the flags load at +64 sits next
@@ -850,6 +872,25 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 10, 0x0c, 0xff0, 0, alloc_buf),
         ):
             d = pack("<IIBBHHHHI", 0, 0xa5002000, btype, 0, 0, pad, cur, lim, 0)[:20]
+            yield dom(case((desc, length, src), [
+                *base,
+                (desc, d),
+                (src_buf, bytes(range(64))),
+                (w31.RET_MAP["osi_malloc_internal"], pack("<I", alloc_ret)),
+                (w31.RET_MAP["osi_malloc"], pack("<I", alloc_ret)),
+                (w31.RET_MAP["esf_buf_alloc_dynamic_default_handler"], pack("<I", 0)),
+            ]), btype, lim, pad)
+        # In-domain witnesses (descriptor word +4 as in g_eb_list_desc): wDev_IndicateFrame's type-7
+        # RX buffer (src 0, limit 32 = the default dynamic RX buffer count) allocated and failing;
+        # a type-2 allocation failing; type 10 from esf_buf_setup_static (2 x 600 bytes, src 0).
+        for btype, word1, cur, lim, pad, length, src, alloc_ret in (
+            (7, 0, 0, 32, 0, 600, 0, alloc_buf),
+            (7, 0, 0, 32, 0, 600, 0, 0),
+            (2, 0, 0, 32, 0, 64, src_buf, 0),
+            (10, 0x00002000, 0, 2, 36, 600, 0, alloc_buf),
+            (10, 0x00002000, 1, 2, 36, 600, 0, alloc_buf),
+        ):
+            d = pack("<IIBBHHHHI", 0, word1, btype, 0, 0, pad, cur, lim, 0)[:20]
             yield case((desc, length, src), [
                 *base,
                 (desc, d),
