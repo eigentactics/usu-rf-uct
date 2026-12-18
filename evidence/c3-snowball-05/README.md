@@ -78,3 +78,25 @@ itself: `phy_get_tsens_value`, `phy_set_tsens_power`, `phy_set_pwdet_power`,
 `phy_i2c_enter_critical` and `phy_i2c_exit_critical`. In a C3 build those symbols resolve to
 ESP-IDF's definitions, not libphy's, so a trace of them would not show the libphy body. Wrapping
 the weak declaration jumped to 0 in the first traced build.
+
+## Group D dispositions (coordinator rulings, 2026-12-18; `dispositions.json`, `reloc-search-2.txt`)
+
+- **no-c3-caller (transitive), 3 bodies.** Each one's only relocations come from a root that
+  already has an approved no-c3-caller disposition:
+  - `get_rfrx_sat`: from `rfrx_sat_check`;
+  - `tx_state_set`: from `esp_tx_state_out`;
+  - `wifi_rifs_mode_en`: from `phy_rx_rifs_en`.
+- **cert-test-only (mixed roots), 4 bodies: `phy_set_freq`, `phy_set_rate`, `start_tx_tone`,
+  `target_power_backoff`.** Every caller is either in `librftest`/`libbttestmode` (linked only with
+  `CONFIG_ESP_PHY_ENABLE_CERT_TEST`) or a body that is itself cert-test-only or no-c3-caller.
+  `dead_roots` records `pa_reg_opt` and `get_rx_tone_pwr` (librftest): no relocation names them,
+  and nothing in ESP-IDF references them.
+- **superseded-by-esp-idf (new kind, paid off), 8 bodies.**
+  - Direct, 5 bodies: `phy_get_tsens_value`, `phy_set_tsens_power`, `phy_set_pwdet_power`,
+    `phy_i2c_enter_critical` and `phy_i2c_exit_critical`. libphy defines each one weak (`nm`: W).
+    `components/esp_phy/src/phy_override.c` defines them strong, and `CMakeLists.txt:91` forces it
+    into every link (`-u include_esp_phy_override`), so the retail body is never in a C3 image.
+  - Transitive, 3 bodies: `tsens_temp_read1`, `tsens_dac_cal1` and `tsens_dac_to_index`. Their
+    only caller chain starts at libphy's weak `phy_get_tsens_value`.
+- **Still open in D:** `chan14_mic_cfg` and `phy_11p_set`, which `chip_v7_set_chan` calls only when
+  PHY parameter bytes +230 / +239 are non-zero; their source is not traced yet.

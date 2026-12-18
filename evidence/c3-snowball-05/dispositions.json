@@ -75,6 +75,13 @@
    ],
    "rom": false
   },
+  "get_rfrx_sat": {
+   "callers_found": "reloc-search-2.txt: the only relocations naming it are in libphy phy_rx_cal.o .text.rfrx_sat_check (R_RISCV_CALL x2); that root, rfrx_sat_check, has the approved no-c3-caller disposition above (this file). No ESP-IDF reference, no C3 ROM linker-script line or ROM ELF address (census.json).",
+   "disposition": "no-c3-caller",
+   "group": "D",
+   "rom": false,
+   "transitive": true
+  },
   "mac_debug": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "disposition": "no-c3-caller",
@@ -347,6 +354,12 @@
     "run_rftest_case"
    ]
   },
+  "phy_get_tsens_value": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "nm libphy.a: phy_tsens.o: 00000000 W phy_get_tsens_value (weak; other libphy objects reference it w); components/esp_phy/src/phy_override.c:95 defines it strong; components/esp_phy/CMakeLists.txt:91 target_link_options(... \"SHELL:-u include_esp_phy_override\") forces phy_override.c into every C3 link, so IDF's definition always wins.",
+   "group": "D",
+   "rom": false
+  },
   "phy_get_tx_rate": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "disposition": "no-c3-caller",
@@ -370,6 +383,18 @@
    "roots": [
     "run_rftest_case"
    ]
+  },
+  "phy_i2c_enter_critical": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "nm libphy.a: phy_i2c.o: 00000148 W phy_i2c_enter_critical (weak; other libphy objects reference it w); components/esp_phy/src/phy_override.c:51 defines it strong; components/esp_phy/CMakeLists.txt:91 target_link_options(... \"SHELL:-u include_esp_phy_override\") forces phy_override.c into every C3 link, so IDF's definition always wins.",
+   "group": "D",
+   "rom": false
+  },
+  "phy_i2c_exit_critical": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "nm libphy.a: phy_i2c.o: 0000014a W phy_i2c_exit_critical (weak; other libphy objects reference it w); components/esp_phy/src/phy_override.c:56 defines it strong; components/esp_phy/CMakeLists.txt:91 target_link_options(... \"SHELL:-u include_esp_phy_override\") forces phy_override.c into every C3 link, so IDF's definition always wins.",
+   "group": "D",
+   "rom": false
   },
   "phy_param_set": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
@@ -472,10 +497,34 @@
     "run_rftest_case"
    ]
   },
+  "phy_set_freq": {
+   "callers_found": "reloc-search-2.txt: every relocation naming it is in librftest (phy_2480m_opt, test_div_adc, ate_txframe_dut, rx_2440m_opt, run_rftest_case) and libbttestmode (ble_xtal_freq_cal); both archives are linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST (components/esp_phy/CMakeLists.txt, has_librftest / has_libbttestmode).",
+   "disposition": "cert-test-only",
+   "group": "D",
+   "rom": false
+  },
+  "phy_set_pwdet_power": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "nm libphy.a: phy_pwdet.o: 00000000 W phy_set_pwdet_power (weak; other libphy objects reference it w); components/esp_phy/src/phy_override.c:61 defines it strong; components/esp_phy/CMakeLists.txt:91 target_link_options(... \"SHELL:-u include_esp_phy_override\") forces phy_override.c into every C3 link, so IDF's definition always wins.",
+   "group": "D",
+   "rom": false
+  },
+  "phy_set_rate": {
+   "callers_found": "reloc-search-2.txt: every relocation naming it is in librftest only (pa_reg_opt, WifiTxStart); pa_reg_opt itself has no caller (see the pa_reg_opt note).",
+   "disposition": "cert-test-only",
+   "group": "D",
+   "rom": false
+  },
   "phy_set_rate_xiaomi": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "disposition": "no-c3-caller",
    "group": "A",
+   "rom": false
+  },
+  "phy_set_tsens_power": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "nm libphy.a: phy_tsens.o: 00000000 W phy_set_tsens_power (weak; other libphy objects reference it w); components/esp_phy/src/phy_override.c:78 defines it strong; components/esp_phy/CMakeLists.txt:91 target_link_options(... \"SHELL:-u include_esp_phy_override\") forces phy_override.c into every C3 link, so IDF's definition always wins.",
+   "group": "D",
    "rom": false
   },
   "phy_set_wifi_mode_only": {
@@ -634,6 +683,39 @@
     "run_rftest_case"
    ]
   },
+  "start_tx_tone": {
+   "callers_found": "reloc-search-2.txt: every relocation naming it is in librftest only (get_rx_tone_pwr, force_txtone, run_rftest_case); get_rx_tone_pwr itself has no caller (see the get_rx_tone_pwr note).",
+   "disposition": "cert-test-only",
+   "group": "D",
+   "rom": false
+  },
+  "target_power_backoff": {
+   "callers_found": "reloc-search-2.txt: every relocation naming it is in librftest (ate_txframe_dut, esp_txrx_test, wifitxout_func, esp_tx_func_org, burnin_test_func, crystal_test, run_rftest_case) and libphy phy_txtone_start (approved cert-test-only, group C) and phy_txtone_stop (approved no-c3-caller, group A).",
+   "disposition": "cert-test-only",
+   "group": "D",
+   "rom": false
+  },
+  "tsens_dac_cal1": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "reloc-search-2.txt: the only relocation naming it is in libphy phy_tsens.o .text.tsens_temp_read1; tsens_temp_read1's only caller is libphy's weak phy_get_tsens_value, which phy_override.c supersedes, so neither is ever linked.",
+   "group": "D",
+   "rom": false,
+   "transitive": true
+  },
+  "tsens_dac_to_index": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "reloc-search-2.txt: the only relocation naming it is in libphy phy_tsens.o .text.tsens_temp_read1; tsens_temp_read1's only caller is libphy's weak phy_get_tsens_value, which phy_override.c supersedes, so neither is ever linked.",
+   "group": "D",
+   "rom": false,
+   "transitive": true
+  },
+  "tsens_temp_read1": {
+   "disposition": "superseded-by-esp-idf",
+   "evidence": "reloc-search-2.txt: the only relocation naming it is in libphy phy_tsens.o .text.phy_get_tsens_value; tsens_temp_read1's only caller is libphy's weak phy_get_tsens_value, which phy_override.c supersedes, so neither is ever linked.",
+   "group": "D",
+   "rom": false,
+   "transitive": true
+  },
   "tx_ict_stg0_cal": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "disposition": "no-c3-caller",
@@ -658,6 +740,20 @@
     "sw_chan_test"
    ]
   },
+  "tx_state_set": {
+   "callers_found": "reloc-search-2.txt: the only relocations naming it are in libphy phy_feature.o .text.esp_tx_state_out (R_RISCV_CALL); that root, esp_tx_state_out, has the approved no-c3-caller disposition above (this file). No ESP-IDF reference, no C3 ROM linker-script line or ROM ELF address (census.json).",
+   "disposition": "no-c3-caller",
+   "group": "D",
+   "rom": false,
+   "transitive": true
+  },
+  "wifi_rifs_mode_en": {
+   "callers_found": "reloc-search-2.txt: the only relocations naming it are in libphy phy_api.o .text.phy_rx_rifs_en (R_RISCV_CALL); that root, phy_rx_rifs_en, has the approved no-c3-caller disposition above (this file). No ESP-IDF reference, no C3 ROM linker-script line or ROM ELF address (census.json).",
+   "disposition": "no-c3-caller",
+   "group": "D",
+   "rom": false,
+   "transitive": true
+  },
   "write_freq_mem_all": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "disposition": "no-c3-caller",
@@ -666,9 +762,15 @@
   }
  },
  "date": "2026-12-18",
+ "dead_roots": {
+  "get_rx_tone_pwr": "librftest.a wifi.o; reloc-search-2.txt: 0 relocations; no ESP-IDF reference; librftest.a linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST.",
+  "pa_reg_opt": "librftest.a wifi.o; reloc-search-2.txt: 0 relocations name it in any section of the 17 pinned C3 archives; no ESP-IDF reference (grep -w over components/ and examples/ C, H, ld, lf: none); and librftest.a is linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST."
+ },
  "dispositions": {
   "cert-test-only": "reachable only in a cert-test build (CONFIG_ESP_PHY_ENABLE_CERT_TEST)",
-  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "superseded-by-esp-idf": "libphy defines the name weak; ESP-IDF's components/esp_phy/src/phy_override.c defines it strong and is force-linked (-u include_esp_phy_override), so the retail body is never in a C3 image built with ESP-IDF (paid off)"
  },
+ "ruling": "; coordinator 2026-12-18: transitive no-c3-caller, mixed-root cert-test-only, superseded-by-esp-idf (new, paid off) approved",
  "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)"
 }
