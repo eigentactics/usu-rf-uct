@@ -7,9 +7,10 @@ Like evidence/c3-snowball-06/reloc_search.py (lane 1's search), it reads every r
 section of every pinned ESP32-C3 archive (readelf -rW). It also attributes each relocation to the
 symbol that covers its offset in the relocating section (readelf -sW of the same object), so a
 reference from a shared section (libpp's .wifi0iram.N, .wifislpiram.N, data tables) names the
-function or data object that holds it, not just the section. Section-relative relocations
-(symbol = a section name) are resolved the same way to the symbol covering the addend in the
-target section.
+function or data object that holds it, not just the section. On the target side, a relocation
+naming `.text.<fn>` counts as a reference to <fn>; other section symbols are not resolved. In
+the 17 pinned C3 archives (checked 2026-12-18) no relocation names a section symbol other than
+`.L*` local labels and `.text.<fn>`, so nothing is missed by that.
 
     python3 -B evidence/c3-snowball-07/reloc_graph.py --targets FILE --known K1,K2,... --json OUT
 
