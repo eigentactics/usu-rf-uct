@@ -1,0 +1,150 @@
+{
+ "elf_sha256": "214f9f53d2f85a1aed9238a603d92d067ca1c52ffc584015a9dbc8f36ac7ebd5",
+ "probe": {
+  "functions": 10,
+  "overflow": 0
+ },
+ "reached": 9,
+ "reached_bodies": [
+  {
+   "caller": "ant_rx_cfg",
+   "coverage": "candidate",
+   "how": "tail via ant_rx_cfg",
+   "key": "ant_btrx_cfg",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "ant_tx_cfg",
+   "coverage": "candidate",
+   "how": "tail via ant_tx_cfg",
+   "key": "ant_bttx_cfg",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "phy_ant_update",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ant_dft_cfg",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "phy_ant_update",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ant_rx_cfg",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "phy_ant_update",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ant_tx_cfg",
+   "member": "phy_api.o"
+  },
+  {
+   "caller": "ant_rx_cfg",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ant_wifirx_cfg",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "ant_tx_cfg",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "ant_wifitx_cfg",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "ic_csi_set_config",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_chan_dump_cfg",
+   "member": "phy_feature.o"
+  },
+  {
+   "caller": "ic_csi_set_config",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_chan_filt_set",
+   "member": "phy_feature.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 23,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 10,
+  "t0_scanned": 23,
+  "tail_chains": [
+   {
+    "call_in": "phy_ant_update",
+    "calls": "__wrap_ant_rx_cfg",
+    "closure": {
+     "__wrap_ant_rx_cfg": [
+      {
+       "at": "0x420675ee",
+       "to": "ant_rx_cfg"
+      }
+     ],
+     "ant_rx_cfg": [
+      {
+       "at": "0x4206d5d8",
+       "to": "__wrap_ant_btrx_cfg"
+      }
+     ]
+    },
+    "ra": "0x4202d5bc",
+    "site": {
+     "at": "0x4206d5d8",
+     "function": "ant_rx_cfg"
+    },
+    "symbol": "ant_btrx_cfg",
+    "via": "ant_rx_cfg"
+   },
+   {
+    "call_in": "phy_ant_update",
+    "calls": "__wrap_ant_tx_cfg",
+    "closure": {
+     "__wrap_ant_tx_cfg": [
+      {
+       "at": "0x4206760e",
+       "to": "ant_tx_cfg"
+      }
+     ],
+     "ant_tx_cfg": [
+      {
+       "at": "0x4206d5ee",
+       "to": "__wrap_ant_bttx_cfg"
+      }
+     ]
+    },
+    "ra": "0x4202d5b2",
+    "site": {
+     "at": "0x4206d5ee",
+     "function": "ant_tx_cfg"
+    },
+    "symbol": "ant_bttx_cfg",
+    "via": "ant_tx_cfg"
+   },
+   {
+    "call_in": "phy_param_track_tot",
+    "calls": "rom_wifi_track_tx_power",
+    "ra": "0x42066b9e",
+    "refused": "rom_wifi_track_tx_power was not traced with the same ra in this run",
+    "symbol": "rom1_txpwr_cal_track"
+   }
+  ],
+  "unattributed": [
+   {
+    "caller": "phy_param_track_tot",
+    "symbol": "rom1_txpwr_cal_track",
+    "why": "call to rom_wifi_track_tx_power"
+   }
+  ],
+  "unknown_addresses": [],
+  "wrapped": 23
+ }
+}

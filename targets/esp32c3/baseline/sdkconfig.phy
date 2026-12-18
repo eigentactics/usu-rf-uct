@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Opt-in layer for the BLE board workload (tools/check-ble-workload.sh, C3_PHY_LOCAL=ON): Wi-Fi CSI,
+# so esp_wifi_set_csi_config reaches libnet80211's CSI configuration and the PHY bodies it calls
+# (evidence/c3-snowball-05).
+CONFIG_ESP_WIFI_CSI_ENABLED=y

@@ -52,6 +52,14 @@ if(C3_BLE_WORKLOAD)
             list(APPEND ble_sources "free_bss_info.c" "clear_bss_queue.c")
         endif()
     endif()
+    if(C3_PHY_LOCAL)
+        list(APPEND ble_sources "ble_phy_local.c")
+        list(APPEND ble_requires esp_wifi esp_event esp_phy)
+        if(C3_RATE_HELPERS AND NOT C3_ESPNOW_LOCAL AND NOT C3_WAPI_LOCAL)
+            # As for C3_ESPNOW_LOCAL: starting Wi-Fi links these two reconstructed libnet80211 bodies.
+            list(APPEND ble_sources "free_bss_info.c" "clear_bss_queue.c")
+        endif()
+    endif()
     if(C3_WAPI_LOCAL)
         list(APPEND ble_sources "ble_wapi_local.c")
         list(APPEND ble_requires esp_wifi esp_event)
@@ -69,7 +77,8 @@ if(C3_BLE_WORKLOAD)
                                $<$<BOOL:${C3_BLE_HCI_P256}>:C3_BLE_HCI_P256=1>
                                $<$<BOOL:${C3_BLE_ADV_ONLY}>:C3_BLE_ADV_ONLY=1>
                                $<$<BOOL:${C3_ESPNOW_LOCAL}>:C3_ESPNOW_LOCAL=1>
-                               $<$<BOOL:${C3_WAPI_LOCAL}>:C3_WAPI_LOCAL=1>)
+                               $<$<BOOL:${C3_WAPI_LOCAL}>:C3_WAPI_LOCAL=1>
+                               $<$<BOOL:${C3_PHY_LOCAL}>:C3_PHY_LOCAL=1>)
     return()
 endif()
 idf_component_register(SRCS "diagnostic.c"
