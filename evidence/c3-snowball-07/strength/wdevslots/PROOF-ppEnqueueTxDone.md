@@ -2,11 +2,20 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# `ppEnqueueTxDone` 0x0 not-taken (`eb` = NULL): infeasible
+# `ppEnqueueTxDone` 0x0 not-taken (`eb` = NULL): REJECTED, site open
 
-For independent review. It uses lemma W (`LEMMA-wdev-slots.md`, approved by review 23). Author: C3 snowball 07
-lane (claude/c3-coex), 2026-12-18. No task-priority or sdkconfig assumption beyond the image
-definition below.
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. **Rejected by review 25**
+(`../infeasible-review-25/REVIEW.md`, `rejected-sites.txt`). The site stays open (libpp is paused).
+- The argument below rests on "the callers dereference `eb` before the call", which the rulings
+  exclude, and it stops one call level up.
+- `lmacTxDone` forwards its `a0`, so its own callers decide: flash `lmacDiscardMSDU`, ROM
+  `lmacRecycleMPDU` through `pp_wdev_funcs`+132, and the +260 path.
+- The review showed several `eb` sources non-NULL. One source is open: the TX-operation queue's
+  frame pointer, loaded unchecked in five places. Closing it needs a queue-state invariant that
+  holds against completions posted from the MAC interrupt.
+- `ppDiscardMPDU` has no caller.
+
+The text below is kept as the record of the rejected claim.
 
 ## Site
 
@@ -66,9 +75,8 @@ So `a0` ≠ 0 at every entry, and 0x0 always branches.
 
 ## Scope
 
-Retail code; no memory corruption. A load from a NULL `eb` (address 0x2c) faults on the ESP32-C3,
-so a path that dereferences `eb` cannot continue to the call with `eb` = NULL. This is the argument
-review-approved for `ieee80211_encap_amsdu` 0xde.
+Retail code; no memory corruption. (Rejected) A load from a NULL `eb` (address 0x2c) was taken to fault before
+the call; the rulings do not accept that shape (review 25).
 
 ## Regenerate
 

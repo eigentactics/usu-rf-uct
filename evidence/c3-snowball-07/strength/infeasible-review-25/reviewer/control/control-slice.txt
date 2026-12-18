@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+planted_head+0x6 -> ppEnqueueTxDone: src=LOAD(0(a0)) checked=False deref_first=True path=['0'] => OPEN-INVARIANT
+planted_alloc+0x18 -> lmacTxDone: src=CALLRET(esf_buf_alloc) checked=False deref_first=False path=[] => POSSIBLY-NULL
+planted_checked+0x4 -> ppEnqueueTxDone: src=LOAD(0(a0)) checked=True deref_first=True path=['0'] => NONNULL-CHECKED

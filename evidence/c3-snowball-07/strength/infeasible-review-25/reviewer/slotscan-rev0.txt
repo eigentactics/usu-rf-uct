@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+HIT	lmacDiscardAgedMSDU	4003cc64	260	4003cc64:	lw	t1,260(a5)
+HIT	lmacRecycleMPDU	4003be1e	132	4003be1e:	lw	t1,132(a6)
+HIT	lmacTxDone	4003bf44	224	4003bf44:	lw	a5,224(a5)
+COARSE	lmacDiscardMSDU	4003cd14	4003cd14:	lw	a2,132(a2)
+COARSE	lmacEndFrameExchangeSequence	4003d08e	4003d08e:	lw	a5,260(a5)
+COARSE	lmacEndFrameExchangeSequence	4003d13a	4003d13a:	lw	a5,112(a4)
+COARSE	pm_process_tim	4003dd74	4003dd74:	lw	a2,112(a5)
+COARSE	pm_process_tim	4003ddde	4003ddde:	lw	a3,112(a5)
+COARSE	ppCalTxAMPDULength	4003f74a	4003f74a:	lw	s1,132(sp)
+COARSE	ppCalTxAMPDULength	4003f754	4003f754:	lw	s6,112(sp)
+COARSE	ppResortTxAMPDU	4003f93c	4003f93c:	lw	a5,112(a4)
+COARSE	ppRxFragmentProc	400406ba	400406ba:	lw	s2,112(sp)
+COARSE	ppTxPkt	4003e896	4003e896:	lw	a4,132(a5)
+COARSE	rcAmpduLowerRate	40041aac	40041aac:	lw	a3,112(a0)
+COARSE	rcAmpduLowerRate	40041b22	40041b22:	lw	a4,112(s0)
+COARSE	rcLowerSched	400411a0	400411a0:	lw	a4,112(s0)
+COARSE	rcUpdateRate	4004157e	4004157e:	lw	s2,112(s0)
+COARSE	rcampduuprate	40041c78	40041c78:	lw	a4,112(a0)
+COARSE	sta_input	4004443c	4004443c:	lw	a5,112(a5)
+COARSE	sta_input	4004470e	4004470e:	lw	a5,224(a5)
+COARSE	sta_input	4004473a	4004473a:	lw	a5,112(a5)
+COARSE	wdev_mac_sleep	40042806	40042806:	lw	a5,132(s2) # 60033084 <SPIMEM0+0x30084>
+COARSE	wdev_mac_sleep	4004289c	4004289c:	lw	a5,132(s2)
+COARSE	wdev_mac_wakeup	4004270a	4004270a:	lw	a5,260(a5)
+COARSE	wdev_mac_wakeup	40042728	40042728:	lw	a5,132(s1) # 60033084 <SPIMEM0+0x30084>
+COARSE	wdev_mac_wakeup	40042764	40042764:	lw	a5,132(s1)

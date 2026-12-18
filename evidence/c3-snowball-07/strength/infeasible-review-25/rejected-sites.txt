@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# infeasible-review-25: sites rejected (not strong)
+libpp.a cc2a0cf5 pp.o .wifiextrairam.47 ppEnqueueTxDone +0x0 not-taken (eb==NULL arm)	REJECTED: proof is the faults-first shape (lmacTxDone/ppDiscardMPDU/rev101 ROM lmacTxDone "dereference eb first"); no provenance of eb from its source. Open source: our_instances[q]+0 (txopq frame) loaded unchecked in lmacProcessTxSuccess+0x5c, lmacProcessTxopQComplete+0x26, lmacRetryTxFrame+0x4, lmacDiscardFrameExchangeSequence+0x8, lmacEndFrameExchangeSequence state-6/a1!=0 path. See REVIEW.md.

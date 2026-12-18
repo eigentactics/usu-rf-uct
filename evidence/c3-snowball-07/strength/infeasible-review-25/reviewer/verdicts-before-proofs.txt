@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ~/scratch/infeasible-review-25/proofs/ (2026-12-18)
+Site: libpp.a (sha256 cc2a0cf5...) pp.o .wifiextrairam.47 ppEnqueueTxDone +0x0 (bnez a0 -> fallthrough = eb==NULL arm: wifi_log + j .)
+
+Body selection
+- Retail (eco3 config, REV_MIN<101): esp32c3.rom.ld:741 binds ppEnqueueTxDone=0x400016cc (ROM __call stub -> rev3 0x4003c9a4). libpp body never runs.
+- C3_ROM_OVERRIDE: rom_override.py select() keeps ppEnqueueTxDone (not in ROM_ONLY/PENDING*, bodies.json row with table_init=[pp_wdev_funcs]).
+  C variant: direct calls reach the C (ppEnqueueTxDone.c); --tables rom keeps slot 224 = ROM address.
+  --retail variant: the libpp body at +0x0 is linked in IRAM and reached by direct calls; slot 224 points at it too (no slot header).
+  So the libpp body runs only in the --retail control (or with --tables c-equivalent slot values).
+
+Callers (immediate), section-based reloc scan of every esp32c3 .a under ~/esp/esp-idf/components (relocs-scan.txt):
+- lmac.o .wifi0iram.25 (lmacTxDone) +0x1e R_RISCV_CALL           AGREE with author
+- pp.o .text.ppDiscardMPDU +0x10 R_RISCV_CALL                    AGREE (but ppDiscardMPDU itself has ZERO callers/refs in any archive or ROM -> dead)
+- wdev.o wdev_funcs_init +0x2c6/0x2ca HI20/LO12 -> slot 224      (address-taken; ROM readers below)
+- no section-relative (.wifiextrairam.47) references.
+- ROM slot-224 readers (slotscan2, all revs): lmacTxDone only.  AGREE with Lemma W.
+- ROM lmacTxDone dead in the eco3 image: no ROM jal/j to it or its __call stub, no ROM data word holding its address,
+  slot 132 (lmacTxDone) holds the FLASH lmacTxDone in eco3.                                   AGREE
+
+Provenance of eb (the part that decides the site)
+- lmacTxDone passes its a0 unchanged; ppDiscardMPDU is dead. So eb = lmacTxDone's a0. Callers of flash lmacTxDone
+  (relocs-l2/l3 + slot 132 readers):
+    lmacDiscardMSDU (flash; eb = arg a1 on 1st iteration, then ppDequeueTxQ result, checked bnez)
+      <- lmacDiscardAgedMSDU (ROM-bound; ROM copy -> slot 260 -> flash lmacDiscardMSDU) <- lmacTxFrame(a0 arg), lmacRetryTxFrame(txopq->frame, unchecked),
+         ppResortTxAMPDU (ROM: list walker, beqz-checked), ppRecycleAmpdu (arg a0, later links checked)
+      <- lmacDiscardFrameExchangeSequence (s1 = txopq->frame, unchecked; only state==6 asserted)
+      <- lmacEndFrameExchangeSequence +0xd4 (s1 = txopq->frame; wifi_assert(frame) only on the a1==0 path)
+    lmacRecycleMPDU (ROM-bound in retail; ROM copy -> slot 132 -> flash lmacTxDone; eb = a1)
+      <- ROM ppResortTxAMPDU slot 112 (a1 = s7, list walker checked beqz/bnez)  -> non-NULL
+      <- lmacProcessTxopQComplete +0x52 (a1 = 0(s0) = txopq->frame, UNCHECKED), +0x144 (link chain)
+      <- lmacEndFrameExchangeSequence +0x268 (a1 = frame after wifi_assert(frame!=NULL) at +0x110; wifi_assert(0) spins) -> non-NULL
+- OPEN: our_instances[q]+0 ("txopq frame") is loaded without a NULL check by lmacProcessTxSuccess (+0x5c),
+  lmacProcessTxopQComplete (+0x26), lmacRetryTxFrame (+0x4), lmacDiscardFrameExchangeSequence (+0x8), and
+  lmacEndFrameExchangeSequence's state-6/a1!=0 path. Non-NULL there needs a state-machine invariant (every write of 0 to
+  field 0 vs. TX-complete/timeout events posted from the MAC ISR and handled later in ppTask) that I did not establish,
+  and concurrency is in domain. I found no concrete NULL source either.
+
+Author's argument
+- Bullet 1 (callers deref eb at entry, pass unchanged): faults-first shape. REJECTED as a basis.
+- Bullet 2 (ROM lmacTxDone dead in eco3 override image): CORRECT, verified independently.
+- Bullet 3 (rev101 ROM body derefs first): faults-first again; also eco7 is outside the override image config. Not a basis.
+- The argument stops at the immediate callers and never traces eb to a source; it also omits that flash lmacTxDone is reached
+  from ROM via slot 132 (ROM lmacRecycleMPDU, which is the retail-bound copy) and slot 260 (ROM lmacDiscardAgedMSDU).
+
+VERDICT (before proofs): ppEnqueueTxDone +0x0 eb==NULL arm infeasible -> NOT APPROVED (rejected as strong).
+  Conclusion plausible, proof insufficient: no provenance for the txopq-frame sources.
+Control: planted.o (control/) -- planted_head (unchecked queue-head load, derefs first) => OPEN-INVARIANT although
+  deref_first=True (the author's test would pass it); planted_alloc (unchecked alloc return) => POSSIBLY-NULL;
+  planted_checked => NONNULL-CHECKED. Reloc scan also lists the planted calls.

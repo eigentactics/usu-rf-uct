@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a pm.o: [.wifiextrairam.47]: RELOCATION RECORDS FOR [.wifiextrairam.47]:
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a pp.o: [.wifiextrairam.47]: RELOCATION RECORDS FOR [.wifiextrairam.47]:
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a pp.o: [.text.ppDiscardMPDU]: 00000010 R_RISCV_CALL      ppEnqueueTxDone
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a lmac.o: [.wifi0iram.25]: 0000001e R_RISCV_CALL      ppEnqueueTxDone
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a wdev.o: [.text.wdev_funcs_init]: 000002c6 R_RISCV_HI20      ppEnqueueTxDone
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a wdev.o: [.text.wdev_funcs_init]: 000002ca R_RISCV_LO12_I    ppEnqueueTxDone
