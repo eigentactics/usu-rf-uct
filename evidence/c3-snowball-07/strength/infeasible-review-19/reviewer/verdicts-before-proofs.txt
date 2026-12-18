@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Review 19 verdicts, written BEFORE reading ../proofs/
+# Target: libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, member pm.o,
+#         .text.pm_tbtt_process offset 0, function pm_tbtt_process.
+# Site:   0xcc  beqz a5,0x9a  after 0xc8 lbu a5,14(s0)  (taken when started == 0)
+
+pm_tbtt_process+0xcc taken  INFEASIBLE  (independent verdict: approve)
+
+Basis (details in ../REVIEW.md):
+1. CFG. Only path to 0xcc: entry -> 0x2a pm_check_state -> 0x32 lbu 14(s5) -> 0x36 bnez taken (started != 0)
+   -> 0x6c..0x7e pm_save_tbtt_info -> 0x8a pm_enable_beacon_monitor_timer -> 0x92 (a0 == 0) -> 0x94 lbu 360
+   -> 0x98 bnez taken -> 0xc2 lbu 468 -> 0xc6 not taken -> 0xc8 lbu 14(s0) -> 0xcc.
+   0xc2 has one predecessor (0x98); no back edge reaches 0xc2..0xcc. The 0x36-not-taken arm (0x38..0x68) tail-returns.
+   No indirect call in pm_tbtt_process itself on this path (0x1c osi+264 precedes 0x32; 0x9e osi+400 is off-path).
+2. Base. s5 (0x26) and s0 (0x6c) are both addi s1,%lo(.LANCHOR0) with s1 = %hi(.LANCHOR0) from 0x1e;
+   .LANCHOR0 = section 327 .bss.g_pm, g_pm at offset 0, size 0x248. s0 is callee-saved and both callees
+   save/restore it (pm_save_tbtt_info +0x2/+0x22, pm_enable_beacon_monitor_timer +0xc/+0x4c). s0 == &g_pm at 0xc8.
+3. Calls in window 0x36..0xcc: pm_save_tbtt_info, pm_enable_beacon_monitor_timer. Forward direct closure = 14 functions
+   (window-fwd.txt): no pm_stop, pm_attach, memset, pm_dream, esp_phy_enable. Stores to g_pm in closure are at +388,
+   +470, +471, +532 only. Non-direct calls (window-indirect.txt): ptr_beacon_offset_funcs slots +12/+16/+36 and
+   g_osi_funcs_p+240 (_timer_arm_us). Under defaults (ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=n) IDF's strong
+   pm_beacon_offset_funcs_init installs empty_func_p_void_r_bool (li a0,0; ret) at +12/+16 and empty_func_p_void_r_void
+   (ret) at +36. The table pointer is written only by pm_funcs_init (malloc failure -> esp_wifi_init_internal fails,
+   outside domain). _timer_arm_us -> esp_coex_common_timer_arm_us_wrapper -> ets_timer_arm_us -> esp_timer_stop /
+   esp_timer_start_once: portENTER_CRITICAL_SAFE spinlock only, ESP_ERROR_CHECK aborts on error. Timer objects are
+   g_pm+364 (ETSTimer, 20 bytes) and *(g_pm+392); neither overlaps +14.
+   (a) No call in the window clears +14 directly or transitively.
+   (b) No call in the window blocks ppTask. This is a stronger position than review 11's 0x36->0x136 window,
+       which contained pm_dream's esp_phy_enable block point.
+4. Interleaving without blocking: ISRs, the BT controller task (23, time-sliced) and application tasks at 23/24.
+   Writers of +14 (re-scanned: pm.o stores at offsets 12-15, memset callers, the other 5 libpp members that reference
+   g_pm, ROM g_pm_ptr users in rev0/rev3/rev101): only pm_start+0x216 (=1), pm_stop+0x11a (=0), pm_attach memset.
+   Direct-call closure from wDev_ProcessFiq + all BT controller task/isr/handler symbols: no pm_stop/pm_attach
+   (reaches pp_post). Public-API deinit: esp_wifi_deinit_internal runs the ioctl in ppTask first, then deletes ppTask
+   (wifi_deinit_in_caller_task -> pp_delete_task), then frees tables; its closure has no pm_stop/pm_attach. A deleted
+   ppTask never reaches 0xcc. I rely on review 11 (approved) for the full context classification of pm_stop/pm_attach
+   ancestors; my checks here are a re-sample, not a full repeat.
+5. Lemma Q (+468 == 0) is not needed: if +468 != 0, 0xc6 branches away and 0xcc is not reached at all.
+   Lemma M is not needed for the window (no mesh slot in the 14-function closure).
+
+Controls:
+- DB plant edge pm_get_tbtt_count -> pm_stop (controls/rcg-planted.json): fwd FOUND pm_stop via
+  pm_get_tbtt_count <- pm_save_tbtt_info; clean DB: absent.
+- Asm plant (controls/plant.S): store scan flags sb zero,14(s0) and sw zero,12(a5); call scan flags pm_stop
+  (R_RISCV_CALL_PLT); indirect scan flags jalr a5.
+- Store-scan known positives: pm_start+0x216 sb a5,14(s0), pm_stop+0x11a sb zero,14(s0) found.
+- My rebuilt rcg.json is byte-identical (as sorted JSON) to review 11's; libpp.a re-extracted from the pinned archive
+  matches review 10's extracted members (30/30 cmp-equal).
+
+Residual assumptions: default sdkconfig (priorities; SAMPLE_BEACON_FEATURE=n); review 11's context classification
+(approved); the ROM libgcc __umoddi3/__udivdi3 contain no store or call (checked rev3: zero jal/sw/sb/sh/ecall).

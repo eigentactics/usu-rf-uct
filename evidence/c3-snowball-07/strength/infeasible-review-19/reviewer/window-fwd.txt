@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+CLOSURE 14
+absent esp_phy_enable 
+absent memset 
+absent pm_attach 
+absent pm_dream 
+absent pm_stop 
+   __udivdi3 
+   __umoddi3 
+   hal_get_sta_tsf 
+   hal_tsf_get_tbttstart 
+   pm_beacon_add_total_counter 
+   pm_beacon_miss_exceeded_wakeup_disabled 
+   pm_beacon_monitor_tbtt_allowed 
+   pm_beacon_monitor_tbtt_start [osi]
+   pm_enable_beacon_monitor_timer [osi]
+   pm_get_tbtt_count 
+   pm_save_tbtt_info 
+   tsf_hal_get_counter_value 
+   tsf_hal_get_tbtt_interval 
+   tsf_hal_get_time 

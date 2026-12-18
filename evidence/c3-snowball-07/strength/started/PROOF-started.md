@@ -44,11 +44,15 @@ Not settled here:
   - Every call to `pm_coex_tbtt_process` is on the 0x6c path. The window below takes all calls from
     0x36 to 0x136, a superset.
 - **`pm_tbtt_process` runs only in `ppTask`:**
-  - Its direct callers are `pm_on_tbtt`, `pm_on_tsf_timer` and `pp_timer_tbtt`.
+  - Its direct callers are `pm_on_tbtt`, `pm_on_tsf_timer`, `pp_timer_tbtt` and
+    `pm_beacon_monitor_tbtt_timeout_process` (named by review 11; added to this list after review 19).
     - `pm_on_tbtt` and `pm_on_tsf_timer` are called by `ppTask` (flash `pp.o` 0x1ea/0x1f6, and ROM
       `ppTask`).
     - `pp_timer_tbtt` is an entry of `g_pp_timer_info`, dispatched by `pp_timer_do_process`. That is
       called by `ppTask` (flash 0xba; ROM `ppTask` through `pp_wdev_funcs`+356).
+    - `pm_beacon_monitor_tbtt_timeout_process` is reached from `pp_timer_beacon_monitor_tbtt`, another
+      `g_pp_timer_info` entry dispatched the same way in `ppTask`. Its esp_timer stub,
+      `pm_beacon_monitor_tbtt_timeout`, only tail-calls `pp_timer_process` (a post to `ppTask`).
   - In all three ROM revisions:
     - ROM `ppTask` reads slots 560 (`pm_on_tbtt`), 356 (`pp_timer_do_process`) and, in rev101 only,
       740 (`pm_on_tsf_timer`).

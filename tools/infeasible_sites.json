@@ -12803,6 +12803,16 @@
         "reviewer": "infeasible-review-10",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived lemma Q with its own relocation-aware dataflow (jump-table edges, interprocedural callee contexts), resolved every indirect escape, ran romflow with ROM mutation/entry-taint controls; approved all 4 pm_tbtt_process sites."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0xcc",
+        "argument": "0xcc beqz on started (g_pm+14, re-read at 0xc8): the taken arm (started == 0) is infeasible. Every path to 0xc8 passes 0x36's started != 0 test (.L1416's only referrer is 0x36, the zero arm ends in a tail call; .L1419's only referrer is 0x98). The 0x36->0xc8 window is pm_save_tbtt_info and pm_enable_beacon_monitor_timer: a 14-function direct closure whose g_pm stores are +388/+470/+471/+532 only, with beacon-offset slots (empty functions under the default sample-beacon feature off) and _timer_arm_us (spinlocks only) as its indirect calls, so nothing in it clears started and ppTask cannot block in it. The only clearers (pm_stop 0x11a, pm_attach memset) run only in ppTask (review 11); interrupts, the BT controller task and application tasks reach them only through posts to ppTask. Deinit: esp_wifi_deinit_internal runs its ioctl in ppTask and deletes ppTask before pm_funcs_deinit. ASSUMES DEFAULT SDKCONFIG: task priorities (configMAX_PRIORITIES 25; ppTask 23; esp_timer 22; BT controller 23), CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE=n, CONFIG_ESP_COEX_GPIO_DEBUG=n. Needs neither lemma M nor lemma Q. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/started/PROOF-0xcc.md; evidence/c3-snowball-07/strength/started/PROOF-started.md; evidence/c3-snowball-07/strength/infeasible-review-19/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-19",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer wrote verdicts before opening the proof; rebuilt review 11's reference graph (identical), computed the exact 14-function window and its 7 indirect sites, re-scanned every +14 writer in libpp and the three ROM revisions, and checked the deinit order. Controls: a planted call edge to pm_stop and a planted assembly body (store to +14, call pm_stop, store to g_pm+12, indirect call) are all flagged. Approved; documentation amendments (exact window, no lemma inheritance, deinit race, fourth direct caller in PROOF-started.md) folded in."
       }
     ],
     "lmacSetTxFrame": [

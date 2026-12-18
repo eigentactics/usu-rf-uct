@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+pm_enable_beacon_monitor_timer:   64:	jalr	a5
+pm_enable_beacon_monitor_timer:  10e:	jalr	a5
+pm_enable_beacon_monitor_timer:  138:	jalr	a5
+pm_beacon_add_total_counter:   1e:	jr	a5
+pm_beacon_monitor_tbtt_allowed:   5e:	jalr	a5
+pm_beacon_monitor_tbtt_start:   c6:	jr	a5
+pm_beacon_monitor_tbtt_start:   c8:	jalr	a5
