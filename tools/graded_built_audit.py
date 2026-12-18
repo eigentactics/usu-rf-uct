@@ -285,7 +285,15 @@ def compare(entries, variant, compiled, owners=None):
 def source_root(build):
     cache = (build / "CMakeCache.txt").read_text()
     home = re.search(r"^CMAKE_HOME_DIRECTORY:INTERNAL=(.*)$", cache, re.M)
-    return Path(os.path.realpath(home[1])).parents[2]  # the project is <repo>/targets/esp32c3/baseline
+    project = Path(os.path.realpath(home[1]))
+    # The diagnostic's project is <repo>/targets/esp32c3/baseline. An app-ab wrapper project
+    # (bench/app-ab/build.sh: OUT_DIR/project, anywhere) symlinks main/ into the repository, and its
+    # depth below the repository depends on OUT_DIR: find the repository by its ledger instead.
+    for start in (project, Path(os.path.realpath(project / "main"))):
+        for candidate in (start, *start.parents):
+            if (candidate / "ledger/esp32c3.json").is_file():
+                return candidate
+    return project.parents[2]
 
 
 def relative(path, root):
@@ -361,7 +369,10 @@ def staged_origins(build, root, sources):
             pass
     out = {}
     build_rel = relative(build, root)
-    for path in (build / "esp-idf").rglob("*.c") if (build / "esp-idf").is_dir() else ():
+    # The diagnostic stages under BUILD/esp-idf/main; an app-ab build (bench/app-ab/ours.cmake, included
+    # at project level) stages the same copies at the build root.
+    staged = list((build / "esp-idf").rglob("*.c")) if (build / "esp-idf").is_dir() else []
+    for path in staged + sorted(build.glob("*.c")):
         origin = by_bytes.get(path.read_bytes())
         if origin:
             out[relative(path, root) or str(path)] = origin

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "hal_set_extern_coex_gpio",
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "hal_external_coexist.o",
+  "section": ".text.hal_set_extern_coex_gpio",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "e8ae6fc85b5ca3aae56ae1d9b8e0562c2caaf73f8b75402cf854be1f56175776",
+   "caller": "ic_set_extern_coex",
+   "site": null,
+   "workload": "c3-snowball-03/coex-e-extcoex-trace-20261218T023456",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-03/coex-e-extcoex-trace-20261218T023456/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

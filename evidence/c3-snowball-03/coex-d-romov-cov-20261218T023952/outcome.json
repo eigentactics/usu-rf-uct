@@ -1,0 +1,81 @@
+{
+ "order": [
+  "retail",
+  "romov",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "APP coex version=2.0.0",
+    "APP ble ready mode=adv",
+    "APP ble start mode=adv",
+    "APP coex preference=0 err=0",
+    "APP coex preference=1 err=0",
+    "APP coex preference=2 err=0",
+    "APP coex status set ble 0x08 err=0",
+    "APP coex status clear ble 0x08 err=0",
+    "APP coex status set ble 0x10 err=0",
+    "APP coex status clear ble 0x10 err=0",
+    "APP coex scan passive home_channel_ok=1 err=0 own_ssid_found=1",
+    "APP coex api done errors=0",
+    "APP teardown ble nimble_port_stop rc=0",
+    "APP teardown ble nimble_port_deinit err=0",
+    "APP teardown wifi stop err=0",
+    "APP teardown wifi deinit err=0",
+    "APP teardown done errors=0",
+    "APP teardown settled"
+   ]
+  },
+  "romov": {
+   "outcome": "passed",
+   "pass": [
+    "APP coex version=2.0.0",
+    "APP ble ready mode=adv",
+    "APP ble start mode=adv",
+    "APP coex preference=0 err=0",
+    "APP coex preference=1 err=0",
+    "APP coex preference=2 err=0",
+    "APP coex status set ble 0x08 err=0",
+    "APP coex status clear ble 0x08 err=0",
+    "APP coex status set ble 0x10 err=0",
+    "APP coex status clear ble 0x10 err=0",
+    "APP coex scan passive home_channel_ok=1 err=0 own_ssid_found=1",
+    "APP coex api done errors=0",
+    "APP teardown ble nimble_port_stop rc=0",
+    "APP teardown ble nimble_port_deinit err=0",
+    "APP teardown wifi stop err=0",
+    "APP teardown wifi deinit err=0",
+    "APP teardown done errors=0",
+    "APP teardown settled"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "APP coex version=2.0.0",
+    "APP ble ready mode=adv",
+    "APP ble start mode=adv",
+    "APP coex preference=0 err=0",
+    "APP coex preference=1 err=0",
+    "APP coex preference=2 err=0",
+    "APP coex status set ble 0x08 err=0",
+    "APP coex status clear ble 0x08 err=0",
+    "APP coex status set ble 0x10 err=0",
+    "APP coex status clear ble 0x10 err=0",
+    "APP coex scan passive home_channel_ok=1 err=0 own_ssid_found=1",
+    "APP coex api done errors=0",
+    "APP teardown ble nimble_port_stop rc=0",
+    "APP teardown ble nimble_port_deinit err=0",
+    "APP teardown wifi stop err=0",
+    "APP teardown wifi deinit err=0",
+    "APP teardown done errors=0",
+    "APP teardown settled"
+   ]
+  }
+ },
+ "seconds": 170.5
+}

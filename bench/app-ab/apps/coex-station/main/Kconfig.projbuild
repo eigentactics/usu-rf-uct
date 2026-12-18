@@ -26,4 +26,50 @@ menu "Coex station"
     config APP_WIFI_PS_NONE
         bool "Wi-Fi modem sleep off (WIFI_PS_NONE) after start; default: the ESP-IDF default (minimum modem sleep)"
         default n
+    config APP_COEX_API
+        bool "Coex reach: call the public coexistence API once the station has its IP"
+        default n
+        help
+            Prints esp_coex_version_get() at boot. After the IP: esp_coex_preference_set() WIFI, BT,
+            BALANCE; then esp_coex_status_bit_set/clear() of the BLE mesh config and traffic bits
+            (the calls a BLE mesh application makes), one second apart. Ends with an
+            "APP coex api done" line. With BT off only the version and preference calls are made.
+    config APP_COEX_SCAN
+        bool "Coex reach: one background scan for the station's own SSID after the coex API steps"
+        depends on APP_COEX_API
+        default n
+        help
+            esp_wifi_scan_start() while associated: passive (no probe requests), channels 1-6 only
+            (channel_bitmap; never channel 11), coex_background_scan (return to the home channel
+            between channels beside BLE), with scan_config.ssid set to APP_WIFI_SSID so that the
+            driver keeps only the test AP's records; prints whether it was found, then
+            esp_wifi_clear_ap_list(). Each return home runs the coexistence time-slice update
+            (scan_op_end).
+    config APP_COEX_TEARDOWN
+        bool "Coex reach: GET /teardown stops BLE and its controller, then Wi-Fi"
+        default n
+        help
+            After replying: nimble_port_stop(), nimble_port_deinit() (which disables and deinitialises
+            the controller), external coexistence off (APP_EXT_COEX), esp_wifi_stop(), esp_wifi_deinit().
+            Prints every result and "APP teardown done errors=N".
+    config APP_EXT_COEX
+        bool "External coexistence: 3-wire leader on the GPIOs below (needs BT off)"
+        depends on ESP_COEX_EXTERNAL_COEXIST_ENABLE && !BT_ENABLED
+        default n
+        help
+            esp_enable_extern_coex_gpio_pin(EXTERN_COEX_WIRE_3) after esp_wifi_start(): request and
+            priority are inputs with pull-downs, grant is the only output. Never use the strapping
+            pins (2, 8, 9) or the USB pins (18, 19).
+    config APP_EXT_COEX_REQUEST_GPIO
+        int "External coexistence request GPIO (input)"
+        depends on APP_EXT_COEX
+        default 4
+    config APP_EXT_COEX_PRIORITY_GPIO
+        int "External coexistence priority GPIO (input)"
+        depends on APP_EXT_COEX
+        default 5
+    config APP_EXT_COEX_GRANT_GPIO
+        int "External coexistence grant GPIO (output)"
+        depends on APP_EXT_COEX
+        default 6
 endmenu

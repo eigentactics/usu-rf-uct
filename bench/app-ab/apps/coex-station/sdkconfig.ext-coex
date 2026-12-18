@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Opt-in layer (evidence/c3-snowball-03, group E): external coexistence as a 3-wire leader, Wi-Fi only.
+# On the ESP32-C3 the option needs the BT controller off. The app enables it on GPIO 4 (request, input),
+# 5 (priority, input) and 6 (grant, output) after esp_wifi_start() and disables it at GET /teardown.
+# Apply it through C3_APP_SDKCONFIG to the retail and the ours image alike.
+CONFIG_BT_ENABLED=n
+CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE=y
+CONFIG_APP_EXT_COEX=y

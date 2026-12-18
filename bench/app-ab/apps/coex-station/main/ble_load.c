@@ -21,6 +21,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "sdkconfig.h"
+
+#if CONFIG_BT_ENABLED
 #include "esp_mac.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -168,10 +171,15 @@ static void host_task(void *param)
     nimble_port_freertos_deinit();
 }
 
+static volatile bool s_stopped;
+
 static void counter_task(void *param)
 {
     for (;;) {
         vTaskDelay(pdMS_TO_TICKS(CONFIG_APP_BLE_COUNTER_PERIOD_MS));
+        if (s_stopped) {
+            vTaskDelete(NULL);
+        }
         uint32_t isr_err = 0;
         for (uint32_t i = 0; i <= 22; i++) {
             isr_err += esp_get_ble_isr_err_counter(i);
@@ -201,3 +209,34 @@ void ble_load_start(void)
     xTaskCreate(counter_task, "app_ble_cnt", 3072, NULL, 3, NULL);
     printf("APP ble start mode=%s\n", MODE);
 }
+
+#if CONFIG_APP_COEX_TEARDOWN
+/* Teardown (GET /teardown): stop the host task, then nimble_port_deinit(), which also disables and
+ * deinitialises the controller. Returns the number of failed steps. */
+int ble_load_stop(void)
+{
+    s_stopped = true;
+    int errors = 0;
+    int rc = nimble_port_stop();
+    printf("APP teardown ble nimble_port_stop rc=%d\n", rc);
+    errors += rc != 0;
+    esp_err_t err = nimble_port_deinit();
+    printf("APP teardown ble nimble_port_deinit err=%d\n", err);
+    errors += err != ESP_OK;
+    return errors;
+}
+#endif
+
+#else /* !CONFIG_BT_ENABLED: Wi-Fi only (the external-coexistence round) */
+
+void ble_load_start(void)
+{
+    printf("APP ble start mode=off\n");
+}
+
+int ble_load_stop(void)
+{
+    return 0;
+}
+
+#endif

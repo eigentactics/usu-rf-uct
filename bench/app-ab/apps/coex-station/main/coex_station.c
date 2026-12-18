@@ -19,11 +19,18 @@
  *   GET /phycal              the stored calibration of this boot (esp_phy_calibration_data_t, 1904 bytes)
  *   GET /txpower[?dbm=N]     set the maximum TX power (2..10 dBm), reply with the read-back
  *   GET /reboot              esp_restart() after the reply
+ *
+ * Coex reach options (evidence/c3-snowball-03; all off by default, and the paired retail image is
+ * built with the same ones):
+ *   CONFIG_APP_COEX_API      the public coexistence API once the IP is up ("APP coex ..." lines)
+ *   CONFIG_APP_COEX_TEARDOWN GET /teardown: BLE host and controller down, then Wi-Fi stop and deinit
+ *   CONFIG_APP_EXT_COEX      external coexistence (3-wire leader) with BT off
  */
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "esp_coexist.h"
 #include "esp_event.h"
 #include "esp_http_server.h"
 #include "esp_log.h"
@@ -250,6 +257,119 @@ static esp_err_t reboot_get(httpd_req_t *req)
 }
 #endif
 
+#if CONFIG_APP_COEX_API
+/* Preference and status bits as an application uses them: esp_coex_preference_set is deprecated
+ * but still public; the BLE mesh status bits are the ones ESP-BLE-MESH sets while it provisions
+ * and while it carries traffic. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+static void coex_api_task(void *arg)
+{
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    static const esp_coex_prefer_t prefer[] = {ESP_COEX_PREFER_WIFI, ESP_COEX_PREFER_BT, ESP_COEX_PREFER_BALANCE};
+    int errors = 0;
+    for (size_t i = 0; i < sizeof prefer / sizeof prefer[0]; i++) {
+        esp_err_t err = esp_coex_preference_set(prefer[i]);
+        printf("APP coex preference=%d err=%d\n", (int)prefer[i], err);
+        errors += err != ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+#if CONFIG_BT_ENABLED
+    static const struct {
+        bool set;
+        uint32_t bit;
+    } steps[] = {
+        {true, ESP_COEX_BLE_ST_MESH_CONFIG}, {false, ESP_COEX_BLE_ST_MESH_CONFIG},
+        {true, ESP_COEX_BLE_ST_MESH_TRAFFIC}, {false, ESP_COEX_BLE_ST_MESH_TRAFFIC},
+    };
+    for (size_t i = 0; i < sizeof steps / sizeof steps[0]; i++) {
+        esp_err_t err = steps[i].set ? esp_coex_status_bit_set(ESP_COEX_ST_TYPE_BLE, steps[i].bit)
+                                     : esp_coex_status_bit_clear(ESP_COEX_ST_TYPE_BLE, steps[i].bit);
+        printf("APP coex status %s ble 0x%02lx err=%d\n", steps[i].set ? "set" : "clear", (unsigned long)steps[i].bit, err);
+        errors += err != ESP_OK;
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+#endif
+#if CONFIG_APP_COEX_SCAN
+    /* Passive (no probe requests), channels 1-6 only (never 11), for the test AP's SSID only (the driver
+     * drops every other network's records), returning to the home channel between channels beside
+     * BLE (coex_background_scan): the coexistence time-slice path at each return. */
+    uint8_t home = 0;
+    wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+    esp_wifi_get_channel(&home, &second);
+    wifi_scan_config_t scan = {
+        .ssid = (uint8_t *)CONFIG_APP_WIFI_SSID,
+        .channel = 0,
+        .scan_type = WIFI_SCAN_TYPE_PASSIVE,
+        .scan_time.passive = 120,
+        .channel_bitmap.ghz_2_channels = 0x7E, /* bits 1-6: channels 1-6 */
+        .coex_background_scan = true,
+    };
+    esp_err_t scan_err = esp_wifi_scan_start(&scan, true);
+    uint16_t found = 0;
+    esp_wifi_scan_get_ap_num(&found);
+    printf("APP coex scan passive ch1-6 home_channel_ok=%d err=%d own_ssid_found=%d\n", home == 6, scan_err, found > 0);
+    errors += scan_err != ESP_OK || found == 0;
+    esp_wifi_clear_ap_list();
+#endif
+    printf("APP coex api done errors=%d\n", errors);
+    vTaskDelete(NULL);
+}
+#pragma GCC diagnostic pop
+#endif
+
+#if CONFIG_APP_EXT_COEX
+static void ext_coex_start(void)
+{
+    esp_external_coex_gpio_set_t pins = {
+        .request = CONFIG_APP_EXT_COEX_REQUEST_GPIO,
+        .priority = CONFIG_APP_EXT_COEX_PRIORITY_GPIO,
+        .grant = CONFIG_APP_EXT_COEX_GRANT_GPIO,
+    };
+    esp_err_t err = esp_enable_extern_coex_gpio_pin(EXTERN_COEX_WIRE_3, pins);
+    printf("APP extcoex enable wire=3 request=%d priority=%d grant=%d err=%d\n", CONFIG_APP_EXT_COEX_REQUEST_GPIO,
+           CONFIG_APP_EXT_COEX_PRIORITY_GPIO, CONFIG_APP_EXT_COEX_GRANT_GPIO, err);
+}
+#endif
+
+#if CONFIG_APP_COEX_TEARDOWN
+int ble_load_stop(void);
+static volatile bool s_teardown;
+
+static void teardown_task(void *arg)
+{
+    vTaskDelay(pdMS_TO_TICKS(300));
+    int errors = ble_load_stop();
+#if CONFIG_APP_EXT_COEX
+    esp_err_t ext = esp_disable_extern_coex_gpio_pin();
+    printf("APP teardown extcoex disable err=%d\n", ext);
+    errors += ext != ESP_OK;
+#endif
+    esp_err_t err = esp_wifi_stop();
+    printf("APP teardown wifi stop err=%d\n", err);
+    errors += err != ESP_OK;
+    err = esp_wifi_deinit();
+    printf("APP teardown wifi deinit err=%d\n", err);
+    errors += err != ESP_OK;
+    printf("APP teardown done errors=%d\n", errors);
+    /* A later line for the host to wait on, so periodic reports (a trace dump) cover the teardown. */
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    printf("APP teardown settled\n");
+    vTaskDelete(NULL);
+}
+
+static esp_err_t teardown_get(httpd_req_t *req)
+{
+    if (s_teardown) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "teardown already requested");
+    }
+    s_teardown = true;
+    httpd_resp_sendstr(req, "teardown\n");
+    xTaskCreate(teardown_task, "teardown", 4096, NULL, 5, NULL);
+    return ESP_OK;
+}
+#endif
+
 static void start_server(void)
 {
     if (s_server) {
@@ -271,6 +391,9 @@ static void start_server(void)
         {.uri = "/txpower", .method = HTTP_GET, .handler = txpower_get},
         {.uri = "/phycal", .method = HTTP_GET, .handler = phycal_get},
         {.uri = "/reboot", .method = HTTP_GET, .handler = reboot_get},
+#endif
+#if CONFIG_APP_COEX_TEARDOWN
+        {.uri = "/teardown", .method = HTTP_GET, .handler = teardown_get},
 #endif
     };
     for (size_t i = 0; i < sizeof uris / sizeof uris[0]; i++) {
@@ -300,6 +423,11 @@ static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data)
         const wifi_event_sta_disconnected_t *event = data;
         s_disconnects++;
         printf("APP disconnected reason=%u rssi=%d disconnects=%u\n", event->reason, event->rssi, s_disconnects);
+#if CONFIG_APP_COEX_TEARDOWN
+        if (s_teardown) {
+            return;
+        }
+#endif
         esp_wifi_connect();
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         const ip_event_got_ip_t *event = data;
@@ -315,6 +443,11 @@ static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data)
         printf("APP ip=" IPSTR " gw=" IPSTR " rssi=%d leases=%u uptime_ms=%lld\n", IP2STR(&event->ip_info.ip),
                IP2STR(&event->ip_info.gw), rssi(), s_got_ip, esp_timer_get_time() / 1000);
         start_server();
+#if CONFIG_APP_COEX_API
+        if (s_got_ip == 1) {
+            xTaskCreate(coex_api_task, "coex_api", 3072, NULL, 4, NULL);
+        }
+#endif
     }
 }
 
@@ -344,6 +477,9 @@ void app_main(void)
     s_t_init0 = esp_timer_get_time();
 #endif
     ESP_ERROR_CHECK(esp_wifi_init(&init));
+#if CONFIG_APP_COEX_API
+    printf("APP coex version=%s\n", esp_coex_version_get());
+#endif
 #if CONFIG_APP_PHY_HOOKS
     s_t_init1 = esp_timer_get_time();
 #endif
@@ -371,6 +507,9 @@ void app_main(void)
 #if CONFIG_APP_PHY_HOOKS
     s_t_start1 = esp_timer_get_time();
     phy_cal_report();
+#endif
+#if CONFIG_APP_EXT_COEX
+    ext_coex_start();
 #endif
     ble_load_start();
     for (;;) {

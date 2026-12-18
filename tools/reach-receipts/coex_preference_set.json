@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "coex_preference_set",
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "coexist_api.o",
+  "section": ".text.coex_preference_set",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "7752ae21d8f60f470d09b7f2598b694963c25e01db303791b21d4b6416d7baeb",
+   "caller": "esp_coex_preference_set",
+   "site": null,
+   "workload": "c3-snowball-03/coex-d-romov-cov-20261218T023952",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-03/coex-d-romov-cov-20261218T023952/coverage.json"
+  },
+  {
+   "method": "trace",
+   "image_sha256": "125d88773ab46f31fb8b910da3080686dd1f3f4189d5d31d682dc34166faf7c4",
+   "caller": "esp_coex_preference_set",
+   "site": null,
+   "workload": "c3-snowball-03/coex-a-trace-20261218T024437",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-03/coex-a-trace-20261218T024437/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 3,
+  "overflow": 0
+ },
+ "reached": 2,
+ "reached_bodies": [
+  {
+   "key": "coex_schm_flexible_period_get",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_flexible_period_get_wrapper",
+   "how": "jal"
+  },
+  {
+   "key": "coex_schm_flexible_period_set",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_flexible_period_set_wrapper",
+   "how": "jal"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 5,
+  "linked": 5,
+  "seen": 3,
+  "unattributed": [
+   {
+    "symbol": "coex_schm_change_phase",
+    "caller": "coex_schm_process_restart_wrapper",
+    "why": "jal to another target (4209c21e <coex_schm_process_restart>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "coex_schm_change_phase",
+    "ra": "0x420c8f72",
+    "call_in": "coex_schm_process_restart_wrapper",
+    "calls": "coex_schm_process_restart",
+    "refused": "coex_schm_process_restart was not traced with the same ra in this run"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 4
+ }
+}
