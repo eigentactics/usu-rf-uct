@@ -361,7 +361,10 @@ def staged_origins(build, root, sources):
             pass
     out = {}
     build_rel = relative(build, root)
-    for path in (build / "esp-idf").rglob("*.c") if (build / "esp-idf").is_dir() else ():
+    # The diagnostic stages under BUILD/esp-idf/main; an app-ab build (bench/app-ab/ours.cmake, included
+    # at project level) stages the same copies at the build root.
+    staged = list((build / "esp-idf").rglob("*.c")) if (build / "esp-idf").is_dir() else []
+    for path in staged + sorted(build.glob("*.c")):
         origin = by_bytes.get(path.read_bytes())
         if origin:
             out[relative(path, root) or str(path)] = origin
