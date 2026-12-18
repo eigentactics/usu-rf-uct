@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+esf_buf_alloc	a3	NOFUNC	esf_buf_alloc->memcpy
+esf_buf_alloc	a5	DEAD	
+esf_buf_alloc_dynamic	a5	DEAD	
+esf_buf_recycle	a2	DEAD	
+esf_buf_recycle	a4	DEAD	
+esf_buf_recycle	a5	DEAD	
+GetAccess	a4	DEAD	
+hal_mac_tx_get_blockack	a4	DEAD	
+ic_interface_enabled	a4	DEAD	
+lmacAdjustTimestamp	a2	DEAD	
+lmacAdjustTimestamp	a7	DEAD	
+lmacDiscardAgedMSDU	a4	DEAD	
+lmacDiscardAgedMSDU	a5	DEAD	
+lmacDiscardMSDU	a5	DEAD	
+lmacEndRetryAMPDUFail	a4	DEAD	
+lmacIsLongFrame	a4	DEAD	
+lmacReachShortLimit	a2	DEAD	
+lmacReachShortLimit	a3	DEAD	
+lmac_record_txtime	a5	DEAD	
+lmacRecycleMPDU	a4	DEAD	
+lmacReleaseTxopQueue	a2	DEAD	
+lmacRequestTxopQueue	a4	DEAD	
+lmacRetryTxFrame	a4	DEAD	
+lmacRxDone	a2	DEAD	
+lmacRxDone	a5	DEAD	
+lmacTxDone	a5	DEAD	
+lmacTxDone	a6	NOFUNC	lmacTxDone->ppProcTxCallback->__ctzsi2
+pm_disable_dream_timer	a3	DEAD	
+pm_dream	a2	DEAD	
+pm_enable_active_timer	a4	DEAD	
+pm_enable_active_timer	a5	DEAD	
+pm_enable_disconnected_sleep_delay_timer	a5	DEAD	
+pm_enable_sleep_delay_timer	a3	DEAD	
+pm_enable_sleep_delay_timer	a5	DEAD	
+pm_on_data_tx	a1	READ	pm_on_data_tx->0x1e mv s1,a1
+pm_on_data_tx	a2	DEAD	
+pm_process_tim	a4	DEAD	
+pm_rx_data_process	a5	DEAD	
+pm_send_nullfunc	a5	DEAD	
+pm_set_beacon_filter	a1	DEAD	
+pm_sleep	a5	DEAD	
+pm_tbtt_process	a5	DEAD	
+pm_tx_data_done_process	a5	NOFUNC	pm_tx_data_done_process->ppCheckTxIdle->__ctzsi2
+ppAMPDU2Normal	a2	DEAD	
+ppAMPDU2Normal	a4	DEAD	
+ppCheckTxAMPDUlength	a7	NOFUNC	ppCheckTxAMPDUlength->roundup2
+pp_coex_tx_request	a4	DEAD	
+ppDequeueTxDone_Locked	a4	DEAD	
+ppEmptyDelimiterLength	a2	DEAD	
+ppEmptyDelimiterLength	a7	DEAD	
+ppGetTxframe	a5	DEAD	
+ppProcessTxQ	a2	NOFUNC	ppProcessTxQ->ppSearchTxframe->__ctzsi2
+ppProcessTxQ	a5	DEAD	
+ppProcessWaitingQueue	a3	DEAD	
+ppProcessWaitingQueue	a5	DEAD	
+ppProcTxDone	a2	NOFUNC	ppProcTxDone->ppProcTxCallback->__ctzsi2
+ppRecordBarRRC	a3	DEAD	
+ppRecordBarRRC	a4	DEAD	
+ppRecycleAmpdu	a3	DEAD	
+ppRecycleAmpdu	a4	DEAD	
+ppRecycleRxPkt	a5	DEAD	
+ppResumeTxAMPDU	a2	DEAD	
+ppSearchTxQueue	a4	NOFUNC	ppSearchTxQueue->__ctzsi2
+ppTxPkt	a2	DEAD	
+rcAmpduLowerRate	a5	DEAD	
+rcClearCurAMPDUSched	a5	DEAD	
+rcClearCurSched	a3	DEAD	
+rcClearCurStat	a1	DEAD	
+rcClearCurStat	a5	DEAD	
+rcGetAmpduSched	a7	READ	rcGetAmpduSched->wifi_assert->0x2e sw a7,76(sp)
+rc_get_trc_by_index	a5	DEAD	
+rcLowerSched	a5	DEAD	
+rcTxUpdatePer	a2	DEAD	
+rcTxUpdatePer	a4	DEAD	
+rcTxUpdatePer	a5	DEAD	
+rcUpdateAckSnr	a4	DEAD	
+rx11NRate2AMPDULimit	a4	DEAD	
+rx11NRate2AMPDULimit	a5	DEAD	
+TRC_AMPDU_PER_DOWN_THRESHOLD	a4	DEAD	
+trc_isTxAmpduOperational	a4	DEAD	
+trc_onPPTxDone	a4	DEAD	
+trc_SetTxAmpduState	a5	DEAD	
+wDev_AppendRxBlocks	a4	DEAD	
+wdev_bank_load	a5	NOFUNC	wdev_bank_load->ets_backup_dma_copy
+wdev_bank_store	a5	DEAD	
+wdev_csi_hw_bug_check	a5	DEAD	
+wDev_DiscardFrame	a3	DEAD	
+wDev_DiscardFrame	a4	DEAD	
+wDev_DiscardFrame	a5	DEAD	
+wDev_ftm_set_t1t4	a5	DEAD	
+wDev_IndicateCtrlFrame	a4	DEAD	
+wDev_IndicateFrame	a5	DEAD	
+wdev_mac_sleep	a5	DEAD	
+wdev_mac_special_reg_store	a4	DEAD	
+wdev_mac_wakeup	a5	DEAD	
+wDev_record_ftm_data	a4	DEAD	
+wDev_SnifferRxAmpdu	a2	DEAD	
