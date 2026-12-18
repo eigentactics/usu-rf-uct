@@ -58,3 +58,17 @@ ESP-IDF reference files and the ROM fields. Whole bodies keep only their caller 
 - Tool defects the reviewer found (the classifier treats `jr` as an exit, which drops jump-table
   edges; the store scan is single-pass) are recorded in REVIEW.md. The local tools will be fixed,
   or replaced by the reviewer's scripts, before they are reused.
+
+## Class A sites counted both ways: 348 sites reviewed infeasible (infeasible-review-06)
+
+- These are 348 class A sites in 157 bodies (`tools/infeasible_sites.json`, reviewer
+  "infeasible-review-06"). Retail counts each of them both ways, but the NULL arm is reached only by
+  generic cases with g_osi_funcs_p == NULL, which are outside the domain. Without a proof those arms
+  could not count.
+- The author found the sites with review 05's reaching-definitions classifier (rd.py). The reviewer
+  re-derived them independently with a per-site backward slice over all 4269 libmesh zero-tests:
+  exactly the 688 class A sites pass, matching rd.py site for site, and 8 synthetic mutations per
+  site were all rejected.
+- The report is `infeasible-review-06/REVIEW.md`, and the approved list is
+  `infeasible-review-06/approved-sites.txt`.
+- The domain is review 05's amended sentence (above).
