@@ -1,0 +1,41 @@
+{
+ "function": "esp_mesh_tx_tid_flush",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_ret_search.py",
+ "cases": [
+  {
+   "base": 0,
+   "args": [],
+   "diff": [],
+   "ret_by_cb": {
+    "osi_slot_120": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "generator": "mesh_ret_search.py (c3-snowball-08)",
+   "credited": "0xbe->0xc0",
+   "domain": "osi_slot_120 call 1 returns 1: QUEUE message count"
+  },
+  {
+   "base": 0,
+   "args": [],
+   "diff": [],
+   "ret_by_cb": {
+    "osi_slot_120": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   },
+   "generator": "mesh_ret_search.py (c3-snowball-08)",
+   "credited": "0x12a->0x12c",
+   "domain": "osi_slot_120 call 2 returns 1: QUEUE message count"
+  }
+ ]
+}

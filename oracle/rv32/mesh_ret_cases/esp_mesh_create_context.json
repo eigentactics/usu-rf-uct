@@ -1,0 +1,25 @@
+{
+ "function": "esp_mesh_create_context",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_ret_search.py",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    4204544
+   ],
+   "diff": [],
+   "ret_by_cb": {
+    "mesh_malloc": [
+     4208896,
+     0,
+     4209664,
+     4208896
+    ]
+   },
+   "generator": "mesh_ret_search.py (c3-snowball-08)",
+   "credited": "0x5c->0x5e",
+   "domain": "mesh_malloc call 1 returns 0: ALLOC heap exhaustion"
+  }
+ ]
+}

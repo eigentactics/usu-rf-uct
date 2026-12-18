@@ -1,0 +1,23 @@
+{
+ "function": "mesh_wifi_event_init",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_ret_search.py",
+ "cases": [
+  {
+   "base": 0,
+   "args": [],
+   "diff": [],
+   "ret_by_cb": {
+    "esp_event_handler_register": [
+     0,
+     257,
+     0,
+     0
+    ]
+   },
+   "generator": "mesh_ret_search.py (c3-snowball-08)",
+   "credited": "0x94->0x96",
+   "domain": "esp_event_handler_register call 1 returns 257: ALLOC heap exhaustion (ESP_ERR_NO_MEM)"
+  }
+ ]
+}

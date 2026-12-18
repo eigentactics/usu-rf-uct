@@ -193,6 +193,8 @@ def _observe(machine, callback, arena, cpu, rv_mod):
         if isinstance(step, list):
             n = sum(1 for c in machine.band_calls if c[0] == callback) - 1
             step = step[n] if n < len(step) else step[-1]
+        if isinstance(step, dict):  # {"ret": lo, "hi": hi} (JSON-stored cases have no tuples)
+            step = ((step["ret"], step.get("hi", 0)), ())
         ret, writes = (step, ()) if isinstance(step, int) else step
         if isinstance(ret, tuple):
             ret, machine._w50_ret_hi = ret

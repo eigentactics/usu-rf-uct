@@ -1,0 +1,35 @@
+{
+ "function": "esp_mesh_ie_monitor",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_ret_search.py",
+ "cases": [
+  {
+   "base": 0,
+   "args": [],
+   "diff": [],
+   "ret_by_cb": {
+    "osi_slot_264": [
+     {
+      "ret": 4096,
+      "hi": 1
+     },
+     {
+      "ret": 4096,
+      "hi": 0
+     },
+     {
+      "ret": 4096,
+      "hi": 0
+     },
+     {
+      "ret": 4096,
+      "hi": 0
+     }
+    ]
+   },
+   "generator": "mesh_ret_search.py (c3-snowball-08)",
+   "credited": "0xbc->0xc2",
+   "domain": "osi_slot_264 call 0 returns {'ret': 4096, 'hi': 1}: TIME uptime past 2^32 us"
+  }
+ ]
+}
