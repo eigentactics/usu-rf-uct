@@ -503,3 +503,33 @@ Graded at 3eb779a4, after narrowing the five bodies' exemption entries (never-ex
 
 All five stay `partial`. ledger_sync set mesh_set_router to strong mechanically; it was set back by
 hand, because its +0xa NULL arm needs a reviewed proof first.
+
+## Domain notes group 4: 7 bodies partial -> strong (2026-12-18)
+
+A fresh grade of all 220 partial libmesh bodies on the current oracle found 92 bodies with no open
+one-way site. An arm tagger marked their remaining both-ways arms. For seven of them every arm is now
+justified in `domain-notes/group-4.md`:
+- three bodies by mechanical tags only (LOG, TOPO, MALLOC);
+- create_mbox / free_mbox by heap exhaustion and the init -> stop and failed-start -> stop
+  sequences, with the flags byte's writers from an address-of store scan;
+- mesh_set_ie_crypto_config from its two libnet80211 progress callers and esp_mesh.h's documented
+  NULL crypto_funcs;
+- ieee80211_vnd_mesh_quick_get by the deinit-race ruling (esp_mesh_appie and ic+116 are set and
+  cleared together) and the callers' NULL / stack a1.
+
+Graded at 952a91ab, after narrowing their exemption entries (the never-executed ratchet is unchanged
+at 1240; only one-way reviewed sites that are now reached both ways were dropped):
+
+| body | before | after |
+|---|---|---|
+| esp_mesh_send_rtable_request | 2/4 | 3/4 |
+| esp_mesh_get_optlen | 3/5 | 4/5 |
+| mesh_malloc_rmv_announcement | 4/6 | 5/6 |
+| ieee80211_vnd_mesh_quick_get | 3/4 | 4/4 |
+| mesh_set_ie_crypto_config | 3/4 | 4/4 |
+| esp_mesh_create_mbox | 5/7 | 6/7 |
+| esp_mesh_free_mbox | 5/7 | 6/7 |
+
+All seven go partial -> strong through ledger_sync. Their contracts carry the domain sentence. Bodies
+held back are listed at the end of group-4.md: esp_mesh_free_context 0x6e, and two bodies with
+never-executed sites.
