@@ -99,6 +99,8 @@ abort that wait, so the receive can return failure. The argument does not assume
   loops back to +0x100 or leaves the loop.
 - The type dispatch (+0x16a..+0x244) runs only after a successful receive. Even a stale buffer would
   hold type 48 and zeros from the same iteration.
+- Domain note (coordinator ruling: executions through retail undefined behaviour are outside the
+  domain): the domain for both sites excludes the retail UB window after an aborted esp_mesh_stop exit wait (queue deleted while task_main may block on it).
 
 ## Not reviewed here
 

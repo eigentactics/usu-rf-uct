@@ -37,3 +37,8 @@ The arms:
 - 0x124 `beqz strnlen(password, 64)`: an empty password (open router) or not. Application choice.
 - 0x12c `bgeu 56, len - 8`: a password length in 8..64 or in 1..7. Application choice; nothing
   rejects it beforehand.
+
+## Domain note for the two review-22 sites (coordinator ruling: retail UB is outside the domain)
+
+mesh_nwk_io_process +0x6e and mesh_set_router +0xa: the domain excludes the retail UB window after an aborted esp_mesh_stop exit wait (queue deleted while task_main may block on it). Executions that pass through
+undefined behaviour in retail are outside the domain, as memory corruption already is.
