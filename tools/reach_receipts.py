@@ -122,6 +122,10 @@ OVERRIDE_RUNS = {
         "s07romov": ("62ed789740501d08384c9d4db0a2bc053b033127f28ffe3f6a41865152633a9b",
                      "c3-snowball-07/libpp-romov-cov-wpa2-softap-20261218T094708", "pass"),
     },
+    "evidence/c3-snowball-07/reached-romov-libpp-feat.json": {
+        "s07feat": ("e85bfbf7d867fdca4a837de7647805147c57a5685fa280ba4fd1cde6c2397b42",
+                    "c3-snowball-07/libpp-feat-romov-sae-20261218T104917", "pass"),
+    },
     "evidence/romov-coex-02/reached-p6-coex-c.json": {
         "coexcr1": ("bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe", "romov-coex-02/coex-ctables-r1", "pass"),
         "coexcr2": ("bec812e1e05200eabb4842e80fa200410b56503bd7e4888dc5987c06e32932fe", "romov-coex-02/coex-ctables-r2", "pass"),

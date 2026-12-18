@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# ESP32-C3 snowball 07: libpp.a, batch 1
+# ESP32-C3 snowball 07: libpp.a, batch 1 and the feature batch
 
 `libpp.a` (cc2a0cf5) has 920 bodies. Before this batch 480 were outstanding:
 - 459 `candidate`: 334 linked-reach-unshown, 89 reach-unclear, 31 rom-bound, 3 not-linked,
@@ -97,6 +97,71 @@ use channel 6, 10 dBm or less and our own AP:
 - the WPA3/PMF AP profile.
 
 FTM (needs a responder), LR rates and the lmac error paths are open debt unless they come for free.
+
+## Feature batch (37 bodies)
+
+These workloads were approved by the coordinator on 2026-12-18. They ran on the same rig, all on
+channel 6, with the board at 10 dBm or less and our own AP. Every image in every round passed with
+identical step lists.
+
+| Round | Workload | Images | New libpp `whole` |
+|---|---|---|---:|
+| `libpp-feat-cov-wpa2-20261218T104002` | `bench/app-ab/apps/pp-features` against WPA2 | retail, ours, coverage, override+coverage | 23 (coverage) |
+| `libpp-feat-cov-sae-20261218T104917` | the same against WPA3-SAE (the board joined with authmode 6, PMF) | same | (the same 23) |
+| `libpp-feat-romov-sae-20261218T104917` | the SAE round's ROM-override image | same | 4 (override) |
+| `libpp-coex-cov-wpa2-20261218T111025` | `apps/coex-station`: BLE advertising, no scan; Wi-Fi in default power save; coex API and background scan; teardown | retail, ours, coverage | 10 (coverage) |
+
+`pp-features` phases, in order:
+- maximum modem sleep with listen interval 3;
+- beacon miss: the board asks, and the rig takes its own AP down for 10 s and brings it back
+  (`bench/app-ab/pp_round.py`; the station lost beacons, reason 200, and reconnected);
+- CSI on for 20 s, counting only frames whose source is the AP's BSSID;
+- ESP-NOW broadcast on channel 6 from this board alone, with a connectionless wake interval.
+
+Its `sdkconfig.defaults` turns on the Kconfig gates `ESP_WIFI_CSI_ENABLED`,
+`ESP_WIFI_SLP_BEACON_LOST_OPT` and `ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` (beacon offset).
+
+What the rounds reached:
+- **Coverage, default image:**
+  - CSI: ic_set_csi, ic_csi_set_config, ic_register_csi_rx_cb, wdev_set_csi_rx_cb, hal_mac_set_csi;
+  - beacon monitor and miss: pm_beacon_monitor_configure, ic_beacon_monitor_configure,
+    pm_beacon_monitor_tbtt_allowed, pm_beacon_miss_exceeded_wakeup_disabled;
+  - beacon offset: pm_beacon_offset_init, pm_beacon_offset_funcs_init, pm_beacon_offset_is_enabled,
+    pm_beacon_offset_is_sampling, pm_beacon_offset_sample, pm_beacon_offset_sample_start,
+    pm_beacon_offset_add_total_counter;
+  - connectionless wake: pm_connectionless_module_set_wake_interval,
+    pm_connectionless_wake_interval_timeout and its process, pp_timer_connectionless_wake_interval;
+  - "dream": pm_dream_timeout and its process, pp_timer_dream.
+- **Coex round:** pm_coex_restart_timeout, pm_coex_slice_timeout_process, pm_coex_slice_wifi_timeout,
+  pm_coex_update_wifi_time_slice_state, pm_on_coex_start, pm_on_coex_schm_process_restart,
+  pp_timer_coex_restart and pp_timer_coex_slice. Two lmac error paths came for free:
+  lmacProcessCollisions_task and lmacProcessTxRtsError.
+- **Override (SAE round's ROM-override image only):** pm_beacon_monitor_timeout and its process,
+  pp_timer_beacon_monitor, pm_beacon_offset_add_loss_counter. These are recorded in
+  `reached-romov-libpp-feat.json`, registered like batch 1's.
+
+Before round C, the board still had the cumulative diagnostic's partition table, whose 1 MB factory
+partition cannot hold coex-station. The first coex attempt therefore did not boot in any image, and
+is not used. The app-ab bootloader and partition table were flashed, and the rerun above passed.
+
+### Open debt (not reached; one line each)
+
+- **FTM** (hal_mac_ftm_get_t3, wDev_ftm_*, wDev_record_ftm_data*): needs an FTM responder; the rig's
+  card cannot be one.
+- **LR / 11b rate tables** (rcLoRaRate2SchedIdx, rc11BRate2SchedIdx, rcGet11*HighestRateIdx): need an
+  LR peer or fixed 11b/11g rate steps that this workload does not set; open.
+- **PMF hardware management decryption** (hal_crypto_mgmt_rx_enabled, wdev_is_mgmt_hwdecr_enabled,
+  ic_is_mgmt_hwdecr_enabled): the SAE round joined with PMF but did not enter these. Open: they may
+  need protected management frames (deauth or action) received from the AP.
+- **lmac error paths** still open (lmacStopTransmit, lmacProcessTxseckiderr, lmacProcessTxopQComplete):
+  need real collisions, key errors or TXOP sequences.
+- **Coex scheme handlers** dispatched from mask-ROM ppTask (pm_coex_schm_process, pm_coex_go_to_sleep
+  and others): need a ROM-override image with BT. In snowball 03 that left too little heap, so they
+  are open.
+- **TBTT/TSF timer path** (pm_on_tsf_timer, pp_timer_tbtt, pm_beacon_monitor_tbtt_*): not entered,
+  even with maximum modem sleep and ROM override; open.
+- **Pass-through bodies** in these workloads (for example wdev_csi_rx_process) are uninstrumented
+  by coverage. A traced round of the same workloads is the next step.
 
 ## For the coordinator: out-of-fence candidates
 

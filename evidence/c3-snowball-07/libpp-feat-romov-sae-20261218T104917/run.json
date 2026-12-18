@@ -1,0 +1,34 @@
+{
+ "ap_tx_power_dbm": 0,
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "cov": "aa95d205a6edda06d6cb8e6c66737d7fa2076c3312de12f8931e930c875cf997",
+  "ours": "02e793c259013a213e9c3447311c7c4d9e54e4b2727beff906d5d2d2feb741de",
+  "retail": "93f06cce7606eb3c180258c8698cf3df1603b52ce35052f018156fc9b64d7763",
+  "source": "e85bfbf7d867fdca4a837de7647805147c57a5685fa280ba4fd1cde6c2397b42"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "sae",
+ "softap_client": false,
+ "workload": {
+  "app": "bench/app-ab/apps/pp-features",
+  "beacon_miss": "the rig's own AP taken down for 10 s and brought back",
+  "connectionless": "ESP-NOW broadcast on channel 6 from this board alone",
+  "csi": "frames counted only when their source is the AP's BSSID; nothing else read",
+  "phases": [
+   "ps-max",
+   "beacon-miss",
+   "csi",
+   "connectionless"
+  ],
+  "radio": "country 01 channels 1-6 manual; board TX capped at 10 dBm"
+ },
+ "workload_flags": [
+  "pp-features",
+  "ps-max-listen3",
+  "beacon-miss-ap-down",
+  "csi-count",
+  "connectionless-espnow"
+ ]
+}

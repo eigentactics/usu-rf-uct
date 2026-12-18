@@ -94,6 +94,7 @@ REACHED = {
     "evidence/romov-board-01/reached-k6b-modem-ba.json": "wifi",  # modem-sleep + BA, k6b
     "evidence/romov-board-01/reached-k6b-modem-ba-c.json": "wifi",  # same, C table image
     "evidence/c3-snowball-07/reached-romov-libpp.json": "wifi",  # snowball 07 batch 1: cumulative Wi-Fi pair, override + coverage
+    "evidence/c3-snowball-07/reached-romov-libpp-feat.json": "wifi",  # snowball 07 feature batch: pp-features SAE round
     "evidence/romov-coex-02/reached-p6-coex-rom.json": "wifi",  # Wi-Fi + BLE scan, p6
     "evidence/romov-coex-02/reached-p6-coex-c.json": "wifi",  # same, C table image
 }
