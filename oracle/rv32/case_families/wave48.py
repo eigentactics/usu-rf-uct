@@ -292,6 +292,30 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (second, pack("<IIBB6sIII", 0, peer_node, 6, 0,
                           bytes.fromhex("02 11 22 33 44 56"), 0, 0, 0)),
         ]))
+    if name == "mt_deinit":
+        # HANG_TARGETS cases (coordinator ruling 2026-12-18): states that concurrent esp_now_*
+        # calls can leave, each reaching an invariant-failure log and `j .` in both images.
+        # g_mt: +28 head, +32 tail, +36 peer count, +40 encrypted count.
+        node, key, rate = bufs[:3]
+        unkeyed = pack("<IIBB6sIII", 0, 0, 6, 0, bytes.fromhex("02 11 22 33 44 57"), 0, 0, 0)
+        keyed = pack("<IIBB6sIII", 0, 0, 6, 0, bytes.fromhex("02 11 22 33 44 58"), 0, key, rate)
+        # 0x5e, count high: two overlapping removals lose one decrement (list empty, count 1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", 0, 0, 1, 0))]))
+        # 0x5e, count low: two overlapping additions lose one increment (one peer, count 0;
+        # the walk takes it to -1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", node, node, 0, 0)), (node, unkeyed)]))
+        # 0xee, encrypted count high: overlapping removals of encrypted peers (list empty, 1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", 0, 0, 0, 1))]))
+        # 0xee, encrypted count low: overlapping additions of encrypted peers (one encrypted
+        # peer, encrypted count 0; the walk takes it to -1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", node, node, 1, 0)), (node, keyed)]))
+        # 0x13c: an addition for an interface-0 peer has set its key-mask bit (mt_set_lmk) but
+        # not yet linked the peer when deinit runs: list and counts agree, mask 0 is not zero.
+        extra.append(((), [(arena + w48.CALLBITS_OFF, pack("<I", 0b00)),
+                           ret("ieee80211_mt_key_is_mask_zero", w48.call_bits())]))
+        # 0x186: the same for an interface-1 peer: mask 0 is zero, mask 1 is not.
+        extra.append(((), [(arena + w48.CALLBITS_OFF, pack("<I", 0b01)),
+                           ret("ieee80211_mt_key_is_mask_zero", w48.call_bits())]))
     if name == "mt_get_peer_num":
         # The existing list has one unencrypted peer. Distinct counters let
         # the memory comparison distinguish the two output fields.

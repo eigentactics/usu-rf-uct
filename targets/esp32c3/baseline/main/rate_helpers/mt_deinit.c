@@ -31,8 +31,9 @@ static _Noreturn void mt_deinit_invariant_failed(int line)
         }
     }
 
-    /* The disassembly does not include the invariant-failure targets. */
-    __builtin_trap();
+    /* Retail spins here (`j .`) after the log. */
+    for (;;) {
+    }
 }
 
 int mt_deinit(void)

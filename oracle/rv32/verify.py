@@ -152,6 +152,9 @@ HANG_TARGETS = frozenset({
     # 0xae's fall-through (osi+472 NULL after osi+400 != 0): wifi_log line 89, then `j .`. In domain
     # by the xTaskAbortDelay ruling (review 21).
     "pm_coex_recalculate_wifi_time_slice",
+    # Peer counters (g_mt+36/+40) and the libnet80211 key masks can disagree with the peer list
+    # after concurrent esp_now_* calls (coordinator ruling 2026-12-18): each check logs, then `j .`.
+    "mt_deinit",
 })
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
 # poll loop whose budget runs out in a case needs the whole budget emulated.
@@ -6384,7 +6387,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   sc_recv_callback_broadcast+0x3e passes as a4. Channel 0 is outside the domain.
         "sc_is_sync_frame": {0x10e, 0x116, 0x15e, 0x164, 0x1b4, 0x25e, 0x264, 0x292, 0x2f0, 0x2f8},  # libsmartconfig: 10 one-way, not reached by fixture cases (no case_search.py config)
         "sc_recv_callback_ht40_ctrl": {0x72, 0x78, 0xfe, 0x104, 0x1bc, 0x1ca, 0x1d6, 0x1de, 0x22c, 0x234, 0x294, 0x29c, 0x330, 0x338, 0x382, 0x38e, 0x394, 0x412, 0x418, 0x568, 0x56e},  # libsmartconfig: 3 never executed; 18 one-way, not reached by fixture cases (no case_search.py config)
-        "mt_deinit": {0x5e, 0x64, 0x6a, 0xee, 0xf4, 0xfa, 0x13c, 0x142, 0x148, 0x186, 0x188, 0x18e, 0x1be, 0x1c4},  # libespnow: invariant hangs and registered log adapter
+        "mt_deinit": {0x64, 0x6a, 0xf4, 0xfa, 0x142, 0x148, 0x188, 0x18e, 0x1be, 0x1c4},  # libespnow: registered log adapter (reviewed; tools/infeasible_sites.json); the four invariant hangs are HANG_TARGETS cases
         "mt_set_peer_rate_config": {0x86, 0x8c, 0xc8, 0xce, 0x14a, 0x152, 0x1a6, 0x1ae, 0x1ee, 0x1f6, 0x23c, 0x244, 0x282, 0x28a},  # libespnow: 14 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_copy_peer": {0x84, 0x8a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_set_lmk": {0xa8, 0xae},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
