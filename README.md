@@ -66,7 +66,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libphy | 293 | 174 | 119 | 289 | 4 | 0 | 0 | 0 | 711 / 716 |
 | libcoexist | 96 | 34 | 62 | 96 | 0 | 0 | 0 | 0 | 259 / 259 |
 | libmesh | 560 | 185 | 375 | 233 | 280 | 0 | 44 | 3 | 3,715 / 6,256 |
-| libespnow | 51 | 49 | 2 | 7 | 44 | 0 | 0 | 0 | 194 / 423 |
+| libespnow | 51 | 49 | 2 | 49 | 2 | 0 | 0 | 0 | 223 / 423 |
 | libsmartconfig | 102 | 0 | 102 | 66 | 35 | 0 | 1 | 0 | 818 / 1,357 |
 | libwapi | 42 | 0 | 42 | 27 | 15 | 0 | 0 | 0 | 131 / 158 |
 | libbtbb | 35 | 19 | 16 | 35 | 0 | 0 | 0 | 0 | 11 / 11 |
@@ -76,7 +76,7 @@ overrides and is owned by `libpp`'s `lmac.o` (`tools/audit_c3_net80211.py`).
 | libbtdm_app_flash | 1,539 | 0 | 1,539 | 925 | 560 | 53 | 1 | 0 | 3,893 / 6,342 |
 | libble_mesh | 1,302 | 18 | 1,284 | 856 | 404 | 42 | 0 | 0 | 5,580 / 7,353 |
 | libopenthread_br | 205 | 0 | 205 | 54 | 0 | 0 | 151 | 0 | 655 / 668 |
-| **Total** | **8,321** | **2,302** | **6,019** | **6,142** | **1,772** | **95** | **302** | **8** | |
+| **Total** | **8,321** | **2,302** | **6,019** | **6,184** | **1,730** | **95** | **302** | **8** | |
 
 `whole` needs a reach receipt (`tools/reach-receipts/`, one per whole body: the image hash, the
 observed caller, the workload and its result); `tools/reach_receipts.py check --without-evidence`

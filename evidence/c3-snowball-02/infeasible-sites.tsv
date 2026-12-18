@@ -1,0 +1,193 @@
+# body	site	class	never-taken arm  (evidence/c3-snowball-02/README.md; approved in infeasible-review-02, 2026-12-17)
+esp_now_add_peer	0x3e	A	the adapter pointer is NULL
+esp_now_add_peer	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_add_peer	0x90	A	the adapter pointer is NULL
+esp_now_add_peer	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_deinit	0x36	A	the adapter pointer is NULL
+esp_now_deinit	0x3c	B	the adapter's _log_write (+332) is NULL
+esp_now_deinit	0x86	A	the adapter pointer is NULL
+esp_now_deinit	0x8c	B	the adapter's _log_write (+332) is NULL
+esp_now_del_peer	0x3e	A	the adapter pointer is NULL
+esp_now_del_peer	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_del_peer	0x90	A	the adapter pointer is NULL
+esp_now_del_peer	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_fetch_peer	0x42	A	the adapter pointer is NULL
+esp_now_fetch_peer	0x48	B	the adapter's _log_write (+332) is NULL
+esp_now_fetch_peer	0x96	A	the adapter pointer is NULL
+esp_now_fetch_peer	0x9c	B	the adapter's _log_write (+332) is NULL
+esp_now_get_peer	0x42	A	the adapter pointer is NULL
+esp_now_get_peer	0x48	B	the adapter's _log_write (+332) is NULL
+esp_now_get_peer	0x96	A	the adapter pointer is NULL
+esp_now_get_peer	0x9c	B	the adapter's _log_write (+332) is NULL
+esp_now_get_peer_num	0x3e	A	the adapter pointer is NULL
+esp_now_get_peer_num	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_get_peer_num	0x90	A	the adapter pointer is NULL
+esp_now_get_peer_num	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_get_user_oui	0x3e	A	the adapter pointer is NULL
+esp_now_get_user_oui	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_get_version	0x3e	A	the adapter pointer is NULL
+esp_now_get_version	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_init	0x38	A	the adapter pointer is NULL
+esp_now_init	0x3e	B	the adapter's _log_write (+332) is NULL
+esp_now_init	0x8c	A	the adapter pointer is NULL
+esp_now_init	0x92	B	the adapter's _log_write (+332) is NULL
+esp_now_init	0xd2	A	the adapter pointer is NULL
+esp_now_init	0xd8	B	the adapter's _log_write (+332) is NULL
+esp_now_init	0x11c	A	the adapter pointer is NULL
+esp_now_init	0x122	B	the adapter's _log_write (+332) is NULL
+esp_now_is_peer_exist	0x34	A	the adapter pointer is NULL
+esp_now_is_peer_exist	0x3a	B	the adapter's _log_write (+332) is NULL
+esp_now_is_peer_exist	0x86	A	the adapter pointer is NULL
+esp_now_is_peer_exist	0x8c	B	the adapter's _log_write (+332) is NULL
+esp_now_mod_peer	0x3e	A	the adapter pointer is NULL
+esp_now_mod_peer	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_mod_peer	0x90	A	the adapter pointer is NULL
+esp_now_mod_peer	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_register_recv_cb	0x3e	A	the adapter pointer is NULL
+esp_now_register_recv_cb	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_register_recv_cb	0x90	A	the adapter pointer is NULL
+esp_now_register_recv_cb	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_register_send_cb	0x3e	A	the adapter pointer is NULL
+esp_now_register_send_cb	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_register_send_cb	0x90	A	the adapter pointer is NULL
+esp_now_register_send_cb	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_send	0x48	A	the adapter pointer is NULL
+esp_now_send	0x4e	B	the adapter's _log_write (+332) is NULL
+esp_now_send	0xa4	A	the adapter pointer is NULL
+esp_now_send	0xaa	B	the adapter's _log_write (+332) is NULL
+esp_now_send	0x11c	A	the adapter pointer is NULL
+esp_now_send	0x122	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0x42	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0x48	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0x98	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0x9e	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0xec	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0xf2	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0x13e	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0x144	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0x16a	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0x170	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0x19e	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0x1a4	B	the adapter's _log_write (+332) is NULL
+esp_now_set_peer_rate_config	0x204	A	the adapter pointer is NULL
+esp_now_set_peer_rate_config	0x20a	B	the adapter's _log_write (+332) is NULL
+esp_now_set_pmk	0x3e	A	the adapter pointer is NULL
+esp_now_set_pmk	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_set_pmk	0x90	A	the adapter pointer is NULL
+esp_now_set_pmk	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_set_user_oui	0x3e	A	the adapter pointer is NULL
+esp_now_set_user_oui	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_set_wake_window	0x3e	A	the adapter pointer is NULL
+esp_now_set_wake_window	0x44	B	the adapter's _log_write (+332) is NULL
+esp_now_set_wake_window	0x90	A	the adapter pointer is NULL
+esp_now_set_wake_window	0x96	B	the adapter's _log_write (+332) is NULL
+esp_now_switch_channel_tx	0x8a	A	the adapter pointer is NULL
+esp_now_switch_channel_tx	0x90	B	the adapter's _log_write (+332) is NULL
+esp_now_unregister_recv_cb	0x3a	A	the adapter pointer is NULL
+esp_now_unregister_recv_cb	0x40	B	the adapter's _log_write (+332) is NULL
+esp_now_unregister_recv_cb	0x88	A	the adapter pointer is NULL
+esp_now_unregister_recv_cb	0x8e	B	the adapter's _log_write (+332) is NULL
+esp_now_unregister_send_cb	0x3a	A	the adapter pointer is NULL
+esp_now_unregister_send_cb	0x40	B	the adapter's _log_write (+332) is NULL
+esp_now_unregister_send_cb	0x88	A	the adapter pointer is NULL
+esp_now_unregister_send_cb	0x8e	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x16	A	the adapter pointer is NULL
+mt_add_peer	0x30	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x74	A	the adapter pointer is NULL
+mt_add_peer	0x7a	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0xb0	A	the adapter pointer is NULL
+mt_add_peer	0xb6	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0xe6	A	the adapter pointer is NULL
+mt_add_peer	0xec	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x116	A	the adapter pointer is NULL
+mt_add_peer	0x11c	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x152	A	the adapter pointer is NULL
+mt_add_peer	0x15a	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x19a	A	the adapter pointer is NULL
+mt_add_peer	0x1a2	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x1e8	A	the adapter pointer is NULL
+mt_add_peer	0x1ee	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x238	A	the adapter pointer is NULL
+mt_add_peer	0x23e	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x2c4	A	the adapter pointer is NULL
+mt_add_peer	0x2ca	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x30c	A	the adapter pointer is NULL
+mt_add_peer	0x312	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x34c	A	the adapter pointer is NULL
+mt_add_peer	0x352	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x38c	A	the adapter pointer is NULL
+mt_add_peer	0x392	B	the adapter's _log_write (+332) is NULL
+mt_add_peer	0x3f6	A	the adapter pointer is NULL
+mt_add_peer	0x3fc	B	the adapter's _log_write (+332) is NULL
+mt_copy_peer	0x84	A	the adapter pointer is NULL
+mt_copy_peer	0x8a	B	the adapter's _log_write (+332) is NULL
+mt_deinit	0x64	A	the adapter pointer is NULL
+mt_deinit	0x6a	B	the adapter's _log_write (+332) is NULL
+mt_deinit	0xf4	A	the adapter pointer is NULL
+mt_deinit	0xfa	B	the adapter's _log_write (+332) is NULL
+mt_deinit	0x142	A	the adapter pointer is NULL
+mt_deinit	0x148	B	the adapter's _log_write (+332) is NULL
+mt_deinit	0x188	A	the adapter pointer is NULL
+mt_deinit	0x18e	B	the adapter's _log_write (+332) is NULL
+mt_deinit	0x1be	A	the adapter pointer is NULL
+mt_deinit	0x1c4	B	the adapter's _log_write (+332) is NULL
+mt_del_peer	0x20	A	the adapter pointer is NULL
+mt_del_peer	0x26	B	the adapter's _log_write (+332) is NULL
+mt_fetch_peer	0x1a	A	the adapter pointer is NULL
+mt_fetch_peer	0x20	B	the adapter's _log_write (+332) is NULL
+mt_get_key_idx.constprop.0	0x4a	A	the adapter pointer is NULL
+mt_get_key_idx.constprop.0	0x56	B	the adapter's _log_write (+332) is NULL
+mt_get_lmk	0x14	A	the adapter pointer is NULL
+mt_get_lmk	0x1a	B	the adapter's _log_write (+332) is NULL
+mt_get_peer	0x22	A	the adapter pointer is NULL
+mt_get_peer	0x28	B	the adapter's _log_write (+332) is NULL
+mt_get_peer_info	0x12	A	the adapter pointer is NULL
+mt_get_peer_info	0x18	B	the adapter's _log_write (+332) is NULL
+mt_get_peer_num	0x1a	A	the adapter pointer is NULL
+mt_get_peer_num	0x20	B	the adapter's _log_write (+332) is NULL
+mt_get_user_oui	0x1a	A	the adapter pointer is NULL
+mt_get_user_oui	0x20	B	the adapter's _log_write (+332) is NULL
+mt_get_version	0x1a	A	the adapter pointer is NULL
+mt_get_version	0x20	B	the adapter's _log_write (+332) is NULL
+mt_init	0x5e	A	the adapter pointer is NULL
+mt_init	0x64	B	the adapter's _log_write (+332) is NULL
+mt_init	0xcc	A	the adapter pointer is NULL
+mt_init	0xd2	B	the adapter's _log_write (+332) is NULL
+mt_is_peer_exist	0x14	A	the adapter pointer is NULL
+mt_is_peer_exist	0x1a	B	the adapter's _log_write (+332) is NULL
+mt_mod_peer	0x1e	A	the adapter pointer is NULL
+mt_mod_peer	0x24	B	the adapter's _log_write (+332) is NULL
+mt_mod_peer	0x156	A	the adapter pointer is NULL
+mt_mod_peer	0x15c	B	the adapter's _log_write (+332) is NULL
+mt_mod_peer	0x19c	A	the adapter pointer is NULL
+mt_mod_peer	0x1a2	B	the adapter's _log_write (+332) is NULL
+mt_register_recv_cb	0x1a	A	the adapter pointer is NULL
+mt_register_recv_cb	0x20	B	the adapter's _log_write (+332) is NULL
+mt_register_send_cb	0x1a	A	the adapter pointer is NULL
+mt_register_send_cb	0x20	B	the adapter's _log_write (+332) is NULL
+mt_send	0x32	A	the adapter pointer is NULL
+mt_send	0x38	B	the adapter's _log_write (+332) is NULL
+mt_send	0xbe	A	the adapter pointer is NULL
+mt_send	0xc4	B	the adapter's _log_write (+332) is NULL
+mt_send_cb	0x2e	A	the adapter pointer is NULL
+mt_send_cb	0x34	B	the adapter's _log_write (+332) is NULL
+mt_send_cb	0x6c	A	the adapter pointer is NULL
+mt_send_cb	0x72	B	the adapter's _log_write (+332) is NULL
+mt_set_lmk	0xa8	A	the adapter pointer is NULL
+mt_set_lmk	0xae	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0x86	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0x8c	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0xc8	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0xce	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0x14a	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0x152	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0x1a6	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0x1ae	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0x1ee	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0x1f6	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0x23c	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0x244	B	the adapter's _log_write (+332) is NULL
+mt_set_peer_rate_config	0x282	A	the adapter pointer is NULL
+mt_set_peer_rate_config	0x28a	B	the adapter's _log_write (+332) is NULL
+mt_set_pmk	0x1a	A	the adapter pointer is NULL
+mt_set_pmk	0x20	B	the adapter's _log_write (+332) is NULL
