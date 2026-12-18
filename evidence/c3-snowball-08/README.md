@@ -422,10 +422,64 @@ after an earlier one succeeded" could not be expressed.
   negative controls.
 - `domain-notes/callee-returns.md` lists, per arm, the callee, the call, the value and the rule.
 
-Graded at e9f22e34, after narrowing the five bodies' exemption entries (never-executed ratchet
+Graded at 916515a7, after narrowing the five bodies' exemption entries (never-executed ratchet
 1275 -> 1271):
 - esp_mesh_create_context goes partial -> strong.
 - esp_mesh_ie_monitor, esp_mesh_tx_task_init, esp_mesh_tx_tid_flush and mesh_wifi_event_init gain
   branch coverage but stay partial. The scripted failures open paths with one-way sites of their own.
 
 The 17 memcmp arms are separate work: memcmp is not a stub, so they need data cases.
+
+## Two-node mesh rounds: scenario e, two fixed roots (2026-12-18)
+
+The plan, radio limits and privacy are the same as for scenario a.
+
+**Workload.** `C3_MESH_SCENARIO=e`: both boards start as fixed roots with the same mesh ID (peer
+`C3_PEER_MESH_ROOT`), on channel 1 with no router. The board under test:
+- observes for 30 s;
+- turns root conflicts off (`esp_mesh_allow_root_conflicts(false)`) for 15 s, then on again;
+- asks to waive its root role (`esp_mesh_waive_root`, a 90% vote);
+- queries its root state.
+
+Mesh event counts are CANDINFO.
+
+**Round `meshscen-e-20261218T211830`.** Retail, coverage-source and uninstrumented-source images all
+passed, with 18/18 `CAND` lines matching. Audits are clean. Results:
+- both stay root (`root=1 fixed=1`);
+- the stack posts no conflict events between two fixed roots;
+- `esp_mesh_waive_root` is refused with 0x4016 in every image.
+
+**Result.** 6 libmesh candidates are now `whole`: _mesh_roots_process_gone, esp_mesh_get_vote_percentage,
+esp_mesh_is_root_fixed, esp_mesh_waive_root, ieee80211_is_mesh_roots_announce and
+ieee80211_is_mesh_roots_yield. Strength is unchanged.
+
+## Two-node mesh rounds: scenario f, no parent found (2026-12-18)
+
+The plan, radio limits and privacy are the same as for scenario a.
+
+**The stack's timer.**
+- `esp_mesh_init` sets `g_mesh_cfg_attemps` = {scan 10, vote 15, fail 60, monitor_ie 10}
+  (+0x13a..+0x14c).
+- `mesh_nwk_check_no_parent_found` posts MESH_EVENT_NO_PARENT_FOUND when the look-for-network
+  attempt counter (mesh_nwk_task_main 200(sp)) is a multiple of `fail` (+0x1e `rem`).
+- Each attempt scans for at least 300 ms (`mesh_nwk_process_look_for_network` +0x26).
+
+**Workload.** `C3_MESH_SCENARIO=f`, laid out as scenario b: the peer is the fixed root, this board
+its child, with default attempts. The root stops its mesh for 240 s. The board records the time from
+parent loss to the event and the event's `scan_times`, then rejoins and pings.
+
+**Round `meshscen-f-20261218T213252`.** Retail, coverage-source and uninstrumented-source images all
+passed, with 17/17 `CAND` lines matching. Audits are clean.
+
+| image | no-parent-found after | scan_times |
+|---|---:|---:|
+| retail | 36,190 ms | 60 |
+| source (coverage) | 36,259 ms | 60 |
+| source (uninstrumented) | 36,552 ms | 60 |
+
+So one attempt takes about 0.6 s on this board, and 60 attempts about 36 s. Scenario b's 25 s
+outage was below that. Retail and the C agree.
+
+**Result.** No new `whole` libmesh body: the bodies on this path were already reached in scenario b.
+The round reached two candidates outside libmesh, libpp's offchan_in_progress@lmac.o and
+scan_set_pas_duration. Neither is promoted here (other archives' fences).

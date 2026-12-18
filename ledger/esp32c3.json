@@ -46268,7 +46268,7 @@
       "member": "mesh.o",
       "section": ".text.esp_mesh_waive_root",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 50: retired whole mesh.o(esp_mesh_waive_root) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_waive_root.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-07 reproduction: evidence_strength strong -> unreproduced (pool: infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x2c']).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
@@ -46276,10 +46276,9 @@
       "branch_coverage": "8/8",
       "evidence_strength": "unreproduced",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_waive_root.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_mesh_waive_root.json",
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_scenario_e"
     },
     "mesh_send_stop_vote": {
       "archive": "libmesh.a",
@@ -46343,17 +46342,16 @@
       "member": "mesh.o",
       "section": ".text.esp_mesh_get_vote_percentage",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 50: retired whole mesh.o(esp_mesh_get_vote_percentage) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_vote_percentage.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_vote_percentage.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_mesh_get_vote_percentage.json",
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_scenario_e"
     },
     "esp_mesh_get_root_addr": {
       "archive": "libmesh.a",
@@ -46977,17 +46975,16 @@
       "member": "mesh.o",
       "section": ".text.esp_mesh_is_root_fixed",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 50: retired whole mesh.o(esp_mesh_is_root_fixed) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_is_root_fixed.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_is_root_fixed.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_mesh_is_root_fixed.json",
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_scenario_e"
     },
     "esp_mesh_set_announce_interval": {
       "archive": "libmesh.a",
@@ -54252,7 +54249,7 @@
       "member": "mesh_quick.o",
       "section": ".text.ieee80211_is_mesh_roots_announce",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 51: retired whole mesh_quick.o(ieee80211_is_mesh_roots_announce) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_mesh_roots_announce.c; 0 remaining exec sections in entire libmesh.a. 2026-12-06 audit: oracle cases never executed 6 of 9 branch sites",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
@@ -54260,10 +54257,9 @@
       "branch_coverage": "2/9",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_mesh_roots_announce.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ieee80211_is_mesh_roots_announce.json",
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_check_conflict_beacon_impl"
     },
     "ieee80211_is_mesh_roots_yield": {
       "archive": "libmesh.a",
@@ -54271,7 +54267,7 @@
       "member": "mesh_quick.o",
       "section": ".text.ieee80211_is_mesh_roots_yield",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 51: retired whole mesh_quick.o(ieee80211_is_mesh_roots_yield) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_mesh_roots_yield.c; 0 remaining exec sections in entire libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
@@ -54279,10 +54275,9 @@
       "branch_coverage": "2/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ieee80211_is_mesh_roots_yield.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ieee80211_is_mesh_roots_yield.json",
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_check_conflict_beacon_impl"
     },
     "ieee80211_is_mesh_roots_announce_used": {
       "archive": "libmesh.a",
@@ -55167,7 +55162,7 @@
       "member": "mesh_quick.o",
       "section": ".text._mesh_roots_process_gone",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 51: retired whole mesh_quick.o(_mesh_roots_process_gone) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/_mesh_roots_process_gone.c; 0 remaining exec sections in entire libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
@@ -55175,10 +55170,9 @@
       "branch_coverage": "9/11",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/_mesh_roots_process_gone.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/_mesh_roots_process_gone.json",
+      "promoted": "2026-12-18 c3-snowball-08: candidate -> whole: coverage observation in c3-snowball-08/meshscen-e-20261218T211830 (2026-12-18), caller mesh_check_conflict_beacon_impl"
     },
     "_mesh_remove_gone": {
       "archive": "libmesh.a",

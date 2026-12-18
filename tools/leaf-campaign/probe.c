@@ -1226,6 +1226,7 @@ static esp_err_t sta_extra_workloads(const wifi_config_t *station)
 
 #ifdef C3_MESH_SCENARIOS
 #include "esp_mesh.h"
+#include "esp_timer.h"
 #define SCEN_CHECK(call, what) do { esp_err_t scen_err = (call); \
         printf("CAND %s err=0x%x\n", what, (unsigned)scen_err); \
         ESP_RETURN_ON_ERROR(scen_err, "scen", "%s", what); } while (0)
@@ -1242,18 +1243,31 @@ static volatile unsigned scen_child_joins, scen_child_leaves;
 static volatile bool scen_child;
 static uint8_t scen_child_mac[6];
 static volatile bool scen_parent;
+static volatile int64_t scen_no_parent_us, scen_lost_us;
+static volatile int scen_no_parent_scans;
 static volatile unsigned scen_parent_joins, scen_parent_losses, scen_no_parent;
+static volatile unsigned scen_event_count[48];
 static void scen_on_mesh(void *arg, esp_event_base_t base, int32_t id, void *data)
 {
     (void)arg; (void)base;
+    if (id >= 0 && id < 48) {
+        scen_event_count[id]++;
+    }
     if (id == MESH_EVENT_PARENT_CONNECTED) {
         scen_parent = true;
         scen_parent_joins++;
     } else if (id == MESH_EVENT_PARENT_DISCONNECTED) {
+        if (scen_parent) {
+            scen_lost_us = esp_timer_get_time();
+        }
         scen_parent = false;
         scen_parent_losses++;
     } else if (id == MESH_EVENT_NO_PARENT_FOUND) {
         scen_no_parent++;
+        if (scen_no_parent == 1) {
+            scen_no_parent_us = esp_timer_get_time();
+            scen_no_parent_scans = ((const mesh_event_no_parent_found_t *)data)->scan_times;
+        }
     } else if (id == MESH_EVENT_CHILD_CONNECTED) {
         memcpy(scen_child_mac, ((const mesh_event_child_connected_t *)data)->mac, 6);
         scen_child = true;
@@ -1538,12 +1552,74 @@ static esp_err_t mesh_scenario_d(void)
     return ESP_OK;
 }
 
+// Scenario e: two fixed roots with the same mesh ID (both boards ours, channel 1). Each sees the
+// other's root beacons: root-conflict handling. This board also toggles root-conflict permission and
+// asks to waive its root role (a vote), then queries its root state.
+static void scen_events(const char *when)
+{
+    printf("CANDINFO scen-e %s events", when);
+    for (int i = 0; i < 48; i++) {
+        if (scen_event_count[i]) {
+            printf(" %d:%u", i, scen_event_count[i]);
+        }
+    }
+    printf("\n");
+}
+
+static esp_err_t mesh_scenario_e(void)
+{
+    vTaskDelay(pdMS_TO_TICKS(30000));  // both roots up and beaconing
+    scen_events("both roots");
+    printf("CAND scen-e state root=%d fixed=%d conflicts_allowed=%d\n", esp_mesh_is_root(), esp_mesh_is_root_fixed(),
+           esp_mesh_is_root_conflicts_allowed());
+    printf("CAND scen-e allow conflicts off err=0x%x\n", (unsigned)esp_mesh_allow_root_conflicts(false));
+    vTaskDelay(pdMS_TO_TICKS(15000));
+    scen_events("conflicts off");
+    printf("CAND scen-e allow conflicts on err=0x%x\n", (unsigned)esp_mesh_allow_root_conflicts(true));
+    mesh_vote_t vote = {.percentage = 0.9f, .is_rc_specified = false, .config = {.attempts = 15}};
+    printf("CAND scen-e waive root err=0x%x\n", (unsigned)esp_mesh_waive_root(&vote, MESH_VOTE_REASON_ROOT_INITIATED));
+    vTaskDelay(pdMS_TO_TICKS(20000));
+    scen_events("after waive");
+    printf("CANDINFO scen-e end root=%d layer=%d total=%d vote_pct=%d\n", esp_mesh_is_root(), esp_mesh_get_layer(),
+           esp_mesh_get_total_node_num(), (int)(esp_mesh_get_vote_percentage() * 100));
+    return ESP_OK;
+}
+
+// Scenario f: no parent found. As b (the peer is the fixed root, this board its child), but the root
+// stops its mesh for 240 s: with the default attempts (esp_mesh_init: fail = 60) the child's
+// look-for-network counter reaches attemps.fail and the stack posts MESH_EVENT_NO_PARENT_FOUND. The
+// time from parent loss to that event and the event's scan_times give the attempt period on this board.
+static esp_err_t mesh_scenario_f(void)
+{
+    bool joined = scen_wait(&scen_parent, true, 900);
+    printf("CAND scen-f parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    unsigned pongs = scen_root_pings(0, 3);
+    printf("CAND scen-f root stop err=0x%x\n", (unsigned)scen_send_root("c3m leave soft 240"));
+    bool lost = scen_wait(&scen_parent, false, 300);
+    for (unsigned i = 0; i < 2600 && !scen_no_parent; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+    printf("CAND scen-f lost=%d no_parent_found=%d\n", lost, scen_no_parent > 0);
+    printf("CANDINFO scen-f no-parent-found after_ms=%lld scan_times=%d\n",
+           scen_no_parent ? (long long)((scen_no_parent_us - scen_lost_us) / 1000) : -1LL, scen_no_parent_scans);
+    bool back = scen_wait(&scen_parent, true, 3000);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    unsigned pongs2 = scen_root_pings(10, 3);
+    printf("CAND scen-f rejoined=%d pongs=%d/%d\n", back, pongs > 0, pongs2 > 0);
+    printf("CANDINFO scen-f parent joins=%u losses=%u no_parent=%u\n", scen_parent_joins, scen_parent_losses,
+           scen_no_parent);
+    ESP_RETURN_ON_FALSE(pongs && lost && scen_no_parent && back && pongs2, ESP_FAIL, "scen", "scenario f incomplete");
+    return ESP_OK;
+}
+
 static esp_err_t mesh_scenario_body(void)
 {
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
-#if !defined(C3_MESH_SCENARIO_B)  // scenario b: this board is the child of the peer's fixed root
+#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F)  // b, f: this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
 #endif
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
@@ -1582,6 +1658,10 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_c();
 #elif defined(C3_MESH_SCENARIO_D)
     status = mesh_scenario_d();
+#elif defined(C3_MESH_SCENARIO_E)
+    status = mesh_scenario_e();
+#elif defined(C3_MESH_SCENARIO_F)
+    status = mesh_scenario_f();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);

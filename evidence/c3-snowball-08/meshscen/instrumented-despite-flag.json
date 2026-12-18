@@ -1,9 +1,26 @@
 {
  "_doc": "c3-snowball-08 mesh scenario rounds: reached libmesh bodies that tools/coverage_unsafe.py flags but were instrumented (coordinator ruling of 2026-12-06, as c3-reach-06). Parity: audits-and-parity.json.",
  "bodies": {
+  "_mesh_roots_process_gone": {
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "rounds": [
+    "meshscen-e-20261218T211830"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
   "candidate_monitor_timer_start": {
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail body or C definition not found (fail closed)"
   },
@@ -21,7 +38,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -36,7 +55,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -56,7 +76,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -73,7 +95,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -91,7 +114,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -116,7 +140,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail body or C definition not found (fail closed)"
   },
@@ -135,7 +161,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -211,7 +239,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -230,7 +259,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -248,7 +278,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -266,7 +297,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -285,7 +317,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -303,7 +337,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -351,7 +387,8 @@
    ],
    "rounds": [
     "meshscen-b-20261218T183611",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -419,7 +456,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -435,7 +473,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -449,7 +489,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -468,7 +509,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -485,7 +527,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -503,7 +547,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -635,7 +681,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -652,7 +699,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -667,7 +716,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -684,7 +735,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -704,7 +756,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -722,7 +776,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -769,7 +824,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -787,7 +843,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -839,7 +896,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -857,7 +915,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -875,7 +934,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -892,7 +953,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -901,7 +964,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail body or C definition not found (fail closed)"
   },
@@ -935,7 +999,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -951,7 +1016,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -970,7 +1036,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -987,7 +1054,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1006,7 +1075,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1024,7 +1094,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1057,7 +1128,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1074,7 +1147,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1090,7 +1165,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1106,7 +1183,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1122,7 +1200,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1141,7 +1220,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1155,7 +1235,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1171,7 +1252,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1191,7 +1274,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1208,7 +1292,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1226,7 +1312,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1248,7 +1336,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail body or C definition not found (fail closed)"
   },
@@ -1265,7 +1355,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1283,7 +1375,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1300,7 +1394,8 @@
    "rounds": [
     "meshscen-a-20261218T174628",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1317,7 +1412,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1335,7 +1432,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1353,7 +1452,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1369,7 +1470,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1389,6 +1492,21 @@
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
+  "esp_mesh_waive_root": {
+   "declared": 3,
+   "retail_uses": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "rounds": [
+    "meshscen-e-20261218T211830"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
   "esp_mesh_wifi_recv_cb": {
    "declared": 5,
    "retail_uses": [
@@ -1404,7 +1522,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1423,7 +1542,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1443,7 +1564,35 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "ieee80211_is_mesh_roots_announce": {
+   "declared": 2,
+   "retail_uses": [
+    0,
+    1,
+    3,
+    6,
+    7
+   ],
+   "rounds": [
+    "meshscen-e-20261218T211830"
+   ],
+   "why": "retail reads or forwards more argument registers than the C declares"
+  },
+  "ieee80211_is_mesh_roots_yield": {
+   "declared": 1,
+   "retail_uses": [
+    0,
+    6,
+    7
+   ],
+   "rounds": [
+    "meshscen-e-20261218T211830"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1460,7 +1609,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1474,7 +1625,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1493,7 +1645,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1512,7 +1666,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1528,7 +1684,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1577,7 +1735,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1591,7 +1750,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1607,7 +1767,8 @@
    "rounds": [
     "meshscen-a-20261218T174628",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1625,7 +1786,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1644,7 +1807,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1662,7 +1827,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1674,7 +1841,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1725,7 +1893,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1740,7 +1910,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1757,7 +1928,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1776,7 +1949,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1795,7 +1970,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1814,7 +1991,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1829,7 +2008,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1845,7 +2025,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1860,7 +2041,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1878,7 +2060,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1927,7 +2111,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1944,7 +2129,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1960,7 +2147,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1976,7 +2164,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -1990,7 +2179,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2005,7 +2195,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2056,7 +2247,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2073,7 +2266,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2089,13 +2283,15 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
   "mesh_parse_option": {
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail body or C definition not found (fail closed)"
   },
@@ -2166,7 +2362,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2184,7 +2381,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2193,7 +2391,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail body or C definition not found (fail closed)"
   },
@@ -2224,7 +2423,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2240,7 +2441,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2255,7 +2458,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2268,7 +2472,8 @@
     3
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2281,7 +2486,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2297,7 +2503,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2313,7 +2521,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2328,7 +2538,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2347,7 +2559,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2381,7 +2595,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2398,7 +2614,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2416,7 +2633,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2434,7 +2653,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2452,7 +2673,8 @@
    "rounds": [
     "meshscen-a-20261218T174628",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2469,7 +2691,8 @@
    "rounds": [
     "meshscen-a-20261218T174628",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2488,7 +2711,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2504,7 +2729,8 @@
    ],
    "rounds": [
     "meshscen-a-20261218T174628",
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2522,7 +2748,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2538,7 +2765,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2555,7 +2784,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2572,7 +2803,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2589,7 +2821,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2615,7 +2848,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2631,7 +2866,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2647,7 +2884,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2663,7 +2902,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2679,7 +2919,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2696,7 +2937,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2711,7 +2954,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2727,7 +2971,8 @@
     7
    ],
    "rounds": [
-    "meshscen-b-20261218T183611"
+    "meshscen-b-20261218T183611",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2745,7 +2990,8 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2764,7 +3010,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   },
@@ -2782,7 +3030,9 @@
     "meshscen-a-20261218T174628",
     "meshscen-b-20261218T183611",
     "meshscen-c-20261218T193922",
-    "meshscen-d-20261218T203607"
+    "meshscen-d-20261218T203607",
+    "meshscen-e-20261218T211830",
+    "meshscen-f-20261218T213252"
    ],
    "why": "retail reads or forwards more argument registers than the C declares"
   }
