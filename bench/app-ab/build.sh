@@ -41,7 +41,7 @@ mkdir -p "$proj"
 update() {
     if ! cmp -s "$1.new" "$1"; then mv "$1.new" "$1"; else rm "$1.new"; fi
 }
-sed -e "s|\${CMAKE_CURRENT_LIST_DIR}/\.\./|$repo/|g" -e "s|\${CMAKE_CURRENT_LIST_DIR}/\.\.\"|$repo\"|g" "$repo/targets/esp32c3/baseline/CMakeLists.txt" > "$proj/CMakeLists.txt.new"
+sed -e "s|\${CMAKE_CURRENT_LIST_DIR}/\.\./\.\./\.\./|$repo/|g" -e "s|\${CMAKE_CURRENT_LIST_DIR}/\.\./\.\./\.\.\"|$repo\"|g" "$repo/targets/esp32c3/baseline/CMakeLists.txt" > "$proj/CMakeLists.txt.new"
 printf '\ninclude("%s/bench/app-ab/ours.cmake")\n' "$repo" >> "$proj/CMakeLists.txt.new"
 update "$proj/CMakeLists.txt"
 ln -sfn "$app/main" "$proj/main"

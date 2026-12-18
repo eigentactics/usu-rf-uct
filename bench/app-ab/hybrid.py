@@ -135,8 +135,8 @@ def main():
     ours = out / "ours"
     # build.sh copies targets/esp32c3/baseline/CMakeLists.txt into the wrapper project; a stale copy silently
     # ignores the hybrid settings.
-    wrapper = ((ROOT / "targets/esp32c3/baseline/CMakeLists.txt").read_text().replace("${CMAKE_CURRENT_LIST_DIR}/../", f"{ROOT}/")
-               .replace('${CMAKE_CURRENT_LIST_DIR}/.."', f'{ROOT}"'))  # build.sh's two seds
+    wrapper = ((ROOT / "targets/esp32c3/baseline/CMakeLists.txt").read_text().replace("${CMAKE_CURRENT_LIST_DIR}/../../../", f"{ROOT}/")
+               .replace('${CMAKE_CURRENT_LIST_DIR}/../../.."', f'{ROOT}"'))  # build.sh's two seds
     if not (out / "project/CMakeLists.txt").read_text().startswith(wrapper):
         raise SystemExit(f"{out}/project is stale: rerun bench/app-ab/build.sh")
     ledger = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
