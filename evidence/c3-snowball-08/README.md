@@ -116,3 +116,30 @@ esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties and esp_mesh_set_type.
 - The other arms are in `domain-notes/group-3.md` (STARTED, INITED, NWK-INITED, PTR, LOG).
 - Graded at b16cc931, after narrowing three verify.py exemption entries to the sites that are still
   one-way (all reviewed infeasible).
+
+## Pointer-argument NULL tests: 58 sites reviewed infeasible (infeasible-review-07)
+
+- These are 58 sites in 44 bodies (`tools/infeasible_sites.json`, reviewer "infeasible-review-07").
+  Each tests a pointer parameter that no real caller can pass as NULL. Every direct call passes a
+  stack address, the address of a defined object, or a caller parameter proven non-NULL the same
+  way, plus a constant below 2048. The function's address is never taken.
+- The reviewer re-derived every call argument with backward slices and its own controls.
+  - 51 sites passed under the narrow rule the coordinator gave the reviewer
+    (`infeasible-review-07/approved-sites.txt`).
+  - The other 7 (`infeasible-review-07/rejected-sites.txt`) were rejected only under that narrow
+    rule. The reviewer verified their facts independently, and the coordinator ruled the wider
+    rule sound on 2026-12-18: parameter plus a constant c < 2048, and chains through proven
+    parameters. The reason is that no C3 address plus such a c wraps to 0. So all 58 count, and
+    the 7 carry that note in `review_notes`.
+
+## Promotions: 7 bodies partial -> strong after review 07 (2026-12-18)
+
+mesh_send_roots_gone, mesh_send_roots_stop, mesh_send_roots_fixed, mesh_set_io_process,
+esp_mesh_push_to_ack_state_queue, esp_mesh_push_to_xmit_state_queue and esp_mesh_push_to_rx_queue.
+- The pointer-argument NULL test in each is in review 07.
+- The other arms are in `domain-notes/group-3.md`. That includes the 2026-12-18 rulings on queue
+  full (OS-adapter queue send with timeout 0) and on a NULL mailbox handle from a deinit race.
+  push_to_rx_queue 0xbc is "the rx queue is full": its mailbox depth is 64, set at
+  esp_mesh_rx_task_init +0x3a.
+- Graded at 709936e3, after narrowing those 7 bodies' verify.py exemption entries to their remaining
+  one-way sites.

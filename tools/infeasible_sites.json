@@ -2431,6 +2431,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x18",
+        "argument": "Pointer-argument NULL test (`beqz a1,8e`, NULL arm taken): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_is_new_found_conflict_root+0x3a: a1=nonnull-param(mesh_is_new_found_conflict_root:a1)). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_ap_enqueue": [
@@ -2473,6 +2483,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x10",
+        "argument": "Pointer-argument NULL test (`bnez a0,76`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_scan_done+0x49c: a0=&.LANCHOR34@492; esp_mesh_scan_done_vote+0x238: a0=&.LANCHOR34@230; mesh_add_invalid_rc+0xb0: a0=nonnull-param(mesh_add_invalid_rc:a0); mesh_check_rc_expire+0x1d6: a0=&.LANCHOR39@1ca; mesh_node_process_cycle+0x78: a0=&.LANCHOR47@70; mesh_parent_insert_candidate+0x176: a0=nonnull-param(mesh_parent_insert_candidate:a2)). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ],
     "esp_mesh_ap_list_clear": [
@@ -2495,6 +2515,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Pointer-argument NULL test (`bnez a0,6a`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_conn_deinit+0x32: a0=&.LANCHOR34@2a; esp_mesh_conn_deinit+0x46: a0=&.LANCHOR35@3a; esp_mesh_conn_init+0x58: a0=&.LANCHOR34@50; esp_mesh_conn_init+0x68: a0=&.LANCHOR35@60; esp_mesh_parent_select+0x11e: a0=&.LANCHOR39@116; esp_mesh_parent_select+0x12e: a0=&.LANCHOR53@126; mesh_node_process_cycle+0x6a: a0=&.LANCHOR47@62; mesh_nwk_process_nvs_settings+0x112: a0=&.LANCHOR46@10a; mesh_nwk_task_main+0x6f4: a0=&.LANCHOR34@6ec; mesh_nwk_task_main+0x704: a0=&.LANCHOR35@6fc; mesh_nwk_task_main+0x1d34: a0=&.LANCHOR53@1d2c; mesh_nwk_task_main+0x1e94: a0=&.LANCHOR53@1e8c; mesh_parent_select_done+0x830: a0=&.LANCHOR47@820; mesh_parent_select_done+0x840: a0=&.LANCHOR34@838; mesh_parent_select_done+0x850: a0=&.LANCHOR35@848; mesh_parent_select_done+0x860: a0=&.LANCHOR39@858; mesh_parent_select_done+0x870: a0=&.LANCHOR53@868; mesh_parent_select_done+0x880: a0=&.LANCHOR46@878; mesh_vote_root_candidate+0xb2: a0=&.LANCHOR39@aa; mesh_vote_root_candidate+0xc2: a0=&.LANCHOR53@ba). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_ap_list_clear_expire": [
@@ -2537,6 +2567,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,66`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_scan_done+0x298: a0=&.LANCHOR39@290; esp_mesh_scan_done_vote+0x18c: a0=&.LANCHOR39@184; mesh_check_rc_expire+0x2fe: a0=&.LANCHOR39@2f6). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x68",
+        "argument": "Pointer-argument NULL test (`bnez a1,9c`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_scan_done+0x298: a1=&stack+116@28e; esp_mesh_scan_done_vote+0x18c: a1=&stack+84@182; mesh_check_rc_expire+0x2fe: a1=&stack+100@2f4). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_ap_list_clear_invalid": [
@@ -2893,6 +2943,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xbe",
+        "argument": "Pointer-argument NULL test (`bnez a2,f2`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_process_mgmt_announce+0x2b2: a2=&stack+84@2a8; mesh_process_mgmt_routing_table+0x314: a2=&stack+84@30a). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_create_mbox": [
@@ -2977,6 +3037,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x18",
+        "argument": "Pointer-argument NULL test (`bnez a0,8a`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_delete_group_id+0x46: a0=&.LANCHOR45@3a). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_delivery_toDS": [
@@ -3887,6 +3957,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x10",
+        "argument": "Pointer-argument NULL test (`bnez a0,78`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_set_group_id+0x46: a0=&.LANCHOR45@3a). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_is_switch_parent": [
@@ -3971,6 +4051,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x86",
+        "argument": "Pointer-argument NULL test (`beqz a2,e6`, NULL arm taken): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_mcast_cover_node+0x238: a2=&stack+4@22c; esp_mesh_mcast_cover_node+0x2d4: a2=&stack+4@2c8; esp_mesh_process_ucast+0x1dc: a2=&stack+124@1d2; esp_mesh_process_ucast+0x30e: a2=&stack+124@304; is_mesh_child+0x38: a2=&stack+12@2c; mesh_nwk_check_conflict_roots+0xea: a2=&stack+12@de; mesh_nwk_task_main+0x2078: a2=&stack+196@206a; esp_mesh_check_nonassociated_children+0x16: a2=&stack+12@4; esp_mesh_monitor_nonassociated_children+0xc6: a2=&stack+44@bc; esp_mesh_remove_nonassociated_children+0x16e: a2=&stack+28@164). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe0",
+        "argument": "Pointer-argument NULL test (`bnez s0,12c`, NULL arm fall-through): every reaching definition of s0 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_mcast_cover_node+0x238: a2=&stack+4@22c; esp_mesh_mcast_cover_node+0x2d4: a2=&stack+4@2c8; esp_mesh_process_ucast+0x1dc: a2=&stack+124@1d2; esp_mesh_process_ucast+0x30e: a2=&stack+124@304; is_mesh_child+0x38: a2=&stack+12@2c; mesh_nwk_check_conflict_roots+0xea: a2=&stack+12@de; mesh_nwk_task_main+0x2078: a2=&stack+196@206a; esp_mesh_check_nonassociated_children+0x16: a2=&stack+12@4; esp_mesh_monitor_nonassociated_children+0xc6: a2=&stack+44@bc; esp_mesh_remove_nonassociated_children+0x16e: a2=&stack+28@164). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xf0",
+        "argument": "Pointer-argument NULL test (`bnez a2,88`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_mcast_cover_node+0x238: a2=&stack+4@22c; esp_mesh_mcast_cover_node+0x2d4: a2=&stack+4@2c8; esp_mesh_process_ucast+0x1dc: a2=&stack+124@1d2; esp_mesh_process_ucast+0x30e: a2=&stack+124@304; is_mesh_child+0x38: a2=&stack+12@2c; mesh_nwk_check_conflict_roots+0xea: a2=&stack+12@de; mesh_nwk_task_main+0x2078: a2=&stack+196@206a; esp_mesh_check_nonassociated_children+0x16: a2=&stack+12@4; esp_mesh_monitor_nonassociated_children+0xc6: a2=&stack+44@bc; esp_mesh_remove_nonassociated_children+0x16e: a2=&stack+28@164). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_monitor_nonassociated_children": [
@@ -4013,6 +4123,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe",
+        "argument": "Pointer-argument NULL test (`bnez a0,72`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2520: a0=&stack+436@251a; esp_mesh_refresh_routing_table+0x392: a0=nonnull-param(esp_mesh_refresh_routing_table:a0)+14). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ],
     "esp_mesh_nvs_operate": [
@@ -4217,6 +4337,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xc",
+        "argument": "Pointer-argument NULL test (`bnez a0,70`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x22bc: a0=&stack+432@22b6). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_operation_rxseqno": [
@@ -4339,6 +4469,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xea",
+        "argument": "Pointer-argument NULL test (`bnez a3,11e`, NULL arm fall-through): every reaching definition of a3 at the site is the entry value of parameter a3; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_wifi_recv_cb+0x486: a3=&stack+142@472; esp_mesh_wifi_recv_cb+0x542: a3=&stack+124@536). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_print_rxQ_waiting": [
@@ -4775,6 +4915,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,66`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_tx_cb+0x120: a0=&stack+8@110). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_push_to_rx_queue": [
@@ -4817,6 +4967,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Pointer-argument NULL test (`bnez a0,6a`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_wifi_recv_cb+0x60a: a0=&stack+144@604). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_push_to_tx_queue": [
@@ -4959,6 +5119,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x9a",
+        "argument": "Pointer-argument NULL test (`bnez a0,ee`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_send_stop_vote+0x144: a0=&stack+4@13e; esp_mesh_process_bcast+0x186: a0=&stack+28@180; esp_mesh_process_bcast+0x20c: a0=&stack+12@206; esp_mesh_process_bcast+0x2d4: a0=&stack+28@2ce; esp_mesh_process_ucast+0x970: a0=&stack+108@96a; mesh_process_mcast_cover_node+0x324: a0=&stack+28@31e; mesh_process_mcast_cover_node+0x378: a0=&stack+12@372; mesh_process_mcast_cover_node+0x424: a0=&stack+28@41e; esp_mesh_send_xon+0x24e: a0=&stack+88@248; mesh_send_block_main+0x2e6: a0=&stack+40@2e0). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_push_to_wnd_queue": [
@@ -5021,6 +5191,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Pointer-argument NULL test (`bnez a0,6c`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_recv_xon+0x170: a0=&stack+-32@8). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_push_to_xmit_state_queue": [
@@ -5063,6 +5243,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,68`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_stop+0x448: a0=&stack+20@440; esp_mesh_discard_context+0x146: a0=&stack+12@140). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_recv": [
@@ -5451,6 +5641,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x36",
+        "argument": "Pointer-argument NULL test (`bnez a0,c4`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x22f2: a0=&stack+438@22ea). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_remove_children": [
@@ -5659,6 +5859,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6e",
+        "argument": "Pointer-argument NULL test (`bnez a0,c2`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_send_block_start+0x126: a0=&stack+12@120). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "esp_mesh_send_block_start": [
@@ -5805,6 +6015,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x14",
+        "argument": "Pointer-argument NULL test (`bnez a1,7e`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_nwk_redundant_route+0x150: a1=nonnull-param(esp_mesh_nwk_redundant_route:a0)+10). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ],
     "esp_mesh_send_rtable_request": [
@@ -7237,6 +7457,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe",
+        "argument": "Pointer-argument NULL test (`bnez a1,72`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_process_root_candidate+0xda: a1=&stack+8@d2). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x74",
+        "argument": "Pointer-argument NULL test (`bnez a2,a8`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_process_root_candidate+0xda: a2=&g_mesh_ie@ce). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_connect_to_candidate": [
@@ -7319,6 +7559,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1a",
+        "argument": "Pointer-argument NULL test (`bnez a0,8c`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2672: a0=&stack+436@266c). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_encrypt_ie_plain_key": [
@@ -7655,6 +7905,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a2,68`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2b32: a2=&stack+204@2b26). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_nwk_add_conflict_roots": [
@@ -7717,6 +7977,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x14",
+        "argument": "Pointer-argument NULL test (`bnez a0,80`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2c7e: a0=&stack+236@2c70). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x82",
+        "argument": "Pointer-argument NULL test (`bnez a1,b8`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2c7e: a1=&stack+224@2c62). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xba",
+        "argument": "Pointer-argument NULL test (`bnez a2,f0`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2c7e: a2=&stack+360@2c60). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_nwk_change_layer": [
@@ -7781,6 +8071,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x12",
+        "argument": "Pointer-argument NULL test (`bnez a1,7c`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2c36: a1=&stack+224@2c2e; mesh_nwk_task_main+0x2cac: a1=&stack+224@2ca4; mesh_nwk_task_main+0x2dd0: a1=&stack+224@2dc8). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x7e",
+        "argument": "Pointer-argument NULL test (`bnez a2,b4`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2c36: a2=&stack+360@2c2c; mesh_nwk_task_main+0x2cac: a2=&stack+360@2ca2; mesh_nwk_task_main+0x2dd0: a2=&stack+360@2dc6). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_nwk_check_layer": [
@@ -7887,6 +8197,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,66`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x3396: a0=&stack+436@3390). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_nwk_manual_networking": [
@@ -8303,6 +8623,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1c",
+        "argument": "Pointer-argument NULL test (`bnez a0,92`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2432: a0=&stack+360@242c). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x92",
+        "argument": "Pointer-argument NULL test (`bnez a1,ca`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2432: a1=&stack+438@2428). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xcc",
+        "argument": "Pointer-argument NULL test (`bnez a2,104`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x2432: a2=&stack+616@2426). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_nwk_process_yield_roots_monitor": [
@@ -8365,6 +8715,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16",
+        "argument": "Pointer-argument NULL test (`bnez a0,84`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x4a2: a0=&stack+360@49c; mesh_nwk_task_main+0x2604: a0=&stack+360@25fe). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x86",
+        "argument": "Pointer-argument NULL test (`bnez a1,bc`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x4a2: a1=&stack+440@49a; mesh_nwk_task_main+0x2604: a1=&stack+436@25fc). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xc6",
+        "argument": "Pointer-argument NULL test (`beqz a3,140`, NULL arm taken): every reaching definition of a3 at the site is the entry value of parameter a3; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x4a2: a3=&stack+616@496; mesh_nwk_task_main+0x2604: a3=&stack+616@25f6). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_nwk_remove_conflict_roots": [
@@ -8407,6 +8787,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x88",
+        "argument": "Pointer-argument NULL test (`beqz a1,c6`, NULL arm taken): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_check_conflict_roots+0x120: a1=nonnull-param(mesh_nwk_check_conflict_roots:a2); mesh_nwk_check_conflict_roots+0x17a: a1=nonnull-param(mesh_nwk_check_conflict_roots:a2); mesh_nwk_task_main+0x2fb8: a1=&stack+360@2fae). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x14",
+        "argument": "Pointer-argument NULL test (`bnez a0,80`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_check_conflict_roots+0x120: a0=nonnull-param(mesh_nwk_check_conflict_roots:a1)+4; mesh_nwk_check_conflict_roots+0x17a: a0=nonnull-param(mesh_nwk_check_conflict_roots:a1)+4; mesh_nwk_task_main+0x2fb8: a0=&stack+439@2fb0). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ],
     "mesh_nwk_task_main": [
@@ -9331,6 +9731,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16",
+        "argument": "Pointer-argument NULL test (`bnez a0,84`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_scan_done+0x3ae: a0=&stack+116@3a8; esp_mesh_scan_done+0x430: a0=&stack+116@42a; esp_mesh_scan_done+0x51e: a0=&stack+116@518; esp_mesh_scan_done+0x5f4: a0=&stack+224@5ee; esp_mesh_scan_done_vote+0x222: a0=&stack+84@21c; esp_mesh_scan_done_vote+0x270: a0=&stack+84@26a). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x86",
+        "argument": "Pointer-argument NULL test (`beqz a2,aa`, NULL arm taken): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_scan_done+0x3ae: a2=&.LANCHOR35@3a2; esp_mesh_scan_done+0x430: a2=&.LANCHOR46@424; esp_mesh_scan_done+0x51e: a2=&.LANCHOR35@512; esp_mesh_scan_done+0x5f4: a2=&.LANCHOR35@5e8; esp_mesh_scan_done_vote+0x222: a2=&.LANCHOR35@216; esp_mesh_scan_done_vote+0x270: a2=&.LANCHOR35@264). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_parse_conflict_roots_ie": [
@@ -9475,6 +9895,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x66",
+        "argument": "Pointer-argument NULL test (`bnez a2,9a`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_send+0x3f0: a2=&stack+24@3e6; esp_mesh_send_mgmt+0x118: a2=&stack+12@10e). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_parse_ps_uplink_rule": [
@@ -9867,6 +10297,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x12",
+        "argument": "Pointer-argument NULL test (`bnez a2,7a`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_parent_select+0x424: a2=&stack+250@418; mesh_vote_root_candidate+0x188: a2=&stack+210@17c|&stack+210@47e). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_process_roots_ie": [
@@ -10207,6 +10647,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x20",
+        "argument": "Pointer-argument NULL test (`bnez s0,82`, NULL arm fall-through): every reaching definition of s0 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x194e: a2=&stack+616@1946). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_rx_task_main": [
@@ -10461,6 +10911,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,68`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_check_conflict_roots+0x188: a0=nonnull-param(mesh_nwk_check_conflict_roots:a1)+4; mesh_nwk_task_main+0x2faa: a0=&stack+439@2fa2). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ],
     "mesh_send_roots_gone": [
@@ -10483,6 +10943,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,68`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_check_conflict_roots+0x15a: a0=nonnull-param(mesh_nwk_check_conflict_roots:a1)). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_send_roots_stop": [
@@ -10505,6 +10975,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Pointer-argument NULL test (`bnez a0,68`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_check_conflict_roots+0x192: a0=nonnull-param(mesh_nwk_check_conflict_roots:a1)+4; mesh_nwk_task_main+0x2eee: a0=&stack+439@2ee6). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ],
     "mesh_set_id": [
@@ -10549,6 +11029,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Pointer-argument NULL test (`bnez a0,6c`, NULL arm fall-through): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_get_subnet_nodes_list+0x134: a0=&stack+28@126; esp_mesh_get_subnet_nodes_num+0xf6: a0=&stack+28@ea; esp_mesh_look_for_network+0x48: a0=&stack+12@40; esp_mesh_ps_get_duties+0xf0: a0=&stack+12@e6; esp_mesh_set_id+0x13c: a0=&stack+12@136; esp_mesh_set_ie_crypto_funcs+0x108: a0=&stack+12@fe; esp_mesh_set_ie_crypto_key+0x146: a0=&stack+12@13c; esp_mesh_set_parent+0x160: a0=&stack+12@150; esp_mesh_set_router+0xac: a0=&stack+12@a2; esp_mesh_set_self_organized+0x60: a0=&stack+12@50; esp_mesh_set_type+0xa8: a0=&stack+12@9e; esp_mesh_switch_channel+0x120: a0=&stack+28@114; esp_mesh_stop_parent_reconnection+0x54: a0=&stack+12@48). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_set_parent": [
@@ -11519,6 +12009,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x104",
+        "argument": "Pointer-argument NULL test (`bnez a2,13c`, NULL arm fall-through): every reaching definition of a2 at the site is the entry value of parameter a2; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_xon_task_main+0x504: a2=&stack+80@4fc). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_xon_process_expired": [
@@ -11561,6 +12061,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6e",
+        "argument": "Pointer-argument NULL test (`bnez a1,a4`, NULL arm fall-through): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_xon_task_main+0x4e6: a1=&stack+80@4de). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
       }
     ],
     "mesh_xon_task_main": [
@@ -11887,6 +12397,88 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-05, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer worked from the blind site list, re-derived the class of every site (with jump-table edges) and agrees at every site; approved under the amended domain."
+      }
+    ],
+    "_mesh_timer_process_yield": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x0",
+        "argument": "Pointer-argument NULL test (`beqz a0,20e`, NULL arm taken): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_get_vnd_roots_len+0x288: a0=&stack+32@282). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      }
+    ],
+    "esp_mesh_get_conflict_root_state": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x1e",
+        "argument": "Pointer-argument NULL test (`beqz a3,24a`, NULL arm taken): every reaching definition of a3 at the site is the entry value of parameter a3; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (_mesh_check_roots_gone+0x74: a3=&stack+32@66; esp_mesh_parse_conflict_assoc_ie+0x3da: a3=&.LC30@3ca; mesh_root_process_roots_ie+0xd0: a3=&.LC27@c2; mesh_root_process_roots_ie+0x1fa: a3=&.LC23@1ea). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      }
+    ],
+    "mesh_is_new_found_conflict_root": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x12",
+        "argument": "Pointer-argument NULL test (`beqz a1,42`, NULL arm taken): every reaching definition of a1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (_mesh_timer_process_yield+0x19c: a1=&stack+28@194; esp_mesh_parse_conflict_assoc_ie+0x2d8: a1=&stack+72@2d0; ieee80211_vnd_mesh_roots_set+0x4d0: a1=&stack+36@4c4; mesh_root_process_roots_ie+0xb8: a1=&stack+8@b0). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      }
+    ],
+    "mesh_parent_check_root_conflict": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x38",
+        "argument": "Pointer-argument NULL test (`beqz s0,c0`, NULL arm taken): every reaching definition of s0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_parent_select+0x148: a0=&.LANCHOR35@13a). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      }
+    ],
+    "mesh_root_process_connect": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x36",
+        "argument": "Pointer-argument NULL test (`beqz s0,7a`, NULL arm taken): every reaching definition of s0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x11d4: a0=&stack+304@11ce). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x38",
+        "argument": "Pointer-argument NULL test (`beqz s1,7a`, NULL arm taken): every reaching definition of s1 at the site is the entry value of parameter a1; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (mesh_nwk_task_main+0x11d4: a1=&stack+436@11cc). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      }
+    ],
+    "esp_mesh_ap_list_find": [
+      {
+        "archive": "libmesh.a",
+        "site": "0xc",
+        "argument": "Pointer-argument NULL test (`beqz a0,80`, NULL arm taken): every reaching definition of a0 at the site is the entry value of parameter a0; the function's address is never taken (no non-CALL relocation in the 15 census archives, no ESP-IDF source reference), and at every direct call the argument is a stack address, the address of a defined object (lui HI20/addi LO12 of the same symbol), or a caller parameter proven non-NULL the same way, plus a constant 0 <= c < 2048 (esp_mesh_ap_enqueue+0xb4: a0=nonnull-param(esp_mesh_ap_enqueue:a0); esp_mesh_scan_done+0x470: a0=&.LANCHOR47@464; mesh_check_rc_expire+0x2e2: a0=&.LANCHOR35@2da; mesh_check_rc_expire+0x314: a0=&.LANCHOR34@30c; mesh_parent_insert_candidate+0x168: a0=nonnull-param(mesh_parent_insert_candidate:a2)). No such C3 address plus c is 0, so the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Retail counts this site both ways only through generic cases that call the body with NULL.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-07/REVIEW.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls. Facts verified by the reviewer under the coordinator's 2026-12-18 non-NULL chain rule (parameter plus constant c < 2048; chains through proven parameters); outside the reviewer's narrower stated rule."
       }
     ]
   }
