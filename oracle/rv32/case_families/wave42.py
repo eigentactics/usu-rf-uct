@@ -295,7 +295,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "pm_tbtt_process":
-        for a0, chk, g14, g15, g16, g1, g360, g468, g400, g541, o400, en_r, allow, per, mesh_r in (
+        # Domain (C3 snowball 07): g_pm+468 (tbtt quick wake) is written only by pm_attach (0) and
+        # pm_tbtt_quick_wake_configure, reached only from esp_wifi_tbtt_quick_wake_configure, which has
+        # no caller and is declared in no ESP-IDF header (coordinator ruling: not public API); no ROM
+        # revision stores at that offset through g_pm_ptr (romflow.py). pm_mesh_set_next_tbtt returns
+        # g_mesh_is_started, 0 under lemma M. Cases with either set are labelled; each row with
+        # +468 set also runs as an in-domain twin with +468 and the mesh return 0.
+        import domain_label
+        rows = (
             (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0),
             (1, 1, 1, 1, 0, 2, 1, 0, 0, 0, 1, 1, 0, 1, 0),
             (0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 2, 1),
@@ -307,8 +314,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0),
             (0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0),
             (1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0),
-        ):
-            yield case((a0,), [
+        )
+        twins = tuple(r[:7] + (0,) + r[8:14] + (0,) for r in rows if r[7] or r[14])
+        for a0, chk, g14, g15, g16, g1, g360, g468, g400, g541, o400, en_r, allow, per, mesh_r in rows + twins:
+            item = case((a0,), [
                 *pm_base, (g_pm + 14, bytes([g14, g15, g16])), (g_pm + 1, bytes([g1])),
                 (g_pm + 19, bytes([chk])),
                 (g_pm + 360, bytes([g360])), (g_pm + 468, bytes([g468])),
@@ -320,6 +329,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w42.RET_MAP["pm_coex_schm_overall_period_get"], pack("<I", per)),
                 (w42.RET_MAP["pm_mesh_set_next_tbtt"], pack("<I", mesh_r)),
             ])
+            why = [w for w, bad in (("g_pm+468 set: only the uncalled esp_wifi_tbtt_quick_wake_configure writes it", g468),
+                                    ("pm_mesh_set_next_tbtt nonzero: returns g_mesh_is_started (lemma M)", mesh_r)) if bad]
+            yield (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         # A stale last_tbtt_time (+0x60) in both words: the TBTT stamp
         # stores the MAC clock in the low word and clears the high word.
         for g15, g19 in ((0, 0), (1, 0), (0, 1)):
