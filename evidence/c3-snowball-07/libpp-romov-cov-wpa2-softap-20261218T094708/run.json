@@ -1,0 +1,22 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": 0.0,
+  "set": 0
+ },
+ "channel": 6,
+ "images": {
+  "retail": "272777daefe24a51eb9bd1dbfdc09451f91f7c3e3ad923ab7f70821cb079472c",
+  "source": "62ed789740501d08384c9d4db0a2bc053b033127f28ffe3f6a41865152633a9b"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2-ccmp",
+ "softap_client": true,
+ "workload_flags": [
+  "cand",
+  "coverage=libpp.a,rom-override",
+  "extra",
+  "reach",
+  "rom-override",
+  "softap-client"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 4,
+  "overflow": 0
+ },
+ "reached": 2,
+ "reached_bodies": [
+  {
+   "key": "hal_crypto_get_key_entry",
+   "member": "hal_crypto.o",
+   "coverage": "candidate",
+   "caller": "ic_get_key",
+   "how": "jal"
+  },
+  {
+   "key": "lmacDisableTransmit",
+   "member": "lmac.o",
+   "coverage": "candidate",
+   "caller": "lmacProcessTxTimeout",
+   "how": "jal"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 45,
+  "linked": 45,
+  "seen": 4,
+  "unattributed": [
+   {
+    "symbol": "pm_rx_data_process",
+    "caller": "ppRxProtoProc",
+    "why": "call to pm_on_data_rx"
+   },
+   {
+    "symbol": "pm_sleep",
+    "caller": "pp_timer_sleep_delay",
+    "why": "jal to another target (4203f86a <pm_sleep_delay_timeout_process>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "pm_rx_data_process",
+    "ra": "0x4038f7e4",
+    "call_in": "ppRxProtoProc",
+    "calls": "pm_on_data_rx",
+    "refused": "pm_on_data_rx was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "pm_sleep",
+    "ra": "0x4203e8c4",
+    "call_in": "pp_timer_sleep_delay",
+    "calls": "pm_sleep_delay_timeout_process",
+    "refused": "pm_sleep_delay_timeout_process was not traced with the same ra in this run"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 0
+ }
+}
