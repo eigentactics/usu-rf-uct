@@ -13,6 +13,14 @@
  *   connectionless  disconnected, ESP-NOW broadcasts on channel 6 with a connectionless wake
  *                 interval (power save while disconnected)
  *
+ * With CONFIG_APP_PP_API_SWEEP the build runs one phase instead, on the same link:
+ *
+ *   api-sweep     the Wi-Fi setters the default workloads never call, each restored afterwards:
+ *                 fixed TX rate (internal set/get, 80211_tx rate and config), 11b rates off and on,
+ *                 promiscuous filter and ctrl filter get/set (promiscuous mode itself stays off, so
+ *                 no frame is received through them), the modem/light sleep default parameters,
+ *                 and a listen-interval update under maximum modem sleep (3 -> 5 -> 3)
+ *
  * Run against a WPA2 AP and against a WPA3-SAE AP (PMF required) for the protected management
  * frame paths. Radio: country 01 channels 1-6 manual (the connect scan never leaves 1-6), board TX
  * capped at 10 dBm. Nothing about other devices is printed: CSI counts frames whose source is the
@@ -26,6 +34,7 @@
 #include "esp_netif.h"
 #include "esp_now.h"
 #include "esp_wifi.h"
+#include "esp_private/wifi.h"
 #include "nvs_flash.h"
 
 #define BIT_IP BIT0
@@ -127,6 +136,60 @@ static void phase_connectionless(void)
            e_init, e_peer, sent_ok, e_deinit);
 }
 
+/* Exported by libnet80211 without a header: ieee80211_api.o, which passes the u16 interval to
+ * wifi_update_listen_interval_process (lhu 12(a0) -> ic_update_listen_interval) via ieee80211_ioctl,
+ * and the getter that checks ifx <= 2 and both pointers before ic_get_fix_rate. */
+esp_err_t esp_wifi_update_listen_interval(uint16_t interval);
+esp_err_t esp_wifi_internal_get_fix_rate(wifi_interface_t ifx, bool *en, wifi_phy_rate_t *rate);
+
+#if CONFIG_APP_PP_API_SWEEP
+static void phase_api_sweep(void)
+{
+    bool en = false;
+    wifi_phy_rate_t rate = 0;
+    esp_err_t fs = esp_wifi_internal_set_fix_rate(WIFI_IF_STA, true, WIFI_PHY_RATE_24M);
+    esp_err_t fg = esp_wifi_internal_get_fix_rate(WIFI_IF_STA, &en, &rate);
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    esp_err_t fr = esp_wifi_internal_set_fix_rate(WIFI_IF_STA, false, WIFI_PHY_RATE_24M);
+    bool fixed = en && rate == WIFI_PHY_RATE_24M;
+
+    esp_err_t t1 = esp_wifi_config_80211_tx_rate(WIFI_IF_STA, WIFI_PHY_RATE_24M);
+    wifi_tx_rate_config_t tcfg = {.phymode = WIFI_PHY_MODE_11G, .rate = WIFI_PHY_RATE_24M};
+    esp_err_t t2 = esp_wifi_config_80211_tx(WIFI_IF_STA, &tcfg);
+    esp_err_t t3 = esp_wifi_config_80211_tx_rate(WIFI_IF_STA, WIFI_PHY_RATE_1M_L);
+
+    esp_err_t b1 = esp_wifi_config_11b_rate(WIFI_IF_STA, true);
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    esp_err_t b2 = esp_wifi_config_11b_rate(WIFI_IF_STA, false);
+
+    wifi_promiscuous_filter_t f0 = {0}, c0 = {0}, f1 = {.filter_mask = WIFI_PROMIS_FILTER_MASK_MGMT},
+                              c1 = {.filter_mask = WIFI_PROMIS_CTRL_FILTER_MASK_ACK}, chk = {0};
+    esp_err_t p1 = esp_wifi_get_promiscuous_filter(&f0);
+    esp_err_t p2 = esp_wifi_get_promiscuous_ctrl_filter(&c0);
+    esp_err_t p3 = esp_wifi_set_promiscuous_filter(&f1);
+    esp_err_t p4 = esp_wifi_set_promiscuous_ctrl_filter(&c1);
+    esp_wifi_get_promiscuous_filter(&chk);
+    bool fset = chk.filter_mask == f1.filter_mask;
+    esp_wifi_get_promiscuous_ctrl_filter(&chk);
+    bool cset = chk.filter_mask == c1.filter_mask;
+    esp_err_t p5 = esp_wifi_set_promiscuous_filter(&f0);
+    esp_err_t p6 = esp_wifi_set_promiscuous_ctrl_filter(&c0);
+
+    esp_wifi_internal_update_modem_sleep_default_params();
+    esp_wifi_internal_update_light_sleep_default_params(CONFIG_XTAL_FREQ, CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ);
+
+    esp_err_t s1 = esp_wifi_set_ps(WIFI_PS_MAX_MODEM);
+    esp_err_t l1 = esp_wifi_update_listen_interval(5);
+    vTaskDelay(pdMS_TO_TICKS(CONFIG_APP_PP_PHASE_S * 1000 / 2));
+    esp_err_t l2 = esp_wifi_update_listen_interval(3);
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    esp_err_t s2 = esp_wifi_set_ps(WIFI_PS_MIN_MODEM);
+    printf("APP pp api-sweep done fix=%d/%d/%d fixed=%d tx=%d/%d/%d b11=%d/%d promis=%d/%d/%d/%d set=%d/%d "
+           "restore=%d/%d ps=%d/%d li=%d/%d connected=%d\n", fs, fg, fr, fixed, t1, t2, t3, b1, b2, p1, p2, p3, p4,
+           fset, cset, p5, p6, s1, s2, l1, l2, wait_ip(30));
+}
+#endif
+
 void app_main(void)
 {
     esp_err_t err = nvs_flash_init();
@@ -162,11 +225,16 @@ void app_main(void)
     wifi_ap_record_t ap = {0};
     esp_wifi_sta_get_ap_info(&ap);
     printf("APP pp connected ip=%d channel=%d authmode=%d\n", ip, ap.primary, (int)ap.authmode);
+#if CONFIG_APP_PP_API_SWEEP
+    if (ip)
+        phase_api_sweep();
+#else
     if (ip) {
         phase_ps_max();
         phase_beacon_miss();
         phase_csi();
         phase_connectionless();
     }
+#endif
     printf("APP pp done\n");
 }

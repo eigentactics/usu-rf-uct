@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "libpp mesh-root workload"
+    config APP_WIFI_SSID
+        string "Rig AP SSID (the mesh router)"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "Rig AP passphrase"
+        default ""
+    config APP_MESH_AP_PASSWORD
+        string "Mesh softAP passphrase (throwaway; at least 8 characters)"
+        default ""
+    config APP_PP_PHASE_S
+        int "Seconds of the mesh power-save dwell"
+        default 30
+endmenu

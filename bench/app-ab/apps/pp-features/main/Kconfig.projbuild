@@ -10,4 +10,11 @@ menu "libpp feature workload"
     config APP_PP_PHASE_S
         int "Seconds of each timed phase"
         default 20
+    config APP_PP_API_SWEEP
+        bool "Run the api-sweep phase only"
+        default n
+        help
+            Replace the four default phases with the api-sweep phase (rate, 11b, promiscuous
+            filter, sleep parameter and listen-interval setters, each restored).
+
 endmenu

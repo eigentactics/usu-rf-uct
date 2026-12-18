@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_ab  # noqa: E402
 
 PHASES = ("ps-max", "beacon-miss", "csi", "connectionless")
+API_SWEEP = ("api-sweep",)  # images built with CONFIG_APP_PP_API_SWEEP
+MESH_ROOT = ("mesh-ps", "mesh-stop")  # bench/app-ab/apps/pp-mesh-root
 
 
 def one_image(args, profile, name, image, directory, log):
@@ -43,13 +45,13 @@ def one_image(args, profile, name, image, directory, log):
         conn = serial.wait_for(r"^APP pp connected ip=(\d) channel=(\d+) authmode=(\d+)", 90)
         record["connected"] = conn[1].group(0)[len("APP pp "):] if conn else None
         index = conn[0] if conn else 0
-        req = serial.wait_for(r"^APP pp request ap-down", 120, index)
+        req = serial.wait_for(r"^APP pp request ap-down", 120, index) if "beacon-miss" in args.phases else None
         if req:
             run_ab.run("nmcli", "connection", "down", profile, log=log, check=False)
             time.sleep(args.ap_down_s)
             run_ab.run("nmcli", "--wait", "30", "connection", "up", profile, log=log, check=False)
             record["ap_down_s"] = args.ap_down_s
-        for phase in PHASES:
+        for phase in args.phases:
             done = serial.wait_for(rf"^APP pp {phase} done (.*)", 180, index)
             record["phases"][phase] = done[1].group(1) if done else None
             if done:
@@ -60,7 +62,10 @@ def one_image(args, profile, name, image, directory, log):
         serial.join(5)
     ph = record["phases"]
     record["passed"] = ((record.get("connected") or "").startswith("connected ip=1") and record["done"]
-                        and all(ph.get(p) for p in PHASES) and "reconnected=1" in (ph.get("beacon-miss") or ""))
+                        and all(ph.get(p) for p in args.phases)
+                        and ("beacon-miss" not in args.phases or "reconnected=1" in (ph.get("beacon-miss") or ""))
+                        and ("api-sweep" not in args.phases or (ph.get("api-sweep") or "").endswith("connected=1"))
+                        and ("mesh-ps" not in args.phases or " root=1 " in (ph.get("mesh-ps") or "")))
     (directory / "phases.json").write_text(json.dumps(record, indent=1) + "\n")
     return record
 
@@ -80,6 +85,10 @@ def main():
     p.add_argument("--image", action="append", required=True, metavar="NAME=PATH")
     p.add_argument("--lock-timeout", type=float, default=0)
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--api-sweep", dest="phases", action="store_const", const=API_SWEEP, default=PHASES,
+                   help="the images run the api-sweep phase only (CONFIG_APP_PP_API_SWEEP)")
+    p.add_argument("--mesh-root", dest="phases", action="store_const", const=MESH_ROOT,
+                   help="the images are apps/pp-mesh-root (mesh root, router = the rig AP)")
     args = p.parse_args()
     if args.channel == 11:
         raise SystemExit("channel 11 is reserved")
@@ -87,7 +96,7 @@ def main():
     args.ap_tx_power_source = "--ap-tx-power"
     images = [(n, Path(v)) for n, _, v in (i.partition("=") for i in args.image)]
     args.output.mkdir(parents=True)
-    rnd = {"started_utc": datetime.now(timezone.utc).isoformat(), "channel": args.channel,
+    rnd = {"started_utc": datetime.now(timezone.utc).isoformat(), "channel": args.channel, "phases": list(args.phases),
            "security": args.security, "ap_down_s": args.ap_down_s, "images": {}}
     with ExitStack() as stack:
         run_ab.lock(stack, f"c3-{args.port.name}.lock", args.lock_timeout)
