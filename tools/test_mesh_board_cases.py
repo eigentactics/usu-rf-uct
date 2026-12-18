@@ -26,14 +26,19 @@ class OptIn(unittest.TestCase):
             self.assertEqual(list(targets.mesh_board_cases("esp_mesh_free_context", base)), [])
 
     def test_every_case_file_names_a_libmesh_target(self):
-        for path in sorted((RV32 / "mesh_board_cases").glob("*.json")):
+        for path in sorted((RV32 / "mesh_board_cases").glob("*.json")) + sorted((RV32 / "mesh_ret_cases").glob("*.json")):
             data = json.loads(path.read_text())
             self.assertEqual(data["function"], path.stem)
             self.assertIn(path.stem, targets.TARGETS)
             self.assertIn(targets.TARGETS[path.stem][3], ("wave50", "wave51"))
             for case in data["cases"]:
                 self.assertIn(case["base"], range(12))
-                self.assertTrue(case["provenance"]["round"])
+                if path.parent.name == "mesh_board_cases":
+                    self.assertTrue(case["provenance"]["round"])
+                else:  # mesh_ret_cases: a generic base, no diff, one scripted callee with a stated rule
+                    self.assertEqual(case["diff"], [])
+                    self.assertEqual(len(case["ret_by_cb"]), 1)
+                    self.assertTrue(case["domain"])
 
     def test_board_cases_come_last(self):
         """The hook is the last generator of the libmesh branch, so a body's earlier cases (and the
@@ -43,12 +48,13 @@ class OptIn(unittest.TestCase):
         branch = next(n for n in ast.walk(fn) if isinstance(n, ast.If) and "wave50" in ast.unparse(n.test))
         mesh = next(n for n in branch.body if isinstance(n, ast.If) and "wave49" in ast.unparse(n.test))
         tail = [ast.unparse(s) for s in mesh.orelse]
-        self.assertEqual(tail[-1], "yield from mesh_board_cases(name, base)")
+        self.assertEqual(tail[-2:], ["yield from mesh_board_cases(name, base)", "yield from mesh_ret_cases(name, base)"])
 
     def test_cases_identical_without_file(self):
         """Full case list of a libmesh body with no board-case file equals the list with the hook stubbed."""
         name = next(n for n, t in sorted(targets.TARGETS.items())
-                    if t[3] == "wave51" and not (RV32 / "mesh_board_cases" / f"{n}.json").is_file())
+                    if t[3] == "wave51" and not (RV32 / "mesh_board_cases" / f"{n}.json").is_file()
+                    and not (RV32 / "mesh_ret_cases" / f"{n}.json").is_file())
         try:  # the oracle needs unicorn; case_search.py loads verify.py the same way
             import importlib.util
             spec = importlib.util.spec_from_file_location("rv32_verify", RV32 / "verify.py")
@@ -58,7 +64,8 @@ class OptIn(unittest.TestCase):
         except ImportError as exc:  # pragma: no cover
             self.skipTest(f"oracle not importable here: {exc}")
         with_hook = list(targets.cases(name, shared.ARENA, V.NVS, V.IC, V.case))
-        with mock.patch.object(targets, "mesh_board_cases", lambda name, base: iter(())):
+        with mock.patch.object(targets, "mesh_board_cases", lambda name, base: iter(())), \
+                mock.patch.object(targets, "mesh_ret_cases", lambda name, base: iter(())):
             without = list(targets.cases(name, shared.ARENA, V.NVS, V.IC, V.case))
         self.assertTrue(with_hook)
         self.assertEqual([(a, bytes(m)) for a, m in with_hook], [(a, bytes(m)) for a, m in without])

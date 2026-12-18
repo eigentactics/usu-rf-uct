@@ -407,3 +407,25 @@ first received frames pay it for every newly entered body. The rebuilt workload 
 - subnet lists: esp_mesh_get_subnet_nodes_list, mesh_get_subnet_nodes_list.
 
 Strength is unchanged.
+
+## Callee-return cases: 7 one-way arms reached, 1 body partial -> strong (2026-12-18)
+
+The oracle fixture's libmesh stubs read one slot word per callee per case. So "this allocation fails
+after an earlier one succeeded" could not be expressed.
+- wave50 already had opt-in per-call scripted returns (`ret_by_cb`). They are ported verbatim to
+  wave51; only cases that name a callee in `ret_by_cb` are affected.
+- Both families also take a JSON form for 64-bit results (`{"ret", "hi"}`).
+- `oracle/rv32/mesh_ret_cases/<body>.json` holds the cases: a generic base case plus one callee's
+  script. They are loaded by `targets.mesh_ret_cases`, opt-in per body and after every other case.
+  `tools/test_mesh_board_cases.py` checks byte-identical case lists for bodies without a file.
+- `tools/mesh_ret_search.py` found them: in-domain values only, with a causality check and two
+  negative controls.
+- `domain-notes/callee-returns.md` lists, per arm, the callee, the call, the value and the rule.
+
+Graded at e9f22e34, after narrowing the five bodies' exemption entries (never-executed ratchet
+1275 -> 1271):
+- esp_mesh_create_context goes partial -> strong.
+- esp_mesh_ie_monitor, esp_mesh_tx_task_init, esp_mesh_tx_tid_flush and mesh_wifi_event_init gain
+  branch coverage but stay partial. The scripted failures open paths with one-way sites of their own.
+
+The 17 memcmp arms are separate work: memcmp is not a stub, so they need data cases.

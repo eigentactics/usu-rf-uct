@@ -188,6 +188,13 @@ def mesh_board_cases(name, base):
     yield from searched_cases("mesh_board_cases", name, base)
 
 
+def mesh_ret_cases(name, base):
+    """Scripted callee-return libmesh cases (c3-snowball-08; tools/mesh_ret_search.py) in
+    mesh_ret_cases/<name>.json: a generic base case plus a ret_by_cb script (per-call results of one
+    callee, each in domain by a written rule). Opt-in per body, run after every other libmesh case."""
+    yield from searched_cases("mesh_ret_cases", name, base)
+
+
 def sc_extra_cases(name, base):
     """Searched libsmartconfig cases (sc_cases.py) applied as byte diffs to their base case."""
     yield from searched_cases("sc_cases", name, base)
@@ -326,6 +333,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             import mesh_state_cases
             yield from mesh_state_cases.cases(name, family, base, arena)
             yield from mesh_board_cases(name, base)
+            yield from mesh_ret_cases(name, base)
         return
     if family == "scan_beacon":
         result = yield from _family_cases("scan_beacon", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)

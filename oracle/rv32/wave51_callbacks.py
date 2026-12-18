@@ -341,7 +341,8 @@ def observe(machine, callback, arena, cpu, rv_mod):
     retail and a candidate caller could compute different times from the same case."""
     _observe(machine, callback, arena, cpu, rv_mod)
     if callback != "__extendsfdf2":
-        cpu.reg_write(rv.UC_RISCV_REG_A1, 0)
+        # A scripted 64-bit result (ret_by_cb step {"ret", "hi"}) sets the high word; else 0.
+        cpu.reg_write(rv.UC_RISCV_REG_A1, machine.__dict__.pop("_w51_ret_hi", 0))
 
 
 # Scripted network-task queue (mesh_nwk_task_main only). A case opts in by carrying
@@ -486,6 +487,26 @@ def _observe(machine, callback, arena, cpu, rv_mod):
         # The queued 184-byte message (mesh_nwk_task_main's mbox item) is the body's output.
         machine.band_calls[-1] += (bytes(cpu.mem_read(a0, NWK_ITEM)).hex(),)
     if _nwk_script(machine, callback, cpu, live):
+        return
+    script = getattr(machine, "ret_by_cb", None)
+    if script and callback != "nwk" and callback in script:
+        # Scripted callee, as wave50_callbacks (c3-snowball-08 callee-return search; only cases
+        # that carry ret_by_cb with this callback's name; no stored or generic case sets it).
+        # Each entry is one step or a list of per-call steps (the last repeats). A step is a
+        # return value, or (ret, writes): writes are (reg, offset, bytes) stores at a{reg} +
+        # offset (an output argument) or, with reg None, at offset.
+        step = script[callback]
+        if isinstance(step, list):
+            n = sum(1 for c in machine.band_calls if c[0] == callback) - 1
+            step = step[n] if n < len(step) else step[-1]
+        if isinstance(step, dict):  # {"ret": lo, "hi": hi}: a 64-bit result (JSON has no tuples)
+            ret, writes, machine._w51_ret_hi = step["ret"], (), step.get("hi", 0)
+        else:
+            ret, writes = (step, ()) if isinstance(step, int) else step
+        for reg, offset, data in writes:
+            base = 0 if reg is None else cpu.reg_read(rv.UC_RISCV_REG_A0 + reg)
+            cpu.mem_write(base + offset, bytes(data))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, ret & 0xffffffff)
         return
     if callback == "osi_slot_116" and 0x400000 <= a1 < 0x900000:
         cpu.mem_write(a1, (arena + 0x2f80).to_bytes(4, "little"))
