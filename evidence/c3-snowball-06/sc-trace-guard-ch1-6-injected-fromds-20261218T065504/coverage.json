@@ -1,0 +1,129 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 15,
+  "overflow": 0
+ },
+ "reached": 15,
+ "reached_bodies": [
+  {
+   "key": "TOUCH_Init_guide_glob",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local",
+   "how": "jal"
+  },
+  {
+   "key": "TOUCH_Init_glob",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "TOUCH_Find_sync_ht20_end",
+   "how": "jal"
+  },
+  {
+   "key": "sc_init_sniffer_glob",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local",
+   "how": "jal"
+  },
+  {
+   "key": "sc_system_init_done",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local",
+   "how": "jal"
+  },
+  {
+   "key": "KISS_Init_guide_glob",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local",
+   "how": "jal"
+  },
+  {
+   "key": "KISS_Init_Glob_Trans",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Find_channel_end",
+   "how": "jal"
+  },
+  {
+   "key": "sc_decode_data",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd",
+   "how": "jal"
+  },
+  {
+   "key": "esp_smartconfig_get_rvd_data",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "on_event",
+   "how": "jal"
+  },
+  {
+   "key": "sc_aes_crypt_init",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local",
+   "how": "jal"
+  },
+  {
+   "key": "sc_set_key",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local",
+   "how": "jal"
+  },
+  {
+   "key": "sc_get_key",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd",
+   "how": "jal"
+  },
+  {
+   "key": "sc_try_to_sync_pos",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast",
+   "how": "jal"
+  },
+  {
+   "key": "sc_get_data_len",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_try_to_sync_pos",
+   "how": "jal"
+  },
+  {
+   "key": "sc_restart_switch_channel",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_sniffer_cb",
+   "how": "jal"
+  },
+  {
+   "key": "sc_try_to_replace_same_pos",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast",
+   "how": "jal"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 20,
+  "linked": 20,
+  "seen": 15,
+  "unattributed": [],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 0
+ }
+}

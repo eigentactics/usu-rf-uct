@@ -1,0 +1,71 @@
+archives 17 objects 461
+  2c503e2f components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
+  7b17f76f components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a
+  4f006a2c components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a
+  faea63b2 components/bt/esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a
+  f0d97c7c components/esp_coex/lib/esp32c3/libcoexist.a
+  35cc7419 components/esp_phy/lib/esp32c3/libbtbb.a
+  3a5e0bda components/esp_phy/lib/esp32c3/libbttestmode.a
+  65d3591a components/esp_phy/lib/esp32c3/libphy.a
+  2502788b components/esp_phy/lib/esp32c3/librftest.a
+  f5b991eb components/esp_wifi/lib/esp32c3/libcore.a
+  5e122758 components/esp_wifi/lib/esp32c3/libespnow.a
+  5158635a components/esp_wifi/lib/esp32c3/libmesh.a
+  ce1d11b7 components/esp_wifi/lib/esp32c3/libnet80211.a
+  cc2a0cf5 components/esp_wifi/lib/esp32c3/libpp.a
+  ed4b637c components/esp_wifi/lib/esp32c3/libsmartconfig.a
+  75c66b36 components/esp_wifi/lib/esp32c3/libwapi.a
+  c652d2da components/openthread/lib/esp32c3/libopenthread_br.a
+R_RISCV_32 relocations outside .text (data/rodata tables) per archive: {'libbtdm_app.a': 1565, 'libbtdm_app_flash.a': 1747, 'libble_mesh.a': 370, 'libcoexist.a': 15, 'libbttestmode.a': 72, 'libphy.a': 29, 'librftest.a': 59, 'libcore.a': 1, 'libespnow.a': 1, 'libmesh.a': 479, 'libnet80211.a': 319, 'libpp.a': 143, 'libsmartconfig.a': 2, 'libwapi.a': 13}
+one data-section example per archive:
+  libbtdm_app.a ('co_utils.o', '.rodata.r_co_util_pack', '.L27')
+  libbtdm_app_flash.a ('co_utils.o', '.rodata.r_co_util_pack', '.L27')
+  libble_mesh.a ('agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'agg_cli_init')
+  libcoexist.a ('coexist_api.o', '.data.g_coex_adapter_funcs_md5', '.LC8')
+  libbttestmode.a ('bt_rw_testmode_v9.o', '.rodata.rw_frmv9_cntl_fsm_print', '.L139')
+  libphy.a ('phy_hw_freq.o', '.rodata.freq_i2c_write_set', '.L39')
+  librftest.a ('bb_common.o', '.rodata.ate_txframe_dut', '.L235')
+  libcore.a ('misc_nvs.o', '.data.libcore_reversion_git', '.LC1')
+  libespnow.a ('espnow.o', '.data.libespnow_reversion_git', '.LC11')
+  libmesh.a ('mesh_parent.o', '.rodata.mesh_wifi_event_cb', '.L2673')
+  libnet80211.a ('ieee80211_crypto_sms4.o', '.data.sms4', 'sms4_encap')
+  libpp.a ('pp_timer.o', '.data.g_pp_timer_info', 'pp_timer_noise_check')
+  libsmartconfig.a ('sc_sniffer.o', '.data.SC_TAG', '.LC21')
+  libwapi.a ('wapi.o', '.rodata.wapi_process_packet_type', '.L178')
+sc_get_apinfo_by_ssid 0 hits
+sc_get_encrypt_type 0 hits
+sc_get_status 0 hits
+sc_ieee80211_aplist_process 0 hits
+sc_is_invalid_pkg 0 hits
+sc_recv_callback_action 0 hits
+sc_recv_callback_wps 0 hits
+sc_recv_callback_ht40_ctrl 0 hits
+sc_time_elapsed_ms_since 0 hits
+set_delay_restart_flag 0 hits
+ht40_init 0 hits
+esp_smartconfig_get_type 0 hits
+esp_smartconfig_internal_set_encrypt 0 hits
+ht40_scanning_sync_frame 1 hits
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_ht40.o', '.text.sc_recv_callback_ht40_ctrl', 'R_RISCV_CALL', 'ht40_scanning_sync_frame')
+ht40_lock_channel 1 hits
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_ht40.o', '.text.ht40_scanning_sync_frame', 'R_RISCV_CALL', 'ht40_lock_channel')
+sc_ht40_get_qos_auth_group_info 1 hits
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_ht40.o', '.text.sc_recv_callback_ht40_ctrl', 'R_RISCV_CALL', 'sc_ht40_get_qos_auth_group_info')
+sms4_encap 1 hits
+    ('components/esp_wifi/lib/esp32c3/libnet80211.a', 'ieee80211_crypto_sms4.o', '.data.sms4', 'R_RISCV_32', 'sms4_encap')
+agg_cli_init 2 hits
+    ('components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a', 'agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'R_RISCV_32', 'agg_cli_init')
+    ('components/bt/esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a', 'agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'R_RISCV_32', 'agg_cli_init')
+wapi_get_bssid 2 hits
+    ('components/esp_wifi/lib/esp32c3/libwapi.a', 'wapi.o', '.text.wapi_sm_init', 'R_RISCV_HI20', 'wapi_get_bssid')
+    ('components/esp_wifi/lib/esp32c3/libwapi.a', 'wapi.o', '.text.wapi_sm_init', 'R_RISCV_LO12_I', 'wapi_get_bssid')
+sc_PackCallback 2 hits
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_sniffer.o', '.text.sc_wifi_scan_done', 'R_RISCV_HI20', 'sc_PackCallback')
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_sniffer.o', '.text.sc_wifi_scan_done', 'R_RISCV_LO12_I', 'sc_PackCallback')
+restart_delay_cb 6 hits
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_esptouch.o', '.text.TOUCH_Find_sync_ht20_end.constprop.0', 'R_RISCV_HI20', 'restart_delay_cb')
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_esptouch.o', '.text.TOUCH_Find_sync_ht20_end.constprop.0', 'R_RISCV_LO12_I', 'restart_delay_cb')
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_esptouch.o', '.text.TOUCH_Find_sync_ht20', 'R_RISCV_HI20', 'restart_delay_cb')
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_esptouch.o', '.text.TOUCH_Find_sync_ht20', 'R_RISCV_LO12_I', 'restart_delay_cb')
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_esptouch.o', '.text.TOUCH_Deal_with', 'R_RISCV_HI20', 'restart_delay_cb')
+    ('components/esp_wifi/lib/esp32c3/libsmartconfig.a', 'sc_esptouch.o', '.text.TOUCH_Deal_with', 'R_RISCV_LO12_I', 'restart_delay_cb')

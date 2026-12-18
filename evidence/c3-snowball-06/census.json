@@ -1,0 +1,1480 @@
+{
+ "archive": "libsmartconfig.a",
+ "archives_searched": [
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+  "components/esp_coex/lib/esp32c3/libcoexist.a",
+  "components/esp_phy/lib/esp32c3/libbtbb.a",
+  "components/esp_phy/lib/esp32c3/libbttestmode.a",
+  "components/esp_phy/lib/esp32c3/libphy.a",
+  "components/esp_phy/lib/esp32c3/librftest.a",
+  "components/esp_wifi/lib/esp32c3/libcore.a",
+  "components/esp_wifi/lib/esp32c3/libespnow.a",
+  "components/esp_wifi/lib/esp32c3/libmesh.a",
+  "components/esp_wifi/lib/esp32c3/libnet80211.a",
+  "components/esp_wifi/lib/esp32c3/libpp.a",
+  "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+  "components/esp_wifi/lib/esp32c3/libwapi.a",
+  "components/openthread/lib/esp32c3/libopenthread_br.a"
+ ],
+ "bodies": {
+  "KISS_Deal_with": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_PackCallback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Deal_with_ht20": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Deal_with"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Find_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Deal_with_ht20",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_PackCallback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Find_channel_direct": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Find_channel_end": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel_trans"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Find_channel_trans": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Free_Glob_Diret": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Free_Glob_Trans": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Free_guide_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Get_sequ_data": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Deal_with_ht20"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Init_Glob_Diret": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel_direct"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Init_Glob_Trans": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel_end"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "KISS_Init_guide_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Deal_with": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_PackCallback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Find_sync_ht20": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Deal_with",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_PackCallback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Find_sync_ht20_end.constprop.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Find_sync_ht40": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Deal_with",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_PackCallback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Free_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Free_guide_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Init_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20_end.constprop.0",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht40"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_Init_guide_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_v2_free_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "TOUCH_v2_init_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "esp_esptouch_set_timeout": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/include/esp_smartconfig.h:108: esp_err_t esp_esptouch_set_timeout(uint8_t time_s);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_esptouch_set_timeout_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_esptouch_set_timeout"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_esptouch_set_timeout": [
+     "components/esp_wifi/include/esp_smartconfig.h:108: esp_err_t esp_esptouch_set_timeout(uint8_t time_s);"
+    ]
+   },
+   "roots": [
+    "esp_esptouch_set_timeout"
+   ]
+  },
+  "esp_smartconfig_fast_mode": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/include/esp_smartconfig.h:137: esp_err_t esp_smartconfig_fast_mode(bool enable);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_smartconfig_fast_mode_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_fast_mode"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_smartconfig_fast_mode": [
+     "components/esp_wifi/include/esp_smartconfig.h:137: esp_err_t esp_smartconfig_fast_mode(bool enable);"
+    ]
+   },
+   "roots": [
+    "esp_smartconfig_fast_mode"
+   ]
+  },
+  "esp_smartconfig_get_rvd_data": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/include/esp_smartconfig.h:149: esp_err_t esp_smartconfig_get_rvd_data(uint8_t *rvd_data, uint8_t len);",
+    "examples/wifi/smart_config/main/smartconfig_main.c:77: ESP_ERROR_CHECK( esp_smartconfig_get_rvd_data(rvd_data, sizeof(rvd_data)) );"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_smartconfig_get_type": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_smartconfig_get_version": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/include/esp_smartconfig.h:67: const char *esp_smartconfig_get_version(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_smartconfig_internal_set_encrypt": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_smartconfig_internal_start": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_smartconfig_restart_local"
+   ],
+   "idf_refs": [
+    "components/esp_wifi/src/smartconfig.c:52: err = esp_smartconfig_internal_start(config);",
+    "components/esp_wifi/include/esp_private/wifi.h:624: esp_err_t esp_smartconfig_internal_start(const smartconfig_start_config_t *config);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "esp_smartconfig_internal_stop": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_smartconfig_restart_local"
+   ],
+   "idf_refs": [
+    "components/esp_wifi/src/smartconfig.c:63: err = esp_smartconfig_internal_stop();",
+    "components/esp_wifi/include/esp_private/wifi.h:636: esp_err_t esp_smartconfig_internal_stop(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "esp_smartconfig_set_type": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/include/esp_smartconfig.h:122: esp_err_t esp_smartconfig_set_type(smartconfig_type_t type);",
+    "examples/wifi/smart_config/main/smartconfig_main.c:115: ESP_ERROR_CHECK( esp_smartconfig_set_type(SC_TYPE_ESPTOUCH) );"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_smartconfig_set_type_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_set_type"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_smartconfig_set_type": [
+     "components/esp_wifi/include/esp_smartconfig.h:122: esp_err_t esp_smartconfig_set_type(smartconfig_type_t type);",
+     "examples/wifi/smart_config/main/smartconfig_main.c:115: ESP_ERROR_CHECK( esp_smartconfig_set_type(SC_TYPE_ESPTOUCH) );"
+    ]
+   },
+   "roots": [
+    "esp_smartconfig_set_type"
+   ]
+  },
+  "esp_smartconfig_start_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_internal_start"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "esp_smartconfig_stop_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_internal_stop"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "get_delay_restart_flag": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_smartconfig_restart_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "ht40_init": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "ht40_lock_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:ht40_scanning_sync_frame"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "ht40_scanning_sync_frame": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "restart_delay_cb": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Deal_with",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20_end.constprop.0"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "restart_delay_cb_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:restart_delay_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_PackCallback": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_wifi_scan_done"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_add_bss": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_wifi_scan_done"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_aes_crypt_init": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_channel_timer_cb": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel_trans",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_is_sync_frame",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_restart_switch_channel",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:ht40_scanning_sync_frame",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_wifi_scan_done"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_channel_timer_cb_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_channel_timer_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_ciper_type_transfer": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_add_bss"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_cmp_bssid_crc": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_completed"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_data_frame": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_dec_to_bin": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_ssid_passwd",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_completed"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_decode_data": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_ssid_passwd"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_decode_data.part.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_decode_data",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_completed"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_free_sniffer_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_stop_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_apinfo": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_is_sync_frame",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_completed",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ieee80211.o:sc_ieee80211_data_extract"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_apinfo_by_ssid": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_get_data_index": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_data_len": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_try_to_replace_same_pos",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_try_to_sync_pos"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_data_score": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_encode_len": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_data_len",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_completed"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_encrypt_type": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_get_group_index": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_ht40_get_qos_auth_group_info",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_key": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_ssid_passwd"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_ssid_passwd": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_get_status": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_group_frame": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_ht40_get_qos_auth_group_info",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_ht40_get_qos_auth_group_info": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_ieee80211_aplist_process": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_ieee80211_data_extract": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_callback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_init_sniffer_glob": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_is_invalid_pkg": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_is_sync_frame": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_listen_next_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_channel_timer_cb_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_os_get_time_ms": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_sniffer_cb",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_time_elapsed_ms_since",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_ht40_get_qos_auth_group_info",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": [],
+    "sc_time_elapsed_ms_since": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl",
+    "sc_time_elapsed_ms_since"
+   ]
+  },
+  "sc_pack_handle": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_PackCallback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_pkg_cmp": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_pkg_save": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_recv_callback": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_sniffer_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_recv_callback_action": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_recv_callback_broadcast": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_callback"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_recv_callback_ht40_ctrl": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_recv_callback_wps": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_recv_completed": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_restart_switch_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_sniffer_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_set_dst_chan": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_is_sync_frame"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_set_key": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_set_mask_status": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:TOUCH_v2_free_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:TOUCH_v2_init_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_ssid_passwd"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_set_state": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:ht40_scanning_sync_frame",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_smartconfig_restart": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel_direct",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Find_channel_end",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Init_Glob_Diret",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Init_Glob_Trans",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_airkiss.o:KISS_Init_guide_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht20_end.constprop.0",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Find_sync_ht40",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Init_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch.o:TOUCH_Init_guide_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:TOUCH_v2_init_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_add_bss",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_init_sniffer_glob",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_smartconfig_restart_local",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_wifi_scan_done"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_smartconfig_restart_local": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_smartconfig_restart"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_sniffer_cb": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_pack_handle"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_start_frame": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_group_index",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_ht40_get_qos_auth_group_info",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_system_init_done": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_wifi_scan_done"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_time_elapsed_ms_since": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "sc_try_to_replace_same_pos": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_try_to_sync_pos": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_broadcast.o:sc_recv_callback_broadcast"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_uptime_ms": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_os_get_time_ms"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": [],
+    "sc_time_elapsed_ms_since": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl",
+    "sc_time_elapsed_ms_since"
+   ]
+  },
+  "sc_wifi_scan_done": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:sc_system_init_done"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "sc_zero_ssid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_get_ssid_passwd",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_esptouch_v2.o:sc_recv_completed"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  },
+  "set_delay_restart_flag": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "smartconfig_get_status": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_esptouch_set_timeout_local",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_set_type_local",
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_sniffer.o:esp_smartconfig_start_local"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_esptouch_set_timeout": [
+     "components/esp_wifi/include/esp_smartconfig.h:108: esp_err_t esp_esptouch_set_timeout(uint8_t time_s);"
+    ],
+    "esp_smartconfig_set_type": [
+     "components/esp_wifi/include/esp_smartconfig.h:122: esp_err_t esp_smartconfig_set_type(smartconfig_type_t type);",
+     "examples/wifi/smart_config/main/smartconfig_main.c:115: ESP_ERROR_CHECK( esp_smartconfig_set_type(SC_TYPE_ESPTOUCH) );"
+    ],
+    "sc_recv_callback_ht40_ctrl": []
+   },
+   "roots": [
+    "esp_esptouch_set_timeout",
+    "esp_smartconfig_set_type",
+    "sc_recv_callback_ht40_ctrl"
+   ]
+  }
+ },
+ "idf": "ESP-IDF v6.1.1 as pinned by sdk/esp-idf.lock (sdk/fetch-and-verify.sh)",
+ "idf_suffixes": [
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".ld",
+  ".lf"
+ ],
+ "idf_trees_searched": [
+  "components",
+  "examples"
+ ],
+ "rom_elfs_searched": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ],
+ "rom_ld_searched": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+ ]
+}

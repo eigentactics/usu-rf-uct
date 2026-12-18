@@ -1,0 +1,36 @@
+{
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "ours": "885f780a724b589d8e5acb51b368c734f5c70a85979bd2891a622c5806cacb99",
+  "retail": "df447034e7b85221c758fe3a74f9c29b4d5aceec1c9e449d0f1210857b07f239",
+  "source": "a181a54470a517cb81dbc5f616dfbe800d49fd355028dc7519c8d4fd35e4cceb",
+  "traced": "a714acff89653b8270f6e3b32caac38809a816e940096ca9aee64c18e7fc843f"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload": {
+  "ap_tx_power_dbm": 0,
+  "app": "bench/app-ab/apps/smartconfig-station",
+  "board_tx_power": "CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10, esp_wifi_set_max_tx_power(40)",
+  "frames": [
+   "FromDS QoS data frames injected as a second locally administered BSSID of ours, plus injected beacons for it (DS Parameter Set naming channel 5) from just before the board's scan; all on the rig AP's channel; no real AP",
+   "FromDS QoS data frames injected as synthetic copies of the rig AP's relay (transmitter = the rig AP's own BSSID, SA = the phone address); no real AP relayed them"
+  ],
+  "phase_s": 60,
+  "plan": "ld",
+  "radio_guard": "country 01, channels 1-6, manual policy; esp_wifi_set_channel wrapped to refuse a primary channel above 6; esp_wifi_promiscuous_scan_start wrapped to a passive 120 ms scan on channel bitmap 0x7E (1-6); identical in every image",
+  "senders": [
+   "v2-rel",
+   "v2-relb"
+  ],
+  "smartconfig_log": "on in 'l' phases (enable_log); the serial log was redacted on the rig before it was written"
+ },
+ "workload_flags": [
+  "smartconfig",
+  "radio-guard-ch1-6",
+  "sender-v2-rel",
+  "sender-v2-relb"
+ ]
+}
