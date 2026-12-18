@@ -186,6 +186,24 @@ static void mesh_main(void)
             fflush(stdout);
             esp_restart();
         }
+        if (strcmp((char *)buffer, "c3m group join") == 0) {
+            // Scenario d: join the root's group, then confirm.
+            static const mesh_addr_t group = {.addr = {0x01, 0x00, 0x5e, 0xc3, 0x00, 0x01}};
+            esp_err_t gerr = esp_mesh_set_group_id(&group, 1);
+            mesh_data_t ok = {.data = (uint8_t *)"c3m group ok", .size = 13, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
+            printf("PEER mesh group err=0x%x reply=0x%x\n", (unsigned)gerr, (unsigned)esp_mesh_send(NULL, &ok, MESH_DATA_P2P, NULL, 0));
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m tods") == 0) {
+            // Scenario d: one packet toward an external address (192.0.2.1:7, a documentation
+            // address; the root reads it with esp_mesh_recv_toDS and drops it: there is no router).
+            mesh_addr_t ds = {.mip = {.ip4 = {.addr = 0x010200c0}, .port = 7}};
+            mesh_data_t up = {.data = (uint8_t *)"c3m tods data", .size = 14, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
+            esp_err_t terr = esp_mesh_send(&ds, &up, MESH_DATA_TODS, NULL, 0);
+            mesh_data_t ok = {.data = (uint8_t *)"c3m tods sent", .size = 14, .proto = MESH_PROTO_BIN, .tos = MESH_TOS_P2P};
+            printf("PEER mesh tods err=0x%x reply=0x%x\n", (unsigned)terr, (unsigned)esp_mesh_send(NULL, &ok, MESH_DATA_P2P, NULL, 0));
+            continue;
+        }
         if (strncmp((char *)buffer, "c3m ping", 8) == 0) {
             char text[80];
             snprintf(text, sizeof text, "c3m pong%s", (char *)buffer + 8);

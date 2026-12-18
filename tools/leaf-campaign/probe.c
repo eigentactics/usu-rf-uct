@@ -1476,6 +1476,68 @@ static esp_err_t mesh_scenario_c(void)
     return ESP_OK;
 }
 
+// Scenario d: data paths and routing, this board the fixed root, the peer a child. Group IDs (the
+// child joins a group, the root sends to it, then deletes it), broadcast, the child's to-DS packet
+// read with esp_mesh_recv_toDS on the root (to a documentation address, 192.0.2.1; there is no router,
+// so nothing leaves the mesh), to-DS state, and subnet and routing queries.
+static const mesh_addr_t scen_group = {.addr = {0x01, 0x00, 0x5e, 0xc3, 0x00, 0x01}};
+
+static unsigned scen_send_expect(const mesh_addr_t *to, int flag, const char *text, const char *want)
+{
+    mesh_data_t data = {.data = (uint8_t *)text, .size = strlen(text) + 1, .proto = MESH_PROTO_BIN,
+                        .tos = MESH_TOS_P2P};
+    esp_err_t err = esp_mesh_send(to, &data, flag, NULL, 0);
+    printf("CAND scen-d send %s err=0x%x\n", text, (unsigned)err);
+    return err == ESP_OK && scen_expect(want, 50);
+}
+
+static esp_err_t mesh_scenario_d(void)
+{
+    bool joined = scen_wait(&scen_child, true, 900);
+    printf("CAND scen-d child joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no child");
+    // Wait for the child's "c3m up" first, as scenario a does: in the coverage image the first
+    // received frames also pay each new body's first-entry bookkeeping (interrupts masked).
+    printf("CANDINFO scen-d up=%d\n", scen_expect("c3m up", 100));
+    unsigned pongs = scen_pings(0, 2);
+    // Groups: this node joins too, the child is asked to join, then a group send.
+    SCEN_CHECK(esp_mesh_set_group_id(&scen_group, 1), "scen-d set group");
+    printf("CAND scen-d group num=%d mine=%d\n", esp_mesh_get_group_num(), esp_mesh_is_my_group(&scen_group));
+    mesh_addr_t list[2] = {0};
+    printf("CAND scen-d group list err=0x%x\n", (unsigned)esp_mesh_get_group_list(list, 1));
+    mesh_addr_t child;
+    memcpy(child.addr, scen_child_mac, 6);
+    unsigned grp_ok = scen_send_expect(&child, MESH_DATA_P2P, "c3m group join", "c3m group ok");
+    unsigned gpong = scen_send_expect(&scen_group, MESH_DATA_GROUP, "c3m ping 40", "c3m pong 40");
+    // Broadcast.
+    const mesh_addr_t bcast = {.addr = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff}};
+    unsigned bpong = scen_send_expect(&bcast, MESH_DATA_P2P, "c3m ping 41", "c3m pong 41");
+    // To-DS: the child sends toward an external address; the root reads it and drops it.
+    SCEN_CHECK(esp_mesh_post_toDS_state(true), "scen-d tods state on");
+    unsigned tods_ok = scen_send_expect(&child, MESH_DATA_P2P, "c3m tods", "c3m tods sent");
+    mesh_addr_t from = {0}, to = {0};
+    static uint8_t buffer[64];
+    mesh_data_t data = {.data = buffer, .size = sizeof buffer};
+    int flag = 0;
+    esp_err_t err = esp_mesh_recv_toDS(&from, &to, &data, 5000, &flag, NULL, 0);
+    printf("CAND scen-d recv tods err=0x%x tods=%d port=%u\n", (unsigned)err, (flag & MESH_DATA_TODS) != 0,
+           err == ESP_OK ? (unsigned)to.mip.port : 0);
+    SCEN_CHECK(esp_mesh_post_toDS_state(false), "scen-d tods state off");
+    // Subnet and routing queries, then leave the group.
+    mesh_addr_t nodes[4];
+    int num = 0;
+    esp_mesh_get_subnet_nodes_num(&child, &num);
+    printf("CAND scen-d subnet num=%d list err=0x%x\n", num,
+           (unsigned)esp_mesh_get_subnet_nodes_list(&child, nodes, num > 0 ? num : 1));
+    scen_queries("routes");
+    SCEN_CHECK(esp_mesh_delete_group_id(&scen_group, 1), "scen-d delete group");
+    printf("CAND scen-d group num after=%d\n", esp_mesh_get_group_num());
+    printf("CAND scen-d data pongs=%d group=%u gpong=%u bpong=%u tods=%u\n", pongs > 0, grp_ok, gpong, bpong, tods_ok);
+    ESP_RETURN_ON_FALSE(pongs && grp_ok && gpong && bpong && tods_ok && err == ESP_OK, ESP_FAIL, "scen",
+                        "scenario d incomplete");
+    return ESP_OK;
+}
+
 static esp_err_t mesh_scenario_body(void)
 {
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
@@ -1518,6 +1580,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_b();
 #elif defined(C3_MESH_SCENARIO_C)
     status = mesh_scenario_c();
+#elif defined(C3_MESH_SCENARIO_D)
+    status = mesh_scenario_d();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);
