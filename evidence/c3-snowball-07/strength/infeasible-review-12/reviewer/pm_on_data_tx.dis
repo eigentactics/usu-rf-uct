@@ -1,0 +1,341 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+
+pm.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_pm_unblock_txq:
+
+Disassembly of section .text.hal_clear_sta_tsf_active_state:
+
+Disassembly of section .text.pm_incr_coex_active_cnt:
+
+Disassembly of section .text.pm_disable_active_timer:
+
+Disassembly of section .text.pm_illegal_beacon_logger:
+
+Disassembly of section .text.pm_set_state:
+
+Disassembly of section .text.pm_beacon_monitor_tbtt_timeout:
+
+Disassembly of section .text.pm_coex_restart_timeout:
+
+Disassembly of section .text.pm_keep_alive_timeout:
+
+Disassembly of section .text.pm_beacon_monitor_timeout:
+
+Disassembly of section .text.pm_connectionless_wake_window_timeout:
+
+Disassembly of section .text.pm_connectionless_wake_interval_timeout:
+
+Disassembly of section .text.pm_disconnected_sleep_delay_timeout:
+
+Disassembly of section .text.pm_coex_slice_wifi_timeout:
+
+Disassembly of section .text.pm_sleep_delay_timeout:
+
+Disassembly of section .text.pm_active_timeout:
+
+Disassembly of section .text.pm_dream_timeout:
+
+Disassembly of section .text.wifi_pm_sleep_lock_acquire:
+
+Disassembly of section .text.wifi_pm_sleep_lock_release:
+
+Disassembly of section .wifislprxiram.2:
+
+Disassembly of section .text.pm_is_dream:
+
+Disassembly of section .text.pm_is_sleeping:
+
+Disassembly of section .text.pm_is_open:
+
+Disassembly of section .wifislprxiram.3:
+
+Disassembly of section .text.pm_allow_tx:
+
+Disassembly of section .text.pm_allow_to_enable_bcn_filter:
+
+Disassembly of section .wifislpiram.4:
+
+Disassembly of section .iram1.7:
+
+Disassembly of section .text.pm_mac_sleep_init:
+
+Disassembly of section .text.pm_mac_sleep_deinit:
+
+Disassembly of section .text.pm_enable_keep_alive_timer:
+
+Disassembly of section .text.pm_disable_keep_alive_timer:
+
+Disassembly of section .text.pm_is_sending_keep_alive:
+
+Disassembly of section .text.pm_set_bss_max_idle:
+
+Disassembly of section .text.pm_noise_check_disable:
+
+Disassembly of section .text.pm_noise_check_enable:
+
+Disassembly of section .wifirxiram.17:
+
+Disassembly of section .wifislpiram.18:
+
+Disassembly of section .wifislpiram.19:
+
+Disassembly of section .wifislprxiram.20:
+
+Disassembly of section .text.pm_enable_sleep_delay_timer:
+
+Disassembly of section .text.pm_disable_disconnected_sleep_delay_timer:
+
+Disassembly of section .text.pm_enable_disconnected_sleep_delay_timer:
+
+Disassembly of section .text.pm_noise_check:
+
+Disassembly of section .text.pm_pend_noise_check:
+
+Disassembly of section .text.pm_noise_check_process:
+
+Disassembly of section .text.pm_register_pm_tx_null_cb:
+
+Disassembly of section .text.pm_send_nullfunc:
+
+Disassembly of section .text.pm_mac_wakeup:
+
+Disassembly of section .text.pm_mac_sleep:
+
+Disassembly of section .wifislprxiram.22:
+
+Disassembly of section .wifislprxiram.23:
+
+Disassembly of section .wifislprxiram.24:
+
+Disassembly of section .wifislprxiram.25:
+
+Disassembly of section .wifislprxiram.26:
+
+Disassembly of section .wifislprxiram.27:
+
+Disassembly of section .wifislprxiram.29:
+
+Disassembly of section .text.pm_beacon_monitor_init:
+
+Disassembly of section .wifislprxiram.30:
+
+Disassembly of section .text.pm_disconnected_wake:
+
+Disassembly of section .wifislprxiram.31:
+
+Disassembly of section .text.pm_disconnected_sleep:
+
+Disassembly of section .text.is_off_channel:
+
+Disassembly of section .text.pm_enable_send_wake_null_on_channel:
+
+Disassembly of section .text.pm_offchan_is_waiting:
+
+Disassembly of section .text.pm_is_force_return_home_chan:
+
+Disassembly of section .text.pm_offchan_execute_ready_cb:
+
+Disassembly of section .text.pm_wake_up:
+
+Disassembly of section .text.pm_send_probe_start:
+
+Disassembly of section .text.pm_off_channel:
+
+Disassembly of section .text.pm_wake_done:
+
+Disassembly of section .text.pm_coex_separate_connectionless_window:
+
+Disassembly of section .wifislpiram.21:
+
+Disassembly of section .wifislprxiram.34:
+
+Disassembly of section .text.pm_go_to_sleep:
+
+Disassembly of section .wifislpiram.35:
+
+Disassembly of section .text.pm_update_tsf_tick_interval:
+
+Disassembly of section .text.pm_mesh_set_next_tbtt:
+
+Disassembly of section .text.pm_update_at_next_beacon:
+
+Disassembly of section .text.pm_set_next_tbtt:
+
+Disassembly of section .wifislpiram.36:
+
+Disassembly of section .wifislpiram.38:
+
+Disassembly of section .text.pm_set_beacon_filter:
+
+Disassembly of section .text.pm_beacon_timestamp_statistic:
+
+Disassembly of section .text.pm_beacon_misc_process:
+
+Disassembly of section .text.pm_is_in_wifi_slice_threshold:
+
+Disassembly of section .text.pm_coex_schm_process:
+
+Disassembly of section .text.pm_coex_schm_process_restart:
+
+Disassembly of section .text.pm_coex_go_to_sleep:
+
+Disassembly of section .text.pm_coex_slice_timeout_process:
+
+Disassembly of section .text.pm_active_timeout_process:
+
+Disassembly of section .text.pm_dream_timeout_process:
+
+Disassembly of section .text.pm_sleep_delay_timeout_process:
+
+Disassembly of section .text.pm_disconnected_sleep_delay_timeout_process:
+
+Disassembly of section .wifislpiram.42:
+
+Disassembly of section .wifislpiram.43:
+
+Disassembly of section .text.pm_coex_restart_timeout_process:
+
+Disassembly of section .wifirxiram.48:
+
+Disassembly of section .wifirxiram.49:
+
+Disassembly of section .text.pm_tx_data_done_process:
+
+Disassembly of section .text.pm_tx_null_data_done_quick_wake_process:
+
+Disassembly of section .text.pm_tx_null_data_done_process:
+
+Disassembly of section .text.pm_go_to_wake:
+
+Disassembly of section .text.pm_send_probe_stop:
+
+Disassembly of section .text.pm_on_channel:
+
+Disassembly of section .text.pm_offchan_ready_or_defer:
+
+Disassembly of section .text.pm_update_params:
+
+Disassembly of section .wifislprxiram.39:
+
+Disassembly of section .wifislprxiram.46:
+
+Disassembly of section .text.pm_coex_tbtt_process:
+
+Disassembly of section .text.pm_keep_alive_timeout_process:
+
+Disassembly of section .wifiextrairam.47:
+
+Disassembly of section .text.pm_send_sleep_null_cb:
+
+Disassembly of section .text.pm_send_wake_null_cb:
+
+Disassembly of section .text.pm_on_coex_schm_process_restart:
+
+Disassembly of section .text.pm_on_coex_schm_status_config:
+
+Disassembly of section .text.pm_on_coex_start:
+
+Disassembly of section .wifirxiram.56:
+
+Disassembly of section .wifiextrairam.57:
+
+00000000 <pm_on_data_tx>:
+   0:	00000317          	auipc	t1,0x0
+			0: R_RISCV_CALL	pm_tx_data_process
+			0: R_RISCV_RELAX	*ABS*
+   4:	00030067          	jr	t1 # 0 <pm_on_data_tx>
+
+Disassembly of section .text.pm_on_data_tx_done:
+
+Disassembly of section .text.pm_on_sample_beacon:
+
+Disassembly of section .wifislprxiram.5:
+
+Disassembly of section .wifislprxiram.12:
+
+Disassembly of section .wifislprxiram.55:
+
+Disassembly of section .text.pm_on_probe_resp_rx:
+
+Disassembly of section .text.pm_disconnected_start:
+
+Disassembly of section .text.pm_disconnected_stop:
+
+Disassembly of section .text.pm_tbtt_quick_wake_configure:
+
+Disassembly of section .text.pm_start:
+
+Disassembly of section .text.pm_stop:
+
+Disassembly of section .text.pm_attach:
+
+Disassembly of section .text.pm_deattach:
+
+Disassembly of section .text.pm_set_sleep_type:
+
+Disassembly of section .text.pm_get_sleep_type:
+
+Disassembly of section .text.pm_beacon_monitor_configure:
+
+Disassembly of section .text.pm_update_modem_sleep_default_params:
+
+Disassembly of section .text.pm_update_light_sleep_default_params:
+
+Disassembly of section .text.pm_set_sleep_min_active_time:
+
+Disassembly of section .text.pm_set_keep_alive_time:
+
+Disassembly of section .text.pm_get_keep_alive_time:
+
+Disassembly of section .text.pm_set_sleep_wait_broadcast_data_time:
+
+Disassembly of section .text.pm_scan_lock:
+
+Disassembly of section .text.pm_scan_unlock:
+
+Disassembly of section .text.pm_try_scan_unlock:
+
+Disassembly of section .text.pm_force_scan_unlock:
+
+Disassembly of section .text.pm_get_idle_wait_time:
+
+Disassembly of section .text.pm_enable_sta_disconnected_power_management:
+
+Disassembly of section .text.pm_register_connectionless_wake_window:
+
+Disassembly of section .text.pm_unregister_connectionless_wake_window:
+
+Disassembly of section .text.pm_connectionless_module_set_wake_interval:
+
+Disassembly of section .text.pm_is_hw_beacon_filter_active:
+
+Disassembly of section .iram1.64:
+
+Disassembly of section .wifislprxiram.65:
+
+Disassembly of section .text.pm_get_beacon_duration:
+
+Disassembly of section .text.pm_beacon_add_total_counter:
+
+Disassembly of section .wifislprxiram.28:
+
+Disassembly of section .wifislprxiram.45:
+
+Disassembly of section .wifislprxiram.41:
+
+Disassembly of section .wifislprxiram.52:
+
+Disassembly of section .wifislprxiram.53:
+
+Disassembly of section .text.pm_beacon_add_loss_counter:
+
+Disassembly of section .wifislprxiram.40:
+
+Disassembly of section .text.pm_beacon_loss_info_get:
+
+Disassembly of section .text.pm_beacon_loss_info_clean:
+
+Disassembly of section .text.pm_get_tx_blocks_retention_mask:

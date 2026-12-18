@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+== baseline (retail bytes)
+pm_tx_data_process returns {0,1}
+pm_on_data_tx returns {0,1}
+ppMapTxQueue returns {0,1}
+ppTxPkt 0x16c reached=True a0={1} s2={1}
+ppTxPkt 0x1ae reached=False 
+ppTxPkt 0x1b0 reached=False 
+ppTxPkt 0x1b4 reached=False 
+== control A: pm_tx_data_process 0x6a li a0,0 -> li a0,2 (non-mesh early exit)
+pm_tx_data_process returns {0,1,2}
+pm_on_data_tx returns {0,1,2}
+ppMapTxQueue returns {0,1,2}
+ppTxPkt 0x16c reached=True a0={1,2} s2={1}
+ppTxPkt 0x1ae reached=True a0={1,2} s2={1}
+ppTxPkt 0x1b0 reached=True a0={1,2} s2={1}
+ppTxPkt 0x1b4 reached=True a0={1,2} s2={1}
+== control B: pm_tx_data_process 0x18c li a5,1 -> li a5,2 (stack byte sp+15 written with 2)
+pm_tx_data_process returns {0,1,2}
+pm_on_data_tx returns {0,1,2}
+ppMapTxQueue returns {0,1,2}
+ppTxPkt 0x16c reached=True a0={1,2} s2={1}
+ppTxPkt 0x1ae reached=True a0={1,2} s2={1}
+ppTxPkt 0x1b0 reached=True a0={1,2} s2={1}
+ppTxPkt 0x1b4 reached=True a0={1,2} s2={1}
+== control C: ppMapTxQueue 0x106 li s1,1 -> li s1,2
+pm_tx_data_process returns {0,1}
+pm_on_data_tx returns {0,1}
+ppMapTxQueue returns {0,1,2}
+ppTxPkt 0x16c reached=True a0={1,2} s2={1}
+ppTxPkt 0x1ae reached=True a0={1,2} s2={1}
+ppTxPkt 0x1b0 reached=True a0={1,2} s2={1}
+ppTxPkt 0x1b4 reached=True a0={1,2} s2={1}
+== control D: drop Lemma M (g_mesh_is_started unknown)
+pm_tx_data_process returns TOP
+pm_on_data_tx returns TOP
+ppMapTxQueue returns TOP
+ppTxPkt 0x16c reached=True a0=TOP s2={1}
+ppTxPkt 0x1ae reached=True a0=TOP s2={1}
+ppTxPkt 0x1b0 reached=True a0=TOP s2={1}
+ppTxPkt 0x1b4 reached=True a0={2} s2={1}
