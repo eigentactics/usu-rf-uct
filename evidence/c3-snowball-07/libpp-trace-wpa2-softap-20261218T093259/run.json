@@ -1,0 +1,21 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": 0.0,
+  "set": 0
+ },
+ "channel": 6,
+ "images": {
+  "retail": "8de4404513fde34eafe5a0906d7ef6427c75b3a9a914ab457bd2d627466e2a46",
+  "source": "28a6b4942bdb0bed370067675ab3f885108edaa50afb52208b3ae002897e9ee8"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2-ccmp",
+ "softap_client": true,
+ "workload_flags": [
+  "cand",
+  "extra",
+  "reach",
+  "softap-client",
+  "wrap-trace=libpp.a"
+ ]
+}
