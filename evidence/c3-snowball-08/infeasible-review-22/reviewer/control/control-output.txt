@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+plant.o plant_push39+12 -> push type=('C', 39) TYPE39 subtype=('C', 13) SUBTYPE>12
+plant.o plant_io13+a -> set_io subtype=('C', 13) SUBTYPE>12
+plant.o plant_io9null+c -> set_io subtype=('C', 9)  ptr=('C', 0) NULL-ROUTER
+plant.o plant_router_null+6 -> mesh_set_router a0=('C', 0) NULL-ROUTER

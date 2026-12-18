@@ -6704,7 +6704,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mesh_get_subnet_nodes_num": {0x2a, 0x30, 0x7a, 0x80},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "mesh_get_tx_pending": {0x28, 0x2e, 0x94, 0x9a, 0xca, 0xd0, 0x100, 0x106, 0x136, 0x13c, 0x16c, 0x174},  # libmesh: (c) 6 NULL _log_write slot (ESP-IDF always sets it); 6 one-way, not reached by mesh_cases.py search
         "mesh_malloc_rmv_announcement": {0x58},  # libmesh: 1 one-way, reviewed infeasible (tools/infeasible_sites.json)
-        "mesh_nwk_io_process": {0x26, 0x2c, 0xb4, 0xba},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
+        "mesh_nwk_io_process": {0x2c, 0xba},  # libmesh: 2 one-way, reviewed infeasible (tools/infeasible_sites.json)
         "mesh_nwk_process_allow_switch": {0x5e, 0x64, 0xe0, 0xe6},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "mesh_nwk_process_look_for_network": {0x72, 0x78, 0x120, 0x126, 0x1b0, 0x1b6, 0x21e, 0x224, 0x33a, 0x340},  # libmesh: (c) 5 NULL _log_write slot (ESP-IDF always sets it); 5 one-way, not reached by mesh_cases.py search
         "mesh_nwk_process_reselect": {0x3c, 0x42, 0xce, 0xd4, 0x122, 0x128, 0x1b0, 0x1b6, 0x22c, 0x232},  # libmesh: (c) 5 NULL _log_write slot (ESP-IDF always sets it); 5 one-way, not reached by mesh_cases.py search

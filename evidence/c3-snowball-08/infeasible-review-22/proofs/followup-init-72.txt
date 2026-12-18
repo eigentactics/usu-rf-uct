@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+STORES to the word:
+   ('mesh_process_parent_organized', '18', 'sw', 0, ['6'], 'esp_mesh_nwk_task_init+0x3a8')
+   ('mesh_process_parent_organized', '2c', 'sw', 0, ['43'], 'esp_mesh_nwk_task_init+0x3a8')
+   ('mesh_process_parent_organized', '60', 'sw', 0, ['36'], 'esp_mesh_nwk_task_init+0x3a8')
+UNRESOLVED:
+   ('?', 'a1', 0, 'esp_mesh_push_to_nwk_queue@d2', 'not a libmesh body')
+   ('esp_wifi_vnd_mesh_get', 'a0', 60, 'esp_mesh_nwk_task_init+0x32c', 'not a libmesh body')
+   ('memset', 'a0', 60, 'esp_mesh_nwk_task_init+0x84', 'libc writer: length needed')
+visited 6

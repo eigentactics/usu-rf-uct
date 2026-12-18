@@ -8287,6 +8287,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6e",
+        "argument": "Subtype bound (`bltu a4(12),a5`, a5 = the payload's first word): mesh_nwk_io_process has one caller, mesh_nwk_task_main's type-39 case (jump-table entry 38, .L3091 +0x3390). Only mesh_set_io_process pushes type 39 to mesh_nwk_mbox: the 41 push sites store other constants, and the follow-up buffer at sp+616 holds only constants other than 39 (every overflow path into it is closed). Its 13 callers each store a constant subtype in 0..12, so the taken arm (subtype > 12) cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-22/REVIEW.md; evidence/c3-snowball-08/infeasible-review-22/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-22, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer recorded verdicts before opening the proofs and used its own tools: a reference enumeration over relocations of every type, jump tables resolved from .rela.rodata, and sitecheck.py, a fail-closed backward constant scan, with a planted control of 4 plants, all caught. It agrees at both sites. Evidence fixes (+0x10a4 li 17, the full follow-up type set, +0x30d4 overwritten at +0x3144) change no verdict. Aborted waits (review-21 ruling): a failed receive at mesh_nwk_task_main +0x166 never dispatches."
       }
     ],
     "mesh_nwk_manual_networking": [
@@ -11393,6 +11403,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Pointer-argument NULL test (`bnez a0`): one caller is esp_mesh_set_router +0x7e, whose argument is non-NULL after its own bnez at +0x8. The other is mesh_nwk_io_process `.L168` (subtype 9), whose a0 = the payload's second word. The only producer of subtype 9 is esp_mesh_set_router +0xa0..+0xa6, which stores that same guarded argument (type 39 is produced only by mesh_set_io_process, as for mesh_nwk_io_process 0x6e). So the NULL arm cannot run in the domain: After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return.",
+        "evidence": "evidence/c3-snowball-08/infeasible-review-22/REVIEW.md; evidence/c3-snowball-08/infeasible-review-22/PROOFS.md; evidence/c3-snowball-08/README.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-22, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer recorded verdicts before opening the proofs and used its own tools: a reference enumeration over relocations of every type, jump tables resolved from .rela.rodata, and sitecheck.py, a fail-closed backward constant scan, with a planted control of 4 plants, all caught. It agrees at both sites. Evidence fixes (+0x10a4 li 17, the full follow-up type set, +0x30d4 overwritten at +0x3144) change no verdict. Aborted waits (review-21 ruling): a failed receive at mesh_nwk_task_main +0x166 never dispatches."
       }
     ],
     "mesh_set_self_organized": [
