@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Written by independent review 19 (infeasible-review-19); shipped unchanged otherwise.
 """Reverse reference graph over all extracted C3 archive members.
 Builds: for each referenced symbol, list of (obj, containing function, reloc type, section).
 Containing function = function symbol in the same section covering the reloc offset

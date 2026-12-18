@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 	.section .text.pm_save_tbtt_info_planted,"ax",@progbits
 	.globl pm_save_tbtt_info_planted
 	.type pm_save_tbtt_info_planted,@function

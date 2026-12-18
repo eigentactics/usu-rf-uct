@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Written by independent review 19 (infeasible-review-19); shipped unchanged otherwise.
 """Forward closure over direct CALL relocations (and tail calls) from given roots.
 Prints indirect-call-free closure plus which members reference g_osi_funcs_p / do indirect calls (by symbol refs).
 Usage: fwd.py ROOT1,ROOT2 [--stop F,..] [--find F,..]"""

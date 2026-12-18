@@ -1,3 +1,7 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
 # Review 19: `pm_tbtt_process` 0xcc (`started` == 0) is never taken
 
 Reviewer: an independent subagent (Claude). My working directory was `reviewer/`. I wrote
