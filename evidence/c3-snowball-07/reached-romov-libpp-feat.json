@@ -1,0 +1,19 @@
+{
+ "note": "libpp candidate bodies whose C ran only in the C3_ROM_OVERRIDE coverage image of the pp-features SAE round (mask-ROM ppTask and the pp timer table do not reach these copies in a default image).",
+ "reached": {
+  "pm_beacon_monitor_timeout": {
+   "caller_s07feat": "timer_process_alarm"
+  },
+  "pm_beacon_monitor_timeout_process": {
+   "caller_s07feat": "pp_timer_beacon_monitor"
+  },
+  "pm_beacon_offset_add_loss_counter": {
+   "caller_s07feat": "pm_beacon_monitor_timeout_process"
+  },
+  "pp_timer_beacon_monitor": {
+   "caller_s07feat": "pp_timer_do_process"
+  }
+ },
+ "schema": "rom-override reached (rom_override.REACHED shape)",
+ "source": "evidence/c3-snowball-07/libpp-feat-romov-sae-20261218T104917"
+}

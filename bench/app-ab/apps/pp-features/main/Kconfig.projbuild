@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "libpp feature workload"
+    config APP_WIFI_SSID
+        string "Rig AP SSID"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "Rig AP passphrase (WPA2-PSK or WPA3-SAE; the same image runs against both)"
+        default ""
+    config APP_PP_PHASE_S
+        int "Seconds of each timed phase"
+        default 20
+endmenu
