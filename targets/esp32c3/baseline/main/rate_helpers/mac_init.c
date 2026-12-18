@@ -8,7 +8,9 @@ extern uint32_t RX_ampdu_buff0_start;
 extern uint32_t RX_ampdu_entry0_start;
 extern uint32_t RX_ampdu_entrysd0_start;
 
-extern void mac_buffer_get(void);
+/* Retail calls mac_buffer_get first with its own argument registers untouched, and the callee reads a0
+ * (argfix batch, 2026-12-17): mac_init passes on what it was given. */
+extern void mac_buffer_get(void *arg0, void *arg1);
 extern void rx_ampdu_buffer_init(uint32_t start, uint32_t size);
 extern void rx_ampdu_entry_fresh(uint32_t start, uint32_t count);
 extern void rx_ampdu_entrysd_fresh(uint32_t start, uint32_t count);
@@ -16,9 +18,9 @@ extern uint32_t rx_buffer_ena(void);
 
 #define REG32(addr) (*(volatile uint32_t *)(uintptr_t)(addr))
 
-uint32_t mac_init(void)
+uint32_t mac_init(void *arg0, void *arg1)
 {
-    mac_buffer_get();
+    mac_buffer_get(arg0, arg1);
 
     REG32(0x60033d14u) |= 0x00000002u;
     while ((REG32(0x60033d14u) & 0x00000001u) == 0u) {

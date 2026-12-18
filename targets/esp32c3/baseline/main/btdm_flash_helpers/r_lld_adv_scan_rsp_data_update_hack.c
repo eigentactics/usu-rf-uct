@@ -27,8 +27,10 @@ extern const struct osi_dispatch *volatile r_osi_funcs_p;
 extern unsigned char *volatile lld_adv_env[];
 
 extern void r_ble_log_internal_x2(uint32_t, uint32_t, uint32_t);
+/* Retail passes the env[137] byte it just tested as a fifth argument (lbu a4,137(a5); 0 on this path),
+ * which r_lld_adv_scan_rsp_data_set reads (argfix batch, 2026-12-17). */
 extern uint32_t r_lld_adv_scan_rsp_data_set_hack(
-    uint32_t, uint32_t, uint32_t, uint32_t);
+    uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 extern uint32_t r_ble_util_buf_adv_tx_free(uint32_t);
 extern uint32_t ke_msg_is_in_queue(uint32_t);
 extern uint32_t r_assert_param(uint32_t, uint32_t, const char *, uint32_t);
@@ -66,8 +68,9 @@ uint32_t r_lld_adv_scan_rsp_data_update_hack(
                              length);
 
         env = *slot;
-        if (env[137] == 0) {
-            a0 = r_lld_adv_scan_rsp_data_set_hack(index, length, buffer, 1);
+        uint32_t pending = env[137];
+        if (pending == 0) {
+            a0 = r_lld_adv_scan_rsp_data_set_hack(index, length, buffer, 1, pending);
         } else {
             a0 = *(volatile env_halfword *)(env + 38);
             if (a0 != 0)

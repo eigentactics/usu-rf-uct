@@ -16,10 +16,14 @@ uint32_t wdev_is_mgmt_hwdecr_enabled(uint8_t index)
     return hal_crypto_mgmt_rx_enabled(index);
 }
 #else
-extern int hal_crypto_mgmt_rx_enabled(void);
+#include <stdint.h>
 
-int wdev_is_mgmt_hwdecr_enabled(void)
+/* Retail tail-calls hal_crypto_mgmt_rx_enabled with a0 untouched, and the callee reads it, so the
+ * arguments are declared and passed (argfix batch, 2026-12-17); it still compiles to a bare tail call. */
+extern int hal_crypto_mgmt_rx_enabled(uint32_t);
+
+int wdev_is_mgmt_hwdecr_enabled(uint32_t a0)
 {
-    return hal_crypto_mgmt_rx_enabled();
+    return hal_crypto_mgmt_rx_enabled(a0);
 }
 #endif

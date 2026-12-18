@@ -29,11 +29,12 @@ int8_t ic_get_rssi(uint8_t ifx, const uint8_t *addr)
 
 #include "pp/wdev.h"
 
-extern uint8_t *rc_get_trc(uint32_t);
+/* Retail calls rc_get_trc with its own a0-a1 untouched; the callee compares a1 (the address) (argfix batch, 2026-12-17). */
+extern uint8_t *rc_get_trc(uint32_t ifx, const uint8_t *addr);
 
-int8_t ic_get_rssi(uint32_t arg)
+int8_t ic_get_rssi(uint32_t ifx, const uint8_t *addr)
 {
-    const volatile uint8_t *trc = rc_get_trc(arg);
+    const volatile uint8_t *trc = rc_get_trc(ifx, addr);
     if (trc == 0)
         return 31;
 
