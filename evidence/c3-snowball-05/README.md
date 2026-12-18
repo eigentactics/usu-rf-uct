@@ -100,3 +100,18 @@ the weak declaration jumped to 0 in the first traced build.
     only caller chain starts at libphy's weak `phy_get_tsens_value`.
 - **Still open in D:** `chan14_mic_cfg` and `phy_11p_set`, which `chip_v7_set_chan` calls only when
   PHY parameter bytes +230 / +239 are non-zero; their source is not traced yet.
+
+## Group D, rounds 2 and 3
+
+**Round 2: `phy-local-lr-trace-20261218T020149`** (paired, archive-out; all three images passed with
+identical markers).
+- The workload's second Wi-Fi session now sets the station's protocol to 11b/g/n plus LR (Espressif
+  long range) before start, then runs one passive scan of channel 1 and reads no result.
+- `phy_enable_low_rate` was reached from `hal_mac_enable_low_rate` (`jal`).
+- Round 1's images were built before this change; its `run.json` describes the workload it ran.
+
+**Round 3** (diagnostic, no receipt): the existing `C3_BLE_ADV_ONLY` workload with libphy wrapped.
+- It passed paired but reached nothing attributable.
+- `rom1_txpwr_cal_track` was entered only by a tail jump from the ROM's `rom_bt_track_tx_power`, and
+  in round 2 from `rom_wifi_track_tx_power`, both via `phy_param_track_tot`. A tail entry does not
+  count.

@@ -1,0 +1,44 @@
+{
+ "elf_sha256": "fa9f72772938ae0f9a5934fe70bd624f416679e975056834c217bd0ab1d59135",
+ "probe": {
+  "functions": 2,
+  "overflow": 0
+ },
+ "reached": 1,
+ "reached_bodies": [
+  {
+   "caller": "hal_mac_enable_low_rate",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "phy_enable_low_rate",
+   "member": "phy_feature.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 14,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 2,
+  "t0_scanned": 14,
+  "tail_chains": [
+   {
+    "call_in": "phy_param_track_tot",
+    "calls": "rom_wifi_track_tx_power",
+    "ra": "0x42066d84",
+    "refused": "rom_wifi_track_tx_power was not traced with the same ra in this run",
+    "symbol": "rom1_txpwr_cal_track"
+   }
+  ],
+  "unattributed": [
+   {
+    "caller": "phy_param_track_tot",
+    "symbol": "rom1_txpwr_cal_track",
+    "why": "call to rom_wifi_track_tx_power"
+   }
+  ],
+  "unknown_addresses": [],
+  "wrapped": 14
+ }
+}
