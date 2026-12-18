@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# ESP32-C3 snowball 07: libpp.a, batch 1, the feature batch, traced rounds and batch 3
+# ESP32-C3 snowball 07: libpp.a, batch 1, the feature batch, traced rounds, batch 3, the API sweep and mesh root, and batch 4 (strength, in progress)
 
 `libpp.a` (cc2a0cf5) has 920 bodies. Before this batch 480 were outstanding:
 - 459 `candidate`: 334 linked-reach-unshown, 89 reach-unclear, 31 rom-bound, 3 not-linked,
@@ -224,15 +224,96 @@ The proposals break down as:
   caller is `esp_coex/src/coexist_debug.c` (CONFIG_ESP_COEX_GPIO_DEBUG), whose init returns early on
   the C3. This is the same ruling as snowball 03.
 
-## What is left (192 candidates besides the 200 proposals)
+## API sweep and mesh root (21 bodies)
+
+The coordinator approved both workloads on 2026-12-18. Both used our own link on channel 6 with the
+board at 10 dBm or less. Every image passed with identical lists.
+
+| Round | Workload | Images | New libpp `whole` |
+|---|---|---|---:|
+| `libpp-sweep-cov-wpa2-20261218T125803` | pp-features with `CONFIG_APP_PP_API_SWEEP` | retail, ours, coverage, traced | 11 (coverage) |
+| `libpp-mesh-cov-wpa2-20261218T125951` | `apps/pp-mesh-root`: fixed root, no children, mesh PS, stop/deinit | retail, ours, coverage, traced | 7 (coverage) |
+| `libpp-sweep-trace-wpa2-20261218T131452` | the sweep again, with the tail-chain parents also wrapped | retail, traced | 3 (trace) |
+
+The sweep calls each setter and then restores it:
+- fixed TX rate set/get/clear, the 80211_tx rate and its config;
+- 11b rates off and on (`esp_wifi_config_11b_rate` returns `ESP_FAIL` while associated, in every image);
+- promiscuous and ctrl filter get/set/restore, with promiscuous mode never enabled;
+- modem and light sleep default parameters;
+- listen interval 3 → 5 → 3 under maximum modem sleep.
+
+New `whole` bodies:
+- **Sweep:** `ic_get_fix_rate`, `rc_get_fix_rate`, `ic_set_80211_tx_rate`, `trc_set_80211_tx_rate`,
+  `ic_set_80211_tx_rate_config`, `ic_get_promis_filter`, `ic_get_promis_ctrl_filter`,
+  `ic_update_light_sleep_default_params`, `pm_update_light_sleep_default_params`,
+  `ic_update_modem_sleep_default_params`, `ic_update_listen_interval`.
+- **Traced sweep:** `trc_set_80211_tx_rate_config`, `wdev_get_promis_filter`,
+  `wdev_get_promis_ctrl_filter`.
+- **Mesh root:** `esf_buf_setup_for_mesh`, `esp_wifi_internal_set_msdu_lifetime`,
+  `esp_wifi_internal_set_retry_counter`, `wDev_Mesh_Enable_Tsf`, `wDev_Mesh_Disable_Tsf`,
+  `wDev_Mesh_Set_TBTT`, `hal_mac_tsf_set_time`.
+
+Seen but not attributable (tail chains through bodies not traced with the same return address):
+`pm_sleep`, `pm_rx_data_process`, `pm_beacon_offset_configure`,
+`pm_update_modem_sleep_default_params`.
+
+The mesh root did not reach `pm_is_dream` (from `esp_mesh_pm_tbtt_timeout_process`); it needs a
+second board as a mesh child.
+
+**Pass-through ABI fixes found by the sweep.** `esp_wifi_update_listen_interval()` returns an `a0`
+that passes through four libpp bodies. Three of our C versions dropped it:
+- `ic_update_listen_interval` was `void`;
+- `pm_scale_listen_interval` did not pass `pm_coex_pwr_update()`'s value to `pm_on_sample_beacon`;
+- `pm_coex_pwr_update` was `void`, although retail returns the period getter's `a0`, 0, or the
+  coex status, which the tail call to `pm_update_at_next_beacon` leaves in `a0`.
+
+Each now returns what retail returns, and all are regraded with refreshed receipts. The coverage
+image still returns another word from the API, while retail, ours and traced return 1. The
+remaining leftover is in the libnet80211 ioctl path, which is outside this lane, so
+`tools/pp_round_reduce.py` treats `li=` as volatile.
+
+## Batch 4: strength (in progress)
+
+Under the 2026-12-18 domain rulings, every counted arm must be reached by an in-domain case. The
+26 `partial` libpp bodies have 31 one-way sites. Their grades come from today's `regress.py
+--case-edges`. Only two libpp bodies have searched pools (`oracle/case-manifest.json`). One of them,
+`pm_handle_tbtt_interval`, was missing on the grading host and has been regenerated (seed 2).
+
+**Oracle change.** `oracle/rv32/verify.py` gains `READ_SEQ_TARGETS`, approved as opt-in per target.
+For listed libpp bodies only, a case may carry `read_seq = {address: [value per read]}`, which
+models a register a poll waits on or a global that another task changes between two reads.
+`tools/test_read_seq.py` checks two things:
+- only libpp bodies opt in;
+- at tier 3, receipts for bodies that do not opt in are byte-identical (apart from `oracle_files`)
+  to those of the oracle before the change. It passes on a fresh clone.
+
+| Body | Before | Now | Site(s) and state |
+|---|---|---|---|
+| `hal_init` | partial 1/2 | **strong 2/2** | 0x2a MAC-ready poll: `read_seq` case (hardware) |
+| `hal_deinit` | partial 0/1 | **strong 1/1** | 0x6c MAC-ready poll: `read_seq` case |
+| `hal_mac_deinit` | partial 0/1 | **strong 1/1** | 0x2e busy poll: `read_seq` case |
+| `pm_allow_tx` | partial 5/6 | partial 5/6 | 0x38 re-reads `g_mesh_is_root`. The `read_seq` case is labelled beyond-domain: on the single-core C3 a writer must preempt the reader, and that is not yet shown (`strength/DOMAINS.md`) |
+| `pm_handle_tbtt_interval` | partial 7/8 | partial 6/8 | The 7/8 counted a searched case setting `g_pm+11` (stored DTIM period) to 0, which no writer stores after `pm_attach`. Such cases are now labelled (`targets.py` `PP_SEARCH_DOMAIN`). In domain, 0x24's other arm leads only into the 0x28 assert guard, so both are listed in `assert_hangs` |
+| 9 bodies, 10 sites | partial | partial | Assert-hang guards (`wifi_log`, then `j .`): `ppEnqueueTxDone` 0x0, `ppRecycleRxPkt` 0x32, `ppAssembleAMPDU` 0x30, `ppCalTxAMPDULength` 0x210, `ppProcTxSecFrame` 0xac, `ppProcessLifeTime` 0x78/0x8e, `ppResortTxAMPDU` 0x76, `ppTxPkt` 0x8c, `pm_coex_recalculate_wifi_time_slice` 0xae. Each needs a proof covering flash callers and the ROM callers through `wdev_funcs_init` (rev0/3/101); left for later (ruling 4) |
+| `pp_create_task` | partial 7/8 | partial | 0xea re-reads `s_wifi_queue` right after storing it. The only other writer is `pp_delete_task` (from `esp_wifi_deinit`), which would have to run before `esp_wifi_init` returns: a short proof to write |
+| `pm_coex_tbtt_process` | partial 15/16 | partial | 0x68 re-reads `g_pm+15` (on-channel) after a coex call; the writer is `pm_off_channel`. Whether it can run between the two reads depends on execution contexts, as for `pm_allow_tx` |
+| `wDev_IndicateAmpdu` | partial 22/23 | partial | 0x6c re-reads the RX descriptor's bit 30. The other arm needs the DMA to change a descriptor software already owns: a hardware-ownership argument for the coordinator |
+| `wDev_AppendRxBlocks` | partial 6/7 | partial | 0xc0 is the 100,001-poll timeout. It needs more than the 500,000-instruction cap of `tools/leaf-campaign/verify.py` |
+| 10 bodies | partial | partial | Not yet analysed in full: `hal_crypto_set_key_entry` 0x3a (an allocation-failure arm; whether any real caller passes an unaligned key is open), `esf_buf_alloc_dynamic` 0x1d6, `lmacSetTxFrame` 0x130, `pm_coex_separate_connectionless_window` 0x13a, `pm_tbtt_process` 0xcc, `ppAddTimCount` 0x120/0x142/0x164, `ppRxFragmentProc` 0x404, `rcReachRetryLimit` 0xa/0x44 |
+
+The counted-arm domain check has been done for the four bodies in `strength/DOMAINS.md`. The other
+22 still need it before any of them is promoted.
+
+## What is left (371 candidates)
 
 | Group | Bodies | Next step |
 |---|---:|---|
 | linked, never called by the workloads so far | 104 | lmac error paths, FTM, LR/11b rates, PMF mgmt decryption, TBTT/TSF, ROM-dispatched handlers (open debt above) |
 | ROM-linked (ROM linker script or ROM ELF symbol) | 44 | blocked on the ROM-equivalence ruling unless an override image reaches them |
-| behind public or internal Wi-Fi APIs | 35 | an API-sweep phase: rate configuration, promiscuous filters, sleep parameters, mac sleep, TX-done callback, listen-interval update |
-| mesh | 7 | a mesh workload (needs a second board?) |
-| internal APIs with no ESP-IDF caller | 2 | esp_mesh_set_6m_rate, esp_wifi_enable_easy_fragment: the API sweep |
+| behind public or internal Wi-Fi APIs, not reached by the sweep | 20 | TX-done callback, BAR rate, default-rate update, FTM callbacks, mac sleep, TBTT quick wake, coex power, beacon rx standard, RX BSSID check: a second sweep, if wanted |
+| mesh | 1 | `pm_is_dream`: needs a second board (mesh child) |
+| internal APIs with no ESP-IDF caller | 2 | `esp_mesh_set_6m_rate`, `esp_wifi_enable_easy_fragment` |
+| proposed dispositions (batch 3) | 200 | the coordinator's ruling |
 
 ## For the coordinator: out-of-fence candidates
 

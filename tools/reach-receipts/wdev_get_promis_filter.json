@@ -1,0 +1,25 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wdev_get_promis_filter",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "wdev.o",
+  "section": ".text.wdev_get_promis_filter",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "81eb4a974b8361465139b36436bb68fa7beff4696ec2adc7cf98aac6580a278b",
+   "caller": "ic_get_promis_filter",
+   "site": null,
+   "workload": "c3-snowball-07/libpp-sweep-trace-wpa2-20261218T131452",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/libpp-sweep-trace-wpa2-20261218T131452/coverage.json",
+   "how": "tail via ic_get_promis_filter"
+  }
+ ],
+ "observations_total": 1
+}
