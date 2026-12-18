@@ -94,3 +94,16 @@ Why they are strong:
 - Each contract gets the amended domain sentence.
 - Grades are from regress.py at 9c31b820, applied with ledger_sync and grade_reproduce.
 - Coverage is unchanged (candidate or whole as before): reach is a separate receipt.
+
+## Promotions: 9 more bodies partial -> strong (2026-12-18)
+
+The 9 bodies are esp_mesh_clear_parent.part.0, mesh_node_process_cycle,
+esp_mesh_check_nonassociated_children, esp_mesh_get_total_node_num, esp_mesh_is_my_group,
+esp_mesh_get_parent_bssid, esp_mesh_set_router, esp_mesh_set_capacity_num and
+esp_mesh_set_ap_password.
+- Every one-way site is in review 05 or 06. Every arm counted both ways has a note in
+  `domain-notes/group-3.md`. That includes heap exhaustion as an in-domain mesh_malloc() == NULL
+  (the coordinator's ruling of 2026-12-18), and the confirmed writers of g_is_wifi_connected,
+  g_mesh_is_root, g_is_mesh_inited and is_nwk_running.
+- Graded with regress.py at 307bdb27, after narrowing five verify.py exemption entries to the
+  sites that are still one-way (all reviewed infeasible); see that commit.
