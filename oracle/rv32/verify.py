@@ -134,6 +134,10 @@ READ_SEQ_TARGETS = frozenset({
     "pp_create_task",
     # ppRxFragmentProc's fragment age-out (0x46): the MAC timer at 0x60035000 pinned per case.
     "ppRxFragmentProc",
+    # pm_coex_tbtt_process's on_channel (g_pm+15) re-read at 0x60/0x68: ppTask blocks in the coex
+    # getters (coex_schm_lock) between 0x46 and 0x68 and the esp_timer task's pm_off_channel clears
+    # +15 meanwhile (strength/DOMAINS.md).
+    "pm_coex_tbtt_process",
 })
 # Opt-out only: body name -> (written reason, ((lo, hi), ...) inclusive address ranges whose
 # loads are left out of the comparison for that body). Empty: the whole-ledger survey found
@@ -6075,7 +6079,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x16e: infeasible: same bit 19 re-read; .L151 is reached only after 0x34 found it set
         "ieee80211_tx_mgt_cb": {0x6a, 0x16e},  # libnet80211: 2 one-way, not reached by fixture cases (no case_search.py config)
         "pm_allow_tx": {0x38},  # libpp: 1 one-way, not reached by case_search.py search
-        "pm_coex_tbtt_process": {0x68},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_handle_tbtt_interval": {0x24, 0x28},  # libpp: (a) assert/hang exit 0x28; 0x24's other arm (DTIM byte 0, stored period != 1) leads only into it, since the stored period is never 0 in domain (C3 snowball 07)
         "pm_tbtt_process": {0xcc},  # libpp: 1 one-way, not reached by case_search.py search
         "pm_coex_separate_connectionless_window": {0x13a},  # libpp: 1 one-way, not reached by case_search.py search
