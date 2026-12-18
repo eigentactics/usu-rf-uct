@@ -1078,7 +1078,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     if name == "ppProcessLifeTime":
         # Conservative labels (C3 snowball 07 audit, strength/audit-D.md; they only under-count).
         # Writers of the tested TX word0 bits: bit 5 (0x20) only ieee80211_pm_tx_null_process, on
-        # null/keep-alive DATA frames; TX_DISCARD (0x10000) only offchan_txop_start, on the vendor
+        # null/keep-alive DATA frames, and ieee80211_set_tx_desc ORs its a3 into word0, where
+        # ieee80211_send_probereq passes 0x30 (bit 5 on PROBE REQUESTS, fc 0x40); TX_DISCARD (0x10000) only offchan_txop_start, on the vendor
         # action frame (fc 0xd0, not prefixed); PREFIXED (0x40000) only ieee80211_encap_esfbuf, on
         # data frames; AMPDU (0x400000) only ppRecycleAmpdu/ppResortTxAMPDU (on a bit-5 frame: not
         # established). g_offchan_packet_lifetime is never stored anywhere, so it is always 0.
@@ -1088,7 +1089,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             data = (fc & 0x0c) == 0x08
             return [w for w, bad in (
                 ("g_offchan_packet_lifetime is never written (always 0)", off_life != 0),
-                ("bit 5 is set only on data frames", bool(f0 & 0x20) and not data),
+                ("bit 5 is set only on data frames and probe requests",
+                 bool(f0 & 0x20) and not data and fc != 0x40),
                 ("TX_DISCARD is set only on the unprefixed off-channel action frame (fc 0xd0)",
                  bool(f0 & 0x10000) and (fc != 0xd0 or bool(f0 & 0x40020))),
                 ("PREFIXED is set only on data frames", bool(f0 & 0x40000) and not data),
@@ -1146,6 +1148,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0x00040020, 0x00, 0x00, 0x08, 0x10, 0),
             (0x00040020, 0x00, 0x00, 0x08, 0x00, 0),
             (0x00010000, 0xd0, 0x00, 0x00, 0x00, 0),
+            # A probe request as ieee80211_send_probereq builds it: set_tx_desc ORs a3 = 0x30
+            # into word0 (bit 5 and bit 4), fc 0x40.
+            (0x00000030, 0x40, 0x00, 0x00, 0x00, 0),
         ):
             # 0x41/0xd1/0x09 set frame-control bit 0 beside an accepted subtype or
             # type 8. Retail hangs (wifi_log then a self-loop) on any other parsed
