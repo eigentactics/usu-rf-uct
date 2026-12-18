@@ -1,0 +1,456 @@
+{
+ "tool": "lemma-Q/fieldflow.py --follow over libpp/libnet80211/libcore, lemma Q entry list; field width 8",
+ "writers": {
+  "g_pm+112..+119": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_recalculate_wifi_time_slice",
+    "addr": "0x118",
+    "insn": "sw a4,112(s0)  (struct+112)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_recalculate_wifi_time_slice",
+    "addr": "0x11a",
+    "insn": "sw a5,116(s0)  (struct+116)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_customized_wifi_time_slice",
+    "addr": "0x2a",
+    "insn": "sw a4,112(a2)  (struct+112)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_customized_wifi_time_slice",
+    "addr": "0x2c",
+    "insn": "sw a5,116(a2)  (struct+116)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_schm_process",
+    "addr": "0xb2",
+    "insn": "sw s3,112(s5)  (struct+112)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_schm_process",
+    "addr": "0xb6",
+    "insn": "sw s0,116(s5)  (struct+116)",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_start",
+    "addr": "0x7e",
+    "insn": "jalr ra -> memcpy with {'a0': [3]}",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_attach",
+    "addr": "0x1e",
+    "insn": "jalr ra -> memset with {'a0': [0]}",
+    "context": ""
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "wdev_data_init",
+    "addr": "0x11c",
+    "insn": "sw a5,0(a4)  (struct+[0])",
+    "context": ""
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__umoddi3",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memcmp",
+    "addr": null,
+    "insn": "tagged {'a1': [3]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memset",
+    "addr": null,
+    "insn": "tagged {'a3': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__floatunsisf",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   }
+  ],
+  "g_pm+408..+415": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xba",
+    "insn": "sw a0,408(s0)  (struct+408)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xbe",
+    "insn": "sw a1,412(s0)  (struct+412)",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_start",
+    "addr": "0x7e",
+    "insn": "jalr ra -> memcpy with {'a0': [3]}",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_attach",
+    "addr": "0x1e",
+    "insn": "jalr ra -> memset with {'a0': [0]}",
+    "context": ""
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "wdev_data_init",
+    "addr": "0x11c",
+    "insn": "sw a5,0(a4)  (struct+[0])",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xba",
+    "insn": "sw a0,408(s0)  (struct+408)",
+    "context": "entry {'a1': [0], 'a2': [0]}"
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xbe",
+    "insn": "sw a1,412(s0)  (struct+412)",
+    "context": "entry {'a1': [0], 'a2': [0]}"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__umoddi3",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memcmp",
+    "addr": null,
+    "insn": "tagged {'a1': [3]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memset",
+    "addr": null,
+    "insn": "tagged {'a3': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__floatunsisf",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   }
+  ],
+  "g_pm+416..+423": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x1ea",
+    "insn": "sw a0,416(s2)  (struct+416)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x1ee",
+    "insn": "sw a1,420(s2)  (struct+420)",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_start",
+    "addr": "0x7e",
+    "insn": "jalr ra -> memcpy with {'a0': [3]}",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_attach",
+    "addr": "0x1e",
+    "insn": "jalr ra -> memset with {'a0': [0]}",
+    "context": ""
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "wdev_data_init",
+    "addr": "0x11c",
+    "insn": "sw a5,0(a4)  (struct+[0])",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x1ea",
+    "insn": "sw a0,416(s2)  (struct+416)",
+    "context": "entry {'a4': [384]}"
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x1ee",
+    "insn": "sw a1,420(s2)  (struct+420)",
+    "context": "entry {'a4': [384]}"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__umoddi3",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memcmp",
+    "addr": null,
+    "insn": "tagged {'a1': [3]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memset",
+    "addr": null,
+    "insn": "tagged {'a3': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__floatunsisf",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   }
+  ],
+  "g_pm+424..+431": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x9a",
+    "insn": "sw a3,424(s2)  (struct+424)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x9e",
+    "insn": "sw a5,428(s2)  (struct+428)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xf0",
+    "insn": "sw a5,424(s0)  (struct+424)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xf8",
+    "insn": "sw a4,428(s0)  (struct+428)",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_start",
+    "addr": "0x7e",
+    "insn": "jalr ra -> memcpy with {'a0': [3]}",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_attach",
+    "addr": "0x1e",
+    "insn": "jalr ra -> memset with {'a0': [0]}",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_attach",
+    "addr": "0x1ac",
+    "insn": "sw a5,424(s0)  (struct+424)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_attach",
+    "addr": "0x1be",
+    "insn": "sw a6,428(s0)  (struct+428)",
+    "context": ""
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "wdev_data_init",
+    "addr": "0x11c",
+    "insn": "sw a5,0(a4)  (struct+[0])",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xf0",
+    "insn": "sw a5,424(s0)  (struct+424)",
+    "context": "entry {'a1': [0], 'a2': [0]}"
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_update_by_connectionless_status",
+    "addr": "0xf8",
+    "insn": "sw a4,428(s0)  (struct+428)",
+    "context": "entry {'a1': [0], 'a2': [0]}"
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x9a",
+    "insn": "sw a3,424(s2)  (struct+424)",
+    "context": "entry {'a4': [384]}"
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_separate_connectionless_window",
+    "addr": "0x9e",
+    "insn": "sw a5,428(s2)  (struct+428)",
+    "context": "entry {'a4': [384]}"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__umoddi3",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memcmp",
+    "addr": null,
+    "insn": "tagged {'a1': [3]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memset",
+    "addr": null,
+    "insn": "tagged {'a3': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__floatunsisf",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   }
+  ],
+  "g_pm+432..+439": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_recalculate_wifi_time_slice",
+    "addr": "0x166",
+    "insn": "sw a5,52(a4)  (struct+436)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_recalculate_wifi_time_slice",
+    "addr": "0x16c",
+    "insn": "sw s5,48(a4)  (struct+432)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_schm_process",
+    "addr": "0xea",
+    "insn": "sw s6,48(a4)  (struct+432)",
+    "context": ""
+   },
+   {
+    "kind": "STORE_FIELD",
+    "function": "pm_coex_schm_process",
+    "addr": "0xee",
+    "insn": "sw a5,52(a4)  (struct+436)",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_start",
+    "addr": "0x7e",
+    "insn": "jalr ra -> memcpy with {'a0': [3]}",
+    "context": ""
+   },
+   {
+    "kind": "BULK",
+    "function": "pm_attach",
+    "addr": "0x1e",
+    "insn": "jalr ra -> memset with {'a0': [0]}",
+    "context": ""
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "wdev_data_init",
+    "addr": "0x11c",
+    "insn": "sw a5,0(a4)  (struct+[0])",
+    "context": ""
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__umoddi3",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memcmp",
+    "addr": null,
+    "insn": "tagged {'a1': [3]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "memset",
+    "addr": null,
+    "insn": "tagged {'a3': [0]}",
+    "context": "callee"
+   },
+   {
+    "kind": "UNRESOLVED",
+    "function": "__floatunsisf",
+    "addr": null,
+    "insn": "tagged {'a5': [0]}",
+    "context": "callee"
+   }
+  ]
+ }
+}
