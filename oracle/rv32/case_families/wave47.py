@@ -10,6 +10,37 @@ import targets as _targets
 globals().update({k: v for k, v in vars(_targets).items() if not k.startswith("__")})
 
 
+# C3 snowball 04: the real callers' argument domains for four libwapi bodies (retail
+# libnet80211/libwapi call sites; evidence/c3-snowball-04). A generic case outside them still runs
+# and compares, but is labelled beyond_domain (domain_label.py) so its branch outcomes do not count.
+_BEYOND_DERIVE = ("hex_mode non-NULL: the only caller, ieee80211_sta_new_state +0xe9e, passes "
+                  "a1 = 0 (li a1,0)")
+_BEYOND_SET_PARAM_SM = "sm NULL: the only caller, wapi_parse_wapi_ie, calls only with gWapiSm set"
+_BEYOND_SET_PARAM_ID = "parameter id outside 1-3: the only caller, wapi_parse_wapi_ie, passes 3, 1, 2"
+_BEYOND_SET_AP_IE = ("IE NULL or shorter than 22: the only caller chain, ieee80211_parse_wapi +0x58 via "
+                     "wapi_set_ap_wapi_ie, passes the IE it checked non-NULL and ie[1] + 2 with ie[1] >= 20")
+
+
+def _beyond(item, reason):
+    import domain_label
+    args, memory = item
+    return args, domain_label.label(memory, reason)
+
+
+def _wapi_domain(name, raw_args):
+    """The beyond-domain reason for a generic case of the four bodies above, or None."""
+    if name == "wapi_derive_base_key" and len(raw_args) > 1 and raw_args[1] != 0:
+        return _BEYOND_DERIVE
+    if name == "wapi_sm_set_param":
+        if raw_args[0] == 0:
+            return _BEYOND_SET_PARAM_SM
+        if raw_args[1] not in (1, 2, 3):
+            return _BEYOND_SET_PARAM_ID
+    if name == "wapi_sm_set_ap_wapi_ie" and (raw_args[1] == 0 or raw_args[2] < 22):
+        return _BEYOND_SET_AP_IE
+    return None
+
+
 def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only):
     import wave47_callbacks as w47
     nargs = 0 if params == "void" else len(params.split(","))
@@ -155,7 +186,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         ]
         if idx_c == 1:
             base_writes = writes
-        yield case(raw_args, writes)
+        reason = _wapi_domain(name, raw_args)
+        yield _beyond(case(raw_args, writes), reason) if reason else case(raw_args, writes)
     def ret(callback, value):
         return (w47.RET_MAP[callback], pack("<I", value & 0xffffffff))
     extra = []
@@ -760,6 +792,42 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                     "01147200", "00147100", "ff147201", "00000000", "ffffffff"):
             yield case((bufs[0],), [*base_writes, (bufs[0], bytes.fromhex(sel) + b"\x5a" * 4)])
     # --- end wapi_selector_to_bitfield ---
+
+    # --- C3 snowball 04: arms the generic cases miss, from the real callers (evidence/c3-snowball-04) ---
+    if name == "wapi_derive_base_key":
+        # ieee80211_sta_new_state +0xea0 calls slot 24 with a0 = wifi_sta_get_prof_password()
+        # and a1 = 0: an ASCII PSK with hex_mode NULL.
+        hmac = [(arena + w47.HMAC_FLAG_OFFSET, b"HMAC"),
+                (arena + w47.CRYPTO_FUNCS_OFFSET + 8, pack("<I", w47.ADDR_MAP["wapi_fp_8"]))]
+        for psk in (b"snowball04-throwaway\x00", b"12345678\x00", b"0123456789abcdef0123456789abcdef\x00"):
+            yield case((bufs[0], 0), [*base_writes, *hmac, (bufs[0], psk)])
+        # wapi_sm_deinit clears gWapiSm before ieee80211_unregister_wapi_cb, so a state change on
+        # the Wi-Fi task in between calls slot 24 with gWapiSm NULL.
+        yield case((bufs[0], 0), [*base_writes, *hmac, (bufs[0], b"snowball04-throwaway\x00"), (gwapi_ptr, bytes(4))])
+    if name == "wapi_sm_set_ap_wapi_ie":
+        # ieee80211_parse_wapi +0x58: a0 = the IE (checked non-NULL), a1 = ie[1] + 2 with ie[1] >= 20.
+        ie = bytes([68, 22, 1, 0, 1, 0, 0, 0x14, 0x72, 2, 1, 0, 0, 0x14, 0x72, 1, 0, 0x14, 0x72, 1, 0, 0, 0, 0])
+        for length, alloc_ok in ((24, 1), (22, 1), (40, 1), (24, 0)):
+            yield case((sm_obj, bufs[1], length), [*base_writes, (bufs[1], ie + bytes(range(40))),
+                                                   ret("osi_slot_360", alloc_ok)])
+        # wapi_set_ap_wapi_ie passes gWapiSm, which wapi_sm_deinit clears before unregistering.
+        yield case((0, bufs[1], 24), [*base_writes, (bufs[1], ie)])
+    if name == "wapi_set_key":
+        # wapi_txcb installs the group key with the address at local + 8, which it fills with
+        # ff:ff:ff:ff:ff:ff, so the broadcast arm is every association's path (the unicast one is
+        # message 3/3's, through sm->ops->get_bssid).
+        for addr in (b"\xff" * 6, b"\xff" * 5 + b"\xfe"):
+            yield case((sm_obj, 16, bufs[1], bufs[2], 16, 16)[:nargs], [*base_writes, (bufs[1], addr + b"\x00" * 10)])
+    if name == "wapi_sm_set_param":
+        # wapi_parse_wapi_ie sets parameters 3, 1 and 2 (AKM, pairwise, group) with gWapiSm set.
+        for pid, value in ((1, 0x400), (2, 0x400), (3, 0x1000), (3, 0x2000)):
+            yield case((sm_obj, pid, value), [*base_writes])
+    if name == "wapi_supplicant_key_neg_complete":
+        # wapi_txcb calls it after a negotiation whose association IE was accepted, which needs
+        # pairwise = group = 1024 (wapi_sm_set_assoc_wapi_ie_default).
+        yield case((sm_obj, bufs[1]), [*base_writes, (sm_obj + 372, pack("<II", 1024, 1024)),
+                                       (bufs[1], bytes.fromhex("02534e423034"))])
+    # --- end C3 snowball 04 ---
 
     for args, overrides in extra:
         yield case(args[:nargs], [*base_writes, *overrides])
