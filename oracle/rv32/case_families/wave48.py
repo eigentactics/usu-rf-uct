@@ -573,6 +573,22 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 ret("ieee80211_regdomain_check_channel", 1),
                 ret("mt_is_peer_exist", 0), ret("osi_slot_360", bufs[2]),
                 ret("mt_set_lmk", lmk_r)]))
+        # HANG_TARGETS cases (coordinator ruling 2026-12-18): list states that concurrent
+        # esp_now_* writers leave on the insert path, each reaching a log and `j .` in both images.
+        # g_mt: +28 head, +32 tail, +36 peer count, +40 encrypted count.
+        for head, tail, cnt, ecnt in (
+            (0, peer_node, 0, 0),          # 0x306: an empty-list add stores tail before head
+            (0, 0, 1, 0),                  # 0x346: overlapping removals lost a peer-count decrement
+            (0, 0, 0, 1),                  # 0x386: ... an encrypted-count decrement
+            (peer_node, 0, 1, 0),          # 0x3f0: mt_del_peer of the only peer stores tail = 0 before head = 0
+        ):
+            extra.append(((bufs[0],), [
+                (gmt_addr + 28, pack("<IIII", head, tail, cnt, ecnt)),
+                (menu_addr + 80, pack("<I", 6)),
+                (bufs[0], _add_info(b0=2, chan=6, ifidx=1, enc=0)),
+                ret("ieee80211_regdomain_check_channel", 1),
+                ret("mt_is_peer_exist", 0), ret("osi_slot_360", bufs[2]),
+                ret("mt_set_lmk", 0)]))
         # Limits: the 20th peer (count 19) is accepted, as is an encrypted
         # peer one below the menuconfig limit, and an unencrypted multicast.
         for cnt, ecnt, b0, enc in ((19, 0, 2, 0), (5, 5, 2, 1), (1, 0, 1, 0)):

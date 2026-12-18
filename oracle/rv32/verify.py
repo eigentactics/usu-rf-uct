@@ -155,6 +155,9 @@ HANG_TARGETS = frozenset({
     # Peer counters (g_mt+36/+40) and the libnet80211 key masks can disagree with the peer list
     # after concurrent esp_now_* calls (coordinator ruling 2026-12-18): each check logs, then `j .`.
     "mt_deinit",
+    # The insert path checks head, tail and both counters against each other; concurrent esp_now_*
+    # writers can leave each mismatch (coordinator ruling 2026-12-18): log, then `j .`.
+    "mt_add_peer",
 })
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
 # poll loop whose budget runs out in a case needs the whole budget emulated.
@@ -6420,7 +6423,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_now_set_wake_window": {0x3e, 0x44, 0x90, 0x96},  # libespnow: 4 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "esp_now_unregister_recv_cb": {0x3a, 0x40, 0x88, 0x8e},  # libespnow: 4 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "esp_now_unregister_send_cb": {0x3a, 0x40, 0x88, 0x8e},  # libespnow: 4 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
-        "mt_add_peer": {0x16, 0x30, 0x74, 0x7a, 0xb0, 0xb6, 0xe6, 0xec, 0x116, 0x11c, 0x152, 0x15a, 0x19a, 0x1a2, 0x1e8, 0x1ee, 0x238, 0x23e, 0x2c4, 0x2ca, 0x306, 0x30c, 0x312, 0x346, 0x34c, 0x352, 0x386, 0x38c, 0x392, 0x3f0, 0x3f6, 0x3fc},  # libespnow: 8 never executed; 24 one-way: ESP_LOG guards and 4 peer-list assertion arms (log + hang; evidence/c3-snowball-02)
+        "mt_add_peer": {0x16, 0x30, 0x74, 0x7a, 0xb0, 0xb6, 0xe6, 0xec, 0x116, 0x11c, 0x152, 0x15a, 0x19a, 0x1a2, 0x1e8, 0x1ee, 0x238, 0x23e, 0x2c4, 0x2ca, 0x30c, 0x312, 0x34c, 0x352, 0x38c, 0x392, 0x3f6, 0x3fc},  # libespnow: registered log adapter (reviewed; tools/infeasible_sites.json); the four invariant hangs are HANG_TARGETS cases
         "mt_get_key_idx.constprop.0": {0x4a, 0x56},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_get_peer_num": {0x1a, 0x20},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_get_user_oui": {0x1a, 0x20},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)

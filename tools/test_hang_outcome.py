@@ -33,7 +33,8 @@ CHANGED = {"oracle/rv32/verify.py", "tools/leaf-campaign/verify.py", "oracle/rv3
            # mt_deinit (libespnow, wave48), coordinator ruling 2026-12-18
            "oracle/rv32/case_families/wave48.py", "targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c",
            "tools/test_hang_outcome.py"}
-# Families whose bodies may be listed in HANG_TARGETS: libpp's, plus wave48 for mt_deinit (libespnow).
+# Families whose bodies may be listed in HANG_TARGETS: libpp's, plus wave48 for mt_deinit and
+# mt_add_peer (libespnow).
 HANG_FAMILIES = set(base_test.LIBPP_FAMILIES) | {"wave48"}
 
 
@@ -71,8 +72,8 @@ class OptIn(unittest.TestCase):
         self.assertTrue(targets)
         for name in targets:
             self.assertIn(base_test.catalog_family(name), HANG_FAMILIES, name)
-        # the one non-libpp body listed is the ruled one
-        self.assertEqual({n for n in targets if base_test.catalog_family(n) not in base_test.LIBPP_FAMILIES}, {"mt_deinit"})
+        # the non-libpp bodies listed are the ruled ones
+        self.assertEqual({n for n in targets if base_test.catalog_family(n) not in base_test.LIBPP_FAMILIES}, {"mt_deinit", "mt_add_peer"})
 
     def test_hang_check_matches_only_self_jumps(self):
         namespace = {}
