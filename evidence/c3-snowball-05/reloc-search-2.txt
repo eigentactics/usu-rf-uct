@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+archives 17 objects 461
+  2c503e2f components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
+  7b17f76f components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a
+  4f006a2c components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a
+  faea63b2 components/bt/esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a
+  f0d97c7c components/esp_coex/lib/esp32c3/libcoexist.a
+  35cc7419 components/esp_phy/lib/esp32c3/libbtbb.a
+  3a5e0bda components/esp_phy/lib/esp32c3/libbttestmode.a
+  65d3591a components/esp_phy/lib/esp32c3/libphy.a
+  2502788b components/esp_phy/lib/esp32c3/librftest.a
+  f5b991eb components/esp_wifi/lib/esp32c3/libcore.a
+  5e122758 components/esp_wifi/lib/esp32c3/libespnow.a
+  5158635a components/esp_wifi/lib/esp32c3/libmesh.a
+  ce1d11b7 components/esp_wifi/lib/esp32c3/libnet80211.a
+  cc2a0cf5 components/esp_wifi/lib/esp32c3/libpp.a
+  ed4b637c components/esp_wifi/lib/esp32c3/libsmartconfig.a
+  75c66b36 components/esp_wifi/lib/esp32c3/libwapi.a
+  c652d2da components/openthread/lib/esp32c3/libopenthread_br.a
+R_RISCV_32 relocations outside .text (data/rodata tables) per archive: {'libbtdm_app.a': 1565, 'libbtdm_app_flash.a': 1747, 'libble_mesh.a': 370, 'libcoexist.a': 15, 'libbttestmode.a': 72, 'libphy.a': 29, 'librftest.a': 59, 'libcore.a': 1, 'libespnow.a': 1, 'libmesh.a': 479, 'libnet80211.a': 319, 'libpp.a': 143, 'libsmartconfig.a': 2, 'libwapi.a': 13}
+one data-section example per archive:
+  libbtdm_app.a ('co_utils.o', '.rodata.r_co_util_pack', '.L27')
+  libbtdm_app_flash.a ('co_utils.o', '.rodata.r_co_util_pack', '.L27')
+  libble_mesh.a ('agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'agg_cli_init')
+  libcoexist.a ('coexist_api.o', '.data.g_coex_adapter_funcs_md5', '.LC8')
+  libbttestmode.a ('bt_rw_testmode_v9.o', '.rodata.rw_frmv9_cntl_fsm_print', '.L139')
+  libphy.a ('phy_hw_freq.o', '.rodata.freq_i2c_write_set', '.L39')
+  librftest.a ('bb_common.o', '.rodata.ate_txframe_dut', '.L235')
+  libcore.a ('misc_nvs.o', '.data.libcore_reversion_git', '.LC1')
+  libespnow.a ('espnow.o', '.data.libespnow_reversion_git', '.LC11')
+  libmesh.a ('mesh_parent.o', '.rodata.mesh_wifi_event_cb', '.L2673')
+  libnet80211.a ('ieee80211_crypto_sms4.o', '.data.sms4', 'sms4_encap')
+  libpp.a ('pp_timer.o', '.data.g_pp_timer_info', 'pp_timer_noise_check')
+  libsmartconfig.a ('sc_sniffer.o', '.data.SC_TAG', '.LC21')
+  libwapi.a ('wapi.o', '.rodata.wapi_process_packet_type', '.L178')
+get_rfrx_sat 2 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_rx_cal.o', '.text.rfrx_sat_check', 'R_RISCV_CALL', 'get_rfrx_sat')
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_rx_cal.o', '.text.rfrx_sat_check', 'R_RISCV_CALL', 'get_rfrx_sat')
+tx_state_set 1 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_feature.o', '.text.esp_tx_state_out', 'R_RISCV_CALL', 'tx_state_set')
+wifi_rifs_mode_en 1 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_api.o', '.text.phy_rx_rifs_en', 'R_RISCV_CALL', 'wifi_rifs_mode_en')
+pa_reg_opt 0 hits
+get_rx_tone_pwr 0 hits
+tsens_temp_read1 1 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_tsens.o', '.text.phy_get_tsens_value', 'R_RISCV_CALL', 'tsens_temp_read1')
+tsens_dac_cal1 1 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_tsens.o', '.text.tsens_temp_read1', 'R_RISCV_CALL', 'tsens_dac_cal1')
+tsens_dac_to_index 1 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_tsens.o', '.text.tsens_temp_read1', 'R_RISCV_CALL', 'tsens_dac_to_index')
+phy_set_freq 6 hits
+    ('components/esp_phy/lib/esp32c3/libbttestmode.a', 'bt_rw_le_testmode_v9.o', '.text.ble_xtal_freq_cal', 'R_RISCV_CALL', 'phy_set_freq')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'phy_test.o', '.text.phy_2480m_opt', 'R_RISCV_CALL', 'phy_set_freq')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'phy_test.o', '.text.test_div_adc', 'R_RISCV_CALL', 'phy_set_freq')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'bb_common.o', '.text.ate_txframe_dut', 'R_RISCV_CALL', 'phy_set_freq')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.rx_2440m_opt', 'R_RISCV_CALL', 'phy_set_freq')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.run_rftest_case', 'R_RISCV_CALL', 'phy_set_freq')
+phy_set_rate 2 hits
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.pa_reg_opt', 'R_RISCV_CALL', 'phy_set_rate')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.WifiTxStart', 'R_RISCV_CALL', 'phy_set_rate')
+start_tx_tone 3 hits
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.get_rx_tone_pwr', 'R_RISCV_CALL', 'start_tx_tone')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.force_txtone', 'R_RISCV_CALL', 'start_tx_tone')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.run_rftest_case', 'R_RISCV_CALL', 'start_tx_tone')
+target_power_backoff 12 hits
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_feature.o', '.text.phy_txtone_start', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/libphy.a', 'phy_feature.o', '.text.phy_txtone_stop', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'bb_common.o', '.text.ate_txframe_dut', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'bb_common.o', '.text.esp_txrx_test', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'rf_test.o', '.text.wifitxout_func', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'rf_test.o', '.text.wifitxout_func', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'rf_test.o', '.text.esp_tx_func_org', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'rf_test.o', '.text.esp_tx_func_org', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.burnin_test_func', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.crystal_test', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.crystal_test', 'R_RISCV_CALL', 'target_power_backoff')
+    ('components/esp_phy/lib/esp32c3/librftest.a', 'wifi.o', '.text.run_rftest_case', 'R_RISCV_CALL', 'target_power_backoff')
+sms4_encap 1 hits
+    ('components/esp_wifi/lib/esp32c3/libnet80211.a', 'ieee80211_crypto_sms4.o', '.data.sms4', 'R_RISCV_32', 'sms4_encap')
+agg_cli_init 2 hits
+    ('components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a', 'agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'R_RISCV_32', 'agg_cli_init')
+    ('components/bt/esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a', 'agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'R_RISCV_32', 'agg_cli_init')
