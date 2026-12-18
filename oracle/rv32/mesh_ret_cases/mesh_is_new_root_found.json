@@ -1,0 +1,27 @@
+{
+ "function": "mesh_is_new_root_found",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_ret_search.py",
+ "cases": [
+  {
+   "base": 8,
+   "args": [
+    1,
+    4204544,
+    4204928
+   ],
+   "diff": [],
+   "ret_by_cb": {
+    "ieee80211_is_mesh_roots_fixed": [
+     0,
+     1,
+     1,
+     1
+    ]
+   },
+   "generator": "mesh_ret_search.py (c3-snowball-08)",
+   "credited": "0x110->0x6e",
+   "domain": "ieee80211_is_mesh_roots_fixed call 0 returns 0: BOOL peer-controlled: the roots IE's fixed-root flag in a received beacon"
+  }
+ ]
+}
