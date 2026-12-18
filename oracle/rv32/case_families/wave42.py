@@ -705,15 +705,24 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "pm_coex_tbtt_process":
-        for o400, g15, g14, g542, slp, g36, g27, idle, per in (
+        # Conservative labels (C3 snowball 07; they can only under-count): the flash caller
+        # pm_tbtt_process returns at 0x32 unless g_pm+14 (started) is set, so started == 0 on entry
+        # is not shown in domain; g_pm+542 is set only inside pm_off_channel, which clears it before
+        # returning. Cases with started == 0 or +542 set are labelled until a proof (calls between
+        # 0x32 and the call; the ROM-table callers; task contexts) settles them.
+        import domain_label
+        rows = (
             (0, 1, 1, 0, 1, 0, 0, 0, 200), (0, 1, 1, 0, 0, 0, 0, 0, 200), (0, 1, 1, 0, 0, 0, 0, 1, 200),
             (0, 1, 0, 0, 0, 0, 0, 1, 200), (0, 0, 1, 0, 0, 0, 0, 1, 200), (0, 1, 1, 1, 0, 0, 0, 1, 200),
             (0, 0, 0, 0, 0, 0, 0, 1, 200),
             (1, 0, 1, 0, 0, 0, 0, 0, 200), (1, 1, 1, 0, 1, 0, 0, 0, 200), (1, 1, 1, 0, 0, 0, 0, 0, 200),
             (1, 1, 0, 0, 0, 1, 1, 0, 200), (1, 1, 1, 1, 0, 1, 0, 0, 200), (1, 0, 1, 0, 0, 1, 1, 0, 0),
             (1, 1, 1, 0, 0, 1, 1, 0, 0),
-        ):
-            yield case((1000, 0), [
+            # In-domain witness for 0x9a (row 11 with +542 clear).
+            (1, 1, 1, 0, 0, 1, 0, 0, 200),
+        )
+        for o400, g15, g14, g542, slp, g36, g27, idle, per in rows:
+            item = case((1000, 0), [
                 *pm_base, (w42.RET_MAP["osi_slot_400"], pack("<I", o400)),
                 (g_pm + 14, bytes([g14, g15])), (g_pm + 542, bytes([g542])),
                 (g_pm + 36, pack("<I", g36)), (g_pm + 27, bytes([g27])),
@@ -722,6 +731,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w42.RET_MAP["ppCheckTxConnTrafficIdle"], pack("<I", idle)),
                 (w42.RET_MAP["pm_coex_schm_overall_period_get"], pack("<I", per)),
             ])
+            why = [w for w, bad in (("g_pm+14 (started) 0 on entry: not shown in domain", not g14),
+                                    ("g_pm+542 set outside pm_off_channel: not shown in domain", g542)) if bad]
+            yield (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         # 64-bit deadline arithmetic on both coex paths (on_channel 0: lo + beacon
         # interval; on_channel 1: lo + period * interval): a nonzero hi word and a lo
         # whose top byte is set make the +4 word store observable; lo = 0 lands the sum
