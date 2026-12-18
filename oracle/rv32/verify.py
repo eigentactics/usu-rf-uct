@@ -99,6 +99,9 @@ from cases import case, IC, NVS, NVS_PTR
 sys.path.pop(0)
 import domain_label
 
+# --case-edges (opt-in diagnostic): per-case retail branch outcomes, or None when off.
+CASE_EDGES = None
+
 REMOVE = HERE.parents[1] / "tools" / "remove-getter-bodies.py"
 COUNTRY = "ieee80211_regdomain_get_country"
 OUTCOMES = {0: "accepted", 1: "infrastructure_failure", 20: "compile_failure",
@@ -5778,7 +5781,24 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         if beyond:
             snapshot = domain.before(retail.edges)
             snapshot_rom = domain_rom.before(retail_rom.edges) if retail_rom is not None else None
+        if CASE_EDGES is not None:
+            # --case-edges (opt-in, diagnostic only): record this case's own retail branch outcomes
+            # on a fresh map with the same branch sites, then merge them back unchanged.
+            accumulated = retail.edges
+            fresh = accumulated.copy()  # same mapping type (a defaultdict stays one)
+            for pc in fresh:
+                fresh[pc] = set()
+            retail.edges = fresh
         expected = retail.run(args, memory, index)
+        if CASE_EDGES is not None:
+            own = retail.edges
+            for pc, targets in own.items():
+                accumulated.setdefault(pc, set()).update(targets)
+            retail.edges = accumulated
+            CASE_EDGES.append({"case": index, "beyond_domain": beyond or None,
+                               "args": [a if isinstance(a, int) else repr(a) for a in args],
+                               "edges": {hex(pc - retail.entry): sorted(hex(t - retail.entry) for t in targets)
+                                         for pc, targets in sorted(own.items()) if targets}})
         expected_mmio = list(retail.mmio_loads)
         receipt["mmio_loads_compared"] = receipt.get("mmio_loads_compared", 0) + len(expected_mmio)
         expected_callmem = list(retail.callmem)
@@ -7126,7 +7146,12 @@ def main():
     parser.add_argument("--candidate-manifest", type=Path,
                         help="hash-binding manifest for a Rust object candidate")
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--case-edges", type=Path,
+                        help="diagnostic: write each retail case's own branch outcomes and arguments here "
+                             "(never into the receipt)")
     args = parser.parse_args()
+    global CASE_EDGES
+    CASE_EDGES = [] if args.case_edges else None
     if args.candidate is not None and args.candidate_object is not None:
         parser.error("candidate source and --candidate-object are mutually exclusive")
     if (args.candidate_object is None) != (args.candidate_manifest is None):
@@ -7194,6 +7219,8 @@ def main():
     no_candidate = args.candidate is None and args.candidate_object is None
     receipt["outcome"] = "preflight_pass" if code == 0 and no_candidate else OUTCOMES[code]
     content = json.dumps(receipt, indent=2, default=_receipt_json) + "\n"
+    if args.case_edges:
+        args.case_edges.write_text(json.dumps({"function": args.name, "cases": CASE_EDGES}, indent=1) + "\n")
     if args.receipt:
         args.receipt.write_text(content)
     else:
