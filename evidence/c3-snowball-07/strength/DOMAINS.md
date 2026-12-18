@@ -74,6 +74,25 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
     and which tasks at priority 15 or below reach it, is open.
   - Settling it needs the execution context of every reader path and the priority of every writer
     path, including `esp_mesh_set_type` from application tasks.
+  - **Findings, 2026-12-18 (later the same day): the reader does not run below the network task.**
+    - Data and raw TX reach `ppTxPkt` only through the Wi-Fi task: `esp_wifi_internal_tx`,
+      `esp_wifi_internal_tx_by_ref`, `esp_wifi_mesh_tx` and `ieee80211_output` call
+      `ieee80211_output_do`, which calls `ieee80211_post_hmac_tx`. That function calls `pp_post`
+      (queue to the Wi-Fi task); `esp_wifi_80211_tx` does the same.
+    - `ieee80211_output_process`, `ieee80211_output_raw_process` and `ieee80211_output_pending_eb`
+      are the handlers that run there.
+    - The management `ic_tx_pkt` callers are net80211 state-machine, timer and RX handlers. The
+      other `ppProcessWaitingQueue` callers (`ppDisableQueue`, `pm_stop`,
+      `pm_tx_null_data_done_process`, `ppProcessWaitQ`) are pp-internal.
+    - So `pm_allow_tx` runs in the Wi-Fi task at priority 23, and `mesh_nwk_task_main` (15) cannot
+      preempt it.
+    - The public mesh APIs write `g_mesh_is_root` in the caller's task (`esp_mesh_set_type`,
+      `esp_mesh_set_parent`) only when the mesh network is not initialised or not running
+      (`esp_mesh_is_nwk_inited`, `esp_mesh_is_nwk_running`); while it runs, they post to the
+      network task (`mesh_set_io_process`).
+    - That makes 0x38's other arm a candidate for an infeasibility proof rather than a case. The
+      proof still needs to show that `g_mesh_is_started` (0x18) cannot be 1 while the network task
+      is not running, and to cover every reader path.
 
 ## pp_create_task (pp.o), 8/8
 
