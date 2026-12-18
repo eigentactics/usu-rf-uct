@@ -3909,6 +3909,34 @@
     }
    ],
    "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libwapi_wapi.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "member": "wapi.o",
+   "objects": [
+    {
+     "symbol": "libwapi_reversion_git"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libwapi_wapi_sms4_algo.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "member": "wapi_sms4_algo.o",
+   "objects": [
+    {
+     "symbol": "CK"
+    },
+    {
+     "symbol": "FK"
+    },
+    {
+     "symbol": "Sbox"
+    }
+   ],
+   "aliases": []
   }
  ]
 }

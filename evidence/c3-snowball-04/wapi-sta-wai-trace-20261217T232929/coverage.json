@@ -1,0 +1,224 @@
+{
+ "elf_sha256": "184dc16f0ba4cfc4a1836da314ed2d9d37678310aa66a18bd97df950f02bd3e6",
+ "probe": {
+  "functions": 25,
+  "overflow": 0
+ },
+ "reached": 25,
+ "reached_bodies": [
+  {
+   "caller": "wapi_derive_base_key",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "key_derivation_hmac_sha256",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_sm_wpi_crypt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "sms4_crypt",
+   "member": "wapi_sms4_algo.o"
+  },
+  {
+   "caller": "wapi_sm_wpi_crypt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "sms4_key_expansion",
+   "member": "wapi_sms4_algo.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_check_addid",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_process_packet_type",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_check_mic",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_check_uskid.constprop.0.isra.0",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "ieee80211_sta_new_state",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_derive_base_key",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_get_bssid",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_mk_mic.constprop.0.isra.0",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_sm_rx_pkt",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_process_packet_type",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_sm_set_assoc_wapi_ie_default",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_put_be32",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "ieee80211_assoc_req_construct",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_set_assoc_wapi_ie",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_process_packet_type",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_set_key",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_asue_challenge",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "wapi_process_packet_type",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_check_header",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_sm_ether_send",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "ieee80211_sta_new_state",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_sm_notify_assoc",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "sta_rx_eapol",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_sm_rx_pkt",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_set_assoc_wapi_ie",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_set_assoc_wapi_ie_default",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "wapi_unicast_1_3",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_set_header",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "wapi_sm_wpi_encrypt",
+   "coverage": "candidate",
+   "how": "tail via wapi_sm_wpi_encrypt",
+   "key": "wapi_sm_wpi_crypt.part.0",
+   "member": "wapi_sms4_algo.o"
+  },
+  {
+   "caller": "wapi_process_packet_type",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_wpi_encrypt",
+   "member": "wapi_sms4_algo.o"
+  },
+  {
+   "caller": "wapi_txcb",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_supplicant_key_neg_complete",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "0x40041658",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_txcb",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_process_packet_type",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_unicast_1_3",
+   "member": "wapi.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 26,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 25,
+  "t0_scanned": 26,
+  "tail_chains": [
+   {
+    "call_in": "wapi_process_packet_type",
+    "calls": "__wrap_wapi_sm_wpi_encrypt",
+    "closure": {
+     "__wrap_wapi_sm_wpi_encrypt": [
+      {
+       "at": "0x42077a40",
+       "to": "wapi_sm_wpi_encrypt"
+      }
+     ],
+     "wapi_sm_wpi_encrypt": [
+      {
+       "at": "0x4207c758",
+       "to": "__wrap_wapi_sm_wpi_crypt.part.0"
+      }
+     ]
+    },
+    "ra": "0x4207760e",
+    "site": {
+     "at": "0x4207c758",
+     "function": "wapi_sm_wpi_encrypt"
+    },
+    "symbol": "wapi_sm_wpi_crypt.part.0",
+    "via": "wapi_sm_wpi_encrypt"
+   }
+  ],
+  "unattributed": [],
+  "unknown_addresses": [],
+  "wrapped": 26
+ }
+}

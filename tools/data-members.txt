@@ -125,3 +125,6 @@ libsmartconfig.a sc_esptouch_v2.o targets/esp32c3/gen/data/libsmartconfig_sc_esp
 libsmartconfig.a sc_ht40.o targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c keep
 libsmartconfig.a sc_ieee80211.o targets/esp32c3/gen/data/libsmartconfig_sc_ieee80211.c keep
 libsmartconfig.a sc_sniffer.o targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c keep
+libwapi.a wapi.o targets/esp32c3/baseline/main/rate_helpers/wapi_w47_data.c drop
+libwapi.a wapi.o targets/esp32c3/gen/data/libwapi_wapi.c keep
+libwapi.a wapi_sms4_algo.o targets/esp32c3/gen/data/libwapi_wapi_sms4_algo.c drop

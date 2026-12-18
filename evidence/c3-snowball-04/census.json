@@ -1,0 +1,748 @@
+{
+ "archive": "libwapi.a",
+ "archives_searched": [
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+  "components/esp_coex/lib/esp32c3/libcoexist.a",
+  "components/esp_phy/lib/esp32c3/libbtbb.a",
+  "components/esp_phy/lib/esp32c3/libbttestmode.a",
+  "components/esp_phy/lib/esp32c3/libphy.a",
+  "components/esp_phy/lib/esp32c3/librftest.a",
+  "components/esp_wifi/lib/esp32c3/libcore.a",
+  "components/esp_wifi/lib/esp32c3/libespnow.a",
+  "components/esp_wifi/lib/esp32c3/libmesh.a",
+  "components/esp_wifi/lib/esp32c3/libnet80211.a",
+  "components/esp_wifi/lib/esp32c3/libpp.a",
+  "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+  "components/esp_wifi/lib/esp32c3/libwapi.a",
+  "components/openthread/lib/esp32c3/libopenthread_br.a"
+ ],
+ "bodies": {
+  "esp_wifi_internal_wapi_deinit": {
+   "callers": [],
+   "idf_refs": [
+    "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:599: esp_wifi_internal_wapi_deinit();",
+    "components/esp_wifi/include/esp_private/wifi.h:545: esp_err_t esp_wifi_internal_wapi_deinit(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_wifi_internal_wapi_init": {
+   "callers": [],
+   "idf_refs": [
+    "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+    "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "key_derivation_hmac_sha256": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_derive_base_key",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_unicast_1_3"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "sms4_crypt": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_sms4_algo.o:wapi_sm_wpi_calc_mic",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_sms4_algo.o:wapi_sm_wpi_crypt.part.0"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ],
+    "wapi_sm_wpi_calc_mic": [],
+    "wapi_sm_wpi_decrypt": []
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "wapi_sm_wpi_calc_mic",
+    "wapi_sm_wpi_decrypt"
+   ]
+  },
+  "sms4_key_expansion": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_sms4_algo.o:wapi_sm_wpi_calc_mic",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_sms4_algo.o:wapi_sm_wpi_crypt.part.0"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ],
+    "wapi_sm_wpi_calc_mic": [],
+    "wapi_sm_wpi_decrypt": []
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "wapi_sm_wpi_calc_mic",
+    "wapi_sm_wpi_decrypt"
+   ]
+  },
+  "wapi_check_addid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_unicast_1_3"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_check_mic": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_check_uskid.constprop.0.isra.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_unicast_1_3"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_derive_base_key": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_get_bssid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_mk_mic.constprop.0.isra.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_unicast_1_3"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_neg_complete": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "wapi_parse_wapi_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_process_packet_type": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_rx_pkt"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_put_be32": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_glue.o:wapi_sm_set_assoc_wapi_ie_default"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_selector_to_bitfield": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_glue.o:wapi_sm_parse_wapi_ie"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_set_ap_wapi_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_set_assoc_wapi_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_set_bssid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_set_key": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_asue_challenge": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_unicast_1_3"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_check_header": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_deinit": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:esp_wifi_internal_wapi_deinit"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_deinit": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:599: esp_wifi_internal_wapi_deinit();",
+     "components/esp_wifi/include/esp_private/wifi.h:545: esp_err_t esp_wifi_internal_wapi_deinit(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_deinit"
+   ]
+  },
+  "wapi_sm_ether_send": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_get_param": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "wapi_sm_init": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:esp_wifi_internal_wapi_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_notify_assoc": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_parse_wapi_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_parse_wapi_ie"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_rx_pkt": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_set_ap_wapi_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_set_ap_wapi_ie"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_set_assoc_wapi_ie_default": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_set_assoc_wapi_ie"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_set_header": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_unicast_1_3"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_set_own_addr": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_sm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_set_param": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_parse_wapi_ie"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_sm_wpi_calc_mic": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "wapi_sm_wpi_crypt.part.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_sms4_algo.o:wapi_sm_wpi_decrypt",
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi_sms4_algo.o:wapi_sm_wpi_encrypt"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ],
+    "wapi_sm_wpi_decrypt": []
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init",
+    "wapi_sm_wpi_decrypt"
+   ]
+  },
+  "wapi_sm_wpi_decrypt": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "wapi_sm_wpi_encrypt": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_supplicant_key_neg_complete": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_txcb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_txcb": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_set_assoc_wapi_ie"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_unicast_1_3": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  },
+  "wapi_validate_pdu": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_wifi_internal_wapi_init": [
+     "components/wpa_supplicant/esp_supplicant/src/esp_wpa_main.c:585: ret =  esp_wifi_internal_wapi_init();",
+     "components/esp_wifi/include/esp_private/wifi.h:535: esp_err_t esp_wifi_internal_wapi_init(void);"
+    ]
+   },
+   "roots": [
+    "esp_wifi_internal_wapi_init"
+   ]
+  }
+ },
+ "idf": "ESP-IDF v6.1.1 as pinned by sdk/esp-idf.lock (sdk/fetch-and-verify.sh)",
+ "idf_suffixes": [
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".ld",
+  ".lf"
+ ],
+ "idf_trees_searched": [
+  "components",
+  "examples"
+ ],
+ "rom_elfs_searched": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ],
+ "rom_ld_searched": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+ ]
+}

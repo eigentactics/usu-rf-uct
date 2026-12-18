@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wapi_sm_set_own_addr",
+ "body": {
+  "archive": "libwapi.a",
+  "archive_sha256": "75c66b369538c1a2a5e981dd1720ba12645b52f6f5d667108a9900c75dd2c35e",
+  "member": "wapi.o",
+  "section": ".text.wapi_sm_set_own_addr",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "3778a0424fefcc7d98dfaf14338f123ee2ef1db3f8851800ecf5106aeb3ca949",
+   "caller": "wapi_sm_init",
+   "site": null,
+   "workload": "c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119",
+   "result": "pass",
+   "date": "2026-12-17",
+   "evidence": "evidence/c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

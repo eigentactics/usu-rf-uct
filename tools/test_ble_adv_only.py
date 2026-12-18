@@ -140,6 +140,16 @@ class WiringTest(unittest.TestCase):
         self.assertNotIn("esp_now_send", local.split("*/", 2)[-1])  # the code never transmits ESP-NOW
         self.assertIn("ESPNOW_LOCAL_CHANNEL 1", local)
         self.assertIn("ESPNOW_LOCAL_MAX_TX_QDBM 40", local)
+        self.assertIn("C3_WAPI_LOCAL=1", (root / "targets/esp32c3/baseline/main/CMakeLists.txt").read_text())
+        self.assertIn('-D "C3_WAPI_LOCAL=$wapi_local"', script)
+        self.assertIn('grep -qx "CONFIG_ESP_WIFI_WAPI_PSK=y"', script)
+        wapi = (root / "targets/esp32c3/baseline/main/ble_wapi_local.c").read_text()
+        self.assertIn("WAPI_LOCAL_CHANNEL 1", wapi)
+        self.assertIn("WAPI_LOCAL_MAX_TX_QDBM 40", wapi)
+        self.assertIn("cfg.sta.threshold.authmode = WIFI_AUTH_WAPI_PSK", wapi)
+        self.assertNotIn("esp_wifi_scan_get_ap_record", wapi)  # only the count is read
+        self.assertIn("CONFIG_ESP_WIFI_WAPI_PSK=y",
+                      (root / "targets/esp32c3/baseline/sdkconfig.wapi").read_text().splitlines())
         layer = (root / "targets/esp32c3/baseline/sdkconfig.ble-hwcca").read_text()
         self.assertIn("CONFIG_BT_BLE_CCA_MODE_HW=y", layer.splitlines())
 

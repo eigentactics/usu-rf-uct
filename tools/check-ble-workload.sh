@@ -79,6 +79,12 @@ ble_hwcca=${C3_BLE_HWCCA:-OFF}
 # them with tools/ble-board-pair.py --adv-only --pass-marker espnow_local.
 espnow_local=${C3_ESPNOW_LOCAL:-OFF}
 [[ $espnow_local == ON || $espnow_local == OFF ]] || { echo "C3_ESPNOW_LOCAL must be ON or OFF" >&2; exit 2; }
+# C3_WAPI_LOCAL=ON (opt-in, evidence/c3-snowball-04): layer sdkconfig.wapi (CONFIG_ESP_WIFI_WAPI_PSK)
+# on every variant, checked in the built sdkconfig, and run the WAPI-PSK station workload instead of
+# BLE (Wi-Fi STA on channel 1 at <= 10 dBm, one scan and one connect to the bench's throwaway SSID);
+# run them with tools/ble-board-pair.py --adv-only --pass-marker wapi_local.
+wapi_local=${C3_WAPI_LOCAL:-OFF}
+[[ $wapi_local == ON || $wapi_local == OFF ]] || { echo "C3_WAPI_LOCAL must be ON or OFF" >&2; exit 2; }
 failed=()
 for variant in "${variants[@]}"; do
     build_dir="$out/$variant"
@@ -139,6 +145,7 @@ for variant in "${variants[@]}"; do
     [[ $ble_smp == ON ]] && echo "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" >> "$build_dir/sdkconfig.ble-tx"
     defaults+=";$build_dir/sdkconfig.ble-tx"
     [[ $ble_hwcca == ON ]] && defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-hwcca"
+    [[ $wapi_local == ON ]] && defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.wapi"
     # A fresh sdkconfig each time so the layered defaults always apply.
     rm -f "$build_dir/sdkconfig"
     idf.py -C targets/esp32c3/baseline -B "$build_dir" -D "SDKCONFIG=$build_dir/sdkconfig" \
@@ -146,7 +153,7 @@ for variant in "${variants[@]}"; do
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
-        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" -D "C3_ESPNOW_LOCAL=$espnow_local" "${extra[@]}" build
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" -D "C3_ESPNOW_LOCAL=$espnow_local" -D "C3_WAPI_LOCAL=$wapi_local" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
@@ -154,6 +161,11 @@ for variant in "${variants[@]}"; do
     fi
     if [[ $ble_hwcca == ON ]] && ! grep -qx "CONFIG_BT_BLE_CCA_MODE=1" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_HWCCA=ON but $build_dir/sdkconfig does not set CONFIG_BT_BLE_CCA_MODE=1 (hardware CCA)" >&2
+        rm -f "$build_dir/c3_diagnostic.bin"
+        exit 1
+    fi
+    if [[ $wapi_local == ON ]] && ! grep -qx "CONFIG_ESP_WIFI_WAPI_PSK=y" "$build_dir/sdkconfig"; then
+        echo "$variant: C3_WAPI_LOCAL=ON but $build_dir/sdkconfig does not set CONFIG_ESP_WIFI_WAPI_PSK=y" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
         exit 1
     fi

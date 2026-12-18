@@ -1,0 +1,158 @@
+{
+ "elf_sha256": "9a6077734184508e655ccdbaecbe2c66c1e368bbaa4dc008bf627cc243bcdd86",
+ "probe": {
+  "functions": 12,
+  "overflow": 0
+ },
+ "reached": 12,
+ "reached_bodies": [
+  {
+   "caller": "esp_supplicant_deinit",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_wifi_internal_wapi_deinit",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "esp_supplicant_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "esp_wifi_internal_wapi_init",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "scan_add_ssid_do",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_parse_wapi_ie",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_sm_parse_wapi_ie",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_selector_to_bitfield",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "ieee80211_parse_wapi",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_set_ap_wapi_ie",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_set_bssid",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "esp_wifi_internal_wapi_deinit",
+   "coverage": "candidate",
+   "how": "tail via esp_wifi_internal_wapi_deinit",
+   "key": "wapi_sm_deinit",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "esp_wifi_internal_wapi_init",
+   "coverage": "candidate",
+   "how": "tail via esp_wifi_internal_wapi_init",
+   "key": "wapi_sm_init",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_parse_wapi_ie",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_parse_wapi_ie",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "ieee80211_parse_wapi",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wapi_sm_set_ap_wapi_ie",
+   "member": "wapi_glue.o"
+  },
+  {
+   "caller": "wapi_sm_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_set_own_addr",
+   "member": "wapi.o"
+  },
+  {
+   "caller": "wapi_parse_wapi_ie",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "wapi_sm_set_param",
+   "member": "wapi_glue.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 38,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 12,
+  "t0_scanned": 0,
+  "tail_chains": [
+   {
+    "call_in": "esp_supplicant_deinit",
+    "calls": "__wrap_esp_wifi_internal_wapi_deinit",
+    "closure": {
+     "__wrap_esp_wifi_internal_wapi_deinit": [
+      {
+       "at": "0x42068c6a",
+       "to": "esp_wifi_internal_wapi_deinit"
+      }
+     ],
+     "esp_wifi_internal_wapi_deinit": [
+      {
+       "at": "0x42070264",
+       "to": "__wrap_wapi_sm_deinit"
+      }
+     ]
+    },
+    "ra": "0x420480c6",
+    "site": {
+     "at": "0x42070264",
+     "function": "esp_wifi_internal_wapi_deinit"
+    },
+    "symbol": "wapi_sm_deinit",
+    "via": "esp_wifi_internal_wapi_deinit"
+   },
+   {
+    "call_in": "esp_supplicant_init",
+    "calls": "__wrap_esp_wifi_internal_wapi_init",
+    "closure": {
+     "__wrap_esp_wifi_internal_wapi_init": [
+      {
+       "at": "0x42068c8a",
+       "to": "esp_wifi_internal_wapi_init"
+      }
+     ],
+     "esp_wifi_internal_wapi_init": [
+      {
+       "at": "0x42070266",
+       "to": "__wrap_wapi_sm_init"
+      }
+     ]
+    },
+    "ra": "0x42048082",
+    "site": {
+     "at": "0x42070266",
+     "function": "esp_wifi_internal_wapi_init"
+    },
+    "symbol": "wapi_sm_init",
+    "via": "esp_wifi_internal_wapi_init"
+   }
+  ],
+  "unattributed": [],
+  "unknown_addresses": [],
+  "wrapped": 38
+ }
+}
