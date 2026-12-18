@@ -408,12 +408,6 @@ TRIAGE_03_ALL = frozenset({
 })
 PENDING_EQUIV = frozenset({
     # rom-equiv-triage-04: each row read per pair; the reason is in pairs-read.json.
-    "coex_core_pti_get",  # slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty
-    "coex_core_request",  # slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty
-    "coex_core_status_get",  # slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty
-    "coex_schm_interval_set",  # slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty
-    "coex_schm_lock",  # slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty
-    "coex_schm_unlock",  # slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty
     "hci_le_ltk_req_neg_reply_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
     "hci_le_ltk_req_reply_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
     "hci_le_set_phy_cmd_handler",  # archive gates on an r_sdk_config_get_opts_ext option byte; ROM has no gate
@@ -447,6 +441,15 @@ PENDING_EQUIV = frozenset({
 # rom-equiv-triage-04: pairs the per-pair read found equal (compiler-only, assert line numbers,
 # a provably dead difference, or a designed indirection). They left PENDING_EQUIV and are selectable.
 TRIAGE_04_EQUAL = frozenset({
+    # C3 snowball 07 (evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md): equal once coex_core_pre_init
+    # has succeeded (ROM env pointers and the coexist_funcs table set); its boot-time allocation
+    # failure is out of domain (coordinator ruling, 2026-12-18). Left PENDING_EQUIV.
+    "coex_core_pti_get",
+    "coex_core_request",
+    "coex_core_status_get",
+    "coex_schm_interval_set",
+    "coex_schm_lock",
+    "coex_schm_unlock",
     "coex_hw_timer_disable",
     "coex_hw_timer_set",
     "ieee80211_align_eb",
