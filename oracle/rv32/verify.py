@@ -7165,6 +7165,11 @@ def main():
         tools += [path for path in (HERE / "btdm_cases" / f"{args.name}.json", HERE / "btdm_live_args.json") if path.is_file()]
         if btdm_app_fixtures.path(args.name):
             tools += [btdm_app_fixtures.HERE / "__init__.py", btdm_app_fixtures.path(args.name)]
+    if TARGETS[args.name][3] == "wave48":
+        # libespnow (evidence/c3-snowball-02): the family's callback models and the searched
+        # cases this body replays (espnow_cases/<name>.json, case_search.py).
+        tools += [path for path in (HERE / "wave48_callbacks.py", HERE / "espnow_cases" / f"{args.name}.json")
+                  if path.is_file()]
     tools += [HERE.parents[1] / "tools" / "leaf-campaign" / path for path in ("verify.py", "packet.py", "cases.py", "support.S")]
     _, _, arch_sha = archive_for(TARGETS[args.name][0], TARGETS[args.name][3])
     receipt = dict(function=args.name, archive_sha256=arch_sha, member=TARGETS[args.name][0],
