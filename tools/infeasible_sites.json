@@ -13022,6 +13022,18 @@
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer confirmed every caller and offset in the retail build and in a pure-default ESP-IDF v6.1.1 build, checked peer key copying, wpa_sm_set_key forwarding and the IGTK path; controls on real code (an unaligned application LMK that is copied, and an out-of-domain FT frame offset on a non-key argument) are flagged as expected. Approved under the default sdkconfig."
       }
+    ],
+    "ppProcessLifeTime": [
+      {
+        "archive": "libpp.a",
+        "site": "0x84",
+        "argument": "beqz a4 at 0x84 on lw a4,%lo(g_offchan_packet_lifetime) (0x7c/0x80): the not-taken arm needs the word non-zero. g_offchan_packet_lifetime is defined only in libnet80211 wl_offchan.o, in its own 4-byte .bss section (zero at boot); across all 17 pinned C3 archives the only relocations naming it are this HI20/LO12 load pair in pp.o, no data relocation names it, fieldflow over all 5316 functions finds no store or escape, and no C3 ROM linker script or ROM ELF symbol names it. No lemma, priority or sdkconfig dependency. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/offlife/PROOF-offlife.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "coordinator independent check, 2026-12-18 (Usufructuary)",
+        "reviewed": "2026-12-18",
+        "review_notes": "Coordinator re-derived the relocation set across every esp32c3 .a (only pp.o +0x7c/+0x80), the defining .bss section in wl_offchan.o with no references, and the absence from C3 ROM linker scripts (only an esp32s31 ROM ld mentions it); approved."
+      }
     ]
   }
 }
