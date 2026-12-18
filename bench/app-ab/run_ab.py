@@ -1156,6 +1156,17 @@ def one_run(args, security, round_index, name, image, directory, station=None, a
                     phy["boots"] = phy_boots(host, args, record, serial_log, directory)
                     host = phy["boots"]["final_ip"]
             phy["errors"] = phy_errors(phy)
+        if args.after_load_get:
+            # e.g. "/teardown" (coex-station CONFIG_APP_COEX_TEARDOWN): one GET once the load is over.
+            try:
+                status, body, _, _ = request(host, "GET", args.after_load_get, timeout=10)
+                record["after_load_get"] = {"path": args.after_load_get, "status": status, "ok": status == 200,
+                                            "body": body.decode(errors="replace")[:200]}
+                if status != 200:
+                    events.append((time.monotonic(), f"GET {args.after_load_get} -> {status}"))
+            except OSError as error:
+                record["after_load_get"] = {"path": args.after_load_get, "ok": False, "error": str(error)}
+                events.append((time.monotonic(), f"GET {args.after_load_get} failed: {error}"))
         if args.after_load_line:
             # e.g. "^PWR ": keep recording until the board's next periodic report covers the load.
             if not serial_log.wait_for(args.after_load_line, args.after_load_s, load_mark):
@@ -1168,6 +1179,7 @@ def one_run(args, security, round_index, name, image, directory, station=None, a
             load = record["load"]
             failures = sum(load[k]["failure_count"] for k in ("hello", "blob", "echo", "delay"))
         failures += record.get("phy", {}).get("errors", 0)
+        failures += not record.get("after_load_get", {}).get("ok", True)
         record["outcome"] = "passed" if failures == 0 else "failed"
         if serial_log.error:
             record["outcome"], record["detail"] = "failed", f"serial lost (board reset?): {serial_log.error}"
@@ -1289,6 +1301,9 @@ def main():
                         help="after the load, wait for a serial line matching REGEX (e.g. '^PWR ' for "
                              "ps-station's periodic power report) before ending the run")
     parser.add_argument("--after-load-s", type=float, default=15)
+    parser.add_argument("--after-load-get", metavar="PATH",
+                        help="after the load (and before --after-load-line), GET PATH once, e.g. /teardown; "
+                             "a non-200 reply or no reply fails the run")
     parser.add_argument("--ap-tx-power", default="rig", metavar="DBM|rig|none",
                         help="fix the AP card's radio power for the run (iw phy, restored to auto; the "
                              "run fails if iw does not report it back). Default 'rig': the rig's "

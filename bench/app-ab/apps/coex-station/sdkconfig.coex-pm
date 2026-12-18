@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Opt-in layer (evidence/c3-snowball-03, group C): coexistence power management, which makes the
+# Wi-Fi adapter's coex_schm_flexible_period_set/get wrappers call libcoexist. Apply it through
+# C3_APP_SDKCONFIG to the retail and the ours image alike.
+CONFIG_ESP_COEX_POWER_MANAGEMENT=y
