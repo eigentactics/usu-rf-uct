@@ -148,14 +148,29 @@ def main():
                     except OSError:
                         pass
 
+    # An index from each identifier-like token to the files holding it, so a name is searched only
+    # in files that contain every part of it, and a cache, since many bodies share roots (libphy:
+    # hundreds of bodies, each with many roots). Results are the same as searching every file.
+    index = collections.defaultdict(set)
+    for i, (_, text) in enumerate(texts):
+        for token in set(re.findall(r"[A-Za-z0-9_]+", text)):
+            index[token].add(i)
+    cache = {}
+
     def idf_refs(name):
+        if name in cache:
+            return cache[name]
+        parts = re.findall(r"[A-Za-z0-9_]+", name)
+        candidates = set.intersection(*(index.get(part, set()) for part in parts)) if parts else set()
         pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])")
         hits = []
-        for rel, text in texts:
+        for i in sorted(candidates):
+            rel, text = texts[i]
             if pattern.search(text):
                 for number, line in enumerate(text.splitlines(), 1):
                     if pattern.search(line):
                         hits.append(f"{rel}:{number}: {line.strip()[:160]}")
+        cache[name] = hits
         return hits
 
     rom_ld = collections.defaultdict(list)
