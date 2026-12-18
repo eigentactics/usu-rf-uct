@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Reviewer-22 (independent of author) - libmesh.a sha256 5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70
+# body  site  infeasible-arm  verdict
+mesh_nwk_io_process	0x6e	taken (bltu 12,subtype: subtype > 12)	APPROVED
+mesh_set_router	0xa	NULL (bnez a0 fall-through)	APPROVED

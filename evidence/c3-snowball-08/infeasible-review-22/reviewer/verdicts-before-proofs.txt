@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer-22 verdicts BEFORE reading proofs/ (written 2026-12-18)
+Archive: libmesh.a sha256 5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70 (verified)
+
+Site 1  mesh_nwk_io_process +0x6e  bltu a4(=12),a5(=subtype)   claimed-infeasible arm: taken (subtype>12)
+  VERDICT: APPROVE (agree infeasible in domain)
+  - io_process is called only from mesh_nwk_task_main+0x3392 (.L3091), with a0=sp+436 = received msg+4.
+    .L3091 is reached only via jump table .rodata.mesh_nwk_task_main entry 38 (offset 0x98, R_RISCV_32 .L3091);
+    index = type-1 (bound 43, 44 entries), so only type 39. No branch reloc targets .L3091; preceding insn is j.
+  - Receive: slot 116 on mesh_nwk_mbox[0] into sp+432; queue created by esp_mesh_create_mbox(&mbox,96,184)
+    -> item size 184 = [432,616). Receive->dispatch (0x164..0x244) contains no stores to the frame.
+  - Only sender: esp_mesh_push_to_nwk_queue (slot 112 for type 39 = send-to-front, 108 otherwise).
+    mesh_nwk_mbox (.bss.mesh_nwk_mbox via .LANCHOR64) referenced only by nwk_task_init (create), push,
+    mesh_nwk_task_deinit (free), mesh_nwk_task_main (&mbox kept in 116(sp), frame-local). Handle never stored elsewhere.
+  - 41 push call sites, no other references, no refs in other pinned esp32c3 archives or ROM ELFs.
+    Types: constants {6,10,18,19,21,22,23,25,31,32,34,35,37,38,45,...}; dynamic ones resolved by hand:
+      nwk_task_init: 48 then mesh_process_parent_organized -> 6/43/36 (pushed only if !=48)
+      nwk_task_main follow-up sp+616: direct stores {48,6,32,8,17,34,33} (0x30d4 stores a2 but is always
+        overwritten by 48 at .L3339 before any push); callees given sp+616 store only constants
+        {6,26,31,32,43,36} (no_parent/allow_switch, scan_request, scan_done(s3=32), ie_change, yield_roots_*,
+        root_process_disconnect, node_process_disconnect, look_for_network/parent_organized, reselect);
+        leaf/check_layer/conflict_discnx/send_rmv_announcement only null-test it; vote_done never uses it;
+        esp_mesh_scan_done_vote gets sp+620 (payload only).
+      mesh_wifi_event_cb: all 18 stores to 40(sp) are li constants, none 39; peer/event bytes copied to >=sp+44.
+      mgmt_announce/routing_table/root_waive/root_switch/rxseqno/rtable_ack/refresh/tx_task_main: constant types,
+        peer-derived bytes land at msg+4.. only.
+    Only mesh_set_io_process stores 39 (0x9c-0xa6), with msg+4.. = 20 bytes copied from caller's struct.
+  - mesh_set_io_process: exactly 13 call sites (all in mesh.o / mesh_io.o), subtype word = constant
+    3,2,11,12,1,5,6,4,9,0,8,7,10 (all in 0..12). No address-taken references.
+  - Peer bytes never reach word 0 or word 1 of a queued message without a constant store.
+
+Site 2  mesh_set_router +0xa  bnez a0   claimed-infeasible arm: NULL (fall-through)
+  VERDICT: APPROVE (agree infeasible in domain)
+  - Exactly 2 call sites, no address-taken refs: esp_mesh_set_router+0x7e (a0=s0) and mesh_nwk_io_process+0x190
+    (a0 = lw 4(msg+4) in the subtype-9 arm).
+  - esp_mesh_set_router: entry bnez a0 -> .L623 (only entry), s0=a0 (non-NULL, callee-saved). Direct call uses s0;
+    io path stores subtype 9 and s0 at struct+4 (= msg+8).
+  - Subtype 9 is produced only by esp_mesh_set_router (site 1 analysis), so the io arm always reads that s0.
+
+Assumptions / limits: no memory-safety violation elsewhere in the image (a wild write could forge anything);
+  queue-full/alloc failure only drop messages (push timeout 0), they cannot alter queued contents;
+  deinit frees the queue only after the task exits (type-45 then wait on stop-group bit), stale handles would at
+  worst deliver well-formed push-site messages. Heuristic (not exhaustive) check that callees given pointers into
+  [432,616) do not store at offsets reaching 616.
+
+Control: control/plant.S (type-39/subtype-13 push, set_io subtype 13, set_io subtype 9 NULL, set_router(NULL))
+  -> tools/sitecheck.py flags all four (control/control-output.txt). The control exposed that my first version
+  matched only R_RISCV_CALL, missing R_RISCV_CALL_PLT; fixed. Retail objects use R_RISCV_CALL only and my
+  reloc-type-agnostic symbol enumeration would have caught either.

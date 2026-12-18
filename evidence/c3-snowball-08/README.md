@@ -503,3 +503,59 @@ Graded at 3eb779a4, after narrowing the five bodies' exemption entries (never-ex
 
 All five stay `partial`. ledger_sync set mesh_set_router to strong mechanically; it was set back by
 hand, because its +0xa NULL arm needs a reviewed proof first.
+
+## Domain notes group 4: 7 bodies partial -> strong (2026-12-18)
+
+A fresh grade of all 220 partial libmesh bodies on the current oracle found 92 bodies with no open
+one-way site. An arm tagger marked their remaining both-ways arms. For seven of them every arm is now
+justified in `domain-notes/group-4.md`:
+- three bodies by mechanical tags only (LOG, TOPO, MALLOC);
+- create_mbox / free_mbox by heap exhaustion and the init -> stop and failed-start -> stop
+  sequences, with the flags byte's writers from an address-of store scan;
+- mesh_set_ie_crypto_config from its two libnet80211 progress callers and esp_mesh.h's documented
+  NULL crypto_funcs;
+- ieee80211_vnd_mesh_quick_get by the deinit-race ruling (esp_mesh_appie and ic+116 are set and
+  cleared together) and the callers' NULL / stack a1.
+
+Graded at bc85734f, after narrowing their exemption entries (the never-executed ratchet is unchanged
+at 1240; only one-way reviewed sites that are now reached both ways were dropped):
+
+| body | before | after |
+|---|---|---|
+| esp_mesh_send_rtable_request | 2/4 | 3/4 |
+| esp_mesh_get_optlen | 3/5 | 4/5 |
+| mesh_malloc_rmv_announcement | 4/6 | 5/6 |
+| ieee80211_vnd_mesh_quick_get | 3/4 | 4/4 |
+| mesh_set_ie_crypto_config | 3/4 | 4/4 |
+| esp_mesh_create_mbox | 5/7 | 6/7 |
+| esp_mesh_free_mbox | 5/7 | 6/7 |
+
+All seven go partial -> strong through ledger_sync. Their contracts carry the domain sentence. Bodies
+held back are listed at the end of group-4.md: esp_mesh_free_context 0x6e, and two bodies with
+never-executed sites.
+
+## Review 22: the io-queue argument; 2 bodies partial -> strong (2026-12-18)
+
+`infeasible-review-22/` approves two sites:
+- mesh_nwk_io_process +0x6e (subtype > 12);
+- mesh_set_router +0xa (NULL).
+
+Both rest on one fact: only mesh_set_io_process produces network message type 39 for
+mesh_nwk_mbox. It needed the follow-up buffer's overflow closure (`proofs/overflow-closure.md`, 65
+rows) and an argument for aborted waits:
+- an aborted mbox receive returns failure, and mesh_nwk_task_main +0x166 skips dispatch;
+- each iteration resets the buffer first.
+
+The reviewer's evidence fixes are folded into `proofs/push-sites-msgtype.txt` (erratum) and
+`PROOFS.md`. The reviewer's retail listings and extracted objects are not shipped. Regenerate them
+with `riscv32-esp-elf-objdump -dr --no-show-raw-insn` on the pinned libmesh.a members.
+
+mesh_add_invalid_rc +0xa was withdrawn: "faults first" is not an infeasibility basis. It will be
+argued from its list-count invariant.
+
+Graded at f4935f44 (mesh_nwk_io_process narrowed to its two one-way reviewed sites):
+- mesh_nwk_io_process 4/8 -> 6/8, partial -> strong;
+- mesh_set_router 13/16, partial -> strong.
+
+mesh_set_router had been set back to partial by hand in the callee-return pass 2 commit. Its ledger
+notes now record the return to strong. Domain notes: `domain-notes/group-5.md`.

@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+mesh_io.o:mesh_look_for_network+0x36 slot 8(sp): STORE@18=43
+mesh_io.o:mesh_set_io_process+0xb8 slot 8(sp): STORE@a6=39
+mesh_io.o:mesh_set_self_organized+0x72 slot 24(sp): STORE@6c=6
+mesh_main.o:esp_mesh_delivery_toSelf+0x20e slot 88(sp): STORE@200=32
+mesh_main.o:mesh_process_mgmt_announce+0x1e2 slot 264(sp): STORE@1da=25
+mesh_main.o:mesh_process_mgmt_announce+0x306 slot 264(sp): STORE@2bc=19
+mesh_main.o:mesh_process_mgmt_root_switch+0x14c slot 8(sp): STORE@13e=34; STORE@174=32
+mesh_main.o:mesh_process_mgmt_root_waive+0x12e slot 56(sp): STORE@120=31
+mesh_main.o:mesh_process_mgmt_routing_table+0x1a0 slot 264(sp): STORE@176=19
+mesh_main.o:mesh_process_mgmt_routing_table+0x366 slot 264(sp): STORE@31c=19
+mesh.o:esp_mesh_fix_root+0x24 slot 8(sp): STORE@1a=38
+mesh_parent.o:esp_mesh_connect+0x84 slot 8(sp): STORE@74=10
+mesh_parent.o:esp_mesh_disconnect+0x84 slot 8(sp): STORE@74=10
+mesh_parent.o:esp_mesh_nwk_task_deinit+0x92 slot 8(sp): STORE@8c=45
+mesh_parent.o:esp_mesh_nwk_task_init+0x3be slot 72(sp): ESCAPE@3a8=a0:mesh_process_parent_organized
+mesh_parent.o:esp_mesh_parent_reselect+0xa0 slot 8(sp): STORE@9a=6
+mesh_parent.o:esp_mesh_parent_select+0x93c slot 360(sp): STORE@934=6
+mesh_parent.o:esp_mesh_post_toDS_state+0x42 slot 8(sp): STORE@38=35
+mesh_parent.o:esp_mesh_sta_connect+0x54 slot 24(sp): STORE@4e=6
+mesh_parent.o:esp_mesh_sta_disconnect+0x68 slot 8(sp): STORE@62=6
+mesh_parent.o:mesh_bcn_change_timeout+0x3e slot 8(sp): STORE@34=21
+mesh_parent.o:mesh_candidate_monitor_timeout+0x3e slot 8(sp): STORE@34=21
+mesh_parent.o:mesh_candidate_monitor_timeout_process+0xba slot 72(sp): STORE@b4=23
+mesh_parent.o:mesh_ie_monitor_timeout+0x3e slot 8(sp): STORE@34=21
+mesh_parent.o:mesh_nwk_task_main+0x2c2 slot 616(sp): ESCAPE@27c8=a1:esp_mesh_send_event_internal; ESCAPE@27fa=a1:esp_mesh_send_event_internal; ESCAPE@2b32=a2:mesh_node_process_healing; ESCAPE@2bea=a2:mesh_nwk_process_leaf; ESCAPE@2c36=a2:mesh_nwk_check_conflict_roots; ESCAPE@2c7e=a2:mesh_nwk_add_conflict_roots; ESCAPE@2cac=a2:mesh_nwk_check_conflict_roots; ESCAPE@484=a0:esp_mesh_map_deauth; ESCAPE@2db0=a1:esp_mesh_send_event_internal; ESCAPE@2dd0=a2:mesh_nwk_check_conflict_roots; ESCAPE@2eda=a1:esp_mesh_send_event_internal; ESCAPE@2eee=a0:mesh_send_roots_stop; ESCAPE@2fb8=a1:mesh_nwk_remove_conflict_roots; ESCAPE@3064=a0:mesh_nwk_manual_networking; ESCAPE@4e4=a1:esp_mesh_send_event_internal; ESCAPE@3342=a1:esp_mesh_send_event_internal; ESCAPE@3396=a0:mesh_nwk_io_process; ESCAPE@3456=a1:esp_mesh_send_event_internal; ESCAPE@34d0=a0:esp_mesh_set_router_bssid; ESCAPE@5a2=a1:esp_mesh_send_event_internal; ESCAPE@776=a0:esp_wifi_scan_start; ESCAPE@7a2=a1:mesh_nwk_process_scan_request; ESCAPE@988=a1:esp_mesh_send_event_internal; ESCAPE@9c2=a1:mesh_nwk_process_scan_done; ESCAPE@cb2=a3:mesh_nwk_process_look_for_network; ESCAPE@d14=a1:esp_mesh_parent_select; ESCAPE@162=a1:?; ESCAPE@dde=a2:mesh_nwk_check_no_parent_found; ESCAPE@e4e=a1:mesh_nwk_process_no_parent; ESCAPE@1160=a1:esp_mesh_send_event_internal; ESCAPE@1218=a1:esp_mesh_send_event_internal; ESCAPE@13c4=a2:mesh_nwk_process_ie_change; ESCAPE@15ba=a0:mesh_nwk_process_disconnected; ESCAPE@184c=a2:mesh_nwk_process_reselect; ESCAPE@18a4=a2:mesh_node_process_disconnect; ESCAPE@194e=a2:mesh_root_process_disconnect; ESCAPE@1996=a2:mesh_nwk_process_conflict_discnx; ESCAPE@19be=a2:mesh_node_process_disconnect; ESCAPE@19f4=a0:esp_wifi_get_mode; ESCAPE@1eaa=a1:mesh_nwk_process_vote_done; ESCAPE@34a=a2:mesh_nwk_process_leaf; ESCAPE@21ac=a1:esp_mesh_send_event_internal; ESCAPE@22bc=a0:esp_mesh_nwk_redundant_route; ESCAPE@22f2=a0:esp_mesh_refresh_routing_table; ESCAPE@2432=a2:mesh_nwk_process_yield_roots_announce; ESCAPE@24e4=a1:esp_mesh_send_event_internal; ESCAPE@3c4=a1:esp_mesh_send_event_internal; ESCAPE@2604=a3:mesh_nwk_process_yield_roots_monitor; ESCAPE@2672=a0:mesh_connect_to_candidate; STORE@2a94=6; STORE@2bb8=6; STORE@3144=48; STORE@890=6; STORE@b6c=32; STORE@c90=8; STORE@e0c=6; STORE@e2c=6; STORE@18f4=34; STORE@1a12=6; STORE@1d3a=6; STORE@1da4=33; STORE@1f44=32; STORE@1f54=6; STORE@267c=6
+mesh_parent.o:mesh_parent_select_done+0x2a4 slot 120(sp): STORE@29c=6
+mesh_parent.o:mesh_parent_select_done+0x314 slot 120(sp): STORE@30e=6
+mesh_parent.o:mesh_ps_control_timeout+0x42 slot 8(sp): STORE@38=21
+mesh_parent.o:mesh_root_connect_timeout+0x3e slot 8(sp): STORE@34=21
+mesh_parent.o:mesh_route_announce_timeout+0x3e slot 8(sp): STORE@34=21
+mesh_parent.o:mesh_wifi_event_cb+0x136 slot 40(sp): STORE@3f4=23; STORE@108=10; STORE@28=48; STORE@1ae=24; STORE@202=1|3|4|7|12; STORE@208=10; STORE@232=9; STORE@27a=15; STORE@28a=16; STORE@30c=20; STORE@322=13; STORE@33c=13; STORE@342=14; STORE@38a=32; STORE@3a6=30|30|addi a5,s1,-29 @3b6; STORE@3c4=40|44; STORE@3ce=41; STORE@3d8=42
+mesh_route.o:esp_mesh_process_redundant_subchildren+0x37e slot 72(sp): STORE@376=37
+mesh_route.o:esp_mesh_refresh_routing_table+0x43e slot 88(sp): STORE@416=19
+mesh_route.o:esp_mesh_send_rtable_ack+0x1d4 slot 56(sp): STORE@1b4=19
+mesh_route.o:mesh_rt_change_timeout+0x3e slot 8(sp): STORE@34=21
+mesh_schedule.o:esp_mesh_operation_rxseqno+0x238 slot 56(sp): STORE@208=18
+mesh_schedule.o:mesh_tx_cb+0xe6 slot 8(sp): STORE@ce=37
+mesh_schedule.o:mesh_tx_task_main+0x716 slot 56(sp): STORE@700=37
+mesh_schedule.o:mesh_tx_task_main+0x9d6 slot 56(sp): STORE@9aa=37
+mesh_wifi.o:esp_mesh_wifi_recv_cb+0x1c4 slot 152(sp): STORE@1be=22
+# Erratum (infeasible-review-22): the mesh_nwk_task_main+0x2c2 row also has STORE@10a4=17, and
+# STORE@30d4=a2 (a register value), which +0x3144 always overwrites with 48 before any push
+# (+0x30d4 -> +0x30e0 call -> +0x3140/+0x3144 -> j .L3084). The follow-up type set is therefore
+# {6, 8, 17, 26, 31, 32, 33, 34, 36, 43, 48}, and 39 is still absent.
