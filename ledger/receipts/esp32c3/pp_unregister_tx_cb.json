@@ -8,7 +8,7 @@
  },
  "branch_coverage": null,
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "strong",
  "fixture": {
   "cases": 5,
-  "digest": null
+  "digest": "724b5d8a944784d85a6ff90e7548aa7bd66a1ab90773789f40ce388a09545d93"
  },
  "historical": false,
  "ledger_key": "pp_unregister_tx_cb",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "724b5d8a944784d85a6ff90e7548aa7bd66a1ab90773789f40ce388a09545d93",
+  "recorded_in_commit": "20e0f07cc6fae5a2320820a6945c6bcd21b797e0"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pp_unregister_tx_cb.c",
-  "published_sha256": "7fa7cb5f376600e445defd3395f35d313ce76ce3fd1032806c6d26085fd0b4b9",
-  "sha256": "7fa7cb5f376600e445defd3395f35d313ce76ce3fd1032806c6d26085fd0b4b9"
+  "published_sha256": "53a3e4d2a7119eac9c55d2c4ce6adc6d68ec1f3e4f81816b046539f35d2a96d8",
+  "sha256": "53a3e4d2a7119eac9c55d2c4ce6adc6d68ec1f3e4f81816b046539f35d2a96d8"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
