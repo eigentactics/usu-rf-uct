@@ -224,7 +224,12 @@ def main(argv=None):
     ap.add_argument("--commit", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--date", default=DATE,
+                    help=f"grading date the receipts and notes record (default {DATE}, the reproduction sweep's)")
     a = ap.parse_args(argv)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date):
+        raise SystemExit("--date must be YYYY-MM-DD")
+    globals()["DATE"] = a.date  # read by apply() and the receipt/notes writers
     if len(a.commit) != 40:
         raise SystemExit("--commit must be a full 40-hex commit")
     return apply(a.reports, a.raw_receipts, a.commit, a.out, a.write)
