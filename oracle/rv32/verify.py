@@ -6346,22 +6346,19 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mt_set_pmk": {0x1a, 0x20},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         # 0x12: gWapiSm NULL; retail then loads 4(s1) at 0x2c with s1 = NULL, a load fault on the C3.
         "wapi_sm_rx_pkt": {0x12},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_derive_base_key": {0x2e},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_get_bssid": {0x4, 0x6},  # libwapi: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_mk_mic.constprop.0.isra.0": {0x2c},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_parse_wapi_ie": {0x14},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_set_assoc_wapi_ie": {0x14},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_set_bssid": {0xc},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_set_key": {0x40},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
+        "wapi_sm_set_param": {0xc},  # libwapi: parameter id 0 arm (the only caller passes 3, 1, 2), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
+        "wapi_sm_set_ap_wapi_ie": {0x3a},  # libwapi: IE NULL arm (the only caller passes a checked IE), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
+        "wapi_supplicant_key_neg_complete": {0x26, 0x40},  # libwapi: cipher word 1 arms; in-domain reachability not settled (evidence/c3-snowball-04)
+        "wapi_get_bssid": {0x4, 0x6},  # libwapi: NULL src/dst arms (six ops+8 call sites pass sm and a stack buffer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
+        "wapi_mk_mic.constprop.0.isra.0": {0x2c},  # libwapi: NULL hmac_sha256_vector arm (default wpa_crypto_funcs), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
+        "wapi_parse_wapi_ie": {0x14},  # libwapi: out NULL arm (both slot-4 callers pass a stack buffer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
+        "wapi_set_assoc_wapi_ie": {0x14},  # libwapi: ie NULL arm (the frame write pointer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
+        "wapi_set_bssid": {0xc},  # libwapi: bssid NULL arm (bss+4 or ieee80211_ethbroadcast), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_sm_get_param": {0x4, 0xc, 0x14},  # libwapi: 3 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_sm_set_ap_wapi_ie": {0x3a},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
         # 0x34: the only caller (wapi_set_assoc_wapi_ie) passes &len with len = 32, never < 24.
         # 0x14a: dead; written is 24 once the suites are appended, never negative.
-        "wapi_sm_set_assoc_wapi_ie_default": {0x34, 0x11e, 0x14a, 0x150},  # libwapi: (a) assert/hang exit 0x11e, 0x150; 2 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_sm_set_param": {0x4, 0xc, 0x14},  # libwapi: 3 one-way, not reached by fixture cases (no case_search.py config)
+        "wapi_sm_set_assoc_wapi_ie_default": {0x34, 0x11e, 0x14a, 0x150},  # libwapi: capacity is 32 and the IE written is 24 bytes (assert/hang exits 0x11e, 0x150), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_sm_wpi_calc_mic": {0x3e, 0x44},  # libwapi: 2 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_sm_wpi_crypt.part.0": {0x42},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "wapi_supplicant_key_neg_complete": {0x26, 0x2e, 0x40, 0x48},  # libwapi: 4 one-way, not reached by fixture cases (no case_search.py config)
         "get_rx_buffer1": {0x1f8},  # librftest: 1 one-way, not reached by case_search.py search
         "get_rx_buffer": {0xc8},  # librftest: 1 one-way, not reached by case_search.py search
         "crystal_test": {0x2f2},  # librftest: 1 one-way, not reached by case_search.py search

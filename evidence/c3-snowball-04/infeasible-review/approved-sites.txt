@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+wapi_get_bssid 0x4
+wapi_get_bssid 0x6
+wapi_set_bssid 0xc
+wapi_parse_wapi_ie 0x14
+wapi_set_assoc_wapi_ie 0x14
+wapi_mk_mic.constprop.0.isra.0 0x2c
+wapi_sm_set_assoc_wapi_ie_default 0x34
+wapi_sm_set_assoc_wapi_ie_default 0x11e
+wapi_sm_set_assoc_wapi_ie_default 0x14a
+wapi_sm_set_assoc_wapi_ie_default 0x150
+wapi_derive_base_key 0x2e
+wapi_derive_base_key 0x7e
+wapi_sm_set_param 0x0
+wapi_sm_set_param 0xc
+wapi_sm_set_param 0x14
+wapi_sm_set_ap_wapi_ie 0x3a
+wapi_sm_set_ap_wapi_ie 0x3e

@@ -2042,6 +2042,194 @@
         "reviewed": "2026-12-17",
         "review_notes": "Reviewer re-derived the classification from the site list before reading the proofs: agrees at every site. Approved under the amended domain (write-once registration: a first esp_wifi_init with a custom table would stay live), now in the entry's contract."
       }
+    ],
+    "wapi_get_bssid": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x4",
+        "argument": "src NULL arm: wapi_get_bssid is called only through sm->ops+8 (address taken only in wapi_sm_init); all six call sites (wapi_txcb +0x42, wapi_check_addid +0x16, wapi_unicast_1_3 +0x9a/+0x2a4, wapi_process_packet_type +0x394/+0x5e0) pass in a0 the sm they just dereferenced to fetch ops. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x6",
+        "argument": "dst NULL arm: every one of the six ops+8 call sites passes a1 = sp+N (sp+32, sp+8, sp+152, sp+4, sp+40, sp+40). Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_set_bssid": [
+      {
+        "archive": "libwapi.a",
+        "site": "0xc",
+        "argument": "bssid NULL arm: only callers are g_ic+0x274 slot 16 at cnx_connect_op +0xde (a0 = s0+4, s0 dereferenced at +0x86) and cnx_sta_leave +0x156 (a0 = &ieee80211_ethbroadcast). Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_parse_wapi_ie": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x14",
+        "argument": "out NULL arm: only callers are slot 4 at ieee80211_parse_wapi +0x46 (a2 = sp+4) and scan_add_ssid_do.constprop.0 +0x1ce (a2 = sp+108). Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_set_assoc_wapi_ie": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x14",
+        "argument": "ie NULL arm: only caller is slot 8 at ieee80211_assoc_req_construct +0x3aa with a0 = the frame write pointer at 4(sp), stored through at +0x1fc/+0x208 and only advanced afterwards. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_mk_mic.constprop.0.isra.0": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x2c",
+        "argument": "hmac_sha256_vector NULL arm: wpa_crypto_funcs is written only by wpa_crypto_funcs_init (unconditional in wifi_init_process +0xd4), a memcpy of esp_wifi_init's config table; in the domain that is g_wifi_default_wpa_crypto_funcs, whose hmac_sha256_vector is non-NULL. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_sm_set_assoc_wapi_ie_default": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x34",
+        "argument": "capacity < 24 arm: the only caller, wapi_set_assoc_wapi_ie +0x20, passes a2 = sp+12 holding 32 (+0xc/+0x12). Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x11e",
+        "argument": "written > capacity arm: written is the constant 24 (every path that reaches it wrote the fixed 24-byte IE) and capacity >= 24 (0x34) is 32. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x14a",
+        "argument": "written < 0 arm: written is the constant 24. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x150",
+        "argument": "written != 24 arm: written is the constant 24. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_derive_base_key": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x2e",
+        "argument": "hex_mode non-NULL arm: only caller is g_ic+0x274 slot 24 at ieee80211_sta_new_state +0xea0 with li a1,0 at +0xe9e. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x7e",
+        "argument": "site on the hex path only (after 0x2e's taken arm), which the only caller (a1 = 0) never enters. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_sm_set_param": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x0",
+        "argument": "sm NULL arm: the only caller, wapi_parse_wapi_ie (+0x2e/+0x3c/+0x4a), passes s2 = gWapiSm after beqz s2 at +0x24. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0xc",
+        "argument": "id 0 arm: the only caller passes ids 3, 1, 2 (li at +0x2a, +0x38, +0x46). Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x14",
+        "argument": "id > 3 arm: the only caller passes ids 3, 1, 2. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
+    ],
+    "wapi_sm_set_ap_wapi_ie": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x3a",
+        "argument": "ie NULL arm: only caller chain is slot 12 at ieee80211_parse_wapi +0x58 -> wapi_set_ap_wapi_ie (+0x4/+0x6 shuffle); a0 = lw 56(s1), the same word checked non-NULL at +0x6/+0xe, s1 being sta_recv_mgmt's stack object. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      },
+      {
+        "archive": "libwapi.a",
+        "site": "0x3e",
+        "argument": "len 0 arm: the same caller passes s2 = ie[1] + 2 with ie[1] >= 20 (+0x1e..+0x24), so len >= 22. Unstated assumptions the approval relies on: a load from address 0 traps on the C3; no out-of-tree callers of the libwapi wapi_sm_* globals; no heap corruption.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOFS.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-03, 2026-12-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
+      }
     ]
   }
 }
