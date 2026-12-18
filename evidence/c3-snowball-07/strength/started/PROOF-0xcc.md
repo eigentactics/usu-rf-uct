@@ -4,9 +4,10 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # `pm_tbtt_process` 0xcc taken (`started` = 0): infeasible
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. It applies the
-`started` (`g_pm+14`) result of `PROOF-started.md` (approved by review 11) to a new site in the same
-window. **Assumes default task priorities**, as that proof does.
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. **Approved by review 19**
+(`../infeasible-review-19/REVIEW.md`); amended with the reviewer's requested changes (exact window,
+no lemma inheritance, deinit race). It uses review 11's (`PROOF-started.md`) list of `started`
+(`g_pm+14`) writers and their contexts.
 
 ## Site
 
@@ -30,24 +31,56 @@ callee-saved and not written again on the path below).
     0x92, 0xa4, 0xb0, 0xc0 → `.L1418`; 0x98 → `.L1419`; 0xc6, 0xcc, 0xda → `.L1422`.
   - `.L1422` (0x9a) is the target of 0xcc, not a way into 0xc8.
 - The calls on 0x36 → 0x98 → 0xc8 are `pm_save_tbtt_info` (0x7e) and
-  `pm_enable_beacon_monitor_timer` (0x8a). Both are in the window callee set of
-  `started-scan.json` (`window`), whose 45-function closure contains neither `pm_stop` nor
-  `pm_attach`.
+  `pm_enable_beacon_monitor_timer` (0x8a). Neither indirect call in `pm_tbtt_process` itself
+  (0x1c, 0x9e) is on this path.
+
+## The window: 14 functions, no clearer, no block point
+
+The forward direct-call closure of those two calls is 14 functions (review 19,
+`reviewer/window-fwd.txt`):
+- the two callees themselves;
+- `pm_get_tbtt_count`, `hal_tsf_get_tbttstart`, `tsf_hal_get_tbtt_interval`, `hal_get_sta_tsf`,
+  `tsf_hal_get_time`, `tsf_hal_get_counter_value`;
+- `pm_beacon_miss_exceeded_wakeup_disabled`, `pm_beacon_add_total_counter`,
+  `pm_beacon_monitor_tbtt_allowed`, `pm_beacon_monitor_tbtt_start`;
+- ROM libgcc `__umoddi3`/`__udivdi3` (no stores, no calls).
+
+Their `g_pm` stores are at +388, +470, +471 and +532 only; none is +14. `pm_stop`, `pm_attach`,
+`memset`, `pm_dream` and `esp_phy_enable` are absent from the closure.
+
+The indirect calls in the closure (review 19, `reviewer/window-indirect.txt`, 7 sites):
+- `ptr_beacon_offset_funcs` +12/+16/+36. Under the default
+  `CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` = n, `pm_beacon_offset_funcs_empty_init` fills them with
+  `empty_func_p_void_r_bool` / `empty_func_p_void_r_void`.
+- osi+240 `_timer_arm_us` → `esp_coex_common_timer_arm_us_wrapper` → `ets_timer_arm_us` →
+  `esp_timer_stop`/`esp_timer_start_once`: critical-section spinlocks only, no blocking wait. Its
+  objects are `g_pm`+364 and `*(g_pm+392)`, not +14.
+
+So nothing in the window writes +14, and `ppTask` cannot block in it.
 
 ## `started` cannot change between 0x36 and 0xc8
 
-From `PROOF-started.md` (review 11):
-- The only stores that clear `started` are `pm_stop` 0x11a and `pm_attach`'s `memset`. Both run
-  only in `ppTask`.
-- `pm_tbtt_process` itself runs only in `ppTask`.
-- Nothing called between 0x36 and 0xc8 reaches a clearer.
-- If `ppTask` blocks in that window, no other context runs a clearer.
+- The only stores that clear `started` are `pm_stop` 0x11a and `pm_attach`'s `memset`
+  (`PROOF-started.md`, re-checked by review 19). Review 11 classified every ancestor of both as
+  running only in `ppTask`.
+- `pm_tbtt_process` itself runs only in `ppTask` (its four direct callers, `PROOF-started.md` part A).
+- The window above reaches no clearer, and `ppTask` does not block inside it. So only interrupts, the
+  BT controller task (priority 23, time-sliced) and application tasks at priority 23 or 24 can run in
+  the window. None of them reaches `pm_stop` or `pm_attach`: the `wDev_ProcessFiq` and BT-controller
+  closures reach only `pp_post`, and application code reaches them only through public APIs that post
+  to `ppTask`.
+- **Deinit race (in domain):** `esp_wifi_deinit_internal` runs its `ieee80211_ioctl` (which executes
+  in `ppTask`), then `wifi_deinit_in_caller_task` → `ic_delete_wifi_task` → `pp_delete_task`, and only
+  then `pm_funcs_deinit`. Its closure has no clearer of +14, and once `ppTask` is deleted it never
+  reaches 0xcc.
 
 So `started` at 0xc8 equals the non-zero value tested at 0x36, and 0xcc never branches.
 
 ## Scope
 
-Retail code only; no memory corruption. Default task priorities as in `PROOF-started.md`
-(`configMAX_PRIORITIES` 25; `ppTask` 23; `esp_timer` 22; BT controller 23). It also inherits review
-11's residual assumptions: lemma M, and that application callbacks use only public APIs, which post to
-`ppTask`.
+Retail code only; no memory corruption. Residual assumptions (default sdkconfig): task priorities
+(`configMAX_PRIORITIES` 25; `ppTask` 23; `esp_timer` 22; BT controller 23),
+`CONFIG_ESP_WIFI_SLP_SAMPLE_BEACON_FEATURE` = n, and `CONFIG_ESP_COEX_GPIO_DEBUG` = n. It rests on
+review 11's classification of the `pm_stop`/`pm_attach` ancestors as `ppTask`-only. It needs neither
+lemma M (no mesh slot in the window) nor lemma Q (if +468 ≠ 0, 0xc6 branches away and 0xcc is not
+reached).

@@ -1,0 +1,9 @@
+# Independent reviewer approvals, review 19
+# Identity: libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, member pm.o,
+#           section .text.pm_tbtt_process, function pm_tbtt_process (section offset 0)
+# Domain: after esp_wifi_init() returned ESP_OK with ESP-IDF defaults, under the coordinator rulings (concurrency on
+#         one core with default priorities, deinit races, allocation failure, public API, peer frames).
+# Rests on review 11's approved context classification of pm_stop/pm_attach. Needs neither lemma M nor lemma Q.
+pm_tbtt_process 0xcc
+# = pm_tbtt_process+0xcc taken (lbu 14(s0)==0 at 0xc8 -> 0x9a): INFEASIBLE, approved.
+# Documentation amendments requested (verdict unchanged): see REVIEW.md "Disagreements".
