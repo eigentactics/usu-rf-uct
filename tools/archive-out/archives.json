@@ -155,14 +155,25 @@
    "built_from": "ff915764"
   },
   "libsmartconfig.a": {
-   "status": "not-pursued",
-   "since": "2026-12-01",
-   "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
+   "status": "out",
+   "since": "2026-12-17",
+   "images": [
+    "smartconfig-station"
+   ],
+   "evidence": "evidence/c3-snowball-06",
+   "method": "board",
+   "built_from": "dad76dc5",
+   "note": "48 retail data objects provided in C as data rows (data_verify whole 95, fail 0); not identical with the archive linked (the data layout moves), so paired board rounds: retail, ours, coverage and traced images passed every phase with identical results in sc-guard-ch1-6-injected-fromds-20261218T065504 (11 phases) and -log-beaconB-20261218T072143 (2 phases); the first round's images predate 1963f553 (sc_recv_completed .text identical)"
   },
   "libwapi.a": {
-   "status": "hardware-blocked",
-   "since": "2026-12-01",
-   "note": "needs a WAPI AP (owner: hardware-blocked, not pursued)"
+   "status": "out",
+   "since": "2026-12-18",
+   "images": [
+    "ble-wapi"
+   ],
+   "evidence": "evidence/c3-snowball-04",
+   "method": "board",
+   "built_from": "b9bbb3d6"
   },
   "libopenthread_br.a": {
    "status": "hardware-blocked",

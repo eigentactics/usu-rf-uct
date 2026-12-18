@@ -1,0 +1,56 @@
+{
+ "archive": "libwapi.a",
+ "bodies": {
+  "wapi_neg_complete": {
+   "callers_found": "reloc_search.py (reloc-search.txt): 0 relocations in any section of the 17 ESP32-C3 prebuilt archives (461 objects) name the body or its .text.<name> section; the same search finds the data-table controls sms4_encap (.data.sms4) and agg_cli_init (.srodata.bt_mesh_agg_cli_cb). census.json: no ESP-IDF reference in components/ or examples/ (C, C++, headers, ld, lf), no ROM linker-script line, no ROM ELF address.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "notes": "exported from wapi_glue.o, never referenced.",
+   "rom": false
+  },
+  "wapi_sm_get_param": {
+   "callers_found": "reloc_search.py (reloc-search.txt): 0 relocations in any section of the 17 ESP32-C3 prebuilt archives (461 objects) name the body or its .text.<name> section; the same search finds the data-table controls sms4_encap (.data.sms4) and agg_cli_init (.srodata.bt_mesh_agg_cli_cb). census.json: no ESP-IDF reference in components/ or examples/ (C, C++, headers, ld, lf), no ROM linker-script line, no ROM ELF address.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "notes": "exported from wapi_glue.o (the getter beside wapi_sm_set_param, which wapi_parse_wapi_ie calls), never referenced.",
+   "rom": false
+  },
+  "wapi_sm_wpi_calc_mic": {
+   "callers_found": "reloc_search.py (reloc-search.txt): 0 relocations in any section of the 17 ESP32-C3 prebuilt archives (461 objects) name the body or its .text.<name> section; the same search finds the data-table controls sms4_encap (.data.sms4) and agg_cli_init (.srodata.bt_mesh_agg_cli_cb). census.json: no ESP-IDF reference in components/ or examples/ (C, C++, headers, ld, lf), no ROM linker-script line, no ROM ELF address.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "notes": "exported from wapi_sms4_algo.o, never referenced; net80211 runs WPI data protection through its own sms4 cipher table (ieee80211_crypto_sms4.o .data.sms4), not through libwapi.",
+   "rom": false
+  },
+  "wapi_sm_wpi_decrypt": {
+   "callers_found": "reloc_search.py (reloc-search.txt): 0 relocations in any section of the 17 ESP32-C3 prebuilt archives (461 objects) name the body or its .text.<name> section; the same search finds the data-table controls sms4_encap (.data.sms4) and agg_cli_init (.srodata.bt_mesh_agg_cli_cb). census.json: no ESP-IDF reference in components/ or examples/ (C, C++, headers, ld, lf), no ROM linker-script line, no ROM ELF address.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "notes": "exported from wapi_sms4_algo.o, never referenced (its callee wapi_sm_wpi_crypt.part.0 is also reached from wapi_sm_wpi_encrypt); net80211 decrypts WPI frames through its own sms4 cipher table.",
+   "rom": false
+  },
+  "wapi_validate_pdu": {
+   "callers_found": "wapi_process_packet_type calls it only for the second and later fragments of a fragmented WAI packet (header byte 11, more-fragments, set on an earlier fragment).",
+   "census_callers": [
+    "esp_wifi/lib/esp32c3/libwapi.a:wapi.o:wapi_process_packet_type"
+   ],
+   "census_roots": [
+    "esp_wifi_internal_wapi_init"
+   ],
+   "disposition": "blocked-wapi-peer",
+   "notes": "The bench AE (wai_peer.py) sends every WAI packet unfragmented in the receipted round wapi-sta-wai-trace-20261217T232929, which reached every other linked libwapi body. wai_peer.py --fragment-11 N splits the multicast key announcement into N fragments; it has not run on the board yet.",
+   "rom": false
+  }
+ },
+ "date": "2026-12-17",
+ "dispositions": {
+  "blocked-wapi-peer": "reachable on the C3 only with a WAPI peer behaviour the bench peer does not produce yet (open debt, not paid off)",
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "ruling": "coordinator 2026-12-17: no-c3-caller for all four; ledger entries unchanged until the coordinator settles how dispositions are recorded; coordinator 2026-12-17: unreached bodies after the WAPI rounds are recorded as blocked-wapi-peer (open debt)",
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)"
+}

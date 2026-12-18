@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Opt-in layer for the BLE board workload (tools/check-ble-workload.sh, C3_WAPI_LOCAL=ON): WAPI-PSK
+# support, so esp_supplicant_init/deinit run esp_wifi_internal_wapi_init/deinit and libwapi is
+# linked through its real callers (evidence/c3-snowball-04).
+CONFIG_ESP_WIFI_WAPI_PSK=y

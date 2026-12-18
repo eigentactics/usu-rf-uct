@@ -1,0 +1,234 @@
+{
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "archive": "libsmartconfig.a",
+ "date": "2026-12-17",
+ "ruling": "coordinator 2026-12-17 (snowball 06): no-c3-caller approved for all 16; ledger entries unchanged",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "unreachable-on-c3": "a caller exists on the C3, but the condition that leads to the body cannot hold on the C3 through any public interface (coordinator ruling 2026-12-17, snowball 06)",
+  "gap-rig": "open debt, not a disposition: reachable on the C3, but this rig cannot produce the frames (evidence and reason per body; coordinator accepted as documented gaps 2026-12-17)"
+ },
+ "sources_searched": {
+  "census": "evidence/c3-snowball-06/census.json (tools/caller_census.py --archive libsmartconfig.a)",
+  "relocations": "evidence/c3-snowball-06/reloc-search.txt (evidence/c3-snowball-06/reloc_search.py: readelf -rW over every ESP32-C3 .a in ESP-IDF, every relocation section)",
+  "archives": [
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "components/esp_phy/lib/esp32c3/libbtbb.a",
+   "components/esp_phy/lib/esp32c3/libbttestmode.a",
+   "components/esp_phy/lib/esp32c3/libphy.a",
+   "components/esp_phy/lib/esp32c3/librftest.a",
+   "components/esp_wifi/lib/esp32c3/libcore.a",
+   "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "components/esp_wifi/lib/esp32c3/libpp.a",
+   "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "components/openthread/lib/esp32c3/libopenthread_br.a"
+  ],
+  "idf_trees": [
+   "components",
+   "examples"
+  ],
+  "idf_suffixes": [
+   ".c",
+   ".h",
+   ".cpp",
+   ".cc",
+   ".ld",
+   ".lf"
+  ],
+  "rom_elfs": [
+   "esp32c3_rev0_rom.elf",
+   "esp32c3_rev101_rom.elf",
+   "esp32c3_rev3_rom.elf"
+  ]
+ },
+ "bodies": {
+  "sc_get_apinfo_by_ssid": {
+   "member": "sc_ieee80211.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_get_encrypt_type": {
+   "member": "sc_crypt.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_get_status": {
+   "member": "sc_esptouch_v2.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_ieee80211_aplist_process": {
+   "member": "sc_ieee80211.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_is_invalid_pkg": {
+   "member": "sc_esptouch_v2.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_recv_callback_action": {
+   "member": "sc_esptouch_v2.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_recv_callback_wps": {
+   "member": "sc_esptouch_v2.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_recv_callback_ht40_ctrl": {
+   "member": "sc_ht40.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "sc_time_elapsed_ms_since": {
+   "member": "sc_esptouch_v2.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "set_delay_restart_flag": {
+   "member": "sc_esptouch.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "ht40_init": {
+   "member": "sc_ht40.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "esp_smartconfig_get_type": {
+   "member": "sc_sniffer.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "esp_smartconfig_internal_set_encrypt": {
+   "member": "sc_sniffer.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its .text.<name> section symbol (reloc-search.txt, 0 hits; known positives found, including data-table pointers in .data and .srodata); no ROM linker-script line or ROM-ELF symbol (rev0/rev3/rev101); no ESP-IDF components/ or examples/ reference (not declared in any header). A callback reached only through a function-pointer table would still need a relocation naming it, and there is none.",
+   "census_callers": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "ht40_scanning_sync_frame": {
+   "member": "sc_ht40.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "called only by sc_recv_callback_ht40_ctrl (R_RISCV_CALL in .text.sc_recv_callback_ht40_ctrl). The dead root sc_recv_callback_ht40_ctrl has no reference in any pinned C3 archive (reloc-search.txt: 0 relocations in any section), no ROM linker-script or ROM-ELF entry, and no ESP-IDF source reference; so nothing on the C3 reaches this body.",
+   "census_callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs_c3": [],
+   "rom": false,
+   "dead_root": "sc_recv_callback_ht40_ctrl"
+  },
+  "sc_ht40_get_qos_auth_group_info": {
+   "member": "sc_ht40.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "called only by sc_recv_callback_ht40_ctrl (R_RISCV_CALL in .text.sc_recv_callback_ht40_ctrl). The dead root sc_recv_callback_ht40_ctrl has no reference in any pinned C3 archive (reloc-search.txt: 0 relocations in any section), no ROM linker-script or ROM-ELF entry, and no ESP-IDF source reference; so nothing on the C3 reaches this body.",
+   "census_callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:sc_recv_callback_ht40_ctrl"
+   ],
+   "idf_refs_c3": [],
+   "rom": false,
+   "dead_root": "sc_recv_callback_ht40_ctrl"
+  },
+  "ht40_lock_channel": {
+   "member": "sc_ht40.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "called only by ht40_scanning_sync_frame (R_RISCV_CALL in .text.ht40_scanning_sync_frame), itself called only by sc_recv_callback_ht40_ctrl. The dead root sc_recv_callback_ht40_ctrl has no reference in any pinned C3 archive (reloc-search.txt: 0 relocations in any section), no ROM linker-script or ROM-ELF entry, and no ESP-IDF source reference; so nothing on the C3 reaches this body.",
+   "census_callers": [
+    "esp_wifi/lib/esp32c3/libsmartconfig.a:sc_ht40.o:ht40_scanning_sync_frame"
+   ],
+   "idf_refs_c3": [],
+   "rom": false,
+   "dead_root": "sc_recv_callback_ht40_ctrl"
+  },
+  "sc_cmp_bssid_crc": {
+   "member": "sc_ieee80211.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "unreachable-on-c3",
+   "gate": "Its only caller, sc_recv_completed, calls it (a) when the v2 header's BSSID CRC differs from the recorded BSSID's and g_wifi_nvs band_mode (+1480, wifi_nvs_cfg_init's 'band_mode' row) is 3 (WIFI_BAND_MODE_AUTO), or (b) when no BSSID was recorded from the frames. (a) cannot hold on the C3: esp_wifi_set_band_mode(WIFI_BAND_MODE_AUTO) returns 258 (ESP_ERR_INVALID_ARG) and band_mode stays 1 (phase 'p' of c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504, every image), and a pre-written NVS value is clamped at load: wifi_nvs_load keeps a stored scalar only if min <= value <= max, else the default, and band_mode's range is [1, 1] (wifi_nvs_cfg_init.c row 'band_mode'; wifi_nvs_load is whole and strong 40/40; retail range checks at wifi_nvs_load+0x10c/+0x114). (b): every smartconfig data frame the C3 receives carries a BSSID (addr1/addr2), which sc_recv_callback_broadcast records before sc_recv_completed runs."
+  },
+  "KISS_Init_Glob_Diret": {
+   "member": "sc_airkiss.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gap-rig",
+   "gate": "AirKiss direct path: KISS_Find_channel calls KISS_Find_channel_direct (which calls this body) for ToDS frames whose addr3 is broadcast (a phone's own transmission). ToDS frames injected through the rig card's monitor interface never reached the board: a development-only counter on the board (frames whose transmitter or source is our own phone address; nothing else counted or stored) read 0 in every ToDS phase, with addr1 = our BSSID or an unused locally administered address, while FromDS frames transmitted as our AP's own address arrived (5135 in one phase)."
+  },
+  "KISS_Find_channel_direct": {
+   "member": "sc_airkiss.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gap-rig",
+   "gate": "As KISS_Init_Glob_Diret: needs ToDS frames with a broadcast addr3, which this rig cannot put on air. One development run entered it, apparently from someone else's ToDS broadcast; that run is not used, and its log kept nothing of the frame (the board counted only our own phone address)."
+  },
+  "TOUCH_Find_sync_ht40": {
+   "member": "sc_esptouch.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gap-rig",
+   "gate": "sc_PackCallback sends it only packets of promiscuous type 3 (WIFI_PKT_MISC: frames the C3 cannot fully decode, such as HT40 or MIMO frames). The AR9271 is 1x1 on 20 MHz, and a 40 MHz transmission would span channel 11's band, which this lane never uses."
+  },
+  "sc_set_dst_chan": {
+   "member": "sc_esptouch_v2.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gap-rig",
+   "gate": "sc_is_sync_frame calls it when a v2 sync frame is heard on a channel other than its AP's channel in the scan list ('fix channel'). Tried (coordinator's route): beacons for a second locally administered BSSID with a DS Parameter Set naming channel 5, then v2 frames from it, all on channel 6 (phase 'd' of c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-log-beaconB-20261218T072143): no 'fix channel' and no reach in any image; frames whose transmitter is not the rig AP interface's own address do not reach the air on this rig (as for ToDS above). Otherwise only adjacent-channel reception would trigger it."
+  }
+ }
+}

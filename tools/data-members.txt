@@ -118,3 +118,13 @@ libnet80211.a wl_offchan.o targets/esp32c3/gen/data/libnet80211_wl_offchan.c dro
 libphy.a phy_analog_cal.o targets/esp32c3/gen/data/libphy_phy_analog_cal.c drop
 libphy.a phy_debug.o targets/esp32c3/gen/data/libphy_phy_debug.c drop
 libphy.a phy_init.o targets/esp32c3/gen/data/libphy_phy_init.c drop
+libsmartconfig.a sc_airkiss.o targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c keep
+libsmartconfig.a sc_broadcast.o targets/esp32c3/gen/data/libsmartconfig_sc_broadcast.c keep
+libsmartconfig.a sc_esptouch.o targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c keep
+libsmartconfig.a sc_esptouch_v2.o targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c keep
+libsmartconfig.a sc_ht40.o targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c keep
+libsmartconfig.a sc_ieee80211.o targets/esp32c3/gen/data/libsmartconfig_sc_ieee80211.c keep
+libsmartconfig.a sc_sniffer.o targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c keep
+libwapi.a wapi.o targets/esp32c3/baseline/main/rate_helpers/wapi_w47_data.c drop
+libwapi.a wapi.o targets/esp32c3/gen/data/libwapi_wapi.c keep
+libwapi.a wapi_sms4_algo.o targets/esp32c3/gen/data/libwapi_wapi_sms4_algo.c drop

@@ -1,0 +1,906 @@
+{
+ "serial": "runs/sc-guard-ch1-6-injected-fromds-20261218T065504/cov/serial.log",
+ "elf": "img/sc-r/s-cov/ours/c3_diagnostic.elf",
+ "probe": {
+  "functions": 128,
+  "overflow": 0
+ },
+ "entered": 122,
+ "reached": 73,
+ "reached_by_status": {
+  "candidate": 73
+ },
+ "reached_by_member": {
+  "sc_esptouch_v2.o": 25,
+  "sc_sniffer.o": 21,
+  "sc_airkiss.o": 9,
+  "sc_esptouch.o": 8,
+  "sc_broadcast.o": 5,
+  "sc_crypt.o": 3,
+  "sc_ieee80211.o": 2
+ },
+ "candidates_with_board_caller": [
+  {
+   "key": "KISS_Get_sequ_data",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Deal_with_ht20"
+  },
+  {
+   "key": "KISS_Deal_with_ht20",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Deal_with"
+  },
+  {
+   "key": "KISS_Free_guide_glob",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "KISS_Free_Glob_Trans",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "KISS_Free_Glob_Diret",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "KISS_Find_channel_end",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Find_channel_trans"
+  },
+  {
+   "key": "KISS_Find_channel_trans",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Find_channel"
+  },
+  {
+   "key": "KISS_Find_channel",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "KISS_Deal_with",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "sc_is_sync_frame",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_get_data_score",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_try_to_sync_pos",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_try_to_replace_same_pos",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_recv_callback_broadcast",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback"
+  },
+  {
+   "key": "sc_aes_crypt_init",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local"
+  },
+  {
+   "key": "sc_set_key",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local"
+  },
+  {
+   "key": "sc_get_key",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd"
+  },
+  {
+   "key": "TOUCH_Find_sync_ht20_end.constprop.0",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "TOUCH_Find_sync_ht20"
+  },
+  {
+   "key": "restart_delay_cb_local",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "restart_delay_cb",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "timer_process_alarm"
+  },
+  {
+   "key": "get_delay_restart_flag",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "sc_smartconfig_restart_local"
+  },
+  {
+   "key": "TOUCH_Free_guide_glob",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "TOUCH_Free_glob",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "TOUCH_Find_sync_ht20",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "TOUCH_Deal_with",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "sc_decode_data.part.0",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd"
+  },
+  {
+   "key": "sc_uptime_ms",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_os_get_time_ms"
+  },
+  {
+   "key": "sc_os_get_time_ms",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_set_state",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "on_sync"
+  },
+  {
+   "key": "sc_zero_ssid",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_completed"
+  },
+  {
+   "key": "sc_start_frame",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_group_index"
+  },
+  {
+   "key": "sc_group_frame",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_get_group_index",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_data_frame",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_get_data_index",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_pkg_cmp",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_pkg_save",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_decode_data",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd"
+  },
+  {
+   "key": "sc_get_encode_len",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_completed"
+  },
+  {
+   "key": "sc_get_data_len",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_try_to_sync_pos"
+  },
+  {
+   "key": "sc_recv_completed",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_set_mask_status",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "TOUCH_v2_init_glob"
+  },
+  {
+   "key": "TOUCH_v2_init_glob",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local"
+  },
+  {
+   "key": "TOUCH_v2_free_glob",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "sc_get_ssid_passwd",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_restart_switch_channel",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_sniffer_cb"
+  },
+  {
+   "key": "sc_ciper_type_transfer",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_add_bss"
+  },
+  {
+   "key": "sc_recv_callback",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_sniffer_cb"
+  },
+  {
+   "key": "sc_sniffer_cb",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_pack_handle"
+  },
+  {
+   "key": "sc_pack_handle",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "sc_get_apinfo",
+   "member": "sc_ieee80211.o",
+   "coverage": "candidate",
+   "caller": "sc_ieee80211_data_extract"
+  },
+  {
+   "key": "sc_ieee80211_data_extract",
+   "member": "sc_ieee80211.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback"
+  },
+  {
+   "key": "esp_smartconfig_fast_mode_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_smartconfig_restart",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "timer_process_alarm"
+  },
+  {
+   "key": "sc_smartconfig_restart_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_channel_timer_cb",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "sc_wifi_scan_done"
+  },
+  {
+   "key": "sc_channel_timer_cb_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_PackCallback",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "0x40040eaa"
+  },
+  {
+   "key": "sc_free_sniffer_glob",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "esp_smartconfig_stop_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_listen_next_channel",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "sc_channel_timer_cb_local"
+  },
+  {
+   "key": "sc_add_bss",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "sc_wifi_scan_done"
+  },
+  {
+   "key": "sc_wifi_scan_done",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "scan_done"
+  },
+  {
+   "key": "esp_smartconfig_internal_start",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start"
+  },
+  {
+   "key": "esp_smartconfig_start_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "esp_smartconfig_internal_stop",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop"
+  },
+  {
+   "key": "smartconfig_get_status",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_set_type_local"
+  },
+  {
+   "key": "esp_esptouch_set_timeout_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "esp_smartconfig_set_type_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "esp_smartconfig_get_version",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "app_main"
+  },
+  {
+   "key": "esp_esptouch_set_timeout",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "run_phase"
+  },
+  {
+   "key": "esp_smartconfig_set_type",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "run_phase"
+  },
+  {
+   "key": "esp_smartconfig_fast_mode",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "run_phase"
+  }
+ ],
+ "reached_bodies": [
+  {
+   "key": "KISS_Get_sequ_data",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Deal_with_ht20"
+  },
+  {
+   "key": "KISS_Deal_with_ht20",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Deal_with"
+  },
+  {
+   "key": "KISS_Free_guide_glob",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "KISS_Free_Glob_Trans",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "KISS_Free_Glob_Diret",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "KISS_Find_channel_end",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Find_channel_trans"
+  },
+  {
+   "key": "KISS_Find_channel_trans",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "KISS_Find_channel"
+  },
+  {
+   "key": "KISS_Find_channel",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "KISS_Deal_with",
+   "member": "sc_airkiss.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "sc_is_sync_frame",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_get_data_score",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_try_to_sync_pos",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_try_to_replace_same_pos",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_recv_callback_broadcast",
+   "member": "sc_broadcast.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback"
+  },
+  {
+   "key": "sc_aes_crypt_init",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local"
+  },
+  {
+   "key": "sc_set_key",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local"
+  },
+  {
+   "key": "sc_get_key",
+   "member": "sc_crypt.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd"
+  },
+  {
+   "key": "TOUCH_Find_sync_ht20_end.constprop.0",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "TOUCH_Find_sync_ht20"
+  },
+  {
+   "key": "restart_delay_cb_local",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "restart_delay_cb",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "timer_process_alarm"
+  },
+  {
+   "key": "get_delay_restart_flag",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "sc_smartconfig_restart_local"
+  },
+  {
+   "key": "TOUCH_Free_guide_glob",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "TOUCH_Free_glob",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "TOUCH_Find_sync_ht20",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "TOUCH_Deal_with",
+   "member": "sc_esptouch.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "sc_decode_data.part.0",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd"
+  },
+  {
+   "key": "sc_uptime_ms",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_os_get_time_ms"
+  },
+  {
+   "key": "sc_os_get_time_ms",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_set_state",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "on_sync"
+  },
+  {
+   "key": "sc_zero_ssid",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_completed"
+  },
+  {
+   "key": "sc_start_frame",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_group_index"
+  },
+  {
+   "key": "sc_group_frame",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_get_group_index",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_data_frame",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_get_data_index",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_pkg_cmp",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_pkg_save",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_decode_data",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd"
+  },
+  {
+   "key": "sc_get_encode_len",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_completed"
+  },
+  {
+   "key": "sc_get_data_len",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_try_to_sync_pos"
+  },
+  {
+   "key": "sc_recv_completed",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_set_mask_status",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "TOUCH_v2_init_glob"
+  },
+  {
+   "key": "TOUCH_v2_init_glob",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start_local"
+  },
+  {
+   "key": "TOUCH_v2_free_glob",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "sc_get_ssid_passwd",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback_broadcast"
+  },
+  {
+   "key": "sc_restart_switch_channel",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_sniffer_cb"
+  },
+  {
+   "key": "sc_ciper_type_transfer",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_add_bss"
+  },
+  {
+   "key": "sc_recv_callback",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_sniffer_cb"
+  },
+  {
+   "key": "sc_sniffer_cb",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_pack_handle"
+  },
+  {
+   "key": "sc_pack_handle",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_PackCallback"
+  },
+  {
+   "key": "sc_get_apinfo",
+   "member": "sc_ieee80211.o",
+   "coverage": "candidate",
+   "caller": "sc_ieee80211_data_extract"
+  },
+  {
+   "key": "sc_ieee80211_data_extract",
+   "member": "sc_ieee80211.o",
+   "coverage": "candidate",
+   "caller": "sc_recv_callback"
+  },
+  {
+   "key": "esp_smartconfig_fast_mode_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_smartconfig_restart",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "timer_process_alarm"
+  },
+  {
+   "key": "sc_smartconfig_restart_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_channel_timer_cb",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "sc_wifi_scan_done"
+  },
+  {
+   "key": "sc_channel_timer_cb_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_PackCallback",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "0x40040eaa"
+  },
+  {
+   "key": "sc_free_sniffer_glob",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop_local"
+  },
+  {
+   "key": "esp_smartconfig_stop_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "sc_listen_next_channel",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "sc_channel_timer_cb_local"
+  },
+  {
+   "key": "sc_add_bss",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "sc_wifi_scan_done"
+  },
+  {
+   "key": "sc_wifi_scan_done",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "scan_done"
+  },
+  {
+   "key": "esp_smartconfig_internal_start",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_start"
+  },
+  {
+   "key": "esp_smartconfig_start_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "esp_smartconfig_internal_stop",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_stop"
+  },
+  {
+   "key": "smartconfig_get_status",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "esp_smartconfig_set_type_local"
+  },
+  {
+   "key": "esp_esptouch_set_timeout_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "esp_smartconfig_set_type_local",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "wifi_ipc_process"
+  },
+  {
+   "key": "esp_smartconfig_get_version",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "app_main"
+  },
+  {
+   "key": "esp_esptouch_set_timeout",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "run_phase"
+  },
+  {
+   "key": "esp_smartconfig_set_type",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "run_phase"
+  },
+  {
+   "key": "esp_smartconfig_fast_mode",
+   "member": "sc_sniffer.o",
+   "coverage": "candidate",
+   "caller": "run_phase"
+  }
+ ],
+ "unreached_by_status": {
+  "whole": 2331,
+  "candidate": 5917
+ }
+}

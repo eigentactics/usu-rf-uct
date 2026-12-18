@@ -1,0 +1,432 @@
+{
+ "order": [
+  "retail",
+  "ours",
+  "cov",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "cov": {
+   "guard_refusals": 0,
+   "outcome": "passed",
+   "pass": [
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "t",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "a",
+     "sender": "ak-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "b",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "v",
+     "sender": "v2-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "c",
+     "sender": "v2c-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "n",
+     "sender": "v2n-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "p",
+     "sender": "v2p-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "w",
+     "sender": "v2w-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "x",
+     "sender": "v2x-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "f",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "r",
+     "sender": "guide-rel",
+     "stop": "0"
+    }
+   ]
+  },
+  "ours": {
+   "guard_refusals": 0,
+   "outcome": "passed",
+   "pass": [
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "t",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "a",
+     "sender": "ak-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "b",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "v",
+     "sender": "v2-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "c",
+     "sender": "v2c-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "n",
+     "sender": "v2n-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "p",
+     "sender": "v2p-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "w",
+     "sender": "v2w-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "x",
+     "sender": "v2x-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "f",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "r",
+     "sender": "guide-rel",
+     "stop": "0"
+    }
+   ]
+  },
+  "retail": {
+   "guard_refusals": 0,
+   "outcome": "passed",
+   "pass": [
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "t",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "a",
+     "sender": "ak-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "b",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "v",
+     "sender": "v2-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "c",
+     "sender": "v2c-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "n",
+     "sender": "v2n-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "p",
+     "sender": "v2p-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "w",
+     "sender": "v2w-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "x",
+     "sender": "v2x-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "f",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "r",
+     "sender": "guide-rel",
+     "stop": "0"
+    }
+   ]
+  },
+  "source": {
+   "guard_refusals": 0,
+   "outcome": "passed",
+   "pass": [
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "t",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "a",
+     "sender": "ak-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "b",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "v",
+     "sender": "v2-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "c",
+     "sender": "v2c-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "n",
+     "sender": "v2n-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "p",
+     "sender": "v2p-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "w",
+     "sender": "v2w-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "x",
+     "sender": "v2x-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "1",
+     "creds": "1",
+     "creds_ok": "1",
+     "got_ip": "1",
+     "kind": "f",
+     "sender": "v1-rel",
+     "stop": "0"
+    },
+    {
+     "ack": "0",
+     "creds": "0",
+     "creds_ok": "0",
+     "got_ip": "0",
+     "kind": "r",
+     "sender": "guide-rel",
+     "stop": "0"
+    }
+   ]
+  }
+ }
+}
