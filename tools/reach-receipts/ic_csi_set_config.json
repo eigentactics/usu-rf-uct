@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ic_csi_set_config",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "if_hwctrl.o",
+  "section": ".text.ic_csi_set_config",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "aa95d205a6edda06d6cb8e6c66737d7fa2076c3312de12f8931e930c875cf997",
+   "caller": "ieee80211_ioctl_process",
+   "site": null,
+   "workload": "c3-snowball-07/libpp-feat-cov-sae-20261218T104917",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/libpp-feat-cov-sae-20261218T104917/coverage.json"
+  },
+  {
+   "method": "coverage",
+   "image_sha256": "aa95d205a6edda06d6cb8e6c66737d7fa2076c3312de12f8931e930c875cf997",
+   "caller": "ieee80211_ioctl_process",
+   "site": null,
+   "workload": "c3-snowball-07/libpp-feat-cov-wpa2-20261218T104002",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/libpp-feat-cov-wpa2-20261218T104002/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}
