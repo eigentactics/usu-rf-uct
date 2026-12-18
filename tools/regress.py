@@ -208,9 +208,12 @@ def in_body_edges(receipt):
     return out
 
 
-def run(job, work):
+def run(job, work, case_edges=None):
     receipt = Path(work) / (re.sub(r"[^A-Za-z0-9_.-]", "_", job["key"]) + ".json")
     argv = ["uv", "run", "-q", "--script", *job.pop("argv")(job["target"], job["source"], str(receipt))]
+    if case_edges is not None and job["verifier"] == "rv32-capacity":
+        # Opt-in diagnostic (verify.py --case-edges): per-case branch outcomes, kept apart from receipts.
+        argv += ["--case-edges", str(Path(case_edges) / receipt.name)]
     start = time.monotonic()
     proc = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
     job["seconds"] = round(time.monotonic() - start, 2)
@@ -309,6 +312,9 @@ def main():
     parser.add_argument("-j", "--jobs", type=int, default=os.cpu_count())
     parser.add_argument("--report", type=Path, default=ROOT / "local/regress/report.json")
     parser.add_argument("--receipts", type=Path, help="keep each body's verifier receipt here (KEY.json)")
+    parser.add_argument("--case-edges", type=Path, metavar="DIR",
+                        help="diagnostic: rv32-capacity bodies also write each case's own retail branch outcomes "
+                             "and arguments to DIR/KEY.json (never into receipts, the report or the ledger)")
     args = parser.parse_args()
     ledger = json.loads(LEDGER.read_text())
     entries = ledger["entries"]
@@ -364,7 +370,9 @@ def main():
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(args.jobs) as pool:
         work = args.receipts or tmp
         Path(work).mkdir(parents=True, exist_ok=True)
-        results = list(pool.map(lambda job: run(job, work), jobs))
+        if args.case_edges:
+            args.case_edges.mkdir(parents=True, exist_ok=True)
+        results = list(pool.map(lambda job: run(job, work, args.case_edges), jobs))
     for r in results:
         if r["key"] in KNOWN_GAPS:
             r["known_gap"] = KNOWN_GAPS[r["key"]]
