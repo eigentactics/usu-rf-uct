@@ -1,0 +1,36 @@
+{
+ "listings": [
+  "ffl-mut-pm_coex.dis"
+ ],
+ "field": 468,
+ "width": 1,
+ "functions": 10,
+ "followed": 0,
+ "counts": {
+  "STORE": 17,
+  "STORE_FIELD": 2,
+  "ESCAPE_ARG": 4
+ },
+ "findings": [
+  {
+   "kind": "STORE_FIELD",
+   "section": ".text.pm_coex_recalculate_wifi_time_slice",
+   "function": "pm_coex_recalculate_wifi_time_slice",
+   "addr": "0x37",
+   "insn": "sb zero,84(a2)  (struct+468)",
+   "context": ""
+  },
+  {
+   "kind": "STORE_FIELD",
+   "section": ".text.pm_coex_recalculate_wifi_time_slice",
+   "function": "pm_coex_recalculate_wifi_time_slice",
+   "addr": "0x1b8",
+   "insn": "sb zero,468(s0)  (struct+468)",
+   "context": ""
+  }
+ ],
+ "planted": [
+  "pm_coex_recalculate_wifi_time_slice 0x37: sb zero,84(a2) after 0x36 addi a2,s0,384 (fall-through of 0x34)",
+  "pm_coex_recalculate_wifi_time_slice 0x1b8: sb zero,468(s0) replacing lw ra,44(sp) at .L36 (targets of 0x28/0x4c/0x54)"
+ ]
+}

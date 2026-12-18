@@ -1,0 +1,225 @@
+{
+ "listings": [
+  "libpp-esf_buf.dis"
+ ],
+ "field": 8,
+ "width": 1,
+ "functions": 12,
+ "followed": 0,
+ "counts": {
+  "DERIVED": 7,
+  "STORE_ANY_OFFSET": 6,
+  "ESCAPE_ARG": 3,
+  "STORE": 10
+ },
+ "findings": [
+  {
+   "kind": "DERIVED",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x66",
+   "insn": "add s3,s3,a5",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x7c",
+   "insn": "sw a4,0(s3)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0xc2",
+   "insn": "add s2,s2,a4",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x15e",
+   "insn": "add a0,a0,a5",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x166",
+   "insn": "jr t1 -> esf_buf_alloc_dynamic with {'a0': [None]}",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".wifirxiram.8",
+   "function": "esf_buf_recycle",
+   "addr": "0x7a",
+   "insn": "add a5,a5,a4",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".wifirxiram.8",
+   "function": "esf_buf_recycle",
+   "addr": "0x86",
+   "insn": "sw s0,0(a5)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".wifirxiram.8",
+   "function": "esf_buf_recycle",
+   "addr": "0xd6",
+   "insn": "add s0,s0,a5",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".wifirxiram.8",
+   "function": "esf_buf_recycle",
+   "addr": "0xf6",
+   "insn": "sh a5,14(s0)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup_for_mesh",
+   "function": "esf_buf_setup_for_mesh",
+   "addr": "0x10",
+   "insn": "sh a4,96(a5)  (struct+96)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup_for_mesh",
+   "function": "esf_buf_setup_for_mesh",
+   "addr": "0x14",
+   "insn": "sh a3,76(a5)  (struct+76)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup_for_mesh",
+   "function": "esf_buf_setup_for_mesh",
+   "addr": "0x18",
+   "insn": "sh a4,56(a5)  (struct+56)",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".text.esf_buf_setup_static",
+   "function": "esf_buf_setup_static",
+   "addr": "0x1c",
+   "insn": "add s1,s1,a5",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".text.esf_buf_setup_static",
+   "function": "esf_buf_setup_static",
+   "addr": "0x22",
+   "insn": "sh a1,10(s1)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.esf_buf_setup_static",
+   "function": "esf_buf_setup_static",
+   "addr": "0x34",
+   "insn": "jalr ra -> esf_buf_alloc_dynamic with {'a0': [None]}",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".text.esf_buf_free_static",
+   "function": "esf_buf_free_static",
+   "addr": "0x24",
+   "insn": "add s0,s0,a5",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".text.esf_buf_free_static",
+   "function": "esf_buf_free_static",
+   "addr": "0x28",
+   "insn": "sh zero,14(s0)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".text.esf_buf_free_static",
+   "function": "esf_buf_free_static",
+   "addr": "0x68",
+   "insn": "sw a5,0(s0)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0x60",
+   "insn": "sh a4,156(a5)  (struct+156)",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0x72",
+   "insn": "jalr ra -> wifi_log with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0x8e",
+   "insn": "sh a1,176(s1)  (struct+176)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0xce",
+   "insn": "sh a4,76(s1)  (struct+76)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0xf6",
+   "insn": "sh a5,36(s1)  (struct+36)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0x16e",
+   "insn": "sh a5,216(s1)  (struct+216)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0x204",
+   "insn": "sh a4,36(s1)  (struct+36)",
+   "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".text.esf_buf_setup",
+   "function": "esf_buf_setup",
+   "addr": "0x1ec",
+   "insn": "sh a4,176(s1)  (struct+176)",
+   "context": ""
+  }
+ ]
+}
