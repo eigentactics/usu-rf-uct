@@ -2242,6 +2242,28 @@
         "reviewed": "2026-12-18",
         "review_notes": "The independent reviewer named 0x48 as the dead site before the author's write-up existed; the write-up (snapshot 0882a610) matches."
       }
+    ],
+    "set_rx_sense": [
+      {
+        "archive": "libphy.a",
+        "site": "0x1cc",
+        "argument": "bnez s0 at +0x1cc: block +0x1a4 has exactly two predecessors, +0xb0 (taken when level <= 654) and +0xb4 (taken when s0 == 0), no fall-through (+0x1a2 is j); 0x1cc runs only with level > 680 (+0x1c8), so only via +0xb4, where s0 (the argument, written only at +0x6) is 0. The taken arm is unreachable for every input. No indirect jump in the body and no outside reference to a label inside it.",
+        "evidence": "evidence/c3-snowball-05/set_rx_sense-review/PROOF.md; evidence/c3-snowball-05/set_rx_sense-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "infeasible-review-04",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer resolved all 24 branch targets from the relocations, found only two writes to s0 (+0x6, epilogue) and no indirect jumps or outside references into the body; predecessor sets match. Approved."
+      },
+      {
+        "archive": "libphy.a",
+        "site": "0x206",
+        "argument": "bnez s0 at +0x206: block +0x1ee has three predecessors, +0x100 and the fall-through from +0x1ea (both signed_sense < -1) and +0x22a (s0 == 0); 0x206 runs only with signed_sense > 32 (+0x202), so only via +0x22a, where s0 == 0. The taken arm is unreachable for every input. No indirect jump in the body and no outside reference to a label inside it.",
+        "evidence": "evidence/c3-snowball-05/set_rx_sense-review/PROOF.md; evidence/c3-snowball-05/set_rx_sense-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "infeasible-review-04",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer resolved all 24 branch targets from the relocations, found only two writes to s0 (+0x6, epilogue) and no indirect jumps or outside references into the body; predecessor sets match. Approved."
+      }
     ]
   }
 }

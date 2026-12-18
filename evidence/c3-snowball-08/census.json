@@ -1,0 +1,6063 @@
+{
+ "archive": "libmesh.a",
+ "archives_searched": [
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+  "components/esp_coex/lib/esp32c3/libcoexist.a",
+  "components/esp_phy/lib/esp32c3/libbtbb.a",
+  "components/esp_phy/lib/esp32c3/libbttestmode.a",
+  "components/esp_phy/lib/esp32c3/libphy.a",
+  "components/esp_phy/lib/esp32c3/librftest.a",
+  "components/esp_wifi/lib/esp32c3/libcore.a",
+  "components/esp_wifi/lib/esp32c3/libespnow.a",
+  "components/esp_wifi/lib/esp32c3/libmesh.a",
+  "components/esp_wifi/lib/esp32c3/libnet80211.a",
+  "components/esp_wifi/lib/esp32c3/libpp.a",
+  "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+  "components/esp_wifi/lib/esp32c3/libwapi.a",
+  "components/openthread/lib/esp32c3/libopenthread_br.a"
+ ],
+ "bodies": {
+  "_mesh_check_roots_gone": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_announce",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_conflict_root",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_yield"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_check_window_close_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_check_window_open_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_fixed",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_gone"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_find_root_competitor": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_remove_gone": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_gone"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_reset_window_open_time": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_stop",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_yield",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_fixed",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_gone",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_roots_num_reach_max": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "_mesh_roots_process_announce": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_stop",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_announce",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_roots_process_conflict_table": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie_ttl"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_roots_process_fixed": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "_mesh_roots_process_fixed.part.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_fixed",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "_mesh_roots_process_fixed",
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_roots_process_gone": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_stop",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_check_conflict_beacon",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie_ttl"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_roots_process_stop": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_roots_process_yield": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie_ttl"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_set_flag_roots_found": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_timer_process_announce": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_timer_process_conflict_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_timer_process_fixed": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_timer_process_gone": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_mesh_timer_process_yield": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_print_roots_count": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "_wifi_vnd_ext_mesh_roots_free": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_check_window_open_expire",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_wifi_vnd_ext_mesh_roots_free.part.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_announce",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_gone",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_stop",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_wifi_vnd_ext_mesh_roots_free",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "_wifi_vnd_ext_mesh_roots_malloc": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_announce",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_gone",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "candidate_monitor_timer_start": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_vote_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_timer_info"
+   ]
+  },
+  "candidate_monitor_timer_stop": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "discnx_reason_id2str": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "dutytype2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_clr_master_identity",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_process_remaining",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_ps_entire_rule",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_ps_uplink_rule"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_add_conflict_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_found_conflict_root"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ap_enqueue": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done_vote",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_add_invalid_rc",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_check_rc_expire",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_cycle",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_parent_insert_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ap_list_clear": {
+   "callers": 8,
+   "coverage": "whole"
+  },
+  "esp_mesh_ap_list_clear_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done_vote",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_check_rc_expire"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ap_list_clear_invalid": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_ap_list_find": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_common.o:esp_mesh_ap_enqueue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_check_rc_expire",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_parent_insert_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ap_list_find_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ap_list_find_invalid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_common.o:esp_mesh_ap_list_update_invalid",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_add_invalid_rc",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_check_last_rcandidate",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ap_list_update_invalid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_available_txupQ_num": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "esp_mesh_best_effort_tx": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_channel_enable_jp": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_config",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_set_config",
+    "esp_mesh_set_parent",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_check_multi_redundant_ack": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_check_nonassociated_children": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_check_vnd_ie": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_clear_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_set_self_organized",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_network.o:mesh_nwk_process_reselect"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_clear_parent.constprop.0.isra.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_deinit",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_reselect",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_connect_to_router",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_disconnect",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_root_process_disconnect"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_clear_parent.part.0": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_combine_multi_redundant_ack": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_refresh_routing_table"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_compute_my_votes": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_nvs_settings"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_compute_votes": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_process_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_conn_deinit": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_conn_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_connect": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_copy_mgmt_announce": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_create_context": {
+   "callers": 7,
+   "coverage": "whole"
+  },
+  "esp_mesh_create_mbox": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_start",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_send_block_init",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_tx_task_init",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_wifi.o:esp_mesh_rx_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_decrypt_vnd_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_deinit": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_delete_group_addr": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_delete_group_id"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_delete_group_id"
+   ]
+  },
+  "esp_mesh_delete_group_id": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_delete_sub_children": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_delivery_toDS": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_ucast",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_deliver_packet"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_delivery_toSelf": {
+   "callers": 8,
+   "coverage": "whole"
+  },
+  "esp_mesh_disable_ps": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_discard_context": {
+   "callers": 10,
+   "coverage": "whole"
+  },
+  "esp_mesh_disconnect": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_enable_ps": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_encrypt_vnd_ie": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "esp_mesh_find_conflict_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_found_conflict_root",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_root_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_fix_root": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_flush_scan_result": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_network.o:esp_mesh_scan_done_get_channel",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done_vote",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/manual_networking/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_flush_tcpip_queue": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_recv_release",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_recv_toDS"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_recv_toDS",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_flush_upstream_packets": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_force_txupQ_pending": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_forward_packet"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_forward_check_active": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_ps_tx"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_forward_packet": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "esp_mesh_free_context": {
+   "callers": 17,
+   "coverage": "whole"
+  },
+  "esp_mesh_free_mbox": {
+   "callers": 5,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_announce_interval": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_ap_authmode": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_ap_connections": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_is_switch_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_get_attempts": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_beacon_interval": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_capacity_num": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_child_idx": {
+   "callers": 10,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_child_idx_lock": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_best_effort_tx"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_get_child_num": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_config": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_conflict_root_state": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_check_roots_gone",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_root_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_get_group_list": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_group_num": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_id": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c",
+    "examples/mesh/ip_internal_network/main/mesh_main.c",
+    "examples/mesh/manual_networking/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_ie_crypto_key": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_layer": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_max_layer": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_non_mesh_connections": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_optlen": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:mesh_process_mcast_cover_node"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_get_parent_bssid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_ucast",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_cycle",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c",
+    "examples/mesh/ip_internal_network/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_get_passive_scan_time": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_root_addr": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_root_healing_delay": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_router": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_routing_table": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c",
+    "examples/mesh/ip_internal_network/main/mesh_main.c",
+    "examples/mesh/ip_internal_network/main/mesh_netif.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_routing_table_size": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_rssi_threshold": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_rx_pending": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_self_organized": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_sub_capacity": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_subnet_nodes_list": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_subnet_nodes_num": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_switch_parent_paras": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_topology": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_total_children_num": {
+   "callers": 5,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_total_node_num": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_tx_pending": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_type": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_vnd_ext_assoc_len": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_get_vnd_roots_len": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_vnd_ssid_len": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_get_vote_percentage": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_get_xon_qsize": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_ie_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_ie_monitor": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_ie_update_capacity": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_ie_update_rssi": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "esp_mesh_init": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_insert_child": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_insert_group_addr": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_group_id"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_set_group_id"
+   ]
+  },
+  "esp_mesh_io_sem_signal": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_io_sem_wait": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_set_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 13,
+   "roots": [
+    "esp_mesh_get_subnet_nodes_list",
+    "esp_mesh_get_subnet_nodes_num",
+    "esp_mesh_look_for_network",
+    "esp_mesh_ps_get_duties",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie_crypto_funcs",
+    "esp_mesh_set_ie_crypto_key",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_mesh_stop_parent_reconnection",
+    "esp_mesh_switch_channel"
+   ]
+  },
+  "esp_mesh_is_device_active": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_is_my_group": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_bcast"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_is_my_ie_encrypted": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_is_nwk_inited": {
+   "callers": 14,
+   "coverage": "whole"
+  },
+  "esp_mesh_is_nwk_running": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_get_subnet_nodes_list",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_get_subnet_nodes_num",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_look_for_network",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_ps_get_duties",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_id",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_ie_crypto_funcs",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_ie_crypto_key",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_router",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_self_organized",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_type",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_switch_channel",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:esp_mesh_stop_parent_reconnection"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 13,
+   "roots": [
+    "esp_mesh_get_subnet_nodes_list",
+    "esp_mesh_get_subnet_nodes_num",
+    "esp_mesh_look_for_network",
+    "esp_mesh_ps_get_duties",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie_crypto_funcs",
+    "esp_mesh_set_ie_crypto_key",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_mesh_stop_parent_reconnection",
+    "esp_mesh_switch_channel"
+   ]
+  },
+  "esp_mesh_is_ps_enabled": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_is_root": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_is_root_fixed": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c",
+    "examples/mesh/ip_internal_network/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_is_rt_change_debug": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_is_same_router": {
+   "callers": 5,
+   "coverage": "whole"
+  },
+  "esp_mesh_is_scan_allowed": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_is_start_pm_now": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_is_switch_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_look_for_network": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_lookup_route": {
+   "callers": 8,
+   "coverage": "whole"
+  },
+  "esp_mesh_lookup_sub_route": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_map_change_beacon_interval": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_get_vnd_roots_len",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_map_probe_response": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_map_reject_connection": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_map_stop_beacon": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_match_self": {
+   "callers": 28,
+   "coverage": "whole"
+  },
+  "esp_mesh_mcast_cover_node": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_mcast"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_monitor_nonassociated_children": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_refresh_routing_table"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_monitor_parent_candidate_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_beacon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_monitor_parent_ie": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_monitor_vote_candidate_rssi": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_nvs_deinit": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_nvs_init": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_init"
+   ]
+  },
+  "esp_mesh_nvs_operate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_config.o:esp_mesh_nvs_init",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_config.o:esp_mesh_nvs_set_assoc",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_config.o:esp_mesh_nvs_set_layer"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_nvs_set_assoc": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "esp_mesh_nvs_set_layer": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "esp_mesh_nwk_redundant_route": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_nwk_task_deinit": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_nwk_task_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_operation_rxseqno": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_wifi.o:esp_mesh_wifi_recv_cb"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pack_multi_routing_table": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_send_rtable_ack"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pack_rmv_announcement": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_remove_child",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_remove_children"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_parent_reselect": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_cycle",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_layer",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_conflict_discnx",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_parent_select": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_parse_beacon": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_parse_conflict_assoc_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_beacon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_parse_conflict_roots_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_beacon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_parse_ext_assoc_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_parse_ps_ie": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_pm_go_to_sleep": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pm_go_to_wake": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pm_rx_beacon_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pm_tbtt_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pm_tx_data_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_pm_tx_null_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_post_toDS_state": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_print_route_table": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_print_rxQ_waiting": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "esp_mesh_print_scan_result": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_print_txQ_waiting": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "esp_mesh_process_bcast": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_forward_packet"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_process_mcast": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_forward_packet"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_process_options": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_forward_packet",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_ucast"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_process_ps_awake": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_process_ps_type": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_process_redundant_subchildren": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_nwk_redundant_route",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_refresh_routing_table"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_process_txupQ_pending": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_process_ucast": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_ps_control_check_awake": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_forward_check_active"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ps_duty_cycle_get_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ps_duty_cycle_set_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_ps_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_process_remaining"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ps_duty_ext_get_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_ps_get_duties": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_push_to_ack_state_queue": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_push_to_myself_queue": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_push_to_nwk_queue": {
+   "callers": 36,
+   "coverage": "whole"
+  },
+  "esp_mesh_push_to_ps_tx_queue": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "esp_mesh_push_to_rx_queue": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_push_to_tcpip_queue": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_delivery_toDS",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_send_block_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_push_to_tx_queue": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "esp_mesh_push_to_wnd_queue": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_recv_xon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_push_to_xmit_state_queue": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_quick_funcs_deinit": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_quick_funcs_init": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_init_cb"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_recv": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_recv_release": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_set_type",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_recv_toDS": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_recv_xon": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_refresh_routing_table": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_remove_child": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_remove_children": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_remove_conflict_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_conflict_table",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_stop",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_roots_process_yield",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_yield",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_root_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_remove_nonassociated_children": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_process_redundant_subchildren",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_refresh_routing_table"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_revote_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_healing"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_root_process_duty_duration_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_route_deinit": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_route_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_rt_change_debug": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_rx_task_deinit": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_rx_task_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_scan_done": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_scan_done_get_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_scan_done"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_scan_done_vote": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_send_add_announcement": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:route_announce_timeout_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_send_block_deinit": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send_block_event": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_send_block_start"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_send_block_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_send_block_start": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_delivery_toDS",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_delivery_toSelf",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_ucast",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_send_block_time": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/ip_internal_network/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_send_mgmt": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_waive_root",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_send_rmv_announcement",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_send_root_switch",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_send_add_announcement",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_send_rtable_ack",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_send_rtable_request"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_send_rmv_announcement": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_leaf",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send_root_switch": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:mesh_process_mgmt_root_switch",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_send_rtable_ack": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_nwk_redundant_route"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send_rtable_request": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_nwk_redundant_route"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send_sem_signal": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_send_block_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send_sem_wait": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_send"
+   ]
+  },
+  "esp_mesh_send_stop_vote": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done_vote",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_send_xon": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_announce_interval": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h",
+    "examples/mesh/internal_communication/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_ap_authmode": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_ap_connections": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_ap_password": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_set_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_set_attempts": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_beacon_interval": {
+   "callers": 5,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_capacity_num": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_config": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_group_id": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_id": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_set_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_set_ie": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_ie.constprop.0.isra.0": {
+   "callers": 5,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_ie_crypto_funcs": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/manual_networking/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_ie_crypto_key": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/manual_networking/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_max_layer": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_non_mesh_connections": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_parent": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/manual_networking/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_parent_candidate_config": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_set_passive_scan_time": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_root_healing_delay": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_router": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_rssi_threshold": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_self_organized": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/manual_networking/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_switch_parent_paras": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh_internal.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_topology": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_type": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_set_vote_percentage": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c",
+    "examples/mesh/ip_internal_network/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_set_xon_qsize": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h",
+    "examples/mesh/internal_communication/main/mesh_main.c"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_sta_connect": {
+   "callers": 8,
+   "coverage": "whole"
+  },
+  "esp_mesh_sta_disconnect": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_conflict_discnx"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_sta_monitor_rssi": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_start": {
+   "callers": 0,
+   "coverage": "whole"
+  },
+  "esp_mesh_stop": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_stop_parent_reconnection": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_switch_channel": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_sync_interface_tsf": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_tx_task_deinit": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_tx_task_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "esp_mesh_tx_tid_flush": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "esp_mesh_txupQ_pending": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_flush_tcpip_queue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_push_to_myself_queue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_push_to_tcpip_queue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_recv",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_force_txupQ_pending",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_process_txupQ_pending",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_send_xon",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_tx_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_flush_packets",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 9,
+   "roots": [
+    "esp_mesh_recv",
+    "esp_mesh_recv_toDS",
+    "esp_mesh_send",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "esp_mesh_txupQ_pending_clear_xonseq": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_send_xon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_txupQ_pending_delete_child": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_insert_child"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_txupQ_pending_get_cidx": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "esp_mesh_txupQ_pending_get_xonseq": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_insert_child"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_txupQ_pending_insert_child": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_remove_child"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_update_conflict_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_yield",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_root_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "esp_mesh_waive_root": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_mesh.h",
+    "components/esp_wifi/remote/include/injected/esp_mesh.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "esp_mesh_wifi_recv_cb": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_add_ie_esp_mesh_head": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "ieee80211_add_mesh_assoc_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_add_mesh_duty_signaling": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_add_mesh_ext_assoc_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_add_mesh_ps_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_add_mesh_roots_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_add_mesh_ssid_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_init_mesh_assoc_ie": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_is_mesh_roots_announce": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_check_conflict_beacon",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_root_found"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_is_mesh_roots_announce_used": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "ieee80211_is_mesh_roots_fixed": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_root_found"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_is_mesh_roots_gone": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_root_found"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_is_mesh_roots_valid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_root_invalid"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_is_mesh_roots_yield": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_check_conflict_beacon",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_is_new_root_found"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_is_mesh_roots_yield_used": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "ieee80211_mesh_quick_get": {
+   "callers": 25,
+   "coverage": "whole"
+  },
+  "ieee80211_mesh_quick_set": {
+   "callers": 5,
+   "coverage": "whole"
+  },
+  "ieee80211_recv_mesh_duty_signaling": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "ieee80211_vnd_mesh_quick_get": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_vnd_mesh_quick_set": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "ieee80211_vnd_mesh_roots_get": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_mesh_roots_ie_get_progress"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_wifi_vnd_roots_get"
+   ]
+  },
+  "ieee80211_vnd_mesh_roots_set": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_remove_gone",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_check_conflict_beacon",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_mesh_roots_ie_set_progress"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "io_cfg2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "is_esp_mesh_duty_signaling": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_recv_mesh_duty_signaling"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "is_esp_mesh_ext_assoc": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "is_esp_mesh_ps": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_quick_funcs_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "is_esp_mesh_roots_announce": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "is_esp_mesh_roots_fixed": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "is_esp_mesh_roots_gone": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "is_esp_mesh_roots_yield": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "is_esp_mesh_ssid": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "is_mesh_child": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_bcast",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_mcast",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [
+    "components/esp_wifi/include/esp_wifi_types_generic.h",
+    "components/esp_wifi/remote/include/injected/esp_wifi_types_generic.h"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "is_mesh_last_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_is_switch_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_scan_done_process_weak",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "is_my_ie_encrypted": {
+   "callers": 10,
+   "coverage": "whole"
+  },
+  "is_self_mac_greater": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_is_yield_root"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "is_zero_addr": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "mesh_add_invalid_rc": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_is_last_rc_existing"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_add_option": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send_mgmt",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_send_process_topo"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_adjust_passive_scan_time": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_bcn_change_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_bcn_change_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_bcn_change"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_bcn_change_timer_start": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_candidate_monitor_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_candidate_monitor_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_candidate_monitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_chain_header_add_ttl": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_send_process_topo"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_check_conflict_beacon": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_beacon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_check_last_rcandidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_check_rc_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_process_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_check_tid_mbox_full": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_child_clr_ps_duty": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_child_set_ps_duty": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_clear_parent_candidate": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_coding_ie_key": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_connect_to_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_connect_to_router": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_construct_rmv_announcement": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:mesh_pack_rmv_announcement"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_create_task": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_csa_set_bssid": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_deinit_cb": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_disable_parent_switch_monitor": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:candidate_monitor_timer_start",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_candidate_monitor_timeout_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_encrypt_ie_plain_key": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "mesh_fill_rmv_sub_child": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_pack_rmv_announcement"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_find_root_competitor": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_flush_txQ": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_tx_tid_flush",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_tx_tid_stop"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_flush_upstream_packets": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_free": {
+   "callers": 38,
+   "coverage": "whole"
+  },
+  "mesh_get_parent_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_mesh_parent_candidate_get_progress"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_get_parent_candidate"
+   ]
+  },
+  "mesh_get_parent_monitor_config": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_mesh_parent_monitor_get_progress"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_get_parent_monitor_config"
+   ]
+  },
+  "mesh_get_rssi_threshold": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_get_sub_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_set_flag_roots_found",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_map_probe_response",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_get_subnet_nodes_list": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_get_subnet_nodes_list",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_get_subnet_nodes_list",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_get_subnet_nodes_num": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_get_subnet_nodes_num",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_get_subnet_nodes_num",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_get_tx_pending": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "mesh_get_vnd_roots_len": {
+   "callers": 6,
+   "coverage": "whole"
+  },
+  "mesh_ie_monitor_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_ie_monitor_timeout_process": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_ie_type2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_set_type",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:candidate_monitor_timer_start",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:scan_result_print"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_init_cb": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_init_rcandidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_is_better_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_is_better_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_select_parent_limit_layer2_cap",
+    "mesh_select_parent_try_layer"
+   ]
+  },
+  "mesh_is_ie_ignored": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_check_conflict_beacon"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_is_last_rc_existing": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_check_last_rcandidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_is_new_found_conflict_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_timer_process_yield",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_assoc_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_root_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_is_new_root_found": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_is_new_root_invalid": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_conflict_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_is_yield_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_add_conflict_roots"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_look_for_network": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_look_for_network",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_look_for_network",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_malloc": {
+   "callers": 29,
+   "coverage": "whole"
+  },
+  "mesh_malloc_rmv_announcement": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:mesh_pack_rmv_announcement"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_mutex_lock": {
+   "callers": 26,
+   "coverage": "whole"
+  },
+  "mesh_mutex_unlock": {
+   "callers": 26,
+   "coverage": "whole"
+  },
+  "mesh_node_process_cycle": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_node_process_disconnect": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_node_process_healing": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_add_conflict_roots": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_change_layer": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_disconnect",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_root_process_disconnect"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_check_conflict_roots": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_check_layer": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_nwk_check_no_parent_found": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_network.o:mesh_nwk_process_look_for_network",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_delete_timers": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_nwk_duty_check_allowed": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_set_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_check_duration_expire": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_get_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_root_process_duty_duration_expire",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_process_remaining"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_clr_master_identity": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_get_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_root_process_duty_duration_expire"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_clr_remaining": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_set_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_process_remaining",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_set_remaining"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_master_is_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_set_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_ps_entire_rule"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_post_event": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_ps_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_clr_master_identity",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_ps_uplink_rule"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_process_remaining": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_get_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_set_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_root_process_duty_duration_expire"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_set_master_identity": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_set_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_duty_set_remaining": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_ps_duty_cycle_set_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_find_conflict_roots": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_nwk_find_conflict_roots.part.0": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_find_conflict_roots",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_nwk_find_conflict_roots"
+   ]
+  },
+  "mesh_nwk_io_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_manual_networking": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_set_type",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_allow_switch": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_no_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_child_event": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_nwk_process_conflict_discnx": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_disconnected": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_nwk_process_ie_change": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_leaf": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_layer",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_conflict_discnx",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_no_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_look_for_network": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_no_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_nvs_settings": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_reselect": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_network.o:mesh_nwk_process_allow_switch",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_network.o:mesh_nwk_process_look_for_network",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_rootless": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_node_process_healing",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_ie_change",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_scan_done": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_scan_request": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_vote_done": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_process_yield_roots_announce": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_nwk_process_yield_roots_monitor": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_nwk_remove_conflict_roots": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_conflict_roots",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_nwk_task_deinit": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_nwk_task_main": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_pack_rmv_announcement": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_pack_multi_routing_table",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_pack_rmv_announcement",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_process_redundant_subchildren"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_parent_check_root_conflict": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_parent_insert_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done_vote"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_parent_select_done": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_parse_conflict_roots_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_conflict_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_parse_option": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send_mgmt"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_parse_ps_entire_rule": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_ps_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_parse_ps_uplink_rule": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_parse_ps_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_pm_set_null": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_pm_tbtt_start": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_sleep.o:esp_mesh_pm_rx_beacon_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_sleep.o:esp_mesh_pm_tbtt_timeout_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_post_parent_assoc_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_post_parent_switch_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_candidate_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_post_parent_weak_rssi": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:esp_mesh_monitor_parent_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_print_txQ_waiting": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_process_child_macconnected": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_process_mcast_cover_node": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_mcast"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_process_mgmt_announce": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_process_mgmt_root_switch": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_options"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_process_mgmt_root_waive": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_forward_packet"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_process_mgmt_routing_table": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_options"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_process_parent_organized": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_process_root_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_process_roots_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_conflict_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_process_roots_ie_ttl": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_process_same_root_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_ps_control_get_min_duty": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_process_ps_awake",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_ps_control_timeout_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_process_ps_awake",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_ps_control_set_awake": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_process_ps_awake"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_process_ps_awake"
+   ]
+  },
+  "mesh_ps_control_set_sleep": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_ps_control_timeout_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_ps_control_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_ps_control_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_ps_control"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_ps_get_duties": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_ps_get_duties",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_ps_get_duties",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_ps_set_new_duty": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_nwk_duty_post_event"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_ps_tx": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_recv": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_recv_add_option": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_recv_process_flag": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_register_timer_cb": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_remove_myself_from_forwarding": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:mesh_process_mcast_cover_node"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_root_connect_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_root_connect_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_root_connect"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_root_connect_timer_start": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_root_process_connect": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_root_process_disconnect": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_root_process_roots_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_process_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_route_announce_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_rt_change_timeout": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_route_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_rt_change_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_rt_change"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_rt_change_timer_start": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_rx_task_deinit": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_rx_task_main": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_scan_done_process_weak": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_select_is_better_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent_limit_layer2_cap",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent_try_layer",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent_try_rssi"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_select_parent_limit_layer2_cap",
+    "mesh_select_parent_try_layer"
+   ]
+  },
+  "mesh_select_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_select_parent_compute_rank": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_select_parent_limit_layer2_cap": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_select_parent_try_layer": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "mesh_select_parent_try_rssi": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_select_router": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_nvs_settings"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_select_set_ignore": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_send_block_deinit": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_send_block_main": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_send_process_flag": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send_mgmt"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_send_process_topo": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "mesh_send_roots_fixed": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_conflict_roots",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_send_roots_gone": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_conflict_roots"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_send_roots_stop": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_conflict_roots",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_send_stop_vote": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send_stop_vote"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_default_rssi_threshold": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_set_id": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_id",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_ie_crypto_config": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_set_ie_crypto_funcs": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_ie_crypto_funcs",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_set_ie_crypto_funcs",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_ie_crypto_key": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_ie_crypto_key",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_set_ie_crypto_key",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_io_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_get_subnet_nodes_list",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_get_subnet_nodes_num",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_look_for_network",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_ps_get_duties",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_id",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_ie_crypto_funcs",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_ie_crypto_key",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_router",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_self_organized",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_type",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_switch_channel",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:esp_mesh_stop_parent_reconnection"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 13,
+   "roots": [
+    "esp_mesh_get_subnet_nodes_list",
+    "esp_mesh_get_subnet_nodes_num",
+    "esp_mesh_look_for_network",
+    "esp_mesh_ps_get_duties",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie_crypto_funcs",
+    "esp_mesh_set_ie_crypto_key",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_mesh_stop_parent_reconnection",
+    "esp_mesh_switch_channel"
+   ]
+  },
+  "mesh_set_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_set_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_set_parent",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_parent_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_mesh_parent_candidate_set_progress"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_parent_monitor_config": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_set_root_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:_mesh_find_root_competitor",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_init_rcandidate",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_process_root_candidate",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_root_candidate_ie": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_clear_parent.part.0",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_parent_select",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_check_rc_expire",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_manual_networking",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_rootless",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_vote_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_parent_select_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_process_root_candidate",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_vote_root_candidate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_set_router": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_set_rssi_threshold": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_set_self_organized": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "mesh_set_type": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_sta_auth_expire_time": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_wifi_event_cb",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_sta.o:ieee80211_sta_new_state"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 30,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth"
+   ]
+  },
+  "mesh_stop_recv": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_switch_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_switch_channel",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_io.o:mesh_nwk_io_process"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "esp_mesh_switch_channel"
+   ]
+  },
+  "mesh_timer_bcn_change": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_timer_candidate_monitor": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_timer_do_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_nwk_task_init"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_timer_mie_monitor": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_timer_ps_control": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_timer_root_connect": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_timer_route_announce": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_timer_rt_change": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_info"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "mesh_timer_info"
+   ]
+  },
+  "mesh_topo_get_ttl": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "mesh_tx_cb": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_tx_task_deinit": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_tx_task_main": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_tx_tid_stop": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_update_current_parent": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_connect_to_candidate",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_parent_select_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_parent",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_select_router"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_update_ie_rssi": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_set_root_candidate_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_update_rcandidate_rssi": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_find_root_competitor"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_update_route_table": {
+   "callers": 4,
+   "coverage": "whole"
+  },
+  "mesh_vote_root_candidate": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_waive_root": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_waive_root",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_revote_root"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "esp_mesh_waive_root"
+   ]
+  },
+  "mesh_wifi_event_cb": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "mesh_wifi_event_deinit": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_wifi_event_init": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "mesh_xon_deliver_packet": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_flush_packets",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_process_disconnected",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_flush_upstream_packets"
+   ]
+  },
+  "mesh_xon_flush_packets": {
+   "callers": 3,
+   "coverage": "whole"
+  },
+  "mesh_xon_process_disconnected": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_xon_process_expired": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_xon_process_no_wnd": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_xon_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "mesh_xon_task_main": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "nvs_op2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_config.o:esp_mesh_nvs_operate"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 3,
+   "roots": [
+    "esp_mesh_init",
+    "esp_mesh_set_type",
+    "esp_mesh_start"
+   ]
+  },
+  "nwk_event_id2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_network.o:mesh_nwk_process_look_for_network",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_push_to_nwk_queue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_check_no_parent_found",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_scan_done",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_scan_request",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_route.o:esp_mesh_nwk_redundant_route"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 22,
+   "roots": [
+    "esp_mesh_connect",
+    "esp_mesh_deinit",
+    "esp_mesh_disconnect",
+    "esp_mesh_fix_root",
+    "esp_mesh_get_subnet_nodes_list",
+    "esp_mesh_get_subnet_nodes_num",
+    "esp_mesh_look_for_network",
+    "esp_mesh_post_toDS_state",
+    "esp_mesh_ps_get_duties",
+    "esp_mesh_send",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie_crypto_funcs",
+    "esp_mesh_set_ie_crypto_key",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_mesh_stop_parent_reconnection",
+    "esp_mesh_switch_channel",
+    "esp_mesh_waive_root"
+   ]
+  },
+  "opt_type2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:esp_mesh_process_options",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:mesh_process_mgmt_announce",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_main.o:mesh_process_mgmt_routing_table"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "optype2str": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "print_rc_info": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "print_roots_ie": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "print_txupQ_pending": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_push_to_tcpip_queue",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_available_txupQ_num",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_check_tid_mbox_full"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 5,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "reconnect_type2str": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "roots_type2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_check_roots_gone",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_mesh_check_window_open_expire",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:_wifi_vnd_ext_mesh_roots_malloc",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:ieee80211_vnd_mesh_roots_set",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_get_vnd_roots_len",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:mesh_parse_conflict_roots_ie",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_quick.o:print_roots_ie"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "print_roots_ie"
+   ]
+  },
+  "route_announce_timeout_process": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_process_child_event",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_timer.o:mesh_timer_route_announce"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_timer_info"
+   ]
+  },
+  "route_announce_timer_start": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:route_announce_timeout_process",
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:mesh_tx_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_start",
+    "mesh_timer_info"
+   ]
+  },
+  "route_announce_timer_stop": {
+   "callers": 2,
+   "coverage": "whole"
+  },
+  "routetype2str": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "scan_result_print": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:esp_mesh_scan_done"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "scan_status2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_wifi_event_cb"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "tx_msg_id2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_push_to_tx_queue"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 4,
+   "roots": [
+    "esp_mesh_send",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_timer_info"
+   ]
+  },
+  "tx_state_id2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh.o:esp_mesh_send"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_send"
+   ]
+  },
+  "tx_task_main": {
+   "callers": 1,
+   "coverage": "whole"
+  },
+  "tx_wifi_err2str": {
+   "callers": [],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 0,
+   "roots": []
+  },
+  "txq_opr2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_schedule.o:esp_mesh_txupQ_pending"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 9,
+   "roots": [
+    "esp_mesh_recv",
+    "esp_mesh_recv_toDS",
+    "esp_mesh_send",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_mesh_waive_root",
+    "mesh_flush_upstream_packets",
+    "mesh_timer_info"
+   ]
+  },
+  "vote_done2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "vote_start2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_nwk_task_main"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 1,
+   "roots": [
+    "esp_mesh_start"
+   ]
+  },
+  "wifi_event_id2str": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libmesh.a:mesh_parent.o:mesh_wifi_event_cb"
+   ],
+   "coverage": "candidate",
+   "idf_ref_files": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_count": 2,
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_start"
+   ]
+  },
+  "xon_task_main": {
+   "callers": 1,
+   "coverage": "whole"
+  }
+ },
+ "idf": "ESP-IDF v6.1.1 as pinned by sdk/esp-idf.lock (sdk/fetch-and-verify.sh)",
+ "idf_suffixes": [
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".ld",
+  ".lf"
+ ],
+ "idf_trees_searched": [
+  "components",
+  "examples"
+ ],
+ "note": "Trimmed: candidate bodies keep callers, the first 20 roots (and the root count), ESP-IDF reference files and ROM fields; whole bodies keep only their caller count. tools/caller_census.py --archive libmesh.a regenerates the full output.",
+ "rom_elfs_searched": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ],
+ "rom_ld_searched": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+ ]
+}

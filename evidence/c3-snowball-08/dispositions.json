@@ -1,0 +1,206 @@
+{
+ "archive": "libmesh.a",
+ "bodies": {
+  "_mesh_roots_num_reach_max": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "_mesh_roots_process_fixed": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "_print_roots_count": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "esp_mesh_ap_list_clear_invalid": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "esp_mesh_get_root_addr": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "esp_mesh_get_sub_capacity": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "esp_mesh_look_for_network": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "esp_mesh_print_route_table": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "esp_mesh_process_ps_awake": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "esp_mesh_rt_change_debug": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "esp_mesh_set_ie": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "esp_mesh_stop_parent_reconnection": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "ieee80211_is_mesh_roots_announce_used": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "ieee80211_is_mesh_roots_yield_used": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "mesh_create_task": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "mesh_flush_upstream_packets": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "mesh_nwk_find_conflict_roots": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "mesh_pm_set_null": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "mesh_register_timer_cb": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "mesh_root_connect_timer_start": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "mesh_select_parent_compute_rank": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "mesh_select_parent_limit_layer2_cap": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "mesh_select_parent_try_layer": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "optype2str": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "print_rc_info": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "print_roots_ie": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "partial"
+  },
+  "routetype2str": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  },
+  "tx_wifi_err2str": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "rom": false,
+   "strength_now": "strong"
+  }
+ },
+ "date": "2026-12-18",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)"
+}
