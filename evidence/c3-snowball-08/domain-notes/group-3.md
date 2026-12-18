@@ -286,8 +286,10 @@ The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 
   mesh_tx_cb):
   - 0x8 is TOPO;
   - 0x22 (option type byte == 6) and 0x34 (16-bit option length == 2): a1 points at the mesh packet
-    option header (frame + 42, or + 28 in tx_cb). Its contents come from mesh packets, received
-    from other nodes or built locally, so both arms are in domain.
+    option header (frame + 42, or + 28 in tx_cb). On the rx path (esp_mesh_wifi_recv_cb) these
+    bytes are peer-controlled: a received header, well-formed or malformed, may carry any type and
+    any length. So every outcome of both tests is in domain regardless of what local senders build,
+    and the oracle cases reach both arms of each (branch_coverage counts them both ways).
   - Promotable.
 - **mesh_nwk_check_layer** (callers: mesh_nwk_process_ie_change and mesh_nwk_task_main; a0 = a layer
   from a received IE byte or from the manual network config):
@@ -302,6 +304,75 @@ The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 
     after removing a child, so both occur;
   - 0x128 (`bne i,10`) is the loop over the child slots;
   - the rest is LOG.
+  - Promotable.
+
+- **mesh_nwk_process_conflict_discnx**:
+  - 0x18 tests g_mesh_ie+17. mesh_nwk_process_child_event stores the number of mesh children in the
+    AP station list there (esp_wifi_ap_get_sta_list count, +0x6a). mesh_nwk_check_layer (+0x9c) and
+    this body (+0x32) store 0. Both values are in domain: a node with and a node without children.
+  - 0x46 tests g_mesh_self_organized. The writers are mesh_set_self_organized (from the public
+    esp_mesh_set_self_organized, app bool) and esp_mesh_init. Both values are in domain.
+  - Promotable.
+- **mesh_nwk_check_no_parent_found** (a1 = attempt counter at mesh_nwk_task_main 200(sp)):
+  - 0x10 tests a1 == 0. task_main stores 0 at +0x92 (start), +0xd2c and +0xdf8 (resets), and passes
+    counter+1 at +0xdd6. mesh_nwk_process_look_for_network passes the counter unchanged (*a3 =
+    &stack+200, +0xbe). So both 0 and nonzero arrive.
+  - 0x22 tests a1 % g_mesh_cfg_attemps.fail (+8; written by esp_mesh_set_attempts from the app
+    config). The counter counts up by 1, so both zero and nonzero remainders occur for any divisor >= 2.
+  - Promotable.
+- **esp_mesh_ap_list_clear** (list nodes built by esp_mesh_ap_enqueue, which copies +92 / +96 from the
+  record it is given):
+  - 0x7c is the walk over the list (empty and non-empty lists).
+  - 0x88 / 0xa0 test node+92 (mesh IE copy) and node+96. esp_mesh_scan_done sets +92 (208(sp) of its
+    record) only when the scanned AP carries the mesh vendor IE (112(sp) > 0) and +96 only for one IE
+    length. Both are peer-controlled. mesh_add_invalid_rc enqueues a memset record with both NULL.
+    mesh_check_rc_expire sets +92 to a stack buffer. So each field is both NULL and non-NULL.
+  - Promotable.
+- **esp_mesh_ap_list_clear_expire**:
+  - 0x9e is the list walk (a match exits early; no match reaches NULL).
+  - 0xa8 tests node+108. esp_mesh_ap_enqueue sets 1 from the peer IE flags,
+    esp_mesh_ap_list_find_invalid stores 0 and 1, and this body stores 1. Both values are in domain.
+  - 0xb8 is MEMCMP.
+  - Promotable.
+- **esp_mesh_pm_tx_null_process** (address taken: esp_mesh_quick_funcs+132, installed by
+  esp_mesh_quick_funcs_init +0x172). The only reader is libpp pm.o pm_tx_null_data_done_process +0x44
+  (read only; libpp is not changed). It calls with a1 = its own a1 (the PS null-frame tx-done status,
+  nonzero there) and a2 = the pm byte .LANCHOR0+9 (a failure counter: pm_tx_null_data_done_process
+  +0x28c increments it, and +0x16a / +0x2a8 and pm_start clear it).
+  - 0x8 tests a1 == 1, that is whether the null frame was acknowledged. Both outcomes depend on the
+    radio channel.
+  - 0x36 tests a2 > 15: consecutive failures.
+  - 0x48 tests this body's own counter (+24, cleared at 0x20 / 0x52) > 23. That is the run of failures
+    before pm_stop.
+  - All in domain. Promotable.
+- **mesh_ps_control_set_awake** (a0 = .LANCHOR19, from esp_mesh_process_ps_awake):
+  - 0x8 tests g_mesh_ie+17, the child count (see conflict_discnx).
+  - 0x20 tests bit 8 of the child slot word (+36+4i). mesh_child_set_ps_duty sets it and
+    mesh_child_clr_ps_duty clears it, as a child's PS duty IE arrives or goes (peer-controlled).
+  - 0x46 is the loop over 10 slots.
+  - Promotable.
+- **mesh_nwk_duty_check_duration_expire** (a0 = duration in minutes; a1:a2 = start time in us):
+  - Callers: esp_mesh_ps_duty_cycle_get_process, esp_mesh_root_process_duty_duration_expire and
+    mesh_nwk_duty_process_remaining. Each reads the duration from esp_mesh_ps_duty (+3..+6).
+  - That field is written by esp_mesh_ps_duty_cycle_set_process. Its callers are
+    esp_mesh_parse_ps_ie +0x254 (rx path: the duration a peer sends, any value),
+    mesh_nwk_duty_process_remaining, and the address-taken quick-funcs slot (the
+    esp_mesh_set_network_duty_cycle path: app value, -1 allowed for the root).
+  - 0x0 (`bltz`): -1 versus a non-negative duration.
+  - 0x42 / 0x46 / 0x4a: the 64-bit compare of elapsed time against duration*60e6. The high word is
+    nonzero from 72 minutes up. Both outcomes of each test are in domain, because the duration is
+    peer- or app-chosen and elapsed time grows.
+  - Promotable.
+- **ieee80211_recv_mesh_duty_signaling** (quick-funcs slot +172, set by esp_mesh_quick_funcs_init
+  +0xdc):
+  - The only reader is libnet80211 ieee80211_public_action_recv_mesh_awake (read only). It is
+    registered by ieee80211_mesh_quick_init as the public-action (4, 9) receive handler, and calls
+    with a0 = received action frame + 5. So every byte the body tests is peer-controlled.
+  - 0x26 esp_mesh_check_vnd_ie and 0x34 is_esp_mesh_duty_signaling: validity of the peer element.
+  - 0x9a / 0xda: the peer's sequence word versus .LANCHOR32, which this body sets to the last
+    accepted peer sequence at +0xea. Newer, equal and older all occur.
+  - 0xa2: the peer count byte, zero or nonzero.
+  - 0x5e is MEMCMP.
   - Promotable.
 
 ## Open in this group
