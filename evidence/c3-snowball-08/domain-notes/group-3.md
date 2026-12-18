@@ -225,6 +225,84 @@ The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 
     error returns are 0x3002 (mode check), 258 (NULL output, impossible here since the caller
     passes &stack+4) and -1. Both arms are in domain.
   - Promotable.
+- TOPO: g_mesh_topology. The public esp_mesh_set_topology +0x14 stores its argument
+  (MESH_TOPO_TREE or MESH_TOPO_CHAIN), and esp_mesh_init +0x21a stores 0 (tree). Both arms are in
+  domain.
+- MAXLAYER: g_mesh_max_layer (mesh.o .data, .LANCHOR7). The public esp_mesh_set_max_layer +0x22
+  stores its argument, and esp_mesh_init +0x20a stores the default.
+- CONN-SLOT: g_mesh_conn is the 10-slot child-connection array (64 bytes a slot); +6 bit 0 is
+  "slot in use". Children connect and disconnect, so used and empty slots both occur.
+- **esp_mesh_get_routing_table** (public):
+  - 0xf2 (`bltu size, table_size*6`) compares the application's buffer size with the routing-table
+    size, so both arms are in domain;
+  - 0x156 is CONN-SLOT;
+  - 0x1a0 (`bne i,10`) is the loop over the 10 slots. It has no exit inside the loop, so every call
+    takes both arms;
+  - the rest is LOG.
+  - Promotable.
+- **mesh_scan_done_process_weak**:
+  - 0x1a (`beqz is_mesh_last_parent(addr)`): it returns 0 for NULL, and otherwise
+    memcmp(addr, last-parent) == 0 && memcmp(last-parent, current) != 0, which depends on data;
+  - 0x48/0x8c are TOPO;
+  - the rest is LOG/MEMCMP.
+  - Promotable.
+- Argument-chain candidates for the next review batch, not notes (they need argaddr v3, which is
+  unreviewed):
+  - esp_mesh_send_rtable_request 0x8: the argument is slot 44(sp) of esp_mesh_nwk_redundant_route,
+    whose only reaching store at the call (+0xcc) is +0x7e `sw a1` with a1 = entry a0 + 10. That a0
+    is review 07's non-NULL site 0xc. The stores at +0xfc/+0x17e are log timestamps after the call.
+  - mesh_malloc_rmv_announcement 0x2a: the sole caller, mesh_pack_rmv_announcement+0x2a, passes
+    its own a1 or &stack+30.
+- AP-IE: field +92 of an AP-list record (esp_mesh_ap_enqueue, mesh_common.o) points to the
+  record's private copy of the scanned AP's 58-byte vendor mesh IE. +0x17a stores it only when the
+  source record has one (allocated, otherwise left NULL), and esp_mesh_ap_list_clear +0x9a zeroes
+  it. Plain router APs have no mesh IE and mesh nodes do, so NULL and non-NULL both occur in scans.
+- SELECT-NULL: mesh_select_parent, mesh_select_router and mesh_nwk_process_nvs_settings return an
+  AP-list record, or an explicit 0 (`li a0,0`) when nothing suitable was found (for example after
+  an empty scan). Both are in domain.
+- IE17: g_mesh_ie+0x11. mesh_nwk_process_child_event +0x6a stores a value it computes over the
+  child table, and mesh_nwk_check_layer / process_conflict_discnx / process_no_parent /
+  nwk_task_main / esp_mesh_ie_init store 0. Both zero and nonzero are in domain.
+- **esp_mesh_set_parent_candidate_config** (caller: esp_mesh_parent_select, with a0 = the
+  selected record):
+  - 0x0 is SELECT-NULL;
+  - 0x28 is AP-IE;
+  - 0x32 is TOPO;
+  - the rest is LOG.
+  - Promotable.
+- **esp_mesh_is_switch_parent** (caller: esp_mesh_parent_select, with a0 = the selected record):
+  - 0x28 is AP-IE;
+  - 0x96 is is_mesh_last_parent (data, see mesh_scan_done_process_weak);
+  - the rest is LOG/TOPO/MEMCMP.
+  - Promotable.
+- **mesh_update_current_parent**:
+  - 0xc (a0 NULL?): mesh_select_router +0x30 passes a literal 0 on one path, and the other callers
+    pass records or &stack+84. Both arms are in domain;
+  - 0xe0 is AP-IE;
+  - 0xfa is TOPO;
+  - the rest is LOG.
+  - Promotable.
+- **mesh_topo_get_ttl** (callers: esp_mesh_wifi_recv_cb, the rx path; esp_mesh_delivery_toSelf;
+  mesh_tx_cb):
+  - 0x8 is TOPO;
+  - 0x22 (option type byte == 6) and 0x34 (16-bit option length == 2): a1 points at the mesh packet
+    option header (frame + 42, or + 28 in tx_cb). Its contents come from mesh packets, received
+    from other nodes or built locally, so both arms are in domain.
+  - Promotable.
+- **mesh_nwk_check_layer** (callers: mesh_nwk_process_ie_change and mesh_nwk_task_main; a0 = a layer
+  from a received IE byte or from the manual network config):
+  - 0x1a / 0xac compare it with MAXLAYER, so both arms are in domain;
+  - 0x30 is IE17;
+  - the rest is LOG.
+  - Promotable.
+- **esp_mesh_remove_children**:
+  - 0x20 (a1 == 0?): esp_mesh_nwk_task_deinit passes 0 (from esp_mesh_deinit), and
+    mesh_nwk_task_main passes &stack+208 through mesh_nwk_process_leaf. Both arms are in domain;
+  - 0xa0 (esp_mesh_remove_child() != 0): it returns -1 for a CONN-SLOT that is not in use and 0
+    after removing a child, so both occur;
+  - 0x128 (`bne i,10`) is the loop over the child slots;
+  - the rest is LOG.
+  - Promotable.
 
 ## Open in this group
 
