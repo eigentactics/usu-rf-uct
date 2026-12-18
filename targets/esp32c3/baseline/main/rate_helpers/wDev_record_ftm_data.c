@@ -16,7 +16,8 @@ void wDev_record_ftm_data(void *context, void *frame)
         wDev_record_ftm_data_local(context, frame);
 }
 #else
-extern void wDev_record_ftm_data_local(void *);
+/* Retail tail-calls the local function with a0-a1 untouched, and it reads a1 (the frame) (argfix batch, 2026-12-17). */
+extern void wDev_record_ftm_data_local(void *rx_info, void *frame);
 
 void wDev_record_ftm_data(void *context, void *frame)
 {
@@ -24,6 +25,6 @@ void wDev_record_ftm_data(void *context, void *frame)
 
     /* On little-endian RV32, the halfword mask selects bits in byte 0. */
     if ((bytes[0] & 0xf0u) == 0xd0u && (bytes[4] & 1u) == 0)
-        wDev_record_ftm_data_local(context);
+        wDev_record_ftm_data_local(context, frame);
 }
 #endif

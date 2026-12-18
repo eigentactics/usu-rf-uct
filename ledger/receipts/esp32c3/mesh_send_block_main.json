@@ -8,7 +8,7 @@
  },
  "branch_coverage": "4/50",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "partial",
  "fixture": {
   "cases": 25,
-  "digest": "01d466d29370a1676c0ed4a52c4ca9c0449a3d0ea07909bcf13f41edf1467d2d"
+  "digest": "33f1bff2f561d131a084f04b59655f849ff0779a14c9ea887a3fec188693a4a5"
  },
  "historical": false,
  "ledger_key": "mesh_send_block_main",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "a86764377ff00a728c4afb433643940ddaa112e63d7bf97dd36c7ce43970590e",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "33f1bff2f561d131a084f04b59655f849ff0779a14c9ea887a3fec188693a4a5",
+  "recorded_in_commit": "20e0f07cc6fae5a2320820a6945c6bcd21b797e0"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/mesh_send_block_main.c",
-  "published_sha256": "736899182274fb2996acada32387c3eea7ae428c0ed7445ce82c10ee237dcccc",
-  "sha256": "736899182274fb2996acada32387c3eea7ae428c0ed7445ce82c10ee237dcccc"
+  "published_sha256": "620b1b95da43669cd8c7f0ffaaf11aaed69f9009f8ffa5335e34c63b49f43ace",
+  "sha256": "620b1b95da43669cd8c7f0ffaaf11aaed69f9009f8ffa5335e34c63b49f43ace"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

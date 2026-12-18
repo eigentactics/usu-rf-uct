@@ -19,7 +19,9 @@ extern void mesh_send_block_deinit(void);
 extern void esp_mesh_send_sem_signal(void);
 extern void esp_mesh_free_context(void *, const char *, unsigned);
 extern void esp_mesh_discard_context(void *, uint32_t, const char *, unsigned);
-extern uint32_t esp_mesh_process_txupQ_pending(unsigned);
+/* Retail passes the message's context (message+12, lw a1,56(sp) at +0x60) as the second argument,
+ * which esp_mesh_process_txupQ_pending reads (argfix batch, 2026-12-17). */
+extern uint32_t esp_mesh_process_txupQ_pending(unsigned, void *);
 extern uint32_t esp_mesh_available_txupQ_num(const uint8_t *, void *);
 extern uint32_t esp_mesh_push_to_tcpip_queue(uint8_t **, uint32_t);
 extern uint32_t esp_mesh_push_to_tx_queue(uint8_t **, uint32_t);
@@ -161,7 +163,7 @@ uint32_t mesh_send_block_main(void)
             send_block_flush_mbox = flush_queue;
 
             if (flush_queue != NULL) {
-                if (esp_mesh_process_txupQ_pending(tid) != 0)
+                if (esp_mesh_process_txupQ_pending(tid, context) != 0)
                     block_pandora_log(423);
 
                 block_queue_fn send = (block_queue_fn)g_osi_funcs_p[OSI_QUEUE_SEND];
