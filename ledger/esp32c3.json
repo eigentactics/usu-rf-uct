@@ -30525,10 +30525,10 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave41-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pp_create_task (libpp.a(pp.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (board reach was not yet shown before 2026-12-06)) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt.",
+      "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (board reach was not yet shown before 2026-12-06)) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 C3 snowball 07: partial -> strong (7/8 -> 8/8: 0xea s_wifi_queue re-read runs both ways with a read_seq case, the rev101 mask-ROM ppTask exit tail clearing it after pp_task_hdl; every counted arm in domain, evidence/c3-snowball-07/strength/DOMAINS.md).",
       "strict_logs": true,
-      "branch_coverage": "7/8",
-      "evidence_strength": "partial",
+      "branch_coverage": "8/8",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/pp_create_task.json",
       "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller ic_create_wifi_task"
