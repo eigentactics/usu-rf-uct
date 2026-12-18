@@ -116,3 +116,18 @@ esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties and esp_mesh_set_type.
 - The other arms are in `domain-notes/group-3.md` (STARTED, INITED, NWK-INITED, PTR, LOG).
 - Graded at b16cc931, after narrowing three verify.py exemption entries to the sites that are still
   one-way (all reviewed infeasible).
+
+## Pointer-argument NULL tests: 58 sites reviewed infeasible (infeasible-review-07)
+
+- These are 58 sites in 44 bodies (`tools/infeasible_sites.json`, reviewer "infeasible-review-07").
+  Each tests a pointer parameter that no real caller can pass as NULL. Every direct call passes a
+  stack address, the address of a defined object, or a caller parameter proven non-NULL the same
+  way, plus a constant below 2048. The function's address is never taken.
+- The reviewer re-derived every call argument with backward slices and its own controls.
+  - 51 sites passed under the narrow rule the coordinator gave the reviewer
+    (`infeasible-review-07/approved-sites.txt`).
+  - The other 7 (`infeasible-review-07/rejected-sites.txt`) were rejected only under that narrow
+    rule. The reviewer verified their facts independently, and the coordinator ruled the wider
+    rule sound on 2026-12-18: parameter plus a constant c < 2048, and chains through proven
+    parameters. The reason is that no C3 address plus such a c wraps to 0. So all 58 count, and
+    the 7 carry that note in `review_notes`.

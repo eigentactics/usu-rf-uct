@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# body site | reason (reviewer rule: call arguments must be addi R,sp,c / mv R,sp / lui+addi HI20/LO12 of the same defined symbol / the caller's own parameter where that caller has an approved site on it)
+esp_mesh_ap_enqueue 0x10 | mesh_add_invalid_rc+0xac passes its own a0 unchanged; mesh_add_invalid_rc has no approved site on a0 (its only claimed-style test is on a1). Semantically non-NULL: mesh_add_invalid_rc is never address-taken (2 R_RISCV_CALL only) and both callers (_mesh_find_root_competitor+0x224, mesh_is_last_rc_existing+0x8e) pass &.LANCHOR53 (.bss.s_vote_invalid_list). Rejected under the stated chain rule only.
+esp_mesh_ap_list_find 0xc | esp_mesh_ap_enqueue+0xb0 passes its own a0, and esp_mesh_ap_enqueue 0x10 is rejected (cascade from the line above).
+esp_mesh_monitor_nonassociated_children 0xe | esp_mesh_refresh_routing_table+0x38e passes s7, defined only by `addi s7,a0,14` at +0xee (a0 = entry a0, approved site 0x36). Param+14 is not an accepted definition.
+esp_mesh_send_rtable_ack 0x14 | esp_mesh_nwk_redundant_route+0x14c passes a1, defined only by `addi a1,a0,10` at +0x76 (a0 = entry a0, approved site 0xc). Param+10 is not an accepted definition.
+mesh_nwk_remove_conflict_roots 0x14 | mesh_nwk_check_conflict_roots+0x11c and +0x176 pass s2, defined only by `addi s2,s1,4` at +0xda (s1 = entry a1, approved site 0x12). Param+4 is not an accepted definition.
+mesh_send_roots_fixed 0x8 | mesh_nwk_check_conflict_roots+0x184 passes s2 = `addi s2,s1,4` (+0xda). Param+4.
+mesh_send_roots_stop 0x8 | mesh_nwk_check_conflict_roots+0x18e passes s2 = `addi s2,s1,4` (+0xda). Param+4.
