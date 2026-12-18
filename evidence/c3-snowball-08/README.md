@@ -131,3 +131,15 @@ esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties and esp_mesh_set_type.
     rule sound on 2026-12-18: parameter plus a constant c < 2048, and chains through proven
     parameters. The reason is that no C3 address plus such a c wraps to 0. So all 58 count, and
     the 7 carry that note in `review_notes`.
+
+## Promotions: 7 bodies partial -> strong after review 07 (2026-12-18)
+
+mesh_send_roots_gone, mesh_send_roots_stop, mesh_send_roots_fixed, mesh_set_io_process,
+esp_mesh_push_to_ack_state_queue, esp_mesh_push_to_xmit_state_queue and esp_mesh_push_to_rx_queue.
+- The pointer-argument NULL test in each is in review 07.
+- The other arms are in `domain-notes/group-3.md`. That includes the 2026-12-18 rulings on queue
+  full (OS-adapter queue send with timeout 0) and on a NULL mailbox handle from a deinit race.
+  push_to_rx_queue 0xbc is "the rx queue is full": its mailbox depth is 64, set at
+  esp_mesh_rx_task_init +0x3a.
+- Graded at 709936e3, after narrowing those 7 bodies' verify.py exemption entries to their remaining
+  one-way sites.
