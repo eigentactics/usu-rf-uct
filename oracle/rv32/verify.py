@@ -143,6 +143,16 @@ READ_SEQ_TARGETS = frozenset({
     # coordinator 2026-12-18), so the budget runs out and 0xc0 falls through to the list dump.
     "wDev_AppendRxBlocks",
 })
+# Opt-in hang outcome (coordinator ruling 2026-12-18, COORDINATOR-NOTES.md): for these bodies a
+# case may end at an assert's self-jump (`j .`, c.j 0 or jal x0,0). The run stops there and records
+# a ("hang",) marker as its terminal outcome (tools/leaf-campaign/verify.py), so retail and the
+# candidate must both reach a hang, after the same calls (the wifi_log assert line included).
+# Every other body runs exactly as before (tools/test_hang_outcome.py).
+HANG_TARGETS = frozenset({
+    # 0xae's fall-through (osi+472 NULL after osi+400 != 0): wifi_log line 89, then `j .`. In domain
+    # by the xTaskAbortDelay ruling (review 21).
+    "pm_coex_recalculate_wifi_time_slice",
+})
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
 # poll loop whose budget runs out in a case needs the whole budget emulated.
 INSTRUCTION_BOUNDS = {
@@ -782,6 +792,9 @@ class Machine(shared.Machine):
         self.read_seq, self._read_seq_n = None, {}
         if name in INSTRUCTION_BOUNDS:
             self.instruction_bound = INSTRUCTION_BOUNDS[name]
+        self.hang_at = None
+        if name in HANG_TARGETS:
+            self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self.hang_check, begin=1, end=0)
         if name in READ_SEQ_TARGETS:
             # After every family read model, before record_mmio_load: the sequence wins.
             self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self.read_seq_read, begin=1, end=0)
@@ -1062,6 +1075,13 @@ class Machine(shared.Machine):
         if cnt >= 2:
             val = 0xffffffff if cnt == 2 else (0 if cnt == 3 else (((cnt - 3) & 0xff) * 0x01010101))
             cpu.mem_write(address, val.to_bytes(4, "little"))
+
+    def hang_check(self, cpu, address, size, user_data):
+        """HANG_TARGETS only: stop at a self-jump (c.j 0 = 0xa001, jal x0,0 = 0x0000006f)."""
+        word = int.from_bytes(cpu.mem_read(address, size), "little")
+        if (size == 2 and word == 0xa001) or (size == 4 and word == 0x0000006f):
+            self.hang_at = address
+            cpu.emu_stop()
 
     def read_seq_read(self, cpu, access, address, size, value, user_data):
         seq = self.read_seq.get(address) if self.read_seq else None
@@ -1379,6 +1399,7 @@ class Machine(shared.Machine):
         self.mmio_reads = getattr(args[1], "mmio_reads", None) if TARGETS[self.name][3] == "wave53" else None
         if self.name in READ_SEQ_TARGETS:
             self.read_seq, self._read_seq_n = getattr(args[1], "read_seq", None), {}
+        self.hang_at = None  # per run: set only by hang_check (HANG_TARGETS bodies)
         if TARGETS[self.name][3] == "wave47":
             # The opt-in model triggers are read from the case's memory once, before the
             # run, so code under test cannot change its own stubs' behaviour.
@@ -6251,7 +6272,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x79e: infeasible: 0x278 already rejected authmode > 9, and cfg+100 is rewritten only to 3 (0x24a)
         "wifi_softap_set_config": {0x586, 0x598, 0x79e},  # libnet80211: 3 one-way, not reached by fixture cases (no case_search.py config)
         "hal_crypto_set_key_entry": {0x3a},  # libpp: 1 one-way, not reached by case_search.py search
-        "pm_coex_recalculate_wifi_time_slice": {0xae},  # libpp: (a) assert/hang exit 0xae
         "esf_buf_alloc_dynamic": {0x1d6},  # libpp: 1 one-way, not reached by case_search.py search
         # 0xf6: infeasible: re-read of .LANCHOR7+97, which 0x3c found non-zero on the only path to .L810
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path

@@ -196,6 +196,12 @@ class Machine:
         self.entry_regs = tuple(regs)
         # Opt-in per-target bound (rv32 verify.py INSTRUCTION_BOUNDS); 500000 everywhere else.
         cpu.emu_start(self.entry, STOP, count=getattr(self, "instruction_bound", 500000))
+        # Opt-in hang outcome (rv32 verify.py HANG_TARGETS): a hook stopped the run at a self-jump
+        # (an assert's `j .`). The run ends there: return value 0, a ("hang",) marker appended to
+        # the call trace, and no preserved-register check (the frame never unwinds). Unset
+        # everywhere else, so every other target runs exactly as before.
+        if getattr(self, "hang_at", None) is not None:
+            return (0, bytes(cpu.mem_read(ARENA, ARENA_BYTES)), tuple(self.band_calls) + (("hang",),))
         if cpu.reg_read(rv.UC_RISCV_REG_PC) != STOP:
             raise ValueError("function failed to return within the instruction bound")
         spoiled = [i for i in PRESERVED if cpu.reg_read(rv.UC_RISCV_REG_X0 + i) != regs[i]]

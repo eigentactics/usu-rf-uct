@@ -748,6 +748,24 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w31.RET_MAP["osi_slot_472"], pack("<I", slot_byte)),
             ])
             yield item if force == 1 else (item[0], domain_label.label(item[1], not_forced))
+        # 0xae's fall-through: osi+472 (_coex_schm_get_phase_by_idx) returns NULL after osi+400
+        # (_coex_status_get) returned non-zero. In domain (review 21): the scan task's portMAX_DELAY
+        # take in coex_schm_lock can be aborted by xTaskAbortDelay, the lock fails and the lookup
+        # returns NULL. The body logs line 89 and spins at `j .`; verify.py HANG_TARGETS ends the run
+        # there as a hang outcome.
+        yield case((1000, 0, 1), [
+            *base,
+            (arena + 0x890, pack("<I", 5000)),
+            (slot_byte, b"\x02"),
+            (arena + 0x2000 + 14, bytes([0])),
+            (arena + 0x2000 + 64, pack("<I", 2000)),
+            (arena + 0x2000 + 96, pack("<II", 100, 0)),
+            (w31.RET_MAP["osi_slot_400"], pack("<I", 1)),
+            (w31.RET_MAP["pm_coex_schm_overall_period_get"], pack("<I", 2)),
+            (w31.RET_MAP["osi_slot_440"], pack("<I", 50)),
+            (w31.RET_MAP["osi_slot_444"], pack("<I", 2)),
+            (w31.RET_MAP["osi_slot_472"], pack("<I", 0)),
+        ])
         return
     if name == "pm_coex_update_wifi_time_slice_state":
         for s400, now_lo, now_hi, force, g120, g124, b543, g568, g572 in (
