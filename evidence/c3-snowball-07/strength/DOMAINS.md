@@ -74,3 +74,59 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
     and which tasks at priority 15 or below reach it, is open.
   - Settling it needs the execution context of every reader path and the priority of every writer
     path, including `esp_mesh_set_type` from application tasks.
+  - **Findings, 2026-12-18 (later the same day): the reader does not run below the network task.**
+    - Data and raw TX reach `ppTxPkt` only through the Wi-Fi task: `esp_wifi_internal_tx`,
+      `esp_wifi_internal_tx_by_ref`, `esp_wifi_mesh_tx` and `ieee80211_output` call
+      `ieee80211_output_do`, which calls `ieee80211_post_hmac_tx`. That function calls `pp_post`
+      (queue to the Wi-Fi task); `esp_wifi_80211_tx` does the same.
+    - `ieee80211_output_process`, `ieee80211_output_raw_process` and `ieee80211_output_pending_eb`
+      are the handlers that run there.
+    - The management `ic_tx_pkt` callers are net80211 state-machine, timer and RX handlers. The
+      other `ppProcessWaitingQueue` callers (`ppDisableQueue`, `pm_stop`,
+      `pm_tx_null_data_done_process`, `ppProcessWaitQ`) are pp-internal.
+    - So `pm_allow_tx` runs in the Wi-Fi task at priority 23, and `mesh_nwk_task_main` (15) cannot
+      preempt it.
+    - The public mesh APIs write `g_mesh_is_root` in the caller's task (`esp_mesh_set_type`,
+      `esp_mesh_set_parent`) only when the mesh network is not initialised or not running
+      (`esp_mesh_is_nwk_inited`, `esp_mesh_is_nwk_running`); while it runs, they post to the
+      network task (`mesh_set_io_process`).
+    - That makes 0x38's other arm a candidate for an infeasibility proof rather than a case. The
+      proof still needs to show that `g_mesh_is_started` (0x18) cannot be 1 while the network task
+      is not running, and to cover every reader path.
+
+## pp_create_task (pp.o), 8/8
+
+- Callers: `ic_create_wifi_task`, from `wifi_init_in_caller_task` (libnet80211, inside
+  `esp_wifi_init`). It is not in the ROM table, and ROM has no copy. It creates the Wi-Fi task with
+  ROM's `ppTask`: `esp32c3.rom.ld` assigns `ppTask = 0x40001720`, which takes precedence over the
+  archive's definition. The priority is the adapter's maximum task priority minus 2 (23).
+- Writers of `s_wifi_queue`, a ROM-reserved word at 0x3fcdf92c:
+  - `pp_create_task` (0x9a, 0xf6) and `pp_delete_task_manually` (0x3a), from the reviewer's store
+    scan over every C3 archive;
+  - archive `ppTask` (`.wifi0iram.8` 0x104);
+  - mask-ROM `ppTask`'s exit tail in all three revisions: rev0 0x4003fda8, rev3 0x4004086a, rev101
+    0x40042dec.
+- The ROM exit tail gives `s_pp_task_del_sem` first, which is what `pp_delete_task` waits on, so
+  `esp_wifi_deinit` can return while the tail is still to run. The tail then deletes the queue and
+  clears `s_wifi_queue` and `pp_task_hdl`, in this order:
+  - rev0 and rev3: `s_wifi_queue`, then `pp_task_hdl`;
+  - **rev101: `pp_task_hdl`, then `s_wifi_queue`.**
+- 0x36, `pp_task_hdl` non-zero at entry: the old task has not finished its tail when the next
+  `esp_wifi_init` starts. This is in domain: `esp_wifi_deinit` has returned, and a caller at priority
+  23 or above runs before the old task. `pp_create_task` then deletes the old task at 0x5a.
+- 0x64, `s_wifi_queue` non-zero at entry: the same window. The old queue is deleted at 0x88.
+- 0x9e (queue wrapper NULL), 0xca (the wrapper's `xQueueCreate` handle NULL:
+  `esp_adapter.c` `wifi_create_queue` stores it unchecked), 0x11e (semaphore creation fails) and
+  0x168 (task creation does not return pdPASS): resource exhaustion, in domain.
+- 0xfe, `s_pp_task_create_sem` non-zero on the cleanup path: set at 0x11a when the semaphore was
+  created, zero when it was not.
+- 0xea, `s_wifi_queue` re-read on the cleanup path after the store at 0x9a:
+  - non-zero: the cleanup paths above.
+  - **zero (the `read_seq` case):** rev101 only. The old task clears `pp_task_hdl` and is
+    time-sliced out (`configUSE_TIME_SLICING` 1) by a caller at the same priority (23) that has
+    returned from `esp_wifi_deinit` and is in `esp_wifi_init`. That caller sees no old task (no
+    delete at 0x5a), stores the new queue at 0x9a, and fails a creation; the old task's next store
+    clears `s_wifi_queue` before the re-read at 0xe6.
+  - In rev0 and rev3 the arm is infeasible. While the old task still has `s_wifi_queue` to clear,
+    `pp_task_hdl` is still set, and 0x5a deletes the old task before 0x9a.
+  - Concurrency is in domain (ruling 1), and rev101 is a C3 revision in the field.

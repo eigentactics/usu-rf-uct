@@ -130,6 +130,8 @@ READ_SEQ_TARGETS = frozenset({
     # A global another task changes between two reads in the body: pm_allow_tx's
     # g_mesh_is_root (mesh network task).
     "pm_allow_tx",
+    # pp_create_task's s_wifi_queue re-read (0xea): the rev101 mask-ROM ppTask exit tail.
+    "pp_create_task",
 })
 # Opt-out only: body name -> (written reason, ((lo, hi), ...) inclusive address ranges whose
 # loads are left out of the comparison for that body). Empty: the whole-ledger survey found
@@ -6252,7 +6254,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppCalTxAMPDULength": {0x210},  # libpp: (a) assert/hang exit 0x210
         "ppTxPkt": {0x8c},  # libpp: (a) assert/hang exit 0x8c
         "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac
-        "pp_create_task": {0xea},  # libpp: 1 one-way, not reached by case_search.py search
         "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
         "ppRxFragmentProc": {0x404},  # libpp: 1 one-way, not reached by case_search.py search

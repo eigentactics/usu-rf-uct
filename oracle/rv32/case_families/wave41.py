@@ -1130,6 +1130,19 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["osi_slot_60"], pack("<I", take_r)),
                 (w41.RET_MAP["osi_slot_376"], pack("<I", q_r)),
             ])
+        # 0xea: s_wifi_queue (arena + 0x2670) re-read on the cleanup path after the store at 0x9a.
+        # In the rev101 mask ROM, ppTask's exit clears pp_task_hdl before s_wifi_queue, after giving
+        # s_pp_task_del_sem; a caller at the Wi-Fi task's priority that calls esp_wifi_deinit and
+        # then esp_wifi_init can be time-sliced out between those stores, so this call sees no old
+        # task (no delete at 0x5a) and the old task's last store clears the new queue pointer
+        # (evidence/c3-snowball-07/strength/DOMAINS.md). Reads: 0x60 sees 0, 0xe6 sees 0
+        # (verify.py read_seq); the queue's handle is NULL, so the cleanup path runs.
+        yield _targets.with_read_seq(case((), [
+            *pp_base,
+            (arena + 0x190c, pack("<I", 0)),
+            (arena + 0x2670, pack("<II", 0, 0)),
+            (w41.RET_MAP["osi_slot_376"], pack("<I", arena + 0x190c)),
+        ]), {arena + 0x2670: [0, 0]})
         return
     if name == "pp_post":
         for ev, isr, q_r, q_cnt, scnt, used in (
