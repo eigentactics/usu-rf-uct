@@ -8,7 +8,7 @@
  },
  "branch_coverage": "2/2",
  "coverage": "candidate",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "strong",
  "fixture": {
   "cases": 7,
-  "digest": null
+  "digest": "d4bf59e73beb3d598dd9e40d139ff457cff5b0533f3a01d08a6ee725eec08275"
  },
  "historical": false,
  "ledger_key": "wDev_record_ftm_data",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "26633c3c2e63c4ad5051c0d6fe6fe7c87391c6cd087e795d2fc9665a1eb0d7e0",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "d4bf59e73beb3d598dd9e40d139ff457cff5b0533f3a01d08a6ee725eec08275",
+  "recorded_in_commit": "642deca21887948a67730a75ec3a943e64e2d80d"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/wDev_record_ftm_data.c",
-  "published_sha256": "aace6635295daceb0963353699243e08d601350a2104f3d9beb04e29ab0f7654",
-  "sha256": "aace6635295daceb0963353699243e08d601350a2104f3d9beb04e29ab0f7654"
+  "published_sha256": "c2bd0e9c426fc5dd22bde9c63ffe5879788a4ac217819b3d7b726db3df5a8ad0",
+  "sha256": "c2bd0e9c426fc5dd22bde9c63ffe5879788a4ac217819b3d7b726db3df5a8ad0"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

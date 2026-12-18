@@ -8,7 +8,7 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "strong",
  "fixture": {
   "cases": 32,
-  "digest": null
+  "digest": "e068502e3cd6a595b5e295f0847b0fe9dfe4b4bd1fe04895fafafc87d41f2c67"
  },
  "historical": false,
  "ledger_key": "pm_beacon_misc_process",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "e068502e3cd6a595b5e295f0847b0fe9dfe4b4bd1fe04895fafafc87d41f2c67",
+  "recorded_in_commit": "642deca21887948a67730a75ec3a943e64e2d80d"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_beacon_misc_process.c",
-  "published_sha256": "ff67fa64a29577298a8f117455eea22a6d30038d6333c1f461728e07c9b78c6c",
-  "sha256": "ff67fa64a29577298a8f117455eea22a6d30038d6333c1f461728e07c9b78c6c"
+  "published_sha256": "7690cdcc573d5581887f8b3ee26be3c616bbdae60540a0dc6841087c04e15719",
+  "sha256": "7690cdcc573d5581887f8b3ee26be3c616bbdae60540a0dc6841087c04e15719"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }

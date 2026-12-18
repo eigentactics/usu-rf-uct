@@ -8,7 +8,7 @@
  },
  "branch_coverage": null,
  "coverage": "candidate",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "strong",
  "fixture": {
   "cases": 2,
-  "digest": null
+  "digest": "d4bf59e73beb3d598dd9e40d139ff457cff5b0533f3a01d08a6ee725eec08275"
  },
  "historical": false,
  "ledger_key": "wdev_is_mgmt_hwdecr_enabled",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "26633c3c2e63c4ad5051c0d6fe6fe7c87391c6cd087e795d2fc9665a1eb0d7e0",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "d4bf59e73beb3d598dd9e40d139ff457cff5b0533f3a01d08a6ee725eec08275",
+  "recorded_in_commit": "642deca21887948a67730a75ec3a943e64e2d80d"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/wdev_is_mgmt_hwdecr_enabled.c",
-  "published_sha256": "c4df0a312d145f596abf1cac5ef4fa9cfed650a9784c9618a6fa970903e13ac7",
-  "sha256": "c4df0a312d145f596abf1cac5ef4fa9cfed650a9784c9618a6fa970903e13ac7"
+  "published_sha256": "85e80a02e5093b6a0903dd249f64fe4a45cda9573436fb37ce345077d737311c",
+  "sha256": "85e80a02e5093b6a0903dd249f64fe4a45cda9573436fb37ce345077d737311c"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
