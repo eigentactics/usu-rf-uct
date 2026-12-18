@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+freq_get_i2c_data	0xf8	jr	a4
+set_pbus_mem	0x1e6	jr	a5

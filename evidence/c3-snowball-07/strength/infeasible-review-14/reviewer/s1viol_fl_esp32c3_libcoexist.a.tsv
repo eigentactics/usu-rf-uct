@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+coex_schm_status_bit_clear	0x32	jr	a4
+coex_schm_status_bit_set	0x44	jr	a4

@@ -1,0 +1,191 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <ppTxPkt>:
+   0:	lw	a5,44(a0)
+   2:	addi	sp,sp,-32
+   4:	sw	s0,24(sp)
+   6:	mv	s0,a0
+   8:	lw	a0,16(a5)
+   a:	sw	s1,20(sp)
+   c:	sw	ra,28(sp)
+   e:	srli	a0,a0,0x13
+  10:	andi	a0,a0,1
+  12:	sw	s2,16(sp)
+  14:	mv	s1,a1
+  16:	auipc	ra,0x0
+  1a:	jalr	ra # 16 <ppTxPkt+0x16>
+  1e:	lw	a5,44(s0)
+  20:	bnez	a0,62 <.L800>
+  22:	lw	a4,16(a5)
+  24:	lui	a3,0x0
+  28:	mv	a3,a3
+  2c:	srli	a4,a4,0x13
+  2e:	andi	a4,a4,1
+  30:	li	a2,2
+  32:	li	a1,64
+  36:	li	a0,6
+  38:	auipc	ra,0x0
+  3c:	jalr	ra # 38 <ppTxPkt+0x38>
+
+00000040 <.L801>:
+  40:	mv	a0,s0
+  42:	lbu	s1,26(s0)
+  46:	auipc	ra,0x0
+  4a:	jalr	ra # 46 <.L801+0x6>
+  4e:	li	a0,1
+  50:	bne	s1,a0,134 <.L799>
+  54:	sw	a0,12(sp)
+  56:	auipc	ra,0x0
+  5a:	jalr	ra # 56 <.L801+0x16>
+  5e:	lw	a0,12(sp)
+  60:	j	134 <.L799>
+
+00000062 <.L800>:
+  62:	lw	a5,4(a5)
+  64:	li	a4,7
+  66:	li	a3,4
+  68:	andi	a1,a5,15
+  6c:	bltu	a4,a1,88 <.L802>
+  70:	li	a4,9
+  72:	srl	a4,a4,a1
+  76:	andi	a4,a4,1
+  78:	li	a3,2
+  7a:	bnez	a4,88 <.L802>
+  7c:	li	a4,2
+  7e:	li	a3,3
+  80:	bgeu	a4,a1,88 <.L802>
+  84:	sltiu	a3,a1,6
+
+00000088 <.L802>:
+  88:	srli	a5,a5,0x4
+  8a:	andi	a5,a5,15
+  8c:	beq	a5,a3,b8 <.L803>
+  90:	lui	a4,0x0
+  94:	lui	a3,0x0
+  98:	lui	a1,0x1
+  9a:	li	a5,917
+  9e:	mv	a4,a4
+  a2:	mv	a3,a3
+  a6:	li	a2,1
+  a8:	addi	a1,a1,-2048 # 800 <.L300+0x7c>
+  ac:	li	a0,6
+  ae:	auipc	ra,0x0
+  b2:	jalr	ra # ae <.L802+0x26>
+
+000000b6 <.L804>:
+  b6:	j	b6 <.L804>
+
+000000b8 <.L803>:
+  b8:	mv	a0,s0
+  ba:	auipc	ra,0x0
+  be:	jalr	ra # ba <.L803+0x2>
+  c2:	mv	a0,s0
+  c4:	auipc	ra,0x0
+  c8:	jalr	ra # c4 <.L803+0xc>
+  cc:	li	s2,1
+  ce:	beq	a0,s2,40 <.L801>
+  d2:	lw	a1,44(s0)
+  d4:	lw	a0,36(s0)
+  d6:	auipc	ra,0x0
+  da:	jalr	ra # d6 <.L803+0x1e>
+  de:	mv	a0,s0
+  e0:	auipc	ra,0x0
+  e4:	jalr	ra # e0 <.L803+0x28>
+  e8:	mv	a0,s0
+  ea:	auipc	ra,0x0
+  ee:	jalr	ra # ea <.L803+0x32>
+  f2:	bnez	a0,16c <.L805>
+  f4:	lui	a5,0x60035
+  f8:	lw	a4,44(s0)
+  fa:	lw	a5,0(a5)
+  fc:	li	a2,48
+ 100:	sw	a5,24(a4)
+ 102:	lui	a5,0x0
+ 106:	lw	a3,0(a5) # 0 <ppTxPkt>
+ 10a:	lw	a5,16(a4)
+ 10c:	sw	zero,40(s0)
+ 110:	srli	a5,a5,0x14
+ 112:	andi	a5,a5,15
+ 114:	mul	a5,a5,a2
+ 118:	add	a5,a5,a3
+ 11a:	lw	a5,36(a5)
+ 11c:	sw	s0,0(a5)
+ 11e:	lw	a5,16(a4)
+ 120:	srli	a5,a5,0x14
+ 122:	andi	a5,a5,15
+ 124:	mul	a5,a5,a2
+ 128:	add	a3,a3,a5
+ 12a:	addi	a5,s0,40
+ 12e:	sw	a5,36(a3)
+ 130:	bnez	s1,140 <.L806>
+
+00000132 <.L818>:
+ 132:	li	a0,0
+
+00000134 <.L799>:
+ 134:	lw	ra,28(sp)
+ 136:	lw	s0,24(sp)
+ 138:	lw	s1,20(sp)
+ 13a:	lw	s2,16(sp)
+ 13c:	addi	sp,sp,32
+ 13e:	ret
+
+00000140 <.L806>:
+ 140:	lw	a0,4(a4)
+ 142:	srli	a0,a0,0x4
+ 144:	andi	a0,a0,15
+ 146:	auipc	ra,0x0
+ 14a:	jalr	ra # 146 <.L806+0x6>
+ 14e:	beqz	a0,132 <.L818>
+ 150:	lw	a5,44(s0)
+ 152:	lw	s0,24(sp)
+ 154:	lw	ra,28(sp)
+ 156:	lw	a0,4(a5)
+ 158:	lw	s1,20(sp)
+ 15a:	lw	s2,16(sp)
+ 15c:	srli	a0,a0,0x4
+ 15e:	li	a1,0
+ 160:	andi	a0,a0,15
+ 162:	addi	sp,sp,32
+ 164:	auipc	t1,0x0
+ 168:	jr	t1 # 164 <.L806+0x24>
+
+0000016c <.L805>:
+ 16c:	bne	a0,s2,1ae <.L809>
+ 170:	lui	a5,0x60035
+ 174:	lw	a3,44(s0)
+ 176:	lw	a5,0(a5)
+ 178:	sw	a5,24(a3)
+ 17a:	lui	a5,0x0
+ 17e:	lw	a4,0(a5) # 0 <ppTxPkt>
+ 182:	lw	a5,16(a3)
+ 184:	sw	zero,40(s0)
+ 188:	srli	a5,a5,0x13
+ 18a:	andi	a5,a5,1
+ 18c:	addi	a5,a5,102
+ 190:	slli	a5,a5,0x3
+ 192:	add	a5,a5,a4
+ 194:	lw	a5,8(a5)
+ 196:	sw	s0,0(a5)
+ 198:	lw	a5,16(a3)
+ 19a:	addi	s0,s0,40
+ 19e:	srli	a5,a5,0x13
+ 1a0:	andi	a5,a5,1
+ 1a2:	addi	a5,a5,102
+ 1a6:	slli	a5,a5,0x3
+ 1a8:	add	a4,a4,a5
+ 1aa:	sw	s0,8(a4)
+ 1ac:	j	132 <.L818>
+
+000001ae <.L809>:
+ 1ae:	li	a5,2
+ 1b0:	bne	a0,a5,132 <.L818>
+ 1b4:	lui	a3,0x0
+ 1b8:	mv	a3,a3
+ 1bc:	li	a2,2
+ 1be:	li	a1,64
+ 1c2:	li	a0,6
+ 1c4:	auipc	ra,0x0
+ 1c8:	jalr	ra # 1c4 <.L809+0x16>
+ 1cc:	j	40 <.L801>
+

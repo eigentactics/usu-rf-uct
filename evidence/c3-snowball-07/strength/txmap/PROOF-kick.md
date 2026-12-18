@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # `ppTxPkt` kick argument is always 1: 0x130 → 0x132 infeasible (libpp `pp.o`)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. No lemma
+Approved by independent review 14 (`../infeasible-review-14/REVIEW.md`); this version folds in its
+corrections. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. No lemma
 dependency, and no task or priority assumption.
 
 ## Site
@@ -21,14 +22,15 @@ dependency, and no task or priority assumption.
 - 0x130 has no label. It is reached only by falling through from 0xf2 (`bnez a0,.L805` not taken),
   on the straight path 0xf4–0x12e.
 - The calls between 0x14 and 0x130 must preserve `s1`, which is callee-saved:
-  - `ic_interface_enabled` and `ppCalFrameTimes` are bound to ROM in `rom.ld`. `ppProcTxSecFrame` is
-    bound to ROM in eco7 only.
-    - In rev0, rev3 and rev101 none of the three ROM bodies writes `s1`, except rev101
-      `ppCalFrameTimes`, which saves it once and restores it once.
+  - `ic_interface_enabled`, `ppTxProtoProc` (`rom.ld` 0x40001728; the retail ELF shows
+    `A 40001728`) and `ppCalFrameTimes` are bound to ROM in `rom.ld`. `ppProcTxSecFrame` is bound to
+    ROM in eco7 only. That makes four ROM-bound callees before 0x130.
+    - In rev0, rev3 and rev101 none of the four ROM bodies writes `s1`, except rev101
+      `ppCalFrameTimes`, which saves it once and restores it once (review 14:
+      `reviewer/romf_rev*_*.dis`, `s1viol_rev*.tsv`).
     - They contain no direct calls; anything they call through a table is compiled code that follows
       the psABI.
-  - `ppTxProtoProc`, `rcGetSched`, `ppMapTxQueue` and the libpp `ppProcTxSecFrame` are GCC-compiled
-    libpp code.
+  - `rcGetSched`, `ppMapTxQueue` and the libpp `ppProcTxSecFrame` are GCC-compiled libpp code.
 
 ## Every caller passes 1
 
@@ -38,7 +40,7 @@ dependency, and no task or priority assumption.
 
 | Caller | `a1` |
 |---|---|
-| `ieee80211_output_pending_eb` 0x3e | `li a1,1`. In retail this function is ROM-bound, so the flash copy is not linked anyway. |
+| `ieee80211_output_pending_eb` 0x3e | `li a1,1`. In retail the symbol resolves to ROM 0x40001864 (retail `c3_diagnostic.map` line 44914; the flash `.text.ieee80211_output_pending_eb` is listed under "Discarded input sections", line 9162). Either way it passes 1. |
 | `ieee80211_output_process` 0x26c | `li a1,1` |
 | `ieee80211_output_raw_process` 0x15c | `li a1,1` |
 | `ieee80211_pm_tx_null_process` 0x84 | `li a1,1` |
@@ -56,7 +58,13 @@ dependency, and no task or priority assumption.
       the branches back to `…+0x28` (rev0 0x400434f8 `bnez` and 0x40043502 `j`; rev3 0x40043ca0 `bnez` and 0x40043caa `j`).
     - No instruction between there and the `jalr` writes `a1`.
 
-**Completeness of the ROM search.** Review 09's `romflow` over `pp_wdev_funcs`
+**Evidence.** The ROM callers and the slot-172 search come from review 14's own CFG scan
+(`../infeasible-review-14/reviewer/scan*_rev*.tsv`, `all172_rev*.txt`, `peb_rev*.dis`,
+`iop_rev*.dis`, `wdev_funcs_init.dis`). `listing.txt` in this folder belongs to `PROOF-txmap.md` and
+does not cover this proof. Review 14's mutation control (`li a1,1` → `li a1,0` at three real sites)
+is caught.
+
+**Completeness of the ROM search (my own check, which agrees).** Review 09's `romflow` over `pp_wdev_funcs`
 (`../infeasible-review-10/reviewer/romflow-wdev-rev*.json`) finds `off=172` only in those two
 functions. Its `UNRESOLVED_LO` sites are untracked pointer loads (`-1704(...)`), so after them I
 listed every ROM function that both loads the table pointer and does a `lw …,172(…)`. Besides the two

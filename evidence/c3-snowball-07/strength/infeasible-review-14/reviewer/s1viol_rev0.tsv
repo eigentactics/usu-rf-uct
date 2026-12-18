@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+UartDwnLdProc	0x4004b396	jr	a5
+UartSecureDwnLdProc	0x4004b662	jr	a5
+__divdf3	0x40054260	jr	a4
+__divsf3	0x40056514	jr	a4
+__muldf3	0x40054ba4	jr	a1
+__mulsf3	0x40056a38	jr	a4
+_interrupt_handler	0x40001d10	tail-j-out	1074077632
+_interrupt_handler	0x40001d28	tail-j-out	1074077796
+check_condCOUNTER.4108	0x40049210	jalr	zero
+ets_efuse_write_key	0x400461de	jr	a5
+ets_run_flash_bootloader	0x40049972	jalr	zero
+jd_prepare	0x40049e22	jr	a5
+longjmp	0x400319cc	ret	
+main	0x40047706	jalr	zero
+main	0x40047776	jalr	zero
+main	0x400477fa	jalr	zero
+ppTask	0x4003fd78	jr	a5
+r_hci_cmd_received	0x40009660	jr	a5
+r_hci_send_2_host	0x4000855c	jr	a5
+r_hci_tx_start	0x40009030	jr	a5
+r_llc_loc_con_upd_proc_continue	0x4000b954	jr	a5
+r_llc_loc_encrypt_proc_continue	0x4000e606	jr	a5
+r_llc_loc_phy_upd_proc_continue	0x4001208c	jr	a5
+r_llc_rem_con_upd_proc_continue	0x4000bd2a	jr	a5
+r_llc_rem_encrypt_proc_continue	0x4000e9ac	jr	a5
+r_lld_adv_start	0x40017eb2	jr	a5
+r_lld_test_start	0x4002a718	jr	a5
+spi_slave_download	0x40051800	jr	a5
+tinfl_decompress	0x400346bc	jr	a2

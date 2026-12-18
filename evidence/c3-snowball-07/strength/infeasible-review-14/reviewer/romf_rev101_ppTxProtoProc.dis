@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+40041974 <ppTxProtoProc>:
+40041974:	lw	a4,44(a0)
+40041976:	lw	a3,4(a0)
+40041978:	lw	a5,0(a4)
+4004197a:	lw	a1,4(a3)
+4004197c:	slli	a3,a5,0xd
+40041980:	mv	a2,a1
+40041982:	bgez	a3,4004198a <ppTxProtoProc+0x16>
+40041986:	addi	a2,a1,8
+4004198a:	lbu	a3,4(a2)
+4004198e:	andi	a3,a3,1
+40041990:	beqz	a3,40041998 <ppTxProtoProc+0x24>
+40041992:	ori	a5,a5,2
+40041996:	sw	a5,0(a4)
+40041998:	lbu	a3,0(a2)
+4004199c:	li	a6,8
+4004199e:	lw	a5,0(a4)
+400419a0:	andi	a0,a3,12
+400419a4:	bne	a0,a6,400419d4 <ppTxProtoProc+0x60>
+400419a8:	andi	a3,a3,112
+400419ac:	li	a0,64
+400419b0:	beq	a3,a0,400419d0 <ppTxProtoProc+0x5c>
+400419b4:	ori	a5,a5,8
+400419b8:	sw	a5,0(a4)
+400419ba:	lw	a5,0(a4)
+400419bc:	slli	a4,a5,0xd
+400419c0:	bgez	a4,400419ce <ppTxProtoProc+0x5a>
+400419c4:	lhu	a5,22(a2)
+400419c8:	srli	a5,a5,0x4
+400419ca:	sb	a5,2(a1)
+400419ce:	ret
+400419d0:	andi	a5,a5,-9
+400419d2:	j	400419b8 <ppTxProtoProc+0x44>
+400419d4:	bnez	a0,400419ba <ppTxProtoProc+0x46>
+400419d6:	andi	a3,a3,240
+400419da:	li	a0,80
+400419de:	bne	a3,a0,400419f0 <ppTxProtoProc+0x7c>
+400419e2:	andi	a3,a5,2
+400419e6:	bnez	a3,400419ba <ppTxProtoProc+0x46>
+400419e8:	lui	a3,0x8000
+400419ec:	or	a5,a5,a3
+400419ee:	j	400419b8 <ppTxProtoProc+0x44>
+400419f0:	li	a0,64
+400419f4:	bne	a3,a0,400419ba <ppTxProtoProc+0x46>
+400419f8:	andi	a3,a5,2
+400419fc:	bnez	a3,400419ba <ppTxProtoProc+0x46>
+400419fe:	lui	a3,0x1
+40041a00:	addi	a3,a3,-2048 # 800 <RvExcFrameSize+0x770>
+40041a04:	j	400419ec <ppTxProtoProc+0x78>

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+400436dc <ic_interface_enabled>:
+400436dc:	lui	a5,0x3fce0
+400436e0:	lw	a5,-1712(a5) # 3fcdf950 <wDevCtrl_ptr>
+400436e4:	lbu	a5,49(a5)
+400436e8:	srl	a0,a5,a0
+400436ec:	andi	a0,a0,1
+400436ee:	ret

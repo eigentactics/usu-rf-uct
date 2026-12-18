@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+40041890 <ppProcTxSecFrame>:
+40041890:	lw	a7,44(a0)
+40041894:	li	a2,8
+40041896:	mv	a3,a0
+40041898:	lw	a4,16(a7)
+4004189c:	lw	a1,36(a0)
+4004189e:	li	a5,4
+400418a0:	srli	a4,a4,0x8
+400418a2:	andi	a4,a4,15
+400418a4:	addi	a4,a4,-1
+400418a6:	zext.b	a4,a4
+400418aa:	bltu	a2,a4,400418bc <ppProcTxSecFrame+0x2c>
+400418ae:	lui	a5,0x3ff1c
+400418b2:	addi	a5,a5,-1772 # 3ff1b914 <vshci_msg_handler_tab+0xf4>
+400418b6:	add	a4,a4,a5
+400418b8:	lbu	a5,0(a4)
+400418bc:	lw	a2,8(a3)
+400418be:	slli	a0,a5,0x10
+400418c2:	lhu	a4,22(a3)
+400418c6:	lw	a5,0(a2)
+400418c8:	lui	a6,0x1
+400418ca:	srli	a0,a0,0x10
+400418cc:	addi	a6,a6,-1 # fff <RvExcFrameSize+0xf6f>
+400418ce:	srli	a5,a5,0xc
+400418d0:	add	a4,a4,a0
+400418d2:	and	a5,a5,a6
+400418d6:	slli	a4,a4,0x10
+400418d8:	slli	a5,a5,0x10
+400418da:	srli	a4,a4,0x10
+400418dc:	srli	a5,a5,0x10
+400418de:	sh	a4,22(a3)
+400418e2:	add	a5,a5,a0
+400418e4:	and	a5,a5,a6
+400418e8:	lw	a0,0(a2)
+400418ea:	slli	a5,a5,0x10
+400418ec:	lui	a6,0xff001
+400418f0:	srli	a5,a5,0x10
+400418f2:	addi	a6,a6,-1 # ff000fff <SPIMEM0+0x9effdfff>
+400418f4:	and	a0,a0,a6
+400418f8:	slli	a5,a5,0xc
+400418fa:	or	a5,a5,a0
+400418fc:	sw	a5,0(a2)
+400418fe:	lw	a5,0(a7)
+40041902:	slli	a0,a5,0xd
+40041906:	bgez	a0,4004196a <ppProcTxSecFrame+0xda>
+4004190a:	li	a0,1
+4004190c:	beqz	a1,40041968 <ppProcTxSecFrame+0xd8>
+4004190e:	lw	a5,4(a3)
+40041910:	lui	a0,0x20000
+40041914:	lw	a2,0(a5)
+40041916:	or	a2,a2,a0
+40041918:	sw	a2,0(a5)
+4004191a:	lw	a2,4(a5)
+4004191c:	lhu	a5,20(a3)
+40041920:	lui	a0,0xffffc
+40041922:	lw	a3,0(a2)
+40041924:	addi	a5,a5,-8
+40041926:	add	a5,a5,a4
+40041928:	lui	a4,0x4
+4004192a:	addi	a4,a4,-1 # 3fff <RvExcFrameSize+0x3f6f>
+4004192c:	and	a5,a5,a4
+4004192e:	slli	a5,a5,0x10
+40041930:	srli	a5,a5,0x10
+40041932:	and	a3,a3,a0
+40041934:	and	a4,a4,a5
+40041936:	or	a4,a4,a3
+40041938:	sw	a4,0(a2)
+4004193a:	lhu	a4,126(a1)
+4004193e:	addi	a1,a5,3
+40041942:	li	a3,0
+40041944:	bge	a1,a4,40041952 <ppProcTxSecFrame+0xc2>
+40041948:	sub	a5,a4,a5
+4004194c:	srai	a5,a5,0x2
+4004194e:	zext.b	a3,a5
+40041952:	lw	a5,0(a2)
+40041954:	lui	a4,0x20000
+40041958:	addi	a4,a4,-1 # 1fffffff <RvExcFrameSize+0x1fffff6f>
+4004195a:	sb	a3,4(a2)
+4004195e:	sb	a3,5(a2)
+40041962:	and	a5,a5,a4
+40041964:	sw	a5,0(a2)
+40041966:	li	a0,0
+40041968:	ret
+4004196a:	lw	a5,0(a2)
+4004196c:	lui	a4,0x40000
+40041970:	or	a5,a5,a4
+40041972:	j	40041964 <ppProcTxSecFrame+0xd4>

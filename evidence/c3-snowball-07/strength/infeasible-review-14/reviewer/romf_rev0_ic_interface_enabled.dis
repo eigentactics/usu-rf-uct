@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+40042f16 <ic_interface_enabled>:
+40042f16:	lui	a5,0x3fce0
+40042f1a:	lw	a5,-1712(a5) # 3fcdf950 <wDevCtrl_ptr>
+40042f1e:	lbu	a5,49(a5)
+40042f22:	srl	a0,a5,a0
+40042f26:	andi	a0,a0,1
+40042f28:	ret
+
+Disassembly of section .wifi0iram.3:

@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+400434a8 <ieee80211_output_pending_eb>:
+400434a8:	addi	sp,sp,-16
+400434aa:	sw	s0,8(sp)
+400434ac:	lui	s0,0x3fce0
+400434b0:	addi	s0,s0,-1952 # 3fcdf860 <g_ic_ptr>
+400434b4:	lw	a5,0(s0)
+400434b6:	sw	ra,12(sp)
+400434b8:	sw	s1,4(sp)
+400434ba:	lw	a5,420(a5)
+400434be:	sw	s2,0(sp)
+400434c0:	beqz	a5,40043504 <ieee80211_output_pending_eb+0x5c>
+400434c2:	lui	s1,0x3fce0
+400434c6:	addi	s1,s1,-1940 # 3fcdf86c <net80211_funcs>
+400434ca:	lui	s2,0x3fce0
+400434ce:	j	400434da <ieee80211_output_pending_eb+0x32>
+400434d0:	lw	a4,172(a2)
+400434d4:	sw	zero,40(a5)
+400434d8:	jalr	a4
+400434da:	lw	a5,0(s1)
+400434dc:	lw	a5,8(a5)
+400434de:	jalr	a5
+400434e0:	li	a1,1
+400434e2:	beqz	a0,40043504 <ieee80211_output_pending_eb+0x5c>
+400434e4:	lw	a4,0(s0)
+400434e6:	lw	a5,420(a4)
+400434ea:	mv	a0,a5
+400434ec:	beqz	a5,40043504 <ieee80211_output_pending_eb+0x5c>
+400434ee:	lw	a3,40(a5)
+400434f0:	lw	a2,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+400434f4:	sw	a3,420(a4)
+400434f8:	bnez	a3,400434d0 <ieee80211_output_pending_eb+0x28>
+400434fa:	addi	a3,a4,420
+400434fe:	sw	a3,424(a4)
+40043502:	j	400434d0 <ieee80211_output_pending_eb+0x28>
+40043504:	lw	ra,12(sp)
+40043506:	lw	s0,8(sp)
+40043508:	lw	s1,4(sp)
+4004350a:	lw	s2,0(sp)
+4004350c:	li	a0,0
+4004350e:	addi	sp,sp,16
+40043510:	ret
+
+Disassembly of section .wifi0iram.3:

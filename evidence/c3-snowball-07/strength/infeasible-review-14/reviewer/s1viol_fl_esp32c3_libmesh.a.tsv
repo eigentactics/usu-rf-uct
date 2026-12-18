@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+esp_mesh_nvs_operate	0xac	jr	a5
+esp_mesh_send	0x52a	jr	a5
+esp_mesh_tx_task_init	0x130	jr	a5
+mesh_check_tid_mbox_full	0x6c	jr	a5
+mesh_nwk_task_main	0x244	jr	a5
+mesh_wifi_event_cb	0x1e8	jr	a5
+mesh_wifi_event_cb	0x6c	jr	a5
