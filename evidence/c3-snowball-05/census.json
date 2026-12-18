@@ -1,0 +1,3749 @@
+{
+ "archive": "libphy.a",
+ "archives_searched": [
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+  "components/esp_coex/lib/esp32c3/libcoexist.a",
+  "components/esp_phy/lib/esp32c3/libbtbb.a",
+  "components/esp_phy/lib/esp32c3/libbttestmode.a",
+  "components/esp_phy/lib/esp32c3/libphy.a",
+  "components/esp_phy/lib/esp32c3/librftest.a",
+  "components/esp_wifi/lib/esp32c3/libcore.a",
+  "components/esp_wifi/lib/esp32c3/libespnow.a",
+  "components/esp_wifi/lib/esp32c3/libmesh.a",
+  "components/esp_wifi/lib/esp32c3/libnet80211.a",
+  "components/esp_wifi/lib/esp32c3/libpp.a",
+  "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+  "components/esp_wifi/lib/esp32c3/libwapi.a",
+  "components/openthread/lib/esp32c3/libopenthread_br.a"
+ ],
+ "bodies": {
+  "RFChannelSel": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_set_chan"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "ant_btrx_cfg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:ant_rx_cfg"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1067: ant_btrx_cfg = 0x40002264;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "ant_rx_cfg"
+   ]
+  },
+  "ant_bttx_cfg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:ant_tx_cfg"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1066: ant_bttx_cfg = 0x40002260;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "ant_tx_cfg"
+   ]
+  },
+  "ant_dft_cfg": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_ant_update"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1063: ant_dft_cfg = 0x40002254;",
+    "components/esp_phy/src/phy_common.c:339: ant_dft_cfg(def_ant);",
+    "components/esp_phy/include/esp_private/phy.h:188: void ant_dft_cfg(bool default_ant);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "wifi_ant_update"
+   ]
+  },
+  "ant_rx_cfg": {
+   "callers": [],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/src/phy_common.c:341: ant_rx_cfg(rx_auto, rx_ant0, rx_ant1);",
+    "components/esp_phy/include/esp_private/phy.h:200: void ant_rx_cfg(bool auto_en, uint8_t ant0, uint8_t ant1);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "ant_tx_cfg": {
+   "callers": [],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/src/phy_common.c:340: ant_tx_cfg(tx_ant0);",
+    "components/esp_phy/include/esp_private/phy.h:194: void ant_tx_cfg(uint8_t ant0);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "ant_wifirx_cfg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:ant_rx_cfg",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_ant_update"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1065: ant_wifirx_cfg = 0x4000225c;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "ant_rx_cfg",
+    "wifi_ant_update"
+   ]
+  },
+  "ant_wifitx_cfg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:ant_tx_cfg",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_ant_update"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1064: ant_wifitx_cfg = 0x40002258;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "ant_tx_cfg",
+    "wifi_ant_update"
+   ]
+  },
+  "bb_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "bias_dreg_i2c_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_reg_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "bias_dreg_i2c_set.part.0": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_reg_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_bbtop_wakeup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_enter_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_exit_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_readReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_writeReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_get_i2c_hostid",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_phy_i2c_init1",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom_set_txcap_reg"
+   ],
+   "group": "whole"
+  },
+  "bias_reg_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init"
+   ],
+   "group": "whole"
+  },
+  "bt_chan_pwr_interp": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:bt_txpwr_freq"
+   ],
+   "group": "whole"
+  },
+  "bt_track_pll_cap": {
+   "callers": [
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:arch_main.o:ble_try_turn_on_pll_track",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:arch_main.o:ble_try_turn_on_pll_track",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_pq.o:rw_le_pq_master_test",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:ble_pll_track_refesh",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_pll_track_debug",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_set_chan"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/bt/controller/esp32c2/bt.c:183: extern void bt_track_pll_cap(void);",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1243: /* bt_track_pll_cap = 0x40002534;*/"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "bt_tx_gain_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "bt_tx_pwctrl_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:bt_tx_gain_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "bt_txdc_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:bt_tx_gain_init"
+   ],
+   "group": "whole"
+  },
+  "bt_txiq_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:bt_tx_gain_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "bt_txpwr_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:bt_tx_gain_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_set_bt_correct"
+   ],
+   "group": "whole"
+  },
+  "btbb_wifi_bb_cfg2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:phy_wifi_enable_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:ram1_fe_i2c_reg_renew",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:ram1_set_pbus_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom1_disable_wifi_agc",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom1_enable_wifi_agc",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom1_tx_paon_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_agc_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_bb_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_bt_filter_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_bt_tx_dig_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_open_i2c_xpd",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_phy_ant_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_phy_bbpll_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_phy_freq_mem_backup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_set_tx_dig_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_wifi_agc_sat_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_write_txrate_power_offset",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rx_11b_opt",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rx_agc_reg_opt"
+   ],
+   "group": "whole"
+  },
+  "chan14_mic_cfg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:chan14_mic_enable",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1053: chan14_mic_cfg = 0x4000222c;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "chan14_mic_enable",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_now_switch_channel_tx",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_connect_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "noise_init_check",
+    "phy_txtone_stop",
+    "rfrx_sat_check",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "s_ioctl_table",
+    "sc_recv_callback_ht40_ctrl",
+    "scan_connect_state",
+    "sw_chan_test",
+    "test_noise_floor",
+    "txpwr_backoff_test",
+    "wapi_neg_complete",
+    "wifi_init",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "chan14_mic_enable": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1052: chan14_mic_enable = 0x40002228;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "chip726_phyrom_version_num": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "chip_v7_set_chan": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:RFChannelSel",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_txtone_stop",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_chanfreq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:rx_table_track",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:ate_txframe_dut",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_noise_floor",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:phy_2480m_opt",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:burnin_test_func",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:crystal_test",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:noise_init_check",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_chan_noise",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_chan_noise_all",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_gain_comp",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:tx_chan_atten",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:txpwr_backoff_test"
+   ],
+   "group": "whole"
+  },
+  "chip_v7_set_chan_ana": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_dc"
+   ],
+   "group": "whole"
+  },
+  "chip_v7_set_chan_misc": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_api.o:esp_phy_apply_phy_init_data"
+   ],
+   "group": "whole"
+  },
+  "chip_v7_set_chan_offset": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:esp_chg_freqoff",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1217: chip_v7_set_chan_offset = 0x400024cc;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "correct_rfpll_offset": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:set_chan_freq_sw_start"
+   ],
+   "group": "whole"
+  },
+  "esp_tx_state_out": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1057: esp_tx_state_out = 0x4000223c;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "force_txrx_off": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:rx_table_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rfcal_track"
+   ],
+   "group": "whole"
+  },
+  "freq_get_i2c_data": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:freq_i2c_data_write"
+   ],
+   "group": "whole"
+  },
+  "freq_i2c_data_write": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:set_chan_freq_hw_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "freq_i2c_write_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:freq_i2c_data_write"
+   ],
+   "group": "whole"
+  },
+  "gen_rx_gain_table": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:set_rx_gain_table"
+   ],
+   "group": "whole"
+  },
+  "get_bias_ref_code": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_get_vdd33",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:set_chan_freq_hw_init"
+   ],
+   "group": "whole"
+  },
+  "get_chip_version": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "get_dc_value": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:module_test_print"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_en_retest"
+   ]
+  },
+  "get_fm_sar_dout": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:get_power_db"
+   ],
+   "group": "whole"
+  },
+  "get_iq_value": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_rfcal_data_check_value",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:module_test_print"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "get_max_power": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "get_phy_version_str": {
+   "callers": [],
+   "group": "whole"
+  },
+  "get_pll_ref_code": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "get_power_atten": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txiq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_cap_init"
+   ],
+   "group": "whole"
+  },
+  "get_power_db": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:meas_tone_pwr_db",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:get_power_atten",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_pwrctrl",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_txtone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "get_rc_dout": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:rc_cal"
+   ],
+   "group": "whole"
+  },
+  "get_rf_freq_cap": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1084: get_rf_freq_cap = 0x400022a8;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:52: get_rf_freq_cap = 0x40001180;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "get_rf_freq_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_xpd_tsens",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:set_chan_freq_hw_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "get_rfcal_rxiq_data": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_iq"
+   ],
+   "group": "whole"
+  },
+  "get_rfrx_sat": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_check"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "rfrx_sat_check"
+   ]
+  },
+  "get_sar_sig_ref": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:get_fm_sar_dout",
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:txtone_linear_pwr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:pocket_sar_power"
+   ],
+   "group": "whole"
+  },
+  "get_temp_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy"
+   ],
+   "group": "whole"
+  },
+  "get_tone_sar_dout": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:get_fm_sar_dout",
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:txtone_linear_pwr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:pwdet_ref_code",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_pwrctrl",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txcap",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "get_txcap_data": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan"
+   ],
+   "group": "whole"
+  },
+  "i2c_bbpll_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init"
+   ],
+   "group": "whole"
+  },
+  "mac_debug": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "meas_tone_pwr_db": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:67: meas_tone_pwr_db = 0x400011bc;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "noise_check_loop": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:WifiRxStart",
+    "esp_wifi/lib/esp32c3/libpp.a:pm.o:pm_noise_check"
+   ],
+   "group": "whole"
+  },
+  "pa_i2c_track": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "pbus_print": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:185: __attribute__((weak)) void pbus_print(void)",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:187: ESP_LOGE(\"\", \"pbus_print not in phylib\");",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:205: extern void pbus_print(void);",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:212: pbus_print();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "pbus_rx_dco_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_ftm_delay_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:rfrx_sat_cal_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:set_adc_rand",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:phy_rx_gain_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_iq",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_gain_comp"
+   ],
+   "group": "whole"
+  },
+  "pbus_rx_dco_cal_1step_new": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_dc"
+   ],
+   "group": "whole"
+  },
+  "phy_11p_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1061: phy_11p_set = 0x4000224c;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:329: phy_11p_set = 0x400015f8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_now_switch_channel_tx",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_connect_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "noise_init_check",
+    "phy_txtone_stop",
+    "rfrx_sat_check",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "s_ioctl_table",
+    "sc_recv_callback_ht40_ctrl",
+    "scan_connect_state",
+    "sw_chan_test",
+    "test_noise_floor",
+    "txpwr_backoff_test",
+    "wapi_neg_complete",
+    "wifi_init",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "phy_bbpll_en_usb": {
+   "callers": [],
+   "group": "whole"
+  },
+  "phy_bt_power_track": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1035: phy_bt_power_track = 0x400021e4;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_cal_print": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:module_test_cal_print"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:190: __attribute__((weak)) void phy_cal_print(void)",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:192: ESP_LOGE(\"\", \"phy_cal_print not in phylib\");",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:206: extern void phy_cal_print(void);",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:213: phy_cal_print();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_chan_dump_cfg": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libpp.a:if_hwctrl.o:ic_csi_set_config"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1068: phy_chan_dump_cfg = 0x40002268;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:47: phy_chan_dump_cfg = 0x2f801258;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:82: //phy_chan_dump_cfg = 0x4000114c;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:122: //phy_chan_dump_cfg = 0x40001174;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_wifi_set_csi_config"
+   ]
+  },
+  "phy_chan_filt_set": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libpp.a:if_hwctrl.o:ic_csi_set_config"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1072: phy_chan_filt_set = 0x40002278;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:52: phy_chan_filt_set = 0x2f80126c;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:88: phy_chan_filt_set = 0x40001164;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:127: phy_chan_filt_set = 0x40001188;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_wifi_set_csi_config"
+   ]
+  },
+  "phy_chan_pwr_backoff": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_change_channel": {
+   "callers": [
+    "esp_wifi/lib/esp32c3/libnet80211.a:wl_chm.o:chm_phy_change_channel.constprop.0"
+   ],
+   "group": "whole"
+  },
+  "phy_check_rx_sat": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "phy_close_pa": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1193: phy_close_pa = 0x4000246c;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:167: phy_close_pa = 0x2f801438;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:218: phy_close_pa = 0x40001374;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:194: phy_close_pa = 0x400013c8;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:257: phy_close_pa = 0x400013b8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_close_rf": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "phy_current_level_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1033: phy_current_level_set = 0x400021dc;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_delay_cal_phase": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_ftm_delay_cal"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_dig_ldo_cal": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_dig_reg_backup": {
+   "callers": [],
+   "group": "whole"
+  },
+  "phy_disable_low_rate": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_wifi/lib/esp32c3/libpp.a:hal_mac.o:hal_mac_disable_low_rate"
+   ],
+   "group": "whole"
+  },
+  "phy_eco_version_sel": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_phy/src/phy_init.c:903: phy_eco_version_sel(efuse_hal_chip_revision() / 100);",
+    "components/esp_phy/include/esp_private/phy.h:128: void phy_eco_version_sel(uint8_t chip_ver);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_enable_low_rate": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_wifi/lib/esp32c3/libpp.a:hal_mac.o:hal_mac_enable_low_rate"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1069: phy_enable_low_rate = 0x4000226c;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:48: phy_enable_low_rate = 0x2f80125c;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:84: phy_enable_low_rate = 0x40001154;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:82: phy_enable_low_rate = 0x400011f8;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:123: phy_enable_low_rate = 0x40001178;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "run_rftest_case",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "phy_fft_scale_force": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:174: phy_fft_scale_force = 0x2f801454;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:227: phy_fft_scale_force = 0x40001398;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:264: phy_fft_scale_force = 0x400013d4;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_force_rx_gain": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:175: phy_force_rx_gain = 0x2f801458;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:228: phy_force_rx_gain = 0x4000139c;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:265: phy_force_rx_gain = 0x400013d8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_force_rx_gain_trig": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:phy_check_rx_sat",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:ram_iq_est_enable"
+   ],
+   "group": "whole"
+  },
+  "phy_freq_correct": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan_offset"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1195: phy_freq_correct = 0x40002474;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:168: phy_freq_correct = 0x2f80143c;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:219: phy_freq_correct = 0x40001378;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:195: phy_freq_correct = 0x400013cc;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:258: phy_freq_correct = 0x400013bc;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "phy_freq_mem_backup": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1062: phy_freq_mem_backup = 0x40002250;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:330: phy_freq_mem_backup = 0x400015fc;",
+    "components/esp_phy/src/phy_init.c:580: phy_freq_mem_backup(false, s_mac_bb_pd_mem);",
+    "components/esp_phy/src/phy_init.c:595: phy_freq_mem_backup(true, s_mac_bb_pd_mem);",
+    "components/esp_phy/include/esp_private/phy.h:114: void phy_freq_mem_backup(bool backup_en, uint32_t *mem);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_freq_module_resetn": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:ram1_phy_dis_hw_set_freq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:rom1_phy_en_hw_set_freq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:wait_freq_set_busy",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "phy_ftm_delay_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_adc_rand": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1058: phy_get_adc_rand = 0x40002240;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_cca": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:263: phy_get_cca = 0x2f8015b8;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:331: phy_get_cca = 0x40001600;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:347: phy_get_cca = 0x400015a8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_cca_cnt": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:264: phy_get_cca_cnt = 0x2f8015bc;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:333: phy_get_cca_cnt = 0x40001608;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:348: phy_get_cca_cnt = 0x400015ac;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_fetx_delay": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_i2c_data": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init"
+   ],
+   "group": "whole"
+  },
+  "phy_get_mac_addr": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:97: phy_get_mac_addr = 0x2f801320;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:137: phy_get_mac_addr = 0x4000122c;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:90: phy_get_mac_addr = 0x400010f4;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_most_tpw": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_api.o:esp_wifi_get_max_tx_power",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_regdomain.o:ieee80211_regdomain_max_tx_power"
+   ],
+   "group": "whole"
+  },
+  "phy_get_noise_floor": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_get_rssi",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:267: phy_get_noise_floor = 0x2f8015c8;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:334: phy_get_noise_floor = 0x4000160c;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:350: phy_get_noise_floor = 0x400015b4;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_rf_cal_version": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:get_phy_version_str",
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_version_print",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_wr_cal_data"
+   ],
+   "group": "whole"
+  },
+  "phy_get_rfdata_num": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_romfunc_addr": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:phy_test_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:wifi_init"
+   ],
+   "group": "whole"
+  },
+  "phy_get_rssi": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:270: phy_get_rssi = 0x2f8015d4;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:335: phy_get_rssi = 0x40001610;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:352: phy_get_rssi = 0x400015bc;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_rx_gain": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_sig_phase": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_delay_cal_phase"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_tsens_value": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tsens.o:rom1_tsens_temp_read"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/linker.lf:53: phy_override:phy_get_tsens_value (noflash)",
+    "components/esp_phy/src/phy_override.c:95: int16_t phy_get_tsens_value(void)"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_set_bt_cali_data",
+    "esp_set_wifi_cali_data",
+    "phy_param_track",
+    "phy_xpd_tsens",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test",
+    "wifi_init"
+   ]
+  },
+  "phy_get_tx_rate": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_txpwr_param": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_get_vdd33": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:txpwr_offset",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "phy_i2c_bbtop_wakeup": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "phy_i2c_check": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:195: __attribute__((weak)) void phy_i2c_check(void)",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:197: ESP_LOGE(\"\", \"phy_i2c_check not in phylib\");",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:207: extern void phy_i2c_check(void);",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:214: phy_i2c_check();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_i2c_enter_critical": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:rom1_i2c_master_reset",
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:rom_set_chan_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set.part.0",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_bbtop_wakeup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_exit_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_readReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_writeReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_get_i2c_hostid",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_phy_i2c_init1",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom_set_txcap_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:51: IRAM_ATTR void phy_i2c_enter_critical(void)",
+    "components/esp_phy/src/phy_common.c:68: extern void phy_i2c_enter_critical(void);",
+    "components/esp_phy/src/phy_common.c:449: phy_i2c_enter_critical();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_now_switch_channel_tx",
+    "esp_phy_apply_phy_init_data",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_connect_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "noise_init_check",
+    "phy_txtone_stop",
+    "phy_xpd_tsens",
+    "rfrx_sat_check",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "s_ioctl_table",
+    "sc_recv_callback_ht40_ctrl",
+    "scan_connect_state",
+    "sw_chan_test",
+    "test_noise_floor",
+    "txpwr_backoff_test",
+    "wapi_neg_complete",
+    "wifi_init",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "phy_i2c_exit_critical": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:rom1_i2c_master_reset",
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:rom_set_chan_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set.part.0",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_bbtop_wakeup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_enter_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_readReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_writeReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_get_i2c_hostid",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_phy_i2c_init1",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom_set_txcap_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:56: IRAM_ATTR void phy_i2c_exit_critical(void)",
+    "components/esp_phy/src/phy_common.c:69: extern void phy_i2c_exit_critical(void);",
+    "components/esp_phy/src/phy_common.c:451: phy_i2c_exit_critical();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_now_switch_channel_tx",
+    "esp_phy_apply_phy_init_data",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_connect_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "noise_init_check",
+    "phy_txtone_stop",
+    "phy_xpd_tsens",
+    "rfrx_sat_check",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "s_ioctl_table",
+    "sc_recv_callback_ht40_ctrl",
+    "scan_connect_state",
+    "sw_chan_test",
+    "test_noise_floor",
+    "txpwr_backoff_test",
+    "wapi_neg_complete",
+    "wifi_init",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "phy_i2c_init2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set.part.0",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_bbtop_wakeup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_enter_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_exit_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_readReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_writeReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_get_i2c_hostid",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_phy_i2c_init1",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom_set_txcap_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init"
+   ],
+   "group": "whole"
+  },
+  "phy_init_flag": {
+   "callers": [],
+   "group": "whole"
+  },
+  "phy_init_param_set": {
+   "callers": [],
+   "group": "whole"
+  },
+  "phy_param_set": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_param_track": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1245: phy_param_track = 0x4000253c;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_param_track_tot": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:ram1_bt_track_pll_cap",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:ram_tx_pwctrl_background"
+   ],
+   "group": "whole"
+  },
+  "phy_reg_check": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:200: __attribute__((weak)) void phy_reg_check(void)",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:202: ESP_LOGE(\"\", \"phy_reg_check not in phylib\");",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:208: extern void phy_reg_check(void);",
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:215: phy_reg_check();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_rfcal_data_check": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_wr_cal_data"
+   ],
+   "group": "whole"
+  },
+  "phy_rfcal_data_check_value": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "phy_rfcal_data_sub": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_cal_data_backup"
+   ],
+   "group": "whole"
+  },
+  "phy_rx11blr_cfg": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1073: phy_rx11blr_cfg = 0x4000227c;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:53: phy_rx11blr_cfg = 0x2f801270;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:89: phy_rx11blr_cfg = 0x40001168;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:87: phy_rx11blr_cfg = 0x4000120c;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:128: phy_rx11blr_cfg = 0x4000118c;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_rx_band_set": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_rx_gain_check": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_rx_rifs_en": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1032: phy_rx_rifs_en = 0x400021d8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_rx_sense_set": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1191: phy_rx_sense_set = 0x40002464;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:165: phy_rx_sense_set = 0x2f801430;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:216: phy_rx_sense_set = 0x4000136c;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:192: phy_rx_sense_set = 0x400013c0;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:255: phy_rx_sense_set = 0x400013b0;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_rx_table_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "phy_set_11b_param": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_set_cca_cnt": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:303: phy_set_cca_cnt = 0x2f801658;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:332: phy_set_cca_cnt = 0x40001604;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:363: phy_set_cca_cnt = 0x400015e8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_set_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:ble_xtal_freq_cal",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:ate_txframe_dut",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:phy_2480m_opt",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:test_div_adc",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_2440m_opt"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1212: phy_set_freq = 0x400024b8;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld:309: phy_set_freq = 0x2f801670;",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:143: phy_set_freq = 0x400011c8;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_en_retest",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ]
+  },
+  "phy_set_mac_data": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_rfcal_data_check"
+   ],
+   "group": "whole"
+  },
+  "phy_set_most_tpw": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_basic.o:chan14_mic_cfg",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_ioctl.o:wifi_set_max_tpw"
+   ],
+   "group": "whole"
+  },
+  "phy_set_pwdet_power": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:61: void phy_set_pwdet_power(bool en)",
+    "components/esp_phy/src/phy_override.c:65: /* ignore repeated calls to phy_set_pwdet_power when the state is already correct */"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "phy_set_rate": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:WifiTxStart",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:pa_reg_opt"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_phy_wifi_tx",
+    "pa_reg_opt",
+    "run_rftest_case"
+   ]
+  },
+  "phy_set_rate_xiaomi": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_set_tsens_power": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_xpd_tsens",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tsens.o:rom2_tsens_read_init1"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_phy/src/phy_override.c:78: void IRAM_ATTR  phy_set_tsens_power(bool en)",
+    "components/esp_phy/src/phy_override.c:82: /* ignore repeated calls to phy_set_tsens_power when the state is already correct */"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "phy_xpd_tsens",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "phy_set_wifi_mode_only": {
+   "callers": [],
+   "group": "B",
+   "idf_refs": [
+    "components/esp_phy/include/esp_private/phy.h:58: void phy_set_wifi_mode_only(bool wifi_only);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_track_temp_debug": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_phy/src/phy_init_esp32hxx.c:115: phy_track_temp_debug(CONFIG_ESP_PHY_PLL_TRACK_TEMP_DEBUG_FLAG, CONFIG_ESP_PHY_PLL_TRACK_TEMP_DELTA);",
+    "components/esp_phy/src/phy_init.c:298: phy_track_temp_debug(CONFIG_ESP_PHY_PLL_TRACK_TEMP_DEBUG_FLAG, CONFIG_ESP_PHY_PLL_TRACK_TEMP_DELTA);",
+    "components/esp_phy/include/esp_private/phy.h:305: void phy_track_temp_debug(uint8_t debug_flag, uint8_t track_temp);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_tx_gain_print": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_txpwr_backoff": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_txtone_start": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_txtone_stop": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "phy_version_print": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:module_test_print",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rf_version_print"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_phy/src/phy_init_esp32hxx.c:43: extern void phy_version_print(void);",
+    "components/esp_phy/src/phy_init_esp32hxx.c:112: phy_version_print();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "phy_wait_freq_hw_hop_done": {
+   "callers": [],
+   "group": "whole"
+  },
+  "phy_wakeup_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "phy_wifi_enable_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "phy_xpd_tsens": {
+   "callers": [],
+   "group": "whole"
+  },
+  "pll_cap_print": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "pocket_sar_power": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "pwdet_code_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "pwdet_ref_code": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:pwdet_code_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init"
+   ],
+   "group": "whole"
+  },
+  "pwdet_tone_start": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:get_tone_sar_dout"
+   ],
+   "group": "whole"
+  },
+  "ram1_bt_track_pll_cap": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:bt_track_pll_cap"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "ram1_fe_i2c_reg_renew": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "ram1_phy_close_rf": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_xpd_tsens"
+   ],
+   "group": "whole"
+  },
+  "ram1_phy_dis_hw_set_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "ram1_phy_wakeup_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_xpd_tsens"
+   ],
+   "group": "whole"
+  },
+  "ram1_set_pbus_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "ram1_wifi_set_tx_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_chan_pwr_backoff",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_set_most_tpw",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan_misc",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rfcal_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom1_txpwr_cal_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:target_power_backoff",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_set_wifi_index",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_tx_gain",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:set_tx_power"
+   ],
+   "group": "whole"
+  },
+  "ram2_rfpll_cap_correct": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:ram2_rfpll_cap_track",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_set_chan"
+   ],
+   "group": "whole"
+  },
+  "ram2_rfpll_cap_track": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track_tot",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_tx_frame",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:phy_timer_funs_test"
+   ],
+   "group": "whole"
+  },
+  "ram_check_noise_floor": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "ram_iq_est_enable": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "ram_pbus_force_mode": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "ram_pkdet_vol_start": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "ram_pll_vol_cal": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "ram_tx_pwctrl_background": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:tx_pwctrl_background"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "rc_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "read_hw_noisefloor": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:set_rx_sense",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_noise_floor",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "register_chipv7_phy": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:crystal_test",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:phy_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:test_rf_cal_level"
+   ],
+   "group": "whole"
+  },
+  "register_chipv7_phy_init_param": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:RF_init_ram_sel",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:esp_chg_freqoff",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:set_tx_power",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_api.o:esp_phy_apply_phy_init_data"
+   ],
+   "group": "whole"
+  },
+  "restart_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_rfpll_freq"
+   ],
+   "group": "whole"
+  },
+  "rf_cal_data_backup": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_wr_cal_data"
+   ],
+   "group": "whole"
+  },
+  "rf_cal_data_recovery": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_rfcal_data_check_value",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rf_cal_level_check": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "rf_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "rfcal_pwrctrl": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_ict_stg0_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init_cal",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:tx_chan_atten"
+   ],
+   "group": "whole"
+  },
+  "rfcal_rxiq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:get_rfcal_rxiq_data"
+   ],
+   "group": "whole"
+  },
+  "rfcal_track": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track_tot",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "rfcal_txcap": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_cap_init"
+   ],
+   "group": "whole"
+  },
+  "rfcal_txiq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:bt_txiq_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:txiq_cal_init"
+   ],
+   "group": "whole"
+  },
+  "rfpll_cap_init_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_rfpll_freq"
+   ],
+   "group": "whole"
+  },
+  "rfpll_set_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:get_rf_freq_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_rfpll_freq"
+   ],
+   "group": "whole"
+  },
+  "rfrx_sat_cal_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "C",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "rfrx_sat_check": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "rfrx_sat_rst": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_check"
+   ],
+   "group": "whole"
+  },
+  "rfrx_sat_rst.part.1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_rst"
+   ],
+   "group": "whole"
+  },
+  "rom1_bt_get_tx_gain_new": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:rom1_bt_set_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom1_bt_set_tx_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom1_txpwr_cal_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:bt_tx_gain_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:target_power_backoff",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_set_bt_correct",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_ble_tx_gain",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "rom1_chip_i2c_readReg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_chip_i2c_writeReg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_disable_wifi_agc": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_enable_wifi_agc": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_get_chan_target_power": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_get_most_tpw",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:ram1_wifi_set_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom1_get_i2c_hostid": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_get_rate_fcc_index": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:59: rom1_get_rate_fcc_index = 0x40001a90;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003ee5a"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:59: rom1_get_rate_fcc_index = 0x40001a90;"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom1_i2c_master_reset": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy"
+   ],
+   "group": "whole"
+  },
+  "rom1_phy_en_hw_set_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_phy_i2c_init1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "rom1_read_sar2_code": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_set_noise_floor": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_tsens_temp_read": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_xpd_tsens",
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track_tot",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tsens.o:get_temp_init",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_tx_frame",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_set_bt_cali_data",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:esp_set_wifi_cali_data",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_pll_track",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "rom1_tx_paon_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom1_txpwr_cal_track": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom_bt_track_tx_power",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom_wifi_track_tx_power"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:83: rom1_txpwr_cal_track = 0x40001c08;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003e5b8"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:83: rom1_txpwr_cal_track = 0x40001c08;"
+   ],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "phy_param_track",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test",
+    "wifi_init"
+   ]
+  },
+  "rom1_wifi_get_tx_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:ram1_wifi_set_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom1_wifi_tx_dig_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_set_rate",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_set_rate_xiaomi",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:ram1_wifi_set_tx_gain",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom2_get_tx_gain_value1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:rom1_bt_get_tx_gain_new",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:rom1_wifi_get_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom2_pll_cap_mem_update": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:ram2_rfpll_cap_correct",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "rom2_read_pll_cap": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:get_rf_freq_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:set_chan_freq_sw_start",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:ram2_rfpll_cap_correct",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:rfpll_cap_init_cal"
+   ],
+   "group": "whole"
+  },
+  "rom2_temp_to_power1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom1_txpwr_cal_track"
+   ],
+   "group": "whole"
+  },
+  "rom2_tsens_read_init1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "rom2_ulp_code_track": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:ram2_rfpll_cap_track"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:110: rom2_ulp_code_track = 0x40001e28;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003e768"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:110: rom2_ulp_code_track = 0x40001e28;"
+   ],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "rom2_ulp_ext_code_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom2_ulp_code_track",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_optimize"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:111: rom2_ulp_ext_code_set = 0x40001e2c;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003e808"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:111: rom2_ulp_ext_code_set = 0x40001e2c;"
+   ],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "rom2_wait_hw_freq_busy_new": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:ram2_rfpll_cap_track"
+   ],
+   "group": "whole"
+  },
+  "rom2_write_pll_cap": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:get_rf_freq_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:ram2_rfpll_cap_correct",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:rfpll_cap_init_cal"
+   ],
+   "group": "whole"
+  },
+  "rom_agc_reg_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_bb_reg_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:26: rom_bb_reg_init = 0x40001a58;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1046: /* rom_bb_reg_init = 0x40001a58; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:55: rom_bb_reg_init = 0x40001a58;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1168: rom_bb_reg_init = 0x40002408;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1302: rom_bb_reg_init = 0x40006030;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4003b852",
+    "esp32c3_rev101_rom.elf": "4003d4ce",
+    "esp32c3_rev3_rom.elf": "4003c38c"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:26: rom_bb_reg_init = 0x40001a58;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:55: rom_bb_reg_init = 0x40001a58;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1046: /* rom_bb_reg_init = 0x40001a58; */"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom_bt_filter_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:63: rom_bt_filter_reg = 0x40001bd8;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1362: rom_bt_filter_reg = 0x40006300;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003d718",
+    "esp32c3_rev3_rom.elf": "4003abc4"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:63: rom_bt_filter_reg = 0x40001bd8;"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "phy_xpd_tsens",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom_bt_track_tx_power": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track_tot"
+   ],
+   "group": "whole"
+  },
+  "rom_bt_tx_dig_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:rom1_bt_set_tx_gain",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_ble_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom_i2c_sar2_init_code": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:bias_dreg_i2c_set.part.0",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_bbtop_wakeup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_enter_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:phy_i2c_exit_critical",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_readReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_chip_i2c_writeReg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_get_i2c_hostid",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom1_phy_i2c_init1",
+    "esp_phy/lib/esp32c3/libphy.a:phy_i2c.o:rom_set_txcap_reg"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:65: rom_i2c_sar2_init_code = 0x40001be0;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1364: rom_i2c_sar2_init_code = 0x40006318;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003c1c8",
+    "esp32c3_rev3_rom.elf": "4003ac08"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:65: rom_i2c_sar2_init_code = 0x40001be0;"
+   ],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_now_switch_channel_tx",
+    "esp_phy_apply_phy_init_data",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_connect_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "noise_init_check",
+    "phy_txtone_stop",
+    "phy_xpd_tsens",
+    "rfrx_sat_check",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "s_ioctl_table",
+    "sc_recv_callback_ht40_ctrl",
+    "scan_connect_state",
+    "sw_chan_test",
+    "test_noise_floor",
+    "txpwr_backoff_test",
+    "wapi_neg_complete",
+    "wifi_init",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "rom_index_to_txbbgain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_noise_check_loop": {
+   "callers": [],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:78: rom_noise_check_loop = 0x40001c14;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1377: rom_noise_check_loop = 0x400063b4;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003e1cc",
+    "esp32c3_rev3_rom.elf": "4003b530"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:78: rom_noise_check_loop = 0x40001c14;"
+   ],
+   "roots": []
+  },
+  "rom_open_i2c_xpd": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:31: rom_open_i2c_xpd = 0x40001af8;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1086: /* rom_open_i2c_xpd = 0x40001af8; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:63: rom_open_i2c_xpd = 0x40001af8;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1170: rom_open_i2c_xpd = 0x40002410;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1338: rom_open_i2c_xpd = 0x400061e0;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40039788",
+    "esp32c3_rev101_rom.elf": "4003d57e",
+    "esp32c3_rev3_rom.elf": "400397a6"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:31: rom_open_i2c_xpd = 0x40001af8;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:63: rom_open_i2c_xpd = 0x40001af8;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1086: /* rom_open_i2c_xpd = 0x40001af8; */"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom_pbus_xpd_tx_on": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_phy_ant_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32s2/ld/esp32s2.rom.ld:510: PROVIDE ( rom_phy_ant_init = 0x40009f48 );",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:82: rom_phy_ant_init = 0x40001c24;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1381: rom_phy_ant_init = 0x400063e4;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003d6b0",
+    "esp32c3_rev3_rom.elf": "4003b70c"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:82: rom_phy_ant_init = 0x40001c24;"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "phy_xpd_tsens",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom_phy_bbpll_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:ble_xtal_freq_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:register_chipv7_phy",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom1_txpwr_cal_track"
+   ],
+   "group": "whole"
+  },
+  "rom_phy_dig_reg_backup": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_dig_reg_backup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_freq_mem_backup"
+   ],
+   "group": "whole"
+  },
+  "rom_phy_freq_mem_backup": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_dig_reg_backup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_freq_mem_backup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:rom_phy_dig_reg_backup"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:81: rom_phy_freq_mem_backup = 0x40001c20;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1380: rom_phy_freq_mem_backup = 0x400063d8;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003d91a",
+    "esp32c3_rev3_rom.elf": "4003b6a4"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:81: rom_phy_freq_mem_backup = 0x40001c20;"
+   ],
+   "roots": [
+    "phy_dig_reg_backup",
+    "run_rftest_case"
+   ]
+  },
+  "rom_phy_param_addr": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_phy_reg_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:phy_rx_table_init"
+   ],
+   "group": "whole"
+  },
+  "rom_phy_xpd_rf": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_phy_xpd_tsens": {
+   "callers": [],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:80: rom_phy_xpd_tsens = 0x40001c1c;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1379: rom_phy_xpd_tsens = 0x400063cc;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003d908",
+    "esp32c3_rev3_rom.elf": "4003b692"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:80: rom_phy_xpd_tsens = 0x40001c1c;"
+   ],
+   "roots": []
+  },
+  "rom_set_chan_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan_misc"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:68: rom_set_chan_reg = 0x40001bec;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1044: rom_set_chan_reg = 0x40002208;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1367: rom_set_chan_reg = 0x4000633c;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev101_rom.elf": "4003b8be",
+    "esp32c3_rev3_rom.elf": "4003ad14"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:68: rom_set_chan_reg = 0x40001bec;"
+   ],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_mesh_deinit",
+    "esp_mesh_init",
+    "esp_mesh_look_for_network",
+    "esp_mesh_print_route_table",
+    "esp_mesh_set_config",
+    "esp_mesh_set_ie",
+    "esp_mesh_set_parent",
+    "esp_mesh_set_self_organized",
+    "esp_mesh_set_type",
+    "esp_mesh_start",
+    "esp_now_remain_on_channel",
+    "esp_now_switch_channel_tx",
+    "esp_phy_apply_phy_init_data",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_wifi_action_tx_req",
+    "esp_wifi_ap_deauth_internal",
+    "esp_wifi_connect_internal",
+    "esp_wifi_disconnect_internal",
+    "esp_wifi_ftm_end_session",
+    "esp_wifi_ftm_initiate_session",
+    "esp_wifi_init_internal",
+    "esp_wifi_internal_issue_disconnect",
+    "esp_wifi_internal_wapi_init",
+    "esp_wifi_remain_on_channel",
+    "esp_wifi_restart",
+    "esp_wifi_restore",
+    "esp_wifi_send_mgmt_frm_internal",
+    "esp_wifi_set_band",
+    "esp_wifi_set_band_mode",
+    "esp_wifi_set_bandwidth",
+    "esp_wifi_set_bandwidths",
+    "esp_wifi_set_country_code",
+    "esp_wifi_set_mac",
+    "esp_wifi_set_protocol",
+    "esp_wifi_set_protocols",
+    "esp_wifi_sta_connect_internal",
+    "esp_wifi_start",
+    "g_timer_info",
+    "mesh_timer_info",
+    "noise_init_check",
+    "phy_txtone_stop",
+    "phy_xpd_tsens",
+    "rfrx_sat_check",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "s_ioctl_table",
+    "sc_recv_callback_ht40_ctrl",
+    "scan_connect_state",
+    "sw_chan_test",
+    "test_noise_floor",
+    "txpwr_backoff_test",
+    "wapi_neg_complete",
+    "wifi_init",
+    "wifi_set_phy_2nd_chan_process"
+   ]
+  },
+  "rom_set_tx_dig_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32s2/ld/esp32s2.rom.ld:551: PROVIDE ( rom_set_tx_dig_gain = 0x40009514 );",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:22: rom_set_tx_dig_gain = 0x400019f0;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1020: /* rom_set_tx_dig_gain = 0x400019f0; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:48: rom_set_tx_dig_gain = 0x400019f0;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1279: rom_set_tx_dig_gain = 0x40005f1c;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4003aeaa",
+    "esp32c3_rev101_rom.elf": "4003d7aa",
+    "esp32c3_rev3_rom.elf": "4003baf0"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:22: rom_set_tx_dig_gain = 0x400019f0;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:48: rom_set_tx_dig_gain = 0x400019f0;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1020: /* rom_set_tx_dig_gain = 0x400019f0; */"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom_set_tx_gain_mem": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:ram1_wifi_set_tx_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_gain.o:rom1_bt_set_tx_gain",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_ble_tx_gain",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_tx_gain"
+   ],
+   "group": "whole"
+  },
+  "rom_set_txcap_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_tsens_code_read": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:33: rom_tsens_code_read = 0x40001b04;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1089: /* rom_tsens_code_read = 0x40001b04; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:65: rom_tsens_code_read = 0x40001b04;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1255: rom_tsens_code_read = 0x40002564;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1341: rom_tsens_code_read = 0x40006204;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40039924",
+    "esp32c3_rev101_rom.elf": "4003e9be",
+    "esp32c3_rev3_rom.elf": "400398f0"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:33: rom_tsens_code_read = 0x40001b04;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:65: rom_tsens_code_read = 0x40001b04;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1089: /* rom_tsens_code_read = 0x40001b04; */"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rom_txbbgain_to_index": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "whole"
+  },
+  "rom_wifi_agc_sat_gain": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf"
+   ],
+   "group": "whole"
+  },
+  "rom_wifi_track_tx_power": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:phy_param_track_tot"
+   ],
+   "group": "whole"
+  },
+  "rom_write_txrate_power_offset": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:phy_get_romfunc_addr"
+   ],
+   "group": "rom-bound",
+   "idf_refs": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:29: rom_write_txrate_power_offset = 0x40001a8c;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1059: /* rom_write_txrate_power_offset = 0x40001a8c; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:58: rom_write_txrate_power_offset = 0x40001a8c;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1169: rom_write_txrate_power_offset = 0x4000240c;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1313: rom_write_txrate_power_offset = 0x400060b4;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4003a1d6",
+    "esp32c3_rev101_rom.elf": "4003d4f0",
+    "esp32c3_rev3_rom.elf": "4003a0e6"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld:29: rom_write_txrate_power_offset = 0x40001a8c;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:58: rom_write_txrate_power_offset = 0x40001a8c;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:1059: /* rom_write_txrate_power_offset = 0x40001a8c; */"
+   ],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case",
+    "wifi_init"
+   ]
+  },
+  "rx_11b_opt": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:get_rx_buffer1",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "rx_agc_reg_opt": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:btbb_wifi_bb_cfg2",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:phy_wifi_enable_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:ram1_fe_i2c_reg_renew",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:ram1_set_pbus_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom1_disable_wifi_agc",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom1_enable_wifi_agc",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom1_tx_paon_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_agc_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_bb_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_bt_filter_reg",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_bt_tx_dig_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_open_i2c_xpd",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_phy_ant_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_phy_bbpll_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_phy_freq_mem_backup",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_set_tx_dig_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_wifi_agc_sat_gain",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rom_write_txrate_power_offset",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:rx_11b_opt"
+   ],
+   "group": "whole"
+  },
+  "rx_blocking_set": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "rx_chan_dc_sort": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_dc"
+   ],
+   "group": "whole"
+  },
+  "rx_table_track": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rfcal_track"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "rxdc_est_min_new": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:pbus_rx_dco_cal_1step_new"
+   ],
+   "group": "whole"
+  },
+  "rxiq_cover_mg_mp": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfcal_rxiq"
+   ],
+   "group": "whole"
+  },
+  "rxiq_get_mis": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rxiq_cover_mg_mp"
+   ],
+   "group": "whole"
+  },
+  "rxiq_set_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rxiq_cover_mg_mp"
+   ],
+   "group": "whole"
+  },
+  "save_pbus_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_pbus.o:set_pbus_mem"
+   ],
+   "group": "whole"
+  },
+  "set_adc_rand": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_get_adc_rand"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1054: set_adc_rand = 0x40002230;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "set_chan_freq_hw_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rf_init"
+   ],
+   "group": "whole"
+  },
+  "set_chan_freq_sw_start": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_set_chn",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_channel_rfpll_freq",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:freq_stable_test",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:bt_tx_tone"
+   ],
+   "group": "whole"
+  },
+  "set_chanfreq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_change_channel"
+   ],
+   "group": "whole"
+  },
+  "set_channel_rfpll_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan_ana",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan_offset",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_cap_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_ict_stg0_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init_cal"
+   ],
+   "group": "whole"
+  },
+  "set_pbus_mem": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "set_rf_freq_offset": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_txtone_start",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_channel_rfpll_freq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:set_rx_gain_table",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "set_rfpll_freq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:get_rf_freq_cap",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:get_rf_freq_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:phy_set_freq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_rf_freq_offset"
+   ],
+   "group": "whole"
+  },
+  "set_rx_gain_cal_dc": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:set_rx_gain_param"
+   ],
+   "group": "whole"
+  },
+  "set_rx_gain_cal_iq": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:set_rx_gain_param"
+   ],
+   "group": "whole"
+  },
+  "set_rx_gain_param": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:set_rx_gain_table"
+   ],
+   "group": "whole"
+  },
+  "set_rx_gain_table": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:rx_blocking_set",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:rx_table_track",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "set_rx_sense": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_sta.o:reset_cs_thres",
+    "esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_sta.o:update_cs_thres"
+   ],
+   "group": "whole"
+  },
+  "start_tx_tone": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_txtone",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:get_rx_tone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "get_rx_tone_pwr",
+    "run_rftest_case"
+   ]
+  },
+  "start_tx_tone_step": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_delay_cal_phase",
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_ftm_delay_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:rfrx_sat_cal_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_txtone_start",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_txtone_stop",
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:meas_tone_pwr_db",
+    "esp_phy/lib/esp32c3/libphy.a:phy_reg.o:start_tx_tone",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:phy_rx_gain_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfcal_rxiq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfrx_sat_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_iq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:get_power_atten",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:pwdet_ref_code",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_pwrctrl",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txcap",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_txtone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:freq_stable_test",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:phy_corr_pwr_sum",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:bt_tx_tone",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:wifiscwout",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rf_freq_debug",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_2440m_opt",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_gain_comp"
+   ],
+   "group": "whole"
+  },
+  "stop_tx_tone": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_ftm_delay_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_pbus.o:txcal_work_mode",
+    "esp_phy/lib/esp32c3/libphy.a:phy_pwdet.o:meas_tone_pwr_db",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:phy_rx_gain_check",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:rfcal_rxiq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_iq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_pwrctrl",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txcap",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_txtone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:force_txtone",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:get_rx_tone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rx_gain_comp"
+   ],
+   "group": "whole"
+  },
+  "target_power_backoff": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_txtone_start",
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_txtone_stop",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:ate_txframe_dut",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:esp_txrx_test",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:esp_tx_func_org",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:wifitxout_func",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:burnin_test_func",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:crystal_test",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_wifi_tx",
+    "phy_txtone_stop",
+    "run_rftest_case"
+   ]
+  },
+  "tsens_dac_cal1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tsens.o:tsens_temp_read1"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_set_bt_cali_data",
+    "esp_set_wifi_cali_data",
+    "phy_param_track",
+    "phy_xpd_tsens",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test",
+    "wifi_init"
+   ]
+  },
+  "tsens_dac_to_index": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tsens.o:tsens_temp_read1"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_set_bt_cali_data",
+    "esp_set_wifi_cali_data",
+    "phy_param_track",
+    "phy_xpd_tsens",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test",
+    "wifi_init"
+   ]
+  },
+  "tsens_temp_read1": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tsens.o:phy_get_tsens_value"
+   ],
+   "group": "D",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "btdm_controller_init",
+    "crystal_test",
+    "esp_en_retest",
+    "esp_phy_ble_rx",
+    "esp_phy_ble_tx",
+    "esp_phy_rftest_init",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "esp_set_bt_cali_data",
+    "esp_set_wifi_cali_data",
+    "phy_param_track",
+    "phy_xpd_tsens",
+    "run_bt_testmode_case",
+    "run_rftest_case",
+    "sw_chan_test",
+    "wifi_init"
+   ]
+  },
+  "tx_cap_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "tx_ict_stg0_cal": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "tx_pwctrl_background": {
+   "callers": [
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_tx_frame",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_set_chan"
+   ],
+   "group": "C",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1248: /* tx_pwctrl_background = 0x40002548;*/"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "crystal_test",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "tx_pwctrl_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "tx_pwctrl_init_cal": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:bt_tx_pwctrl_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init"
+   ],
+   "group": "whole"
+  },
+  "tx_state_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:esp_tx_state_out"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1192: tx_state_set = 0x40002468;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:193: tx_state_set = 0x400013c4;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "esp_tx_state_out"
+   ]
+  },
+  "txcal_debuge_mode": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:bt_tx_pwctrl_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:pwdet_code_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txiq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_cap_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_txtone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:wifiscwout",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:tx_chan_atten",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:txpwr_backoff_test"
+   ],
+   "group": "whole"
+  },
+  "txcal_gain_check": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init"
+   ],
+   "group": "whole"
+  },
+  "txcal_work_mode": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:bt_tx_pwctrl_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:pwdet_code_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txiq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_cap_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:tx_pwctrl_init",
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_txtone_pwr",
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:wifiscwout",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:tx_chan_atten",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:txpwr_backoff_test"
+   ],
+   "group": "whole"
+  },
+  "txdc_cal_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rfcal_track",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "txdc_cal_v70": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:bt_txdc_cal",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txiq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:txdc_cal_init",
+    "esp_phy/lib/esp32c3/librftest.a:phy_test.o:txdc_stable_sub"
+   ],
+   "group": "whole"
+  },
+  "txiq_cal_init": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "txiq_cover": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:rfcal_txiq"
+   ],
+   "group": "whole"
+  },
+  "txiq_get_mis_pwr": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:txiq_cover"
+   ],
+   "group": "whole"
+  },
+  "txiq_set_reg": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_cal.o:set_rx_gain_cal_iq",
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:txiq_cover"
+   ],
+   "group": "whole"
+  },
+  "txpwr_offset": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:bb_init",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "group": "whole"
+  },
+  "txtone_linear_pwr": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_tx_cal.o:txiq_get_mis_pwr"
+   ],
+   "group": "whole"
+  },
+  "wait_freq_set_busy": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_wait_freq_hw_hop_done",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:set_chan_freq_sw_start",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_close_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:ram1_phy_wakeup_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_reg_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_init.o:rom_phy_xpd_rf",
+    "esp_phy/lib/esp32c3/libphy.a:phy_track.o:rom2_wait_hw_freq_busy_new"
+   ],
+   "group": "whole"
+  },
+  "wait_rfpll_cal_end": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_rfpll_freq"
+   ],
+   "group": "whole"
+  },
+  "wifi_rifs_mode_en": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_rx_rifs_en"
+   ],
+   "group": "D",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1197: wifi_rifs_mode_en = 0x4000247c;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld:197: wifi_rifs_mode_en = 0x400013d4;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": [
+    "phy_rx_rifs_en"
+   ]
+  },
+  "wr_rf_freq_mem": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:get_rf_freq_init",
+    "esp_phy/lib/esp32c3/libphy.a:phy_hw_freq.o:write_freq_mem_all"
+   ],
+   "group": "whole"
+  },
+  "wr_rx_gain_mem": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:chip_v7_set_chan_misc",
+    "esp_phy/lib/esp32c3/libphy.a:phy_rx_gain.o:set_rx_gain_table"
+   ],
+   "group": "whole"
+  },
+  "write_freq_mem_all": {
+   "callers": [],
+   "group": "A",
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "roots": []
+  },
+  "write_rfpll_sdm": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_rfpll.o:set_rfpll_freq"
+   ],
+   "group": "whole"
+  }
+ },
+ "idf": "ESP-IDF v6.1.1 as pinned by sdk/esp-idf.lock (sdk/fetch-and-verify.sh)",
+ "idf_suffixes": [
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".ld",
+  ".lf"
+ ],
+ "idf_trees_searched": [
+  "components",
+  "examples"
+ ],
+ "note": "Trimmed: outstanding bodies keep callers, roots, idf_refs, rom_ld, rom_elf and group; bodies already whole keep callers and group. tools/caller_census.py regenerates the full output (per-root ESP-IDF references included).",
+ "rom_elfs_searched": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ],
+ "rom_ld_searched": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+ ]
+}

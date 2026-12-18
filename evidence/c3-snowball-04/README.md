@@ -142,11 +142,13 @@ New hand cases cover the in-domain arms.
   `wapi_set_bssid`, `wapi_parse_wapi_ie`, `wapi_set_assoc_wapi_ie`, `wapi_mk_mic`,
   `wapi_sm_set_assoc_wapi_ie_default`, `wapi_derive_base_key`, `wapi_sm_set_param` and
   `wapi_sm_set_ap_wapi_ie`.
+- `wapi_sm_wpi_crypt.part.0` became strong later the same day. The review rejected 0x42 as a
+  proof; length-16 cases now run it both ways. 0x48, the byte-tail loop, is infeasible: the
+  reviewer identified it independently (REVIEW.md L190), and the coordinator approved it
+  (`infeasible-review/PROOF-0x48.md`).
 - Still partial:
-  - `wapi_sm_wpi_crypt.part.0`: 0x48, the byte-tail loop, still needs a proof. The review rejected
-    0x42 as a proof; length-16 cases now run it both ways.
   - `wapi_sm_rx_pkt`: 0x12, the deinit window.
   - `wapi_supplicant_key_neg_complete`: whether its cipher arms are in domain is not settled.
   - The no-c3-caller bodies `wapi_sm_get_param` and `wapi_sm_wpi_calc_mic`.
 
-libwapi grades: 37 `strong`, 5 `partial`; 130/158 sites reached both ways by in-domain cases.
+libwapi grades: 38 `strong`, 4 `partial`; 130/158 sites reached both ways by in-domain cases.
