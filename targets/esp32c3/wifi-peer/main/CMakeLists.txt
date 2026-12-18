@@ -10,4 +10,9 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
 if(C3_PEER_MESH)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PEER_MESH
         "C3_PEER_ROUTER_SSID=\"${C3_PEER_ROUTER_SSID}\"" "C3_PEER_ROUTER_PSK=\"${C3_PEER_ROUTER_PSK}\"")
+    if(NOT C3_PEER_MESH_ID STREQUAL "")
+        string(REPLACE ":" ",0x" mesh_id "0x${C3_PEER_MESH_ID}")
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_PEER_MESH_ID_BYTES=${mesh_id}"
+            "C3_PEER_MESH_PSK=\"${C3_PEER_MESH_PSK}\"")
+    endif()
 endif()

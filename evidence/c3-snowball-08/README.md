@@ -218,3 +218,52 @@ mesh_nwk_duty_check_duration_expire and ieee80211_recv_mesh_duty_signaling.
   packets.
 - Graded at 9d1a47c3, after narrowing their verify.py exemption entries (never-executed ratchet
   1280 -> 1275).
+
+## Two-node mesh rounds: scenario a (2026-12-18)
+
+These run under the coordinator-approved plan of 2026-12-18. The board under test is a C3 dev board; the
+peer, a second C3, runs stock ESP-IDF (`targets/esp32c3/wifi-peer`, `C3_PEER_MESH` with a per-round
+mesh ID).
+- **Radio.** Channel 1 only, with channel switch off. Both C3s are capped at 10 dBm, with the
+  read-back recorded (`CAND scen tx power readback_qdbm=40`, `PEER mesh started ... power_qdbm=40`).
+  BLE is off.
+- **Network.** There is no router: the board is the fixed root, and the router SSID in its config is
+  random and nonexistent. The mesh ID, mesh-AP password and router SSID are random per round and are
+  not committed.
+- **Nothing foreign.** There is no AP, no scan, no beacon capture and no sniffer: the opt-in
+  `C3_MESH_SCENARIOS` mode skips the diagnostic's capture and scans. The serial logs hold only our two
+  boards.
+- **Silence between runs.** Each image's run ends with both boards parked in the ROM bootloader.
+
+**Workload.** This is the new opt-in `C3_MESH_SCENARIOS` / `C3_MESH_SCENARIO=a` mode
+(`tools/check-wifi-workloads.sh`; default OFF). The steps:
+- the child joins;
+- data goes both ways (`c3m up`, three pings);
+- the peer leaves gracefully (`esp_mesh_stop`, deinit, 5 s) and rejoins, with more pings;
+- the peer resets abruptly (`esp_restart`) and rejoins, with more pings;
+- the board makes routing-table, subnet, node-count and pending queries, then stops and deinits the mesh.
+
+**Round `meshscen-a-20261218T174628`.**
+- Retail, then the archive-out source image with `C3_COVERAGE=libmesh.a`. Both passed, and the 20
+  `CAND` lines match.
+- The uninstrumented archive-out image passed the same workload with the same 20 lines
+  (`meshscen/audits-and-parity.json`).
+- Builds:
+  - 2,016 linked ledger bodies, 0 retail-owned, 0 unknown owner;
+  - 0 retail Wi-Fi code bytes;
+  - every out archive absent, libmesh included;
+  - shadow, data and graded-built audits: 0 findings.
+- `meshscen/instrumented-despite-flag.json` lists the 120 reached libmesh bodies that
+  `coverage_unsafe.py` flags (ruling of 2026-12-06, as c3-reach-06).
+
+**Result.**
+- 15 libmesh candidates got a first caller and are now `whole` (`tools/reach_receipts.py promote`):
+  - esp_mesh_get_routing_table, esp_mesh_get_rx_pending, esp_mesh_get_total_node_num;
+  - esp_mesh_io_sem_wait, esp_mesh_io_sem_signal, mesh_set_io_process, mesh_nwk_io_process;
+  - mesh_get_subnet_nodes_num, esp_mesh_is_nwk_running, mesh_nwk_process_reselect;
+  - mesh_timer_do_process, mesh_timer_bcn_change, mesh_bcn_change_timeout,
+    mesh_bcn_change_timeout_process;
+  - esp_mesh_map_probe_response.
+- libpp's offchan_in_progress@lmac.o was also reached. It is outside this archive's fence, so it is
+  not promoted here.
+- Strength labels are unchanged.

@@ -466,6 +466,7 @@ static bool check_wifi(void)
                 err = esp_wifi_start();
                 if (err == ESP_OK) {
                     err = esp_wifi_set_ps(WIFI_PS_NONE);
+#ifndef C3_MESH_SCENARIOS  // no beacon capture or scan: nothing foreign is logged in the mesh rounds
                     if (err == ESP_OK) {
                         err = capture_beacons();
                     }
@@ -482,6 +483,9 @@ static bool check_wifi(void)
                         }
 #endif
                     }
+#else
+                    (void)capture_beacons; (void)print_stock_scan; (void)found;
+#endif  // C3_MESH_SCENARIOS
 #ifdef C3_GETTER_PILOT
                     if (err == ESP_OK) {
                         printf("GETTER PILOT image=%s\n", C3_GETTER_PILOT);
@@ -490,10 +494,12 @@ static bool check_wifi(void)
                         }
                     }
 #endif
-#ifdef C3_SCAN_PROFILES
+#if defined(C3_SCAN_PROFILES) && !defined(C3_MESH_SCENARIOS)
                     if (err == ESP_OK) {
                         err = run_scan_profiles();
                     }
+#elif defined(C3_SCAN_PROFILES)
+                    (void)run_scan_profiles;
 #endif
 #ifdef C3_RATE_PROBE
                     if (err == ESP_OK) {
@@ -533,6 +539,13 @@ void app_main(void)
         bool wifi_ok = check_wifi();
         printf("=== diagnostic %s ===\n", cpu_ok && ram_ok && flash_ok && wifi_ok
                ? "finished without test errors" : "failed");
+#ifdef C3_MESH_SCENARIOS
+        // One run only, then stay silent (Wi-Fi is deinitialised) until the host parks the board.
+        puts("=== mesh scenario done ===");
+        for (;;) {
+            vTaskDelay(pdMS_TO_TICKS(60000));
+        }
+#endif
         vTaskDelay(pdMS_TO_TICKS(15000));
     }
 }

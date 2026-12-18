@@ -98,6 +98,13 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     $<$<BOOL:${C3_PS_BCAST_PROBE}>:C3_PS_BCAST_PROBE>
     $<$<BOOL:${C3_ESPNOW_SWEEP}>:C3_ESPNOW_SWEEP>
     $<$<BOOL:${C3_LIGHT_SLEEP}>:C3_LIGHT_SLEEP>)
+if(C3_MESH_SCENARIOS)
+    string(REPLACE ":" ",0x" c3_scen_id "0x${C3_MESH_SCEN_ID}")
+    string(TOUPPER "${C3_MESH_SCENARIO}" c3_scen)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_MESH_SCENARIOS C3_MESH_SCENARIO_${c3_scen}
+        "C3_MESH_SCEN_ID_BYTES=${c3_scen_id}" "C3_MESH_SCEN_PSK=\"${C3_MESH_SCEN_PSK}\""
+        "C3_MESH_SCEN_ROUTER=\"${C3_MESH_SCEN_ROUTER}\"" C3_MESH_SCEN_TX_DBM=${C3_MESH_SCEN_TX_DBM})
+endif()
 if(C3_CANDIDATE3_WORKLOADS)
     # esp_wps.h and esp_eap_client.h for the wpa2-hostapd steps.
     target_link_libraries(${COMPONENT_LIB} PRIVATE idf::wpa_supplicant)

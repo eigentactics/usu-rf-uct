@@ -84,7 +84,15 @@ static void on_wifi(void *arg, esp_event_base_t base, int32_t id, void *data)
 // Mesh node: joins the board's fixed-root mesh (mesh ID C3_MESH_ID, the rig channel, the rig
 // AP as router) and answers "c3m ping N" from the root with "c3m pong N"; it also sends one
 // "c3m up" to the root when it joins. Everything stays on the rig channel (no channel switch).
+#ifdef C3_PEER_MESH_ID_BYTES
+// Mesh scenarios (C3_MESH_SCENARIOS on the board): per-round random mesh ID and mesh-AP password from
+// the environment, no router (the router SSID is random and nonexistent).
+static const uint8_t mesh_id[6] = {C3_PEER_MESH_ID_BYTES};
+#define PEER_MESH_PSK C3_PEER_MESH_PSK
+#else
 static const uint8_t mesh_id[6] = {0x02, 0x43, 0x33, 0x45, 0x58, 0x30};
+#define PEER_MESH_PSK "c3cand3mesh01"
+#endif
 
 static void on_mesh(void *arg, esp_event_base_t base, int32_t id, void *data)
 {
@@ -92,7 +100,7 @@ static void on_mesh(void *arg, esp_event_base_t base, int32_t id, void *data)
     printf("PEER mesh event %ld layer=%d root=%d\n", (long)id, esp_mesh_get_layer(), esp_mesh_is_root());
 }
 
-static void mesh_main(void)
+static void mesh_up(void)
 {
     ESP_ERROR_CHECK(esp_mesh_init());
     ESP_ERROR_CHECK(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, on_mesh, NULL));
@@ -109,11 +117,22 @@ static void mesh_main(void)
     ESP_ERROR_CHECK(esp_mesh_set_ap_authmode(WIFI_AUTH_WPA2_PSK));
     cfg.mesh_ap.max_connection = 1;
     cfg.mesh_ap.nonmesh_max_connection = 0;
-    memcpy(cfg.mesh_ap.password, "c3cand3mesh01", 13);
+    memcpy(cfg.mesh_ap.password, PEER_MESH_PSK, sizeof PEER_MESH_PSK - 1);
+#ifdef C3_PEER_MESH_ID_BYTES
+    cfg.allow_channel_switch = false;
+#endif
     ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
     ESP_ERROR_CHECK(esp_mesh_start());
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
-    printf("PEER mesh started channel=%d\n", C3_PEER_CHANNEL);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("PEER mesh started channel=%d power_qdbm=%d\n", C3_PEER_CHANNEL, power);
+}
+
+static void mesh_main(void)
+{
+    mesh_up();
+
     static uint8_t buffer[64];
     bool announced = false;
     for (;;) {
@@ -135,6 +154,24 @@ static void mesh_main(void)
         }
         buffer[data.size] = 0;
         printf("PEER mesh got %s from " MACSTR "\n", (char *)buffer, MAC2STR(from.addr));
+        if (strcmp((char *)buffer, "c3m leave soft") == 0) {
+            // Scenario a: leave gracefully, then join again.
+            // esp_mesh_stop() leaves the stack uninitialised: deinit, wait, then bring it up again.
+            printf("PEER mesh stop err=0x%x\n", (unsigned)esp_mesh_stop());
+            esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, on_mesh);
+            printf("PEER mesh deinit err=0x%x\n", (unsigned)esp_mesh_deinit());
+            vTaskDelay(pdMS_TO_TICKS(5000));
+            printf("PEER wifi start err=0x%x\n", (unsigned)esp_wifi_start());
+            mesh_up();
+            announced = false;
+            continue;
+        }
+        if (strcmp((char *)buffer, "c3m leave hard") == 0) {
+            // Scenario a: vanish without a word (the root sees association expiry), then reboot.
+            puts("PEER mesh reset");
+            fflush(stdout);
+            esp_restart();
+        }
         if (strncmp((char *)buffer, "c3m ping", 8) == 0) {
             char text[80];
             snprintf(text, sizeof text, "c3m pong%s", (char *)buffer + 8);

@@ -38,5 +38,11 @@ set(C3_PEER_ROUTER_PSK "$ENV{C3_PEER_ROUTER_PSK}" CACHE STRING "The rig AP's PSK
 if(C3_PEER_MESH AND C3_PEER_ROUTER_SSID STREQUAL "")
     message(FATAL_ERROR "C3_PEER_MESH needs C3_PEER_ROUTER_SSID in the environment")
 endif()
+# Mesh scenarios (C3_MESH_SCENARIOS on the board): per-round mesh ID and mesh-AP password, never committed.
+set(C3_PEER_MESH_ID "$ENV{C3_PEER_MESH_ID}" CACHE STRING "Mesh ID xx:xx:xx:xx:xx:xx for the mesh scenarios; empty for candidates-03")
+set(C3_PEER_MESH_PSK "$ENV{C3_PEER_MESH_PSK}" CACHE STRING "Mesh-AP password for the mesh scenarios")
+if(NOT C3_PEER_MESH_ID STREQUAL "" AND (NOT C3_PEER_MESH_ID MATCHES "^[0-9a-f][26ae]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$" OR C3_PEER_MESH_PSK STREQUAL ""))
+    message(FATAL_ERROR "C3_PEER_MESH_ID must be a locally administered lower-case MAC and needs C3_PEER_MESH_PSK")
+endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(c3_wifi_peer)
