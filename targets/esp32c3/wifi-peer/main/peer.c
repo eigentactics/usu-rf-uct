@@ -169,7 +169,7 @@ static void mesh_main(void)
         if (strncmp((char *)buffer, "c3m leave soft", 14) == 0) {
             // Scenarios a/b: leave gracefully, then join again ("c3m leave soft N": wait N s, default 5).
             int pause = atoi((char *)buffer + 14);
-            pause = pause > 0 && pause <= 120 ? pause : 5;
+            pause = pause > 0 && pause <= 300 ? pause : 5;
             // esp_mesh_stop() leaves the stack uninitialised: deinit, wait, then bring it up again.
             printf("PEER mesh stop err=0x%x\n", (unsigned)esp_mesh_stop());
             esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, on_mesh);
