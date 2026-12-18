@@ -669,6 +669,12 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         return
     if name == "pm_coex_recalculate_wifi_time_slice":
         slot_byte = arena + 0x1000
+        # Domain (C3 snowball 07 audit): the only caller chain is scan_op_end ->
+        # pm_coex_update_wifi_time_slice_state, which passes a2 = 1 (scan_op_end 0x30c) through
+        # unchanged; the body is in neither the wdev_funcs_init table nor rom.ld. Cases with
+        # force != 1 are labelled beyond-domain.
+        import domain_label
+        not_forced = "force (a2) != 1: scan_op_end passes 1 through pm_coex_update_wifi_time_slice_state"
         for s400, now_lo, now_hi, force, g112, g116, g432, g436, b14, tnow in (
             (0, 1000, 0, 0, 0, 0, 0, 0, 0, 5000),                 # s400 == 0
             (1, 500, 0, 0, 1000, 1, 0, 0, 0, 5000),               # !force, now_hi < a5
@@ -679,8 +685,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 100000, 0, 1, 0, 0, 0, 0, 1, 5000),               # force=1, b14=1, s3 >= a1 -> no arm
             (1, 10000, 0, 1, 0, 0, 0, 0, 0, 100),                 # force=1, s4 == a5 and s3 < a1 -> arm
             (1, 1000, 2, 1, 0, 0, 0, 0, 0, 5000),                 # force=1, s4 > a5 -> no arm
+            (0, 1000, 0, 1, 0, 0, 0, 0, 0, 5000),                 # force=1, s400 == 0 (in domain)
         ):
-            yield case((now_lo, now_hi, force), [
+            item = case((now_lo, now_hi, force), [
                 *base,
                 (arena + 0x890, pack("<I", tnow)),
                 (slot_byte, b"\x02"),
@@ -695,6 +702,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w31.RET_MAP["osi_slot_444"], pack("<I", 2)),
                 (w31.RET_MAP["osi_slot_472"], pack("<I", slot_byte)),
             ])
+            yield item if force == 1 else (item[0], domain_label.label(item[1], not_forced))
         # Edges the table above leaves flat: a nonzero coex_period_rest (end =
         # slice_end + rest, now == end and one before), nonzero bytes in the top
         # of each 32-bit half (a word read one byte off differs), a scheme offset
@@ -713,7 +721,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 5000, 0, 0, 0, 0, 0, 0, 100, 0, 100, 2, 10),                # now == deadline
             (1, 4999, 0, 0, 0, 0, 0, 0, 100, 0, 100, 2, 10),                # now == deadline - 1
         ):
-            yield case((now_lo, now_hi, force), [
+            item = case((now_lo, now_hi, force), [
                 *base,
                 (arena + 0x890, pack("<I", tnow)),
                 (slot_byte, bytes([sbyte])),
@@ -729,6 +737,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w31.RET_MAP["osi_slot_444"], pack("<I", factor)),
                 (w31.RET_MAP["osi_slot_472"], pack("<I", slot_byte)),
             ])
+            yield item if force == 1 else (item[0], domain_label.label(item[1], not_forced))
         return
     if name == "pm_coex_update_wifi_time_slice_state":
         for s400, now_lo, now_hi, force, g120, g124, b543, g568, g572 in (

@@ -464,6 +464,22 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "ppProcTxSecFrame":
+        # Domain (C3 snowball 07 audit, strength/audit-A.md): cipher nibble (word 4 bits 8..11) in
+        # {0, 1 WEP, 2 TKIP, 3 CCMP, 4 SMS4, 9 GCMP}; PREFIXED (word 0 bit 18) only on aggregated
+        # frames, never with WEP/TKIP; trc+126 (AMPDU spacing) in {0, 20, 40, 76, 148}
+        # (rcUpdateAMPDUParam); eb+20 a real header length on the prefixed path. Cases outside that
+        # are labelled beyond-domain.
+        import domain_label
+
+        def dom(item, f0, f16, t126, real_hdr):
+            nib = (f16 >> 8) & 15
+            pref = bool(f0 & 0x40000)
+            why = [w for w, bad in (
+                ("cipher nibble not a real cipher", nib not in (0, 1, 2, 3, 4, 9)),
+                ("prefixed (aggregated) frame with WEP/TKIP", pref and nib in (1, 2)),
+                ("trc+126 not in {0, 20, 40, 76, 148}", pref and t126 not in (0, 20, 40, 76, 148)),
+                ("eb+20 header length not set (fixture pointer halves)", pref and not real_hdr)) if bad]
+            return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         for f0, f16, has_trc, t126 in (
             (0, 0x000, 1, 100),
             (0x40000, 0x100, 0, 100),
@@ -473,20 +489,20 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0x40000, 0x000, 1, 100),
             (0x40000, 0x900, 1, 5000),
         ):
-            yield case((eb,), [
+            yield dom(case((eb,), [
                 *pp_base,
                 (eb + 36, pack("<I", trc_p if has_trc else 0)),
                 (trc_p + 126, pack("<H", t126)),
                 (tx_ctrl, pack("<I", f0)),
                 (tx_ctrl + 16, pack("<I", f16)),
-            ])
+            ]), f0, f16, t126, False)
         # Explicit prefix/length, a nonzero descriptor word (field bits,
         # low bits and bit 0 set) and a nonzero segment word, so the length,
         # field and mask arithmetic is observable. Control-fail cases walk
         # every overhead-table nibble (2, 4..8, 0xa past the table, 0xf).
         def sec_case(f0, f16, t126, prefix, length, hdr_w=0x5a5a5a5b,
                      seg_w=0xffffffff, extra=()):
-            return case((eb,), [
+            return dom(case((eb,), [
                 *pp_base,
                 (eb + 20, pack("<HH", prefix, length)),
                 (trc_p + 126, pack("<H", t126)),
@@ -495,7 +511,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (tx_ctrl, pack("<I", f0)),
                 (tx_ctrl + 16, pack("<I", f16)),
                 *extra,
-            ])
+            ]), f0, f16, t126, True)
         for f16 in (0x200, 0x400, 0x500, 0x600, 0x700, 0x800, 0xa00, 0xf00):
             yield sec_case(0, f16, 100, 24, 101)
         # Control bit 0 beside the 0x40000 test bit.
@@ -515,6 +531,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (tx_ctrl + 18, b"\x05"),
             (tx_ctrl - 16, pack("<I", 0x500)),
         ))
+        # In-domain prefixed frames (audit): open, CCMP, SMS4 and GCMP; real spacings; a QoS data
+        # header plus the 8-byte prefix (34) and plain (32); a short frame (padding with large
+        # spacing) and a long one (no padding); and a prefixed CCMP frame whose trc is gone (NULL).
+        for f16 in (0x000, 0x300, 0x400, 0x900):
+            for t126 in (20, 40, 76, 148):
+                for prefix, length in ((34, 40), (32, 1400)):
+                    yield sec_case(0x40000, f16, t126, prefix, length)
+        yield sec_case(0x40000, 0x300, 20, 34, 40, extra=((eb + 36, pack("<I", 0)),))
         return
     if name == "ppCalTxopDur":
         for q32, f0, f0_2, q48, cts_r, a1, nchain in (

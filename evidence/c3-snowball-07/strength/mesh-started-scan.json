@@ -1,0 +1,3929 @@
+{
+ "archives_scanned": 17,
+ "definitions": {
+  "g_mesh_is_root": {
+   "archive": "libnet80211.a",
+   "initial_bytes": "00",
+   "object": "ieee80211_mesh_quick.o",
+   "section": ".dram1.4",
+   "size": 1
+  },
+  "g_mesh_is_started": {
+   "archive": "libnet80211.a",
+   "initial_bytes": "00",
+   "object": "ieee80211_mesh_quick.o",
+   "section": ".dram1.2",
+   "size": 1
+  }
+ },
+ "idf_files_naming_symbol": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c2/ld/esp32c2.rom.ld",
+  "components/esp_rom/esp32s31/ld/esp32s31.rom.pp.ld",
+  "components/esp_rom/esp32s3/ld/esp32s3.rom.ld",
+  "components/esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+  "components/esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+  "components/esp_rom/esp32c61/ld/esp32c61.rom.pp.ld"
+ ],
+ "relocation_kinds": {
+  "g_mesh_is_root": {
+   "address": 1,
+   "load": 155,
+   "store": 14,
+   "upper": 145
+  },
+  "g_mesh_is_started": {
+   "address": 1,
+   "load": 29,
+   "upper": 27
+  },
+  "g_mesh_is_started_ptr": {
+   "store": 1,
+   "upper": 1
+  }
+ },
+ "relocations": {
+  "g_mesh_is_root": [
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_init",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "19c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_init"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_init",
+    "insn": "sb zero,0(a5)",
+    "kind": "store",
+    "object": "mesh.o",
+    "offset": "1a0",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.esp_mesh_init"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send_mgmt",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "16c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_send_mgmt"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send_mgmt",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "18c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send_mgmt"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "f2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lbu a4,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "f6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "106",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "1a8",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lbu a2,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "1c8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "36a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lbu a4,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "36e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "41c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send",
+    "insn": "lbu a4,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "420",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_type",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "8",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_get_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_type",
+    "insn": "lbu a0,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_get_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_type",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "16",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_get_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_layer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "16",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_get_layer"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_layer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "1a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_get_layer"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_parent_bssid",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "66",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_get_parent_bssid"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_get_parent_bssid",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "6a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_get_parent_bssid"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_is_root",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "16",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_is_root"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_is_root",
+    "insn": "lbu a0,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "1a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_is_root"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_recv_toDS",
+    "insn": "lui a7,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "1b0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_recv_toDS"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_recv_toDS",
+    "insn": "lbu a7,0(a7)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "1b4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_recv_toDS"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_parent",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "4a0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_set_parent"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_parent",
+    "insn": "sb a5,0(a4)",
+    "kind": "store",
+    "object": "mesh.o",
+    "offset": "4a4",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_set_parent"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_parent",
+    "insn": "lui s1,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "5b2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_set_parent"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_parent",
+    "insn": "lbu a5,0(s1)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "5b6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_set_parent"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_parent",
+    "insn": "lbu a5,0(s1)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "5d2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_set_parent"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_waive_root",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_waive_root"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_waive_root",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_waive_root"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_send_stop_vote",
+    "insn": "lui s4,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_send_stop_vote"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_send_stop_vote",
+    "insn": "lbu a5,0(s4)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_send_stop_vote"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_send_stop_vote",
+    "insn": "lbu a5,0(s4)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "f4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_send_stop_vote"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_switch_channel",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_switch_channel"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_switch_channel",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_switch_channel"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_is_device_active",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh.o",
+    "offset": "12",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_is_device_active"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_is_device_active",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh.o",
+    "offset": "16",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_is_device_active"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_nvs_set_layer",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_config.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_nvs_set_layer"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_nvs_set_layer",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_config.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_nvs_set_layer"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_nvs_set_assoc",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_config.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_nvs_set_assoc"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_nvs_set_assoc",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_config.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_nvs_set_assoc"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "lui a2,0x0",
+    "kind": "upper",
+    "object": "mesh_io.o",
+    "offset": "f4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "sb s1,0(a2)",
+    "kind": "store",
+    "object": "mesh_io.o",
+    "offset": "108",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "sb zero,0(a2)",
+    "kind": "store",
+    "object": "mesh_io.o",
+    "offset": "18c",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "lui a2,0x0",
+    "kind": "upper",
+    "object": "mesh_io.o",
+    "offset": "20a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "sb zero,0(a2)",
+    "kind": "store",
+    "object": "mesh_io.o",
+    "offset": "21e",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "sb s2,0(a2)",
+    "kind": "store",
+    "object": "mesh_io.o",
+    "offset": "22c",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_io.o",
+    "offset": "24c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_set_type",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_io.o",
+    "offset": "250",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_set_type"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_switch_channel",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_io.o",
+    "offset": "1e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_switch_channel"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_switch_channel",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_io.o",
+    "offset": "22",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_switch_channel"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_delivery_toDS",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "136",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_delivery_toDS"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_delivery_toDS",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "13a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_delivery_toDS"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_process_mcast_cover_node",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "122",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_process_mcast_cover_node"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_process_mcast_cover_node",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "126",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_process_mcast_cover_node"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_mcast",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "14e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_mcast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_mcast",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "152",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_mcast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_bcast",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "108",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_bcast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_bcast",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "10c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_bcast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_bcast",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "256",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_bcast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_bcast",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "25a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_bcast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_process_mgmt_root_switch",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "156",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_process_mgmt_root_switch"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_process_mgmt_root_switch",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "15a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_process_mgmt_root_switch"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_process_mgmt_announce",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "30a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_process_mgmt_announce"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_process_mgmt_announce",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "30e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_process_mgmt_announce"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ucast",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "2b4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_ucast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ucast",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "2b8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_ucast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ucast",
+    "insn": "lui s2,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "5b2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_ucast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ucast",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "5b6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_ucast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ucast",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "6f6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_ucast"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_forward_packet",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_main.o",
+    "offset": "2f8",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_forward_packet"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_forward_packet",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_main.o",
+    "offset": "2fc",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_forward_packet"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_reselect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_network.o",
+    "offset": "de",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_reselect",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_network.o",
+    "offset": "e2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_reselect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_network.o",
+    "offset": "1c0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_reselect",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_network.o",
+    "offset": "1c4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_reselect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_network.o",
+    "offset": "23c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_reselect",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_network.o",
+    "offset": "240",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_look_for_network",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_network.o",
+    "offset": "26e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_look_for_network"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_look_for_network",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_network.o",
+    "offset": "272",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_look_for_network"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_allow_switch",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_network.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_allow_switch"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_allow_switch",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_network.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_allow_switch"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_sta_auth_expire_time",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_sta_auth_expire_time"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_sta_auth_expire_time",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_sta_auth_expire_time"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_change_layer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "88",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_change_layer"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_change_layer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "8c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_change_layer"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "candidate_monitor_timer_start",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.candidate_monitor_timer_start"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "candidate_monitor_timer_start",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.candidate_monitor_timer_start"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_control_check_awake",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_ps_control_check_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_control_check_awake",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ps_control_check_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_control_check_awake",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "34",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_ps_control_check_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_control_check_awake",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "38",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ps_control_check_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_clear_parent.part.0",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "a2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_clear_parent.part.0"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_clear_parent.part.0",
+    "insn": "sb zero,0(a5)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "a6",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.esp_mesh_clear_parent.part.0"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_vote_root_candidate",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "4a4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_vote_root_candidate"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_vote_root_candidate",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4a8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_vote_root_candidate"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ps_awake",
+    "insn": "lui s7,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_ps_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ps_awake",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_ps_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_ps_awake",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "68",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_ps_awake"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_child_event",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "9e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_child_event"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_child_event",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "a2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_child_event"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_leaf",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_leaf"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_leaf",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_leaf"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_sta_connect",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_sta_connect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_sta_connect",
+    "insn": "lbu a5,0(a4)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_sta_connect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_sta_connect",
+    "insn": "lbu a5,0(a4)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "6c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_sta_connect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_root_process_disconnect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "82",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_root_process_disconnect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_root_process_disconnect",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "86",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_root_process_disconnect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_manual_networking",
+    "insn": "lui s2,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "62",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_manual_networking"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_manual_networking",
+    "insn": "sb a3,0(s2)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "7c",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_nwk_manual_networking"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_manual_networking",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "d4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_manual_networking"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_manual_networking",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "14c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_manual_networking"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_manual_networking",
+    "insn": "sb zero,0(s2)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "1ce",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_nwk_manual_networking"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_manual_networking",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "214",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_manual_networking"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_sta_disconnect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_sta_disconnect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_sta_disconnect",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_sta_disconnect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_parent_reselect",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "24",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_parent_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_parent_reselect",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "28",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_parent_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_parent_reselect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "50",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_parent_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_parent_reselect",
+    "insn": "sb zero,0(a5)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "54",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.esp_mesh_parent_reselect"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_ie_change",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "154",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_process_ie_change"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_process_ie_change",
+    "insn": "lbu a3,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "158",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_process_ie_change"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_wifi_event_cb",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "80",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_wifi_event_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_wifi_event_cb",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "84",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_wifi_event_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_wifi_event_cb",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "392",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_wifi_event_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_wifi_event_cb",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "396",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_wifi_event_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_post_toDS_state",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_post_toDS_state"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_post_toDS_state",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_post_toDS_state"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_parent_select_done",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "7ce",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_parent_select_done"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_parent_select_done",
+    "insn": "sb a4,0(a5)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "7d6",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_parent_select_done"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "4ea",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "4ee",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "a5a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "a5e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "abc",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "ac0",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "bba",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "bbe",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui s7,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "f1a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "f1e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "109a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "11be",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "11de",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "129e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "12a2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui s7,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "15ce",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "1602",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "1684",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s7)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "193c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "1af0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "1af4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "1b56",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "1b5a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui s6,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "1f64",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s6)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "1f68",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "sb zero,0(s6)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "1f86",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "223c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a4,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "2240",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "sb s6,0(a5)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "224c",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "2c08",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "2c0c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui s6,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "2c86",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(s6)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "2c8a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "sb zero,0(s6)",
+    "kind": "store",
+    "object": "mesh_parent.o",
+    "offset": "2d74",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "303a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "303e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "3416",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "341a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_duty_set_master_identity",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "6e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_duty_set_master_identity"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_duty_set_master_identity",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "72",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_duty_set_master_identity"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_duty_check_allowed",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "5e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_nwk_duty_check_allowed"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_duty_check_allowed",
+    "insn": "lbu a3,0(a4)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "66",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_duty_check_allowed"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_nwk_duty_check_allowed",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "82",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_nwk_duty_check_allowed"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_duty_cycle_set_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "12a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_ps_duty_cycle_set_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_duty_cycle_set_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "12e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ps_duty_cycle_set_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_duty_cycle_set_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "1f6",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_ps_duty_cycle_set_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_duty_cycle_set_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "1fa",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ps_duty_cycle_set_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_root_process_duty_duration_expire",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_root_process_duty_duration_expire"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_root_process_duty_duration_expire",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_root_process_duty_duration_expire"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_duty_cycle_get_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "90",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_ps_duty_cycle_get_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ps_duty_cycle_get_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "94",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ps_duty_cycle_get_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_parse_beacon",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_quick.o",
+    "offset": "94",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_parse_beacon"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_parse_beacon",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_quick.o",
+    "offset": "98",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_parse_beacon"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_rt_change_timeout_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_route.o",
+    "offset": "1a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_rt_change_timeout_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_rt_change_timeout_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_route.o",
+    "offset": "1e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_rt_change_timeout_process"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_pack_rmv_announcement",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_route.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_pack_rmv_announcement"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_pack_rmv_announcement",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_route.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_pack_rmv_announcement"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_pack_multi_routing_table",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_route.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_pack_multi_routing_table"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_pack_multi_routing_table",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_route.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_pack_multi_routing_table"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ie_update_capacity",
+    "insn": "lui s3,0x0",
+    "kind": "upper",
+    "object": "mesh_route.o",
+    "offset": "3e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_ie_update_capacity"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ie_update_capacity",
+    "insn": "lbu a5,0(s3)",
+    "kind": "load",
+    "object": "mesh_route.o",
+    "offset": "74",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ie_update_capacity"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_ie_update_capacity",
+    "insn": "lbu a4,0(s3)",
+    "kind": "load",
+    "object": "mesh_route.o",
+    "offset": "92",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_ie_update_capacity"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_redundant_subchildren",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_route.o",
+    "offset": "246",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_process_redundant_subchildren"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_process_redundant_subchildren",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_route.o",
+    "offset": "24a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_process_redundant_subchildren"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_tx_tid_flush",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "98",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_tx_tid_flush"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_tx_tid_flush",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "9c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_tx_tid_flush"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_discard_context",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "cc",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_discard_context"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_discard_context",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "d0",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_discard_context"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_discard_context",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "12a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_discard_context"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_discard_context",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "12e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_discard_context"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send_xon",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "1fa",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_send_xon"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_send_xon",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "1fe",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_send_xon"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_tx_task_main",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "68c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_tx_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_tx_task_main",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "690",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_tx_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_tx_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "764",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_tx_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_tx_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "768",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_tx_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_deliver_packet",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "a4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_xon_deliver_packet"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_deliver_packet",
+    "insn": "lbu a3,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "a8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_xon_deliver_packet"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_flush_packets",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "16c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_xon_flush_packets"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_flush_packets",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "170",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_xon_flush_packets"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_process_disconnected",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "17e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_xon_process_disconnected"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_process_disconnected",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "182",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_xon_process_disconnected"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_process_disconnected",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "226",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_xon_process_disconnected"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_process_disconnected",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "22a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_xon_process_disconnected"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_process_disconnected",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "2e2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_xon_process_disconnected"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_process_disconnected",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "2e6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_xon_process_disconnected"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "xon_task_main",
+    "insn": "lui s9,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "60",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.xon_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "xon_task_main",
+    "insn": "lbu a4,0(s9)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "176",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.xon_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "xon_task_main",
+    "insn": "lbu a5,0(s9)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "1a4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.xon_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "436",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_xon_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_xon_task_main",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "43a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_xon_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_send_block_main",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "mesh_schedule.o",
+    "offset": "210",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_send_block_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_send_block_main",
+    "insn": "lbu a3,0(a4)",
+    "kind": "load",
+    "object": "mesh_schedule.o",
+    "offset": "214",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_send_block_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_is_start_pm_now",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_sleep.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_is_start_pm_now"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_is_start_pm_now",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_sleep.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_is_start_pm_now"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "discnx_reason_id2str",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_utilities.o",
+    "offset": "f2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.discnx_reason_id2str"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "discnx_reason_id2str",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_utilities.o",
+    "offset": "f6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.discnx_reason_id2str"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_wifi_recv_cb",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_wifi.o",
+    "offset": "198",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_wifi_recv_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "esp_mesh_wifi_recv_cb",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_wifi.o",
+    "offset": "19c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_wifi_recv_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_rx_task_main",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_wifi.o",
+    "offset": "272",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_rx_task_main"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_rx_task_main",
+    "insn": "lbu a4,0(a5)",
+    "kind": "load",
+    "object": "mesh_wifi.o",
+    "offset": "276",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_rx_task_main"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "net80211_data_ptr_init",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "ieee80211_api.o",
+    "offset": "ae",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.net80211_data_ptr_init"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "net80211_data_ptr_init",
+    "insn": "mv a4,a4",
+    "kind": "address",
+    "object": "ieee80211_api.o",
+    "offset": "b6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.net80211_data_ptr_init"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "esp_mesh_set_active_duty_cycle",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "ieee80211_api.o",
+    "offset": "60",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.esp_mesh_set_active_duty_cycle"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "esp_mesh_set_active_duty_cycle",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "ieee80211_api.o",
+    "offset": "64",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.esp_mesh_set_active_duty_cycle"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_hostapd_beacon_txcb",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_hostap.o",
+    "offset": "ae",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_hostapd_beacon_txcb"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_hostapd_beacon_txcb",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_hostap.o",
+    "offset": "b2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_hostapd_beacon_txcb"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_ioctl_process",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "ieee80211_ioctl.o",
+    "offset": "74",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_ioctl_process"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_ioctl_process",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "ieee80211_ioctl.o",
+    "offset": "78",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_ioctl_process"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_ioctl_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_ioctl.o",
+    "offset": "b0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_ioctl_process"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_ioctl_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_ioctl.o",
+    "offset": "b4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_ioctl_process"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_connect",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_ioctl.o",
+    "offset": "ae",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_sta_connect"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_connect",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_ioctl.o",
+    "offset": "b2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_sta_connect"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_auth_construct",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "ieee80211_output.o",
+    "offset": "dc",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_auth_construct"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_auth_construct",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "ieee80211_output.o",
+    "offset": "e0",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_auth_construct"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_auth_construct",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_output.o",
+    "offset": "2be",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_auth_construct"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_auth_construct",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_output.o",
+    "offset": "2c2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_auth_construct"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_encap_esfbuf",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_output.o",
+    "offset": "2b2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifi0iram.20"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_encap_esfbuf",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_output.o",
+    "offset": "2b6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifi0iram.20"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "scan_parse_beacon",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_scan.o",
+    "offset": "bcc",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.scan_parse_beacon"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "scan_parse_beacon",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_scan.o",
+    "offset": "bd0",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.scan_parse_beacon"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "454",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "458",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "718",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "71c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "980",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "984",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "ccc",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "cd0",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "dbe",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "ieee80211_sta_new_state",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "dc2",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ieee80211_sta_new_state"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "3f0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "3f4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "4ba",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "4be",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "4ec",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "4f0",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "ieee80211_sta.o",
+    "offset": "5c2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "sta_recv_mgmt",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "ieee80211_sta.o",
+    "offset": "5c6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.sta_recv_mgmt"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_connect_next_ap",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "wl_cnx.o",
+    "offset": "1a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.cnx_connect_next_ap"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_connect_next_ap",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "wl_cnx.o",
+    "offset": "1e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.cnx_connect_next_ap"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_connect_to_bss",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "wl_cnx.o",
+    "offset": "48",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.cnx_connect_to_bss"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_connect_to_bss",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "wl_cnx.o",
+    "offset": "4c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.cnx_connect_to_bss"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_sta_connect_cmd",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "wl_cnx.o",
+    "offset": "4a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.cnx_sta_connect_cmd"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_sta_connect_cmd",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "wl_cnx.o",
+    "offset": "4e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.cnx_sta_connect_cmd"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_sta_connect_cmd",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "wl_cnx.o",
+    "offset": "1ea",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.cnx_sta_connect_cmd"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_sta_connect_cmd",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "wl_cnx.o",
+    "offset": "1ee",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.cnx_sta_connect_cmd"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_beacon_timeout_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "wl_cnx.o",
+    "offset": "62",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.cnx_beacon_timeout_process"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_beacon_timeout_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "wl_cnx.o",
+    "offset": "66",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.cnx_beacon_timeout_process"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_sta_leave",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "wl_cnx.o",
+    "offset": "1a4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.cnx_sta_leave"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "cnx_sta_leave",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "wl_cnx.o",
+    "offset": "1a8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.cnx_sta_leave"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ic_set_trc",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "if_hwctrl.o",
+    "offset": "b8",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ic_set_trc"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ic_set_trc",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "if_hwctrl.o",
+    "offset": "bc",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ic_set_trc"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep_for",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "18",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.3"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep_for",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "1c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.3"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_allow_tx",
+    "insn": "lui a1,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "1a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_allow_tx"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_allow_tx",
+    "insn": "lbu a5,0(a1)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "1e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_allow_tx"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_allow_tx",
+    "insn": "lbu a4,0(a1)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "32",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_allow_tx"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_keep_alive_timer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "68",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_enable_keep_alive_timer"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_keep_alive_timer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "6c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_enable_keep_alive_timer"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_active_timer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "3c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifirxiram.17"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_active_timer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "40",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifirxiram.17"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_dream",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "34",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.30"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_dream",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "38",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.30"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "26",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "2a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "10e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "112",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_sleep",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "3c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_go_to_sleep"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_sleep",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "40",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_go_to_sleep"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_mesh_set_next_tbtt",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "10",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_mesh_set_next_tbtt"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_mesh_set_next_tbtt",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "14",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_mesh_set_next_tbtt"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_null_data_done_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "2a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_tx_null_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_null_data_done_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "2e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_tx_null_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_wake",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "76",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_go_to_wake"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_wake",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "7a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_go_to_wake"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_data_process",
+    "insn": "lui a3,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "22",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifiextrairam.47"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_data_process",
+    "insn": "lbu a3,0(a3)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "26",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifiextrairam.47"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_on_beacon_rx",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "60",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.55"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_on_beacon_rx",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "64",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.55"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_stop",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "18e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_stop"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_stop",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "192",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_stop"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppProcessTxQ",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pp.o",
+    "offset": "7a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifi0iram.22"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppProcessTxQ",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pp.o",
+    "offset": "7e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifi0iram.22"
+   }
+  ],
+  "g_mesh_is_started": [
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_wifi_event_cb",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "mesh_parent.o",
+    "offset": "242",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.mesh_wifi_event_cb"
+   },
+   {
+    "archive": "libmesh.a",
+    "function": "mesh_wifi_event_cb",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "mesh_parent.o",
+    "offset": "246",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.mesh_wifi_event_cb"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "net80211_data_ptr_init",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "ieee80211_api.o",
+    "offset": "9e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.net80211_data_ptr_init"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "net80211_data_ptr_init",
+    "insn": "mv a4,a4",
+    "kind": "address",
+    "object": "ieee80211_api.o",
+    "offset": "a6",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.net80211_data_ptr_init"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ic_set_trc",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "if_hwctrl.o",
+    "offset": "44",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.ic_set_trc"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ic_set_trc",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "if_hwctrl.o",
+    "offset": "48",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.ic_set_trc"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "lmacSetTxFrame",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "lmac.o",
+    "offset": "9a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifiextrairam.4"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "lmacSetTxFrame",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "lmac.o",
+    "offset": "9e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifiextrairam.4"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "lmacAdjustTimestamp",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "lmac.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifi0iram.22"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "lmacAdjustTimestamp",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "lmac.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifi0iram.22"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep_for",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.3"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep_for",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.3"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_allow_tx",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_allow_tx"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_allow_tx",
+    "insn": "lbu a1,0(a4)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_allow_tx"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_keep_alive_timer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "5e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_enable_keep_alive_timer"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_keep_alive_timer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "62",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_enable_keep_alive_timer"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_active_timer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "2a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifirxiram.17"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_active_timer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "2e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifirxiram.17"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_disconnected_sleep_delay_timer",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "1a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_enable_disconnected_sleep_delay_timer"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_enable_disconnected_sleep_delay_timer",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "1e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_enable_disconnected_sleep_delay_timer"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_dream",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "2a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.30"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_dream",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "2e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.30"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_disconnected_wake",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "18",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_disconnected_wake"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_disconnected_wake",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "1c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_disconnected_wake"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lui s2,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lbu a4,0(s2)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_sleep",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "108",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifislprxiram.31"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_disconnected_sleep",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "48",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_disconnected_sleep"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_disconnected_sleep",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "4c",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_disconnected_sleep"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_sleep",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "32",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_go_to_sleep"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_sleep",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "36",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_go_to_sleep"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_mesh_set_next_tbtt",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_mesh_set_next_tbtt"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_mesh_set_next_tbtt",
+    "insn": "lbu s0,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_mesh_set_next_tbtt"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_data_done_process",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "e",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_tx_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_data_done_process",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "12",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_tx_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_null_data_done_process",
+    "insn": "lui s5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_tx_null_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_null_data_done_process",
+    "insn": "lbu s2,0(s5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "a",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_tx_null_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_null_data_done_process",
+    "insn": "lbu a5,0(s5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "76",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_tx_null_data_done_process"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_wake",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "6c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_go_to_wake"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_go_to_wake",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "70",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_go_to_wake"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_data_process",
+    "insn": "lui a4,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "0",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifiextrairam.47"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_tx_data_process",
+    "insn": "lbu a4,0(a4)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifiextrairam.47"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_stop",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pm.o",
+    "offset": "184",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.pm_stop"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "pm_stop",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pm.o",
+    "offset": "188",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.pm_stop"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppProcTxDone",
+    "insn": "lui a3,0x0",
+    "kind": "upper",
+    "object": "pp.o",
+    "offset": "182",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifiextrairam.19"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppProcTxDone",
+    "insn": "lbu s2,0(a3)",
+    "kind": "load",
+    "object": "pp.o",
+    "offset": "186",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifiextrairam.19"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppMapTxQueue",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pp.o",
+    "offset": "d8",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifi0iram.65"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppMapTxQueue",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pp.o",
+    "offset": "dc",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifi0iram.65"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppProcessTxQ",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "pp.o",
+    "offset": "20",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifi0iram.22"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "ppProcessTxQ",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "pp.o",
+    "offset": "24",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifi0iram.22"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcUpdatePhyMode",
+    "insn": "lui s2,0x0",
+    "kind": "upper",
+    "object": "trc.o",
+    "offset": "4",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.rcUpdatePhyMode"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcUpdatePhyMode",
+    "insn": "lbu a5,0(s2)",
+    "kind": "load",
+    "object": "trc.o",
+    "offset": "8",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.rcUpdatePhyMode"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcUpdatePhyMode",
+    "insn": "lbu a4,0(s2)",
+    "kind": "load",
+    "object": "trc.o",
+    "offset": "1f4",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.rcUpdatePhyMode"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcUpdateTxDone",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "trc.o",
+    "offset": "7a",
+    "reloc": "R_RISCV_HI20",
+    "section": ".wifi0iram.7"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcUpdateTxDone",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "trc.o",
+    "offset": "7e",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".wifi0iram.7"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcReachRetryLimit",
+    "insn": "lui a5,0x0",
+    "kind": "upper",
+    "object": "trc.o",
+    "offset": "8c",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.rcReachRetryLimit"
+   },
+   {
+    "archive": "libpp.a",
+    "function": "rcReachRetryLimit",
+    "insn": "lbu a5,0(a5)",
+    "kind": "load",
+    "object": "trc.o",
+    "offset": "90",
+    "reloc": "R_RISCV_LO12_I",
+    "section": ".text.rcReachRetryLimit"
+   }
+  ],
+  "g_mesh_is_started_ptr": [
+   {
+    "archive": "libnet80211.a",
+    "function": "net80211_data_ptr_init",
+    "insn": "lui a3,0x0",
+    "kind": "upper",
+    "object": "ieee80211_api.o",
+    "offset": "a2",
+    "reloc": "R_RISCV_HI20",
+    "section": ".text.net80211_data_ptr_init"
+   },
+   {
+    "archive": "libnet80211.a",
+    "function": "net80211_data_ptr_init",
+    "insn": "sw a4,0(a3)",
+    "kind": "store",
+    "object": "ieee80211_api.o",
+    "offset": "aa",
+    "reloc": "R_RISCV_LO12_S",
+    "section": ".text.net80211_data_ptr_init"
+   }
+  ]
+ },
+ "rom": {
+  "esp32c3_rev0_rom.elf": {
+   "g_mesh_is_started_ptr": {
+    "escapes": [],
+    "loads_of_pointer": 14,
+    "stores_through": [],
+    "uses": {
+     "load": 14
+    }
+   },
+   "g_pm_ptr": {
+    "escapes": [
+     "pm_local_tsf_process 4003d938: j with ['a5'] live",
+     "pm_tx_data_done_process 4003e1e8: j with ['a4'] live"
+    ],
+    "loads_of_pointer": 12,
+    "stores_through": [
+     "pm_local_tsf_process 4003d928: sb a3,18(a5)",
+     "pm_local_tsf_process 4003d92c: sw a1,104(a5)",
+     "pm_local_tsf_process 4003d92e: sw a4,108(a5)",
+     "pm_local_tsf_process 4003d93e: sw a1,104(a5)",
+     "pm_local_tsf_process 4003d940: sw a4,108(a5)",
+     "pm_rx_beacon_process 4003deb4: sb zero,19(a4)",
+     "pm_rx_data_process 4003df6e: sw a4,76(a5)",
+     "pm_tx_data_done_process 4003e1b2: sw a4,76(a5)",
+     "pm_tx_data_done_process 4003e1e6: sw a5,72(a4)"
+    ],
+    "uses": {
+     "load": 15,
+     "store": 9
+    }
+   },
+   "s_fragment_ptr": {
+    "escapes": [],
+    "loads_of_pointer": 1,
+    "stores_through": [],
+    "uses": {
+     "load": 1
+    }
+   }
+  },
+  "esp32c3_rev101_rom.elf": {
+   "g_mesh_is_started_ptr": {
+    "escapes": [
+     "ppProcTxDone 40043d6a: j with ['a3'] live"
+    ],
+    "loads_of_pointer": 13,
+    "stores_through": [],
+    "uses": {
+     "load": 13
+    }
+   },
+   "g_pm_ptr": {
+    "escapes": [
+     "pm_rx_data_process 4004120e: jr with ['a5'] live",
+     "pm_rx_data_process 40041212: j with ['a5'] live",
+     "pm_on_beacon_rx 400412da: jalr with ['a0'] live",
+     "pm_tx_data_done_process 40041450: jalr with ['a4'] live",
+     "pm_tx_data_done_process 4004145c: jalr with ['a4'] live",
+     "pm_allow_tx 40041522: j with ['a4'] live"
+    ],
+    "loads_of_pointer": 19,
+    "stores_through": [
+     "pm_local_tsf_process 40040b8e: sb a3,18(a5)",
+     "pm_local_tsf_process 40040b92: sw a2,104(a5)",
+     "pm_local_tsf_process 40040b94: sw a4,108(a5)",
+     "pm_rx_beacon_process 40041102: sb zero,19(a5)",
+     "pm_rx_data_process 400411e4: sw a4,76(a5)",
+     "pm_rx_data_process 40041202: sb a4,20(a5)",
+     "pm_rx_data_process 40041214: sb zero,20(a5)",
+     "pm_tx_data_done_process 40041446: sw a5,72(a4)",
+     "pm_tx_data_done_process 4004149e: sw a4,76(a5)"
+    ],
+    "uses": {
+     "load": 22,
+     "store": 9
+    }
+   },
+   "s_fragment_ptr": {
+    "escapes": [],
+    "loads_of_pointer": 1,
+    "stores_through": [],
+    "uses": {
+     "load": 1
+    }
+   }
+  },
+  "esp32c3_rev3_rom.elf": {
+   "g_mesh_is_started_ptr": {
+    "escapes": [
+     "ppProcTxDone 4004181c: j with ['a2'] live",
+     "ppProcTxDone 40041820: j with ['a2'] live"
+    ],
+    "loads_of_pointer": 14,
+    "stores_through": [],
+    "uses": {
+     "load": 14
+    }
+   },
+   "g_pm_ptr": {
+    "escapes": [
+     "pm_local_tsf_process 4003e3e2: j with ['a5'] live",
+     "pm_tx_data_done_process 4003eca4: j with ['a4'] live"
+    ],
+    "loads_of_pointer": 12,
+    "stores_through": [
+     "pm_local_tsf_process 4003e3d2: sb a3,18(a5)",
+     "pm_local_tsf_process 4003e3d6: sw a1,104(a5)",
+     "pm_local_tsf_process 4003e3d8: sw a4,108(a5)",
+     "pm_local_tsf_process 4003e3e8: sw a1,104(a5)",
+     "pm_local_tsf_process 4003e3ea: sw a4,108(a5)",
+     "pm_rx_beacon_process 4003e95e: sb zero,19(a4)",
+     "pm_rx_data_process 4003ea2a: sw a4,76(a5)",
+     "pm_tx_data_done_process 4003ec6e: sw a4,76(a5)",
+     "pm_tx_data_done_process 4003eca2: sw a5,72(a4)"
+    ],
+    "uses": {
+     "load": 15,
+     "store": 9
+    }
+   },
+   "s_fragment_ptr": {
+    "escapes": [],
+    "loads_of_pointer": 1,
+    "stores_through": [],
+    "uses": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "rom_elfs": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ]
+}

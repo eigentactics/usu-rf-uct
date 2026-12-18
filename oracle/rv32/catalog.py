@@ -1358,7 +1358,7 @@ TARGETS = {
     "pm_get_null_max_tx_time": ("pm_coex.o", "uint32_t", "uint32_t, uint32_t", "wave31", (0x9e, 0x38840413, 0x13, 4)),
     "pm_coex_pwr_update": ("pm_coex.o", "uint32_t", "void", "wave31", (0x16, 0x1c040aa3, 0x13, 4)),
     "pm_coex_pwr_configure": ("pm_coex.o", "int", "uint8_t", "wave31", (0x0, 0x004027b7, 0x004037b7, 4)),
-    "pm_coex_recalculate_wifi_time_slice": ("pm_coex.o", "void", "uint64_t, uint32_t", "wave31", (0x36, 0x18040613, 0x13, 4)),
+    "pm_coex_recalculate_wifi_time_slice": ("pm_coex.o", "void", "uint64_t, uint32_t", "wave31", (0x70, 0x06400613, 0x13, 4)),  # C3 snowball 07: mutation moved off the force == 0 path (out of domain) to li a2,100 on the force path
     "pm_coex_update_wifi_time_slice_state": ("pm_coex.o", "void", "uint64_t, uint32_t", "wave31", (0x4e, 0x38770713, 0x13, 4)),
     "pm_coex_customized_wifi_time_slice": ("pm_coex.o", "void", "uint64_t, uint64_t", "wave31", (0x18, 0x4785, 0x1, 2)),
     "pm_coex_update_rx_beacon_pti": ("pm_coex.o", "uint8_t", "uint32_t", "wave31", (0x34, 0x4501, 0x4505, 2)),
