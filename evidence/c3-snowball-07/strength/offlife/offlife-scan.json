@@ -1,0 +1,23 @@
+{
+ "tool": "lemma-Q/fieldflow.py --follow <every C3 archive listing>=g_offchan_packet_lifetime 0 4 (objdump -dr --no-show-raw-insn of all 14 extracted C3 Wi-Fi/BT archives)",
+ "listings": [
+  "libbtbb.dis",
+  "libbtdm_app.dis",
+  "libbtdm_app_flash.dis",
+  "libbttestmode.dis",
+  "libcoexist.dis",
+  "libcore.dis",
+  "libespnow.dis",
+  "libmesh.dis",
+  "libnet80211.dis",
+  "libphy.dis",
+  "libpp.dis",
+  "librftest.dis",
+  "libsmartconfig.dis",
+  "libwapi.dis"
+ ],
+ "functions": 5316,
+ "followed": 0,
+ "counts": {},
+ "findings": []
+}
