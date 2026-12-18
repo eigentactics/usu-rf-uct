@@ -4,9 +4,17 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Lemma M: `g_mesh_is_started` is 0 for the whole run (ESP-IDF v6.1.1, ESP32-C3)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18.
-Evidence: `mesh_started_scan.py` (reproducible; it needs ESP-IDF v6.1.1 exported and the
-esp-rom-elfs package) and its output `mesh-started-scan.json`.
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. **Reviewed by infeasible-review-09:**
+the lemma and all 10 sites are approved (`infeasible-review-09/REVIEW.md`, `approved-sites.txt`).
+
+**Evidence of record:**
+- **ROM:** the reviewer's control-flow scan, `infeasible-review-09/reviewer/romflow.py`, with its
+  per-revision outputs (`romflow-rev*-g_mesh_is_started_ptr.json`, ABI mode; `romflow-rev*-keep.json`,
+  conservative mode) and its controls (`reviewer/controls/`).
+- **Callee check:** `reviewer/usebeforedef.py` and `reviewer/wdev_table.txt`.
+- **Archives and ESP-IDF:** `mesh_started_scan.py` and `mesh-started-scan.json` (archive relocations,
+  definition, ESP-IDF grep). **Its ROM part is superseded** by `romflow.py` and is not evidence: the
+  scan tracked straight-line code only and identified slot loads by objdump's comment alone.
 
 ## Claim
 
@@ -31,26 +39,37 @@ in mask ROM (rev0, rev3, rev101) or in ESP-IDF stores to it.
 3. **The ROM pointer, in archives.** `g_mesh_is_started_ptr` has exactly two relocations, the
    `lui`/store pair in `net80211_data_ptr_init`. No archive code loads the pointer, so nothing in
    the archives writes through it.
-4. **The ROM pointer, in mask ROM.** For each ROM ELF, every `lw` of 0x3fcdf8d8 is followed
-   forward until the register is redefined, and each use through it is classified:
+4. **The ROM pointer, in mask ROM** (the reviewer's scan). `romflow.py` runs a forward may-dataflow over
+   each ROM function's control-flow graph: both arms of every branch, joins, in-function jumps, stack
+   spills and reloads, and constant propagation through `lui`/`addi`/`auipc`/`mv`.
 
-   | ROM | loads of the pointer | loads through it | stores through it |
-   |---|---:|---:|---:|
-   | rev0 | 14 | 14 | 0 |
-   | rev3 | 14 | 14 | 0 |
-   | rev101 | 13 | 13 | 0 |
+   | ROM | loads of the slot | reads through the pointer | stores through it | stores to the slot |
+   |---|---:|---:|---:|---:|
+   | rev0 | 15 | 15 | 0 | 0 |
+   | rev3 | 15 | 15 | 0 | 0 |
+   | rev101 | 15 | 15 | 0 | 0 |
 
-   - Controls: `g_pm_ptr` (0x3fcdf8f8) shows 9 stores through it in each revision, so the scan
-     detects stores through a ROM pointer. `s_fragment_ptr` shows only a load.
-   - The scan follows straight-line code only, so it flagged three places where the pointer
-     register is still live at a jump. All are in `ppProcTxDone` (rev3 0x4004181c and 0x40041820;
-     rev101 0x40043d6a), and I checked each by hand:
-     - **rev3:** the jump target 0x4004171a either redefines `a2` (0x40041728) or continues
-       without an `(a2)` store. The function's only `(a2)` store, 0x40041804, is in a block entered
-       only at 0x400417d8, which first does `lw a2,8(s0)`.
-     - **rev101:** from the target 0x40043c9c, every path calls through `jalr` (which clobbers
-       `a3`) or redefines `a3` (0x40043cbc, 0x40043d10) before the only `(a3)` store, 0x40043d3a.
-   - The pointer itself sits in ROM-reserved RAM; ROM code reads it and never writes it.
+   - Correction: my first table said 14/14/13. That scan missed `pm_sleep` in all three revisions and
+     `pm_enable_active_timer` in rev101, where the base register was set earlier or across a join.
+   - **Escapes.** The only escapes are the stale pointer left in a caller-saved register (`a2` in rev0
+     and rev3, `a3` in rev101) on `ppProcTxDone`'s "flag == 0" path. There it is live at indirect calls
+     through `pp_wdev_funcs`.
+     - The question is not whether a call clobbers the register; my first version argued it backwards.
+       It is whether those callees read the leftover register.
+     - The reviewer decoded the table from `wdev_funcs_init` (`reviewer/wdev_table.txt`) and checked
+       every reachable callee in the libpp, rev0, rev3 and rev101 bodies (`reviewer/usebeforedef.py`).
+       None reads incoming `a2`/`a3` before defining it, except `pm_tx_data_done_process`, which reads
+       `a2`; `ppProcTxDone` sets `a2` explicitly before that tail call.
+     - The rev0 instance, the taken arm of `beqz s9` at 0x40040d04 followed by `j 0x40040bf2`, was
+       missing from my hand trace and is covered by the scan.
+   - **Controls:**
+     - positive: the `pTxRx` slot (0x3fcdf968) on rev0 gives 75 stores through it;
+     - mutation: stores planted on the `ppProcTxDone` paths above, in a copy of the rev0 listing, are
+       both reported (`reviewer/controls/mutation-ppProcTxDone.txt`);
+     - the mutated listing itself (3.5 MB of ROM disassembly) is not shipped; the control file records
+       the two planted instructions and their addresses.
+   - **Other routes:** the only word 0x3fcdf8d8 in any ROM ELF is in `.symtab`. No archive instruction
+     forms 0x3fce0 with `lui`, and no section-symbol relocation refers to `.dram1.2`.
 5. **ESP-IDF.** No `.c`, `.h`, `.S`, `.cmake`, `.lf` or `.txt` file under `components/` or
    `examples/` names the symbol. The 7 files that match are ROM linker scripts defining
    `g_mesh_is_started_ptr`, for the C3 and other chips.
@@ -67,9 +86,11 @@ So no instruction anywhere stores to the byte, and it keeps its initial value 0.
 - The domain audit (`audit-*.md`, `AUDIT.md`) lists the per-site details. Cases that set the byte
   are labelled beyond-domain where the body is under batch 4 (`lmacSetTxFrame` so far).
 
-## What the lemma does not cover
+## Scope
 
-- Writes by DMA or a debugger. They are not code paths, and the domain rulings take the chip as
-  running our image.
-- An application that defines its own strong symbol. The archive defines the symbol (`D`), so a
-  second definition fails to link.
+The lemma covers retail code only: the pinned archives, mask ROM rev0/rev3/rev101 and ESP-IDF. It
+assumes:
+- no memory corruption (a stray out-of-bounds store into `.dram0.data` is the only route left);
+- no DMA or debugger writes;
+- no code outside the pinned archives that defines or writes the byte. The archive defines it (`D`),
+  so a second definition fails to link.

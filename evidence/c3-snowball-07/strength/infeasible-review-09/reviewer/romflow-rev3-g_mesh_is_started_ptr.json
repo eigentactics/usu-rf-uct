@@ -1,0 +1,208 @@
+{
+ "slot": "0x3fcdf8d8",
+ "summary": {
+  "LOAD_SLOT": 15,
+  "READ_THROUGH": 15,
+  "ESCAPE_ARG": 3
+ },
+ "findings": [
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacAdjustTimestamp",
+   "addr": "0x4003c910",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacAdjustTimestamp",
+   "addr": "0x4003c914",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d4ae",
+   "detail": "lw a3,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d4b8",
+   "detail": "lbu a6,0(a3) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_sleep_for",
+   "addr": "0x4003dc7e",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_sleep_for",
+   "addr": "0x4003dc88",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003dd0e",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003dd1a",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003dd5a",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003dd5e",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_dream",
+   "addr": "0x4003df4c",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_dream",
+   "addr": "0x4003df50",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_sleep",
+   "addr": "0x4003e05e",
+   "detail": "lw a4,-1832(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_sleep",
+   "addr": "0x4003e06e",
+   "detail": "lbu a3,0(a4) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_sleep",
+   "addr": "0x4003e12a",
+   "detail": "lw a5,-1832(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_sleep",
+   "addr": "0x4003e12e",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_keep_alive",
+   "addr": "0x4003e720",
+   "detail": "lw a4,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_keep_alive",
+   "addr": "0x4003e72c",
+   "detail": "lbu a4,0(a4) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec40",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec44",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_allow_tx",
+   "addr": "0x4003ecaa",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_allow_tx",
+   "addr": "0x4003ecb6",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f9ea",
+   "detail": "lw a4,-1832(a4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f9ee",
+   "detail": "lbu a4,0(a4) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc50",
+   "detail": "lw a4,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc58",
+   "detail": "lbu a4,0(a4) off=0"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x400416de",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40041764",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x400417cc",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x40041808",
+   "detail": "lw a2,-1832(s10)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x4004180c",
+   "detail": "lbu s7,0(a2) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041d8c",
+   "detail": "lw a4,-1832(a4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041d98",
+   "detail": "lbu a4,0(a4) off=0"
+  }
+ ]
+}

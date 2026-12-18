@@ -1,0 +1,285 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+slot=0x3fcdf968 unreached_insns_reanalysed=4443
+  DERIVED            78
+  ESCAPE_ARG         32
+  ESCAPE_MEM         6
+  ESCAPE_RET         3
+  INDIRECT_JUMP      2
+  LOAD_SLOT          62
+  READ_THROUGH       78
+  STORE_THROUGH      75
+READ_THROUGH     ppEnqueueTxDone                          4003bf14 lw a3,840(a5) off=840
+STORE_THROUGH    ppEnqueueTxDone                          4003bf22 sw a4,840(a5) off=840
+READ_THROUGH     ppEnqueueTxDone                          4003bf28 lbu a4,31(a5) off=31
+STORE_THROUGH    ppEnqueueTxDone                          4003bf2e sb a4,31(a5) off=31
+DERIVED          ppGetTxQFirstAvail_Locked                4003c1f4 add a5,a5,a4
+READ_THROUGH     ppGetTxQFirstAvail_Locked                4003c1f6 lbu a3,0(a5) off=?
+DERIVED          ppGetTxQFirstAvail_Locked                4003c206 add a0,a0,a4
+READ_THROUGH     ppGetTxQFirstAvail_Locked                4003c208 lw a5,32(a0) off=?
+INDIRECT_JUMP    lmacSetTxFrame                           4003ca46 live=['a1']
+DERIVED          lmacSetTxFrame                           4003cac6 add a5,a5,a1
+READ_THROUGH     lmacSetTxFrame                           4003cac8 lbu a5,0(a5) off=?
+ESCAPE_ARG       lmacSetTxFrame                           4003cb02 call a4 a1=[('FLAG', 0)]
+DERIVED          ppRecordBarRRC                           4003cb8c add a0,a0,a4
+STORE_THROUGH    ppRecordBarRRC                           4003cb8e sb a1,40(a0) off=?
+ESCAPE_RET       ppRecordBarRRC                           4003cb92 a0=[('FLAG', '?')]
+DERIVED          ppRecycleAmpdu                           4003cbde add a5,a5,a4
+STORE_THROUGH    ppRecycleAmpdu                           4003cbe0 sw zero,4(a5) off=?
+ESCAPE_ARG       ppRecycleAmpdu                           4003cbe8 call a3 a5=[('FLAG', '?')]
+ESCAPE_ARG       ppRecycleAmpdu                           4003cbe8 call a3 a4=[('FLAG', 0)]
+ESCAPE_ARG       lmacDiscardMSDU                          4003ccb4 call a2 a7=[('FLAG', 0)]
+ESCAPE_ARG       lmacDiscardMSDU                          4003ccf0 call a4 a7=[('FLAG', 0)]
+ESCAPE_ARG       lmacDiscardMSDU                          4003cd2e call a2 a7=[('FLAG', 0)]
+DERIVED          lmacDiscardMSDU                          4003cdf0 add a0,a0,a7
+READ_THROUGH     lmacDiscardMSDU                          4003cdf2 lw t1,32(a0) off=?
+DERIVED          lmacDiscardMSDU                          4003ce02 add a4,a4,a7
+STORE_THROUGH    lmacDiscardMSDU                          4003ce04 sw a6,32(a4) off=?
+STORE_THROUGH    lmacDiscardMSDU                          4003ce0c sw a3,36(a0) off=?
+DERIVED          ppDequeueTxQ                             4003ce2a add a4,a3,a5
+READ_THROUGH     ppDequeueTxQ                             4003ce2e lw a0,32(a4) off=?
+STORE_THROUGH    ppDequeueTxQ                             4003ce34 sw a2,32(a4) off=?
+DERIVED          ppDequeueTxQ                             4003ce46 add a5,a5,a3
+ESCAPE_MEM       ppDequeueTxQ                             4003ce48 sw a5,36(a4)
+STORE_THROUGH    ppDequeueTxQ                             4003ce48 sw a5,36(a4) off=?
+DERIVED          ppTxqUpdateBitmap                        4003cece add a0,a0,a5
+READ_THROUGH     ppTxqUpdateBitmap                        4003ced0 lbu a5,40(a0) off=?
+STORE_THROUGH    ppTxqUpdateBitmap                        4003ced4 sh a1,42(a0) off=?
+STORE_THROUGH    ppTxqUpdateBitmap                        4003ced8 sw a3,56(a0) off=?
+STORE_THROUGH    ppTxqUpdateBitmap                        4003cedc sw a2,60(a0) off=?
+STORE_THROUGH    ppTxqUpdateBitmap                        4003cede sb a4,40(a0) off=?
+ESCAPE_RET       ppTxqUpdateBitmap                        4003cee2 a0=[('FLAG', '?')]
+DERIVED          lmacEndFrameExchangeSequence             4003d124 add a4,a4,a6
+STORE_THROUGH    lmacEndFrameExchangeSequence             4003d12a sb a5,77(a4) off=?
+ESCAPE_ARG       lmacEndFrameExchangeSequence             4003d130 call a7 a6=[('FLAG', 0)]
+READ_THROUGH     pp_post                                  4003e3d8 lw a3,948(a3) off=948
+DERIVED          ppTxPkt                                  4003e8fe add a5,a5,a3
+READ_THROUGH     ppTxPkt                                  4003e900 lw a5,36(a5) off=?
+DERIVED          ppTxPkt                                  4003e91c add a5,a5,a3
+STORE_THROUGH    ppTxPkt                                  4003e91e sw a1,36(a5) off=?
+ESCAPE_ARG       ppTxPkt                                  4003e932 call a5 a3=[('FLAG', 0)]
+DERIVED          ppTxPkt                                  4003e9d0 add a5,a5,a4
+READ_THROUGH     ppTxPkt                                  4003e9d2 lw a5,8(a5) off=?
+DERIVED          ppTxPkt                                  4003e9ee add a5,a5,a4
+STORE_THROUGH    ppTxPkt                                  4003e9f0 sw s0,8(a5) off=?
+DERIVED          ppGetTxframe                             4003ea14 add a5,a5,a4
+READ_THROUGH     ppGetTxframe                             4003ea20 lbu a5,44(a5) off=?
+DERIVED          ppGetTxframe                             4003ea3e add a4,a3,s0
+READ_THROUGH     ppGetTxframe                             4003ea42 lbu a5,41(a4) off=?
+DERIVED          ppGetTxframe                             4003ea54 add s1,s1,a3
+READ_THROUGH     ppGetTxframe                             4003ea56 lw s2,4(s1) off=?
+READ_THROUGH     ppGetTxframe                             4003ea6e lw s2,32(a4) off=?
+STORE_THROUGH    ppGetTxframe                             4003ea7a sw a5,32(a4) off=?
+ESCAPE_ARG       ppGetTxframe                             4003ea8a call a5 a4=[('FLAG', '?')]
+ESCAPE_ARG       ppGetTxframe                             4003ea8a call a5 a3=[('FLAG', 0)]
+DERIVED          ppGetTxframe                             4003eab4 add s0,s0,a3
+ESCAPE_MEM       ppGetTxframe                             4003eab6 sw s0,36(a4)
+STORE_THROUGH    ppGetTxframe                             4003eab6 sw s0,36(a4) off=?
+DERIVED          ppSearchTxframe                          4003eaf2 add a4,a5,s5
+READ_THROUGH     ppSearchTxframe                          4003eaf6 lbu s0,24(a4) off=?
+READ_THROUGH     ppSearchTxframe                          4003eafe lw a4,4(a5) off=4
+DERIVED          ppSearchTxframe                          4003eb2e add a5,a5,a4
+READ_THROUGH     ppSearchTxframe                          4003eb30 lw s7,4(a5) off=?
+ESCAPE_ARG       ppSearchTxframe                          4003eb44 call 400526b8 <__ctzsi2> a5=[('FLAG', '?')]
+DERIVED          ppSearchTxframe                          4003eb72 add s5,s5,a4
+STORE_THROUGH    ppSearchTxframe                          4003eb76 sb s3,24(s5) off=?
+DERIVED          ppSearchTxframe                          4003eb7a add s1,s1,a4
+STORE_THROUGH    ppSearchTxframe                          4003eb7e sb a5,1(s1) off=?
+ESCAPE_ARG       ppSearchTxframe                          4003ebac call 400526b8 <__ctzsi2> a5=[('FLAG', '?')]
+DERIVED          ppSearchTxframe                          4003ebda add s5,s5,a4
+STORE_THROUGH    ppSearchTxframe                          4003ebde sb s2,24(s5) off=?
+DERIVED          ppSearchTxframe                          4003ebe2 add s1,s1,a4
+STORE_THROUGH    ppSearchTxframe                          4003ebe6 sb a5,1(s1) off=?
+DERIVED          ppSearchTxframe                          4003ec1a add a4,a4,a5
+READ_THROUGH     ppSearchTxframe                          4003ec1c lbu a4,1(a4) off=?
+DERIVED          ppSelectNextQueue                        4003ec3c add a4,s2,a0
+DERIVED          ppSelectNextQueue                        4003ec40 add a5,s2,s4
+READ_THROUGH     ppSelectNextQueue                        4003ec4a lbu s3,24(a4) off=?
+READ_THROUGH     ppSelectNextQueue                        4003ec4e lw a4,4(a5) off=?
+DERIVED          ppSelectNextQueue                        4003ec60 add a5,a5,s2
+READ_THROUGH     ppSelectNextQueue                        4003ec62 lbu a3,49(a5) off=?
+READ_THROUGH     ppSelectNextQueue                        4003ec68 lw a3,32(a5) off=?
+STORE_THROUGH    ppSelectNextQueue                        4003ec6a sb zero,49(a5) off=?
+DERIVED          ppSelectNextQueue                        4003ec9a add s0,s0,s2
+STORE_THROUGH    ppSelectNextQueue                        4003ec9c sb a0,24(s0) off=?
+READ_THROUGH     ppSelectNextQueue                        4003ecb0 lw a5,52(a5) off=?
+DERIVED          ppSelectNextQueue                        4003ecca add s4,s4,s2
+READ_THROUGH     ppSelectNextQueue                        4003eccc lw a4,4(s4) off=?
+DERIVED          ppSearchTxQueue                          4003ece4 add s4,s4,s0
+READ_THROUGH     ppSearchTxQueue                          4003ece8 lw s7,4(s4) off=?
+READ_THROUGH     ppSearchTxQueue                          4003ed04 lw s5,0(s0) off=0
+DERIVED          ppSearchTxQueue                          4003ed0c add s6,s0,a3
+READ_THROUGH     ppSearchTxQueue                          4003ed10 lbu a0,24(s6) off=?
+DERIVED          ppSearchTxQueue                          4003ed78 add a5,a5,s0
+STORE_THROUGH    ppSearchTxQueue                          4003ed80 sb s1,44(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ed84 sb s3,45(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ed88 sb s8,46(a5) off=?
+DERIVED          ppSearchTxQueue                          4003ed90 add a5,s0,a4
+STORE_THROUGH    ppSearchTxQueue                          4003ed94 sb zero,1(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ed9c sw s7,4(s4) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003eda8 sw s5,0(s0) off=0
+ESCAPE_ARG       ppSearchTxQueue                          4003edcc call 400526b8 <__ctzsi2> a5=[('FLAG', '?')]
+DERIVED          ppSearchTxQueue                          4003edd8 add a5,a5,s0
+READ_THROUGH     ppSearchTxQueue                          4003edda lbu a3,44(a5) off=?
+DERIVED          ppSearchTxQueue                          4003edf2 add s6,s6,s0
+READ_THROUGH     ppSearchTxQueue                          4003edf4 lbu a2,24(s6) off=?
+READ_THROUGH     ppSearchTxQueue                          4003edfa lbu a4,45(a5) off=?
+READ_THROUGH     ppSearchTxQueue                          4003ee02 lbu a5,46(a5) off=?
+DERIVED          ppSearchTxQueue                          4003ee40 add a5,a5,s0
+STORE_THROUGH    ppSearchTxQueue                          4003ee48 sb s1,44(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ee4c sb s3,45(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ee50 sb s8,46(a5) off=?
+DERIVED          ppSearchTxQueue                          4003ee76 add a5,a5,s0
+STORE_THROUGH    ppSearchTxQueue                          4003ee7a sb s1,44(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ee7e sb a1,45(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ee82 sb s8,46(a5) off=?
+DERIVED          ppSearchTxQueue                          4003ee86 add a5,s0,a4
+STORE_THROUGH    ppSearchTxQueue                          4003ee8a sb zero,1(a5) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ee94 sw a5,4(s4) off=?
+STORE_THROUGH    ppSearchTxQueue                          4003ee9c sw a5,0(s0) off=0
+ESCAPE_ARG       ppProcessTxQ                             4003f1ee call a5 a4=[('FLAG', '?')]
+ESCAPE_ARG       ppProcessTxQ                             4003f1ee call a5 a1=[('FLAG', '?')]
+DERIVED          ppProcessTxQ                             4003f26a add a2,a2,a1
+READ_THROUGH     ppProcessTxQ                             4003f26c lw a6,32(a2) off=?
+DERIVED          ppProcessTxQ                             4003f286 add a4,a4,a1
+DERIVED          ppProcessTxQ                             4003f28a add a1,a1,a5
+STORE_THROUGH    ppProcessTxQ                             4003f28c sw a0,32(a4) off=?
+STORE_THROUGH    ppProcessTxQ                             4003f28e sw zero,4(a1) off=?
+STORE_THROUGH    ppProcessTxQ                             4003f2b0 sw a5,36(a2) off=?
+DERIVED          ppResumeTxAMPDU                          4003f324 add a0,a0,a4
+STORE_THROUGH    ppResumeTxAMPDU                          4003f326 sh zero,40(a0) off=?
+ESCAPE_RET       ppResumeTxAMPDU                          4003f32a a0=[('FLAG', '?')]
+DERIVED          ppCheckTxAMPDUlength                     4003f388 add a3,a3,a4
+STORE_THROUGH    ppCheckTxAMPDUlength                     4003f38c sb a4,76(a3) off=?
+DERIVED          ppCheckTxAMPDUlength                     4003f3b0 add a5,a5,a3
+READ_THROUGH     ppCheckTxAMPDUlength                     4003f3b2 lbu a5,47(a5) off=?
+DERIVED          ppCalTxAMPDULength                       4003f504 add a5,a5,s5
+STORE_THROUGH    ppCalTxAMPDULength                       4003f512 sh a3,64(a5) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f516 sb zero,76(a5) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f51a sw zero,68(a5) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f528 sb a3,47(a5) off=?
+DERIVED          ppCalTxAMPDULength                       4003f57c add a5,a5,s5
+READ_THROUGH     ppCalTxAMPDULength                       4003f57e lbu a3,76(a5) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f5be sb a4,65(a5) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f5c6 sw s0,68(a5) off=?
+ESCAPE_ARG       ppCalTxAMPDULength                       4003f5c8 call a3 a5=[('FLAG', '?')]
+DERIVED          ppCalTxAMPDULength                       4003f5d4 add a5,a5,s5
+READ_THROUGH     ppCalTxAMPDULength                       4003f5d6 lw a3,68(a5) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f5dc sw a0,68(a5) off=?
+DERIVED          ppCalTxAMPDULength                       4003f608 add a4,a4,a3
+READ_THROUGH     ppCalTxAMPDULength                       4003f60a lw a2,32(a4) off=?
+DERIVED          ppCalTxAMPDULength                       4003f620 add a3,a3,a5
+STORE_THROUGH    ppCalTxAMPDULength                       4003f622 sw s9,32(a3) off=?
+ESCAPE_ARG       ppCalTxAMPDULength                       4003f654 call a4 a3=[('FLAG', '?')]
+DERIVED          ppCalTxAMPDULength                       4003f684 add a4,a4,s7
+READ_THROUGH     ppCalTxAMPDULength                       4003f686 lbu a3,76(a4) off=?
+DERIVED          ppCalTxAMPDULength                       4003f698 add a3,a4,s7
+READ_THROUGH     ppCalTxAMPDULength                       4003f69c lw a1,32(a3) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f6a0 sw a1,32(a3) off=?
+DERIVED          ppCalTxAMPDULength                       4003f6ae add a4,a4,s7
+READ_THROUGH     ppCalTxAMPDULength                       4003f6b4 lw a4,32(a4) off=?
+DERIVED          ppCalTxAMPDULength                       4003f6de add a5,a5,a4
+READ_THROUGH     ppCalTxAMPDULength                       4003f6e0 lw s8,32(a5) off=?
+ESCAPE_ARG       ppCalTxAMPDULength                       4003f6f0 call a4 a3=[('FLAG', '?')]
+ESCAPE_ARG       ppCalTxAMPDULength                       4003f6f0 call a4 a5=[('FLAG', '?')]
+DERIVED          ppCalTxAMPDULength                       4003f706 add a4,a4,a3
+STORE_THROUGH    ppCalTxAMPDULength                       4003f708 sw a2,68(a4) off=?
+DERIVED          ppCalTxAMPDULength                       4003f732 add a5,a5,a4
+STORE_THROUGH    ppCalTxAMPDULength                       4003f73a sw s10,4(a5) off=?
+DERIVED          ppCalTxAMPDULength                       4003f73e add s9,s9,a4
+STORE_THROUGH    ppCalTxAMPDULength                       4003f742 sb a5,41(s9) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f780 sb a5,65(a4) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f788 sw s0,68(a4) off=?
+ESCAPE_ARG       ppCalTxAMPDULength                       4003f78a call a3 a4=[('FLAG', '?')]
+DERIVED          ppCalTxAMPDULength                       4003f796 add a4,a4,s7
+READ_THROUGH     ppCalTxAMPDULength                       4003f798 lw a3,68(a4) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f79e sw a0,68(a4) off=?
+DERIVED          ppCalTxAMPDULength                       4003f7a4 add a1,a4,a5
+ESCAPE_MEM       ppCalTxAMPDULength                       4003f7a8 sw a1,36(a3)
+STORE_THROUGH    ppCalTxAMPDULength                       4003f7a8 sw a1,36(a3) off=?
+STORE_THROUGH    ppCalTxAMPDULength                       4003f7b0 sw a5,36(a4) off=?
+DERIVED          ppResortTxAMPDU                          4003f7d2 add a5,a5,a4
+READ_THROUGH     ppResortTxAMPDU                          4003f7f4 lbu s10,44(a5) off=?
+DERIVED          ppResortTxAMPDU                          4003f82e add a5,a5,s3
+READ_THROUGH     ppResortTxAMPDU                          4003f830 lw s7,4(a5) off=?
+ESCAPE_ARG       ppResortTxAMPDU                          4003f846 call 40057e52 <memcpy> a5=[('FLAG', '?')]
+DERIVED          ppResortTxAMPDU                          4003f856 add a5,a5,s3
+READ_THROUGH     ppResortTxAMPDU                          4003f858 lbu a4,77(a5) off=?
+DERIVED          ppResortTxAMPDU                          4003f890 add a5,s3,s4
+READ_THROUGH     ppResortTxAMPDU                          4003f896 lw a3,60(a5) off=?
+READ_THROUGH     ppResortTxAMPDU                          4003f89c lhu s9,42(a5) off=?
+READ_THROUGH     ppResortTxAMPDU                          4003f8a2 lw a3,56(a5) off=?
+READ_THROUGH     ppResortTxAMPDU                          4003f8aa lbu a3,40(a5) off=?
+DERIVED          ppResortTxAMPDU                          4003f94e add s3,s3,s4
+READ_THROUGH     ppResortTxAMPDU                          4003f950 lbu a4,77(s3) off=?
+READ_THROUGH     ppResortTxAMPDU                          4003f956 lbu a4,65(s3) off=?
+DERIVED          ppResortTxAMPDU                          4003fa0e add a5,a5,a3
+READ_THROUGH     ppResortTxAMPDU                          4003fa10 lw a5,4(a5) off=?
+DERIVED          ppResortTxAMPDU                          4003fa2e add a5,a5,a3
+READ_THROUGH     ppResortTxAMPDU                          4003fa30 lw a4,32(a5) off=?
+DERIVED          ppResortTxAMPDU                          4003fa40 add a5,a5,a3
+STORE_THROUGH    ppResortTxAMPDU                          4003fa42 sw s1,32(a5) off=?
+DERIVED          ppResortTxAMPDU                          4003fa4e add a3,a3,a5
+STORE_THROUGH    ppResortTxAMPDU                          4003fa50 sw zero,4(a3) off=?
+DERIVED          ppResortTxAMPDU                          4003faba add a5,a5,s3
+READ_THROUGH     ppResortTxAMPDU                          4003fabc lw s7,4(a5) off=?
+READ_THROUGH     ppResortTxAMPDU                          4003fbb2 lbu a3,65(a5) off=?
+READ_THROUGH     ppResortTxAMPDU                          4003fbbc lw a5,68(a5) off=?
+ESCAPE_ARG       ppResortTxAMPDU                          4003fbe2 call a5 a4=[('FLAG', 0)]
+ESCAPE_ARG       ppResortTxAMPDU                          4003fbe2 call a5 a3=[('FLAG', '?')]
+DERIVED          ppResortTxAMPDU                          4003fc20 add a5,a5,a4
+STORE_THROUGH    ppResortTxAMPDU                          4003fc22 sw s1,4(a5) off=?
+STORE_THROUGH    ppResortTxAMPDU                          4003fc56 sw s8,36(a5) off=?
+ESCAPE_ARG       ppResortTxAMPDU                          4003fc62 call a5 a3=[('FLAG', 0)]
+READ_THROUGH     ppProcessRxPktHdr                        400403c0 lw a5,944(a5) off=944
+READ_THROUGH     ppRxFragmentProc                         400407dc lw a5,952(a5) off=952
+READ_THROUGH     ppEnqueueRxq                             400409c4 lw a3,848(a5) off=848
+STORE_THROUGH    ppEnqueueRxq                             400409ca sw a4,848(a5) off=848
+READ_THROUGH     ppDequeueRxq_Locked                      400409d8 lw a0,844(a5) off=844
+STORE_THROUGH    ppDequeueRxq_Locked                      400409e0 sw a4,844(a5) off=844
+ESCAPE_MEM       ppDequeueRxq_Locked                      400409f0 sw a4,848(a5)
+STORE_THROUGH    ppDequeueRxq_Locked                      400409f0 sw a4,848(a5) off=848
+READ_THROUGH     ppRxPkt                                  40040ad0 lw a5,940(a5) off=940
+READ_THROUGH     ppRxPkt                                  40040ae8 lw a5,936(a5) off=936
+READ_THROUGH     ppRxPkt                                  40040af4 lw a5,936(a5) off=936
+READ_THROUGH     ppDequeueTxDone_Locked                   40040b16 lw a0,836(a5) off=836
+STORE_THROUGH    ppDequeueTxDone_Locked                   40040b1e sw a4,836(a5) off=836
+ESCAPE_MEM       ppDequeueTxDone_Locked                   40040b2e sw a4,840(a5)
+STORE_THROUGH    ppDequeueTxDone_Locked                   40040b2e sw a4,840(a5) off=840
+ESCAPE_ARG       ppProcTxDone                             40040b94 call 400526b8 <__ctzsi2> a3=[('FLAG', '?')]
+READ_THROUGH     ppProcTxDone                             40040ba2 lw a4,852(a3) off=852
+DERIVED          ppProcTxDone                             40040ba8 add a3,a3,a1
+READ_THROUGH     ppProcTxDone                             40040bb4 lw a4,12(a3) off=?
+ESCAPE_ARG       ppProcTxDone                             40040bb6 call a4 a3=[('FLAG', '?')]
+ESCAPE_ARG       ppProcTxDone                             40040bd2 call a5 a3=[('FLAG', '?')]
+DERIVED          ppDisableQueue                           40040d14 add a1,a1,a4
+READ_THROUGH     ppDisableQueue                           40040d16 lw a3,4(a1) off=?
+STORE_THROUGH    ppDisableQueue                           40040d26 sw a3,4(a1) off=?
+READ_THROUGH     ppDisableQueue                           40040d2c lw a5,0(a4) off=0
+STORE_THROUGH    ppDisableQueue                           40040d34 sw a0,0(a4) off=0
+INDIRECT_JUMP    ppDisableQueue                           40040d36 live=['a4', 'a1']
+READ_THROUGH     ppMapWaitTxq                             40040dd4 lw a3,0(a5) off=0
+DERIVED          ppMapWaitTxq                             40040df0 add a4,a5,s5
+READ_THROUGH     ppMapWaitTxq                             40040df4 lw s0,820(a4) off=?
+DERIVED          ppMapWaitTxq                             40040dfe add a0,a0,a5
+STORE_THROUGH    ppMapWaitTxq                             40040e04 sw zero,820(a4) off=?
+ESCAPE_MEM       ppMapWaitTxq                             40040e08 sw a0,824(a4)
+STORE_THROUGH    ppMapWaitTxq                             40040e08 sw a0,824(a4) off=?
+DERIVED          ppMapWaitTxq                             40040e2e add a5,a5,a3
+READ_THROUGH     ppMapWaitTxq                             40040e30 lw a5,36(a5) off=?
+DERIVED          ppMapWaitTxq                             40040e4a add a5,a5,a3
+STORE_THROUGH    ppMapWaitTxq                             40040e4e sw a6,36(a5) off=?
+ESCAPE_ARG       ppMapWaitTxq                             40040e54 call a7 a5=[('FLAG', '?')]
+ESCAPE_ARG       ppMapWaitTxq                             40040e54 call a7 a3=[('FLAG', 0)]
+DERIVED          ppMapWaitTxq                             40040ea2 add a5,a5,s5
+READ_THROUGH     ppMapWaitTxq                             40040ea4 lw a4,824(a5) off=?
+STORE_THROUGH    ppMapWaitTxq                             40040eaa sw a6,824(a5) off=?
+READ_THROUGH     wDev_IndicateFrame                       40042942 lw a2,952(a4) off=952
+ESCAPE_ARG       wDev_IndicateFrame                       4004294a call a5 a4=[('FLAG', 0)]
+READ_THROUGH     wDev_IndicateFrame                       400429b0 lw a2,952(s10) off=952
+READ_THROUGH     wDev_IndicateFrame                       400429c0 lw a2,952(s10) off=952
+ESCAPE_ARG       wDev_IndicateFrame                       400429d8 call 40057e52 <memcpy> a5=[('FLAG', 0)]
+READ_THROUGH     wDev_IndicateFrame                       400429e4 lw a2,952(a5) off=952
+READ_THROUGH     wDev_IndicateFrame                       40042a18 lw a4,952(a4) off=952
+READ_THROUGH     wDev_IndicateFrame                       40042b3a lw a2,952(a4) off=952
+ESCAPE_ARG       wDev_IndicateFrame                       40042b40 call a5 a4=[('FLAG', 0)]

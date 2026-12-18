@@ -447,12 +447,15 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             yield case((), [*pm_base, (g_pm + 292, pack("<I", g292)), (g_pm + 14, bytes([g14])), (g_pm + 1, bytes([g1])), (g_pm + 289, bytes([g289])), (g_pm + 440, bytes([g440]))])
         return
     if name == "pm_allow_tx":
+        import domain_label
         for mst, mrt, mps, g1, g2, a0 in (
             (0, 0, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 1, 1, 0),
             (1, 1, 1, 0, 0, 0), (1, 0, 0, 1, 1, 0),
             (1, 0, 1, 0, 0, 0), (1, 0, 1, 1, 0, 0), (1, 0, 1, 1, 1, 0), (1, 0, 1, 1, 0, 1), (1, 0, 1, 1, 1, 1),
         ):
-            yield case((a0,), [*pm_base, (arena + 0x3be4, bytes([mst])), (arena + 0x367c, bytes([mrt])), (arena + 0x3be8, pack("<I", mps)), (g_pm + 1, bytes([g1, g2]))])
+            item = case((a0,), [*pm_base, (arena + 0x3be4, bytes([mst])), (arena + 0x367c, bytes([mrt])), (arena + 0x3be8, pack("<I", mps)), (g_pm + 1, bytes([g1, g2]))])
+            # g_mesh_is_started (arena + 0x3be4) is never written (lemma M, infeasible-review-09).
+            yield item if not mst else (item[0], domain_label.label(item[1], "g_mesh_is_started set: never written (lemma M)"))
         # g_mesh_is_root re-read at 0x32: 0 at 0x1e, 1 at 0x32 (verify.py read_seq). A writer
         # preempting the reader is concurrency, in domain (coordinator, 2026-12-18); unresolved is
         # only whether the reader can run below mesh_nwk_task_main's priority (15) on the
