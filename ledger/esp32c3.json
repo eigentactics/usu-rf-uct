@@ -31023,7 +31023,7 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_allow_tx (libpp.a(pm.o)); verified by RV32 differential oracle; the paired ESP32-C3 board check ran the mask-ROM copy, not this C.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32, first-try ESP32-C3 board pass, in which this body ran the mask-ROM copy, not this C \u2014 100% of libpp.a retired). Its C ran on silicon, from a real caller, only in a C3_ROM_OVERRIDE image (board_reached). 2026-12-18 C3 snowball 07: 0x38 (g_mesh_is_root re-read) runs both ways only with a beyond-domain read_seq case: whether a writer can preempt the reader on the single-core C3 is not yet shown (evidence/c3-snowball-07/strength/DOMAINS.md); stays partial.",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32, first-try ESP32-C3 board pass, in which this body ran the mask-ROM copy, not this C \u2014 100% of libpp.a retired). Its C ran on silicon, from a real caller, only in a C3_ROM_OVERRIDE image (board_reached). 2026-12-18 C3 snowball 07: 0x38 (g_mesh_is_root re-read) runs both ways only with a read_seq case that does not count yet: preemption by a writer is in domain, but whether the reader can run below mesh_nwk_task_main's priority is not established (evidence/c3-snowball-07/strength/DOMAINS.md); stays partial.",
       "strict_logs": true,
       "branch_coverage": "5/6",
       "evidence_strength": "partial",

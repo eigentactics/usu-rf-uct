@@ -59,10 +59,12 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
   `g_mesh_init_ps_type_ptr` by `net80211_data_ptr_init`; no archive code reads that pointer.
 - 0x30 and 0x4a, `g_pm+1` (0 or not): written by `pm_set_state` (`sb s0,1(s1)`; its argument is the
   new state) and cleared by `pm_attach`'s memset.
-- 0x38 `g_mesh_is_root` re-read: 0 at 0x1e and 1 at 0x32. **Not shown in domain; the `read_seq`
-  case is labelled beyond-domain.** The C3 has one core, so a writer can change the byte between the
-  two reads only by preempting the reader. That means an ISR, a higher-priority task, or
-  time-slicing between equal priorities, and nothing between 0x1e and 0x32 blocks.
+- 0x38 `g_mesh_is_root` re-read: 0 at 0x1e and 1 at 0x32. A writer preempting the reader is
+  concurrency, which is in domain (coordinator, 2026-12-18). **Unresolved: whether the reader can
+  run at a lower priority than `mesh_nwk_task_main`.** Until that is established, the `read_seq`
+  case carries the label "unresolved: reader priority vs nwk task not established" and does not
+  count. The C3 has one core, so the writer must preempt the reader (nothing between 0x1e and 0x32
+  blocks).
   - `mesh_nwk_task_main` runs at priority 15 (`li a4,15` at its task creation in `mesh_parent.o`).
     The Wi-Fi task runs at 23.
   - The reader is reached from `ppProcessWaitingQueue`, which is called by `ppMapTxQueue` (from
