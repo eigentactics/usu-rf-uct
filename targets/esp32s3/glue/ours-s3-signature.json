@@ -18701,7 +18701,7 @@ false
 "in": [
 0
 ],
-"ret": "pass",
+"ret": true,
 "sites": [
 [
 "pm_is_open",
@@ -33667,7 +33667,7 @@ false
 },
 "pm_coex_pwr_update": {
 "in": [],
-"ret": false,
+"ret": true,
 "sites": [
 [
 "pm_coex_schm_overall_period_get",
@@ -56645,6 +56645,6 @@ true
 ]
 }
 },
-"sources_sha256": "f992a812b48724aae92c99e7a44abe41690c8763b7af3e19bdc0766b1e7ca392",
+"sources_sha256": "86c722c7b96ba347c89deeb73a00de0249bdabf331572efb353e0dd615d9fdc7",
 "what": "our ESP32-S3 libnet80211/libpp/libcore: per-function interface facts (s3_glue.py)"
 }
