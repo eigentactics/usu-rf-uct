@@ -22,6 +22,9 @@
  *   === BLE diagnostic finished without test errors ===   (or === BLE diagnostic failed ===)
  * With C3_BLE_HCI_REACH (opt-in), a radio-free HCI command sweep runs after a completed exchange
  * and before the completion line (ble_reach_hci.c; BLE HCI lines).
+ * With C3_BLE_ADV_ONLY (opt-in, for a bench with no usable BLE peer), the board advertises for
+ * C3_BLE_ADV_ONLY_S seconds, stops, and passes if nothing failed: no host step is expected.
+ * It exercises controller init, enable and advertising only (evidence/c3-snowball-01).
  */
 #include <inttypes.h>
 #include <stdio.h>
@@ -50,6 +53,9 @@
 #ifndef C3_BLE_TIMEOUT_S
 #define C3_BLE_TIMEOUT_S 90
 #endif
+#ifndef C3_BLE_ADV_ONLY_S
+#define C3_BLE_ADV_ONLY_S 20
+#endif
 
 /* Private UUIDs c33c0001-7c2a-414b-9a8e-0043335000{01,02,03}, little-endian for NimBLE. */
 static const ble_uuid128_t svc_uuid =
@@ -65,7 +71,7 @@ static uint8_t echo_value[64];
 static uint16_t echo_len;
 static uint8_t own_addr_type;
 static volatile int failures;
-static volatile bool connected, token_read, echo_written, disconnected;
+static volatile bool connected, token_read, echo_written, disconnected, advertising;
 static SemaphoreHandle_t done_sem;
 
 static void fail(const char *reason, int rc)
@@ -168,6 +174,7 @@ static void advertise(void)
         xSemaphoreGive(done_sem);
         return;
     }
+    advertising = true;
     printf("BLE PASS advertising\n");
 }
 
@@ -322,6 +329,28 @@ void app_main(void)
     }
     nimble_port_freertos_init(host_task);
 
+#if C3_BLE_ADV_ONLY
+    /* Advertise-only: wait for advertising to start, hold it, stop it; no host step is expected. */
+    TickType_t waited = 0;
+    while (!advertising && failures == 0 && waited < pdMS_TO_TICKS(C3_BLE_TIMEOUT_S * 1000)) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        waited += pdMS_TO_TICKS(100);
+    }
+    if (!advertising) {
+        fail("adv_only_not_advertising", C3_BLE_TIMEOUT_S);
+    } else {
+        vTaskDelay(pdMS_TO_TICKS(C3_BLE_ADV_ONLY_S * 1000));
+        int stop_rc = ble_gap_adv_stop();
+        if (stop_rc != 0 && !connected) {
+            fail("adv_only_adv_stop", stop_rc);
+        } else {
+            printf("BLE PASS adv_only seconds=%d\n", C3_BLE_ADV_ONLY_S);
+        }
+    }
+    printf("BLE heap internal_free=%u\n", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+    printf(failures == 0 ? "=== BLE diagnostic finished without test errors ===\n" : "=== BLE diagnostic failed ===\n");
+    return;
+#endif
     TickType_t deadline = pdMS_TO_TICKS(C3_BLE_TIMEOUT_S * 1000);
     if (xSemaphoreTake(done_sem, deadline) != pdTRUE) {
         fail("timeout", C3_BLE_TIMEOUT_S);

@@ -59,6 +59,14 @@ class Invariant(Fixture):
     def test_valid_receipt_passes(self):
         self.assertEqual(self.problems(), [])
 
+    def test_tail_via_is_the_only_optional_key(self):
+        self.write(rr.make_receipt("foo", ENTRY, [observation(method="trace", how="tail via bt_bb_v2_rx_set")]))
+        self.assertEqual(self.problems(), [])
+        for bad in (observation(method="coverage", how="tail via g"), observation(method="trace", how="jal"),
+                    observation(method="trace", extra=1)):
+            self.write(rr.make_receipt("foo", ENTRY, [bad]))
+            self.assertTrue(self.problems(), bad)
+
     def test_link_only_whole_is_rejected(self):
         del self.ledger["entries"]["foo"]["reach_receipt"]
         self.assertIn("whole without reach_receipt", self.problems())

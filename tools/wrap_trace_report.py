@@ -15,7 +15,21 @@ Checks reported beside the reach rows:
   controls      wrapped --control symbols must have empty slots (a negative control);
   linked        trampolines linked vs wrapped (WRAPTRACE line).
 
-    python3 -B tools/wrap_trace_report.py ELF SERIAL WRAPPED_JSON --output coverage.json
+    python3 -B tools/wrap_trace_report.py ELF SERIAL WRAPPED_JSON --output coverage.json [--tail-chains]
+
+--tail-chains (opt-in; coordinator ruling 2026-12-17, evidence/c3-snowball-01): a body F entered by a
+tail jump carries the return address of its grand-caller's call. When the instruction ending at RA
+is a direct call (jal, or an annotated auipc+jalr pair) in H to G (G or __wrap_G), the report walks
+G's tail closure in this linked ELF: every direct jump or branch that leaves the function being
+walked, through trampolines (j __wrap_X -> X) and plain functions alike. F is attributed only when:
+  - exactly one site in the closure jumps to F or __wrap_F;
+  - no function in the closure has an indirect jump (jr/jalr with rd=zero) other than ret (an
+    indirect call writes a fresh ra inside the closure, so it cannot produce an F entry with H's
+    RA), and every jump target resolves to a symbol of known size;
+  - G itself was traced in the same run with the same RA (its slot holds that RA), so the call in
+    H really happened.
+The caller recorded is the function holding the unique site, how="tail via G", method "trace"; the
+closure (each function walked and its leaving jumps) goes into wrap_trace.tail_chains.
 """
 import argparse
 import bisect
@@ -105,6 +119,138 @@ def attributable(rows, ra, targets):
 
 TARGET_NAMES = set()
 
+JUMP_TARGET = re.compile(r"(?:^|[\s,])([0-9a-f]{6,})(?:\s*<|$)")
+BRANCH = re.compile(r"^(c\.)?b[a-z]*$")
+MAX_CLOSURE = 64
+
+
+class ElfProgram:
+    """Functions of the linked image, for the tail-closure walk: exact symbol addresses and sizes,
+    and each function's instructions from objdump."""
+
+    def __init__(self, elf):
+        self.elf = elf
+        out = subprocess.run([str(BIN[-1] / "riscv32-esp-elf-nm"), "-S", "--defined-only", str(elf)],
+                             capture_output=True, text=True, check=True).stdout
+        self.sized, self.at = {}, {}
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) == 4 and parts[2] in "tTwW":
+                address, size = int(parts[0], 16), int(parts[1], 16)
+                self.sized.setdefault(parts[3], (address, address + size))
+                self.at.setdefault(address, parts[3])
+
+    def range(self, name):
+        return self.sized.get(name)
+
+    def name_at(self, address):
+        return self.at.get(address)
+
+    def insns(self, name):
+        start, end = self.sized[name]
+        out = subprocess.run([str(BIN[-1] / "riscv32-esp-elf-objdump"), "-d", "--no-show-raw-insn",
+                              f"--start-address={start:#x}", f"--stop-address={end:#x}", str(self.elf)],
+                             capture_output=True, text=True).stdout
+        rows = []
+        for line in out.splitlines():
+            m = re.match(r"^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$", line)
+            if m:
+                rows.append((int(m[1], 16), m[2], m[3]))
+        return rows
+
+
+def tail_closure(start, body, program):
+    """Walk the tail closure of the function START (a name in PROGRAM) for jumps to BODY.
+
+    Returns {"ok", "why", "site": {"function", "at"} | None, "closure": {function: [{"at", "to"}]}}.
+    ok only when exactly one site jumps to BODY or __wrap_BODY and nothing in the closure jumps
+    somewhere unknowable."""
+    targets = {body, "__wrap_" + body}
+    closure, sites, queue = {}, [], [start]
+    while queue:
+        name = queue.pop(0)
+        if name in closure:
+            continue
+        if len(closure) >= MAX_CLOSURE:
+            return {"ok": False, "why": f"closure larger than {MAX_CLOSURE} functions", "site": None, "closure": closure}
+        bounds = program.range(name)
+        if bounds is None:
+            return {"ok": False, "why": f"{name}: no sized symbol", "site": None, "closure": closure}
+        closure[name] = []
+        rows = program.insns(name)
+        for i, (address, op, text) in enumerate(rows):
+            if op in ("ret", "c.ret") or (op in ("jr", "c.jr") and text.strip() == "ra"):
+                continue
+            indirect_jump = op in ("jr", "c.jr") or (op == "jalr" and text.strip().startswith("zero"))
+            direct = op in ("j", "c.j") or BRANCH.match(op)
+            if indirect_jump:
+                annotated = re.search(r"<([^>+]+)>", text)
+                pair = i > 0 and rows[i - 1][1] == "auipc"
+                if not (annotated and pair):
+                    return {"ok": False, "why": f"{name}: indirect jump at {address:#x} ({op} {text.strip()})",
+                            "site": None, "closure": closure}
+                target_name = annotated[1]
+                target = program.range(target_name)[0] if program.range(target_name) else None
+            elif direct:
+                m = JUMP_TARGET.search(text)
+                if not m:
+                    return {"ok": False, "why": f"{name}: unparsed jump at {address:#x} ({op} {text.strip()})",
+                            "site": None, "closure": closure}
+                target = int(m[1], 16)
+                if bounds[0] <= target < bounds[1]:
+                    continue  # a jump or branch inside the function
+                target_name = program.name_at(target)
+            else:
+                continue  # calls (jal ra, jalr ra) return here; other instructions do not transfer control
+            if target_name is None or target is None:
+                return {"ok": False, "why": f"{name}: jump at {address:#x} to an unknown target",
+                        "site": None, "closure": closure}
+            closure[name].append({"at": f"{address:#x}", "to": target_name})
+            if target_name in targets:
+                sites.append({"function": name, "at": f"{address:#x}"})
+            else:
+                queue.append(target_name)
+    if len(sites) != 1:
+        return {"ok": False, "why": f"{len(sites)} sites jump to {body} in the closure of {start}",
+                "site": None, "closure": closure}
+    return {"ok": True, "why": "", "site": sites[0], "closure": closure}
+
+
+def tail_attribution(symbol, ra, rows, call_in, by_name, observations, program):
+    """--tail-chains for one unattributed entry of SYMBOL with return address RA (rows: the
+    instructions ending at RA; call_in: the function holding them). A chain record; it has "site"
+    (and "via") only when the entry is attributed."""
+    called = called_symbol(rows, program)
+    g = called[len("__wrap_"):] if called and called.startswith("__wrap_") else called
+    chain = {"symbol": symbol, "ra": hex(ra), "call_in": call_in, "calls": called}
+    if called is None:
+        chain["refused"] = "the instruction before ra is not a direct call"
+        return chain
+    if g not in by_name or (by_name[g], ra) not in observations:
+        chain["refused"] = f"{g} was not traced with the same ra in this run"
+        return chain
+    walk = tail_closure(called, symbol, program)
+    chain["closure"] = walk["closure"]
+    if walk["ok"]:
+        chain["site"], chain["via"] = walk["site"], g
+    else:
+        chain["refused"] = walk["why"]
+    return chain
+
+
+def called_symbol(rows, program):
+    """The symbol a direct call ending the rows calls (jal ra / annotated auipc+jalr ra), else None."""
+    if not rows:
+        return None
+    op, text = rows[-1][1], rows[-1][2]
+    if op in ("jal", "c.jal"):
+        m = JUMP_TARGET.search(text)
+        return program.name_at(int(m[1], 16)) if m else None
+    if op in ("jalr", "c.jalr") and len(rows) >= 2 and rows[-2][1] == "auipc":
+        m = re.search(r"<([^>+]+)>", text) or re.search(r"<([^>+]+)>", rows[-2][2])
+        return m[1] if m else None
+    return None
+
 
 TEMPS = ("t0", "t1", "t2", "t3", "t4", "t5", "t6")
 
@@ -138,6 +284,8 @@ def main(argv=None):
     ap.add_argument("serial", type=Path)
     ap.add_argument("wrapped", type=Path)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--tail-chains", action="store_true",
+                    help="attribute tail entries through a unique static tail closure (see the module docstring)")
     args = ap.parse_args(argv)
     wrapped = json.loads(args.wrapped.read_text())["wrapped"]
     ledger = json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
@@ -158,7 +306,8 @@ def main(argv=None):
                 observations.append(pair)
     if linked is None:
         raise SystemExit("no WRAPTRACE line: was the image built with C3_WRAP_TRACE_DIR and did the probe finish?")
-    reached, unattributed, unknown = [], [], []
+    reached, unattributed, unknown, tail_chains = [], [], [], []
+    program = ElfProgram(args.elf) if args.tail_chains else None
     for fn, ra in observations:
         symbol = address_to_symbol.get(fn)
         if symbol is None:
@@ -168,9 +317,15 @@ def main(argv=None):
         TARGET_NAMES.clear()
         TARGET_NAMES.update({symbol, "__wrap_" + symbol})
         targets = {by_name.get(symbol), by_name.get("__wrap_" + symbol)} - {None}
-        ok, how = attributable(call_before(args.elf, ra), ra, targets)
+        rows = call_before(args.elf, ra)
+        ok, how = attributable(rows, ra, targets)
         caller = containing(table, ra - 2)
         caller = SUFFIX.sub("", caller) if caller else hex(ra)
+        if not ok and program is not None and not (ROM[0] <= ra < ROM[1]):
+            chain = tail_attribution(symbol, ra, rows, caller, by_name, observations, program)
+            tail_chains.append(chain)
+            if "site" in chain:
+                ok, how, caller = True, f"tail via {chain['via']}", SUFFIX.sub("", chain["site"]["function"])
         in_rom = ROM[0] <= ra < ROM[1]
         if ok and (not caller.startswith("0x") or in_rom):
             key = row["key"]
@@ -216,6 +371,7 @@ def main(argv=None):
               "wrap_trace": {"wrapped": len(wrapped), "linked": linked, "seen": seen,
                              "unattributed": unattributed, "unknown_addresses": unknown,
                              "controls": controls,
+                             **({"tail_chains": tail_chains} if args.tail_chains else {}),
                              "retail_reads_t0_on_entry": sorted(k for k, v in t0.items() if v and "t0" in v),
                              "retail_reads_temporaries_on_entry": {k: v for k, v in sorted(t0.items()) if v},
                              "t0_scanned": len(t0)}}

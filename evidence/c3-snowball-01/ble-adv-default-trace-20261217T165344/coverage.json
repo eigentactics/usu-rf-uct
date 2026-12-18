@@ -1,0 +1,211 @@
+{
+ "elf_sha256": "8ce799ddddceac58698069519b33a1ea42da9af2e16b230b0c5ae19c7efce0c7",
+ "probe": {
+  "functions": 18,
+  "overflow": 0
+ },
+ "reached": 17,
+ "reached_bodies": [
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_corr_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_detect_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_dpo_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_init_cmplx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_filter_sel",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_gain_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_restart_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "tail via bt_bb_v2_rx_set",
+   "key": "bt_bb_rx_inter_opt",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "esp_ble_internal_test_reset",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_set_max_gain",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "esp_ble_internal_test_reset",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_set_rx_sense",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_target_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "btdm_controller_task",
+   "coverage": "candidate",
+   "how": "call",
+   "key": "bt_bb_v2_init_cmplx",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_recorrect",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_set_rx_sense",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_rx_rssi_thresh",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_init_cmplx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_rx_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_init_cmplx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_tx_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_rx_gain_comp",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "esp_bt_controller_enable",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "coex_pti_v2",
+   "member": "bt_bb_v2.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 20,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 18,
+  "t0_scanned": 20,
+  "tail_chains": [
+   {
+    "call_in": "esp_ble_internal_test_reset",
+    "calls": "__wrap_bt_bb_set_max_gain",
+    "closure": {
+     "__wrap_bt_bb_set_max_gain": [
+      {
+       "at": "0x42036caa",
+       "to": "bt_bb_set_max_gain"
+      }
+     ],
+     "bt_bb_set_max_gain": [
+      {
+       "at": "0x42036cd8",
+       "to": "__wrap_bt_agc_gain_max"
+      },
+      {
+       "at": "0x42036cdc",
+       "to": "bt_bb_set_max_gain_from_reg"
+      }
+     ],
+     "bt_bb_set_max_gain_from_reg": [
+      {
+       "at": "0x42036cd0",
+       "to": "__wrap_bt_agc_gain_max"
+      }
+     ]
+    },
+    "ra": "0x420359ce",
+    "refused": "2 sites jump to bt_agc_gain_max in the closure of __wrap_bt_bb_set_max_gain",
+    "symbol": "bt_agc_gain_max"
+   },
+   {
+    "call_in": "bt_bb_v2_init_cmplx",
+    "calls": "__wrap_bt_bb_v2_rx_set",
+    "closure": {
+     "__wrap_bt_bb_v2_rx_set": [
+      {
+       "at": "0x4202bd28",
+       "to": "bt_bb_v2_rx_set"
+      }
+     ],
+     "bt_bb_v2_rx_set": [
+      {
+       "at": "0x4202e012",
+       "to": "bt_bb_v2_rx_set_impl"
+      }
+     ],
+     "bt_bb_v2_rx_set_impl": [
+      {
+       "at": "0x4202e010",
+       "to": "__wrap_bt_bb_rx_inter_opt"
+      }
+     ]
+    },
+    "ra": "0x42029088",
+    "site": {
+     "at": "0x4202e010",
+     "function": "bt_bb_v2_rx_set_impl"
+    },
+    "symbol": "bt_bb_rx_inter_opt",
+    "via": "bt_bb_v2_rx_set"
+   }
+  ],
+  "unattributed": [
+   {
+    "caller": "esp_ble_internal_test_reset",
+    "symbol": "bt_agc_gain_max",
+    "why": "jal to another target (42036c9a <__wrap_bt_bb_set_max_gain>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "wrapped": 20
+ }
+}
