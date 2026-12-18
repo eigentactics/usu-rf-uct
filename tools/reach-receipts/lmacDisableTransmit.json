@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "lmacDisableTransmit",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "section": ".text.lmacDisableTransmit",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "28a6b4942bdb0bed370067675ab3f885108edaa50afb52208b3ae002897e9ee8",
+   "caller": "lmacProcessTxTimeout",
+   "site": null,
+   "workload": "c3-snowball-07/libpp-trace-wpa2-softap-20261218T093259",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/libpp-trace-wpa2-softap-20261218T093259/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
