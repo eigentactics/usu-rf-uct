@@ -42879,16 +42879,28 @@
       "section": ".text.mt_deinit",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 48: retired whole manatick.o(mt_deinit) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c; 0 remaining exec sections in libespnow.a.",
+      "contract": "Wave 48: retired whole manatick.o(mt_deinit) from libespnow.a; RV32 differential oracle; the paired ESP32-C3 board run of wave48 linked this C (reach not shown). Input domain (evidence/c3-snowball-02): after esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs).",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c; 0 remaining exec sections in libespnow.a. 2026-12-18 c3-snowball-08: the four invariant checks (peer count, encrypted count, key masks 0 and 1) are covered by hang-outcome cases (HANG_TARGETS; coordinator ruling 2026-12-18: concurrent esp_now_* calls can leave them out of step with the peer list); the remaining one-way sites are reviewed log-adapter guards.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "3/17",
-      "evidence_strength": "partial",
+      "branch_coverage": "7/17",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_deinit.json",
-      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_deinit"
+      "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_deinit",
+      "infeasible_sites": [
+        "0x142",
+        "0x148",
+        "0x188",
+        "0x18e",
+        "0x1be",
+        "0x1c4",
+        "0x64",
+        "0x6a",
+        "0xf4",
+        "0xfa"
+      ]
     },
     "mt_del_peer": {
       "archive": "libespnow.a",
