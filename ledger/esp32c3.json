@@ -31483,7 +31483,7 @@
       "contract": "RV32IMC ABI preserved for pm_coex_separate_connectionless_window (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
       "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-18) \u2014 100% of libpp.a retired) 2026-12-18 C3 snowball 07: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 28/29 -> 22/29 (today's oracle, raw receipt).",
       "strict_logs": true,
-      "branch_coverage": "22/29",
+      "branch_coverage": "23/29",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/pm_coex_separate_connectionless_window.json",
