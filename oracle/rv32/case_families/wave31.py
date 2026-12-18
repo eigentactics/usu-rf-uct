@@ -820,8 +820,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # static; 0 and >10 go to esf_buf_alloc_default_handler, which always returns 0) and
         # esf_buf_setup_static (types 1/8/9/10, src 0). The descriptor is g_eb_list_desc[type]:
         # pad 36 for types 1/9/10, else 0; limit 32 for types 2/3/4, a config value (or 64) for 7,
-        # (or 10) for 8, a config value (or 32) for 1, 2 for 10, 0 for 9 (only with the cache-tx
-        # feature cap, not settable from Kconfig). Cases outside that are labelled beyond-domain.
+        # (or 10) for 8, a config value (or 32) for 1, 2 for 10, 0 for 9 (with the cache-tx feature
+        # cap, which an application may set in wifi_init_config_t: in domain by the coordinator's
+        # 2026-12-18 ruling). Cases outside that are labelled beyond-domain.
         import domain_label
 
         def in_domain(btype, lim, pad):
@@ -831,6 +832,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 return lim > 0 and pad == (36 if btype == 1 else 0)
             if btype == 10:
                 return lim == 2 and pad == 36
+            if btype == 9:
+                # Coordinator ruling 2026-12-18: a hand-written wifi_init_config_t may set the
+                # cache-tx feature cap, so esf_buf_setup_static allocates type 9 (limit 0, pad 36).
+                return lim == 0 and pad == 36
             return False
 
         def dom(item, btype, lim, pad):
@@ -889,6 +894,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (2, 0, 0, 32, 0, 64, src_buf, 0),
             (10, 0x00002000, 0, 2, 36, 600, 0, alloc_buf),
             (10, 0x00002000, 1, 2, 36, 600, 0, alloc_buf),
+            # Type 9 from esf_buf_setup_static with the cache-tx cap (limit 0, pad 36, src 0,
+            # length 1600 less the header room), allocated and failing.
+            (9, 0x00002000, 0, 0, 36, 1564, 0, alloc_buf),
+            (9, 0x00002000, 3, 0, 36, 1564, 0, 0),
         ):
             d = pack("<IIBBHHHHI", 0, word1, btype, 0, 0, pad, cur, lim, 0)[:20]
             yield case((desc, length, src), [

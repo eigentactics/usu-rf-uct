@@ -431,18 +431,39 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "ppTxPkt":
+        # Domain (C3 snowball 07; checked in libpp/libnet80211): every caller (ic_tx_pkt and
+        # ieee80211_output_process / _raw_process / _pending_eb / pm_tx_null_process) passes a1 = 1;
+        # TX buffers carry esf type 1, 3, 4 or 9 (ic_ebuf_alloc's callers), never 0; ppMapTxQueue
+        # returns 0 or 1 here, 2 only through pm_tx_data_process's mesh branch, dead under lemma M;
+        # TID and AC must be one of retail's own pairs (any other reaches the 0x8c hang), and TID >= 8
+        # is labelled too. Cases outside that are labelled beyond-domain (labels only under-count).
+        import domain_label
+        PAIRS = {0: 2, 3: 2, 1: 3, 2: 3, 4: 1, 5: 1, 6: 0, 7: 0}
+
+        def dom(item, f4, map_r, a1, e26):
+            tid, ac = f4 & 15, (f4 >> 4) & 15
+            why = [w for w, bad in (("a1 != 1: every caller passes 1", a1 != 1),
+                                    ("ppMapTxQueue result >= 2: mesh branch only (lemma M)", map_r not in (0, 1)),
+                                    ("TID/AC not a pair retail accepts below TID 8", PAIRS.get(tid) != ac),
+                                    ("esf type not a TX buffer type (1/3/4/9)", e26 not in (1, 3, 4, 9))) if bad]
+            return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         for en, f4, sec_r, map_r, a1, idle, e26 in (
-            (0, 0x20, 0, 0, 0, 0, 0),
-            (0, 0x20, 0, 0, 0, 0, 1),
-            (1, 0x20, 1, 0, 0, 0, 0),
-            (1, 0x31, 0, 0, 0, 0, 0),
-            (1, 0x14, 0, 0, 1, 0, 0),
-            (1, 0x06, 0, 0, 1, 1, 0),
+            (0, 0x20, 0, 0, 1, 0, 3),
+            (0, 0x20, 0, 0, 1, 0, 1),
+            (1, 0x20, 1, 0, 1, 0, 3),
+            (1, 0x31, 0, 0, 1, 0, 3),
+            (1, 0x14, 0, 0, 1, 0, 3),
+            (1, 0x06, 0, 0, 1, 1, 3),
             (1, 0x48, 0, 1, 0, 0, 0),
             (1, 0x23, 0, 2, 0, 0, 0),
             (1, 0x20, 0, 3, 0, 0, 0),
+            (1, 0x20, 0, 0, 0, 0, 3),
+            # In-domain witnesses: ppMapTxQueue 1 with a real TID/AC; a secured frame of type 1.
+            (1, 0x20, 0, 1, 1, 0, 1),
+            (1, 0x31, 0, 1, 1, 1, 1),
+            (1, 0x20, 1, 0, 1, 0, 1),
         ):
-            yield case((eb, a1), [
+            yield dom(case((eb, a1), [
                 *pp_base,
                 (eb + 26, bytes([e26])),
                 (tx_ctrl + 4, pack("<I", f4)),
@@ -450,18 +471,19 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["ppProcTxSecFrame"], pack("<I", sec_r)),
                 (w41.RET_MAP["ppMapTxQueue"], pack("<I", map_r)),
                 (w41.RET_MAP["lmacIsIdle"], pack("<I", idle)),
-            ])
+            ]), f4, map_r, a1, e26)
         # Every TID with the access category retail expects for it (TID 8+ maps
         # to 4), so a wrong table entry or TID bound reaches the hang retail
         # reserves for a mismatch.
         for tid, ac in ((0, 2), (1, 3), (2, 3), (3, 2), (4, 1), (5, 1), (6, 0), (7, 0), (8, 4), (15, 4)):
-            yield case((eb, 0), [
+            yield dom(case((eb, 1), [
                 *pp_base,
+                (eb + 26, bytes([1])),
                 (tx_ctrl + 4, pack("<I", (ac << 4) | tid)),
                 (w41.RET_MAP["ic_interface_enabled"], pack("<I", 1)),
                 (w41.RET_MAP["ppProcTxSecFrame"], pack("<I", 0)),
-                (w41.RET_MAP["ppMapTxQueue"], pack("<I", 3)),
-            ])
+                (w41.RET_MAP["ppMapTxQueue"], pack("<I", 0)),
+            ]), (ac << 4) | tid, 0, 1, 1)
         return
     if name == "ppProcTxSecFrame":
         # Domain (C3 snowball 07 audit, strength/audit-A.md): cipher nibble (word 4 bits 8..11) in
