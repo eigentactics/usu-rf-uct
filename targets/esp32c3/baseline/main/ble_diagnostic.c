@@ -27,7 +27,8 @@
  * It exercises controller init, enable and advertising only (evidence/c3-snowball-01).
  * With C3_ESPNOW_LOCAL (opt-in), the image runs ble_espnow_local.c's ESP-NOW peer-table workload
  * instead and never starts Bluetooth (evidence/c3-snowball-02-reach). With C3_WAPI_LOCAL (opt-in), it
- * runs ble_wapi_local.c's WAPI-PSK station workload the same way (evidence/c3-snowball-04).
+ * runs ble_wapi_local.c's WAPI-PSK station workload the same way (evidence/c3-snowball-04), and with
+ * C3_PHY_LOCAL ble_phy_local.c's local PHY workload (evidence/c3-snowball-05).
  */
 #include <inttypes.h>
 #include <stdio.h>
@@ -306,6 +307,11 @@ void app_main(void)
 #if C3_WAPI_LOCAL
     extern void c3_wapi_local(void);
     c3_wapi_local();
+    return;
+#endif
+#if C3_PHY_LOCAL
+    extern void c3_phy_local(void);
+    c3_phy_local();
     return;
 #endif
     extern const char *btdm_controller_get_compile_version(void);

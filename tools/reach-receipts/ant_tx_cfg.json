@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "ant_tx_cfg",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_api.o",
+  "section": ".text.ant_tx_cfg",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "bd4b526eddc285022d6fcc37129a11cfc9ea9c63d9ef6db96fd0fa9e88e6ddf4",
+   "caller": "phy_ant_update",
+   "site": null,
+   "workload": "c3-snowball-05/phy-local-trace-20261218T013703",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-05/phy-local-trace-20261218T013703/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

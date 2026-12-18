@@ -50,3 +50,31 @@ evidence):
   `esp_phy_wifi_tx`/`rx`/`tx_tone`, `sw_chan_test`, `esp_en_retest` and `crystal_test`.
 - `components/esp_phy/CMakeLists.txt` links `librftest.a` only with
   `CONFIG_ESP_PHY_ENABLE_CERT_TEST` (default n).
+
+## Group D, round 1: local PHY workload (`C3_PHY_LOCAL=ON`, opt-in)
+
+The workload is `targets/esp32c3/baseline/main/ble_phy_local.c`, which replaces BLE in the BLE
+diagnostic image. The image layers `sdkconfig.phy` (`CONFIG_ESP_WIFI_CSI_ENABLED=y`), and
+`check-ble-workload.sh` checks that option in the built sdkconfig. The run:
+- starts Wi-Fi in STA mode on channel 1 with a 10 dBm cap, reads both back, and never connects;
+- calls `esp_phy_get_ant`, then `esp_phy_set_ant` with the same default configuration, with no
+  antenna GPIO;
+- calls `esp_wifi_set_csi_config` twice and turns CSI on and off, with no receive callback;
+- runs one passive scan of channel 1 and reads no result;
+- idles for 20 s, then stops and deinitialises Wi-Fi, and runs a second start/stop cycle.
+
+Paired archive-out round `phy-local-trace-20261218T013703`:
+- retail, removed-plain and removed-traced all passed, with identical markers;
+- audits: archive-out libphy OUT, 0 retail-owned, 0 retail code bytes, data-verify, bt-regions
+  and graded-built;
+- the traced image wraps the 23 linked group-D candidates (first-caller);
+- 9 were reached and attributed: `ant_dft_cfg`, `ant_rx_cfg` and `ant_tx_cfg` from IDF's
+  `phy_ant_update` (`esp_phy_set_ant`); `ant_wifirx_cfg` and `ant_wifitx_cfg` from
+  `ant_rx_cfg`/`ant_tx_cfg`; `ant_btrx_cfg` and `ant_bttx_cfg` (tail via `ant_rx_cfg`/`ant_tx_cfg`);
+  `phy_chan_dump_cfg` and `phy_chan_filt_set` from libnet80211's `ic_csi_set_config`.
+
+The traced build does not wrap the names ESP-IDF's `components/esp_phy/src/phy_override.c` defines
+itself: `phy_get_tsens_value`, `phy_set_tsens_power`, `phy_set_pwdet_power`,
+`phy_i2c_enter_critical` and `phy_i2c_exit_critical`. In a C3 build those symbols resolve to
+ESP-IDF's definitions, not libphy's, so a trace of them would not show the libphy body. Wrapping
+the weak declaration jumped to 0 in the first traced build.
