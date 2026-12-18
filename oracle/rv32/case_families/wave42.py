@@ -1110,7 +1110,16 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "pm_coex_separate_connectionless_window":
-        for o400, g289, g14, g396, g398, o264, g112, g116, g408, g412, g432, g436, c32, c36, c40, c44 in (
+        # Conservative labels (C3 snowball 07 audit, strength/audit-C.md; they only under-count):
+        # window_time (+424/+428) has hi word 0 (at most 65,535,000 us); window_start (+416/+420)
+        # and interval_start (+408/+412) are not later than now; slice_end (+112/+116) is not
+        # 2^32 us ahead of now; rest (+432/+436) has hi word 0. Now is osi slot 264 (the stub's hi
+        # word is 1 only for lo 0xffffffff/0xfffffffe/55).
+        import domain_label
+
+        def now_of(lo):
+            return ((1 if lo in (0xffffffff, 0xfffffffe, 55) else 0) << 32) | lo
+        rows = (
             (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
             (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
             (1, 2, 0, 1, 0, 100, 200, 0, 0, 0, 0, 0, 50, 0, 500, 0),
@@ -1158,8 +1167,24 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 1, 0, 1, 300, 200, 0, 350, 0, 1100, 0, 0, 0, 100, 0),   # 2*50 == 100
             (1, 0, 1, 0, 1, 300, 200, 0, 330, 0, 1100, 0, 0, 0, 100, 0),   # 2*30 < 100 < 4*30
             (1, 0, 1, 0, 1, 300, 200, 0, 300, 0, 1100, 0, 0, 0, 1, 0),     # next == limit, window 1
-        ):
-            yield case((), [
+            # In-domain witnesses (audit): now just below the 32-bit wrap with slice_end 0x200 us
+            # ahead, on the window path and the interval path (0x100, 0x170); case 30 with
+            # window_time hi 0 (0x174); a late interval (0x232); a stale slice (0x25a).
+            (1, 0, 1, 0, 0, 0xffffff00, 0x100, 1, 0, 0, 0, 0, 50, 0, 500, 0),
+            (1, 0, 1, 0, 10, 0xffffff00, 0x100, 1, 0, 0, 0, 0, 50, 0, 500, 0),
+            (1, 0, 1, 0, 10, 0xffffffff, 200, 0, 100, 0, 200, 0, 50, 0, 500, 0),
+            (1, 0, 1, 0, 1, 5000, 200, 0, 100, 0, 200, 0, 50, 0, 500, 0),
+            (1, 0, 1, 0, 10, 5000, 200, 0, 100, 0, 200, 0, 50, 0, 500, 0),
+        )
+        for o400, g289, g14, g396, g398, o264, g112, g116, g408, g412, g432, g436, c32, c36, c40, c44 in rows:
+            now = now_of(o264)
+            why = [w for w, bad in (
+                ("window_time hi word set", c44),
+                ("window_start later than now", ((c36 << 32) | c32) > now),
+                ("interval_start later than now", ((g412 << 32) | g408) > now),
+                ("slice_end 2^32 us or more ahead of now", ((g116 << 32) | g112) - now >= 1 << 32),
+                ("rest hi word set", g436)) if bad]
+            item = case((), [
                 *pm_base, (w42.RET_MAP["osi_slot_400"], pack("<I", o400)),
                 (g_pm + 289, bytes([g289])), (g_pm + 14, bytes([g14])),
                 (g_pm + 396, bytes([g396])), (g_pm + 398, pack("<H", g398)),
@@ -1171,6 +1196,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w42.RET_MAP["pm_coex_schm_overall_period_get"], pack("<I", 200)),
                 (w42.RET_MAP["osi_slot_440"], pack("<I", 0 if (o264 == 0 and g112 == 100) else 50)),
             ])
+            yield (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         return
     if name == "pm_tx_null_data_done_process":
         vif_p, bss_p = arena + 0x1700, arena + 0x1800
