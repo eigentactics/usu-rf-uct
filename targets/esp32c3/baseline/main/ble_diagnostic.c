@@ -25,6 +25,8 @@
  * With C3_BLE_ADV_ONLY (opt-in, for a bench with no usable BLE peer), the board advertises for
  * C3_BLE_ADV_ONLY_S seconds, stops, and passes if nothing failed: no host step is expected.
  * It exercises controller init, enable and advertising only (evidence/c3-snowball-01).
+ * With C3_ESPNOW_LOCAL (opt-in), the image runs ble_espnow_local.c's ESP-NOW peer-table workload
+ * instead and never starts Bluetooth (evidence/c3-snowball-02-reach).
  */
 #include <inttypes.h>
 #include <stdio.h>
@@ -295,6 +297,11 @@ void app_main(void)
     if (err != ESP_OK) {
         fail("nvs_flash_init", err);
     }
+#if C3_ESPNOW_LOCAL
+    extern void c3_espnow_local(void);
+    c3_espnow_local();
+    return;
+#endif
     extern const char *btdm_controller_get_compile_version(void);
     printf("BLE controller compile_version=%s flash_only=%d\n", btdm_controller_get_compile_version(),
 #if CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY

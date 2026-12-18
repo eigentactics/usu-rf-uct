@@ -42,14 +42,25 @@ if(C3_BLE_WORKLOAD)
     if(C3_BLE_HCI_REACH)
         list(APPEND ble_sources "ble_reach_hci.c")
     endif()
+    set(ble_requires bt esp_hw_support nvs_flash)
+    if(C3_ESPNOW_LOCAL)
+        list(APPEND ble_sources "ble_espnow_local.c")
+        list(APPEND ble_requires esp_wifi esp_event)
+        if(C3_RATE_HELPERS)
+            # Starting Wi-Fi links the reconstructed scan code, which calls these two libnet80211
+            # bodies; their ledger sources are these files (the Wi-Fi diagnostic adds them too).
+            list(APPEND ble_sources "free_bss_info.c" "clear_bss_queue.c")
+        endif()
+    endif()
     idf_component_register(SRCS ${ble_sources}
-                           PRIV_REQUIRES bt esp_hw_support nvs_flash
+                           PRIV_REQUIRES ${ble_requires}
                            LDFRAGMENTS ${ble_fragments})
     target_link_libraries(${COMPONENT_LIB} PRIVATE idf::bt idf::nvs_flash)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_BLE_VARIANT=\"${C3_BLE_VARIANT}\""
                                $<$<BOOL:${C3_BLE_HCI_REACH}>:C3_BLE_HCI_REACH=1>
                                $<$<BOOL:${C3_BLE_HCI_P256}>:C3_BLE_HCI_P256=1>
-                               $<$<BOOL:${C3_BLE_ADV_ONLY}>:C3_BLE_ADV_ONLY=1>)
+                               $<$<BOOL:${C3_BLE_ADV_ONLY}>:C3_BLE_ADV_ONLY=1>
+                               $<$<BOOL:${C3_ESPNOW_LOCAL}>:C3_ESPNOW_LOCAL=1>)
     return()
 endif()
 idf_component_register(SRCS "diagnostic.c"
