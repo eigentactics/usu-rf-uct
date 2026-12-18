@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ppDiscardMPDU+0x10 -> ppEnqueueTxDone: src=ARG(a0) checked=False deref_first=True path=[] => RECURSE-TO-CALLERS
+ppResortTxAMPDU+0x2c6 -> lmacRecycleMPDU: src=ARG(a0) checked=False deref_first=True path=['282:a1<-40(sp)', '26c:spill<-a1', '1c6:a1<-s2', '34:s2<-a0'] => RECURSE-TO-CALLERS
+ppResortTxAMPDU+0x34a -> lmacDiscardAgedMSDU: src=ARG(a0) checked=False deref_first=True path=['2ee:a1<-40(sp)', '2e4:spill<-a1', '282:a1<-40(sp)', '26c:spill<-a1', '1c6:a1<-s2', '34:s2<-a0'] => RECURSE-TO-CALLERS
+ppRecycleAmpdu+0x70 -> lmacDiscardAgedMSDU: src=ARG(a0) checked=False deref_first=True path=['6a:a1<-s0', '6:s0<-a0'] => RECURSE-TO-CALLERS
+ppRecycleAmpdu+0x90 -> lmacDiscardAgedMSDU: src=LOAD(40(s0)) checked=True deref_first=False path=['7c:a1<-s0', '78:s0<-s1', '56'] => NONNULL-CHECKED

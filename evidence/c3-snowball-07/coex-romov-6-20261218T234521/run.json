@@ -1,0 +1,24 @@
+{
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "retail": "24fce09ff7e9d06be57e7c7017d2404a4f87874da655de058271887e26f493b1",
+  "romov": "b20f4c83c7b34b48f98669ecfa88b9485862a070494ad057425c2109653e1613",
+  "source": "96fdd899de8ceb5fb0b29a7e04397b271434bb119a2fef52695726fba793a062"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-adv=100ms",
+  "ble-tx=0dBm",
+  "coex-api",
+  "coex-scan=passive,home-channel,ssid-filtered",
+  "coex-station",
+  "coverage=libcoexist",
+  "rom-override=coex_hw_timer_set,coex_hw_timer_disable,coex_core_pti_get,coex_core_request,coex_core_status_get,coex_schm_interval_set,coex_schm_lock,coex_schm_unlock",
+  "teardown",
+  "wifi-sta",
+  "wifi-tx-max=10dBm"
+ ]
+}

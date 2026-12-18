@@ -1,0 +1,354 @@
+{
+ "serial": "local/coex6-cov.log",
+ "elf": "local/coex6/d-cov/ours/c3_diagnostic.elf",
+ "probe": {
+  "functions": 53,
+  "overflow": 0
+ },
+ "entered": 52,
+ "reached": 48,
+ "reached_by_status": {
+  "whole": 42,
+  "candidate": 6
+ },
+ "reached_by_member": {
+  "coexist_scheme.o": 17,
+  "coexist_api.o": 14,
+  "coexist_core.o": 12,
+  "coexist_hw.o": 2,
+  "coexist_param.o": 2,
+  "coexist_dbg.o": 1
+ },
+ "candidates_with_board_caller": [
+  {
+   "key": "coex_core_pti_get",
+   "member": "coexist_core.o",
+   "coverage": "candidate",
+   "caller": "coex_pti_get"
+  },
+  {
+   "key": "coex_core_request",
+   "member": "coexist_core.o",
+   "coverage": "candidate",
+   "caller": "coex_wifi_request"
+  },
+  {
+   "key": "coex_core_status_get",
+   "member": "coexist_core.o",
+   "coverage": "candidate",
+   "caller": "coex_status_get"
+  },
+  {
+   "key": "coex_schm_interval_set",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_interval_set_wrapper"
+  },
+  {
+   "key": "coex_schm_lock",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_register_callback"
+  },
+  {
+   "key": "coex_schm_unlock",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_register_callback"
+  }
+ ],
+ "reached_bodies": [
+  {
+   "key": "coex_core_disable",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_disable"
+  },
+  {
+   "key": "coex_core_enable",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_enable"
+  },
+  {
+   "key": "coex_core_event_duration_get",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_event_duration_get_wrapper"
+  },
+  {
+   "key": "coex_core_init",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_init"
+  },
+  {
+   "key": "coex_core_lock",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_core_pre_init"
+  },
+  {
+   "key": "coex_core_pre_init",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_pre_init"
+  },
+  {
+   "key": "coex_core_pti_get",
+   "member": "coexist_core.o",
+   "coverage": "candidate",
+   "caller": "coex_pti_get"
+  },
+  {
+   "key": "coex_core_register_start_cb",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_register_start_cb"
+  },
+  {
+   "key": "coex_core_request",
+   "member": "coexist_core.o",
+   "coverage": "candidate",
+   "caller": "coex_wifi_request"
+  },
+  {
+   "key": "coex_core_status_get",
+   "member": "coexist_core.o",
+   "coverage": "candidate",
+   "caller": "coex_status_get"
+  },
+  {
+   "key": "coex_core_timer_idx_get",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "0x40045d54"
+  },
+  {
+   "key": "coex_core_unlock.isra.0",
+   "member": "coexist_core.o",
+   "coverage": "whole",
+   "caller": "coex_core_pre_init"
+  },
+  {
+   "key": "coex_dbg_output",
+   "member": "coexist_dbg.o",
+   "coverage": "whole",
+   "caller": "coex_schm_change_phase_impl"
+  },
+  {
+   "key": "coex_disable",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "esp_bt_controller_disable"
+  },
+  {
+   "key": "coex_enable",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_enable_wrapper"
+  },
+  {
+   "key": "coex_hw_timer_disable",
+   "member": "coexist_hw.o",
+   "coverage": "whole",
+   "caller": "0x40045d64"
+  },
+  {
+   "key": "coex_hw_timer_set",
+   "member": "coexist_hw.o",
+   "coverage": "whole",
+   "caller": "coex_core_request"
+  },
+  {
+   "key": "coex_init",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "esp_wifi_init"
+  },
+  {
+   "key": "coex_pre_init",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "__esp_sys_init_fn_init_coexist"
+  },
+  {
+   "key": "coex_preference_set",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "esp_coex_preference_set"
+  },
+  {
+   "key": "coex_pti_get",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_pti_get_wrapper"
+  },
+  {
+   "key": "coex_register_start_cb",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_register_start_cb_wrapper"
+  },
+  {
+   "key": "coex_rom_data_init",
+   "member": "coexist_param.o",
+   "coverage": "whole",
+   "caller": "coex_rom_osi_funcs_init"
+  },
+  {
+   "key": "coex_rom_osi_funcs_init",
+   "member": "coexist_param.o",
+   "coverage": "whole",
+   "caller": "coex_core_pre_init"
+  },
+  {
+   "key": "coex_schm_curr_period_get",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_curr_period_get_wrapper"
+  },
+  {
+   "key": "coex_schm_curr_phase_get",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_curr_phase_get_wrapper"
+  },
+  {
+   "key": "coex_schm_get_phase_by_idx",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_get_phase_by_idx_wrapper"
+  },
+  {
+   "key": "coex_schm_init",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_core_pre_init"
+  },
+  {
+   "key": "coex_schm_interval_get",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_interval_get_wrapper"
+  },
+  {
+   "key": "coex_schm_interval_set",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_interval_set_wrapper"
+  },
+  {
+   "key": "coex_schm_is_loop_allowed",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_status_bit_set"
+  },
+  {
+   "key": "coex_schm_lock",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_register_callback"
+  },
+  {
+   "key": "coex_schm_process_restart",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_process_restart_wrapper"
+  },
+  {
+   "key": "coex_schm_register_callback",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_register_cb_wrapper"
+  },
+  {
+   "key": "coex_schm_status_bit_clear",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_status_bit_clear_wrapper"
+  },
+  {
+   "key": "coex_schm_status_bit_set",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_status_bit_set_wrapper"
+  },
+  {
+   "key": "coex_schm_status_bitmap_get",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_status_get"
+  },
+  {
+   "key": "coex_schm_status_change",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_schm_status_bit_set"
+  },
+  {
+   "key": "coex_schm_timeout_process",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "timer_process_alarm"
+  },
+  {
+   "key": "coex_schm_unlock",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_register_callback"
+  },
+  {
+   "key": "coex_status_get",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_status_get_wrapper"
+  },
+  {
+   "key": "coex_update_lpclk_interval",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "btdm_low_power_mode_init"
+  },
+  {
+   "key": "coex_version_get",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "esp_coex_version_get"
+  },
+  {
+   "key": "coex_wifi_channel_set",
+   "member": "coexist_scheme.o",
+   "coverage": "whole",
+   "caller": "coex_wifi_channel_set_wrapper"
+  },
+  {
+   "key": "coex_wifi_request",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_wifi_request_wrapper"
+  },
+  {
+   "key": "esp_coex_adapter_register",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "__esp_sys_init_fn_init_coexist"
+  },
+  {
+   "key": "esp_coex_status_bit_clear",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_api_task"
+  },
+  {
+   "key": "esp_coex_status_bit_set",
+   "member": "coexist_api.o",
+   "coverage": "whole",
+   "caller": "coex_api_task"
+  }
+ ],
+ "unreached_by_status": {
+  "whole": 2593,
+  "candidate": 5680
+ }
+}

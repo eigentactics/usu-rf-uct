@@ -39326,7 +39326,7 @@
       "member": "coexist_core.o",
       "section": ".coexiram.3",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 45: retired whole coexist_core.o(coex_core_pti_get) from libcoexist.a; RV32 differential oracle verified; the paired ESP32-C3 board run ran the mask-ROM copy, not this C.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/coex_core_pti_get.c; 0 remaining exec sections in libcoexist.a.",
       "evidence": "evidence/gemini-trial-01-wave45-board/link-audit.json",
@@ -39335,10 +39335,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_pti_get.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/coex_core_pti_get.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/coex-romov-6-20261218T234521 (2026-12-18), caller coex_pti_get"
     },
     "coex_core_pti_set": {
       "archive": "libcoexist.a",
@@ -39401,7 +39400,7 @@
       "member": "coexist_core.o",
       "section": ".iram1.5",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 45: retired whole coexist_core.o(coex_core_request) from libcoexist.a; RV32 differential oracle verified; the paired ESP32-C3 board run ran the mask-ROM copy, not this C.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/coex_core_request.c; 0 remaining exec sections in libcoexist.a.",
       "evidence": "evidence/gemini-trial-01-wave45-board/link-audit.json",
@@ -39410,10 +39409,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_request.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/coex_core_request.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/coex-romov-6-20261218T234521 (2026-12-18), caller coex_wifi_request"
     },
     "coex_core_status_get": {
       "archive": "libcoexist.a",
@@ -39421,7 +39419,7 @@
       "member": "coexist_core.o",
       "section": ".coexiram.9",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 45: retired whole coexist_core.o(coex_core_status_get) from libcoexist.a; RV32 differential oracle verified; the paired ESP32-C3 board run ran the mask-ROM copy, not this C.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/coex_core_status_get.c; 0 remaining exec sections in libcoexist.a.",
       "evidence": "evidence/gemini-trial-01-wave45-board/link-audit.json",
@@ -39429,10 +39427,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/coex_core_status_get.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/coex_core_status_get.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/coex-romov-6-20261218T234521 (2026-12-18), caller coex_status_get"
     },
     "coex_core_timer_idx_get": {
       "archive": "libcoexist.a",
@@ -40156,7 +40153,7 @@
       "member": "coexist_scheme.o",
       "section": ".coexiram.5",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 45: retired whole coexist_scheme.o(coex_schm_interval_set) from libcoexist.a; RV32 differential oracle verified; the paired ESP32-C3 board run ran the mask-ROM copy, not this C.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/coex_schm_interval_set.c; 0 remaining exec sections in libcoexist.a.",
       "evidence": "evidence/gemini-trial-01-wave45-board/link-audit.json",
@@ -40165,10 +40162,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_interval_set.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/coex_schm_interval_set.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/coex-romov-6-20261218T234521 (2026-12-18), caller coex_schm_interval_set_wrapper"
     },
     "coex_schm_is_loop_allowed": {
       "archive": "libcoexist.a",
@@ -40194,7 +40190,7 @@
       "member": "coexist_scheme.o",
       "section": ".coexiram.1",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 45: retired whole coexist_scheme.o(coex_schm_lock) from libcoexist.a; RV32 differential oracle verified; the paired ESP32-C3 board run ran the mask-ROM copy, not this C.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/coex_schm_lock.c; 0 remaining exec sections in libcoexist.a.",
       "evidence": "evidence/gemini-trial-01-wave45-board/link-audit.json",
@@ -40203,10 +40199,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_lock.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/coex_schm_lock.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/coex-romov-6-20261218T234521 (2026-12-18), caller coex_schm_register_callback"
     },
     "coex_schm_process_restart": {
       "archive": "libcoexist.a",
@@ -40356,7 +40351,7 @@
       "member": "coexist_scheme.o",
       "section": ".coexiram.2",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 45: retired whole coexist_scheme.o(coex_schm_unlock) from libcoexist.a; RV32 differential oracle verified; the paired ESP32-C3 board run ran the mask-ROM copy, not this C.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/coex_schm_unlock.c; 0 remaining exec sections in libcoexist.a.",
       "evidence": "evidence/gemini-trial-01-wave45-board/link-audit.json",
@@ -40365,10 +40360,9 @@
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/coex_schm_unlock.c",
       "runs_from": "rom",
-      "candidate_class": "rom-bound",
-      "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/coex_schm_unlock.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/coex-romov-6-20261218T234521 (2026-12-18), caller coex_schm_register_callback"
     },
     "coex_set_gpio_debug_cb": {
       "archive": "libcoexist.a",

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+lmacTxDone+0x1e -> ppEnqueueTxDone: src=ARG(a0) checked=False deref_first=True path=['1c:a0<-s1', '12:s1<-a0'] => RECURSE-TO-CALLERS
+lmacDiscardMSDU+0x96 -> lmacTxDone: src=ARG(a1) checked=False deref_first=True path=['76:a0<-12(sp)', '68:spill<-a0', '16:a0<-a1'] => RECURSE-TO-CALLERS
+lmacDiscardMSDU+0xca -> lmacTxDone: src=CALLRET(ppDequeueTxQ) checked=True deref_first=False path=[] => NONNULL-CHECKED
+lmacDiscardAgedMSDU+0x4 -> lmacDiscardMSDU: src=ARG(a1) checked=False deref_first=False path=[] => RECURSE-TO-CALLERS
+lmacTxFrame+0x70 -> lmacDiscardAgedMSDU: src=ARG(a0) checked=False deref_first=True path=['6c:a1<-s3', '2a:s3<-a0'] => RECURSE-TO-CALLERS
+lmacRetryTxFrame+0xc0 -> lmacDiscardAgedMSDU: src=ARG(s1) checked=False deref_first=True path=['b8:a1<-s1', '76:s1<-4(sp)', '2:spill<-s1'] => RECURSE-TO-CALLERS
+lmacDiscardFrameExchangeSequence+0xb6 -> lmacDiscardMSDU: src=ARG(s1) checked=False deref_first=False path=['b0:a1<-s1', '84:s1<-4(sp)', '4:spill<-s1'] => RECURSE-TO-CALLERS
+lmacRecycleMPDU+0x14 -> lmacTxDone: src=ARG(a1) checked=False deref_first=False path=['4:a0<-a1'] => RECURSE-TO-CALLERS
+lmacProcessTxopQComplete+0x52 -> lmacRecycleMPDU: src=LOAD(0(s0)) checked=False deref_first=True path=['26'] => OPEN-INVARIANT
+lmacProcessTxopQComplete+0x144 -> lmacRecycleMPDU: src=ARG(s2) checked=False deref_first=True path=['138:a1<-s2', '106:s2<-48(sp)', '14:spill<-s2'] => RECURSE-TO-CALLERS
+lmacEndFrameExchangeSequence+0xd4 -> lmacDiscardMSDU: src=ARG(s1) checked=False deref_first=False path=['ce:a1<-s1', '9a:s1<-36(sp)', '8:spill<-s1'] => RECURSE-TO-CALLERS
+lmacEndFrameExchangeSequence+0x268 -> lmacRecycleMPDU: src=OTHER(li a1,1) checked=False deref_first=False path=[] => OPEN-INVARIANT
