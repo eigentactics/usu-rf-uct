@@ -12883,6 +12883,16 @@
         "reviewer": "infeasible-review-13",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived the writers (gpmflow, IPA), emulated the retail listing (lstemu.py, scenarios.py) and approved 5 of 6 sites; it rejected 0x190 with a retail witness (now an in-domain case)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x13a",
+        "argument": "bnez a5 (= s6|s5) at 0x13a: the fall-through needs s6:s5 == 0. .L396 (0x134) is entered from the 0x10c path, where s6:s5 = slice_end - now after now < slice_end was established (a wrapped slice_end also gives a non-zero value), and from 0x2ba, where s6:s5 = window_time - gap with 2*gap < window_time and window_time != 0. slice_end cannot change between the compare and the re-load: every store to g_pm+112..119 runs in ppTask (pm_attach memset via wifi_init_process; pm_coex_schm_process via IPC; scan_op_end writes only on status 0, which only chm_end_op_timeout_process passes, dispatched in ppTask). No priority assumption. Limits: indirect calls inside esp_timer closures and wpa_sm_pmksa_free_cb triggers not fully enumerated. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/timeinv/PROOF-0x13a.md; evidence/c3-snowball-07/strength/infeasible-review-15/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-15",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer emulated the retail body (emu.py) and fuzzed 40k states including wrapped slice_end values with 0 fall-throughs; a mutation control is caught; it independently confirmed the ppTask-only slice_end store set (including pm_attach's memset). Approved, with the stated residuals."
       }
     ]
   }

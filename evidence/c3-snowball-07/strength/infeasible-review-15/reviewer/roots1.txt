@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+## DATA 19
+   ieee80211_ampdu_age_handle <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_ap_sa_query_timeout <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_ap_try_sa_query <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_assoc <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_auth <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_beacon <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_csa <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_handshake <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_probe_send <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_scan_enter_op_chan <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_scan_inter_chan <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_sta_retry_assoc <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_sta_sa_query_timeout <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   ieee80211_sta_try_sa_query <- .data.g_timer_info [libnet80211/ieee80211_timer.o]
+   pp_timer_beacon_monitor_tbtt <- .data.g_pp_timer_info [libpp/pp_timer.o]
+   pp_timer_connectionless_wake_interval <- .data.g_pp_timer_info [libpp/pp_timer.o]
+   pp_timer_connectionless_wake_window <- .data.g_pp_timer_info [libpp/pp_timer.o]
+   pp_timer_tbtt <- .data.g_pp_timer_info [libpp/pp_timer.o]
+   wifi_ioctl_ht2040_set <- .data.s_ioctl_table [libnet80211/ieee80211_ioctl.o]
+## REF 33
+   ampdu_dispatch <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   ampdu_dispatch_all <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   ampdu_dispatch_as_many_as_possible <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   ampdu_dispatch_upto <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   cnx_connect_op <- cnx_connect_to_bss [libnet80211/wl_cnx.o]
+   cnx_obss_scan_done_cb <- cnx_obss_scan [libnet80211/wl_cnx.o]
+   cnx_obss_scan_timeout <- cnx_start_obss_scan [libnet80211/wl_cnx.o]
+   esp_mesh_parse_beacon <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   esp_mesh_parse_ps_ie <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   esp_mesh_pm_tx_null_process <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   esp_mesh_ps_duty_cycle_get_process <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   esp_mesh_ps_duty_cycle_set_process <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   esp_mesh_root_process_duty_duration_expire <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   hostap_input <- net80211_softap_funcs_init [libnet80211/ieee80211_api.o]
+   ieee80211_ampdu_reorder <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   ieee80211_hostap_handle <- ieee80211_register_hostap_timer [libnet80211/ieee80211_timer.o]
+   ieee80211_recv_mesh_duty_signaling <- esp_mesh_quick_funcs_init [libmesh/mesh_quick.o]
+   mesh_init_cb <- esp_mesh_ie_init [libmesh/mesh.o]
+   pm_on_tbtt <- wdev_funcs_init [libpp/wdev.o]
+   pm_on_tsf_timer <- wdev_funcs_init [libpp/wdev.o]
+   pm_tbtt_process <- wdev_funcs_init [libpp/wdev.o]
+   pm_update_by_connectionless_status <- wdev_funcs_init [libpp/wdev.o]
+   scan_enter_oper_channel_handler <- scan_enter_oper_channel_process [libnet80211/ieee80211_scan.o]
+   scan_op_end <- scan_next_channel [libnet80211/ieee80211_scan.o]
+   scan_start_handler <- scan_start [libnet80211/ieee80211_scan.o]
+   sta_input <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   sta_recv_ctl <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   sta_recv_mgmt <- net80211_funcs_init [libnet80211/ieee80211_api.o]
+   sta_rx_cb <- wifi_create_sta [libnet80211/ieee80211.o]
+   wapi_set_assoc_wapi_ie <- wapi_sm_init [libwapi/wapi.o]
+   wapi_sm_rx_pkt <- wapi_sm_init [libwapi/wapi.o]
+   wapi_txcb <- wapi_set_assoc_wapi_ie [libwapi/wapi.o]
+   wifi_softap_stop <- net80211_softap_funcs_init [libnet80211/ieee80211_api.o]
+## ROOT-noref 7
+   cnx_sta_pm
+   esp_mesh_start
+   esp_wifi_init_internal
+   esp_wifi_internal_wapi_init
+   scan_connect_state
+   wapi_neg_complete
+   wifi_set_phy_2nd_chan_process
+## STOP-IOCTL 29
+   esp_wifi_send_deauth_local <- esp_wifi_internal_issue_disconnect
+   wifi_ap_remove_sta_node_process <- esp_mesh_map_deauth
+   wifi_ap_remove_sta_node_process <- esp_wifi_ap_deauth_internal
+   wifi_configure_wake_interval_process <- esp_wifi_connectionless_module_set_wake_interval
+   wifi_configure_wake_window_process <- esp_wifi_internal_configure_wake_window
+   wifi_connect_process <- esp_wifi_connect_internal
+   wifi_deauth_sta_process <- esp_wifi_deauth_sta
+   wifi_disconnect_process <- esp_wifi_disconnect_internal
+   wifi_mesh_ie_set_progress <- esp_wifi_vnd_mesh_set
+   wifi_mesh_sta_disassoc_progress <- esp_mesh_sta_disassoc
+   wifi_on_coex_schm_phase_process <- esp_wifi_internal_on_coex_schm_phase
+   wifi_on_coex_start_process <- esp_wifi_internal_on_coex_start
+   wifi_restart_process <- esp_wifi_restart
+   wifi_scan_start_process <- esp_wifi_promiscuous_scan_start
+   wifi_scan_start_process <- esp_wifi_scan_start
+   wifi_send_mgmt_frame <- esp_wifi_send_mgmt_frm_internal
+   wifi_set_band_mode_process <- esp_wifi_set_band_mode
+   wifi_set_bw_process <- esp_wifi_set_bandwidth
+   wifi_set_bw_process <- esp_wifi_set_bandwidths
+   wifi_set_country <- esp_wifi_set_country
+   wifi_set_country <- esp_wifi_set_country_code
+   wifi_set_mac_process <- esp_wifi_set_mac
+   wifi_set_mode_process <- esp_wifi_set_mode
+   wifi_set_promis_process <- esp_wifi_set_promiscuous
+   wifi_set_protocol_process <- esp_wifi_set_protocol
+   wifi_set_protocol_process <- esp_wifi_set_protocols
+   wifi_sta_connect_internal_process <- esp_wifi_sta_connect_internal
+   wifi_start_process <- esp_wifi_start
+   wifi_stop_process <- esp_wifi_stop
+## STOP-ppTask 1
+   ppTask
+## closure size 170

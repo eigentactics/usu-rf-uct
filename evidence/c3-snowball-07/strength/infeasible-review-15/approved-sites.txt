@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# reviewer-15 (independent; verdicts fixed in reviewer/verdicts-before-proofs.txt before reading proofs/)
+libpp.a cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333 pm.o .text.pm_coex_separate_connectionless_window 0x13a bnez a5,.L358  fall-through infeasible  APPROVED (strong)
+supporting-fact  "every store to g_pm+112..119 runs in ppTask"  APPROVED (incl. pm_attach memset: wifi_init_process is posted via ieee80211_ioctl)
+supporting-fact  "pm_coex_separate_connectionless_window runs only in ppTask"  APPROVED with residual (see REVIEW.md section 4)

@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer-15 verdicts, written BEFORE reading ../proofs/  (2026-12-18)
+
+Target: libpp.a cc2a0cf5..., pm.o, pm_coex_separate_connectionless_window (S), site 0x13a
+(bnez a5,.L358 after or a5,s6,s5).  g_pm = .LANCHOR0 (pm.o symtab: .LANCHOR0 in .bss.g_pm).
+
+CLAIM 1 (0x13a fall-through infeasible): AGREE, conditional on Claim 2 + "S runs only in ppTask".
+ Predecessors of .L396 (0x134): exactly two -- fall-through 0x132 and `j 134` at 0x2ba.
+   No other branch/jump targets 0x134/0x136/0x13a; no jump table; only indirect jumps are
+   osi calls (jalr a5/s8) and the tail `jr t1` to pm_wake_done.
+ (i) 0x10c-0x132: s6:s5 = RELOAD(g_pm+112/116 at 0x10c/0x110) - now.  The guard 0x100-0x108
+   compares now against the SNAPSHOT s3:s1 loaded at 0xae/0xb2, not the reload.  Between the
+   two loads S calls timer_disarm(g_pm+316) [osi+228], pm_coex_schm_overall_period_get,
+   coex_schm_interval_get [osi+440], timer_arm_us [osi+240]; none writes g_pm+112..119 or
+   calls a writer.  So reload==snapshot iff no other context writes slice_end in that window.
+   The author's statement "s6:s5 = slice_end - now after 0x100-0x108 established now <
+   slice_end" silently identifies snapshot and reload -- gap closed only by Claim 2 plus S's
+   own context.  Given equality, the 64-bit unsigned compare/subtract is exact for all
+   values incl. slice_end near 2^64 and diff >= 2^32 (or of both words), so s6:s5 >= 1.
+   s0/s7 (now) and s1/s3 are callee-saved, untouched between 0x56 and 0x116.
+ (ii) 0x2ba: s6:s5 = Y + W - X (mod 2^64) with W = window (s6:s5 from 0xa6/0xaa, nonzero by
+   0xba, never modified on 0xc0->.L351->.L354->.L372), X >= Y (both clamped >= 0), d = X-Y,
+   2d < W checked as 64-bit (2d computed by 64-bit shift, d < 2^63 so no overflow).
+   Result = W - d in [W/2+..., W] > 0.  .L357's `mv s6,a2` does not flow to .L396.
+ Clobber: calls at 0x134 are after s6/s5 set; callee-saved per ABI; emulator checks callee-
+   saved restoration.
+ Controls (reviewer/emu.py, listing interpreter of the retail body):
+   P1-P3, P4-P6 positive states (incl. slice_end=2^64-1, diff=2^32, W=2^32-1,d=2^31-1) -> taken.
+   C1 CONTROL: inject slice_end:=now during timer_arm (inside the 0xae..0x10c window) ->
+     FALL-THROUGH to .L349 (shows the site is reachable only via a concurrent write).
+   Fuzz (fuzz.py, 40,000 random/edge states, no injected writes): 5,549 reached 0x13a
+     (4,389 via (i), 1,160 via (ii)); 0 fall-throughs.
+   Mutation: 0x108 bgeu->bltu (sep-mut.dis): fuzz finds 569 fall-throughs (now==slice_end).
+
+CLAIM 2 (every write to slice_end runs in ppTask): AGREE for every write reachable after
+ esp_wifi_init() returns, with one qualification (pm_attach memset, below).
+ Store census (reviewer/stores.py, relocation-aware may-dataflow incl. stack slots, widening;
+ known positive: finds S's own stores to +416/+424):
+   libpp objects referencing g_pm: pm.o, pm_coex.o, pm_beacon_offset.o, hal_tsf.o,
+   if_hwctrl.o, wdev.o.  STORE_HIT on [112,120): pm_coex_schm_process 0xb2/0xb6,
+   pm_coex_recalculate_wifi_time_slice 0x118/0x11a, pm_coex_customized_wifi_time_slice
+   0x2a/0x2c.  No STORE_UNK.  Bulk: pm_attach memset(g_pm,0,584).  Other escapes benign
+   (pm_start memcpy +3 len 6; ETSTimer args at >=180; callees given a0=g_pm checked with
+   --entry, incl. ptr_beacon_offset_funcs targets: no hits).  wdev_data_init stores &g_pm to
+   g_pm_ptr: ROM (rev0/rev3/rev101) scan of all g_pm_ptr users: no store to +112..119.
+   No other archive references g_pm.
+ Contexts:
+   customized, recalc (via pm_coex_update_wifi_time_slice_state): only caller scan_op_end,
+     region 0x192..0x31a entered only by 0x13c `beqz s5` (status==0; s5=a1 set once at 0x3c);
+     scan_op_end only reachable through g_chm+24 (stored by chm_start_op, read only by
+     chm_end_op); chm_end_op(0) only from chm_end_op_timeout_process (both paths a0=0) <-
+     ieee80211_chm_dwell = g_timer_info entry id 8 <- ieee80211_timer_do_process, registered
+     with ic_register_timer_cb -> run by ppTask; chm_end_op_timeout (esp_timer cb) only posts.
+     chm_cancel_op -> chm_end_op(4): constant 4.
+   pm_coex_schm_process: only caller wifi_on_coex_schm_phase_process, reached only through
+     esp_wifi_internal_on_coex_schm_phase -> esp_wifi_ipc_internal -> ieee80211_ioctl
+     (pp_post, or synchronous only when current_task_is_wifi_task) -> ppTask.
+   pm_attach memset: ic_init <- wifi_lmac_init <- wifi_init_process (esp_wifi_init path).
+     Not after first init returned except via deinit+init; value 0, and reload 0 gives
+     s6:s5 = -now != 0, so it cannot create the fall-through even if it raced.
+ S's own contexts (needed by Claim 1, not stated by the author): all callers I traced are
+   ppTask (ioctl/ipc processes, g_timer_info/g_pp_timer_info dispatch, ROM ppTask ->
+   pp_wdev_funcs slot 560 pm_on_tbtt -> slot 632 pm_tbtt_process, rx path, eloop via
+   esp_wifi_ipc_internal, supplicant EAPOL-key processing).  The esp_timer-task path the
+   author names (cnx_obss_scan_timeout -> cnx_obss_scan -> scan_start -> chm_acquire_lock ->
+   chm_cancel_op) invokes only status-4 callbacks; none of the possible op-end/lock callbacks
+   (scan_op_end, cnx_connect_op [returns on status!=0], roc/offchan handlers, scan_done and
+   its scan callbacks) has a direct-call path to S or a writer.  All 66 timer_setfn
+   callbacks in the libs: no direct-call path to S/writers.  Residual (not exhaustively
+   closed): indirect calls inside those esp_timer closures, and ESP-IDF C callers of
+   esp_wifi_deauthenticate_internal / esp_wifi_auth_done_internal (direct, not ioctl) --
+   traced to ppTask contexts (wpa.c EAPOL-key handlers, eloop-in-ppTask, tx-done cb).
+
+VERDICTS: 0x13a -> APPROVE (strong, with the snapshot/reload gap noted as a required lemma).
+          Claim 2 -> APPROVE as a supporting fact (qualified: pm_attach memset is init-path and
+          harmless).

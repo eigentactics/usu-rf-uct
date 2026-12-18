@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+mesh.o esp_mesh_stop :: g_log_level g_mesh_current_parent mesh_deinit_cb
+mesh_io.o mesh_set_self_organized :: g_is_wifi_connected g_log_level g_mesh_self_organized
+mesh_parent.o esp_mesh_nwk_task_init :: g_is_root_fixed g_mesh_chain g_mesh_ext_cfg g_mesh_ie mesh_bcn_change_timeout mesh_candidate_monitor_timeout mesh_ie_monitor_timeout mesh_nwk_task_main mesh_ps_control_timeout mesh_root_connect_timeout mesh_route_announce_timeout mesh_timer_do_process
+mesh_parent.o esp_mesh_parent_select :: g_log_level g_mesh_cfg_attemps g_mesh_cfg_vote_percent g_mesh_ie g_mesh_nvs_settings g_mesh_self_map_addr g_mesh_self_sta_addr
+mesh_parent.o esp_mesh_scan_done_vote :: g_log_level g_mesh_chain g_mesh_ext_cfg g_mesh_ie g_mesh_self_sta_addr g_mesh_topology
+mesh_parent.o mesh_check_rc_expire :: g_is_root_fixed g_log_level g_mesh_ie
+mesh_parent.o mesh_connect_to_candidate :: g_is_root_fixed g_log_level g_mesh_chain g_mesh_ie g_mesh_max_layer g_mesh_topology
+mesh_route.o esp_mesh_route_init :: mesh_rt_change_timeout
+pm.o pm_attach :: pm_active_timeout pm_beacon_monitor_timeout pm_coex_restart_timeout pm_coex_slice_wifi_timeout pm_connectionless_wake_interval_timeout pm_connectionless_wake_window_timeout pm_disconnected_sleep_delay_timeout pm_dream_timeout pm_keep_alive_timeout pm_send_sleep_null_cb pm_send_wake_null_cb pm_sleep_delay_timeout
+pm.o pm_beacon_monitor_init :: pm_beacon_monitor_tbtt_timeout
+pm_beacon_offset.o pm_beacon_offset_init :: pm_beacon_offset_resample_timeout
+ieee80211.o wifi_create_softap :: ap_rx_cb g_wifi_nvs
+ieee80211.o wifi_destroy_softap :: g_wifi_global_lock
+ieee80211_action_vendor.o ieee80211_construct_action_vendor_spec :: g_ic g_wifi_global_lock ieee80211_ethbroadcast
+ieee80211_ftm.o ftm_initiator_negotiate_session :: ftm_request_timeout
+ieee80211_ftm.o ftm_initiator_process_resp :: ftm_request_timeout ftm_send_request
+ieee80211_ftm.o ftm_send_initial_resp :: ftm_send_msmt_pkt ftm_session_timeout
+ieee80211_ftm.o ieee80211_send_ftmr_process :: ftm_request_timeout ftm_send_request
+ieee80211_ftm.o ieee80211_tx_ftm_msmt_process :: ftm_send_msmt_pkt
+ieee80211_ftm.o public_recv_action_ftm_req :: ftm_send_msmt_pkt ftm_session_timeout
+ieee80211_ftm.o public_recv_action_ftm_resp :: ftm_request_timeout
+ieee80211_hostap.o ap_try_sa_query_process :: ap_sa_query_timeout ap_try_sa_query
+ieee80211_hostap.o create_new_bss_for_sa_query_failed_sta :: g_ic hostap_handle_timer
+ieee80211_hostap.o hostap_auth_open :: hostap_handle_timer
+ieee80211_hostap.o hostap_recv_mgmt :: ccmp esp_mesh_quick_funcs g_hmac_cnt g_ic g_misc_nvs g_wifi_nvs hostap_handle_timer ieee80211_ethbroadcast
+ieee80211_hostap.o ieee80211_hostap_attach :: g_ic g_wifi_nvs ieee80211_hostap_send_beacon ieee80211_hostapd_beacon_txcb ieee80211_hostapd_ps_txcb
+ieee80211_hostap.o ieee80211_hostap_send_beacon_process :: esp_mesh_quick_funcs g_ic g_mesh_init_ps_type g_wifi_nvs
+ieee80211_hostap.o ieee80211_hostapd_beacon_txcb :: g_ic g_mesh_init_ps_type g_mesh_is_root net80211_funcs
+ieee80211_ht.o ieee80211_ampdu_request :: addba_timeout
+ieee80211_ht.o ieee80211_ht_attach :: addba_response_txcb g_ic g_wifi_menuconfig ht_recv_action_ba_addba_request ht_recv_action_ba_addba_response ht_recv_action_ba_delba ht_send_action_ba_addba ht_send_action_ba_delba ieee80211_ampdu_timeout public_recv_action_ht2040_coex
+ieee80211_ioctl.o wifi_set_rmac_timer :: sta_set_rmac_restart
+ieee80211_scan.o ieee80211_scan_attach :: g_scan scan_enter_oper_channel scan_inter_channel_timeout
+ieee80211_sta.o ieee80211_sta_new_state :: cnx_assoc_timeout cnx_auth_timeout g_ic g_mesh_is_root g_misc_nvs g_wifi_nvs send_wake_null_timeout
+ieee80211_sta.o sta_auth_sae :: cnx_auth_timeout g_ic
+ieee80211_sta.o sta_recv_assoc :: esp_mesh_quick_funcs g_ic sta_assoc_comeback
+ieee80211_sta.o sta_recv_mgmt :: ccmp esp_mesh_quick_funcs g_chm g_hmac_cnt g_ic g_mesh_is_root g_scan ieee80211_ethbroadcast
+ieee80211_sta.o sta_rx_csa :: cnx_csa_fn g_ic g_wifi_nvs
+ieee80211_sta.o sta_try_sa_query_process :: g_ic sta_sa_query_timeout sta_try_sa_query
+wl_chm.o chm_init :: chm_end_op_timeout g_chm g_wifi_nvs
+wl_cnx.o cnx_beacon_timeout_process :: g_ic g_mesh_init_ps_type g_mesh_is_root mgd_probe_send_timeout
+wl_cnx.o cnx_connect_next_ap :: cnx_connect_next_ap_timeout g_ic g_mesh_is_root
+wl_cnx.o cnx_node_leave :: g_ic
+wl_cnx.o cnx_softap_csa :: cnx_csa_fn g_ic g_wifi_nvs
+wl_cnx.o cnx_sta_associated :: cnx_beacon_timeout cnx_handshake_timeout g_ic g_misc_nvs
+wl_cnx.o cnx_sta_connect_cmd :: cnx_sta_connect_led_timer_cb cnx_start_handoff_cb g_cnxMgr g_ic g_mesh_is_root g_mesh_self_organized g_wifi_nvs
+wl_cnx.o cnx_start_obss_scan :: cnx_obss_scan_timeout g_ic
+wl_cnx.o mgd_probe_send_timeout_process :: cnx_beacon_timeout g_ic mgd_probe_send_timeout
+wl_offchan.o offchan_txop_start :: g_ic g_mt g_wifi_global_lock ieee80211_ethbroadcast
+sc_airkiss.o KISS_Find_channel_direct :: SC_EVENT SC_TAG SnifGlob channel_timer pAPListHead sc_smartconfig_restart
+sc_airkiss.o KISS_Find_channel_end :: SC_EVENT SC_TAG SnifGlob channel_timer pAPListHead sc_smartconfig_restart
+sc_broadcast.o sc_recv_callback_broadcast :: SC_EVENT SC_TAG SnifGlob br_addr g_config_data g_touch_timeout psni_info restart_ht20_timer sc_smartconfig_restart
+sc_esptouch.o TOUCH_Deal_with :: ET_Broadcast_bssid ET_Multicast_bssid SC_EVENT SC_TAG SnifGlob g_encrypt_enable g_pwd_max_len g_wifi_nvs pAPListHead restart_delay_cb
+sc_esptouch.o TOUCH_Find_sync_ht20 :: ET_Broadcast_bssid ET_Multicast_bssid SC_EVENT SC_TAG SnifGlob channel_timer g_sync_len_min g_sync_min pAPListHead restart_delay_cb sc_smartconfig_restart
+sc_esptouch.o TOUCH_Find_sync_ht20_end.constprop.0 :: ET_Multicast_bssid SC_EVENT SC_TAG SnifGlob channel_timer pAPListHead restart_delay_cb sc_smartconfig_restart
+sc_esptouch.o TOUCH_Find_sync_ht40 :: SC_EVENT SC_TAG SnifGlob channel_timer g_sync_len_min g_sync_min sc_smartconfig_restart
+sc_esptouch_v2.o sc_restart_switch_channel :: channel_timer psni_info sc_channel_timer_cb
+sc_ht40.o sc_recv_callback_ht40_ctrl :: SC_EVENT SC_TAG SnifGlob g_config_data g_touch_timeout lock_type restart_ht40_timer sc_smartconfig_restart
+sc_sniffer.o sc_smartconfig_restart_local :: TouchRestart_ht20_timer sc_smartconfig_restart
+sc_sniffer.o sc_wifi_scan_done :: SC_EVENT sc_PackCallback sc_channel_timer_cb

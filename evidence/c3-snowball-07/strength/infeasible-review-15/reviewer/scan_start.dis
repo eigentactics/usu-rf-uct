@@ -1,0 +1,136 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <scan_start>:
+   0:	lui	a5,0x0
+			0: R_RISCV_HI20	g_ic
+   4:	addi	sp,sp,-32
+   6:	mv	a4,a5
+			6: R_RISCV_LO12_I	g_ic
+   a:	sw	s2,16(sp)
+   c:	mv	s2,a0
+   e:	lw	a0,16(a4)
+  10:	sw	s0,24(sp)
+  12:	sw	s1,20(sp)
+  14:	sw	s3,12(sp)
+  16:	sw	s4,8(sp)
+  18:	sw	ra,28(sp)
+  1a:	sw	s5,4(sp)
+  1c:	lbu	a4,320(a0)
+  20:	mv	s3,a3
+  22:	li	a3,1
+  24:	mv	s0,a1
+  26:	mv	s4,a2
+  28:	mv	s1,a5
+			28: R_RISCV_LO12_I	g_ic
+  2c:	bne	a4,a3,48 <.L895>
+			2c: R_RISCV_BRANCH	.L895
+  30:	lui	a5,0x0
+			30: R_RISCV_HI20	g_scan
+  34:	lw	a5,0(a5) # 0 <scan_start>
+			34: R_RISCV_LO12_I	g_scan
+  38:	lbu	a5,70(a5)
+  3c:	andi	a5,a5,1
+  3e:	beqz	a5,48 <.L895>
+			3e: R_RISCV_RVC_BRANCH	.L895
+  40:	lui	a5,0x0
+			40: R_RISCV_HI20	.LANCHOR116
+  44:	sb	a4,0(a5) # 0 <scan_start>
+			44: R_RISCV_LO12_S	.LANCHOR116
+00000048 <.L895>:
+  48:	lui	s5,0x0
+			48: R_RISCV_HI20	g_osi_funcs_p
+  4c:	lw	a5,0(s5) # 0 <scan_start>
+			4c: R_RISCV_LO12_I	g_osi_funcs_p
+  50:	addi	a0,a0,4
+  52:	lw	a5,228(a5)
+  56:	jalr	a5
+  58:	lw	a5,0(s5)
+			58: R_RISCV_LO12_I	g_osi_funcs_p
+  5c:	lw	a0,16(s1)
+  5e:	lw	a5,232(a5)
+  62:	addi	a0,a0,4
+  64:	jalr	a5
+  66:	lui	a5,0x0
+			66: R_RISCV_HI20	.LANCHOR118
+  6a:	mv	a5,a5
+			6a: R_RISCV_LO12_I	.LANCHOR118
+  6e:	lui	a1,0x0
+			6e: R_RISCV_HI20	scan_done
+  72:	sw	zero,0(a5) # 0 <scan_start>
+  76:	sw	zero,4(a5)
+  7a:	li	a2,0
+  7c:	mv	a1,a1
+			7c: R_RISCV_LO12_I	scan_done
+  80:	mv	a0,s0
+  82:	auipc	ra,0x0
+			82: R_RISCV_CALL	chm_acquire_lock
+  86:	jalr	ra # 82 <.L895+0x3a>
+  8a:	li	a5,3
+  8c:	bne	a0,a5,be <.L896>
+			8c: R_RISCV_BRANCH	.L896
+  90:	lui	a3,0x0
+			90: R_RISCV_HI20	.LANCHOR119
+  94:	mv	a4,s0
+  96:	mv	a3,a3
+			96: R_RISCV_LO12_I	.LANCHOR119
+  9a:	li	a2,2
+  9c:	li	a1,8
+  9e:	li	a0,1
+  a0:	auipc	ra,0x0
+			a0: R_RISCV_CALL	wifi_log
+  a4:	jalr	ra # a0 <.L895+0x58>
+  a8:	li	s0,-1
+000000aa <.L894>:
+  aa:	lw	ra,28(sp)
+  ac:	mv	a0,s0
+  ae:	lw	s0,24(sp)
+  b0:	lw	s1,20(sp)
+  b2:	lw	s2,16(sp)
+  b4:	lw	s3,12(sp)
+  b6:	lw	s4,8(sp)
+  b8:	lw	s5,4(sp)
+  ba:	addi	sp,sp,32
+  bc:	ret
+000000be <.L896>:
+  be:	li	a1,0
+  c0:	li	a0,15
+  c2:	auipc	ra,0x0
+			c2: R_RISCV_CALL	wifi_gpio_debug
+  c6:	jalr	ra # c2 <.L896+0x4>
+  ca:	lui	a5,0x0
+			ca: R_RISCV_HI20	g_scan
+  ce:	lw	a5,0(a5) # 0 <scan_start>
+			ce: R_RISCV_LO12_I	g_scan
+  d2:	li	a4,1
+  d4:	lui	a0,0x0
+			d4: R_RISCV_HI20	scan_start_handler
+  d8:	sb	s0,68(a5)
+  dc:	sw	s4,60(a5)
+  e0:	sw	s3,64(a5)
+  e4:	sw	s2,0(a5)
+  e8:	sb	a4,70(a5)
+  ec:	mv	a0,a0
+			ec: R_RISCV_LO12_I	scan_start_handler
+  f0:	auipc	ra,0x0
+			f0: R_RISCV_CALL	scan_pm_offchan
+  f4:	jalr	ra # f0 <.L896+0x32>
+  f8:	mv	s0,a0
+  fa:	beqz	a0,aa <.L894>
+			fa: R_RISCV_RVC_BRANCH	.L894
+  fc:	lui	a3,0x0
+			fc: R_RISCV_HI20	.LANCHOR120
+ 100:	mv	a3,a3
+			100: R_RISCV_LO12_I	.LANCHOR120
+ 104:	li	a2,2
+ 106:	li	a1,8
+ 108:	li	a0,1
+ 10a:	auipc	ra,0x0
+			10a: R_RISCV_CALL	wifi_log
+ 10e:	jalr	ra # 10a <.L896+0x4c>
+ 112:	li	a1,1
+ 114:	li	a0,0
+ 116:	auipc	ra,0x0
+			116: R_RISCV_CALL	scan_done
+ 11a:	jalr	ra # 116 <.L896+0x58>
+ 11e:	j	aa <.L894>
+			11e: R_RISCV_RVC_JUMP	.L894
