@@ -40,8 +40,9 @@ in-domain cases or reviewed proofs.
   - Our C for these bodies runs only in a `C3_ROM_OVERRIDE` image. The oracle grades it against
     the libpp body, which a retail image never runs.
 - **`ppAddTimCount`** has no caller in any C3 archive, no ROM-table slot and no ROM copy. Its
-  section is discarded in the retail link map. It is a `no-c3-caller` candidate; batch 3 left it
-  out only because our own images link it.
+  section is discarded in the retail link map. It is already in batch 3's `no-c3-caller` set
+  (`../dispositions.json`, merged); grading it any further is moot. (Corrected 2026-12-18: an
+  earlier version of this file said batch 3 had left it out.)
 - **`g_offchan_packet_lifetime`** has one relocation pair in all 17 archives, a read in libpp
   `pp.o`, and nothing in `esp32c3.rom.ld`. It is constant 0, which makes `ppProcessLifeTime` 0x84
   one-way in domain.
@@ -72,7 +73,7 @@ in-domain cases or reviewed proofs.
 | `esf_buf_alloc_dynamic` | 10/11 | 1 IN; 5 arms need new cases (real buffer type and limit pairs, allocation failure); 3 proof candidates; 0x124 UNSURE. ECO7 binds it to ROM |
 | `wDev_AppendRxBlocks` | 6/7 | 0x58 IN; four sites are IN once the list head is a different descriptor from `first`; 0xe2/0xe8 wait on a ruling about what the MAC descriptor registers read; 0xc0 needs a higher instruction cap |
 | `ppResortTxAMPDU`, `ppEnqueueTxDone`, `ppRecycleRxPkt`, `wDev_IndicateAmpdu` | — | ROM-bound (above); the libpp body never runs in a retail image. `wDev_IndicateAmpdu`: no flash caller, not in the ROM table, and the rev3/rev101 ROM copies are a bare `ret` |
-| `ppAddTimCount` | 22/25 | No caller anywhere (above): a disposition, not a grade |
+| `ppAddTimCount` | 22/25 | No caller anywhere (above): already a batch 3 disposition |
 | `hal_crypto_set_key_entry` | 8/9 | 0x5a OUT (allocator alignment); 0x24 and its dependants open (key alignment) |
 | `pm_handle_tbtt_interval` | 6/8 | Done earlier (stored DTIM period never 0) |
 | assert-hang bodies (`ppAssembleAMPDU`, `pm_coex_recalculate_wifi_time_slice` 0xae, ...) | — | Proofs, low priority (ruling 4). A shared lemma that a TX frame's `eb+44` is never NULL would cover several |
@@ -88,7 +89,7 @@ in-domain cases or reviewed proofs.
    call them.
 3. **MAC descriptor registers** (`wDev_AppendRxBlocks` 0xe2/0xe8): which values may the
    last-descriptor and next-descriptor registers read?
-4. **`g_mesh_is_started` lemma:** one short proof ("never written", the evidence above) would make
+4. (Withdrawn: `ppAddTimCount` was already in the batch 3 set.) **`g_mesh_is_started` lemma:** one short proof ("never written", the evidence above) would make
    these unreachable in domain: `pm_allow_tx` 0x18 onward, `rcReachRetryLimit` 0x9c/0xa4,
    `pm_tbtt_process` 0x14e and `lmacSetTxFrame` 0xa2/0xb2. Submit it for independent review?
 
@@ -99,3 +100,21 @@ The worst are `ppCalTxAMPDULength`, `ppProcTxSecFrame`, `lmacSetTxFrame`, `ppRxF
 `esf_buf_alloc_dynamic`. All of them are `partial`, so no `strong` claim depends on them. Lowering
 the counts means labelling those cases beyond-domain, then adding in-domain cases where an arm is
 reachable. That is the next piece of case work.
+
+## Rulings received (2026-12-18)
+
+1. ROM-bound bodies are graded against the pinned libpp body. Each body's ledger notes record that
+   retail links the mask-ROM copy and discards the libpp body.
+2. Exported but undeclared setters are not public API; a value only they set is in domain only
+   through their real callers. Caller search (`reloc_graph.py` over all 17 C3 archives, plus ESP-IDF
+   sources, examples and linker scripts and fragments):
+   - `esp_wifi_internal_set_msdu_lifetime`: one caller, `ieee80211_mesh_quick_init` (libnet80211),
+     reached by the mesh-root round. It passes `a0` = 512 (stored at `lmacConfMib+16`) and `a1` =
+     768 or 1280 (stored at `lmacConfMib+8`). `lmacInit` stores 1024 at `+8`. So `+8` is in
+     {768, 1024, 1280} and `+16` is 512 in domain.
+   - `esp_wifi_set_11b_tx_plcp`: no caller anywhere, so `lmacConfMib+46` values only it sets are out
+     of domain.
+   - `esp_wifi_tbtt_quick_wake_configure`: no caller anywhere, so `g_pm+468` (tbtt_quick_wake) values
+     only it sets are out of domain.
+3. Hardware register values are unconstrained unless the C3 TRM documents a constraint, so
+   `wDev_AppendRxBlocks` 0xe2/0xe8 need cases.

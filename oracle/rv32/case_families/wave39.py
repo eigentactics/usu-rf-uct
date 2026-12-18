@@ -618,6 +618,21 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         return
     if name == "lmacSetTxFrame":
         eb2 = arena + 0x1280
+        # Domain (C3 snowball 07 audit, strength/AUDIT.md): lmacConfMib +0/+4/+8/+12/+16 hold
+        # lmacInit's 1536/1024/1024/512/512, with +8 = 768 or 1280 and +16 = 512 after
+        # ieee80211_mesh_quick_init (esp_wifi_internal_set_msdu_lifetime's only caller). Cases with
+        # a1 != 0 (the only caller, lmacTxFrame, passes 0), mesh set (g_mesh_is_started is never
+        # written) or mib+46 set (only the uncalled esp_wifi_set_11b_tx_plcp writes it) are
+        # labelled beyond-domain.
+        import domain_label
+
+        def mib(l8=1024):
+            return (arena + 0x2000, pack("<IIIII", 1536, 1024, l8, 512, 512))
+
+        def dom(item, a1, mesh, m46):
+            why = [w for w, bad in (("a1 != 0: lmacTxFrame passes 0", a1), ("g_mesh_is_started set: never written", mesh),
+                                    ("lmacConfMib+46 set: its only writer has no caller", m46)) if bad]
+            return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         for a1, f0, a12, a24, a28, c12, m45, m46, mesh, req, dur, q0, has_trc, t130, life, has_nxt, t24 in (
             (0, 0x00000000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0),
             (0, 0x00000000, 0, 0, 0, 20, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0x100000),
@@ -637,10 +652,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, 0x00000008, 0x0100, 100, 0, 2, 5, 1, 1, 1, 500, 0, 1, 1, 1000, 0, 0xff000),
             (0, 0x00000000, 0, 100, 1, 2, 5, 1, 1, 1, 500, 0, 1, 1, 10, 0, 0x100000),
         ):
-            yield case((ac_arr, a1), [
+            yield dom(case((ac_arr, a1), [
                 *lmac_base,
                 (arena + 0x3be4, bytes([mesh])),
-                (arena + 0x2000, pack("<IIII", life, 0, life, 0)),
+                mib({0: 1024, 10: 768, 1000: 1280}[life]),
                 (arena + 0x2000 + 45, bytes([m45, m46])),
                 (ac_arr + 12, pack("<I", a12)),
                 (ac_arr + 24, pack("<H", a24)),
@@ -654,7 +669,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (tx_ctrl + 24, pack("<I", t24)),
                 (w39.RET_MAP["lmacRequestTxopQueue"], pack("<I", req)),
                 (w39.RET_MAP["ppCalTxopDur"], pack("<I", dur)),
-            ])
+            ]), a1, mesh, m46)
         # Boundary and field-placement cases. Defaults reach the TXOP request
         # (ac+12 clear, ac+24 != 0, ac+28 == 0, queue byte 0, flags & 0x40088 == 8,
         # peer byte 130 == 1). Unlike the cases above, the descriptor carries a
@@ -666,13 +681,13 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         now = 0x100000
 
         def stf(a1=0, f0=0x00000008, a12=0, a24=100, a28=0, c12=2, m45=0, m46=0, mesh=0,
-                req=1, dur=5, q0=0, t130=1, life0=1000, life1=3000, t24=now, desc4=0x80,
+                req=1, dur=5, q0=0, t130=1, life1=1024, t24=now, desc4=0x80,
                 desc16=0, chain=0, ac27=0, ac29=0, slots=(), wait1=False):
             writes = [
                 *lmac_base,
                 (arena + 0x890, pack("<I", now)),
                 (arena + 0x3be4, bytes([mesh])),
-                (arena + 0x2000, pack("<IIII", life0, 0, life1, 0)),
+                mib(life1),
                 (arena + 0x2000 + 45, bytes([m45, m46])),
                 (ac_arr + 12, pack("<I", a12)),
                 (ac_arr + 24, pack("<H", a24)),
@@ -707,7 +722,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                     (arena + 0x20c0 + 4, pack("<I", eb_alt)),
                     (ac_arr, pack("<I", eb_alt)),
                 ]
-            return case((ac_arr, a1), writes)
+            return dom(case((ac_arr, a1), writes), a1, mesh, m46)
 
         # Wait-queue head is our_wait_eb[0], not [1] or ac[0].
         yield stf(a1=1)
@@ -756,13 +771,19 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             yield stf(f0=f0)
         # remaining == lifetime (stamp == now), remaining < 1024, == 1024, wrapped.
         yield stf(f0=0x80, t24=now)
-        yield stf(f0=0x80, t24=now - (3000 << 10) + 500)
-        yield stf(f0=0x80, t24=now - (3000 << 10) + 1024)
-        yield stf(f0=0x80, t24=now - (3000 << 10) - 1)
+        yield stf(f0=0x80, t24=now - (1024 << 10) + 500)
+        yield stf(f0=0x80, t24=now - (1024 << 10) + 1024)
+        yield stf(f0=0x80, t24=now - (1024 << 10) - 1)
+        # In-domain witnesses (C3 snowball 07 audit) for arms whose earlier cases are labelled:
+        # ac+12 & 0xff00ff00 set (0xfc), lmacRequestTxopQueue returning 0 (0x162), peer byte 130 not
+        # 1 (0x150), all with mesh 0, a1 0 and mib+46 clear.
+        yield stf(a12=0x0100)
+        yield stf(req=0)
+        yield stf(t130=0)
         # Mesh lifetime uses msdu_lifetime[1].
         yield stf(f0=0x80, mesh=1, t24=now - (500 << 10))
-        yield stf(f0=0x80, mesh=1, t24=now - (3000 << 10))
-        yield stf(f0=0x80, mesh=1, t24=now - (3001 << 10))
+        yield stf(f0=0x80, mesh=1, t24=now - (1024 << 10))
+        yield stf(f0=0x80, mesh=1, t24=now - (1025 << 10))
         return
     if name == "lmacTxFrame":
         for ac_i, busy, offch, f0, a8, a9, is_l, c5, m42 in (

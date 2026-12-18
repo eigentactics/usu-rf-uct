@@ -1355,6 +1355,13 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         return
     if name == "ppCalTxAMPDULength":
         eb3 = arena + 0x1600
+        # Both real callers (flash ppProcessTxQ at 0x3a..0x46, ROM ppProcessTxQ through the
+        # wdev_funcs_init table) call this only when the head frame's descriptor word 0 has bit 18
+        # set and eb+36 (trc) is non-NULL (C3 snowball 07 domain audit): every case sets the bit, and
+        # cases without a trc are labelled beyond-domain.
+        HEAD_AMPDU = 0x00040000
+        import domain_label
+        no_trc = "trc (eb+36) NULL: ppProcessTxQ calls this only with eb+36 set"
         tx_ctrl2 = arena + 0x1680
         for has_trc, f0, f0_2, t130, chk_r, nxt, nxt2, q32, q32_nxt in (
             (0, 0, 0, 0, 100, 0, 0, 0, 0),
@@ -1369,7 +1376,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0x00404000, 0, 4, 1, 0, 0, eb2, 0),
             (1, 0x00004000, 0, 4, 100, 0, 0, 0, 0),
         ):
-            yield case((eb,), [
+            item = case((eb,), [
                 *pp_base,
                 (eb + 36, pack("<I", trc_p if has_trc else 0)),
                 (eb + 40, pack("<I", nxt)),
@@ -1379,13 +1386,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (eb3 + 4, pack("<II", pb, hdr)),
                 (eb3 + 16, pack("<IIHH", pkt_buf, hdr, 128, 128)),
                 (eb3 + 36, pack("<III", trc_p, 0, tx_ctrl2)),
-                (tx_ctrl, pack("<I", f0)),
+                (tx_ctrl, pack("<I", f0 | HEAD_AMPDU)),
                 (tx_ctrl2, pack("<I", f0_2)),
                 (trc_p + 130, bytes([t130])),
                 (txrx + 32, pack("<II", q32, q32_nxt or q32 or txrx + 32)),
                 (w41.RET_MAP["ppCheckTxAMPDUlength"], pack("<I", chk_r)),
                 (w41.RET_MAP["ppCalSubFrameLength"], pack("<I", 100)),
             ])
+            yield item if has_trc else (item[0], domain_label.label(item[1], no_trc))
         # Queue index other than 0 (word 4 bits 23:20, with bit 24 set beside
         # them), peer byte 130 just outside 4..5, flag words with bit 0 set,
         # nonzero descriptors, a rejected frame with followers, and requeue
@@ -1407,7 +1415,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         ):
             q = (qw >> 20) & 15
             qf = txrx + 32 + 48 * q
-            yield case((eb,), [
+            item = case((eb,), [
                 *pp_base,
                 (eb + 4, pack("<II", pb, d1)),
                 (eb + 27, bytes([7, 9])),
@@ -1423,7 +1431,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (d1, pack("<IIII", 0xc0000001, 0x11111111, 0x22222222, 0x33333333)),
                 (d2, pack("<IIII", 0xc0000003, 0x44444444, 0x55555555, 0x66666666)),
                 (d3, pack("<IIII", 0xc0000005, 0x77777777, 0x88888888, 0x99999999)),
-                (tx_ctrl, pack("<I", f0)),
+                (tx_ctrl, pack("<I", f0 | HEAD_AMPDU)),
                 (tx_ctrl + 16, pack("<I", qw)),
                 (tx_ctrl2, pack("<I", f0_2)),
                 (trc_p + 130, bytes([t130 or 0])),
@@ -1432,9 +1440,21 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["ppCalSubFrameLength"], pack("<I", 100)),
                 (w41.RET_MAP["ppEmptyDelimiterLength"], pack("<I", 4)),
             ])
+            yield item if t130 is not None else (item[0], domain_label.label(item[1], no_trc))
         return
     if name == "ppRxFragmentProc":
         # s_fragment at arena+0x262c: {eb, uint16 len, pad, uint32 pn_lo, uint32 pn_hi}
+        # Domain (C3 snowball 07 audit, strength/AUDIT.md): lmacConfMib+16 (fragment age) is 512
+        # (lmacInit; ieee80211_mesh_quick_init via esp_wifi_internal_set_msdu_lifetime), and
+        # pTxRx+952 (reassembly limit) is 1600 (pp_attach) or 2212 (wdev, with the menuconfig flag).
+        # Every case takes 512 and 1600; the two limit-edge cases below keep their small limit and
+        # are labelled beyond-domain until they are rebuilt with a buffer that can hold ~1.5 KB.
+        # The frame argument is never NULL in domain: the only flash caller, ppRxPkt, passes the frame
+        # it has just dequeued (tested non-zero at 0x3c), and no ROM revision calls through the
+        # wdev_funcs_init table slot (pp_wdev_funcs + 432); NULL-argument cases are labelled.
+        null_arg = "frame argument NULL: ppRxPkt passes a dequeued frame; no ROM caller of the table slot"
+        import domain_label
+        MIB16, LIMIT952 = 512, 1600
         pb2 = arena + 0x1600
         pkt2 = arena + 0x1640
         for has_old, mib16, arg_eb, has_trc, alg, b0, b1, b4, seq, old_seq, iv3, iv_pn, tid_r, cmp_r, old_len, obt_r, mic_cb, trc129 in (
@@ -1471,11 +1491,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             iv_bytes = bytes([0, 0, iv_pn, 0x20 if iv3 else 0, 0, 0, 1 if iv3 == 0x21 else 0, 0])
             addr_b = b"\x22" if cmp_r == 1 else b"\x00"
             mic_b = b"\x55" * 48 if cmp_r == 2 else b"\x00" * 48
-            yield case((arg_eb,), [
+            item = case((arg_eb,), [
                 *pp_base,
                 (arena + 0x2630, pack("<IHxxII", eb2 if has_old else 0, old_len, 0, 0)),
                 (arena + 0x2690, pack("<I", w41.ADDR_MAP["cb_mic_fail"] if mic_cb else 0)),
-                (arena + 0x2740 + 16, pack("<I", mib16)),
+                (arena + 0x2740 + 16, pack("<I", MIB16)),
                 (eb + 36, pack("<I", trc_p if has_trc else 0)),
                 (trc_p + 129, bytes([trc129])),
                 (eb2 + 4, pack("<I", pb2)),
@@ -1488,6 +1508,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["pp_gettid"], pack("<I", tid_r)),
                 (w41.RET_MAP["ic_obtain_key"], pack("<I", obt_r)),
             ])
+            yield item if arg_eb else (item[0], domain_label.label(item[1], null_arg))
         # Reassembly cases with distinct, non-zero fixture bytes (r2pprx). Separate
         # descriptors for the current (desc1) and saved (desc2) packets, a real age
         # stamp for the saved packet, seeded g_lmac_cnt, and distinct IV/PN, address,
@@ -1515,8 +1536,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             return lo, hi
 
         def frag_case(arg=eb, saved=0, used=30, old_pn=None, stamp_v=0x00010000, stamp_nb=(0, 0),
-                      mib16=64, fc0=0x08, fc1=0x44, seq=0x1231, alg=3, ext=1, iv3=None, iv=ivb,
-                      flen=65, s_seq=0x1230, s_fc1=0x45, diff15=0, limit952=400, d2=0,
+                      mib16=MIB16, fc0=0x08, fc1=0x44, seq=0x1231, alg=3, ext=1, iv3=None, iv=ivb,
+                      flen=65, s_seq=0x1230, s_fc1=0x45, diff15=0, limit952=LIMIT952, d2=0,
                       key=0, mic=None, mic_cb=0, trc129=0, mcast=0):
             iv = bytearray(iv)
             iv[3] = (0x20 if ext else 0x01) if iv3 is None else iv3
@@ -1559,13 +1580,21 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["ic_obtain_key"], pack("<I", 0x100 | key)),
                 (w41.RET_MAP["ppCalTkipMic"], pack("<I", mic_src if mic is not None else 0)),
             ]
-            return case((arg,), mem)
+            item = case((arg,), mem)
+            why = [w for w, bad in (("pTxRx+952 (reassembly limit) not 1600/2212", limit952 not in (1600, 2212)),
+                                    (null_arg, not arg)) if bad]
+            return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
 
         # Age-out of the saved fragment (arg 0): elapsed == timeout, just under, just over,
         # and stamps whose neighbouring words would age it if read at the wrong offset.
         for sv, nb in ((0x00000000, (0, 0)), (0x00000001, (0, 0)), (0xffffffff, (0, 0)),
                        (0x0000ff00, (0, 0)), (0x00000000, (0, 0x000000ff))):
             yield frag_case(arg=0, saved=1, stamp_v=sv, stamp_nb=nb)
+        # Age-out against the in-domain limit (lmacConfMib+16 = 512, so 512 << 10 timer ticks): the
+        # MAC timer at 0x60035000 reads T (verify.py read_seq); elapsed just over, equal, under.
+        T = 0x40000000
+        for dv in ((512 << 10) + 1, 512 << 10, (512 << 10) - 1):
+            yield _targets.with_read_seq(frag_case(saved=1, stamp_v=(T - dv) & 0xffffffff), {0x60035000: [T]})
         # Frame-control bits: fc0 bit 0 (not bit 2), fc1 bit 0 only, fc1 bits 0|2 plaintext.
         yield frag_case(fc0=0x09, fc1=0x04, seq=0x1230, alg=0)
         yield frag_case(fc1=0x01, seq=0x1230, alg=0)
