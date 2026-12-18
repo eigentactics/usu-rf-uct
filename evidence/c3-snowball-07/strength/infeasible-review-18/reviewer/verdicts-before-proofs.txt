@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Independent verdicts, written BEFORE reading ../proofs/  (2026-12-18)
+Claim: libpp.a (cc2a0cf5) hal_crypto_set_key_entry +0x24: the not-4-aligned-key branch is never taken.
+
+TEST AT 0x24
+  0x14 andi a5,a1,3 ; 0x24 beqz a5,.L13  -> tests a1 = 2nd arg = key pointer.
+  Fallthrough (0x28..) = unaligned branch (malloc aligned bounce + memcpy). a2 = key length, a3 = 9-byte cfg on caller stack, a0 = slot.
+
+CALL GRAPH (relocations over all 19 esp32c3 .a archives; no address/data refs, only CALLs;
+            ROM rev0/rev3/rev101 nm has no hal_crypto/wDev/ic_set_key/ppInstallKey symbols;
+            linked default softAP ELF: jal scan + data-word scan of all alloc PROGBITS found no table entries;
+            data-word scan control: finds wifi_malloc in g_wifi_osi_funcs)
+  hal_crypto_set_key_entry  <- wDev_Insert_KeyEntry (libpp, only caller)  key = a5 passthrough
+  wDev_Insert_KeyEntry      <- ic_set_key (libpp, tail call, only caller) key = a5 passthrough
+  ic_set_key  <- mt_set_lmk (libespnow, static; callers mt_add_peer, mt_mod_peer)
+              <- esp_wifi_set_ap_key_internal (libnet80211)
+              <- ppInstallKey (libnet80211)
+              <- esp_wifi_set_key_internal (libnet80211): NO callers anywhere (archives, IDF sources, linked ELF) -> dead
+  ppInstallKey (key = a6 passthrough) <- esp_wifi_set_sta_key_internal (tail, key a6 passthrough)
+                                      <- cnx_connect_op x3 (WEP)
+                                      <- wapi_set_key (libwapi; OUT OF DOMAIN, WAPI off)
+  esp_wifi_set_sta_key_internal <- wpa_install_key (esp_wpa_main.c) <- wpa_sm_set_key (wpa.c), which passes the
+     CALLER'S key pointer through (not key_sm->key; confirmed in linked ELF: a7->s4->a6).
+  wpa_sm_set_key callers: wpa.c install_ptk, activate_ptk, install_gtk(x2); wpa_ft.c x3 (OUT OF DOMAIN, 11R off).
+  esp_wifi_set_igtk_internal: does not reach ic_set_key/ppInstallKey (not in any caller list).
+
+SITE-BY-SITE ALIGNMENT
+  S1 ESP-NOW (mt_set_lmk <- mt_add_peer/mt_mod_peer; esp_now_add_peer/esp_now_mod_peer):
+     key = *(peer+20) + 168. *(peer+20) is only ever written by g_osi_funcs_p->+360 (_wifi_malloc = malloc,
+     offset verified by compiling offsetof against wifi_os_adapter.h: 360=_wifi_malloc, 176=_free, 332/340 log)
+     or zero. TLSF ALIGN_SIZE=4 -> base%4==0; 168%4==0 -> ALIGNED. Application lmk (peer_info+6, 2 mod 4)
+     is memcpy'd into +168, never passed through.                                         VERDICT: aligned
+  S2 SoftAP (esp_wifi_set_ap_key_internal <- wpa_auth.c): key memcpy'd to stack sp+16 (frame 80) in every
+     ic_set_key path (TKIP 3-piece swap or plain memcpy) -> 16-aligned sp + 16.          VERDICT: aligned
+  S3 STA WEP (cnx_connect_op): key = g_ic+0x1ec; .bss.g_ic align 4; 0x1ec%4==0.          VERDICT: aligned
+  S4 STA PTK install/activate: key = sm->ptk.tk = sm+132 (compiled, default -Og build); struct wpa_sm align 4
+     (only instance gWpaSm, .bss align 4).                                                VERDICT: aligned
+  S5 STA GTK (peer-controlled EAPOL KDE / group-key msg): key = gd->gtk = &sm->gd + 16 (sm+1100+16), or for
+     TKIP gtk_buf at sp+16 (frame 80). Peer KDE (ie.gtk+2, key_data) is memcpy'd/rc4/aes_unwrap'd into gd->gtk;
+     frame pointer never passed through.                                                   VERDICT: aligned
+  S6 esp_wifi_set_key_internal: unreachable.                                              VERDICT: n/a
+  Out of domain, noted: wapi_set_key; wpa_ft.c (key=local gtk[] / sm->ptk.tk).
+
+CONCURRENCY: every pointer reaching 0x24 is base+const with base a malloc result, a global, struct wpa_sm,
+  or sp. A race on peer+20 can only yield malloc ptr or 0 (+168 -> 0xa8, still %4==0). No path aligns differently.
+
+CONTROLS
+  C1 (real, compiled): mt_add_peer/mt_mod_peer compute a1 = peer_info+6 (application lmk, 2 mod 4 for a
+     4-aligned esp_now_peer_info_t). Method flags it as unaligned; it is safe only because mt_set_lmk memcpy's it.
+     Had mt_set_lmk passed a1 straight to ic_set_key's a5, I would reject.
+  C2 (real source, out of domain): wpa_ft.c passes seq = gtk_elem+3 (frame offset). Method flags this pointer;
+     it is the RSC argument, not the key, and the RSC never reaches hal_crypto a1.
+  C3 (hypothetical): install_gtk calling wpa_sm_set_key(..., ie.gtk + 2, ...) -> peer-controlled KDE offset in
+     the decrypted key-data buffer -> flagged; actual code memcpy's into gd->gtk.
+
+OVERALL: hal_crypto_set_key_entry 0x24 -> APPROVE (unaligned branch infeasible in domain).

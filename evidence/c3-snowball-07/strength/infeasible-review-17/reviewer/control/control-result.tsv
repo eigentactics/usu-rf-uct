@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+esf_buf_orig.o	esf_buf_alloc_dynamic	de	sw a5,44(s0)	src_def=addi a5,s0,60	BASE+POSITIVE (nonNULL iff base nonNULL & no wrap)
+esf_buf_orig.o	esf_buf_setup	1ac	sw s1,44(s2)	src_def=mv s1,s3	NEEDS-REVIEW
+mutA_zero_value.o	esf_buf_alloc_dynamic	de	sw a5,44(s0)	src_def=li a5,0	ZERO
+mutA_zero_value.o	esf_buf_setup	1ac	sw s1,44(s2)	src_def=mv s1,s3	NEEDS-REVIEW
+mutB_sw_zero_44.o	esf_buf_alloc_dynamic	de	sw a5,44(s0)	src_def=addi a5,s0,60	BASE+POSITIVE (nonNULL iff base nonNULL & no wrap)
+mutB_sw_zero_44.o	esf_buf_alloc_dynamic	e8	sw zero,44(s0)	src_def=x0	ZERO
+mutB_sw_zero_44.o	esf_buf_setup	1ac	sw s1,44(s2)	src_def=mv s1,s3	NEEDS-REVIEW

@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts, written BEFORE reading ../proofs/ (2026-12-18)
+
+Site: rcReachRetryLimit 0xa (libpp.a cc2a0cf5..., trc.o, bnez a0,.L510; fall-through to 0xc = wifi_log + wifi_assert block)
+Verdict: APPROVE. The infeasible edge is the NOT-taken fall-through 0xa->0xc (desc == NULL).
+  NOTE on labelling: the brief says "0xa taken ... is infeasible". The branch-taken edge (0xa->0xbc,
+  desc != NULL) is the edge that is always executed; only the fall-through is infeasible. I approve
+  the fall-through reading only.
+
+Evidence (independent):
+ (a) creators. All ebs come from esf_buf_alloc_dynamic (flash; rev0/rev3/rev101 ROM copies identical
+     in effect): memset(eb,0,96) then eb+44 = eb+60 (flash 0xd6/0xde; rev0 0x40040108/0x40040114;
+     rev3 0x40040ba8/0x40040bca with a5==a0; rev101 0x4004313e/0x40043142). NULL from the allocator is
+     returned as NULL (flash .L11 -> s6=0) and never published as an eb. esf_buf_alloc static pool pops
+     only ebs created by esf_buf_setup_static (-> esf_buf_alloc_dynamic + recycle) or the type-5 static
+     pool in esf_buf_setup (eb_space[4x48], +44 = &eb_txdesc_space[i], 36-byte stride, static, non-NULL).
+     esf_buf_alloc itself dereferences eb+44 (lw a5,44(s0); lw a4,0(a5)) on every static pop.
+     Default handlers return 0 (no eb). Eco7 ld (ROM esf_buf_*) only with REV_MIN>=101 (not default),
+     but ROM copies set +44 anyway. Only direct callers of esf_buf_alloc: ic_ebuf_alloc,
+     ppPrepareBarFrame, ppTxFragmentProc, wDev_IndicateAmpdu, wDev_IndicateFrame. No IDF C source
+     touches esf_buf.
+ (b) stores. 282 non-sp stores (sb/sh/sw) at offset 44 swept (86 in the 7 Wi-Fi archives, 196 in the
+     3 ROMs; 192 are sw: 42 libs + 150 ROM). Eb-relevant ones: esf_buf_alloc_dynamic (eb+60) and
+     esf_buf_setup (static desc). RX-path stores (wDev_ProcessRxSucData, ppRxFragmentProc, flash and
+     ROM; smartconfig TOUCH_Deal_with/sc_PackCallback) go through the RX buffer (eb+16 or DMA
+     descriptor +4), not an eb. Zero stores: rc control blocks (rcClearCurStat/Sched, rcUpdateRate),
+     espnow manatick peers, BLE/UART/jpeg ROM code - none on an eb. Other sw44: g_hmac_cnt counter
+     (ieee80211_output_do), espnow msg malloc (esp_now_switch_channel_tx), mesh IE buffer, pm/wdev
+     funcs tables, scan params, nvs cfg. Adjusted-pointer check (addi rY,rZ,c; s* k(rY), c+k in
+     41..44): 0 hits in pp/net80211/core/espnow/mesh (tool validated on a synthetic positive).
+     Negative-offset word stores: all to g_cnxMgr/g_ic globals or wapi key schedule.
+     Bulk writes: the ONLY bulk write covering eb+44 found is esf_buf_free_static type 5
+     (memset(eb,0,48) at deinit), applied to ebs popped from the free list; esf_buf_setup re-memsets
+     and re-sets +44 on re-init. esf_buf_recycle memsets *desc (36 bytes), not eb+44.
+ (c) reach. rcReachRetryLimit has exactly 2 callers (lmacProcessShortRetryFail +0xb8,
+     lmacProcessLongRetryFail +0x94), not address-taken, no ROM alias. The eb is txq head (s0+0) or
+     our_tx_eb (ROM .bss 0x3fcdf95c, never written by any flash or ROM code -> NULL -> assert/fault).
+     Stronger, independent fact: on EVERY path to the call, the caller already dereferences the same
+     desc (Short: 0x7c lw a5,44(s1); 0x7e lbu/0x84 sb 6(a5). Long: 0x54/0x56/0x5c on 7(a5)). With
+     desc==NULL that is an access to address 6/7, which PMP entry 0 (0..SOC_DEBUG_LOW, NONE, locked
+     by the bootloader in cpu_region_protect.c) faults. So the fall-through at 0xa needs eb+44 to turn
+     NULL between the caller's first load and the reload at +0xb8/+0x94, i.e. a concurrent NULL store,
+     and the only NULL-writer of an eb+44 is the deinit memset on free-list type-5 ebs.
+ Residual (not counted against): use-after-free / double-recycle of an eb (would need an in-domain
+     ownership bug that I did not find and cannot exclude exhaustively); type-5 eb double-owned while
+     esp_wifi_deinit runs. No in-domain path to either identified.
+ (d) control: control/mutA_zero_value.o (0xd6 addi a5,s0,60 -> li a5,0) and control/mutB_sw_zero_44.o
+     (0xe8 sw s7,4(s0) -> sw zero,44(s0)) both flagged ZERO by tools/sw44_value.py; original
+     classified BASE+POSITIVE. See control/control-result.tsv.

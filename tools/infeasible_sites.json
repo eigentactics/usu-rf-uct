@@ -12741,6 +12741,16 @@
         "reviewer": "infeasible-review-09",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0xa",
+        "argument": "0xa fall-through (not-taken) to 0xc: bnez a0 with a0 = desc = eb+44 falls through only when desc is NULL. Lemma D: every esf_buf gets a non-NULL +44 at creation (esf_buf_alloc_dynamic: eb+60, flash and the eco7 ROM copy; esf_buf_setup: static descriptor arrays), and no store (sw/sb/sh, bulk, adjusted-pointer; 193 sw sites in the Wi-Fi archives and ROM rev0/rev3/rev101) writes NULL into a live esf_buf's +44 - the deinit memset in esf_buf_free_static touches only free-list buffers, re-set by esf_buf_setup on re-init. Both callers already dereference desc (6(desc)/7(desc)) and PMP entry 0 faults on low addresses. Residual: an esf_buf ownership bug (use-after-free / double recycle) is not ruled out exhaustively. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/ebdesc/PROOF-ebdesc.md; evidence/c3-snowball-07/strength/infeasible-review-17/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-17",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer classified the stored value at all 282 sb/sh/sw offset-44 sites (sw44_value.py; mutation controls A/B caught), checked bulk writes, adjusted-pointer stores, negative offsets and the our_tx_eb source, found the deinit memset (folded in), and added the caller-side dereference/PMP argument. Approved with the ownership-bug residual."
       }
     ],
     "pm_tbtt_process": [
@@ -12999,6 +13009,18 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-16, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
+      }
+    ],
+    "hal_crypto_set_key_entry": [
+      {
+        "archive": "libpp.a",
+        "site": "0x24",
+        "argument": "0x24 beqz on key & 3: the fall-through (key not 4-byte aligned) is infeasible. The key reaches hal_crypto_set_key_entry only via ic_set_key -> wDev_Insert_KeyEntry, and every ic_set_key caller supplies a 4-byte-aligned buffer: AP keys through a stack buffer at sp+16; ESP-NOW at *(peer+20)+168 (a _wifi_malloc(192) block or 0); connect keys at g_ic+0x1ec; supplicant PTK/GTK at word-aligned offsets of struct wpa_sm / wpa_gtk_data or a stack buffer (peer key material is always copied into gd->gtk). ASSUMES DEFAULT SDKCONFIG: WAPI (CONFIG_ESP_WIFI_WAPI_PSK) and 802.11r (CONFIG_ESP_WIFI_11R_SUPPORT) off; key alignment in those configurations is not established. esp_wifi_set_sta_key_internal / esp_wifi_set_key_internal are declared only in the private esp_wifi_driver.h (not public API). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/keyalign/PROOF-keyalign.md; evidence/c3-snowball-07/strength/infeasible-review-18/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer confirmed every caller and offset in the retail build and in a pure-default ESP-IDF v6.1.1 build, checked peer key copying, wpa_sm_set_key forwarding and the IGTK path; controls on real code (an unaligned application LMK that is copied, and an out-of-domain FT frame offset on a non-key argument) are flagged as expected. Approved under the default sdkconfig."
       }
     ]
   }
