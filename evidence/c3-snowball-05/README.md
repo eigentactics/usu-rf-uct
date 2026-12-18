@@ -29,3 +29,24 @@ evidence):
 | C | 29 | Every root is in the RF-test / certification path (`run_rftest_case`, `esp_phy_wifi_tx`/`rx`, `esp_phy_ble_*`, `esp_en_retest`, ...) |
 | D | 40 | Other roots: Wi-Fi/BT init and tracking, CSI configuration, antenna (`ant_rx_cfg`/`ant_tx_cfg` via `esp_phy_set_ant`), temperature sensor, mesh |
 | rom-bound | 12 | `blocked-rom-equiv` unless shown otherwise |
+
+## Proposed dispositions (`dispositions.json`; ledger untouched until the coordinator rules)
+
+**no-c3-caller (38 bodies: group A, 23, and group B, 15).**
+- `reloc-search.txt` (`evidence/c3-snowball-04/reloc_search.py`): 0 relocations in any section of
+  the 17 pinned C3 archives name any of these bodies or their own sections. The same search finds
+  the data-table controls `sms4_encap` (`.data.sms4`) and `agg_cli_init` (`.srodata`).
+  - ROM function tables patched at run time (`phy_get_romfunc_addr`) would show up as relocations;
+    none names these bodies.
+- None has a C3 ROM linker-script line or a C3 ROM ELF symbol.
+- Group B's ESP-IDF references:
+  - 12 bodies: only other chips' ROM linker scripts.
+  - `phy_set_wifi_mode_only`: a header declaration only.
+  - `phy_eco_version_sel`: `#if CONFIG_IDF_TARGET_ESP32S2` in `phy_init.c`.
+  - `phy_reg_check`: an 802.15.4-only example.
+
+**cert-test-only (29 bodies: group C).**
+- Every transitive root is defined in `librftest.a`: `run_rftest_case`, `esp_phy_rftest_init`,
+  `esp_phy_wifi_tx`/`rx`/`tx_tone`, `sw_chan_test`, `esp_en_retest` and `crystal_test`.
+- `components/esp_phy/CMakeLists.txt` links `librftest.a` only with
+  `CONFIG_ESP_PHY_ENABLE_CERT_TEST` (default n).

@@ -1,0 +1,674 @@
+{
+ "archive": "libphy.a",
+ "bodies": {
+  "RFChannelSel": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_set_chan"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (esp_phy_wifi_rx, esp_phy_wifi_tx, esp_phy_wifi_tx_tone, run_rftest_case, sw_chan_test) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "chan14_mic_enable": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld"
+   ],
+   "rom": false
+  },
+  "esp_tx_state_out": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld"
+   ],
+   "rom": false
+  },
+  "get_chip_version": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "get_dc_value": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:module_test_print"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (esp_en_retest) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "esp_en_retest"
+   ]
+  },
+  "get_max_power": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "get_pll_ref_code": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "get_rf_freq_cap": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld, components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "mac_debug": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "meas_tone_pwr_db": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "pa_i2c_track": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "pbus_print": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_bt_power_track": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_cal_print": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:rf_test.o:module_test_cal_print"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_chan_pwr_backoff": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_close_pa": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld, components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_current_level_set": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_delay_cal_phase": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_ftm_delay_cal"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_dig_ldo_cal": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_eco_version_sel": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); ESP-IDF's only caller is components/esp_phy/src/phy_init.c esp_phy_load_cal_and_init, inside #if CONFIG_IDF_TARGET_ESP32S2 (not built for the C3); the other reference is a declaration in esp_private/phy.h.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_phy/include/esp_private/phy.h",
+    "components/esp_phy/src/phy_init.c"
+   ],
+   "rom": false
+  },
+  "phy_fft_scale_force": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_force_rx_gain": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_freq_mem_backup": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_ftm_delay_cal": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_adc_rand": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_cca": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_get_cca_cnt": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_fetx_delay": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_get_mac_addr": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_get_noise_floor": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:phy_get_rssi",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_rfdata_num": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_get_rssi": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_rx_gain": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_get_sig_phase": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_analog_cal.o:phy_delay_cal_phase"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_get_tx_rate": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_get_txpwr_param": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_i2c_check": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_param_set": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_param_track": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld"
+   ],
+   "rom": false
+  },
+  "phy_reg_check": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its only ESP-IDF callers are in examples/ieee802154/components/cmd_ieee802154_debug (802.15.4 targets only; the ESP32-C3 has no 802.15.4 radio: soc_caps defines no SOC_IEEE802154_SUPPORTED), the same case as libbtbb's coex_pti_print.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c"
+   ],
+   "rom": false
+  },
+  "phy_rx11blr_cfg": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld, components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_rx_band_set": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_rx_gain_check": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_rx_rifs_en": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld"
+   ],
+   "rom": false
+  },
+  "phy_rx_sense_set": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld, components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld, components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld, components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld, components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld), which the ESP32-C3 build never reads.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.phy.ld",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.phy.ld"
+   ],
+   "rom": false
+  },
+  "phy_set_11b_param": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_set_cca_cnt": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_set_rate_xiaomi": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_set_wifi_mode_only": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its only ESP-IDF reference is the declaration in components/esp_phy/include/esp_private/phy.h; nothing calls it.",
+   "disposition": "no-c3-caller",
+   "group": "B",
+   "idf_refs": [
+    "components/esp_phy/include/esp_private/phy.h"
+   ],
+   "rom": false
+  },
+  "phy_track_temp_debug": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_tx_gain_print": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_txpwr_backoff": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_txtone_start": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "phy_txtone_stop": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "phy_version_print": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_cal_print",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:module_test_print",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rf_version_print"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (esp_en_retest, esp_phy_rftest_init, run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "esp_en_retest",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "pll_cap_print": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "pocket_sar_power": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "ram_check_noise_floor": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "ram_pll_vol_cal": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "ram_tx_pwctrl_background": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_api.o:tx_pwctrl_background"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (crystal_test, esp_phy_wifi_rx, esp_phy_wifi_tx, esp_phy_wifi_tx_tone, run_rftest_case, sw_chan_test) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "crystal_test",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "rfrx_sat_cal_init": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "rfrx_sat_check": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "rx_blocking_set": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "set_adc_rand": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_feature.o:phy_get_adc_rand"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (run_rftest_case) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "run_rftest_case"
+   ]
+  },
+  "tx_ict_stg0_cal": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  },
+  "tx_pwctrl_background": {
+   "census_callers": [
+    "esp_phy/lib/esp32c3/librftest.a:bb_common.o:test_tx_frame",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:rftest_set_chan"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "Every transitive root (crystal_test, esp_phy_wifi_rx, esp_phy_wifi_tx, esp_phy_wifi_tx_tone, run_rftest_case, sw_chan_test) is defined in librftest.a, which components/esp_phy/CMakeLists.txt links only when CONFIG_ESP_PHY_ENABLE_CERT_TEST is set (has_librftest, default n); the public entry points (esp_phy_rftest_init, esp_phy_wifi_tx/rx/tx_tone, ...) are declared in esp_phy_cert_test.h for the RF certification test example.",
+   "group": "C",
+   "rom": false,
+   "roots": [
+    "crystal_test",
+    "esp_phy_wifi_rx",
+    "esp_phy_wifi_tx",
+    "esp_phy_wifi_tx_tone",
+    "run_rftest_case",
+    "sw_chan_test"
+   ]
+  },
+  "write_freq_mem_all": {
+   "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
+   "disposition": "no-c3-caller",
+   "group": "A",
+   "rom": false
+  }
+ },
+ "date": "2026-12-18",
+ "dispositions": {
+  "cert-test-only": "reachable only in a cert-test build (CONFIG_ESP_PHY_ENABLE_CERT_TEST)",
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)"
+}
