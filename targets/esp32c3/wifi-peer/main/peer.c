@@ -110,8 +110,13 @@ static void mesh_up(void)
 #endif
     ESP_ERROR_CHECK(esp_mesh_fix_root(true));
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));
+#ifdef C3_PEER_MESH_PS
+    ESP_ERROR_CHECK(esp_mesh_enable_ps());  // scenario c: mesh power save on both nodes
+    ESP_ERROR_CHECK(esp_mesh_set_ap_assoc_expire(60));
+#else
     ESP_ERROR_CHECK(esp_mesh_disable_ps());
     ESP_ERROR_CHECK(esp_mesh_set_ap_assoc_expire(10));
+#endif
     mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
     memcpy(cfg.mesh_id.addr, mesh_id, 6);
     cfg.channel = C3_PEER_CHANNEL;
@@ -128,6 +133,9 @@ static void mesh_up(void)
     ESP_ERROR_CHECK(esp_mesh_set_config(&cfg));
     ESP_ERROR_CHECK(esp_mesh_start());
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(C3_PEER_TX_DBM * 4));
+#ifdef C3_PEER_MESH_PS
+    ESP_ERROR_CHECK(esp_mesh_set_active_duty_cycle(25, MESH_PS_DEVICE_DUTY_REQUEST));
+#endif
     int8_t power = 0;
     esp_wifi_get_max_tx_power(&power);
     printf("PEER mesh started channel=%d power_qdbm=%d\n", C3_PEER_CHANNEL, power);

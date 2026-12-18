@@ -304,3 +304,52 @@ no router), and the board under test joins as its layer-2 child. Steps:
 
 mesh_select_parent is `revoked` (known-divergent C, as the top-level README lists). Its board reach is
 real, but its strength stays `revoked`. No strength label changed.
+
+## Two-node mesh rounds: scenario c, mesh power save (2026-12-18)
+
+The plan, radio limits and privacy are the same as for scenario a.
+
+**Workload.** `C3_MESH_SCENARIO=c`: this board is the fixed root, and the peer is a child
+(`C3_PEER_MESH_PS`). Both call `esp_mesh_enable_ps()` before start (association expiry 60 s, as in the
+ESP-IDF example). Steps:
+- the root sets a device duty of 50 (request) and a network duty of 25 (entire network, duration -1);
+- the child joins with a requested duty of 25;
+- data under PS;
+- the network duty changes to 40, with `esp_mesh_ps_duty_signaling(3)`; data again;
+- the root's device duty changes to 30 (demand); data again;
+- duties queried at each step (`CAND scen-c ... duties`).
+
+**Round `meshscen-c-20261218T193922`.** Retail, coverage-source and uninstrumented-source images all
+passed, with 27/27 `CAND` lines matching. Audits are clean (`meshscen/audits-and-parity.json`).
+
+**Result.** 12 libmesh candidates are now `whole`:
+- esp_mesh_enable_ps, esp_mesh_is_ps_enabled, is_esp_mesh_ps, esp_mesh_forward_check_active,
+  esp_mesh_ps_control_check_awake;
+- esp_mesh_ps_duty_cycle_get_process, esp_mesh_ps_duty_cycle_set_process, ieee80211_add_mesh_ps_ie;
+- mesh_nwk_duty_check_allowed, mesh_nwk_duty_clr_remaining, mesh_nwk_duty_set_master_identity,
+  mesh_nwk_duty_set_remaining.
+
+Strength is unchanged.
+
+## Board entry-state dumps (option ii): an empty result, kept
+
+`tools/mesh_state_dump/` (README there) records, on the board, the entry state of libmesh bodies with
+open one-way sites. It records the argument registers, the libmesh data the body's retail section
+references, and one level of pointed-to bytes. It then turns them into oracle cases, keeping only what
+is reached under every base fill. These were dumped from the retail image in scenarios a and b, with
+scrubbed identities. None of the 14 and 15 dumped bodies gains a branch outcome, under any fill.
+
+The 139 open one-way sites, by what decides the tested value:
+- 44 a callee's return (RET);
+- 32 a field behind a second pointer (deep `lw`);
+- 28 a masked or shifted value;
+- 13 an argument NULL test;
+- 7 a global, plus 15 mixed.
+
+Entry dumps can only carry the globals and arguments. The board gave the same values the fixtures and
+mesh_state_cases already cover. Also, `--wrap` reaches only calls that cross object files, so in the
+retail image only 24 of the 84 wrapped bodies can record at all.
+
+The tooling, the opt-in oracle hook (`oracle/rv32/targets.py` `mesh_board_cases`) and its
+byte-identical test are kept, with no case files. The RET arms go to a targeted callee-return
+(`ret_by_cb`) case search instead (coordinator ruling of 2026-12-18).

@@ -1,0 +1,22 @@
+{
+ "ap_tx_power_dbm": {
+  "read_back": null,
+  "set": null
+ },
+ "channel": 1,
+ "images": {
+  "retail": "c475e07b579aa8ecc68dfcf7cec758435d173f74a2a724d1339464415c16d27c",
+  "source": "4a0545ed9d36e211ecae07548ef5b9ec83be92c3d88dc8cd44411feb712eacca"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "none (mesh, no AP)",
+ "softap_client": false,
+ "workload_flags": [
+  "coverage=libmesh.a",
+  "mesh-scenarios",
+  "no-router",
+  "peer=c3-wifi-peer-mesh",
+  "scenario=c",
+  "tx-dbm=10"
+ ]
+}

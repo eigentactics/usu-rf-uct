@@ -1429,6 +1429,53 @@ static esp_err_t mesh_scenario_b(void)
     return ESP_OK;
 }
 
+// Scenario c: mesh power save. Both nodes enable PS before start; this board (fixed root) sets its
+// device duty and the network duty (the root is the NWK-DUTY-MASTER), the peer child joins with a
+// requested device duty; data both ways under PS, then the network duty changes (duty signaling to
+// the child), the device duty type changes to demand, and the duties are queried throughout.
+static void scen_duties(const char *when)
+{
+    int dev = -1, dev_type = -1, nwk = -1, mins = -2, nwk_type = -1, rule = -1;
+    esp_err_t e1 = esp_mesh_get_active_duty_cycle(&dev, &dev_type);
+    esp_err_t e2 = esp_mesh_get_network_duty_cycle(&nwk, &mins, &nwk_type, &rule);
+    printf("CAND scen-c %s duties err=0x%x/0x%x dev=%d type=%d nwk=%d mins=%d master=%d rule=%d ps=%d\n", when,
+           (unsigned)e1, (unsigned)e2, dev, dev_type, nwk, mins, (nwk_type & MESH_PS_NETWORK_DUTY_MASTER) != 0, rule,
+           esp_mesh_is_ps_enabled());
+    printf("CANDINFO scen-c %s running=%d active=%d\n", when, esp_mesh_get_running_active_duty_cycle(),
+           esp_mesh_is_device_active());
+}
+
+static esp_err_t mesh_scenario_c(void)
+{
+    SCEN_CHECK(esp_mesh_set_active_duty_cycle(50, MESH_PS_DEVICE_DUTY_REQUEST), "scen-c device duty");
+    SCEN_CHECK(esp_mesh_set_network_duty_cycle(25, -1, MESH_PS_NETWORK_DUTY_APPLIED_ENTIRE), "scen-c network duty");
+    scen_duties("start");
+    bool joined = scen_wait(&scen_child, true, 1200);
+    printf("CAND scen-c child joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no child");
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    unsigned pongs = scen_pings(0, 4);
+    printf("CAND scen-c data pongs=%d\n", pongs > 0);
+    scen_queries("ps joined");
+    scen_duties("joined");
+    // A new network duty: the root signals it to the child (duty signaling).
+    SCEN_CHECK(esp_mesh_set_network_duty_cycle(40, -1, MESH_PS_NETWORK_DUTY_APPLIED_ENTIRE), "scen-c network duty 2");
+    SCEN_CHECK(esp_mesh_ps_duty_signaling(3), "scen-c duty signaling");
+    vTaskDelay(pdMS_TO_TICKS(10000));
+    unsigned pongs2 = scen_pings(10, 4);
+    printf("CAND scen-c data2 pongs=%d\n", pongs2 > 0);
+    scen_duties("signalled");
+    // The device demands its own duty.
+    SCEN_CHECK(esp_mesh_set_active_duty_cycle(30, MESH_PS_DEVICE_DUTY_DEMAND), "scen-c device demand");
+    vTaskDelay(pdMS_TO_TICKS(10000));
+    unsigned pongs3 = scen_pings(20, 4);
+    printf("CAND scen-c data3 pongs=%d\n", pongs3 > 0);
+    scen_duties("demand");
+    printf("CANDINFO scen-c joins=%u leaves=%u\n", scen_child_joins, scen_child_leaves);
+    ESP_RETURN_ON_FALSE(pongs && pongs2 && pongs3, ESP_FAIL, "scen", "scenario c incomplete");
+    return ESP_OK;
+}
+
 static esp_err_t mesh_scenario_body(void)
 {
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
@@ -1439,8 +1486,13 @@ static esp_err_t mesh_scenario_body(void)
 #endif
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
     SCEN_CHECK(esp_mesh_set_max_layer(2), "scen mesh max layer");
+#if defined(C3_MESH_SCENARIO_C)
+    SCEN_CHECK(esp_mesh_enable_ps(), "scen mesh ps on");
+    SCEN_CHECK(esp_mesh_set_ap_assoc_expire(60), "scen mesh assoc expire");  // longer under PS (IDF example)
+#else
     SCEN_CHECK(esp_mesh_disable_ps(), "scen mesh ps off");
     SCEN_CHECK(esp_mesh_set_ap_assoc_expire(10), "scen mesh assoc expire");
+#endif
     mesh_cfg_t cfg = MESH_INIT_CONFIG_DEFAULT();
     memcpy(cfg.mesh_id.addr, scen_mesh_id, 6);
     cfg.channel = C3_SCAN_CHANNEL;
@@ -1464,6 +1516,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_a();
 #elif defined(C3_MESH_SCENARIO_B)
     status = mesh_scenario_b();
+#elif defined(C3_MESH_SCENARIO_C)
+    status = mesh_scenario_c();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);
