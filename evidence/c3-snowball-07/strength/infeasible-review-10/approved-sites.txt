@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Reviewer-approved sites (independent review 10, 2026-12-18). Archive libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333
+# archive  member  function  offset  infeasible-arm  lemma
+libpp.a  pm.o       pm_tbtt_process        0xc6   taken (bnez on g_pm+468)               lemma-Q
+libpp.a  pm.o       pm_tbtt_process        0x15c  fall-through (beqz on g_pm+468)        lemma-Q
+libpp.a  pm.o       pm_tbtt_process        0x162  whole instruction (block 0x15e-0x174 dead)  lemma-Q
+libpp.a  pm.o       pm_tbtt_process        0x168  whole instruction (block 0x15e-0x174 dead)  lemma-Q
+libpp.a  esf_buf.o  esf_buf_alloc_dynamic  0xa8   taken (desc type in {0,5,6})           esf-types
+libpp.a  esf_buf.o  esf_buf_alloc_dynamic  0x166  fall-through (desc type >= 11); taken arm (type 10) is feasible  esf-types

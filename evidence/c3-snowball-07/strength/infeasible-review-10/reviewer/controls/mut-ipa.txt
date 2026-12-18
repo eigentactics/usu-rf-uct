@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+== mut_callee review-10/reviewer/controls/mut.o {'a0': 460}
+   STORE_HIT      0x0 sb a1,8(a0) ea=468 w=1
+   ESCAPE_RET     0x4 a0=[('P', 460)]

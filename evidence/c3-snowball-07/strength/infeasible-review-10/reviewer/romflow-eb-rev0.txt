@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+slot=0x3fcdf940 unreached_insns_reanalysed=4443
+  DERIVED            4
+  INDIRECT_JUMP      1
+  LOAD_SLOT          4
+  READ_THROUGH       7
+  STORE_THROUGH      3
+DERIVED          esf_buf_recycle                          4003ff72 add s3,s3,a5
+READ_THROUGH     esf_buf_recycle                          4003ff9c lw a3,0(s3) off=?
+STORE_THROUGH    esf_buf_recycle                          4003ffae sw s0,0(s3) off=?
+DERIVED          esf_buf_recycle                          4003ffee add s0,s0,a5
+READ_THROUGH     esf_buf_recycle                          4003fff0 lhu a5,16(s0) off=?
+READ_THROUGH     esf_buf_recycle                          4004000a lhu a5,14(s0) off=?
+STORE_THROUGH    esf_buf_recycle                          40040012 sh a5,14(s0) off=?
+DERIVED          esf_buf_alloc                            40040274 add a0,a0,s0
+INDIRECT_JUMP    esf_buf_alloc                            40040290 live=['a0']
+DERIVED          esf_buf_alloc                            400402d4 add s2,s2,a5
+READ_THROUGH     esf_buf_alloc                            400402d8 lw s1,0(s2) off=?
+STORE_THROUGH    esf_buf_alloc                            400402fa sw a3,0(s2) off=?
+READ_THROUGH     esf_buf_alloc                            4004031a lbu a0,12(s2) off=?
+READ_THROUGH     esf_buf_alloc                            4004034a lw a3,4(s2) off=?
+READ_THROUGH     esf_buf_alloc                            40040386 lbu a3,8(s2) off=?

@@ -1,0 +1,32 @@
+[
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".text.mut_arg",
+  "addr": "0xe",
+  "detail": "tail mut_callee a0=[('P', 460)]"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".text.mut_bulk",
+  "addr": "0x12",
+  "detail": "tail memset a0=[('P', 400)]"
+ },
+ {
+  "kind": "STORE_HIT",
+  "sec": ".text.mut_derived",
+  "addr": "0x8",
+  "detail": "sb a4,468(a5) ea=468 w=1"
+ },
+ {
+  "kind": "STORE_HIT",
+  "sec": ".text.mut_wide",
+  "addr": "0x8",
+  "detail": "sw a0,468(a5) ea=468 w=4"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.mut_wide",
+  "addr": "0xc",
+  "detail": "sh zero,466(a5) ea=466 w=2"
+ }
+]

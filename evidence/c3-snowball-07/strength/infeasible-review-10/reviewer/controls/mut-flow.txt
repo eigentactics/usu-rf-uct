@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+obj=mut.o syms=['g_pm'] target=0x1d4 width=1
+  ESCAPE_ARG   2
+  STORE        1
+  STORE_HIT    2
+ESCAPE_ARG   .text.mut_arg                                                e tail mut_callee a0=[('P', 460)]
+ESCAPE_ARG   .text.mut_bulk                                              12 tail memset a0=[('P', 400)]
+STORE_HIT    .text.mut_derived                                            8 sb a4,468(a5) ea=468 w=1
+STORE_HIT    .text.mut_wide                                               8 sw a0,468(a5) ea=468 w=4

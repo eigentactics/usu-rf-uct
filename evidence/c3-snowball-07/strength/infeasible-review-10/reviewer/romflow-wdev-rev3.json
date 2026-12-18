@@ -1,0 +1,4326 @@
+{
+ "slot": "0x3fcdf958",
+ "summary": {
+  "LOAD_SLOT": 302,
+  "READ_THROUGH": 304,
+  "INDIRECT_JUMP": 40,
+  "ESCAPE_ARG": 47,
+  "UNRESOLVED_LO": 26
+ },
+ "findings": [
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacRecycleMPDU",
+   "addr": "0x4003c8ba",
+   "detail": "lw a6,-1704(a4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacRecycleMPDU",
+   "addr": "0x4003c8c2",
+   "detail": "lw t1,132(a6) off=132"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacRecycleMPDU",
+   "addr": "0x4003c8d4",
+   "detail": "live=['a6']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "is_lmac_idle",
+   "addr": "0x4003c982",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "is_lmac_idle",
+   "addr": "0x4003c98c",
+   "detail": "lw a5,220(a5) off=220"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003c9e0",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003c9e8",
+   "detail": "lw a5,732(a5) off=732"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003c9f6",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003c9fc",
+   "detail": "lw a5,224(a5) off=224"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca02",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca06",
+   "detail": "lw a4,724(a5) off=724"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca0e",
+   "detail": "call a4 a5=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca10",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca26",
+   "detail": "lw a5,8(a5) off=8"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca2c",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca30",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca40",
+   "detail": "lw a2,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca6e",
+   "detail": "lw a5,364(a2) off=364"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca74",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca76",
+   "detail": "lw a2,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca86",
+   "detail": "lw t1,176(a2) off=176"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca90",
+   "detail": "live=['a2']"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxDone",
+   "addr": "0x4003ca9e",
+   "detail": "lw a5,248(a2) off=248"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacTxDone",
+   "addr": "0x4003caa2",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxDone",
+   "addr": "0x4003caa6",
+   "detail": "lw a2,-1704(s0)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb1e",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb24",
+   "detail": "lw a5,228(a5) off=228"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb44",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb48",
+   "detail": "lw a3,736(a5) off=736"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb58",
+   "detail": "lw a5,232(a5) off=232"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb7c",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cb82",
+   "detail": "lw a5,228(a5) off=228"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cc9e",
+   "detail": "call a3 a5=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacTxFrame",
+   "addr": "0x4003cca0",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d470",
+   "detail": "lw a0,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d4ea",
+   "detail": "lw t1,236(a0) off=236"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d5d2",
+   "detail": "lw a4,244(a0) off=244"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d5e0",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d5ea",
+   "detail": "lw a5,164(a5) off=164"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d602",
+   "detail": "lw a0,-1704(s2)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d63a",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d640",
+   "detail": "lw a5,248(a5) off=248"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003d650",
+   "detail": "lw a0,-1704(s2)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d678",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d686",
+   "detail": "lw a5,108(a4) off=108"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d69a",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d6a0",
+   "detail": "lw a2,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d6b4",
+   "detail": "lw a3,180(a2) off=180"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d6c2",
+   "detail": "call a3 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d6e2",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d6ea",
+   "detail": "lw a5,256(a5) off=256"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d712",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d724",
+   "detail": "lw t1,256(a5) off=256"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ppRecycleAmpdu",
+   "addr": "0x4003d730",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardAgedMSDU",
+   "addr": "0x4003d736",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacDiscardAgedMSDU",
+   "addr": "0x4003d73e",
+   "detail": "lw t1,260(a5) off=260"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacDiscardAgedMSDU",
+   "addr": "0x4003d742",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d7de",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d7e4",
+   "detail": "lw a5,264(a5) off=264"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d7f6",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d802",
+   "detail": "lw a4,272(a2) off=272"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d80a",
+   "detail": "call a4 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d814",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d82e",
+   "detail": "lw a2,132(a2) off=132"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d874",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d87c",
+   "detail": "lw a5,276(a5) off=276"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d894",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d8a0",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d8a8",
+   "detail": "lw a5,120(a5) off=120"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d8bc",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacDiscardMSDU",
+   "addr": "0x4003d8cc",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003d9e0",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003d9ec",
+   "detail": "lw a5,292(a4) off=292"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003d9f0",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da2a",
+   "detail": "lw a5,228(a4) off=228"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da2e",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da34",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da38",
+   "detail": "lw a5,296(a4) off=296"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da3e",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da48",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da5e",
+   "detail": "lw a5,292(a4) off=292"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da66",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003da8e",
+   "detail": "lw a3,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003daa2",
+   "detail": "lw a5,240(a3) off=240"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dab0",
+   "detail": "call a5 a3=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dab4",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003daba",
+   "detail": "lw a5,200(a5) off=200"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dad2",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dae0",
+   "detail": "lw a5,268(a4) off=268"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003daf0",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db00",
+   "detail": "lw a3,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db0c",
+   "detail": "lw a5,280(a3) off=280"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db24",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db2a",
+   "detail": "lw a5,200(a5) off=200"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db46",
+   "detail": "lw a4,272(a3) off=272"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db4e",
+   "detail": "call a4 a3=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db52",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db5c",
+   "detail": "lw a5,260(a5) off=260"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db82",
+   "detail": "lw a5,20(a4) off=20"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db86",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db8c",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003db92",
+   "detail": "lw a4,284(a4) off=284"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dba4",
+   "detail": "lw a5,252(a3) off=252"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dbac",
+   "detail": "call a5 a3=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dbca",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dbe0",
+   "detail": "lw a7,280(a2) off=280"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc08",
+   "detail": "lw a5,112(a4) off=112"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc0c",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc12",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc1a",
+   "detail": "lw a5,276(a5) off=276"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc20",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc30",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacEndFrameExchangeSequence",
+   "addr": "0x4003dc38",
+   "detail": "lw a5,288(a5) off=288"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacRxDone",
+   "addr": "0x4003dc48",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacRxDone",
+   "addr": "0x4003dc4e",
+   "detail": "lw a5,444(a5) off=444"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacRxDone",
+   "addr": "0x4003dc54",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacRxDone",
+   "addr": "0x4003dc5c",
+   "detail": "lw t1,4(a5) off=4"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacRxDone",
+   "addr": "0x4003dc66",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_mac_wakeup",
+   "addr": "0x4003def4",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_mac_wakeup",
+   "addr": "0x4003def8",
+   "detail": "lw t1,512(a5) off=512"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_mac_wakeup",
+   "addr": "0x4003defc",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_mac_sleep",
+   "addr": "0x4003df02",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_mac_sleep",
+   "addr": "0x4003df06",
+   "detail": "lw t1,508(a5) off=508"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_mac_sleep",
+   "addr": "0x4003df0a",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_check_state",
+   "addr": "0x4003e216",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_check_state",
+   "addr": "0x4003e21a",
+   "detail": "lw a5,336(a5) off=336"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_check_state",
+   "addr": "0x4003e224",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_check_state",
+   "addr": "0x4003e228",
+   "detail": "lw a5,572(a5) off=572"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e26c",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e27a",
+   "detail": "lw a5,612(a5) off=612"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e29c",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2b2",
+   "detail": "lw a2,628(a2) off=628"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2c6",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2ca",
+   "detail": "lw a5,584(a5) off=584"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2d0",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2d4",
+   "detail": "lw a5,624(a5) off=624"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2dc",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2e0",
+   "detail": "lw a5,620(a5) off=620"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2e6",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2ea",
+   "detail": "lw a5,580(a5) off=580"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2f0",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e2f4",
+   "detail": "lw a5,616(a5) off=616"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e316",
+   "detail": "lw a5,572(a2) off=572"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e31a",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tbtt_process",
+   "addr": "0x4003e326",
+   "detail": "lw a2,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e792",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e79a",
+   "detail": "lw a5,672(a5) off=672"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e7fe",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e808",
+   "detail": "lw a5,656(a5) off=656"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e83e",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e842",
+   "detail": "lw a5,636(a5) off=636"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e86c",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e876",
+   "detail": "lw a5,656(a5) off=656"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e8c8",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e8ce",
+   "detail": "lw a5,568(a5) off=568"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e8f8",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e8fc",
+   "detail": "lw a5,604(a5) off=604"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_process_tim",
+   "addr": "0x4003e902",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e91e",
+   "detail": "lw t1,568(a5) off=568"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_process_tim",
+   "addr": "0x4003e926",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_process_tim",
+   "addr": "0x4003e942",
+   "detail": "lw t1,608(a5) off=608"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_process_tim",
+   "addr": "0x4003e948",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_rx_beacon_process",
+   "addr": "0x4003e972",
+   "detail": "lw a4,-1704(a4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_rx_beacon_process",
+   "addr": "0x4003e978",
+   "detail": "lw a5,668(a4) off=668"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "pm_rx_beacon_process",
+   "addr": "0x4003e97c",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea04",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea0c",
+   "detail": "lw a5,612(a5) off=612"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea38",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea3c",
+   "detail": "lw t1,564(a5) off=564"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea4a",
+   "detail": "live=['a5', 'a4']"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea4a",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea70",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_rx_data_process",
+   "addr": "0x4003ea78",
+   "detail": "lw t1,684(a4) off=684"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_tbtt",
+   "addr": "0x4003eac6",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_tbtt",
+   "addr": "0x4003eacc",
+   "detail": "lw t1,632(a5) off=632"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_on_tbtt",
+   "addr": "0x4003ead0",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eadc",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eae4",
+   "detail": "lw a5,576(a5) off=576"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb36",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb3c",
+   "detail": "lw a5,648(a5) off=648"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb4c",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb54",
+   "detail": "lw a5,664(a5) off=664"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb64",
+   "detail": "lw a1,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb6e",
+   "detail": "lw a5,652(a1) off=652"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb74",
+   "detail": "call a5 a1=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb76",
+   "detail": "lw a1,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb88",
+   "detail": "lw a6,640(a1) off=640"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eb9e",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003eba4",
+   "detail": "lw a5,644(a5) off=644"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003ebbe",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_beacon_rx",
+   "addr": "0x4003ebc6",
+   "detail": "lw a5,660(a5) off=660"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_data_rx",
+   "addr": "0x4003ebee",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_data_rx",
+   "addr": "0x4003ebf6",
+   "detail": "lw a5,424(a5) off=424"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_on_data_rx",
+   "addr": "0x4003ec04",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_on_data_rx",
+   "addr": "0x4003ec18",
+   "detail": "lw t1,676(a5) off=676"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_on_data_rx",
+   "addr": "0x4003ec22",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec50",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec54",
+   "detail": "lw a5,612(a5) off=612"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec76",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec80",
+   "detail": "lw t1,564(a5) off=564"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003ec86",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalFrameTimes",
+   "addr": "0x4003f024",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalFrameTimes",
+   "addr": "0x4003f02a",
+   "detail": "lw a5,300(a5) off=300"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f31a",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f324",
+   "detail": "lw a5,488(a5) off=488"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f344",
+   "detail": "lw a3,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f356",
+   "detail": "lw a3,168(a3) off=168"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f364",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f36a",
+   "detail": "lw a5,216(a5) off=216"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f374",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f37c",
+   "detail": "lw a5,16(a5) off=16"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f380",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f386",
+   "detail": "lw a5,148(a5) off=148"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f38c",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f392",
+   "detail": "lw a5,212(a5) off=212"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f3e0",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f3e6",
+   "detail": "lw a5,220(a5) off=220"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f3f4",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f404",
+   "detail": "lw t1,4(a5) off=4"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ppTxPkt",
+   "addr": "0x4003f410",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f41c",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f426",
+   "detail": "lw a5,304(a5) off=304"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTxPkt",
+   "addr": "0x4003f446",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTxPkt",
+   "addr": "0x4003f44a",
+   "detail": "lw a5,140(a5) off=140"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppGetTxframe",
+   "addr": "0x4003f4d8",
+   "detail": "lw a4,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppGetTxframe",
+   "addr": "0x4003f4e4",
+   "detail": "lw a4,108(a4) off=108"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppGetTxframe",
+   "addr": "0x4003f53a",
+   "detail": "lw a5,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppGetTxframe",
+   "addr": "0x4003f544",
+   "detail": "lw a5,124(a5) off=124"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f592",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f59a",
+   "detail": "lw a5,316(a5) off=316"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f5c6",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f5cc",
+   "detail": "lw a5,312(a5) off=312"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f5d4",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f5da",
+   "detail": "lw a5,312(a5) off=312"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f604",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f60e",
+   "detail": "lw a5,312(a5) off=312"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f66c",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f676",
+   "detail": "lw a5,312(a5) off=312"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f6bc",
+   "detail": "lw t1,312(a5) off=312"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ppSearchTxframe",
+   "addr": "0x4003f6c4",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppSelectNextQueue",
+   "addr": "0x4003f774",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppSelectNextQueue",
+   "addr": "0x4003f77c",
+   "detail": "lw a5,320(a5) off=320"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f98a",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f992",
+   "detail": "lw a5,324(a5) off=324"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f9bc",
+   "detail": "lw a1,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f9d6",
+   "detail": "lw a4,328(a1) off=328"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003f9e0",
+   "detail": "call a4 a1=[('FLAG', 0)]"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003fa38",
+   "detail": "lw a5,208(a1) off=208"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003fa66",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003fa6e",
+   "detail": "lw a5,328(a5) off=328"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppAMPDU2Normal",
+   "addr": "0x4003fb1e",
+   "detail": "lw a1,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppAMPDU2Normal",
+   "addr": "0x4003fb26",
+   "detail": "lw a6,16(a1) off=16"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppAMPDU2Normal",
+   "addr": "0x4003fb48",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppAMPDU2Normal",
+   "addr": "0x4003fb4e",
+   "detail": "lw a5,148(a5) off=148"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc36",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc3e",
+   "detail": "lw a5,220(a5) off=220"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc54",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc70",
+   "detail": "lw a5,336(a5) off=336"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc7a",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc7e",
+   "detail": "lw a5,204(a5) off=204"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fc8e",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcaa",
+   "detail": "lw a5,556(a5) off=556"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcb2",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcba",
+   "detail": "lw a5,128(a5) off=128"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcce",
+   "detail": "lw a5,20(a5) off=20"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcd6",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcde",
+   "detail": "lw a5,24(a5) off=24"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fce6",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fcec",
+   "detail": "lw a5,332(a5) off=332"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd54",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd5a",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd60",
+   "detail": "lw a5,196(a5) off=196"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd68",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd8e",
+   "detail": "lw a5,244(a5) off=244"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd96",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fd9c",
+   "detail": "lw a5,152(a5) off=152"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fda4",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fdaa",
+   "detail": "lw a5,248(a5) off=248"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003fdb2",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppAssembleAMPDU",
+   "addr": "0x4003ff26",
+   "detail": "lw a7,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppAssembleAMPDU",
+   "addr": "0x4003ff3c",
+   "detail": "lw a3,348(a7) off=348"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppAssembleAMPDU",
+   "addr": "0x4003ff54",
+   "detail": "call a3 a7=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppAssembleAMPDU",
+   "addr": "0x4003ff56",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppAssembleAMPDU",
+   "addr": "0x4003ff5c",
+   "detail": "lw a5,148(a5) off=148"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x4003fff0",
+   "detail": "lw a7,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x4004002c",
+   "detail": "lw a5,340(a7) off=340"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040032",
+   "detail": "call a5 a7=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x4004003a",
+   "detail": "lw a7,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040084",
+   "detail": "lw a3,188(a7) off=188"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x4004008a",
+   "detail": "call a3 a7=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040092",
+   "detail": "lw a7,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040110",
+   "detail": "lw a4,124(a7) off=124"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040116",
+   "detail": "call a4 a7=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040130",
+   "detail": "lw a7,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040136",
+   "detail": "lw a7,340(a7) off=340"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040142",
+   "detail": "lw a7,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x400401ac",
+   "detail": "lw a4,188(a7) off=188"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x400401b2",
+   "detail": "call a4 a7=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x400401cc",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x400401d4",
+   "detail": "lw a4,344(a4) off=344"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040246",
+   "detail": "lw a3,188(a7) off=188"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x4004024c",
+   "detail": "call a3 a7=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppCalTxAMPDULength",
+   "addr": "0x40040252",
+   "detail": "lw a7,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400402b2",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400402be",
+   "detail": "lw a4,108(a4) off=108"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400403b6",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400403be",
+   "detail": "lw a4,184(a4) off=184"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400403c6",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400403ce",
+   "detail": "lw a4,192(a4) off=192"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400403f6",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400403fe",
+   "detail": "lw a5,112(a4) off=112"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040402",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040440",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040448",
+   "detail": "lw a4,120(a4) off=120"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040472",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040478",
+   "detail": "lw a5,188(a5) off=188"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004048c",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040496",
+   "detail": "lw a5,12(a5) off=12"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004049e",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400404a6",
+   "detail": "lw a5,20(a5) off=20"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400404ac",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400404b4",
+   "detail": "lw a5,24(a5) off=24"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400404c0",
+   "detail": "lw a2,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004051e",
+   "detail": "lw a4,352(a2) off=352"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040538",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040540",
+   "detail": "lw a5,284(a5) off=284"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040588",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004058e",
+   "detail": "lw a5,180(a5) off=180"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040594",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004059a",
+   "detail": "lw a5,176(a5) off=176"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405b4",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405bc",
+   "detail": "lw a5,256(a4) off=256"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405c2",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405d4",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405dc",
+   "detail": "lw a4,120(a4) off=120"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405e6",
+   "detail": "lw a4,188(a4) off=188"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400405f2",
+   "detail": "lw a4,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004069e",
+   "detail": "lw a5,180(a2) off=180"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400406a4",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400406a6",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400406ae",
+   "detail": "lw a5,176(a5) off=176"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400406d6",
+   "detail": "lw a2,-1704(s0)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400406f8",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x400406fe",
+   "detail": "lw a5,180(a5) off=180"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040704",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004070a",
+   "detail": "lw a5,176(a5) off=176"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004071e",
+   "detail": "lw a5,332(a2) off=332"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x40040724",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppResortTxAMPDU",
+   "addr": "0x4004072a",
+   "detail": "lw a2,-1704(s0)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pp_process_hmac_waiting_txq",
+   "addr": "0x40040734",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pp_process_hmac_waiting_txq",
+   "addr": "0x4004073c",
+   "detail": "lw a5,688(a5) off=688"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTask",
+   "addr": "0x400407e2",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400407e2",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTask",
+   "addr": "0x400407e8",
+   "detail": "lw a5,716(a5) off=716"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x40040896",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408a2",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408ae",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408ba",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408c6",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408da",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408e8",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x400408f8",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x40040904",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x4004092e",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x40040962",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x40040970",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppTask",
+   "addr": "0x40040980",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "ppTask",
+   "addr": "0x40040980",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppTask",
+   "addr": "0x40040986",
+   "detail": "lw a5,368(a5) off=368"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_recycle",
+   "addr": "0x400409b0",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_recycle",
+   "addr": "0x400409b6",
+   "detail": "lw a5,308(a5) off=308"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_alloc_dynamic",
+   "addr": "0x40040b7c",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc_dynamic",
+   "addr": "0x40040b82",
+   "detail": "lw a5,404(a5) off=404"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040d3c",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040d52",
+   "detail": "lw t1,396(a5) off=396"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040d60",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040d66",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040d6c",
+   "detail": "lw a5,400(a5) off=400"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040f3c",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040f46",
+   "detail": "lw a5,388(a5) off=388"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040f52",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040f58",
+   "detail": "lw a5,416(a5) off=416"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040f8c",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040f94",
+   "detail": "lw a5,412(a5) off=412"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040fc0",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040fc8",
+   "detail": "lw a5,424(a5) off=424"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040fde",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxProtoProc",
+   "addr": "0x40040fe8",
+   "detail": "lw a5,428(a5) off=428"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxProtoProc",
+   "addr": "0x40041006",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxProtoProc",
+   "addr": "0x40041012",
+   "detail": "lw a5,420(a5) off=420"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x400410a4",
+   "detail": "lw a3,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x400410ae",
+   "detail": "lw a3,412(a3) off=412"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x4004117c",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041184",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x400411b4",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x400411b8",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x4004120e",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041212",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041226",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x4004122a",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041264",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x4004126a",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041272",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041276",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x400412c4",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x400412ca",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041316",
+   "detail": "lw a3,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041344",
+   "detail": "lw a5,492(a3) off=492"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041378",
+   "detail": "lw a5,-1704(s8)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxFragmentProc",
+   "addr": "0x40041380",
+   "detail": "lw a5,160(a5) off=160"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRecycleRxPkt",
+   "addr": "0x40041464",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRecycleRxPkt",
+   "addr": "0x4004146c",
+   "detail": "lw a5,440(a5) off=440"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRecycleRxPkt",
+   "addr": "0x40041478",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRecycleRxPkt",
+   "addr": "0x40041484",
+   "detail": "lw t1,304(a5) off=304"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ppRecycleRxPkt",
+   "addr": "0x4004148a",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x400414f2",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x400414f6",
+   "detail": "lw a5,448(a5) off=448"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x40041500",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x40041504",
+   "detail": "lw a5,452(a5) off=452"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x4004151e",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x40041526",
+   "detail": "lw a5,408(a5) off=408"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x4004152e",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x40041534",
+   "detail": "lw a5,432(a5) off=432"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x40041554",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x4004155a",
+   "detail": "lw a5,436(a5) off=436"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x40041560",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x40041564",
+   "detail": "lw a5,448(a5) off=448"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppRxPkt",
+   "addr": "0x40041580",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppRxPkt",
+   "addr": "0x40041588",
+   "detail": "lw a5,408(a5) off=408"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x4004169c",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x400416da",
+   "detail": "lw a5,692(a4) off=692"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x400416de",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x400416e2",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x400416e8",
+   "detail": "lw a5,732(a5) off=732"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x400416f0",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x400416f6",
+   "detail": "lw a5,696(a5) off=696"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x4004173e",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x4004175e",
+   "detail": "lw a5,304(a4) off=304"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40041764",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x40041766",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x4004176a",
+   "detail": "lw a5,692(a4) off=692"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x4004176e",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x40041772",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x4004177c",
+   "detail": "lw a5,140(a5) off=140"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x40041782",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x4004179a",
+   "detail": "lw t1,704(a5) off=704"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ppProcTxDone",
+   "addr": "0x400417ac",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x400417c2",
+   "detail": "lw a5,700(a4) off=700"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x400417cc",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x400417d2",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppDisableQueue",
+   "addr": "0x40041842",
+   "detail": "lw a3,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppDisableQueue",
+   "addr": "0x40041848",
+   "detail": "lw t1,324(a3) off=324"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ppDisableQueue",
+   "addr": "0x40041850",
+   "detail": "live=['a3']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessWaitingQueue",
+   "addr": "0x40041878",
+   "detail": "lw a5,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessWaitingQueue",
+   "addr": "0x4004187e",
+   "detail": "lw a5,708(a5) off=708"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapWaitTxq",
+   "addr": "0x40041940",
+   "detail": "lw a4,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapWaitTxq",
+   "addr": "0x4004194c",
+   "detail": "lw a7,4(a4) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapWaitTxq",
+   "addr": "0x40041976",
+   "detail": "lw a4,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapWaitTxq",
+   "addr": "0x40041988",
+   "detail": "lw a5,208(a4) off=208"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppMapWaitTxq",
+   "addr": "0x40041998",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "TRC_PER_IS_GOOD",
+   "addr": "0x40041a28",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "TRC_PER_IS_GOOD",
+   "addr": "0x40041a36",
+   "detail": "lw a5,56(a5) off=56"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpSched",
+   "addr": "0x40041a94",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpSched",
+   "addr": "0x40041a9c",
+   "detail": "lw a5,40(a5) off=40"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcGetSched",
+   "addr": "0x40041b74",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcGetSched",
+   "addr": "0x40041b7a",
+   "detail": "lw a5,92(a5) off=92"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcGetSched",
+   "addr": "0x40041bc0",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcGetSched",
+   "addr": "0x40041bc6",
+   "detail": "lw a5,96(a5) off=96"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcClearCurSched",
+   "addr": "0x40041c3e",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcClearCurSched",
+   "addr": "0x40041c4a",
+   "detail": "lw a4,44(a5) off=44"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcLowerSched",
+   "addr": "0x40041c72",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcLowerSched",
+   "addr": "0x40041c7a",
+   "detail": "lw a5,40(a5) off=40"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041d94",
+   "detail": "lw a2,-1704(a2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041da0",
+   "detail": "lw t1,32(a2) off=32"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041db0",
+   "detail": "live=['a2']"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041db0",
+   "detail": "live=['a4', 'a2']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041dc0",
+   "detail": "lw a4,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041dc6",
+   "detail": "lw a5,28(a4) off=28"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041dcc",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041dce",
+   "detail": "lw a4,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041dd2",
+   "detail": "lw t1,32(a4) off=32"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x4004201e",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x4004202c",
+   "detail": "lw a5,84(a5) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x40042048",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x4004204c",
+   "detail": "lw a5,84(s2) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x40042056",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x4004205e",
+   "detail": "lw a5,20(a5) off=20"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x40042072",
+   "detail": "lw a4,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x4004207c",
+   "detail": "lw a4,40(a4) off=40"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x400420b2",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x400420bc",
+   "detail": "lw t1,44(s2) off=44"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x400420f0",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x4004213a",
+   "detail": "lw a5,84(s2) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x40042144",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x4004214e",
+   "detail": "lw a5,100(a5) off=100"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x4004215e",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x40042194",
+   "detail": "lw a5,84(s2) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x400421a8",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x400421b0",
+   "detail": "lw a5,84(a5) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x400421d0",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x400421d8",
+   "detail": "lw a5,36(a5) off=36"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x400421dc",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x400421e4",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x4004220a",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateRate",
+   "addr": "0x40042210",
+   "detail": "lw a5,104(a5) off=104"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateRate",
+   "addr": "0x40042214",
+   "detail": "lw s2,-1704(s1)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "addr": "0x400422e8",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "addr": "0x40042308",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "addr": "0x40042328",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "addr": "0x40042348",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "addr": "0x40042368",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_DOWN_THRESHOLD",
+   "addr": "0x40042388",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "trc_onAmpduOp",
+   "addr": "0x40042450",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "trc_onAmpduOp",
+   "addr": "0x40042458",
+   "detail": "lw a5,60(a5) off=60"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "trc_onAmpduOp",
+   "addr": "0x4004245c",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "trc_onAmpduOp",
+   "addr": "0x40042464",
+   "detail": "lw a5,64(a5) off=64"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "trc_onAmpduOp",
+   "addr": "0x4004248e",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "trc_onAmpduOp",
+   "addr": "0x4004249c",
+   "detail": "lw t1,64(a5) off=64"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "trc_onAmpduOp",
+   "addr": "0x400424a4",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "trc_onAmpduOp",
+   "addr": "0x400424cc",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "trc_onAmpduOp",
+   "addr": "0x400424d6",
+   "detail": "lw a5,64(a5) off=64"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425a8",
+   "detail": "lw a4,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425d6",
+   "detail": "lw a5,80(a4) off=80"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425d8",
+   "detail": "lw s1,76(a4) off=76"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425da",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425e2",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425f4",
+   "detail": "lw t1,72(a5) off=72"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x400425fa",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x40042600",
+   "detail": "lw a5,52(a4) off=52"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x40042604",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x4004260a",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x40042612",
+   "detail": "lw a5,60(a5) off=60"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x4004261c",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x40042624",
+   "detail": "lw a5,64(a5) off=64"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x4004262e",
+   "detail": "lw a3,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x4004263c",
+   "detail": "lw a5,40(a3) off=40"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x4004264a",
+   "detail": "call a5 a3=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x40042662",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcAmpduLowerRate",
+   "addr": "0x40042666",
+   "detail": "lw a5,68(a5) off=68"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "addr": "0x400426b4",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "addr": "0x400426d4",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "addr": "0x400426f4",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "addr": "0x40042714",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "addr": "0x40042734",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "UNRESOLVED_LO",
+   "func": "TRC_AMPDU_PER_UP_THRESHOLD",
+   "addr": "0x40042754",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcampduuprate",
+   "addr": "0x400427ae",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcampduuprate",
+   "addr": "0x400427bc",
+   "detail": "lw a4,80(a5) off=80"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcampduuprate",
+   "addr": "0x400427be",
+   "detail": "lw s2,76(a5) off=76"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "rcampduuprate",
+   "addr": "0x400427c2",
+   "detail": "call a4 a5=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcampduuprate",
+   "addr": "0x400427ca",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcampduuprate",
+   "addr": "0x400427d8",
+   "detail": "lw t1,72(a5) off=72"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "rcampduuprate",
+   "addr": "0x400427de",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042808",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042812",
+   "detail": "lw a5,20(a5) off=20"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400428b4",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400428ce",
+   "detail": "lw a5,52(a5) off=52"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400428d6",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400428e0",
+   "detail": "lw a5,84(a5) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042948",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042950",
+   "detail": "lw a5,84(a5) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042992",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x4004299c",
+   "detail": "lw a5,28(a5) off=28"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400429aa",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400429b2",
+   "detail": "lw a5,52(a5) off=52"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400429ce",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400429da",
+   "detail": "lw t1,48(a5) off=48"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x400429f8",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042a4c",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042a52",
+   "detail": "lw a5,88(a5) off=88"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042a62",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042a6a",
+   "detail": "lw a5,84(a5) off=84"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042a96",
+   "detail": "lw a5,-1704(s6)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDoneAmpdu2",
+   "addr": "0x40042a9e",
+   "detail": "lw t1,48(a5) off=48"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ic_get_trc",
+   "addr": "0x40042b66",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ic_get_trc",
+   "addr": "0x40042b6a",
+   "detail": "lw t1,552(a5) off=552"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ic_get_trc",
+   "addr": "0x40042b6e",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacProcessRxSucData",
+   "addr": "0x40042cfa",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacProcessRxSucData",
+   "addr": "0x40042d02",
+   "detail": "lw t1,4(a5) off=4"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacProcessRxSucData",
+   "addr": "0x40042d06",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacPostTxComplete",
+   "addr": "0x40042d0c",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacPostTxComplete",
+   "addr": "0x40042d14",
+   "detail": "lw t1,4(a5) off=4"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacPostTxComplete",
+   "addr": "0x40042d18",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacProcessAllTxTimeout",
+   "addr": "0x40042d1e",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacProcessAllTxTimeout",
+   "addr": "0x40042d26",
+   "detail": "lw t1,4(a5) off=4"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacProcessAllTxTimeout",
+   "addr": "0x40042d2a",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacProcessCollisions",
+   "addr": "0x40042d30",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacProcessCollisions",
+   "addr": "0x40042d38",
+   "detail": "lw t1,4(a5) off=4"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "lmacProcessCollisions",
+   "addr": "0x40042d3c",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d46",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d5e",
+   "detail": "lw a5,544(a5) off=544"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d74",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d80",
+   "detail": "lw a4,712(a5) off=712"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d8a",
+   "detail": "call a4 a5=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d8c",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d96",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042d9c",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042da8",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042db0",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042dbc",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042dc4",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042dd0",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042dd8",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042de2",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042dea",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042df6",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042dfe",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042e08",
+   "detail": "lw a5,4(a5) off=4"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042e10",
+   "detail": "lw a5,-1704(s2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessFiq",
+   "addr": "0x40042e14",
+   "detail": "lw a5,544(a5) off=544"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_DiscardFrame",
+   "addr": "0x4004301a",
+   "detail": "lw a2,-1704(a3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_DiscardFrame",
+   "addr": "0x40043026",
+   "detail": "lw t1,440(a2) off=440"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x40043052",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x4004305a",
+   "detail": "lw a5,536(a5) off=536"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x4004306e",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x4004307a",
+   "detail": "lw a5,536(a5) off=536"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x40043086",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x40043092",
+   "detail": "lw a5,536(a5) off=536"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x4004309e",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x400430aa",
+   "detail": "lw a5,536(a5) off=536"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x400430b4",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x400430c0",
+   "detail": "lw a5,536(a5) off=536"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x400430ca",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x400430dc",
+   "detail": "lw t1,536(a5) off=536"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "wdev_mac_reg_load",
+   "addr": "0x400430ec",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x400430f6",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x400430fe",
+   "detail": "lw a5,532(a5) off=532"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x40043110",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x4004311c",
+   "detail": "lw a5,532(a5) off=532"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x40043128",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x40043134",
+   "detail": "lw a5,532(a5) off=532"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x40043140",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x4004314c",
+   "detail": "lw a5,532(a5) off=532"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x40043156",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x40043162",
+   "detail": "lw a5,532(a5) off=532"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x4004316c",
+   "detail": "lw a5,-1704(s0)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x4004317a",
+   "detail": "lw t1,532(a5) off=532"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "wdev_mac_reg_store",
+   "addr": "0x4004318e",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_wakeup",
+   "addr": "0x40043296",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_wakeup",
+   "addr": "0x4004329c",
+   "detail": "lw a5,516(a5) off=516"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_wakeup",
+   "addr": "0x400432b4",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_wakeup",
+   "addr": "0x400432c0",
+   "detail": "lw a5,524(a5) off=524"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_sleep",
+   "addr": "0x4004337e",
+   "detail": "lw a5,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_sleep",
+   "addr": "0x40043382",
+   "detail": "lw a5,540(a5) off=540"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_sleep",
+   "addr": "0x40043394",
+   "detail": "lw a4,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_sleep",
+   "addr": "0x4004339e",
+   "detail": "lw a5,528(a4) off=528"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "wdev_mac_sleep",
+   "addr": "0x400433a2",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdev_mac_sleep",
+   "addr": "0x400433c6",
+   "detail": "lw a5,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdev_mac_sleep",
+   "addr": "0x400433ce",
+   "detail": "lw a5,520(a5) off=520"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x40043464",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x40043486",
+   "detail": "lw t1,460(a5) off=460"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x40043494",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x4004349e",
+   "detail": "lw a5,392(a5) off=392"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x400434b0",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x400434c4",
+   "detail": "lw a4,464(a5) off=464"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x400435a2",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x400435b8",
+   "detail": "lw a6,472(a5) off=472"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x400435d8",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x400435dc",
+   "detail": "lw a5,460(a5) off=460"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x4004361a",
+   "detail": "lw a5,-1704(s4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x40043638",
+   "detail": "lw t1,476(a5) off=476"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x40043640",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_IndicateFrame",
+   "addr": "0x4004364a",
+   "detail": "lw a5,392(a5) off=392"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043708",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043710",
+   "detail": "lw a5,464(a5) off=464"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043770",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x4004378e",
+   "detail": "lw t1,460(a5) off=460"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043794",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400437ec",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400437fc",
+   "detail": "lw a5,488(a4) off=488"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043802",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043808",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x4004380e",
+   "detail": "lw a5,488(a5) off=488"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043824",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x4004383c",
+   "detail": "lw t1,456(a5) off=456"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043850",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043878",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400438b4",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400438be",
+   "detail": "lw a5,504(a5) off=504"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400438d0",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400438da",
+   "detail": "lw a5,504(a5) off=504"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400438ec",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x4004392e",
+   "detail": "lw a5,720(a4) off=720"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043938",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x4004393a",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x4004399e",
+   "detail": "lw a4,488(a4) off=488"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400439d2",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x400439fe",
+   "detail": "lw a5,728(a4) off=728"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043a08",
+   "detail": "call a5 a4=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wDev_ProcessRxSucData",
+   "addr": "0x40043a0c",
+   "detail": "lw a4,-1704(s5)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wdevProcessRxSucDataAll",
+   "addr": "0x40043b06",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wdevProcessRxSucDataAll",
+   "addr": "0x40043b0e",
+   "detail": "lw a5,500(a5) off=500"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ieee80211_output_pending_eb",
+   "addr": "0x40043c78",
+   "detail": "lw a4,172(a2) off=172"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ieee80211_output_pending_eb",
+   "addr": "0x40043c80",
+   "detail": "call a4 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ieee80211_output_pending_eb",
+   "addr": "0x40043c98",
+   "detail": "lw a2,-1704(s2)"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ic_ebuf_alloc",
+   "addr": "0x40043f40",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ic_ebuf_alloc",
+   "addr": "0x40043f44",
+   "detail": "lw t1,392(a5) off=392"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ic_ebuf_alloc",
+   "addr": "0x40043f48",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ic_ebuf_recycle_tx",
+   "addr": "0x40043f4e",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ic_ebuf_recycle_tx",
+   "addr": "0x40043f52",
+   "detail": "lw t1,304(a5) off=304"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ic_ebuf_recycle_tx",
+   "addr": "0x40043f56",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ieee80211_output_process",
+   "addr": "0x40044084",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ieee80211_output_process",
+   "addr": "0x40044088",
+   "detail": "lw a5,688(a5) off=688"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ieee80211_output_process",
+   "addr": "0x4004417c",
+   "detail": "lw a5,-1704(s5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ieee80211_output_process",
+   "addr": "0x40044182",
+   "detail": "lw a5,172(a5) off=172"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ieee80211_set_tx_desc",
+   "addr": "0x40044a0e",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ieee80211_set_tx_desc",
+   "addr": "0x40044a12",
+   "detail": "lw a5,548(a5) off=548"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ic_ebuf_recycle_rx",
+   "addr": "0x40044af2",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ic_ebuf_recycle_rx",
+   "addr": "0x40044af6",
+   "detail": "lw t1,436(a5) off=436"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "ic_ebuf_recycle_rx",
+   "addr": "0x40044afa",
+   "detail": "live=['a5']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "sta_input",
+   "addr": "0x40044d46",
+   "detail": "lw a5,-1704(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "sta_input",
+   "addr": "0x40044d50",
+   "detail": "lw a5,680(a5) off=680"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wifi_rf_phy_enable",
+   "addr": "0x400457e4",
+   "detail": "lw a5,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wifi_rf_phy_enable",
+   "addr": "0x400457e8",
+   "detail": "lw a5,596(a5) off=596"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wifi_rf_phy_enable",
+   "addr": "0x40045826",
+   "detail": "lw a5,-1704(s3)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wifi_rf_phy_enable",
+   "addr": "0x4004582a",
+   "detail": "lw a5,592(a5) off=592"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wifi_rf_phy_disable",
+   "addr": "0x40045858",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wifi_rf_phy_disable",
+   "addr": "0x40045860",
+   "detail": "lw a5,600(a5) off=600"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "wifi_rf_phy_disable",
+   "addr": "0x40045882",
+   "detail": "lw a5,-1704(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "wifi_rf_phy_disable",
+   "addr": "0x40045886",
+   "detail": "lw a5,588(a5) off=588"
+  }
+ ]
+}

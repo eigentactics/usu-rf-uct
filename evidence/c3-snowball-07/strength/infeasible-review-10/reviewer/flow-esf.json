@@ -1,0 +1,158 @@
+[
+ {
+  "kind": "DERIVED",
+  "sec": ".text.esf_buf_free_static",
+  "addr": "0x24",
+  "detail": "add s0,s0,a5"
+ },
+ {
+  "kind": "STORE_UNK",
+  "sec": ".text.esf_buf_free_static",
+  "addr": "0x28",
+  "detail": "sh zero,14(s0) ea=? w=2"
+ },
+ {
+  "kind": "STORE_UNK",
+  "sec": ".text.esf_buf_free_static",
+  "addr": "0x68",
+  "detail": "sw a5,0(s0) ea=? w=4"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0x60",
+  "detail": "sh a4,156(a5) ea=156 w=2"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0x72",
+  "detail": "call wifi_log a5=[('P', 0)]"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0x8e",
+  "detail": "sh a1,176(s1) ea=176 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0xce",
+  "detail": "sh a4,76(s1) ea=76 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0xf6",
+  "detail": "sh a5,36(s1) ea=36 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0x16e",
+  "detail": "sh a5,216(s1) ea=216 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0x1ec",
+  "detail": "sh a4,176(s1) ea=176 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup",
+  "addr": "0x204",
+  "detail": "sh a4,36(s1) ea=36 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup_for_mesh",
+  "addr": "0x10",
+  "detail": "sh a4,96(a5) ea=96 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup_for_mesh",
+  "addr": "0x14",
+  "detail": "sh a3,76(a5) ea=76 w=2"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".text.esf_buf_setup_for_mesh",
+  "addr": "0x18",
+  "detail": "sh a4,56(a5) ea=56 w=2"
+ },
+ {
+  "kind": "DERIVED",
+  "sec": ".text.esf_buf_setup_static",
+  "addr": "0x1c",
+  "detail": "add s1,s1,a5"
+ },
+ {
+  "kind": "STORE_UNK",
+  "sec": ".text.esf_buf_setup_static",
+  "addr": "0x22",
+  "detail": "sh a1,10(s1) ea=? w=2"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".text.esf_buf_setup_static",
+  "addr": "0x34",
+  "detail": "call esf_buf_alloc_dynamic a0=[('P', '?')]"
+ },
+ {
+  "kind": "DERIVED",
+  "sec": ".wifirxiram.8",
+  "addr": "0x7a",
+  "detail": "add a5,a5,a4"
+ },
+ {
+  "kind": "STORE_UNK",
+  "sec": ".wifirxiram.8",
+  "addr": "0x86",
+  "detail": "sw s0,0(a5) ea=? w=4"
+ },
+ {
+  "kind": "DERIVED",
+  "sec": ".wifirxiram.8",
+  "addr": "0xd6",
+  "detail": "add s0,s0,a5"
+ },
+ {
+  "kind": "STORE_UNK",
+  "sec": ".wifirxiram.8",
+  "addr": "0xf6",
+  "detail": "sh a5,14(s0) ea=? w=2"
+ },
+ {
+  "kind": "DERIVED",
+  "sec": ".wifislprxiram.6",
+  "addr": "0x66",
+  "detail": "add s3,s3,a5"
+ },
+ {
+  "kind": "STORE_UNK",
+  "sec": ".wifislprxiram.6",
+  "addr": "0x7c",
+  "detail": "sw a4,0(s3) ea=? w=4"
+ },
+ {
+  "kind": "DERIVED",
+  "sec": ".wifislprxiram.6",
+  "addr": "0xc2",
+  "detail": "add s2,s2,a4"
+ },
+ {
+  "kind": "DERIVED",
+  "sec": ".wifislprxiram.6",
+  "addr": "0x15e",
+  "detail": "add a0,a0,a5"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".wifislprxiram.6",
+  "addr": "0x166",
+  "detail": "tail esf_buf_alloc_dynamic a0=[('P', '?')]"
+ }
+]
