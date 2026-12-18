@@ -153,6 +153,57 @@
     },
     "problems": []
    }
+  },
+  "meshscen-d-20261218T203607": {
+   "coverage_build": {
+    "archive_out_failures": [],
+    "data_verify_retail_data": 0,
+    "graded_built_failing": 0,
+    "libmesh_out": true,
+    "link_owners": {
+     "linked_ledger_bodies": 2025,
+     "owner_unknown": 0,
+     "retail_owned": 0
+    },
+    "retail_wifi_code_bytes": 0,
+    "shadow": {
+     "c_shadows_idf": 0,
+     "idf_default_not_c": 0
+    },
+    "source_image_sha256": "f1ee45b35a3a499c8f31600ae89849c87bae839915dc537a124ba5569bbf558e"
+   },
+   "coverage_round_cand_lines_match": true,
+   "round": "meshscen-d-20261218T203607",
+   "uninstrumented_parity": {
+    "audits": {
+     "archive_out_failures": [],
+     "data_verify_retail_data": 0,
+     "graded_built_failing": 0,
+     "libmesh_out": true,
+     "link_owners": {
+      "linked_ledger_bodies": 2025,
+      "owner_unknown": 0,
+      "retail_owned": 0
+     },
+     "retail_wifi_code_bytes": 0,
+     "shadow": {
+      "c_shadows_idf": 0,
+      "idf_default_not_c": 0
+     },
+     "source_image_sha256": "481c5512aecd7dc59427cddad177b1543de6d454b78680a563211f722712c573"
+    },
+    "cand_lines": 29,
+    "cand_lines_match": true,
+    "images": {
+     "retail": "d92005253433ee54b455d981d66f122b9b866fe5acbf024b977f491a264a6c3b",
+     "source": "481c5512aecd7dc59427cddad177b1543de6d454b78680a563211f722712c573"
+    },
+    "outcome": {
+     "retail": "passed",
+     "source": "passed"
+    },
+    "problems": []
+   }
   }
  }
 }

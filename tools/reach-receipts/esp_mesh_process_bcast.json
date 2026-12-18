@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "esp_mesh_process_bcast",
+ "body": {
+  "archive": "libmesh.a",
+  "archive_sha256": "5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70",
+  "member": "mesh_main.o",
+  "section": ".text.esp_mesh_process_bcast",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "f1ee45b35a3a499c8f31600ae89849c87bae839915dc537a124ba5569bbf558e",
+   "caller": "esp_mesh_forward_packet",
+   "site": null,
+   "workload": "c3-snowball-08/meshscen-d-20261218T203607",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-08/meshscen-d-20261218T203607/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

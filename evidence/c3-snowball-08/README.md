@@ -375,3 +375,35 @@ The review also checked argaddr_verify v3. It is fit as supporting evidence for 
 four soundness gaps that affect no libmesh result. v4 fixes all four and adds a site-kind check. The
 review's gap controls ship with it, and v4 rejects every one. v4 accepts exactly v3's 67 earlier
 sites. No strength changes in this batch; the affected bodies are promoted in a later graded batch.
+
+## Two-node mesh rounds: scenario d, data paths and routing (2026-12-18)
+
+The plan, radio limits and privacy are the same as for scenario a.
+
+**Workload.** `C3_MESH_SCENARIO=d`: this board is the fixed root, the peer a child. Steps:
+- the board waits for the child's `c3m up`, then pings;
+- group IDs: the root and the child join `01:00:5e:c3:00:01`, the root sends to the group, lists the
+  group, and later deletes it;
+- broadcast to `ff:ff:ff:ff:ff:ff`;
+- to-DS: the root posts to-DS state on; the child sends one packet toward `192.0.2.1:7` (a
+  documentation address); the root reads it with `esp_mesh_recv_toDS` and drops it. There is no
+  router, so nothing leaves the mesh;
+- subnet-list and routing queries.
+
+**Round `meshscen-d-20261218T203607`.** Retail, coverage-source and uninstrumented-source images all
+passed, with 29/29 `CAND` lines matching. Audits are clean.
+
+An earlier build of this scenario pinged right after the child joined. That one failed only in the
+coverage image: the first two pongs were lost twice in a row, while the uninstrumented source image
+matched retail. The coverage probe's first-entry bookkeeping runs with interrupts masked, and the
+first received frames pay it for every newly entered body. The rebuilt workload first waits for
+`c3m up`, as scenario a does. Its logs stay off the tree.
+
+**Result.** 12 libmesh candidates are now `whole`:
+- groups: esp_mesh_set_group_id, esp_mesh_delete_group_id, esp_mesh_get_group_list,
+  esp_mesh_get_group_num, esp_mesh_is_my_group, esp_mesh_insert_group_addr;
+- data paths: esp_mesh_post_toDS_state, esp_mesh_delivery_toDS, esp_mesh_push_to_tcpip_queue,
+  esp_mesh_process_bcast;
+- subnet lists: esp_mesh_get_subnet_nodes_list, mesh_get_subnet_nodes_list.
+
+Strength is unchanged.
