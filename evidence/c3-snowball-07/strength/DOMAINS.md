@@ -42,7 +42,7 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
 - 0x2e: the busy poll on 0x60033ca0 & 0x6000. Idle at once: every case. Busy once, then idle: the
   `read_seq` case (hardware).
 
-## pm_allow_tx (pm.o), 6/6
+## pm_allow_tx (pm.o): stays partial, 5/6 (0x38 open)
 
 - Callers: `ppProcessWaitingQueue` only, a flash caller. Mask ROM has its own `pm_allow_tx`
   (`esp32c3.rom.ld`: 0x4000181c), which ROM code calls directly instead of this copy. a0 is
@@ -59,6 +59,16 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
   `g_mesh_init_ps_type_ptr` by `net80211_data_ptr_init`; no archive code reads that pointer.
 - 0x30 and 0x4a, `g_pm+1` (0 or not): written by `pm_set_state` (`sb s0,1(s1)`; its argument is the
   new state) and cleared by `pm_attach`'s memset.
-- 0x38 `g_mesh_is_root` re-read: 0 at 0x1e and 1 at 0x32. The writers above run in the mesh network
-  task, while `pm_allow_tx` runs in the pp task (`ppProcessWaitingQueue` ← `ppTask`). A concurrent
-  change is in domain (ruling 1, concurrency races). Reached by the `read_seq` case.
+- 0x38 `g_mesh_is_root` re-read: 0 at 0x1e and 1 at 0x32. **Not shown in domain; the `read_seq`
+  case is labelled beyond-domain.** The C3 has one core, so a writer can change the byte between the
+  two reads only by preempting the reader. That means an ISR, a higher-priority task, or
+  time-slicing between equal priorities, and nothing between 0x1e and 0x32 blocks.
+  - `mesh_nwk_task_main` runs at priority 15 (`li a4,15` at its task creation in `mesh_parent.o`).
+    The Wi-Fi task runs at 23.
+  - The reader is reached from `ppProcessWaitingQueue`, which is called by `ppMapTxQueue` (from
+    `ppTxPkt`, in the sender's context), `ppDisableQueue`, `pm_stop`,
+    `pm_tx_null_data_done_process` and `ppProcessWaitQ`. `ppTxPkt` takes no interrupt-disable or
+    lock around `ppMapTxQueue`. Whether its callers (`ic_tx_pkt`, `ieee80211_output_*`) hold one,
+    and which tasks at priority 15 or below reach it, is open.
+  - Settling it needs the execution context of every reader path and the priority of every writer
+    path, including `esp_mesh_set_type` from application tasks.
