@@ -45,6 +45,15 @@ class EspnowSearchDomainTest(unittest.TestCase):
         for tag in tags:
             self.assertTrue(any(lo <= tag and (tag | 0xffff) < hi for lo, hi in self.cfg["SEQ_TAGS"]), hex(tag))
 
+    def test_time_capped_search_writes_no_pool(self):
+        # The manifest's espnow entries pass --require-iteration-bound: a search the --seconds cap
+        # ends early exits 2 before the pool write, so a regenerated pool never depends on host speed.
+        source = (RV / "case_search.py").read_text()
+        guard = source.index('if a.require_iteration_bound and r.get("stop") == "time":')
+        self.assertLess(guard, source.index("if a.write and r[\"cases\"]:"))
+        self.assertIn("raise SystemExit(2)", source[guard:guard + 400])
+        self.assertIn('stop = "time"', source)
+
     def test_pool_is_replayed_and_bound(self):
         targets = (RV / "targets.py").read_text()
         self.assertRegex(targets, r'"wave48": "espnow_cases"')

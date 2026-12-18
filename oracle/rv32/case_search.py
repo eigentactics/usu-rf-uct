@@ -1099,10 +1099,13 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         t0 = time.monotonic()
         stale = 0
         it = -1
+        stop = "iterations"  # why the search ended: iterations, complete, stale or time
         for it in range(iters):
             if time.monotonic() - t0 > time_limit:
+                stop = "time"
                 break
             if all(len(e) == 2 for e in s.m.edges.values()) or stale > STALE[0]:
+                stop = "complete" if stale <= STALE[0] else "stale"
                 break
             # Prefer recent finds: they tend to sit deeper in the body.
             pick = corpus[-1 - min(int(rng.expovariate(0.15)), len(corpus) - 1)] if rng.random() < 0.6 else rng.choice(corpus)
@@ -1152,7 +1155,7 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         out = dict(function=name, base_cases=len(base), total=total, both_before=start_both, both_after=both,
                    resumed_cases=resumed, both_resumed=resumed_both,
                    cases=accepted, unreached=unreached, divergences=base_divergences + divergences,
-                   iterations=it + 1, seconds=round(time.monotonic() - t0, 1))
+                   iterations=it + 1, seconds=round(time.monotonic() - t0, 1), stop=stop)
         if cfg.overlay:
             out.update(rejected=rejected, base_faults=base_faults)
         return out
@@ -1175,6 +1178,9 @@ def main(argv=None, cfg=None, out_default=None):
     p.add_argument("--strict-domain", action="store_true",
                    help="libbtdm_app round 2: per-callback results, no forged pointers, argument classes; "
                         "reject new cases on which retail asserts or loads from .text")
+    p.add_argument("--require-iteration-bound", action="store_true",
+                   help="fail (exit 2, write no pool) if the --seconds cap ends the search before its iteration "
+                        "budget, stale limit or full coverage: such a pool would depend on host speed")
     a = p.parse_args(argv)
     cfg = cfg or config_for(a.name)
     out = a.out or HERE / cfg.directory
@@ -1191,6 +1197,10 @@ def main(argv=None, cfg=None, out_default=None):
         print(json.dumps(r["divergences"][:3], default=str)[:3000], file=sys.stderr)
     if a.divergences:
         a.divergences.write_text(json.dumps(r["divergences"], default=str) + "\n")
+    if a.require_iteration_bound and r.get("stop") == "time":
+        print(f"{a.name}: the {a.seconds:g} s cap ended the search after {r['iterations']} of "
+              f"{a.iters} iterations; no pool written (--require-iteration-bound)", file=sys.stderr)
+        raise SystemExit(2)
     if a.write and r["cases"]:
         out.mkdir(exist_ok=True)
         (out / f"{a.name}.json").write_text(json.dumps(

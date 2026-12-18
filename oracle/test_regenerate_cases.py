@@ -82,7 +82,8 @@ class PublicDryRunTest(unittest.TestCase):
         espnow = [e for e in manifest["rv32"] if e["file"].startswith("espnow_cases/")]
         self.assertTrue(espnow)
         for e in espnow:
-            self.assertEqual(e.get("args"), ["--iters", "20000", "--seconds", "1800"], e["file"])
+            self.assertEqual(e.get("args"), ["--iters", "20000", "--seconds", "1800", "--require-iteration-bound"],
+                             e["file"])
 
     def test_searched_case_without_seed_is_rejected(self):
         mod = load()
