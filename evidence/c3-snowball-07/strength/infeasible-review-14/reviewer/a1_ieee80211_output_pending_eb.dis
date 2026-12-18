@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <ieee80211_output_pending_eb>:
+   0:	addi	sp,sp,-16
+   2:	sw	s0,8(sp)
+   4:	lui	s0,0x0
+   8:	mv	a5,s0
+   c:	lw	a5,420(a5)
+  10:	sw	ra,12(sp)
+  12:	sw	s1,4(sp)
+  14:	beqz	a5,4e <.L86>
+  16:	lui	s1,0x0
+  1a:	mv	s0,s0
+  1e:	addi	s1,s1,420 # 1a4 <.L879+0x2>
+
+00000022 <.L88>:
+  22:	auipc	ra,0x0
+  26:	jalr	ra # 22 <.L88>
+  2a:	beqz	a0,4e <.L86>
+  2c:	lw	a0,420(s0) # 1a4 <.L879+0x2>
+  30:	beqz	a0,4e <.L86>
+  32:	lw	a5,40(a0)
+  34:	sw	a5,420(s0)
+  38:	bnez	a5,3e <.L87>
+  3a:	sw	s1,424(s0)
+
+0000003e <.L87>:
+  3e:	li	a1,1
+  40:	sw	zero,40(a0)
+  44:	auipc	ra,0x0
+  48:	jalr	ra # 44 <.L87+0x6>
+  4c:	j	22 <.L88>
+
+0000004e <.L86>:
+  4e:	lw	ra,12(sp)
+  50:	lw	s0,8(sp)
+  52:	lw	s1,4(sp)
+  54:	li	a0,0
+  56:	addi	sp,sp,16
+  58:	ret
+

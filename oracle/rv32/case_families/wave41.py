@@ -1076,6 +1076,28 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "ppProcessLifeTime":
+        # Conservative labels (C3 snowball 07 audit, strength/audit-D.md; they only under-count).
+        # Writers of the tested TX word0 bits: bit 5 (0x20) only ieee80211_pm_tx_null_process, on
+        # null/keep-alive DATA frames; TX_DISCARD (0x10000) only offchan_txop_start, on the vendor
+        # action frame (fc 0xd0, not prefixed); PREFIXED (0x40000) only ieee80211_encap_esfbuf, on
+        # data frames; AMPDU (0x400000) only ppRecycleAmpdu/ppResortTxAMPDU (on a bit-5 frame: not
+        # established). g_offchan_packet_lifetime is never stored anywhere, so it is always 0.
+        import domain_label
+
+        def lifetime_why(f0, fc, off_life):
+            data = (fc & 0x0c) == 0x08
+            return [w for w, bad in (
+                ("g_offchan_packet_lifetime is never written (always 0)", off_life != 0),
+                ("bit 5 is set only on data frames", bool(f0 & 0x20) and not data),
+                ("TX_DISCARD is set only on the unprefixed off-channel action frame (fc 0xd0)",
+                 bool(f0 & 0x10000) and (fc != 0xd0 or bool(f0 & 0x40020))),
+                ("PREFIXED is set only on data frames", bool(f0 & 0x40000) and not data),
+                ("AMPDU on a bit-5 null/keep-alive frame is not established", bool(f0 & 0x400000) and bool(f0 & 0x20)),
+            ) if bad]
+
+        def lifetime_case(item, f0, fc, off_life):
+            why = lifetime_why(f0, fc, off_life)
+            return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         for f0, mib0, b0, off_life in (
             (0x00000000, 100, 0x08, 1000),
             (0x00400000, 100, 0x08, 1000),
@@ -1085,13 +1107,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0x00010020, 0, 0xd0, 0),
             (0x00410020, 100, 0xd0, 500),
         ):
-            yield case((eb, 0, out_buf), [
+            item = case((eb, 0, out_buf), [
                 *pp_base,
                 (arena + 0x3d64, pack("<I", off_life)),
                 (tx_ctrl, pack("<I", f0)),
                 (arena + 0x2740, pack("<III", mib0, mib0, mib0)),
                 (pkt_buf, bytes([b0, 0]) + b"\x00" * 6 + bytes([b0, 0]) + b"\x00" * 22),
             ])
+            yield lifetime_case(item, f0, b0, off_life)
         # Distinct lmacConfMib words at +0/+4/+8, flag words that set only one bit
         # of each tested mask (or a neighbour bit), a header at +8 that differs from
         # the one at +0, the PM bit (header[1] bit 4, with bits 3 and 5 as decoys),
@@ -1116,6 +1139,13 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0x003fffdf, 0x00, 0x00, 0x00, 0x00, 0),
             (0x00010021, 0x08, 0x10, 0x40, 0x00, 0),
             (0x00010020, 0xd0, 0x00, 0x08, 0x00, 1),
+            # In-domain witnesses (audit): the prefixed keep-alive data frame (encap_esfbuf sets
+            # PREFIXED when the node has a block-ack session for the frame's TID, 0x2bc-0x2d8;
+            # pm_tx_null_process then sets bit 5), header at +8; and the off-channel vendor action
+            # frame (TX_DISCARD, fc 0xd0) with the lifetime global at its only value, 0.
+            (0x00040020, 0x00, 0x00, 0x08, 0x10, 0),
+            (0x00040020, 0x00, 0x00, 0x08, 0x00, 0),
+            (0x00010000, 0xd0, 0x00, 0x00, 0x00, 0),
         ):
             # 0x41/0xd1/0x09 set frame-control bit 0 beside an accepted subtype or
             # type 8. Retail hangs (wifi_log then a self-loop) on any other parsed
@@ -1123,7 +1153,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             fc = h8 if f0 & 0x00040000 else h0
             if (f0 & 0x00010020) and not ((fc & 0x0c) == 8 or ((fc & 0x0c) == 0 and (fc & 0xf0) in (0x40, 0xd0))):
                 continue
-            yield case((eb, 0, out_buf), [
+            item = case((eb, 0, out_buf), [
                 *pp_base,
                 (arena + 0x3d64, pack("<I", off_life)),
                 (tx_ctrl, pack("<I", f0) + bytes(range(0x10, 0x24)) + pack("<III", 0x1111, 0x2222, 0x3333)),
@@ -1131,6 +1161,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["pm_get_null_max_tx_time"], pack("<I", 0x4321)),
                 (pkt_buf, bytes([h0, h1]) + b"\x00" * 6 + bytes([h8, h9]) + b"\x00" * 22),
             ])
+            yield lifetime_case(item, f0, fc, off_life)
         return
     if name == "ppAssembleMicHdr":
         for b0, b1, tid in ((0x08, 0x00, 0), (0x08, 0x03, 0), (0x88, 0x00, 16), (0x88, 0x03, 3), (0x08, 0x01, 0), (0x08, 0x02, 16)):

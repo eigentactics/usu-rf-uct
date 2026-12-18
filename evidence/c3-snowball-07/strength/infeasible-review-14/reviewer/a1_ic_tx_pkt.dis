@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <ic_tx_pkt>:
+   0:	li	a1,1
+   2:	auipc	t1,0x0
+   6:	jr	t1 # 2 <ic_tx_pkt+0x2>
+

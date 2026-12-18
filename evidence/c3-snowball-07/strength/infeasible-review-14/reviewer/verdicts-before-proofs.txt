@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ../proofs/  (2026-12-18)
+Target: libpp.a sha256 cc2a0cf5..., pp.o section .wifi0iram.11, ppTxPkt @0x0; edge 0x130 (bnez s1) not-taken -> 0x132.
+
+A. Inside ppTxPkt
+ A1 AGREE  s1 = a1 (mv s1,a1 @0x14). Writes to s1: 0x14, 0x42 (lbu s1,26(s0) on .L801), 0x138/0x158 (epilogue restores).
+           .L801 (0x40) always goes to .L799 (0x134) return; only predecessors of 0x130 are fallthrough 0x4..0x12e
+           from .L803 path after bnez a0 @0xf2 not taken. Reaching-def analysis (calls treated as s1-preserving):
+           only 0x14 reaches 0x130.
+ A2 AGREE  Pre-0x130 callees: ic_interface_enabled (ROM, all revs), ppTxProtoProc (ROM, all revs -- NOT in the
+           author's list), ppProcTxSecFrame (flash; ROM only with eco7), rcGetSched (flash), ppCalFrameTimes (ROM),
+           ppMapTxQueue (flash). ROM bodies (rev0/rev3/rev101): ic_interface_enabled, ppTxProtoProc, ppProcTxSecFrame
+           do not touch s1 and make no calls; ppCalFrameTimes rev0/rev3 do not touch s1, rev101 saves s1 @sp+4 and
+           restores before its single ret; its only call is pp_wdev_funcs slot 300 = flash RC_GetBlockAckTime.
+           Flash callees: s1 discipline checker over all of libpp/libnet80211/libcore finds no violation other than
+           switch jump-table dispatch (jr a5 via .Lxx table), i.e. none real.
+B. Callers (complete list as found)
+ B1 AGREE  libnet80211 ieee80211_output.o ieee80211_output_raw_process +0x160: li a1,1 @0x15c
+ B2 AGREE  libnet80211 ieee80211_output.o ieee80211_pm_tx_null_process +0x8e: li a1,1 @0x84
+ B3 AGREE  libnet80211 ieee80211_output.o .wifi0iram.8 (ieee80211_output_process) +0x26e: li a1,1 @0x26c
+ B4 AGREE  libnet80211 ieee80211_output.o ieee80211_output_pending_eb +0x44: li a1,1 @0x3e (loop; re-set each iter).
+           NOTE: this flash body is shadowed: rom.ld binds ieee80211_output_pending_eb = 0x40001864 (retail ELF
+           shows 'A 40001864'), so the ROM body runs instead. Harmless either way.
+ B5 AGREE  libpp if_hwctrl.o ic_tx_pkt: li a1,1 then tail call (auipc t1/jr t1).
+ B6 AGREE  Address-taking: only wdev_funcs_init stores &ppTxPkt at (*pp_wdev_funcs)+128+44 = slot 172.
+           No other relocation to ppTxPkt or to its section in any of the 19 esp32c3 archives; no ESP-IDF C/S
+           reference; retail c3_diagnostic.elf holds no data word equal to ppTxPkt's address in loadable sections.
+           Flash references to pp_wdev_funcs: only wdev_funcs_init / wdev_funcs_deinit (no slot-172 load).
+ B7 AGREE  ROM slot-172 loads (CFG-walk from all 333/326/298 pp_wdev_funcs loads, rev0/rev3/rev101; plus raw
+           grep of every '172(' in ROM): exactly two per revision.
+           rev0   ieee80211_output_process jalr @400439e8, li a1,1 @400439e2
+           rev0   ieee80211_output_pending_eb jalr @400434d8, li a1,1 @400434e0 (only loop entries 400434f8/40043502)
+           rev3   ieee80211_output_process jalr @40044186, li a1,1 @40044180
+           rev3   ieee80211_output_pending_eb jalr @40043c80, li a1,1 @40043c88 (entries 40043ca0/40043caa)
+           rev101 ieee80211_output_process jalr @4004637a, li a1,1 @40046374
+           rev101 ieee80211_output_pending_eb jalr @40045e78, li a1,1 @40045e6e
+           Other '172(' ROM hits: ppResortTxAMPDU sp spills; wDev_ProcessRxSucData g_lmac_cnt_ptr counter
+           increments (lw/addi/sw), not the table.
+C. Control: planted callers (direct a1=0, join with a1=0 on one arm, a1 clobbered by call, ROM-style loop with
+   late table load and a1=0 entry, table pointer +128 spilled and reloaded) were all found and FLAGGED; a good
+   'li a1,1; tail ppTxPkt' PASSES; mutating li a1,1 -> li a1,0 in real rev0/rev101 pending_eb and flash
+   output_process FLAGS; planted s1 clobber flagged by s1check.
+Overall: CLAIM SUPPORTED. Minor defect: author's ROM-callee list omits ppTxProtoProc (ROM-bound in all revs);
+it preserves s1, so the conclusion stands.

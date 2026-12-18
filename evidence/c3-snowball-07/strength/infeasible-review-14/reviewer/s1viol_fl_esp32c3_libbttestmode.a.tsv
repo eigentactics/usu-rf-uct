@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+rw_evtcntl_fsm_print	0x60	jr	a5
+rw_evtcntladv_fsm_print	0x5c	jr	a5
+rw_evtschdl_fsm_print	0x5a	jr	a5
+rw_frmv9_cntl_fsm_print	0x5e	jr	a5
+rw_frmv9_schdl_fsm_print	0x52	jr	a5
+rw_pktcntl_fsm_print	0x5e	jr	a5

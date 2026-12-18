@@ -1,0 +1,603 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+lmacRecycleMPDU	4003f2b0	LOAD table ptr	4003f2b0:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacRecycleMPDU	4003f2b4	LOAD slot 132	4003f2b4:	lw	t1,132(a5)
+lmacRecycleMPDU	4003f2b8	CALL slot 132	4003f2b8:	jr	t1
+is_lmac_idle	4003f362	LOAD table ptr	4003f362:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+is_lmac_idle	4003f36a	LOAD slot 220	4003f36a:	lw	a5,220(a5)
+is_lmac_idle	4003f36e	CALL slot 220	4003f36e:	jalr	a5
+lmacTxDone	4003f3c6	LOAD table ptr	4003f3c6:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+lmacTxDone	4003f3ce	LOAD slot 732	4003f3ce:	lw	a5,732(a5)
+lmacTxDone	4003f3da	CALL slot 732	4003f3da:	jalr	a5
+lmacTxDone	4003f3dc	LOAD table ptr	4003f3dc:	lw	a5,-1704(s0)
+lmacTxDone	4003f3e4	LOAD slot 224	4003f3e4:	lw	a5,224(a5)
+lmacTxDone	4003f3ea	CALL slot 224	4003f3ea:	jalr	a5
+lmacTxDone	4003f3ec	LOAD table ptr	4003f3ec:	lw	a5,-1704(s0)
+lmacTxDone	4003f3f0	LOAD slot 724	4003f3f0:	lw	a5,724(a5)
+lmacTxDone	4003f3f8	CALL slot 724	4003f3f8:	jalr	a5
+lmacTxDone	4003f40e	LOAD table ptr	4003f40e:	lw	a5,-1704(s0)
+lmacTxDone	4003f416	LOAD slot 8	4003f416:	lw	a5,8(a5)
+lmacTxDone	4003f418	CALL slot 8	4003f418:	jalr	a5
+lmacTxDone	4003f41a	LOAD table ptr	4003f41a:	lw	a5,-1704(s0)
+lmacTxDone	4003f41e	LOAD slot 744	4003f41e:	lw	a5,744(a5)
+lmacTxDone	4003f426	CALL slot 744	4003f426:	jalr	a5
+lmacTxDone	4003f428	LOAD table ptr	4003f428:	lw	a5,-1704(s0)
+lmacTxDone	4003f430	LOAD slot 4	4003f430:	lw	a5,4(a5)
+lmacTxDone	4003f432	CALL slot 4	4003f432:	jalr	a5
+lmacTxDone	4003f454	LOAD table ptr	4003f454:	lw	a5,-1704(s0)
+lmacTxDone	4003f45a	LOAD slot 248	4003f45a:	lw	a5,248(a5)
+lmacTxDone	4003f45e	CALL slot 248	4003f45e:	jalr	a5
+lmacTxDone	4003f46c	LOAD table ptr	4003f46c:	lw	a5,-1704(s0)
+lmacTxDone	4003f472	LOAD slot 364	4003f472:	lw	a5,364(a5)
+lmacTxDone	4003f476	CALL slot 364	4003f476:	jalr	a5
+lmacTxDone	4003f478	LOAD table ptr	4003f478:	lw	a5,-1704(s0)
+lmacTxDone	4003f484	LOAD slot 176	4003f484:	lw	t1,176(a5)
+lmacTxDone	4003f48e	CALL slot 176	4003f48e:	jr	t1
+lmacTxFrame	4003f508	LOAD table ptr	4003f508:	lw	a5,-1704(s4) # 3fcdf958 <pp_wdev_funcs>
+lmacTxFrame	4003f50e	LOAD slot 228	4003f50e:	lw	a5,228(a5)
+lmacTxFrame	4003f512	CALL slot 228	4003f512:	jalr	a5
+lmacTxFrame	4003f578	LOAD table ptr	4003f578:	lw	a4,-1704(s4)
+lmacTxFrame	4003f57c	LOAD slot 736	4003f57c:	lw	a4,736(a4) # 12e0 <RvExcFrameSize+0x1250>
+lmacTxFrame	4003f58e	CALL slot 736	4003f58e:	jalr	a4
+lmacTxFrame	4003f590	LOAD table ptr	4003f590:	lw	a5,-1704(s4)
+lmacTxFrame	4003f598	LOAD slot 232	4003f598:	lw	a5,232(a5)
+lmacTxFrame	4003f59c	CALL slot 232	4003f59c:	jalr	a5
+lmacTxFrame	4003f5ba	LOAD table ptr	4003f5ba:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacTxFrame	4003f5c0	LOAD slot 228	4003f5c0:	lw	a5,228(a5)
+lmacTxFrame	4003f5c4	CALL slot 228	4003f5c4:	jalr	a5
+lmacSetTxFrame	4003fe38	LOAD table ptr	4003fe38:	lw	a5,-1704(s3) # 3fcdf958 <pp_wdev_funcs>
+lmacSetTxFrame	4003fe44	LOAD slot 236	4003fe44:	lw	a5,236(a5)
+lmacSetTxFrame	4003fe4c	CALL slot 236	4003fe4c:	jalr	a5
+lmacSetTxFrame	4003fed8	LOAD table ptr	4003fed8:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+lmacSetTxFrame	4003fede	LOAD slot 244	4003fede:	lw	a5,244(a5)
+lmacSetTxFrame	4003fee6	CALL slot 244	4003fee6:	jalr	a5
+lmacSetTxFrame	4003feec	LOAD table ptr	4003feec:	lw	a5,-1704(s0)
+lmacSetTxFrame	4003fef6	LOAD slot 164	4003fef6:	lw	a5,164(a5)
+lmacSetTxFrame	4003fefa	CALL slot 164	4003fefa:	jalr	a5
+lmacSetTxFrame	4003ff16	LOAD table ptr	4003ff16:	lw	a5,-1704(s0)
+lmacSetTxFrame	4003ff1c	LOAD slot 248	4003ff1c:	lw	a5,248(a5)
+lmacSetTxFrame	4003ff22	CALL slot 248	4003ff22:	jalr	a5
+ppRecycleAmpdu	4003ffb6	LOAD table ptr	4003ffb6:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+ppRecycleAmpdu	4003ffbe	LOAD slot 108	4003ffbe:	lw	a5,108(a5)
+ppRecycleAmpdu	4003ffce	CALL slot 108	4003ffce:	jalr	a5
+ppRecycleAmpdu	4003fff2	LOAD table ptr	4003fff2:	lw	a5,-1704(s2)
+ppRecycleAmpdu	4003fff6	LOAD slot 180	4003fff6:	lw	a5,180(a5)
+ppRecycleAmpdu	4003fffa	CALL slot 180	4003fffa:	jalr	a5
+ppRecycleAmpdu	40040012	LOAD table ptr	40040012:	lw	a5,-1704(s2)
+ppRecycleAmpdu	40040016	LOAD slot 256	40040016:	lw	t1,256(a5)
+ppRecycleAmpdu	40040022	CALL slot 256	40040022:	jalr	t1
+lmacDiscardAgedMSDU	40040044	LOAD table ptr	40040044:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacDiscardAgedMSDU	4004004c	LOAD slot 260	4004004c:	lw	t1,260(a5)
+lmacDiscardAgedMSDU	40040050	CALL slot 260	40040050:	jr	t1
+lmacDiscardMSDU	40040090	LOAD table ptr	40040090:	lw	a4,-1704(s6) # 3fcdf958 <pp_wdev_funcs>
+lmacDiscardMSDU	4004009c	LOAD slot 272	4004009c:	lw	a4,272(a4)
+lmacDiscardMSDU	400400a6	CALL slot 272	400400a6:	jalr	a4
+lmacDiscardMSDU	400400be	LOAD table ptr	400400be:	lw	a4,-1704(s6)
+lmacDiscardMSDU	400400ce	LOAD slot 132	400400ce:	lw	a4,132(a4)
+lmacDiscardMSDU	400400e6	CALL slot 132	400400e6:	jalr	a4
+lmacDiscardMSDU	400400f8	LOAD table ptr	400400f8:	lw	a5,-1704(s6)
+lmacDiscardMSDU	400400fe	LOAD slot 264	400400fe:	lw	a5,264(a5)
+lmacDiscardMSDU	40040106	CALL slot 264	40040106:	jalr	a5
+lmacEndFrameExchangeSequence	400402a0	LOAD table ptr	400402a0:	lw	a4,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+lmacEndFrameExchangeSequence	400402b4	LOAD slot 240	400402b4:	lw	a5,240(a4)
+lmacEndFrameExchangeSequence	400402c2	CALL slot 240	400402c2:	jalr	a5
+lmacEndFrameExchangeSequence	400402c8	LOAD table ptr	400402c8:	lw	a5,-1704(s2)
+lmacEndFrameExchangeSequence	400402ce	LOAD slot 200	400402ce:	lw	a5,200(a5)
+lmacEndFrameExchangeSequence	400402d4	CALL slot 200	400402d4:	jalr	a5
+lmacEndFrameExchangeSequence	4004035a	LOAD table ptr	4004035a:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+lmacEndFrameExchangeSequence	40040366	LOAD slot 268	40040366:	lw	a5,268(a5)
+lmacEndFrameExchangeSequence	40040376	CALL slot 268	40040376:	jalr	a5
+lmacEndFrameExchangeSequence	400403ca	LOAD table ptr	400403ca:	lw	a5,-1704(s2)
+lmacEndFrameExchangeSequence	400403d0	LOAD slot 280	400403d0:	lw	a5,280(a5)
+lmacEndFrameExchangeSequence	400403d4	CALL slot 280	400403d4:	jalr	a5
+lmacEndFrameExchangeSequence	400403dc	LOAD table ptr	400403dc:	lw	a5,-1704(s2)
+lmacEndFrameExchangeSequence	400403e2	LOAD slot 200	400403e2:	lw	a5,200(a5)
+lmacEndFrameExchangeSequence	400403e8	CALL slot 200	400403e8:	jalr	a5
+lmacEndFrameExchangeSequence	400403f6	LOAD table ptr	400403f6:	lw	a5,-1704(s2)
+lmacEndFrameExchangeSequence	400403fe	LOAD slot 280	400403fe:	lw	a5,280(a5)
+lmacEndFrameExchangeSequence	4004045c	LOAD table ptr	4004045c:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+lmacEndFrameExchangeSequence	40040468	LOAD slot 292	40040468:	lw	a5,292(a5)
+lmacEndFrameExchangeSequence	4004046c	CALL slot 292	4004046c:	jalr	a5
+lmacEndFrameExchangeSequence	40040486	LOAD table ptr	40040486:	lw	a5,-1704(s1)
+lmacEndFrameExchangeSequence	4004048e	LOAD slot 292	4004048e:	lw	a5,292(a5)
+lmacEndFrameExchangeSequence	40040492	CALL slot 292	40040492:	jalr	a5
+lmacEndFrameExchangeSequence	400404cc	LOAD table ptr	400404cc:	lw	a5,-1704(s1)
+lmacEndFrameExchangeSequence	400404d2	LOAD slot 296	400404d2:	lw	a5,296(a5)
+lmacEndFrameExchangeSequence	400404d6	CALL slot 296	400404d6:	jalr	a5
+lmacRxDone	400404e2	LOAD table ptr	400404e2:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+lmacRxDone	400404e8	LOAD slot 444	400404e8:	lw	a5,444(a5)
+lmacRxDone	400404ec	CALL slot 444	400404ec:	jalr	a5
+lmacRxDone	400404ee	LOAD table ptr	400404ee:	lw	a5,-1704(s0)
+lmacRxDone	400404f6	LOAD slot 4	400404f6:	lw	t1,4(a5)
+lmacRxDone	40040500	CALL slot 4	40040500:	jr	t1
+pm_mac_wakeup	40040692	LOAD table ptr	40040692:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pm_mac_wakeup	40040696	LOAD slot 512	40040696:	lw	t1,512(a5)
+pm_mac_wakeup	4004069a	CALL slot 512	4004069a:	jr	t1
+pm_mac_sleep	400406a0	LOAD table ptr	400406a0:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pm_mac_sleep	400406a4	LOAD slot 508	400406a4:	lw	t1,508(a5)
+pm_mac_sleep	400406a8	CALL slot 508	400406a8:	jr	t1
+pm_sleep	40040944	LOAD table ptr	40040944:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pm_sleep	4004094a	LOAD slot 768	4004094a:	lw	a5,768(a5)
+pm_sleep	4004094e	CALL slot 768	4004094e:	jalr	a5
+pm_check_state	400409ce	LOAD table ptr	400409ce:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+pm_check_state	400409d2	LOAD slot 336	400409d2:	lw	a5,336(a5)
+pm_check_state	400409d6	CALL slot 336	400409d6:	jalr	a5
+pm_check_state	400409dc	LOAD table ptr	400409dc:	lw	a5,-1704(s1)
+pm_check_state	400409e0	LOAD slot 572	400409e0:	lw	a5,572(a5)
+pm_check_state	400409e4	CALL slot 572	400409e4:	jalr	a5
+pm_tbtt_process	40040a42	LOAD table ptr	40040a42:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+pm_tbtt_process	40040a48	LOAD slot 612	40040a48:	lw	a5,612(a5)
+pm_tbtt_process	40040a4c	CALL slot 612	40040a4c:	jalr	a5
+pm_parse_beacon	40040dc2	LOAD table ptr	40040dc2:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pm_parse_beacon	40040dc6	LOAD slot 776	40040dc6:	lw	a5,776(a5)
+pm_parse_beacon	40040dcc	CALL slot 776	40040dcc:	jalr	a5
+pm_parse_beacon	40040e18	LOAD table ptr	40040e18:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pm_parse_beacon	40040e1c	LOAD slot 776	40040e1c:	lw	a5,776(a5)
+pm_parse_beacon	40040e22	CALL slot 776	40040e22:	jalr	a5
+pm_process_tim	40040f1a	LOAD table ptr	40040f1a:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+pm_process_tim	40040f22	LOAD slot 672	40040f22:	lw	a5,672(a5)
+pm_process_tim	40040f40	CALL slot 672	40040f40:	jalr	a5
+pm_process_tim	40040f66	LOAD table ptr	40040f66:	lw	a5,-1704(s3)
+pm_process_tim	40040f70	LOAD slot 656	40040f70:	lw	a5,656(a5)
+pm_process_tim	40040f78	CALL slot 656	40040f78:	jalr	a5
+pm_process_tim	40040fa4	LOAD table ptr	40040fa4:	lw	a5,-1704(s3)
+pm_process_tim	40040fac	LOAD slot 636	40040fac:	lw	a5,636(a5)
+pm_process_tim	40040fb0	CALL slot 636	40040fb0:	jalr	a5
+pm_rx_beacon_process	40041136	LOAD table ptr	40041136:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+pm_rx_beacon_process	4004113a	LOAD slot 748	4004113a:	lw	a5,748(a5)
+pm_rx_beacon_process	4004113e	CALL slot 748	4004113e:	jalr	a5
+pm_rx_beacon_process	40041144	LOAD table ptr	40041144:	lw	a5,-1704(s1)
+pm_rx_beacon_process	40041148	LOAD slot 668	40041148:	lw	a5,668(a5)
+pm_rx_beacon_process	4004114c	CALL slot 668	4004114c:	jalr	a5
+pm_rx_data_process	400411c0	LOAD table ptr	400411c0:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+pm_rx_data_process	400411c8	LOAD slot 612	400411c8:	lw	a5,612(a5)
+pm_rx_data_process	400411d0	CALL slot 612	400411d0:	jalr	a5
+pm_rx_data_process	400411f8	LOAD table ptr	400411f8:	lw	a3,-1704(s0)
+pm_rx_data_process	400411fe	LOAD slot 580	400411fe:	lw	t1,580(a3)
+pm_rx_data_process	4004120e	CALL slot 580	4004120e:	jr	t1
+pm_rx_data_process	40041218	LOAD slot 576	40041218:	lw	a5,576(a3)
+pm_rx_data_process	4004121c	CALL slot 576	4004121c:	jalr	a5
+pm_on_tbtt	40041292	LOAD table ptr	40041292:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pm_on_tbtt	40041298	LOAD slot 632	40041298:	lw	t1,632(a5)
+pm_on_tbtt	4004129c	CALL slot 632	4004129c:	jr	t1
+pm_on_beacon_rx	400412ac	LOAD table ptr	400412ac:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+pm_on_beacon_rx	400412b8	LOAD slot 752	400412b8:	lw	a5,752(a5)
+pm_on_beacon_rx	400412da	CALL slot 752	400412da:	jalr	a5
+pm_on_beacon_rx	40041316	LOAD table ptr	40041316:	lw	a5,-1704(s0)
+pm_on_beacon_rx	4004131c	LOAD slot 648	4004131c:	lw	a5,648(a5)
+pm_on_beacon_rx	40041320	CALL slot 648	40041320:	jalr	a5
+pm_on_beacon_rx	4004133a	LOAD table ptr	4004133a:	lw	a5,-1704(s0)
+pm_on_beacon_rx	40041340	LOAD slot 652	40041340:	lw	a5,652(a5)
+pm_on_beacon_rx	40041344	CALL slot 652	40041344:	jalr	a5
+pm_on_beacon_rx	40041364	LOAD table ptr	40041364:	lw	a5,-1704(s0)
+pm_on_beacon_rx	40041368	LOAD slot 640	40041368:	lw	a5,640(a5)
+pm_on_beacon_rx	4004136c	CALL slot 640	4004136c:	jalr	a5
+pm_on_beacon_rx	4004136e	LOAD table ptr	4004136e:	lw	a5,-1704(s0)
+pm_on_beacon_rx	40041374	LOAD slot 644	40041374:	lw	a5,644(a5)
+pm_on_beacon_rx	40041378	CALL slot 644	40041378:	jalr	a5
+pm_on_data_rx	400413de	LOAD table ptr	400413de:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+pm_on_data_rx	400413e6	LOAD slot 424	400413e6:	lw	a5,424(a5)
+pm_on_data_rx	400413ec	CALL slot 424	400413ec:	jalr	a5
+pm_on_data_rx	400413f2	LOAD table ptr	400413f2:	lw	a5,-1704(s0)
+pm_on_data_rx	40041400	LOAD slot 676	40041400:	lw	t1,676(a5)
+pm_on_data_rx	4004140e	CALL slot 676	4004140e:	jr	t1
+pm_tx_data_done_process	40041448	LOAD table ptr	40041448:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+pm_tx_data_done_process	4004144c	LOAD slot 748	4004144c:	lw	a5,748(a5)
+pm_tx_data_done_process	40041450	CALL slot 748	40041450:	jalr	a5
+pm_tx_data_done_process	40041452	LOAD table ptr	40041452:	lw	a5,-1704(s0)
+pm_tx_data_done_process	40041458	LOAD slot 768	40041458:	lw	a5,768(a5)
+pm_tx_data_done_process	4004145c	CALL slot 768	4004145c:	jalr	a5
+pm_tx_data_done_process	40041468	LOAD table ptr	40041468:	lw	a5,-1704(s0)
+pm_tx_data_done_process	4004147c	LOAD slot 684	4004147c:	lw	a5,684(a5)
+pm_tx_data_done_process	40041480	CALL slot 684	40041480:	jalr	a5
+pm_tx_data_done_process	40041482	LOAD table ptr	40041482:	lw	a5,-1704(s0)
+pm_tx_data_done_process	40041486	LOAD slot 612	40041486:	lw	a5,612(a5)
+pm_tx_data_done_process	4004148a	CALL slot 612	4004148a:	jalr	a5
+pm_tx_data_done_process	400414a6	LOAD table ptr	400414a6:	lw	a5,-1704(s0)
+pm_tx_data_done_process	400414b0	LOAD slot 564	400414b0:	lw	t1,564(a5)
+pm_tx_data_done_process	400414b6	CALL slot 564	400414b6:	jr	t1
+ppCalFrameTimes	40041760	LOAD table ptr	40041760:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ppCalFrameTimes	40041764	LOAD slot 300	40041764:	lw	a5,300(a5)
+ppCalFrameTimes	40041768	CALL slot 300	40041768:	jalr	a5
+ppTxPkt	40041a34	LOAD table ptr	40041a34:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+ppTxPkt	40041a3c	LOAD slot 488	40041a3c:	lw	a5,488(a5)
+ppTxPkt	40041a4a	CALL slot 488	40041a4a:	jalr	a5
+ppTxPkt	40041a50	LOAD table ptr	40041a50:	lw	a5,-1704(s3)
+ppTxPkt	40041a5a	LOAD slot 304	40041a5a:	lw	a5,304(a5)
+ppTxPkt	40041a5e	CALL slot 304	40041a5e:	jalr	a5
+ppGetTxframe	40041bb4	LOAD table ptr	40041bb4:	lw	a5,-1704(a4) # 3fcdf958 <pp_wdev_funcs>
+ppGetTxframe	40041bbe	LOAD slot 108	40041bbe:	lw	a1,108(a5)
+ppGetTxframe	40041bf8	CALL slot 108	40041bf8:	jalr	a1
+ppGetTxframe	40041c2e	LOAD table ptr	40041c2e:	lw	a5,-1704(s2)
+ppGetTxframe	40041c38	LOAD slot 124	40041c38:	lw	a5,124(a5)
+ppGetTxframe	40041c3a	CALL slot 124	40041c3a:	jalr	a5
+ppSearchTxframe	40041c66	LOAD table ptr	40041c66:	lw	a5,-1704(s3) # 3fcdf958 <pp_wdev_funcs>
+ppSearchTxframe	40041c82	LOAD slot 312	40041c82:	lw	t1,312(a5)
+ppSearchTxframe	40041c8a	CALL slot 312	40041c8a:	jr	t1
+ppSearchTxframe	40041c8c	LOAD slot 316	40041c8c:	lw	a5,316(a5)
+ppSearchTxframe	40041c96	CALL slot 316	40041c96:	jalr	a5
+ppSelectNextQueue	40041dfa	LOAD table ptr	40041dfa:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ppSelectNextQueue	40041e02	LOAD slot 320	40041e02:	lw	a5,320(a5)
+ppSelectNextQueue	40041e06	CALL slot 320	40041e06:	jalr	a5
+ppMapTxQueue	40042036	LOAD table ptr	40042036:	lw	a5,-1704(s3) # 3fcdf958 <pp_wdev_funcs>
+ppMapTxQueue	4004203e	LOAD slot 324	4004203e:	lw	a5,324(a5)
+ppMapTxQueue	40042042	CALL slot 324	40042042:	jalr	a5
+ppMapTxQueue	40042068	LOAD table ptr	40042068:	lw	a2,-1704(s3)
+ppMapTxQueue	40042096	LOAD slot 328	40042096:	lw	a5,328(a2)
+ppMapTxQueue	4004209c	CALL slot 328	4004209c:	jalr	a5
+ppAMPDU2Normal	400421ec	LOAD table ptr	400421ec:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+ppAMPDU2Normal	400421f2	LOAD slot 16	400421f2:	lw	a5,16(a5)
+ppAMPDU2Normal	400421f4	CALL slot 16	400421f4:	jalr	a5
+ppAMPDU2Normal	400421f6	LOAD table ptr	400421f6:	lw	a5,-1704(s1)
+ppAMPDU2Normal	400421fc	LOAD slot 148	400421fc:	lw	a5,148(a5)
+ppAMPDU2Normal	40042200	CALL slot 148	40042200:	jalr	a5
+ppProcessTxQ	400422cc	LOAD table ptr	400422cc:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+ppProcessTxQ	400422d4	LOAD slot 220	400422d4:	lw	a5,220(a5)
+ppProcessTxQ	400422dc	CALL slot 220	400422dc:	jalr	a5
+ppAssembleAMPDU	400425b4	LOAD table ptr	400425b4:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+ppAssembleAMPDU	400425bc	LOAD slot 348	400425bc:	lw	a5,348(a5)
+ppAssembleAMPDU	400425c0	CALL slot 348	400425c0:	jalr	a5
+ppAssembleAMPDU	400425c2	LOAD table ptr	400425c2:	lw	a5,-1704(s2)
+ppAssembleAMPDU	400425c8	LOAD slot 148	400425c8:	lw	a5,148(a5)
+ppAssembleAMPDU	400425cc	CALL slot 148	400425cc:	jalr	a5
+ppCalTxAMPDULength	4004267a	LOAD table ptr	4004267a:	lw	a2,-1704(s11) # 3fcdf958 <pp_wdev_funcs>
+ppCalTxAMPDULength	40042690	LOAD slot 340	40042690:	lw	t5,340(a2)
+ppCalTxAMPDULength	4004269c	CALL slot 340	4004269c:	jalr	t5
+ppCalTxAMPDULength	400426d8	LOAD table ptr	400426d8:	lw	a4,-1704(s11)
+ppCalTxAMPDULength	400426dc	LOAD slot 188	400426dc:	lw	a4,188(a4)
+ppCalTxAMPDULength	400426e0	CALL slot 188	400426e0:	jalr	a4
+ppCalTxAMPDULength	40042750	LOAD table ptr	40042750:	lw	a4,-1704(s4)
+ppCalTxAMPDULength	40042758	LOAD table ptr	40042758:	lw	a4,-1704(s4)
+ppCalTxAMPDULength	4004275e	LOAD slot 188	4004275e:	lw	a4,188(a4)
+ppCalTxAMPDULength	40042762	CALL slot 188	40042762:	jalr	a4
+ppCalTxAMPDULength	4004277c	LOAD table ptr	4004277c:	lw	a4,-1704(s4)
+ppCalTxAMPDULength	40042784	LOAD slot 344	40042784:	lw	a4,344(a4)
+ppCalTxAMPDULength	4004278c	CALL slot 344	4004278c:	jalr	a4
+ppResortTxAMPDU	400428c8	LOAD table ptr	400428c8:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+ppResortTxAMPDU	400428d0	LOAD slot 108	400428d0:	lw	a5,108(a5)
+ppResortTxAMPDU	400428fa	CALL slot 108	400428fa:	jalr	a5
+ppResortTxAMPDU	400429a4	LOAD table ptr	400429a4:	lw	a5,-1704(s0)
+ppResortTxAMPDU	400429aa	LOAD slot 188	400429aa:	lw	a5,188(a5)
+ppResortTxAMPDU	400429ae	CALL slot 188	400429ae:	jalr	a5
+ppResortTxAMPDU	400429ce	LOAD table ptr	400429ce:	lw	a5,-1704(s0)
+ppResortTxAMPDU	400429d8	LOAD slot 12	400429d8:	lw	a5,12(a5)
+ppResortTxAMPDU	400429e0	CALL slot 12	400429e0:	jalr	a5
+ppResortTxAMPDU	400429e2	LOAD table ptr	400429e2:	lw	a5,-1704(s0)
+ppResortTxAMPDU	400429ea	LOAD slot 20	400429ea:	lw	a5,20(a5)
+ppResortTxAMPDU	400429ec	CALL slot 20	400429ec:	jalr	a5
+ppResortTxAMPDU	400429f2	LOAD table ptr	400429f2:	lw	a5,-1704(s0)
+ppResortTxAMPDU	400429fa	LOAD slot 24	400429fa:	lw	a5,24(a5)
+ppResortTxAMPDU	400429fc	CALL slot 24	400429fc:	jalr	a5
+ppResortTxAMPDU	40042a2e	LOAD table ptr	40042a2e:	lw	a4,-1704(s0)
+ppResortTxAMPDU	40042a36	LOAD slot 352	40042a36:	lw	a4,352(a4)
+ppResortTxAMPDU	40042a4a	CALL slot 352	40042a4a:	jalr	a4
+ppResortTxAMPDU	40042a4c	LOAD table ptr	40042a4c:	lw	a5,-1704(s0)
+ppResortTxAMPDU	40042a54	LOAD slot 284	40042a54:	lw	a5,284(a5)
+ppResortTxAMPDU	40042a58	CALL slot 284	40042a58:	jalr	a5
+pp_process_hmac_waiting_txq	40042ca0	LOAD table ptr	40042ca0:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+pp_process_hmac_waiting_txq	40042ca8	LOAD slot 688	40042ca8:	lw	a5,688(a5)
+pp_process_hmac_waiting_txq	40042cac	CALL slot 688	40042cac:	jalr	a5
+ppTask	40042d90	LOAD table ptr	40042d90:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+ppTask	40042d94	LOAD slot 356	40042d94:	lw	a5,356(a5)
+ppTask	40042d9a	CALL slot 356	40042d9a:	jalr	a5
+esf_buf_recycle	40043014	LOAD table ptr	40043014:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+esf_buf_recycle	4004301a	LOAD slot 308	4004301a:	lw	a5,308(a5)
+esf_buf_recycle	4004301e	CALL slot 308	4004301e:	jalr	a5
+esf_buf_alloc_dynamic	40043100	LOAD table ptr	40043100:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+esf_buf_alloc_dynamic	40043106	LOAD slot 404	40043106:	lw	a5,404(a5)
+esf_buf_alloc	40043382	LOAD table ptr	40043382:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+esf_buf_alloc	40043390	LOAD slot 396	40043390:	lw	t1,396(a5)
+esf_buf_alloc	400433a2	CALL slot 396	400433a2:	jr	t1
+esf_buf_alloc	400433a8	LOAD table ptr	400433a8:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+esf_buf_alloc	400433ae	LOAD slot 400	400433ae:	lw	a5,400(a5)
+esf_buf_alloc	400433b2	CALL slot 400	400433b2:	jalr	a5
+ppRxProtoProc	4004346e	LOAD table ptr	4004346e:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ppRxProtoProc	4004347a	LOAD slot 420	4004347a:	lw	a5,420(a5)
+ppRxProtoProc	40043484	CALL slot 420	40043484:	jalr	a5
+ppRxProtoProc	40043490	LOAD table ptr	40043490:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+ppRxProtoProc	4004349a	LOAD slot 388	4004349a:	lw	a5,388(a5)
+ppRxProtoProc	4004349e	CALL slot 388	4004349e:	jalr	a5
+ppRxProtoProc	400434a4	LOAD table ptr	400434a4:	lw	a5,-1704(s2)
+ppRxProtoProc	400434aa	LOAD slot 416	400434aa:	lw	a5,416(a5)
+ppRxProtoProc	400434ae	CALL slot 416	400434ae:	jalr	a5
+ppRxProtoProc	400434e6	LOAD table ptr	400434e6:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+ppRxProtoProc	400434ee	LOAD slot 412	400434ee:	lw	a5,412(a5)
+ppRxProtoProc	400434f2	CALL slot 412	400434f2:	jalr	a5
+ppRxProtoProc	4004351a	LOAD table ptr	4004351a:	lw	a5,-1704(s2)
+ppRxProtoProc	40043522	LOAD slot 424	40043522:	lw	a5,424(a5)
+ppRxProtoProc	40043526	CALL slot 424	40043526:	jalr	a5
+ppRxProtoProc	40043536	LOAD table ptr	40043536:	lw	a5,-1704(s2)
+ppRxProtoProc	40043540	LOAD slot 428	40043540:	lw	a5,428(a5)
+ppRxProtoProc	4004354a	CALL slot 428	4004354a:	jalr	a5
+ppRxFragmentProc	40043598	LOAD table ptr	40043598:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ppRxFragmentProc	4004359c	LOAD slot 436	4004359c:	lw	a5,436(a5)
+ppRxFragmentProc	400435a0	CALL slot 436	400435a0:	jalr	a5
+ppRxFragmentProc	40043612	LOAD table ptr	40043612:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+ppRxFragmentProc	40043618	LOAD slot 412	40043618:	lw	a5,412(a5)
+ppRxFragmentProc	4004361c	CALL slot 412	4004361c:	jalr	a5
+ppRxFragmentProc	400436c6	LOAD table ptr	400436c6:	lw	a5,-1704(s7)
+ppRxFragmentProc	400437b0	LOAD table ptr	400437b0:	lw	a5,-1704(s7)
+ppRxFragmentProc	400437b6	LOAD slot 436	400437b6:	lw	a5,436(a5)
+ppRxFragmentProc	400437ba	CALL slot 436	400437ba:	jalr	a5
+ppRxFragmentProc	40043898	LOAD table ptr	40043898:	lw	a5,-1704(s7)
+ppRxFragmentProc	4004389e	LOAD slot 436	4004389e:	lw	a5,436(a5)
+ppRxFragmentProc	400438a2	CALL slot 436	400438a2:	jalr	a5
+ppRxFragmentProc	400438f6	LOAD table ptr	400438f6:	lw	a5,-1704(s7)
+ppRxFragmentProc	40043900	LOAD slot 492	40043900:	lw	a5,492(a5)
+ppRxFragmentProc	4004390a	CALL slot 492	4004390a:	jalr	a5
+ppRxFragmentProc	4004390e	LOAD table ptr	4004390e:	lw	a5,-1704(s7)
+ppRxFragmentProc	40043916	LOAD slot 160	40043916:	lw	a5,160(a5)
+ppRxFragmentProc	4004391e	CALL slot 160	4004391e:	jalr	a5
+ppRxFragmentProc	40043942	LOAD table ptr	40043942:	lw	a5,-1704(s7)
+ppRxFragmentProc	40043946	LOAD slot 436	40043946:	lw	a5,436(a5)
+ppRxFragmentProc	4004394a	CALL slot 436	4004394a:	jalr	a5
+ppRecycleRxPkt	400439d2	LOAD table ptr	400439d2:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+ppRecycleRxPkt	400439dc	LOAD slot 440	400439dc:	lw	a5,440(a5)
+ppRecycleRxPkt	400439e0	CALL slot 440	400439e0:	jalr	a5
+ppRecycleRxPkt	400439e2	LOAD table ptr	400439e2:	lw	a5,-1704(s1)
+ppRecycleRxPkt	400439ee	LOAD slot 304	400439ee:	lw	t1,304(a5)
+ppRecycleRxPkt	400439f4	CALL slot 304	400439f4:	jr	t1
+ppRxPkt	40043a56	LOAD table ptr	40043a56:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+ppRxPkt	40043a5a	LOAD slot 448	40043a5a:	lw	a5,448(a5)
+ppRxPkt	40043a5e	CALL slot 448	40043a5e:	jalr	a5
+ppProcTxDone	40043c16	LOAD table ptr	40043c16:	lw	a5,-1704(s11) # 3fcdf958 <pp_wdev_funcs>
+ppProcTxDone	40043c1a	LOAD slot 692	40043c1a:	lw	a5,692(a5)
+ppProcTxDone	40043c1e	CALL slot 692	40043c1e:	jalr	a5
+ppProcTxDone	40043c28	LOAD table ptr	40043c28:	lw	a5,-1704(s11)
+ppProcTxDone	40043c2c	LOAD slot 140	40043c2c:	lw	a5,140(a5)
+ppProcTxDone	40043c30	CALL slot 140	40043c30:	jalr	a5
+ppProcTxDone	40043c32	LOAD table ptr	40043c32:	lw	a5,-1704(s11)
+ppProcTxDone	40043c4a	LOAD slot 704	40043c4a:	lw	t1,704(a5)
+ppProcTxDone	40043c5c	CALL slot 704	40043c5c:	jr	t1
+ppDisableQueue	40043d90	LOAD table ptr	40043d90:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ppDisableQueue	40043d96	LOAD slot 324	40043d96:	lw	t1,324(a5)
+ppDisableQueue	40043d9a	CALL slot 324	40043d9a:	jr	t1
+ppProcessWaitingQueue	40043dc6	LOAD table ptr	40043dc6:	lw	a5,-1704(s4) # 3fcdf958 <pp_wdev_funcs>
+ppProcessWaitingQueue	40043dcc	LOAD slot 708	40043dcc:	lw	a5,708(a5)
+ppProcessWaitingQueue	40043dd0	CALL slot 708	40043dd0:	jalr	a5
+ppMapWaitTxq	40043ee4	LOAD table ptr	40043ee4:	lw	a5,-1704(s7) # 3fcdf958 <pp_wdev_funcs>
+ppMapWaitTxq	40043ee8	LOAD slot 4	40043ee8:	lw	a5,4(a5)
+ppMapWaitTxq	40043eea	CALL slot 4	40043eea:	jalr	a5
+ppMapWaitTxq	40043ef4	LOAD table ptr	40043ef4:	lw	a5,-1704(s7)
+ppMapWaitTxq	40043f00	LOAD slot 208	40043f00:	lw	a5,208(a5)
+ppMapWaitTxq	40043f0c	CALL slot 208	40043f0c:	jalr	a5
+TRC_PER_IS_GOOD	40043f8e	LOAD table ptr	40043f8e:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_PER_IS_GOOD	40043f9c	LOAD slot 56	40043f9c:	lw	a5,56(a5)
+TRC_PER_IS_GOOD	40043fa8	CALL slot 56	40043fa8:	jalr	a5
+rcUpSched	40043ff4	LOAD table ptr	40043ff4:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+rcUpSched	40043ffc	LOAD slot 40	40043ffc:	lw	a5,40(a5)
+rcUpSched	40044002	CALL slot 40	40044002:	jalr	a5
+rcGetSched	40044082	LOAD table ptr	40044082:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+rcGetSched	40044086	LOAD slot 92	40044086:	lw	a5,92(a5)
+rcGetSched	40044088	CALL slot 92	40044088:	jalr	a5
+rcGetSched	400440f0	LOAD table ptr	400440f0:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+rcGetSched	400440f4	LOAD slot 96	400440f4:	lw	a5,96(a5)
+rcGetSched	400440f6	CALL slot 96	400440f6:	jalr	a5
+rcClearCurSched	4004419c	LOAD table ptr	4004419c:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+rcClearCurSched	400441a2	LOAD slot 44	400441a2:	lw	a5,44(a5)
+rcClearCurSched	400441a4	CALL slot 44	400441a4:	jalr	a5
+rcLowerSched	400441be	LOAD table ptr	400441be:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+rcLowerSched	400441c6	LOAD slot 40	400441c6:	lw	a5,40(a5)
+rcLowerSched	400441d0	CALL slot 40	400441d0:	jalr	a5
+rcTxUpdatePer	40044260	LOAD table ptr	40044260:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+rcTxUpdatePer	40044266	LOAD slot 36	40044266:	lw	t1,36(a5)
+rcTxUpdatePer	4004426a	CALL slot 36	4004426a:	jr	t1
+rcUpdateTxDone	400442d2	LOAD table ptr	400442d2:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+rcUpdateTxDone	400442da	LOAD slot 28	400442da:	lw	a5,28(a5)
+rcUpdateTxDone	400442dc	CALL slot 28	400442dc:	jalr	a5
+rcUpdateTxDone	400442de	LOAD table ptr	400442de:	lw	a5,-1704(s2)
+rcUpdateTxDone	400442e6	LOAD slot 32	400442e6:	lw	t1,32(a5)
+rcUpdateTxDone	400442f6	CALL slot 32	400442f6:	jr	t1
+rcUpdateTxDone	40044306	LOAD table ptr	40044306:	lw	a4,-1704(a4) # 3fcdf958 <pp_wdev_funcs>
+rcUpdateTxDone	4004430e	LOAD slot 32	4004430e:	lw	t1,32(a4)
+rcUpdateRate	400444e8	LOAD table ptr	400444e8:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+rcUpdateRate	400444f0	LOAD slot 84	400444f0:	lw	a5,84(a5)
+rcUpdateRate	40044500	CALL slot 84	40044500:	jalr	a5
+rcUpdateRate	4004451a	LOAD table ptr	4004451a:	lw	a5,-1704(s1)
+rcUpdateRate	40044522	LOAD slot 84	40044522:	lw	a5,84(a5)
+rcUpdateRate	40044524	CALL slot 84	40044524:	jalr	a5
+rcUpdateRate	40044526	LOAD table ptr	40044526:	lw	a5,-1704(s1)
+rcUpdateRate	4004452e	LOAD slot 20	4004452e:	lw	a5,20(a5)
+rcUpdateRate	40044530	CALL slot 20	40044530:	jalr	a5
+rcUpdateRate	40044556	LOAD table ptr	40044556:	lw	a5,-1704(s1)
+rcUpdateRate	4004455a	LOAD slot 40	4004455a:	lw	a5,40(a5)
+rcUpdateRate	4004455c	CALL slot 40	4004455c:	jalr	a5
+rcUpdateRate	40044580	LOAD table ptr	40044580:	lw	a5,-1704(s1)
+rcUpdateRate	40044596	LOAD slot 44	40044596:	lw	t1,44(a5)
+rcUpdateRate	4004459c	CALL slot 44	4004459c:	jr	t1
+TRC_AMPDU_PER_DOWN_THRESHOLD	4004475a	LOAD table ptr	4004475a:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_DOWN_THRESHOLD	40044760	LOAD slot 56	40044760:	lw	a5,56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	40044766	CALL slot 56	40044766:	jalr	a5
+TRC_AMPDU_PER_DOWN_THRESHOLD	4004477a	LOAD table ptr	4004477a:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_DOWN_THRESHOLD	40044780	LOAD slot 56	40044780:	lw	a5,56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	40044786	CALL slot 56	40044786:	jalr	a5
+TRC_AMPDU_PER_DOWN_THRESHOLD	40044792	LOAD table ptr	40044792:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_DOWN_THRESHOLD	40044798	LOAD slot 56	40044798:	lw	a5,56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447a0	LOAD table ptr	400447a0:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447a6	LOAD slot 56	400447a6:	lw	a5,56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447ae	LOAD table ptr	400447ae:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447b8	LOAD slot 56	400447b8:	lw	a5,56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447ba	CALL slot 56	400447ba:	jalr	a5
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447c6	LOAD table ptr	400447c6:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447d0	LOAD slot 56	400447d0:	lw	a5,56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	400447d2	CALL slot 56	400447d2:	jalr	a5
+trc_onAmpduOp	40044862	LOAD table ptr	40044862:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+trc_onAmpduOp	4004486a	LOAD slot 64	4004486a:	lw	a5,64(a5)
+trc_onAmpduOp	4004486c	CALL slot 64	4004486c:	jalr	a5
+trc_onAmpduOp	4004488e	LOAD table ptr	4004488e:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+trc_onAmpduOp	40044896	LOAD slot 60	40044896:	lw	a5,60(a5)
+trc_onAmpduOp	40044898	CALL slot 60	40044898:	jalr	a5
+trc_onAmpduOp	4004489a	LOAD table ptr	4004489a:	lw	a5,-1704(s2)
+trc_onAmpduOp	400448a2	LOAD slot 64	400448a2:	lw	a5,64(a5)
+trc_onAmpduOp	400448a4	CALL slot 64	400448a4:	jalr	a5
+trc_onAmpduOp	400448c4	LOAD table ptr	400448c4:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+trc_onAmpduOp	400448d2	LOAD slot 64	400448d2:	lw	t1,64(a5)
+trc_onAmpduOp	400448da	CALL slot 64	400448da:	jr	t1
+rcAmpduLowerRate	400449b0	LOAD table ptr	400449b0:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+rcAmpduLowerRate	400449bc	LOAD slot 52	400449bc:	lw	a5,52(a5)
+rcAmpduLowerRate	400449c0	CALL slot 52	400449c0:	jalr	a5
+rcAmpduLowerRate	400449d2	LOAD table ptr	400449d2:	lw	a5,-1704(s1)
+rcAmpduLowerRate	400449da	LOAD slot 60	400449da:	lw	a5,60(a5)
+rcAmpduLowerRate	400449e0	CALL slot 60	400449e0:	jalr	a5
+rcAmpduLowerRate	400449e2	LOAD table ptr	400449e2:	lw	a5,-1704(s1)
+rcAmpduLowerRate	400449ea	LOAD slot 64	400449ea:	lw	a5,64(a5)
+rcAmpduLowerRate	400449ec	CALL slot 64	400449ec:	jalr	a5
+rcAmpduLowerRate	400449fa	LOAD table ptr	400449fa:	lw	a5,-1704(s1)
+rcAmpduLowerRate	40044a04	LOAD slot 40	40044a04:	lw	a5,40(a5)
+rcAmpduLowerRate	40044a06	CALL slot 40	40044a06:	jalr	a5
+rcAmpduLowerRate	40044a18	LOAD table ptr	40044a18:	lw	a5,-1704(s1)
+rcAmpduLowerRate	40044a20	LOAD slot 68	40044a20:	lw	a5,68(a5)
+rcAmpduLowerRate	40044a22	CALL slot 68	40044a22:	jalr	a5
+TRC_AMPDU_PER_UP_THRESHOLD	40044ab8	LOAD table ptr	40044ab8:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_UP_THRESHOLD	40044abe	LOAD slot 56	40044abe:	lw	a5,56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	40044ac4	CALL slot 56	40044ac4:	jalr	a5
+TRC_AMPDU_PER_UP_THRESHOLD	40044ad8	LOAD table ptr	40044ad8:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_UP_THRESHOLD	40044ade	LOAD slot 56	40044ade:	lw	a5,56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	40044ae6	LOAD table ptr	40044ae6:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_UP_THRESHOLD	40044aec	LOAD slot 56	40044aec:	lw	a5,56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	40044af4	LOAD table ptr	40044af4:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_UP_THRESHOLD	40044afa	LOAD slot 56	40044afa:	lw	a5,56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	40044b02	LOAD table ptr	40044b02:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_UP_THRESHOLD	40044b08	LOAD slot 56	40044b08:	lw	a5,56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	40044b10	LOAD table ptr	40044b10:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+TRC_AMPDU_PER_UP_THRESHOLD	40044b1a	LOAD slot 56	40044b1a:	lw	a5,56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	40044b1c	CALL slot 56	40044b1c:	jalr	a5
+rcampduuprate	40044b66	LOAD table ptr	40044b66:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+rcampduuprate	40044b6e	LOAD slot 76	40044b6e:	lw	s2,76(a5) # 6003504c <SPIMEM0+0x3204c>
+rcampduuprate	40044b72	LOAD slot 80	40044b72:	lw	a5,80(a5)
+rcampduuprate	40044b74	CALL slot 80	40044b74:	jalr	a5
+rcampduuprate	40044b7a	CALL slot 76	40044b7a:	jalr	s2
+rcampduuprate	40044b7c	LOAD table ptr	40044b7c:	lw	a5,-1704(s1)
+rcampduuprate	40044b8a	LOAD slot 72	40044b8a:	lw	t1,72(a5)
+rcampduuprate	40044b90	CALL slot 72	40044b90:	jr	t1
+rcUpdateTxDoneAmpdu2	40044bba	LOAD table ptr	40044bba:	lw	a5,-1704(s3) # 3fcdf958 <pp_wdev_funcs>
+rcUpdateTxDoneAmpdu2	40044bc4	LOAD slot 20	40044bc4:	lw	a5,20(a5)
+rcUpdateTxDoneAmpdu2	40044bd0	CALL slot 20	40044bd0:	jalr	a5
+rcUpdateTxDoneAmpdu2	40044c06	LOAD table ptr	40044c06:	lw	a5,-1704(s3)
+rcUpdateTxDoneAmpdu2	40044c10	LOAD slot 28	40044c10:	lw	a5,28(a5)
+rcUpdateTxDoneAmpdu2	40044c12	CALL slot 28	40044c12:	jalr	a5
+ic_get_trc	40044ef4	LOAD table ptr	40044ef4:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ic_get_trc	40044ef8	LOAD slot 552	40044ef8:	lw	t1,552(a5)
+ic_get_trc	40044efc	CALL slot 552	40044efc:	jr	t1
+lmacProcessRxSucData	40044f58	LOAD table ptr	40044f58:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacProcessRxSucData	40044f60	LOAD slot 4	40044f60:	lw	t1,4(a5)
+lmacProcessRxSucData	40044f64	CALL slot 4	40044f64:	jr	t1
+lmacPostTxComplete	40044f6a	LOAD table ptr	40044f6a:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacPostTxComplete	40044f72	LOAD slot 4	40044f72:	lw	t1,4(a5)
+lmacPostTxComplete	40044f76	CALL slot 4	40044f76:	jr	t1
+lmacProcessAllTxTimeout	40044f7c	LOAD table ptr	40044f7c:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacProcessAllTxTimeout	40044f84	LOAD slot 4	40044f84:	lw	t1,4(a5)
+lmacProcessAllTxTimeout	40044f88	CALL slot 4	40044f88:	jr	t1
+lmacProcessCollisions	40044f8e	LOAD table ptr	40044f8e:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+lmacProcessCollisions	40044f96	LOAD slot 4	40044f96:	lw	t1,4(a5)
+lmacProcessCollisions	40044f9a	CALL slot 4	40044f9a:	jr	t1
+wDev_ProcessFiq	40044fbe	LOAD table ptr	40044fbe:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+wDev_ProcessFiq	40044fc2	LOAD slot 544	40044fc2:	lw	a5,544(a5)
+wDev_ProcessFiq	40044fc6	CALL slot 544	40044fc6:	jalr	a5
+wDev_ProcessFiq	40044fd8	LOAD table ptr	40044fd8:	lw	a5,-1704(s2)
+wDev_ProcessFiq	40044fe4	LOAD slot 712	40044fe4:	lw	a5,712(a5)
+wDev_ProcessFiq	40044fee	CALL slot 712	40044fee:	jalr	a5
+wDev_ProcessFiq	40044ff6	LOAD table ptr	40044ff6:	lw	a5,-1704(s2)
+wDev_ProcessFiq	40044ffc	LOAD slot 4	40044ffc:	lw	a5,4(a5)
+wDev_ProcessFiq	40044ffe	CALL slot 4	40044ffe:	jalr	a5
+wDev_ProcessFiq	40045006	LOAD table ptr	40045006:	lw	a5,-1704(s2)
+wDev_ProcessFiq	4004500c	LOAD slot 4	4004500c:	lw	a5,4(a5)
+wDev_ProcessFiq	4004500e	CALL slot 4	4004500e:	jalr	a5
+wDev_ProcessFiq	40045018	LOAD table ptr	40045018:	lw	a5,-1704(s2)
+wDev_ProcessFiq	40045020	LOAD slot 4	40045020:	lw	a5,4(a5)
+wDev_ProcessFiq	40045022	CALL slot 4	40045022:	jalr	a5
+wDev_ProcessFiq	4004502c	LOAD table ptr	4004502c:	lw	a5,-1704(s2)
+wDev_ProcessFiq	40045034	LOAD slot 4	40045034:	lw	a5,4(a5)
+wDev_ProcessFiq	40045036	CALL slot 4	40045036:	jalr	a5
+wDev_DiscardFrame	40045214	LOAD table ptr	40045214:	lw	a4,-1704(a4) # 3fcdf958 <pp_wdev_funcs>
+wDev_DiscardFrame	4004521e	LOAD slot 440	4004521e:	lw	t1,440(a4)
+wDev_DiscardFrame	40045222	CALL slot 440	40045222:	jr	t1
+wdev_mac_reg_load	4004523e	LOAD table ptr	4004523e:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+wdev_mac_reg_load	40045246	LOAD slot 536	40045246:	lw	a5,536(a5)
+wdev_mac_reg_load	40045258	CALL slot 536	40045258:	jalr	a5
+wdev_mac_reg_load	4004525a	LOAD table ptr	4004525a:	lw	a5,-1704(s1)
+wdev_mac_reg_load	40045266	LOAD slot 536	40045266:	lw	a5,536(a5)
+wdev_mac_reg_load	40045270	CALL slot 536	40045270:	jalr	a5
+wdev_mac_reg_load	40045272	LOAD table ptr	40045272:	lw	a5,-1704(s1)
+wdev_mac_reg_load	4004527e	LOAD slot 536	4004527e:	lw	a5,536(a5)
+wdev_mac_reg_load	40045288	CALL slot 536	40045288:	jalr	a5
+wdev_mac_reg_load	4004528a	LOAD table ptr	4004528a:	lw	a5,-1704(s1)
+wdev_mac_reg_load	40045296	LOAD slot 536	40045296:	lw	a5,536(a5)
+wdev_mac_reg_load	4004529e	CALL slot 536	4004529e:	jalr	a5
+wdev_mac_reg_load	400452a0	LOAD table ptr	400452a0:	lw	a5,-1704(s1)
+wdev_mac_reg_load	400452ac	LOAD slot 536	400452ac:	lw	a5,536(a5)
+wdev_mac_reg_load	400452b4	CALL slot 536	400452b4:	jalr	a5
+wdev_mac_reg_load	400452b6	LOAD table ptr	400452b6:	lw	a5,-1704(s1)
+wdev_mac_reg_load	400452c8	LOAD slot 536	400452c8:	lw	t1,536(a5)
+wdev_mac_reg_load	400452d8	CALL slot 536	400452d8:	jr	t1
+wdev_mac_reg_store	400452e2	LOAD table ptr	400452e2:	lw	a5,-1704(s0) # 3fcdf958 <pp_wdev_funcs>
+wdev_mac_reg_store	400452ea	LOAD slot 532	400452ea:	lw	a5,532(a5)
+wdev_mac_reg_store	400452fa	CALL slot 532	400452fa:	jalr	a5
+wdev_mac_reg_store	400452fc	LOAD table ptr	400452fc:	lw	a5,-1704(s0)
+wdev_mac_reg_store	40045308	LOAD slot 532	40045308:	lw	a5,532(a5)
+wdev_mac_reg_store	40045312	CALL slot 532	40045312:	jalr	a5
+wdev_mac_reg_store	40045314	LOAD table ptr	40045314:	lw	a5,-1704(s0)
+wdev_mac_reg_store	40045320	LOAD slot 532	40045320:	lw	a5,532(a5)
+wdev_mac_reg_store	4004532a	CALL slot 532	4004532a:	jalr	a5
+wdev_mac_reg_store	4004532c	LOAD table ptr	4004532c:	lw	a5,-1704(s0)
+wdev_mac_reg_store	40045338	LOAD slot 532	40045338:	lw	a5,532(a5)
+wdev_mac_reg_store	40045340	CALL slot 532	40045340:	jalr	a5
+wdev_mac_reg_store	40045342	LOAD table ptr	40045342:	lw	a5,-1704(s0)
+wdev_mac_reg_store	4004534e	LOAD slot 532	4004534e:	lw	a5,532(a5)
+wdev_mac_reg_store	40045356	CALL slot 532	40045356:	jalr	a5
+wdev_mac_reg_store	40045358	LOAD table ptr	40045358:	lw	a5,-1704(s0)
+wdev_mac_reg_store	40045366	LOAD slot 532	40045366:	lw	t1,532(a5)
+wdev_mac_reg_store	4004537a	CALL slot 532	4004537a:	jr	t1
+wdev_mac_wakeup	4004548e	LOAD table ptr	4004548e:	lw	a5,-1704(s3) # 3fcdf958 <pp_wdev_funcs>
+wdev_mac_wakeup	40045494	LOAD slot 516	40045494:	lw	a5,516(a5)
+wdev_mac_wakeup	4004549a	CALL slot 516	4004549a:	jalr	a5
+wdev_mac_wakeup	400454a4	LOAD table ptr	400454a4:	lw	a5,-1704(s3)
+wdev_mac_wakeup	400454a8	LOAD slot 524	400454a8:	lw	a5,524(a5)
+wdev_mac_wakeup	400454ac	CALL slot 524	400454ac:	jalr	a5
+wdev_mac_sleep	40045534	LOAD table ptr	40045534:	lw	a5,-1704(s2) # 3fcdf958 <pp_wdev_funcs>
+wdev_mac_sleep	4004553c	LOAD slot 540	4004553c:	lw	a5,540(a5)
+wdev_mac_sleep	40045540	CALL slot 540	40045540:	jalr	a5
+wDev_IndicateFrame	40045600	LOAD table ptr	40045600:	lw	a3,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+wDev_IndicateFrame	4004560c	LOAD slot 460	4004560c:	lw	t1,460(a3)
+wDev_IndicateFrame	40045630	CALL slot 460	40045630:	jr	t1
+wDev_IndicateFrame	40045646	LOAD slot 392	40045646:	lw	a3,392(a3)
+wDev_IndicateFrame	40045668	CALL slot 392	40045668:	jalr	a3
+wDev_ProcessRxSucData	400458f4	LOAD table ptr	400458f4:	lw	a5,-1704(s8) # 3fcdf958 <pp_wdev_funcs>
+wDev_ProcessRxSucData	400458fc	LOAD slot 464	400458fc:	lw	a5,464(a5)
+wDev_ProcessRxSucData	40045912	CALL slot 464	40045912:	jalr	a5
+wDev_ProcessRxSucData	40045966	LOAD table ptr	40045966:	lw	a5,-1704(s8)
+wDev_ProcessRxSucData	4004597e	LOAD slot 460	4004597e:	lw	t1,460(a5)
+wDev_ProcessRxSucData	4004598c	CALL slot 460	4004598c:	jr	t1
+ieee80211_output_pending_eb	40045e6a	LOAD table ptr	40045e6a:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+ieee80211_output_pending_eb	40045e74	LOAD slot 172	40045e74:	lw	a5,172(a5)
+ieee80211_output_pending_eb	40045e78	CALL slot 172	40045e78:	jalr	a5
+ic_ebuf_alloc	400460b0	LOAD table ptr	400460b0:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ic_ebuf_alloc	400460b4	LOAD slot 392	400460b4:	lw	t1,392(a5)
+ic_ebuf_alloc	400460b8	CALL slot 392	400460b8:	jr	t1
+ic_ebuf_recycle_tx	400460be	LOAD table ptr	400460be:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ic_ebuf_recycle_tx	400460c2	LOAD slot 304	400460c2:	lw	t1,304(a5)
+ic_ebuf_recycle_tx	400460c6	CALL slot 304	400460c6:	jr	t1
+ieee80211_output_process	400461e4	LOAD table ptr	400461e4:	lw	a4,-1704(s7) # 3fcdf958 <pp_wdev_funcs>
+ieee80211_output_process	400461e8	LOAD slot 688	400461e8:	lw	a4,688(a4)
+ieee80211_output_process	400461ec	CALL slot 688	400461ec:	jalr	a4
+ieee80211_set_tx_desc	400469aa	LOAD table ptr	400469aa:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ieee80211_set_tx_desc	400469ae	LOAD slot 548	400469ae:	lw	a5,548(a5)
+ieee80211_set_tx_desc	400469b2	CALL slot 548	400469b2:	jalr	a5
+ic_ebuf_recycle_rx	40046a1e	LOAD table ptr	40046a1e:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+ic_ebuf_recycle_rx	40046a22	LOAD slot 436	40046a22:	lw	t1,436(a5)
+ic_ebuf_recycle_rx	40046a26	CALL slot 436	40046a26:	jr	t1
+sta_input	40046eb2	LOAD table ptr	40046eb2:	lw	a4,-1704(a4) # 3fcdf958 <pp_wdev_funcs>
+sta_input	40046ebc	LOAD slot 680	40046ebc:	lw	a4,680(a4)
+sta_input	40046ec0	CALL slot 680	40046ec0:	jalr	a4
+wifi_rf_phy_enable	40047442	LOAD table ptr	40047442:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+wifi_rf_phy_enable	40047446	LOAD slot 592	40047446:	lw	a5,592(a5)
+wifi_rf_phy_enable	4004744a	CALL slot 592	4004744a:	jalr	a5
+wifi_rf_phy_enable	40047460	LOAD table ptr	40047460:	lw	a5,-1704(s1)
+wifi_rf_phy_enable	40047464	LOAD slot 596	40047464:	lw	a5,596(a5)
+wifi_rf_phy_enable	40047468	CALL slot 596	40047468:	jalr	a5
+wifi_rf_phy_disable	400474b2	LOAD table ptr	400474b2:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+wifi_rf_phy_disable	400474ba	LOAD slot 600	400474ba:	lw	a5,600(a5)
+wifi_rf_phy_disable	400474c2	CALL slot 600	400474c2:	jalr	a5
+wifi_rf_phy_disable	400474e6	LOAD table ptr	400474e6:	lw	a5,-1704(s1)
+wifi_rf_phy_disable	400474ea	LOAD slot 588	400474ea:	lw	a5,588(a5)
+wifi_rf_phy_disable	400474ee	CALL slot 588	400474ee:	jalr	a5

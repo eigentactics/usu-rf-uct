@@ -1,0 +1,107 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+4003f008 <ppCalFrameTimes>:
+4003f008:	lw	a1,44(a0)
+4003f00a:	addi	sp,sp,-16
+4003f00c:	sw	s0,8(sp)
+4003f00e:	lw	a5,0(a1)
+4003f010:	sw	ra,12(sp)
+4003f012:	mv	s0,a0
+4003f014:	slli	a4,a5,0xc
+4003f018:	lbu	a6,12(a1)
+4003f01c:	bgez	a4,4003f0f6 <ppCalFrameTimes+0xee>
+4003f020:	lui	a5,0x3fce0
+4003f024:	lw	a5,-1704(a5) # 3fcdf958 <pp_wdev_funcs>
+4003f028:	mv	a0,a6
+4003f02a:	lw	a5,300(a5)
+4003f02e:	jalr	a5
+4003f030:	lw	a1,44(s0)
+4003f032:	lui	a4,0x3fcdf
+4003f036:	addi	a4,a4,216 # 3fcdf0d8 <our_controls>
+4003f03a:	lbu	a6,12(a1)
+4003f03e:	slli	a2,a6,0x3
+4003f042:	lhu	a5,22(s0)
+4003f046:	lhu	a7,20(s0)
+4003f04a:	li	a3,7
+4003f04c:	sh	a0,10(a1)
+4003f050:	add	a5,a5,a7
+4003f052:	slli	a5,a5,0x10
+4003f054:	srli	a5,a5,0x10
+4003f056:	slli	a5,a5,0x3
+4003f058:	bgeu	a3,a6,4003f0a2 <ppCalFrameTimes+0x9a>
+4003f05c:	addi	a3,a6,-41
+4003f060:	zext.b	a3,a3
+4003f064:	li	a7,1
+4003f066:	bltu	a7,a3,4003f12a <ppCalFrameTimes+0x122>
+4003f06a:	li	a3,304
+4003f06e:	addi	a5,a5,22
+4003f070:	add	a4,a4,a2
+4003f072:	lui	a2,0x4
+4003f074:	lw	a4,0(a4)
+4003f076:	bgeu	a5,a2,4003f0ba <ppCalFrameTimes+0xb2>
+4003f07a:	mul	a5,a5,a4
+4003f07e:	lui	a4,0x40
+4003f082:	addi	a4,a4,-1 # 3ffff <RvExcFrameSize+0x3ff6f>
+4003f084:	add	a5,a5,a4
+4003f086:	srli	a5,a5,0x12
+4003f088:	li	a4,7
+4003f08a:	bgeu	a4,a6,4003f092 <ppCalFrameTimes+0x8a>
+4003f08e:	addi	a5,a5,3
+4003f090:	andi	a5,a5,-4
+4003f092:	lw	ra,12(sp)
+4003f094:	lw	s0,8(sp)
+4003f096:	add	a3,a3,a0
+4003f098:	add	a5,a5,a3
+4003f09a:	sh	a5,14(a1)
+4003f09e:	addi	sp,sp,16
+4003f0a0:	ret
+4003f0a2:	li	a7,4
+4003f0a4:	li	a3,106
+4003f0a8:	bltu	a7,a6,4003f070 <ppCalFrameTimes+0x68>
+4003f0ac:	add	a4,a4,a2
+4003f0ae:	lui	a2,0x4
+4003f0b0:	li	a3,202
+4003f0b4:	lw	a4,0(a4)
+4003f0b6:	bltu	a5,a2,4003f07a <ppCalFrameTimes+0x72>
+4003f0ba:	srli	t1,a4,0x9
+4003f0be:	slli	t1,t1,0x10
+4003f0c0:	srli	a7,a5,0x9
+4003f0c4:	srli	t1,t1,0x10
+4003f0c8:	andi	a5,a5,511
+4003f0cc:	andi	a2,a4,511
+4003f0d0:	mul	a4,a7,a2
+4003f0d4:	mul	t3,t1,a5
+4003f0d8:	mul	a2,a2,a5
+4003f0dc:	add	a5,a4,t3
+4003f0e0:	slli	a5,a5,0x9
+4003f0e2:	lui	a4,0x40
+4003f0e6:	addi	a4,a4,-1 # 3ffff <RvExcFrameSize+0x3ff6f>
+4003f0e8:	mul	a7,a7,t1
+4003f0ec:	add	a5,a5,a2
+4003f0ee:	add	a5,a5,a4
+4003f0f0:	srai	a5,a5,0x12
+4003f0f2:	add	a5,a5,a7
+4003f0f4:	j	4003f088 <ppCalFrameTimes+0x80>
+4003f0f6:	andi	a5,a5,1026
+4003f0fa:	bnez	a5,4003f11a <ppCalFrameTimes+0x112>
+4003f0fc:	lui	a4,0x3fcdf
+4003f100:	addi	a4,a4,216 # 3fcdf0d8 <our_controls>
+4003f104:	slli	a2,a6,0x3
+4003f108:	add	a5,a4,a2
+4003f10c:	lbu	a5,6(a5)
+4003f110:	slli	a5,a5,0x3
+4003f112:	add	a5,a5,a4
+4003f114:	lhu	a0,4(a5)
+4003f118:	j	4003f042 <ppCalFrameTimes+0x3a>
+4003f11a:	lui	a4,0x3fcdf
+4003f11e:	li	a0,0
+4003f120:	addi	a4,a4,216 # 3fcdf0d8 <our_controls>
+4003f124:	slli	a2,a6,0x3
+4003f128:	j	4003f042 <ppCalFrameTimes+0x3a>
+4003f12a:	li	a7,15
+4003f12c:	li	a3,36
+4003f130:	bltu	a7,a6,4003f136 <ppCalFrameTimes+0x12e>
+4003f134:	li	a3,20
+4003f136:	addi	a3,a3,16
+4003f138:	addi	a5,a5,22
+4003f13a:	j	4003f070 <ppCalFrameTimes+0x68>

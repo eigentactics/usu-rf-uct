@@ -1,0 +1,2188 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+In archive $IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a:
+
+if_hecfg.o:     file format elf32-littleriscv
+
+
+rate_control.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.RC_GetDuration:
+
+Disassembly of section .text.RC_SetBasicRate:
+
+Disassembly of section .text.RC_GetAckRate:
+
+Disassembly of section .text.RC_GetRtsRate:
+
+Disassembly of section .text.RC_GetAckTime:
+
+Disassembly of section .text.RC_GetCtsTime:
+
+Disassembly of section .text.RC_GetBlockAckTime:
+
+pp_timer.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pp_timer_resample:
+
+Disassembly of section .text.pp_timer_coex_restart:
+
+Disassembly of section .text.pp_timer_keep_alive:
+
+Disassembly of section .text.pp_timer_beacon_monitor_tbtt:
+
+Disassembly of section .text.pp_timer_beacon_monitor:
+
+Disassembly of section .text.pp_timer_connectionless_wake_window:
+
+Disassembly of section .text.pp_timer_connectionless_wake_interval:
+
+Disassembly of section .text.pp_timer_disconnected_sleep_delay:
+
+Disassembly of section .text.pp_timer_sleep_delay:
+
+Disassembly of section .text.pp_timer_coex_slice:
+
+Disassembly of section .text.pp_timer_active:
+
+Disassembly of section .text.pp_timer_dream:
+
+Disassembly of section .wifislpiram.2:
+
+Disassembly of section .text.pp_timer_noise_check:
+
+Disassembly of section .wifislpiram.3:
+
+Disassembly of section .text.pp_timer_register_post_cb:
+
+Disassembly of section .text.pp_timer_process:
+
+pm.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_pm_unblock_txq:
+
+Disassembly of section .text.hal_clear_sta_tsf_active_state:
+
+Disassembly of section .text.pm_incr_coex_active_cnt:
+
+Disassembly of section .text.pm_disable_active_timer:
+
+Disassembly of section .text.pm_illegal_beacon_logger:
+
+Disassembly of section .text.pm_set_state:
+
+Disassembly of section .text.pm_beacon_monitor_tbtt_timeout:
+
+Disassembly of section .text.pm_coex_restart_timeout:
+
+Disassembly of section .text.pm_keep_alive_timeout:
+
+Disassembly of section .text.pm_beacon_monitor_timeout:
+
+Disassembly of section .text.pm_connectionless_wake_window_timeout:
+
+Disassembly of section .text.pm_connectionless_wake_interval_timeout:
+
+Disassembly of section .text.pm_disconnected_sleep_delay_timeout:
+
+Disassembly of section .text.pm_coex_slice_wifi_timeout:
+
+Disassembly of section .text.pm_sleep_delay_timeout:
+
+Disassembly of section .text.pm_active_timeout:
+
+Disassembly of section .text.pm_dream_timeout:
+
+Disassembly of section .text.wifi_pm_sleep_lock_acquire:
+
+Disassembly of section .text.wifi_pm_sleep_lock_release:
+
+Disassembly of section .wifislprxiram.2:
+
+Disassembly of section .text.pm_is_dream:
+
+Disassembly of section .text.pm_is_sleeping:
+
+Disassembly of section .text.pm_is_open:
+
+Disassembly of section .wifislprxiram.3:
+
+Disassembly of section .text.pm_allow_tx:
+
+Disassembly of section .text.pm_allow_to_enable_bcn_filter:
+
+Disassembly of section .wifislpiram.4:
+
+Disassembly of section .iram1.7:
+
+Disassembly of section .text.pm_mac_sleep_init:
+
+Disassembly of section .text.pm_mac_sleep_deinit:
+
+Disassembly of section .text.pm_enable_keep_alive_timer:
+
+Disassembly of section .text.pm_disable_keep_alive_timer:
+
+Disassembly of section .text.pm_is_sending_keep_alive:
+
+Disassembly of section .text.pm_set_bss_max_idle:
+
+Disassembly of section .text.pm_noise_check_disable:
+
+Disassembly of section .text.pm_noise_check_enable:
+
+Disassembly of section .wifirxiram.17:
+
+Disassembly of section .wifislpiram.18:
+
+Disassembly of section .wifislpiram.19:
+
+Disassembly of section .wifislprxiram.20:
+
+Disassembly of section .text.pm_enable_sleep_delay_timer:
+
+Disassembly of section .text.pm_disable_disconnected_sleep_delay_timer:
+
+Disassembly of section .text.pm_enable_disconnected_sleep_delay_timer:
+
+Disassembly of section .text.pm_noise_check:
+
+Disassembly of section .text.pm_pend_noise_check:
+
+Disassembly of section .text.pm_noise_check_process:
+
+Disassembly of section .text.pm_register_pm_tx_null_cb:
+
+Disassembly of section .text.pm_send_nullfunc:
+
+Disassembly of section .text.pm_mac_wakeup:
+
+Disassembly of section .text.pm_mac_sleep:
+
+Disassembly of section .wifislprxiram.22:
+
+Disassembly of section .wifislprxiram.23:
+
+Disassembly of section .wifislprxiram.24:
+
+Disassembly of section .wifislprxiram.25:
+
+Disassembly of section .wifislprxiram.26:
+
+Disassembly of section .wifislprxiram.27:
+
+Disassembly of section .wifislprxiram.29:
+
+Disassembly of section .text.pm_beacon_monitor_init:
+
+Disassembly of section .wifislprxiram.30:
+
+Disassembly of section .text.pm_disconnected_wake:
+
+Disassembly of section .wifislprxiram.31:
+
+Disassembly of section .text.pm_disconnected_sleep:
+
+Disassembly of section .text.is_off_channel:
+
+Disassembly of section .text.pm_enable_send_wake_null_on_channel:
+
+Disassembly of section .text.pm_offchan_is_waiting:
+
+Disassembly of section .text.pm_is_force_return_home_chan:
+
+Disassembly of section .text.pm_offchan_execute_ready_cb:
+
+Disassembly of section .text.pm_wake_up:
+
+Disassembly of section .text.pm_send_probe_start:
+
+Disassembly of section .text.pm_off_channel:
+
+Disassembly of section .text.pm_wake_done:
+
+Disassembly of section .text.pm_coex_separate_connectionless_window:
+
+Disassembly of section .wifislpiram.21:
+
+Disassembly of section .wifislprxiram.34:
+
+Disassembly of section .text.pm_go_to_sleep:
+
+Disassembly of section .wifislpiram.35:
+
+Disassembly of section .text.pm_update_tsf_tick_interval:
+
+Disassembly of section .text.pm_mesh_set_next_tbtt:
+
+Disassembly of section .text.pm_update_at_next_beacon:
+
+Disassembly of section .text.pm_set_next_tbtt:
+
+Disassembly of section .wifislpiram.36:
+
+Disassembly of section .wifislpiram.38:
+
+Disassembly of section .text.pm_set_beacon_filter:
+
+Disassembly of section .text.pm_beacon_timestamp_statistic:
+
+Disassembly of section .text.pm_beacon_misc_process:
+
+Disassembly of section .text.pm_is_in_wifi_slice_threshold:
+
+Disassembly of section .text.pm_coex_schm_process:
+
+Disassembly of section .text.pm_coex_schm_process_restart:
+
+Disassembly of section .text.pm_coex_go_to_sleep:
+
+Disassembly of section .text.pm_coex_slice_timeout_process:
+
+Disassembly of section .text.pm_active_timeout_process:
+
+Disassembly of section .text.pm_dream_timeout_process:
+
+Disassembly of section .text.pm_sleep_delay_timeout_process:
+
+Disassembly of section .text.pm_disconnected_sleep_delay_timeout_process:
+
+Disassembly of section .wifislpiram.42:
+
+Disassembly of section .wifislpiram.43:
+
+Disassembly of section .text.pm_coex_restart_timeout_process:
+
+Disassembly of section .wifirxiram.48:
+
+Disassembly of section .wifirxiram.49:
+
+Disassembly of section .text.pm_tx_data_done_process:
+
+Disassembly of section .text.pm_tx_null_data_done_quick_wake_process:
+
+Disassembly of section .text.pm_tx_null_data_done_process:
+
+Disassembly of section .text.pm_go_to_wake:
+
+Disassembly of section .text.pm_send_probe_stop:
+
+Disassembly of section .text.pm_on_channel:
+
+Disassembly of section .text.pm_offchan_ready_or_defer:
+
+Disassembly of section .text.pm_update_params:
+
+Disassembly of section .wifislprxiram.39:
+
+Disassembly of section .wifislprxiram.46:
+
+Disassembly of section .text.pm_coex_tbtt_process:
+
+Disassembly of section .text.pm_keep_alive_timeout_process:
+
+Disassembly of section .wifiextrairam.47:
+
+Disassembly of section .text.pm_send_sleep_null_cb:
+
+Disassembly of section .text.pm_send_wake_null_cb:
+
+Disassembly of section .text.pm_on_coex_schm_process_restart:
+
+Disassembly of section .text.pm_on_coex_schm_status_config:
+
+Disassembly of section .text.pm_on_coex_start:
+
+Disassembly of section .wifirxiram.56:
+
+Disassembly of section .wifiextrairam.57:
+
+Disassembly of section .text.pm_on_data_tx_done:
+
+Disassembly of section .text.pm_on_sample_beacon:
+
+Disassembly of section .wifislprxiram.5:
+
+Disassembly of section .wifislprxiram.12:
+
+Disassembly of section .wifislprxiram.55:
+
+Disassembly of section .text.pm_on_probe_resp_rx:
+
+Disassembly of section .text.pm_disconnected_start:
+
+Disassembly of section .text.pm_disconnected_stop:
+
+Disassembly of section .text.pm_tbtt_quick_wake_configure:
+
+Disassembly of section .text.pm_start:
+
+Disassembly of section .text.pm_stop:
+
+Disassembly of section .text.pm_attach:
+
+Disassembly of section .text.pm_deattach:
+
+Disassembly of section .text.pm_set_sleep_type:
+
+Disassembly of section .text.pm_get_sleep_type:
+
+Disassembly of section .text.pm_beacon_monitor_configure:
+
+Disassembly of section .text.pm_update_modem_sleep_default_params:
+
+Disassembly of section .text.pm_update_light_sleep_default_params:
+
+Disassembly of section .text.pm_set_sleep_min_active_time:
+
+Disassembly of section .text.pm_set_keep_alive_time:
+
+Disassembly of section .text.pm_get_keep_alive_time:
+
+Disassembly of section .text.pm_set_sleep_wait_broadcast_data_time:
+
+Disassembly of section .text.pm_scan_lock:
+
+Disassembly of section .text.pm_scan_unlock:
+
+Disassembly of section .text.pm_try_scan_unlock:
+
+Disassembly of section .text.pm_force_scan_unlock:
+
+Disassembly of section .text.pm_get_idle_wait_time:
+
+Disassembly of section .text.pm_enable_sta_disconnected_power_management:
+
+Disassembly of section .text.pm_register_connectionless_wake_window:
+
+Disassembly of section .text.pm_unregister_connectionless_wake_window:
+
+Disassembly of section .text.pm_connectionless_module_set_wake_interval:
+
+Disassembly of section .text.pm_is_hw_beacon_filter_active:
+
+Disassembly of section .iram1.64:
+
+Disassembly of section .wifislprxiram.65:
+
+Disassembly of section .text.pm_get_beacon_duration:
+
+Disassembly of section .text.pm_beacon_add_total_counter:
+
+Disassembly of section .wifislprxiram.28:
+
+Disassembly of section .wifislprxiram.45:
+
+Disassembly of section .wifislprxiram.41:
+
+Disassembly of section .wifislprxiram.52:
+
+Disassembly of section .wifislprxiram.53:
+
+Disassembly of section .text.pm_beacon_add_loss_counter:
+
+Disassembly of section .wifislprxiram.40:
+
+Disassembly of section .text.pm_beacon_loss_info_get:
+
+Disassembly of section .text.pm_beacon_loss_info_clean:
+
+Disassembly of section .text.pm_get_tx_blocks_retention_mask:
+
+if_hwctrl.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.bb_intr_handl:
+
+Disassembly of section .text.ic_get_addr:
+
+Disassembly of section .wifislprxiram.2:
+
+Disassembly of section .text.ic_is_pure_sta:
+
+Disassembly of section .text.ic_get_ptk_alg:
+
+Disassembly of section .text.ic_disable_crypto:
+
+Disassembly of section .text.ic_del_ptk_and_gtk_alg:
+
+Disassembly of section .text.ic_set_key:
+
+Disassembly of section .text.ic_get_key:
+
+Disassembly of section .text.ic_obtain_key:
+
+Disassembly of section .text.ic_get_rssi:
+
+Disassembly of section .text.ic_tx_pkt:
+
+Disassembly of section .text.ic_ebuf_alloc:
+
+Disassembly of section .text.ic_clear_data_ifx_tx_queue:
+
+Disassembly of section .text.ic_ebuf_recycle_tx:
+
+Disassembly of section .text.ic_ebuf_recycle_rx:
+
+Disassembly of section .text.esp_wifi_internal_free_rx_buffer:
+
+Disassembly of section .text.ic_register_tx_cb:
+
+Disassembly of section .text.ic_register_rx_cb:
+
+Disassembly of section .text.ic_register_timer_post_cb:
+
+Disassembly of section .text.ic_register_michael_mic_failure_cb:
+
+Disassembly of section .text.ic_register_pp_tx_done_cb:
+
+Disassembly of section .text.ic_set_promis_filter:
+
+Disassembly of section .text.ic_get_promis_filter:
+
+Disassembly of section .text.ic_set_promis_ctrl_filter:
+
+Disassembly of section .text.ic_get_promis_ctrl_filter:
+
+Disassembly of section .text.ic_register_promis_rx_cb:
+
+Disassembly of section .text.ic_register_csi_rx_cb:
+
+Disassembly of section .text.ic_register_config_cb:
+
+Disassembly of section .text.ic_is_mgmt_hwdecr_enabled:
+
+Disassembly of section .text.ic_register_pm_tx_null_cb:
+
+Disassembly of section .text.ic_register_net80211_tx_cb:
+
+Disassembly of section .text.ic_register_timer_cb:
+
+Disassembly of section .text.ic_register_ftm_callbacks:
+
+Disassembly of section .text.ic_pp_post:
+
+Disassembly of section .text.ic_enable_sniffer:
+
+Disassembly of section .text.ic_disable_sniffer:
+
+Disassembly of section .text.ic_set_vif:
+
+Disassembly of section .text.ic_get_next_tbtt:
+
+Disassembly of section .text.ic_get_next_bcnoffset:
+
+Disassembly of section .text.ic_del_rx_ba:
+
+Disassembly of section .text.ic_reset_rx_ba:
+
+Disassembly of section .text.ic_add_rx_ba:
+
+Disassembly of section .text.ic_reset_tbtt:
+
+Disassembly of section .text.ic_del_key_all:
+
+Disassembly of section .text.ic_del_key:
+
+Disassembly of section .text.ic_set_ac_param:
+
+Disassembly of section .text.ic_ampdu_op:
+
+Disassembly of section .text.esp_mesh_set_6m_rate:
+
+Disassembly of section .text.ic_set_trc:
+
+Disassembly of section .text.ic_bb_check_noise_init:
+
+Disassembly of section .text.ic_deinit:
+
+Disassembly of section .text.ic_init:
+
+Disassembly of section .text.ic_set_interrupt_handler:
+
+Disassembly of section .text.ic_clear_interrupt_handler:
+
+Disassembly of section .text.ic_enable_rx:
+
+Disassembly of section .text.ic_disable_rx:
+
+Disassembly of section .text.ic_set_beacon_int:
+
+Disassembly of section .text.ic_set_mac:
+
+Disassembly of section .text.ic_set_bssid:
+
+Disassembly of section .text.ic_set_current_channel:
+
+Disassembly of section .text.ic_get_random:
+
+Disassembly of section .text.ic_get_trc:
+
+Disassembly of section .text.ic_tx_is_idle:
+
+Disassembly of section .text.ic_get_pp_hdl:
+
+Disassembly of section .text.ic_set_rx_policy_ubssid_check:
+
+Disassembly of section .text.ic_set_rx_policy:
+
+Disassembly of section .text.ic_set_interface:
+
+Disassembly of section .text.ic_trc_set_per_pkt_rate:
+
+Disassembly of section .text.ic_trc_update_ifx_phy_mode:
+
+Disassembly of section .text.ic_update_trc_params:
+
+Disassembly of section .text.ic_stop_hw_txq:
+
+Disassembly of section .text.ic_stop_sw_txq:
+
+Disassembly of section .text.ic_txq_empty:
+
+Disassembly of section .text.ic_set_fix_rate:
+
+Disassembly of section .text.ic_get_fix_rate:
+
+Disassembly of section .text.ic_create_wifi_task:
+
+Disassembly of section .text.ic_delete_wifi_task:
+
+Disassembly of section .text.ic_set_csi:
+
+Disassembly of section .wifislprxiram.11:
+
+Disassembly of section .wifislprxiram.12:
+
+Disassembly of section .text.ic_csi_set_config:
+
+Disassembly of section .text.ic_is_sta_tsf_active:
+
+Disassembly of section .text.ic_update_sta_tsf:
+
+Disassembly of section .wifislpiram.13:
+
+Disassembly of section .text.ic_update_tsf_tick_interval:
+
+Disassembly of section .text.ic_update_modem_sleep_default_params:
+
+Disassembly of section .text.ic_update_light_sleep_default_params:
+
+Disassembly of section .text.ic_set_sleep_min_active_time:
+
+Disassembly of section .text.ic_set_keep_alive_time:
+
+Disassembly of section .text.ic_get_keep_alive_time:
+
+Disassembly of section .text.ic_set_sleep_wait_broadcast_data_time:
+
+Disassembly of section .text.ic_beacon_monitor_configure:
+
+Disassembly of section .text.ic_beacon_offset_configure:
+
+Disassembly of section .text.ic_beacon_offset_set_rx_beacon_standard:
+
+Disassembly of section .text.ic_update_listen_interval:
+
+Disassembly of section .text.ic_rx_disable_bssid_check:
+
+Disassembly of section .text.ic_rx_enable_bssid_check:
+
+Disassembly of section .text.ic_set_bar_rate:
+
+Disassembly of section .text.ic_trc_update_def_rate:
+
+Disassembly of section .text.ic_get_espnow_rate:
+
+Disassembly of section .text.ic_get_80211_tx_rate:
+
+Disassembly of section .text.ic_get_80211_tx_rate_config:
+
+Disassembly of section .text.ic_set_80211_tx_rate:
+
+Disassembly of section .text.ic_set_80211_tx_rate_config:
+
+Disassembly of section .text.ic_get_default_sched:
+
+Disassembly of section .text.ic_get_G6M_sched:
+
+pp.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pp_delete_task_manually:
+
+Disassembly of section .wifislpiram.4:
+
+Disassembly of section .text.getle32:
+
+Disassembly of section .text.putle32:
+
+Disassembly of section .text.rotl:
+
+Disassembly of section .text.rotr:
+
+Disassembly of section .text.xswap:
+
+Disassembly of section .text.pp_set_cut_rx:
+
+Disassembly of section .text.pp_set_cut_evt:
+
+Disassembly of section .text.pp_can_cut_sevt:
+
+Disassembly of section .text.pp_can_cut_evt:
+
+Disassembly of section .text.RxNodeNum:
+
+Disassembly of section .text.TxNodeNum:
+
+Disassembly of section .text.SigSpaceMalloc:
+
+Disassembly of section .text.SigSpaceFree:
+
+Disassembly of section .text.DefFreqCalTimerCB:
+
+Disassembly of section .wifirxiram.5:
+
+Disassembly of section .text.pp_register_net80211_tx_cb:
+
+Disassembly of section .text.pp_register_config_cb:
+
+Disassembly of section .text.pp_register_timer_cb:
+
+Disassembly of section .text.pp_register_michael_mic_failure_cb:
+
+Disassembly of section .wifi0iram.6:
+
+Disassembly of section .text.pp_default_event_handler:
+
+Disassembly of section .wifi0iram.10:
+
+Disassembly of section .text.ppAddTimCount:
+
+Disassembly of section .text.ppRegisterPromisRxCallback:
+
+Disassembly of section .text.ppRegisterTxDoneUserActionCallback:
+
+Disassembly of section .text.ppRegisterRxCallback:
+
+Disassembly of section .text.ppRegisterTxCallback:
+
+Disassembly of section .text.ppUnregisterTxCallback:
+
+Disassembly of section .text.pp_register_tx_cb:
+
+Disassembly of section .text.pp_unregister_tx_cb:
+
+Disassembly of section .wifiextrairam.15:
+
+Disassembly of section .text.ppRecycleTxBuf:
+
+Disassembly of section .text.ppCheckTxQIdle:
+
+Disassembly of section .text.ppCheckIsConnTraffic:
+
+Disassembly of section .text.ppCheckTxConnTrafficIdle:
+
+Disassembly of section .wifiextrairam.17:
+
+Disassembly of section .wifi0iram.18:
+
+Disassembly of section .text.ppSetInterface:
+
+Disassembly of section .wifi0iram.21:
+
+Disassembly of section .text.esp_wifi_enable_easy_fragment:
+
+Disassembly of section .wifislprxiram.23:
+
+Disassembly of section .text.pp_gettid:
+
+Disassembly of section .text.ppAssembleMicHdr:
+
+Disassembly of section .text.ppCalTkipMic:
+
+Disassembly of section .text.ppTxFragmentProc:
+
+Disassembly of section .text.ppClearRxFragment:
+
+Disassembly of section .wifirxiram.25:
+
+Disassembly of section .wifirxiram.28:
+
+Disassembly of section .text.ppGetTxQFirstAvail_Locked:
+
+Disassembly of section .text.ppFetchTxQFirstAvail:
+
+Disassembly of section .text.ppDequeueTxQ:
+
+Disassembly of section .text.ppRollBackTxQ:
+
+Disassembly of section .text.ppSetBarRate:
+
+Disassembly of section .text.ppFillAMPDUBar:
+
+Disassembly of section .wifiextrairam.32:
+
+Disassembly of section .wifi0iram.33:
+
+Disassembly of section .wifi0iram.34:
+
+Disassembly of section .wifi0iram.35:
+
+Disassembly of section .text.ppCheckTxAMPDUlength:
+
+Disassembly of section .wifiextrairam.36:
+
+Disassembly of section .wifi0iram.37:
+
+Disassembly of section .text.ppReSendBar:
+
+Disassembly of section .text.ppRecordBarRRC:
+
+Disassembly of section .wifiextrairam.43:
+
+Disassembly of section .wifiextrairam.47:
+
+Disassembly of section .wifiextrairam.49:
+
+Disassembly of section .wifiextrairam.19:
+
+Disassembly of section .wifislprxiram.50:
+
+Disassembly of section .wifislprxiram.51:
+
+Disassembly of section .wifislprxiram.29:
+
+Disassembly of section .text.emul_timeout:
+
+Disassembly of section .text.pp_create_task:
+
+Disassembly of section .text.pp_deattach:
+
+Disassembly of section .wifiextrairam.59:
+
+Disassembly of section .text.ppInitTxq:
+
+Disassembly of section .text.ppEnableQueue:
+
+Disassembly of section .wifi0iram.62:
+
+Disassembly of section .text.ppTxqEmpty:
+
+Disassembly of section .iram1.66:
+
+Disassembly of section .text.pp_delete_task:
+
+Disassembly of section .wifiextrairam.63:
+
+Disassembly of section .wifiextrairam.64:
+
+Disassembly of section .text.ppProcessWaitQ:
+
+Disassembly of section .text.ppDisableQueue:
+
+Disassembly of section .text.ppCheckTxIdle:
+
+Disassembly of section .wifiextrairam.61:
+
+Disassembly of section .wifi0iram.60:
+
+Disassembly of section .wifi0iram.65:
+
+Disassembly of section .text.ppDiscardMPDU:
+
+Disassembly of section .wifi0iram.68:
+
+Disassembly of section .text.ppCalTxopDur:
+
+Disassembly of section .wifi0iram.70:
+
+Disassembly of section .wifi0iram.11:
+
+00000000 <ppTxPkt>:
+   0:	lw	a5,44(a0)
+   2:	addi	sp,sp,-32
+   4:	sw	s0,24(sp)
+   6:	mv	s0,a0
+   8:	lw	a0,16(a5)
+   a:	sw	s1,20(sp)
+   c:	sw	ra,28(sp)
+   e:	srli	a0,a0,0x13
+  10:	andi	a0,a0,1
+  12:	sw	s2,16(sp)
+  14:	mv	s1,a1
+  16:	auipc	ra,0x0
+			16: R_RISCV_CALL	ic_interface_enabled
+			16: R_RISCV_RELAX	*ABS*
+  1a:	jalr	ra # 16 <ppTxPkt+0x16>
+  1e:	lw	a5,44(s0)
+  20:	bnez	a0,62 <.L800>
+			20: R_RISCV_RVC_BRANCH	.L800
+  22:	lw	a4,16(a5)
+  24:	lui	a3,0x0
+			24: R_RISCV_HI20	.LANCHOR28
+			24: R_RISCV_RELAX	*ABS*
+  28:	mv	a3,a3
+			28: R_RISCV_LO12_I	.LANCHOR28
+			28: R_RISCV_RELAX	*ABS*
+  2c:	srli	a4,a4,0x13
+  2e:	andi	a4,a4,1
+  30:	li	a2,2
+  32:	li	a1,64
+  36:	li	a0,6
+  38:	auipc	ra,0x0
+			38: R_RISCV_CALL	wifi_log
+			38: R_RISCV_RELAX	*ABS*
+  3c:	jalr	ra # 38 <ppTxPkt+0x38>
+
+00000040 <.L801>:
+  40:	mv	a0,s0
+  42:	lbu	s1,26(s0)
+  46:	auipc	ra,0x0
+			46: R_RISCV_CALL	esf_buf_recycle
+			46: R_RISCV_RELAX	*ABS*
+  4a:	jalr	ra # 46 <.L801+0x6>
+  4e:	li	a0,1
+  50:	bne	s1,a0,134 <.L799>
+			50: R_RISCV_BRANCH	.L799
+  54:	sw	a0,12(sp)
+  56:	auipc	ra,0x0
+			56: R_RISCV_CALL	pp_process_hmac_waiting_txq
+			56: R_RISCV_RELAX	*ABS*
+  5a:	jalr	ra # 56 <.L801+0x16>
+  5e:	lw	a0,12(sp)
+  60:	j	134 <.L799>
+			60: R_RISCV_RVC_JUMP	.L799
+
+00000062 <.L800>:
+  62:	lw	a5,4(a5)
+  64:	li	a4,7
+  66:	li	a3,4
+  68:	andi	a1,a5,15
+  6c:	bltu	a4,a1,88 <.L802>
+			6c: R_RISCV_BRANCH	.L802
+  70:	li	a4,9
+  72:	srl	a4,a4,a1
+  76:	andi	a4,a4,1
+  78:	li	a3,2
+  7a:	bnez	a4,88 <.L802>
+			7a: R_RISCV_RVC_BRANCH	.L802
+  7c:	li	a4,2
+  7e:	li	a3,3
+  80:	bgeu	a4,a1,88 <.L802>
+			80: R_RISCV_BRANCH	.L802
+  84:	sltiu	a3,a1,6
+
+00000088 <.L802>:
+  88:	srli	a5,a5,0x4
+  8a:	andi	a5,a5,15
+  8c:	beq	a5,a3,b8 <.L803>
+			8c: R_RISCV_BRANCH	.L803
+  90:	lui	a4,0x0
+			90: R_RISCV_HI20	.LC0
+			90: R_RISCV_RELAX	*ABS*
+  94:	lui	a3,0x0
+			94: R_RISCV_HI20	.LANCHOR29
+			94: R_RISCV_RELAX	*ABS*
+  98:	lui	a1,0x1
+  9a:	li	a5,917
+  9e:	mv	a4,a4
+			9e: R_RISCV_LO12_I	.LC0
+			9e: R_RISCV_RELAX	*ABS*
+  a2:	mv	a3,a3
+			a2: R_RISCV_LO12_I	.LANCHOR29
+			a2: R_RISCV_RELAX	*ABS*
+  a6:	li	a2,1
+  a8:	addi	a1,a1,-2048 # 800 <.L300+0x7c>
+  ac:	li	a0,6
+  ae:	auipc	ra,0x0
+			ae: R_RISCV_CALL	wifi_log
+			ae: R_RISCV_RELAX	*ABS*
+  b2:	jalr	ra # ae <.L802+0x26>
+
+000000b6 <.L804>:
+  b6:	j	b6 <.L804>
+			b6: R_RISCV_RVC_JUMP	.L804
+
+000000b8 <.L803>:
+  b8:	mv	a0,s0
+  ba:	auipc	ra,0x0
+			ba: R_RISCV_CALL	ppTxProtoProc
+			ba: R_RISCV_RELAX	*ABS*
+  be:	jalr	ra # ba <.L803+0x2>
+  c2:	mv	a0,s0
+  c4:	auipc	ra,0x0
+			c4: R_RISCV_CALL	ppProcTxSecFrame
+			c4: R_RISCV_RELAX	*ABS*
+  c8:	jalr	ra # c4 <.L803+0xc>
+  cc:	li	s2,1
+  ce:	beq	a0,s2,40 <.L801>
+			ce: R_RISCV_BRANCH	.L801
+  d2:	lw	a1,44(s0)
+  d4:	lw	a0,36(s0)
+  d6:	auipc	ra,0x0
+			d6: R_RISCV_CALL	rcGetSched
+			d6: R_RISCV_RELAX	*ABS*
+  da:	jalr	ra # d6 <.L803+0x1e>
+  de:	mv	a0,s0
+  e0:	auipc	ra,0x0
+			e0: R_RISCV_CALL	ppCalFrameTimes
+			e0: R_RISCV_RELAX	*ABS*
+  e4:	jalr	ra # e0 <.L803+0x28>
+  e8:	mv	a0,s0
+  ea:	auipc	ra,0x0
+			ea: R_RISCV_CALL	ppMapTxQueue
+			ea: R_RISCV_RELAX	*ABS*
+  ee:	jalr	ra # ea <.L803+0x32>
+  f2:	bnez	a0,16c <.L805>
+			f2: R_RISCV_RVC_BRANCH	.L805
+  f4:	lui	a5,0x60035
+  f8:	lw	a4,44(s0)
+  fa:	lw	a5,0(a5)
+  fc:	li	a2,48
+ 100:	sw	a5,24(a4)
+ 102:	lui	a5,0x0
+			102: R_RISCV_HI20	pTxRx
+			102: R_RISCV_RELAX	*ABS*
+ 106:	lw	a3,0(a5) # 0 <ppTxPkt>
+			106: R_RISCV_LO12_I	pTxRx
+			106: R_RISCV_RELAX	*ABS*
+ 10a:	lw	a5,16(a4)
+ 10c:	sw	zero,40(s0)
+ 110:	srli	a5,a5,0x14
+ 112:	andi	a5,a5,15
+ 114:	mul	a5,a5,a2
+ 118:	add	a5,a5,a3
+ 11a:	lw	a5,36(a5)
+ 11c:	sw	s0,0(a5)
+ 11e:	lw	a5,16(a4)
+ 120:	srli	a5,a5,0x14
+ 122:	andi	a5,a5,15
+ 124:	mul	a5,a5,a2
+ 128:	add	a3,a3,a5
+ 12a:	addi	a5,s0,40
+ 12e:	sw	a5,36(a3)
+ 130:	bnez	s1,140 <.L806>
+			130: R_RISCV_RVC_BRANCH	.L806
+
+00000132 <.L818>:
+ 132:	li	a0,0
+
+00000134 <.L799>:
+ 134:	lw	ra,28(sp)
+ 136:	lw	s0,24(sp)
+ 138:	lw	s1,20(sp)
+ 13a:	lw	s2,16(sp)
+ 13c:	addi	sp,sp,32
+ 13e:	ret
+
+00000140 <.L806>:
+ 140:	lw	a0,4(a4)
+ 142:	srli	a0,a0,0x4
+ 144:	andi	a0,a0,15
+ 146:	auipc	ra,0x0
+			146: R_RISCV_CALL	lmacIsIdle
+			146: R_RISCV_RELAX	*ABS*
+ 14a:	jalr	ra # 146 <.L806+0x6>
+ 14e:	beqz	a0,132 <.L818>
+			14e: R_RISCV_RVC_BRANCH	.L818
+ 150:	lw	a5,44(s0)
+ 152:	lw	s0,24(sp)
+ 154:	lw	ra,28(sp)
+ 156:	lw	a0,4(a5)
+ 158:	lw	s1,20(sp)
+ 15a:	lw	s2,16(sp)
+ 15c:	srli	a0,a0,0x4
+ 15e:	li	a1,0
+ 160:	andi	a0,a0,15
+ 162:	addi	sp,sp,32
+ 164:	auipc	t1,0x0
+			164: R_RISCV_CALL	pp_post
+			164: R_RISCV_RELAX	*ABS*
+ 168:	jr	t1 # 164 <.L806+0x24>
+
+0000016c <.L805>:
+ 16c:	bne	a0,s2,1ae <.L809>
+			16c: R_RISCV_BRANCH	.L809
+ 170:	lui	a5,0x60035
+ 174:	lw	a3,44(s0)
+ 176:	lw	a5,0(a5)
+ 178:	sw	a5,24(a3)
+ 17a:	lui	a5,0x0
+			17a: R_RISCV_HI20	pTxRx
+			17a: R_RISCV_RELAX	*ABS*
+ 17e:	lw	a4,0(a5) # 0 <ppTxPkt>
+			17e: R_RISCV_LO12_I	pTxRx
+			17e: R_RISCV_RELAX	*ABS*
+ 182:	lw	a5,16(a3)
+ 184:	sw	zero,40(s0)
+ 188:	srli	a5,a5,0x13
+ 18a:	andi	a5,a5,1
+ 18c:	addi	a5,a5,102
+ 190:	slli	a5,a5,0x3
+ 192:	add	a5,a5,a4
+ 194:	lw	a5,8(a5)
+ 196:	sw	s0,0(a5)
+ 198:	lw	a5,16(a3)
+ 19a:	addi	s0,s0,40
+ 19e:	srli	a5,a5,0x13
+ 1a0:	andi	a5,a5,1
+ 1a2:	addi	a5,a5,102
+ 1a6:	slli	a5,a5,0x3
+ 1a8:	add	a4,a4,a5
+ 1aa:	sw	s0,8(a4)
+ 1ac:	j	132 <.L818>
+			1ac: R_RISCV_RVC_JUMP	.L818
+
+000001ae <.L809>:
+ 1ae:	li	a5,2
+ 1b0:	bne	a0,a5,132 <.L818>
+			1b0: R_RISCV_BRANCH	.L818
+ 1b4:	lui	a3,0x0
+			1b4: R_RISCV_HI20	.LANCHOR30
+			1b4: R_RISCV_RELAX	*ABS*
+ 1b8:	mv	a3,a3
+			1b8: R_RISCV_LO12_I	.LANCHOR30
+			1b8: R_RISCV_RELAX	*ABS*
+ 1bc:	li	a2,2
+ 1be:	li	a1,64
+ 1c2:	li	a0,6
+ 1c4:	auipc	ra,0x0
+			1c4: R_RISCV_CALL	wifi_log
+			1c4: R_RISCV_RELAX	*ABS*
+ 1c8:	jalr	ra # 1c4 <.L809+0x16>
+ 1cc:	j	40 <.L801>
+			1cc: R_RISCV_RVC_JUMP	.L801
+
+Disassembly of section .text.ppPrepareBarFrame:
+
+Disassembly of section .text.pp_attach:
+
+Disassembly of section .wifiextrairam.38:
+
+Disassembly of section .wifi0iram.41:
+
+Disassembly of section .wifiextrairam.40:
+
+Disassembly of section .wifi0iram.22:
+
+Disassembly of section .wifi0iram.44:
+
+Disassembly of section .wifi0iram.8:
+
+Disassembly of section .wifiextrairam.71:
+
+Disassembly of section .text.ppClearTxq:
+
+Disassembly of section .text.ppClearAlldataTxq_ifx:
+
+Disassembly of section .text.pp_stop_sw_txq:
+
+Disassembly of section .wifiextrairam.72:
+
+Disassembly of section .wifiextrairam.73:
+
+Disassembly of section .text.ppGetTaskHdl:
+
+Disassembly of section .text.ppMessageInQ:
+
+Disassembly of section .wifi0iram.74:
+
+pm_mbssid.o:     file format elf32-littleriscv
+
+
+pp_he_ctrl.o:     file format elf32-littleriscv
+
+
+esf_buf.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.esf_buf_alloc_dynamic_default_handler:
+
+Disassembly of section .wifiextrairam.4:
+
+Disassembly of section .text.esf_buf_alloc_default_handler:
+
+Disassembly of section .wifislprxiram.6:
+
+Disassembly of section .text.esf_buf_recycle_default_handler:
+
+Disassembly of section .wifirxiram.8:
+
+Disassembly of section .text.esf_buf_setup_for_mesh:
+
+Disassembly of section .text.esf_buf_setup_static:
+
+Disassembly of section .text.esf_buf_free_static:
+
+Disassembly of section .text.esf_buf_setdown:
+
+Disassembly of section .text.esf_buf_setup:
+
+Disassembly of section .text.esf_buf_statis_dump:
+
+lmac.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.offchan_in_progress:
+
+Disassembly of section .text.lmacIsIdle:
+
+Disassembly of section .text.lmacGetTxFrame:
+
+Disassembly of section .text.lmacReachShortLimit:
+
+Disassembly of section .text.lmacReachLongLimit:
+
+Disassembly of section .text.lmacIsLongFrame:
+
+Disassembly of section .wifi0iram.2:
+
+Disassembly of section .wifi0iram.3:
+
+Disassembly of section .text.lmacRequestTxopQueue:
+
+Disassembly of section .text.lmacReleaseTxopQueue:
+
+Disassembly of section .wifiextrairam.4:
+
+Disassembly of section .text.lmacSetAcParam:
+
+Disassembly of section .text.lmacInitAc:
+
+Disassembly of section .text.lmacInit:
+
+Disassembly of section .text.lmacProcessTxopSuccess:
+
+Disassembly of section .wifi0iram.7:
+
+Disassembly of section .text.lmacEndRetryAMPDUFail:
+
+Disassembly of section .iram1.12:
+
+Disassembly of section .iram1.13:
+
+Disassembly of section .iram1.14:
+
+Disassembly of section .iram1.15:
+
+Disassembly of section .wifi0iram.18:
+
+Disassembly of section .text.lmacDebugTxDrop:
+
+Disassembly of section .text.esp_wifi_internal_set_retry_counter:
+
+Disassembly of section .text.esp_wifi_internal_set_msdu_lifetime:
+
+Disassembly of section .text.esp_wifi_internal_get_mib:
+
+Disassembly of section .text.esp_wifi_internal_set_rts:
+
+Disassembly of section .text.esp_wifi_internal_get_rts:
+
+Disassembly of section .wifi0iram.22:
+
+Disassembly of section .text.lmac_record_txtime:
+
+Disassembly of section .text.lmac_update_tx_statistic:
+
+Disassembly of section .wifi0iram.25:
+
+Disassembly of section .text.lmacDiscardMSDU:
+
+Disassembly of section .wifi0iram.8:
+
+Disassembly of section .wifi0iram.23:
+
+Disassembly of section .text.lmacRetryTxFrame:
+
+Disassembly of section .wifiextrairam.10:
+
+Disassembly of section .wifi0iram.9:
+
+Disassembly of section .text.lmacProcessTxopQComplete:
+
+Disassembly of section .wifi0iram.11:
+
+Disassembly of section .wifi0iram.5:
+
+Disassembly of section .wifiextrairam.6:
+
+Disassembly of section .text.lmacProcessShortRetryFail:
+
+Disassembly of section .text.lmacProcessCtsTimeout:
+
+Disassembly of section .text.lmacProcessLongRetryFail:
+
+Disassembly of section .text.lmacProcessCollision:
+
+Disassembly of section .text.lmacProcessCollisions_task:
+
+Disassembly of section .text.lmacProcessAckTimeout:
+
+Disassembly of section .text.lmacProcessTxRtsError:
+
+Disassembly of section .text.lmacProcessTxseckiderr:
+
+Disassembly of section .text.lmacProcessTxError:
+
+Disassembly of section .wifiextrairam.16:
+
+Disassembly of section .text.lmacRxDone:
+
+Disassembly of section .text.lmacDisableTransmit:
+
+Disassembly of section .text.lmacProcessTxTimeout:
+
+Disassembly of section .text.lmacStopTransmit:
+
+Disassembly of section .text.dbg_lmac_get_acs:
+
+Disassembly of section .text.lmac_stop_hw_txq:
+
+Disassembly of section .wifi0iram.28:
+
+Disassembly of section .text.esp_wifi_set_11b_tx_plcp:
+
+pm_twt.o:     file format elf32-littleriscv
+
+
+pm_coex.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pm_coex_reconnect_policy:
+
+Disassembly of section .text.pm_coex_set_reconnect_policy:
+
+Disassembly of section .wifislprxiram.4:
+
+Disassembly of section .iram1.2:
+
+Disassembly of section .wifislprxiram.5:
+
+Disassembly of section .text.pm_coex_pwr_configure:
+
+Disassembly of section .text.pm_coex_recalculate_wifi_time_slice:
+
+Disassembly of section .text.pm_coex_update_wifi_time_slice_state:
+
+Disassembly of section .text.pm_coex_customized_wifi_time_slice:
+
+Disassembly of section .text.pm_coex_update_rx_beacon_pti:
+
+pp_he.o:     file format elf32-littleriscv
+
+
+trc.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.rc11NRate2SchedIdx:
+
+Disassembly of section .text.rc11GRate2SchedIdx:
+
+Disassembly of section .text.rc11BRate2SchedIdx:
+
+Disassembly of section .text.rcLoRaRate2SchedIdx:
+
+Disassembly of section .text.rcBuildIndex:
+
+Disassembly of section .text.trc_calc_duration:
+
+Disassembly of section .text.rx11NRate2AMPDULimit:
+
+Disassembly of section .text.trcAmpduSetState:
+
+Disassembly of section .text.rcSetTxAmpduLimit:
+
+Disassembly of section .text.rcUpdateAMPDUParam:
+
+Disassembly of section .text.rcGet11NHighestRateIdx:
+
+Disassembly of section .text.rcGet11GHighestRateIdx:
+
+Disassembly of section .text.rcGet11BHighestRateIdx:
+
+Disassembly of section .text.rcGetDefaultHigestRateIdx:
+
+Disassembly of section .text.rcGetHighestRateIdx:
+
+Disassembly of section .text.rcClearCurStat:
+
+Disassembly of section .text.rcClearCurSched:
+
+Disassembly of section .text.rcClearCurAMPDUSched:
+
+Disassembly of section .text.rcUpdatePhyMode:
+
+Disassembly of section .text.rcLowerSched:
+
+Disassembly of section .text.rcUpSched:
+
+Disassembly of section .text.rcUpdateAckSnr:
+
+Disassembly of section .text.rcTxUpdatePer:
+
+Disassembly of section .wifi0iram.7:
+
+Disassembly of section .wifirxiram.8:
+
+Disassembly of section .text.trc_onAmpduOp:
+
+Disassembly of section .text.trcResumeAmpdu.constprop.0:
+
+Disassembly of section .text.trcStopAmpdu.constprop.0:
+
+Disassembly of section .text.trc_set_per_pkt_rate:
+
+Disassembly of section .text.rcSetBarRate:
+
+Disassembly of section .text.rc_get_default_sched:
+
+Disassembly of section .text.rc_get_G6M_sched:
+
+Disassembly of section .text.rcGetAmpduSched:
+
+Disassembly of section .wifiextrairam.11:
+
+Disassembly of section .text.rssi_margin:
+
+Disassembly of section .text.TRC_PER_IS_GOOD:
+
+Disassembly of section .text.TRC_AMPDU_PER_DOWN_THRESHOLD:
+
+Disassembly of section .text.rcAmpduLowerRate:
+
+Disassembly of section .text.TRC_AMPDU_PER_UP_THRESHOLD:
+
+Disassembly of section .wifi0iram.9:
+
+Disassembly of section .text.rcUpdateRate:
+
+Disassembly of section .wifi0iram.10:
+
+Disassembly of section .text.rcReachRetryLimit:
+
+Disassembly of section .text.rcAttach:
+
+Disassembly of section .text.trc_NeedRTS:
+
+Disassembly of section .text.trc_onDisconnect:
+
+Disassembly of section .text.trc_onScanStart:
+
+Disassembly of section .text.trc_onScanDone:
+
+Disassembly of section .text.trc_isAmpduOn:
+
+Disassembly of section .wifiextrairam.14:
+
+Disassembly of section .text.trc_SetTxAmpduState:
+
+Disassembly of section .wifi0iram.15:
+
+Disassembly of section .wifi0iram.16:
+
+Disassembly of section .text.rc_get_mask:
+
+Disassembly of section .text.rc_disable_trc:
+
+Disassembly of section .text.rc_disable_trc_by_interface:
+
+Disassembly of section .text.rc_get_sta_trc:
+
+Disassembly of section .wifirxiram.20:
+
+Disassembly of section .text.rc_get_trc_by_index:
+
+Disassembly of section .text.rc_get_trc_default:
+
+Disassembly of section .text.rc_only_sta_trc:
+
+Disassembly of section .text.trc_init:
+
+Disassembly of section .text.trc_update_def_rate:
+
+Disassembly of section .text.trc_update_ifx_phy_mode:
+
+Disassembly of section .text.trc_deinit:
+
+Disassembly of section .text.rc_set_per_conn_fix_rate:
+
+Disassembly of section .text.rc_enable_trc:
+
+Disassembly of section .text.rc_get_fix_rate:
+
+Disassembly of section .text.rc_set_fix_rate:
+
+Disassembly of section .text.trc_get_espnow_rate:
+
+Disassembly of section .text.trc_get_80211_tx_rate:
+
+Disassembly of section .text.trc_get_80211_tx_rate_config:
+
+Disassembly of section .text.trc_set_80211_tx_rate:
+
+Disassembly of section .text.trc_set_80211_tx_rate_config:
+
+pm_extend.o:     file format elf32-littleriscv
+
+
+pp_test.o:     file format elf32-littleriscv
+
+
+pp_debug.o:     file format elf32-littleriscv
+
+
+Disassembly of section .iram1.3:
+
+Disassembly of section .iram1.4:
+
+Disassembly of section .text.wifi_gpio_debug_max_event_get:
+
+Disassembly of section .text.dbg_lmac_rxtx_statis_dump:
+
+Disassembly of section .text.dbg_lmac_hw_statis_dump:
+
+Disassembly of section .text.dbg_lmac_diag_statis_dump:
+
+Disassembly of section .text.dbg_lmac_ps_statis_dump:
+
+Disassembly of section .text.dbg_lmac_ps_statis_reset:
+
+Disassembly of section .text.dbg_lmac_statis_dump:
+
+Disassembly of section .text.dbg_his_lmac_eb_show:
+
+Disassembly of section .text.dbg_his_lmac_event_show:
+
+Disassembly of section .text.dbg_his_lmac_int_show:
+
+Disassembly of section .text.dbg_his_lmac_rx_show:
+
+Disassembly of section .text.dbg_his_lmac_tx_show:
+
+Disassembly of section .text.dbg_ebuf_loc_show:
+
+Disassembly of section .text.dbg_perf_path_show:
+
+Disassembly of section .text.dbg_perf_path_set:
+
+Disassembly of section .text.dbg_perf_throughput_cal:
+
+Disassembly of section .text.dbg_lmac_init:
+
+wdev.o:     file format elf32-littleriscv
+
+
+Disassembly of section .wifislpiram.14:
+
+Disassembly of section .text.wdev_csi_hw_bug_check:
+
+Disassembly of section .text.wDev_ftm_set_t1t4:
+
+Disassembly of section .wifi0iram.3:
+
+Disassembly of section .wifi0iram.6:
+
+Disassembly of section .wifi0iram.4:
+
+Disassembly of section .wifi0iram.5:
+
+Disassembly of section .wifi0iram.7:
+
+Disassembly of section .wifi0iram.8:
+
+Disassembly of section .wifi0iram.11:
+
+Disassembly of section .iram1.12:
+
+Disassembly of section .wifi0iram.13:
+
+Disassembly of section .wifislprxiram.45:
+
+Disassembly of section .text.wdev_csi_rx_process:
+
+Disassembly of section .text.wDev_SnifferRxData:
+
+Disassembly of section .text.wDev_IndicateCtrlFrame:
+
+Disassembly of section .text.wDev_SnifferRxAmpdu:
+
+Disassembly of section .text.wDev_SetCurChannel:
+
+Disassembly of section .text.wDev_Set_Beacon_Int:
+
+Disassembly of section .text.wDev_Reset_TBTT:
+
+Disassembly of section .text.wDev_reset_bcnSendTick:
+
+Disassembly of section .text.wDev_Mesh_Enable_Tsf:
+
+Disassembly of section .text.wDev_Mesh_Set_TBTT:
+
+Disassembly of section .text.wDev_Get_Next_TBTT:
+
+Disassembly of section .text.wDev_Get_Next_BcnOffset:
+
+Disassembly of section .text.wdev_mac_sleep_init:
+
+Disassembly of section .text.wdev_mac_sleep_deinit:
+
+Disassembly of section .text.wdev_set_promis_misc_pkt:
+
+Disassembly of section .text.wdev_set_promis_misc_buf:
+
+Disassembly of section .text.wdev_set_promis_ctrl_pkt:
+
+Disassembly of section .text.wdev_set_promis:
+
+Disassembly of section .text.wdev_set_promis_filter:
+
+Disassembly of section .text.wdev_get_promis_filter:
+
+Disassembly of section .text.wdev_set_promis_ctrl_filter:
+
+Disassembly of section .text.wdev_get_promis_ctrl_filter:
+
+Disassembly of section .text.wDev_RxSecError:
+
+Disassembly of section .wifiorslpiram.21:
+
+Disassembly of section .text.wDev_ftm_record_t1t4:
+
+Disassembly of section .text.wDev_ftm_record_t2t3:
+
+Disassembly of section .text.wdev_ftm_set_callbacks:
+
+Disassembly of section .text.wDev_record_ftm_data_local:
+
+Disassembly of section .wifislprxiram.22:
+
+Disassembly of section .text.wDev_FetchFirstDesc:
+
+Disassembly of section .text.wDev_Rxbuf_Deinit:
+
+Disassembly of section .text.wDev_Rxbuf_Init:
+
+Disassembly of section .text.wDev_disable_low_rate:
+
+Disassembly of section .text.wDev_enable_low_rate:
+
+Disassembly of section .text.wDev_is_low_rate_enable:
+
+Disassembly of section .iram1.33:
+
+Disassembly of section .iram1.34:
+
+Disassembly of section .iram1.35:
+
+Disassembly of section .iram1.36:
+
+Disassembly of section .iram1.38:
+
+Disassembly of section .iram1.39:
+
+Disassembly of section .wifislprxiram.43:
+
+Disassembly of section .wifislpiram.20:
+
+Disassembly of section .wifislprxiram.17:
+
+Disassembly of section .wifirxiram.19:
+
+Disassembly of section .wifislprxiram.23:
+
+Disassembly of section .wifislprxiram.24:
+
+Disassembly of section .text.wDev_Insert_KeyEntry:
+
+Disassembly of section .text.wDev_remove_KeyEntry:
+
+Disassembly of section .text.wDev_remove_KeyEntry_all_cnx:
+
+Disassembly of section .text.wDev_Crypto_Disable:
+
+Disassembly of section .text.wdev_set_csi_rx_cb:
+
+Disassembly of section .text.wdev_is_mgmt_hwdecr_enabled:
+
+Disassembly of section .text.wdev_data_init:
+
+Disassembly of section .text.wdev_funcs_init:
+
+Disassembly of section .text.wdev_funcs_deinit:
+
+pp_vht.o:     file format elf32-littleriscv
+
+
+pm_beacon_offset.o:     file format elf32-littleriscv
+
+
+Disassembly of section .wifislpiram.2:
+
+Disassembly of section .wifislpiram.3:
+
+Disassembly of section .wifislpiram.11:
+
+Disassembly of section .wifislpiram.12:
+
+Disassembly of section .text.pm_beacon_offset_get_rx_beacon_success_rate:
+
+Disassembly of section .text.pm_beacon_offset_add_total_counter:
+
+Disassembly of section .text.pm_beacon_offset_add_loss_counter:
+
+Disassembly of section .text.empty_func_p_void_r_void:
+
+Disassembly of section .text.empty_func_p_u32_r_void:
+
+Disassembly of section .text.empty_func_p_void_r_bool:
+
+Disassembly of section .text.empty_func_p_pconfg_r_void:
+
+Disassembly of section .text.empty_func_p_u8_r_void:
+
+Disassembly of section .text.empty_func_p_void_r_float:
+
+Disassembly of section .text.empty_func_p_ptsf_u32_r_void:
+
+Disassembly of section .text.empty_func_p_u8_u8_pu16_pfloat_r_void:
+
+Disassembly of section .text.empty_func_p_u8_u8_float_float_pparams_r_void:
+
+Disassembly of section .wifislpiram.4:
+
+Disassembly of section .wifislpiram.9:
+
+Disassembly of section .text.pm_beacon_offset_configure:
+
+Disassembly of section .text.pm_beacon_offset_set_rx_beacon_standard:
+
+Disassembly of section .wifislprxiram.10:
+
+Disassembly of section .text.pm_beacon_offset_init:
+
+Disassembly of section .text.pm_beacon_offset_deinit:
+
+Disassembly of section .wifislprxiram.6:
+
+Disassembly of section .text.pm_beacon_offset_resample_timeout_process:
+
+Disassembly of section .text.pm_beacon_offset_check:
+
+Disassembly of section .text.pm_beacon_offset_resample_timeout:
+
+Disassembly of section .text.empty_func_p_pvoid_r_void:
+
+Disassembly of section .text.pm_beacon_offset_funcs_init:
+
+Disassembly of section .text.pm_beacon_offset_funcs_empty_init:
+
+Disassembly of section .text.pm_funcs_init:
+
+Disassembly of section .text.pm_funcs_deinit:
+
+hal_ampdu.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_agreement_add_rx_ba:
+
+Disassembly of section .text.hal_agreement_clr_rx_ba:
+
+Disassembly of section .text.hal_agreement_del_rx_ba:
+
+Disassembly of section .text.hal_ba_session_store:
+
+Disassembly of section .text.hal_ba_session_restore:
+
+Disassembly of section .text.hal_ba_session_restore_by_hw_index:
+
+hal_coex.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_coex_pti_init:
+
+Disassembly of section .text.hal_set_rx_beacon_pti:
+
+Disassembly of section .text.hal_set_rx_beacon_time:
+
+Disassembly of section .wifirxiram.2:
+
+Disassembly of section .wifiextrairam.3:
+
+Disassembly of section .text.hal_set_rx_active_pti:
+
+Disassembly of section .text.hal_set_rx_ack_pti:
+
+Disassembly of section .text.hal_set_wifi_default_pti:
+
+hal_crypto.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_crypto_clr_key_entry:
+
+Disassembly of section .text.hal_crypto_get_using_key_idx:
+
+Disassembly of section .text.hal_crypto_set_key_entry:
+
+Disassembly of section .text.hal_crypto_is_key_valid:
+
+Disassembly of section .text.hal_crypto_get_key_entry:
+
+Disassembly of section .text.hal_crypto_init:
+
+Disassembly of section .text.hal_crypto_mgmt_rx_enabled:
+
+Disassembly of section .text.hal_crypto_enable:
+
+Disassembly of section .text.hal_crypto_disable:
+
+hal_he_common.o:     file format elf32-littleriscv
+
+
+hal_mac.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.mac_tx_set_plcp0:
+
+Disassembly of section .text.mac_tx_set_duration:
+
+Disassembly of section .wifiextrairam.2:
+
+Disassembly of section .text.hal_mac_tx_set_ppdu:
+
+Disassembly of section .wifi0iram.3:
+
+Disassembly of section .wifi0iram.4:
+
+Disassembly of section .wifi0iram.5:
+
+Disassembly of section .wifiextrairam.6:
+
+Disassembly of section .wifi0iram.7:
+
+Disassembly of section .text.hal_mac_set_txq_invalid:
+
+Disassembly of section .text.hal_mac_is_txq_valid:
+
+Disassembly of section .text.hal_mac_is_txq_enabled:
+
+Disassembly of section .wifi0iram.8:
+
+Disassembly of section .text.hal_now:
+
+Disassembly of section .text.hal_mac_tx_set_cca:
+
+Disassembly of section .text.hal_mac_disable_low_rate:
+
+Disassembly of section .text.hal_mac_enable_low_rate:
+
+Disassembly of section .wifi0iram.9:
+
+Disassembly of section .text.mac_rxbuf_init:
+
+Disassembly of section .text.hal_disable_mac:
+
+Disassembly of section .text.hal_enable_mac:
+
+Disassembly of section .wifislpiram.10:
+
+Disassembly of section .wifislprxiram.11:
+
+Disassembly of section .wifislprxiram.12:
+
+Disassembly of section .text.mac_txrx_init:
+
+Disassembly of section .text.hal_mac_set_rxq_policy:
+
+Disassembly of section .text.mac_last_rxbuf_init:
+
+Disassembly of section .text.mac_rxbuf_disable:
+
+Disassembly of section .text.hal_deinit:
+
+Disassembly of section .iram1.13:
+
+Disassembly of section .iram1.14:
+
+Disassembly of section .iram1.15:
+
+Disassembly of section .iram1.16:
+
+Disassembly of section .text.hal_mac_set_addr:
+
+Disassembly of section .text.hal_mac_set_bssid:
+
+Disassembly of section .text.hal_mac_rx_set_policy:
+
+Disassembly of section .text.hal_init:
+
+Disassembly of section .text.hal_mac_clr_bssid:
+
+Disassembly of section .text.hal_mac_tsf_get_time:
+
+Disassembly of section .text.wDev_Mesh_Disable_Tsf:
+
+Disassembly of section .iram1.17:
+
+Disassembly of section .text.hal_mac_tsf_set_time:
+
+Disassembly of section .text.hal_mac_tsf_reset:
+
+Disassembly of section .text.hal_mac_set_csi:
+
+Disassembly of section .wifislprxiram.18:
+
+Disassembly of section .wifi0iram.19:
+
+Disassembly of section .text.hal_mac_rx_enable:
+
+Disassembly of section .text.hal_mac_rx_disable:
+
+Disassembly of section .text.hal_enable_sta_beacon_filter:
+
+Disassembly of section .text.hal_disable_sta_beacon_filter:
+
+Disassembly of section .text.hal_set_sta_beacon_filter:
+
+Disassembly of section .text.hal_enable_sta_dump_beacon:
+
+Disassembly of section .text.hal_beacon_ie_crc_get:
+
+Disassembly of section .text.hal_beacon_ie_crc_set:
+
+Disassembly of section .text.hal_rx_disable_bssid_check:
+
+Disassembly of section .text.hal_rx_enable_bssid_check:
+
+Disassembly of section .text.hal_mac_ftm_get_t3:
+
+hal_mac_rx.o:     file format elf32-littleriscv
+
+
+Disassembly of section .iram1.2:
+
+Disassembly of section .wifirxiram.3:
+
+Disassembly of section .wifirxiram.4:
+
+Disassembly of section .wifirxiram.5:
+
+Disassembly of section .iram1.6:
+
+hal_mac_tx.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.mac_tx_set_plcp1:
+
+Disassembly of section .text.mac_tx_set_plcp2:
+
+Disassembly of section .text.mac_tx_set_htsig:
+
+Disassembly of section .text.hal_mac_fill_hwtxop:
+
+Disassembly of section .text.mac_tx_set_txop_q:
+
+Disassembly of section .wifi0iram.2:
+
+Disassembly of section .text.hal_mac_get_txq_state:
+
+Disassembly of section .text.hal_mac_clr_txq_state:
+
+Disassembly of section .text.hal_mac_get_txq_pmd:
+
+Disassembly of section .text.hal_attenna_init:
+
+Disassembly of section .text.hal_mac_rate_autoack_init:
+
+hal_pwr.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.pwr_hal_set_lpclk_sync_enable:
+
+Disassembly of section .text.pwr_hal_set_lpclk_sync_disable:
+
+Disassembly of section .text.pwr_hal_set_modem_state_interface:
+
+Disassembly of section .text.pwr_hal_set_modem_state_rxend_exit_code:
+
+Disassembly of section .text.pwr_hal_set_lpclk_cycle_time:
+
+Disassembly of section .iram1.2:
+
+Disassembly of section .iram1.3:
+
+Disassembly of section .iram1.4:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_beacon_miss_timeout:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_beacon_miss_limit:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_beacon_miss_intr_enable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_beacon_miss_intr_disable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable:
+
+Disassembly of section .text.pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status:
+
+Disassembly of section .text.pwr_hal_clear_mac_modem_beacon_miss_intr_filter:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_state_sleep_limit:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable:
+
+Disassembly of section .text.pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status:
+
+Disassembly of section .text.pwr_hal_clear_mac_modem_rx_beacon_info:
+
+Disassembly of section .text.pwr_hal_clear_mac_modem_rx_beacon_miss_counter:
+
+Disassembly of section .text.pwr_hal_clear_mac_modem_rx_beacon_sleep_counter:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_force_dump_limit:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_force_dump_enable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_force_dump_disable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_force_sync_limit:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_force_sync_enable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_force_sync_disable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_enable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_disable:
+
+Disassembly of section .wifiextrairam.5:
+
+Disassembly of section .wifiextrairam.6:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_unicast_wakeup_enable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_unicast_wakeup_disable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_abort_enable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_abort_disable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_abort_length:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_frame_crc_state:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable:
+
+Disassembly of section .text.pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable:
+
+Disassembly of section .text.pwr_hal_get_mac_modem_rx_beacon_valid_state:
+
+Disassembly of section .text.pwr_hal_get_mac_modem_rx_beacon_location_state:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_state_wakeup_protect_enable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_state_wakeup_protect_disable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_state_wakeup_protect_early_time:
+
+Disassembly of section .text.pwr_hal_clear_mac_modem_state_wakeup_protect_signal:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_tbtt_auto_period_enable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_tbtt_auto_period_disable:
+
+Disassembly of section .text.pwr_hal_set_mac_modem_tbtt_auto_period_interval:
+
+Disassembly of section .text.pwr_hal_set_mac_beacon_memory_tag_enable:
+
+Disassembly of section .text.pwr_hal_set_mac_beacon_memory_tag_disable:
+
+Disassembly of section .text.pwr_hal_set_mac_beacon_memory_tag_start_offset:
+
+Disassembly of section .text.pwr_hal_reset_mac_beacon_memory_tag_start_offset:
+
+Disassembly of section .text.pwr_hal_get_tbtt_target:
+
+hal_sniffer.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_sniffer_enable:
+
+Disassembly of section .text.hal_sniffer_disable:
+
+Disassembly of section .text.hal_sniffer_rx_set_promis:
+
+Disassembly of section .text.hal_sniffer_rx_clr_statistics:
+
+Disassembly of section .text.hal_sniffer_set_promis_misc_pkt:
+
+hal_tsf.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_enable_sta_tsf:
+
+Disassembly of section .text.hal_disable_sta_tsf:
+
+Disassembly of section .text.hal_disable_softap_tsf:
+
+Disassembly of section .iram1.2:
+
+Disassembly of section .iram1.3:
+
+Disassembly of section .text.hal_timer_update_by_rtc:
+
+Disassembly of section .wifislpiram.4:
+
+Disassembly of section .text.hal_set_sta_tsf:
+
+Disassembly of section .iram1.5:
+
+Disassembly of section .text.hal_tsf_timer_get_target:
+
+Disassembly of section .text.hal_enable_tsf_timer_wakeup:
+
+Disassembly of section .text.hal_disable_tsf_timer_wakeup:
+
+Disassembly of section .iram1.6:
+
+Disassembly of section .text.hal_disable_tsf_timer:
+
+Disassembly of section .text.hal_enable_sta_tbtt:
+
+Disassembly of section .text.hal_disable_sta_tbtt:
+
+Disassembly of section .text.hal_set_sta_tbtt:
+
+Disassembly of section .text.hal_set_sta_tbtt_interval:
+
+Disassembly of section .text.hal_set_sta_tbtt_ahead_time:
+
+Disassembly of section .wifislpiram.7:
+
+Disassembly of section .text.hal_get_sta_next_tbtt:
+
+Disassembly of section .wifislpiram.8:
+
+Disassembly of section .wifislpiram.9:
+
+Disassembly of section .text.hal_set_sta_tsf_wakeup:
+
+Disassembly of section .text.hal_tsf_clear_soc_wakeup_request:
+
+Disassembly of section .wifislpiram.10:
+
+Disassembly of section .wifislpiram.11:
+
+Disassembly of section .wifislpiram.12:
+
+Disassembly of section .wifislpiram.13:
+
+Disassembly of section .text.tsf_hal_set_tbtt_rf_ctrl_wait_cycles:
+
+Disassembly of section .text.tsf_hal_set_timer_rf_ctrl_wait_cycles:
+
+Disassembly of section .text.tsf_hal_clear_mac_modem_rf_power_state:
+
+Disassembly of section .text.tsf_hal_get_mac_modem_rf_power_state:
+
+Disassembly of section .text.tsf_hal_clear_soc_wakeup_request:
+
+Disassembly of section .text.tsf_hal_map_tbtt_target_to_rx_frame:
+
+Disassembly of section .text.tsf_hal_unmap_tbtt_target_to_rx_frame:
+
+Disassembly of section .text.tsf_hal_set_tsf_time_deviation:
+
+Disassembly of section .text.tsf_hal_set_tsf_time_deviation_sync_enable:
+
+Disassembly of section .text.tsf_hal_set_tsf_time_deviation_sync_disable:
+
+Disassembly of section .text.tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable:
+
+Disassembly of section .text.tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable:
+
+Disassembly of section .text.tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable:
+
+Disassembly of section .text.tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable:
+
+Disassembly of section .text.tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable:
+
+Disassembly of section .text.tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable:
+
+Disassembly of section .wifislpiram.14:
+
+Disassembly of section .wifislpiram.15:
+
+Disassembly of section .wifislpiram.16:
+
+Disassembly of section .wifislpiram.17:
+
+Disassembly of section .wifislpiram.18:
+
+Disassembly of section .wifislpiram.19:
+
+Disassembly of section .wifislpiram.20:
+
+Disassembly of section .wifislpiram.21:
+
+Disassembly of section .wifislpiram.22:
+
+Disassembly of section .wifislpiram.23:
+
+Disassembly of section .wifislpiram.24:
+
+Disassembly of section .wifislpiram.25:
+
+Disassembly of section .wifislpiram.26:
+
+Disassembly of section .text.tsf_hal_set_tbtt_rf_ctrl_disable:
+
+Disassembly of section .wifislpiram.27:
+
+Disassembly of section .wifislpiram.28:
+
+Disassembly of section .wifislpiram.29:
+
+Disassembly of section .wifislpiram.30:
+
+Disassembly of section .wifislpiram.31:
+
+Disassembly of section .wifislpiram.32:
+
+Disassembly of section .wifislpiram.33:
+
+Disassembly of section .wifislpiram.34:
+
+Disassembly of section .wifislpiram.35:
+
+Disassembly of section .wifislpiram.36:
+
+Disassembly of section .wifislpiram.37:
+
+Disassembly of section .wifislpiram.38:
+
+Disassembly of section .text.tsf_hal_set_timer_modem_wakeup_enable:
+
+Disassembly of section .text.tsf_hal_set_timer_modem_wakeup_disable:
+
+Disassembly of section .text.tsf_hal_set_timer_rf_ctrl_enable:
+
+Disassembly of section .text.tsf_hal_set_timer_rf_ctrl_disable:
+
+Disassembly of section .text.tsf_hal_set_rx_control_timestamp_use_tsf_enable:
+
+Disassembly of section .text.tsf_hal_set_rx_control_timestamp_use_tsf_disable:
+
+Disassembly of section .text.tsf_hal_select_rx_start_default_tsf:
+
+Disassembly of section .text.tsf_hal_set_modem_close_rf_delay_cycles:
+
+Disassembly of section .text.hal_tsf_get_tbttstart:

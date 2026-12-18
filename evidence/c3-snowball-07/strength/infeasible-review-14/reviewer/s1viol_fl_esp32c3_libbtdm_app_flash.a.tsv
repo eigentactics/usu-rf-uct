@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ble_debug_controller_snap	0x4b4	jr	a5
+llm_hdl_to_id	0x30	jr	a5
+r_co_util_pack	0xd8	jr	a5
+r_co_util_unpack	0xfc	jr	a5
+r_hci_tx_start	0x54	jr	a5
+r_llc_loc_con_upd_proc_continue_hack	0x100	jr	a5
+r_llc_loc_encrypt_proc_continue	0x140	jr	a5
+r_llc_loc_phy_upd_proc_continue_hack	0x102	jr	a5
+r_llc_rem_encrypt_proc_continue	0x124	jr	a5
+r_lld_adv_start_init_evt_param	0x282	jr	a5
+r_lld_test_start	0x57c	jr	a5
+r_llm_update_duplicate_scan_exceptional_list	0x14e	jr	a5
+r_llm_update_duplicate_scan_exceptional_list	0x4a	jr	a5

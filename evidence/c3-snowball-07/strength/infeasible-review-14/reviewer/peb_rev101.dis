@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+40045e24 <ieee80211_output_pending_eb>:
+40045e24:	lui	a5,0x3fce0
+40045e28:	lw	a4,-1952(a5) # 3fcdf860 <g_ic_ptr>
+40045e2c:	lw	a4,420(a4)
+40045e30:	beqz	a4,40045e8a <ieee80211_output_pending_eb+0x66>
+40045e32:	addi	sp,sp,-16
+40045e34:	sw	s0,8(sp)
+40045e36:	sw	s1,4(sp)
+40045e38:	sw	s2,0(sp)
+40045e3a:	sw	ra,12(sp)
+40045e3c:	addi	s0,a5,-1952
+40045e40:	lui	s2,0x3fce0
+40045e44:	lui	s1,0x3fce0
+40045e48:	lw	a5,-1940(s2) # 3fcdf86c <net80211_funcs>
+40045e4c:	lw	a5,8(a5)
+40045e4e:	jalr	a5
+40045e50:	beqz	a0,40045e7c <ieee80211_output_pending_eb+0x58>
+40045e52:	lw	a5,0(s0)
+40045e54:	lw	a0,420(a5)
+40045e58:	beqz	a0,40045e7c <ieee80211_output_pending_eb+0x58>
+40045e5a:	lw	a4,40(a0)
+40045e5c:	sw	a4,420(a5)
+40045e60:	bnez	a4,40045e6a <ieee80211_output_pending_eb+0x46>
+40045e62:	addi	a4,a5,420
+40045e66:	sw	a4,424(a5)
+40045e6a:	lw	a5,-1704(s1) # 3fcdf958 <pp_wdev_funcs>
+40045e6e:	li	a1,1
+40045e70:	sw	zero,40(a0)
+40045e74:	lw	a5,172(a5)
+40045e78:	jalr	a5
+40045e7a:	j	40045e48 <ieee80211_output_pending_eb+0x24>
+40045e7c:	lw	ra,12(sp)
+40045e7e:	lw	s0,8(sp)
+40045e80:	lw	s1,4(sp)
+40045e82:	lw	s2,0(sp)
+40045e84:	li	a0,0
+40045e86:	addi	sp,sp,16
+40045e88:	ret
+40045e8a:	li	a0,0
+40045e8c:	ret

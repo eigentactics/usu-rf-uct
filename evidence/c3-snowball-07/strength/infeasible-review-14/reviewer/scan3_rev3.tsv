@@ -1,0 +1,417 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+TRC_AMPDU_PER_DOWN_THRESHOLD	0x400422f2	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	0x40042312	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	0x40042332	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	0x40042352	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	0x40042372	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_DOWN_THRESHOLD	0x40042392	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	0x400426be	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	0x400426de	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	0x400426fe	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	0x4004271e	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	0x4004273e	USE lw slot=56	lw a5 56(a5)
+TRC_AMPDU_PER_UP_THRESHOLD	0x4004275e	USE lw slot=56	lw a5 56(a5)
+TRC_PER_IS_GOOD	0x40041a36	USE lw slot=56	lw a5 56(a5)
+esf_buf_alloc	0x40040d52	USE lw slot=396	lw t1 396(a5)
+esf_buf_alloc	0x40040d60	TAILCALL-ARG-ESCAPE a5	jr t1
+esf_buf_alloc	0x40040d6c	USE lw slot=400	lw a5 400(a5)
+esf_buf_alloc_dynamic	0x40040b82	USE lw slot=404	lw a5 404(a5)
+esf_buf_recycle	0x400409b6	USE lw slot=308	lw a5 308(a5)
+ic_ebuf_alloc	0x40043f44	USE lw slot=392	lw t1 392(a5)
+ic_ebuf_alloc	0x40043f48	TAILCALL-ARG-ESCAPE a5	jr t1
+ic_ebuf_recycle_rx	0x40044af6	USE lw slot=436	lw t1 436(a5)
+ic_ebuf_recycle_rx	0x40044afa	TAILCALL-ARG-ESCAPE a5	jr t1
+ic_ebuf_recycle_tx	0x40043f52	USE lw slot=304	lw t1 304(a5)
+ic_ebuf_recycle_tx	0x40043f56	TAILCALL-ARG-ESCAPE a5	jr t1
+ic_get_trc	0x40042b6a	USE lw slot=552	lw t1 552(a5)
+ic_get_trc	0x40042b6e	TAILCALL-ARG-ESCAPE a5	jr t1
+ieee80211_output_pending_eb	0x40043c78	USE lw slot=172	lw a4 172(a2)
+ieee80211_output_pending_eb	0x40043c80	ARG-ESCAPE a2=0	jalr a4
+ieee80211_output_process	0x40044088	USE lw slot=688	lw a5 688(a5)
+ieee80211_output_process	0x40044182	USE lw slot=172	lw a5 172(a5)
+ieee80211_set_tx_desc	0x40044a12	USE lw slot=548	lw a5 548(a5)
+is_lmac_idle	0x4003c98c	USE lw slot=220	lw a5 220(a5)
+lmacDiscardAgedMSDU	0x4003d73e	USE lw slot=260	lw t1 260(a5)
+lmacDiscardAgedMSDU	0x4003d742	TAILCALL-ARG-ESCAPE a5	jr t1
+lmacDiscardMSDU	0x4003d7e4	USE lw slot=264	lw a5 264(a5)
+lmacDiscardMSDU	0x4003d802	USE lw slot=272	lw a4 272(a2)
+lmacDiscardMSDU	0x4003d80a	ARG-ESCAPE a2=0	jalr a4
+lmacDiscardMSDU	0x4003d82e	USE lw slot=132	lw a2 132(a2)
+lmacDiscardMSDU	0x4003d87c	USE lw slot=276	lw a5 276(a5)
+lmacDiscardMSDU	0x4003d8a8	USE lw slot=120	lw a5 120(a5)
+lmacEndFrameExchangeSequence	0x4003d9ec	USE lw slot=292	lw a5 292(a4)
+lmacEndFrameExchangeSequence	0x4003d9f0	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003da2a	USE lw slot=228	lw a5 228(a4)
+lmacEndFrameExchangeSequence	0x4003da2e	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003da38	USE lw slot=296	lw a5 296(a4)
+lmacEndFrameExchangeSequence	0x4003da3e	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003da5e	USE lw slot=292	lw a5 292(a4)
+lmacEndFrameExchangeSequence	0x4003da66	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003daa2	USE lw slot=240	lw a5 240(a3)
+lmacEndFrameExchangeSequence	0x4003dab0	ARG-ESCAPE a3=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003daba	USE lw slot=200	lw a5 200(a5)
+lmacEndFrameExchangeSequence	0x4003dae0	USE lw slot=268	lw a5 268(a4)
+lmacEndFrameExchangeSequence	0x4003daf0	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003db0c	USE lw slot=280	lw a5 280(a3)
+lmacEndFrameExchangeSequence	0x4003db2a	USE lw slot=200	lw a5 200(a5)
+lmacEndFrameExchangeSequence	0x4003db46	USE lw slot=272	lw a4 272(a3)
+lmacEndFrameExchangeSequence	0x4003db4e	ARG-ESCAPE a3=0	jalr a4
+lmacEndFrameExchangeSequence	0x4003db5c	USE lw slot=260	lw a5 260(a5)
+lmacEndFrameExchangeSequence	0x4003db82	USE lw slot=20	lw a5 20(a4)
+lmacEndFrameExchangeSequence	0x4003db86	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003db92	USE lw slot=284	lw a4 284(a4)
+lmacEndFrameExchangeSequence	0x4003dba4	USE lw slot=252	lw a5 252(a3)
+lmacEndFrameExchangeSequence	0x4003dbac	ARG-ESCAPE a3=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003dbe0	USE lw slot=280	lw a7 280(a2)
+lmacEndFrameExchangeSequence	0x4003dc08	USE lw slot=112	lw a5 112(a4)
+lmacEndFrameExchangeSequence	0x4003dc0c	ARG-ESCAPE a4=0	jalr a5
+lmacEndFrameExchangeSequence	0x4003dc1a	USE lw slot=276	lw a5 276(a5)
+lmacEndFrameExchangeSequence	0x4003dc38	USE lw slot=288	lw a5 288(a5)
+lmacPostTxComplete	0x40042d14	USE lw slot=4	lw t1 4(a5)
+lmacPostTxComplete	0x40042d18	TAILCALL-ARG-ESCAPE a5	jr t1
+lmacProcessAllTxTimeout	0x40042d26	USE lw slot=4	lw t1 4(a5)
+lmacProcessAllTxTimeout	0x40042d2a	TAILCALL-ARG-ESCAPE a5	jr t1
+lmacProcessCollisions	0x40042d38	USE lw slot=4	lw t1 4(a5)
+lmacProcessCollisions	0x40042d3c	TAILCALL-ARG-ESCAPE a5	jr t1
+lmacProcessRxSucData	0x40042d02	USE lw slot=4	lw t1 4(a5)
+lmacProcessRxSucData	0x40042d06	TAILCALL-ARG-ESCAPE a5	jr t1
+lmacRecycleMPDU	0x4003c8c2	USE lw slot=132	lw t1 132(a6)
+lmacRecycleMPDU	0x4003c8d4	TAILCALL-ARG-ESCAPE a6	jr t1
+lmacRxDone	0x4003dc4e	USE lw slot=444	lw a5 444(a5)
+lmacRxDone	0x4003dc5c	USE lw slot=4	lw t1 4(a5)
+lmacRxDone	0x4003dc66	TAILCALL-ARG-ESCAPE a5	jr t1
+lmacSetTxFrame	0x4003d4ea	USE lw slot=236	lw t1 236(a0)
+lmacSetTxFrame	0x4003d5d2	USE lw slot=244	lw a4 244(a0)
+lmacSetTxFrame	0x4003d5ea	USE lw slot=164	lw a5 164(a5)
+lmacSetTxFrame	0x4003d640	USE lw slot=248	lw a5 248(a5)
+lmacTxDone	0x4003c9e8	USE lw slot=732	lw a5 732(a5)
+lmacTxDone	0x4003c9fc	USE lw slot=224	lw a5 224(a5)
+lmacTxDone	0x4003ca06	USE lw slot=724	lw a4 724(a5)
+lmacTxDone	0x4003ca0e	ARG-ESCAPE a5=0	jalr a4
+lmacTxDone	0x4003ca26	USE lw slot=8	lw a5 8(a5)
+lmacTxDone	0x4003ca30	USE lw slot=4	lw a5 4(a5)
+lmacTxDone	0x4003ca6e	USE lw slot=364	lw a5 364(a2)
+lmacTxDone	0x4003ca74	ARG-ESCAPE a2=0	jalr a5
+lmacTxDone	0x4003ca86	USE lw slot=176	lw t1 176(a2)
+lmacTxDone	0x4003ca90	TAILCALL-ARG-ESCAPE a2	jr t1
+lmacTxDone	0x4003ca9e	USE lw slot=248	lw a5 248(a2)
+lmacTxDone	0x4003caa2	ARG-ESCAPE a2=0	jalr a5
+lmacTxFrame	0x4003cb24	USE lw slot=228	lw a5 228(a5)
+lmacTxFrame	0x4003cb48	USE lw slot=736	lw a3 736(a5)
+lmacTxFrame	0x4003cb58	USE lw slot=232	lw a5 232(a5)
+lmacTxFrame	0x4003cb82	USE lw slot=228	lw a5 228(a5)
+lmacTxFrame	0x4003cc9e	ARG-ESCAPE a5=0	jalr a3
+pm_check_state	0x4003e21a	USE lw slot=336	lw a5 336(a5)
+pm_check_state	0x4003e228	USE lw slot=572	lw a5 572(a5)
+pm_mac_sleep	0x4003df06	USE lw slot=508	lw t1 508(a5)
+pm_mac_sleep	0x4003df0a	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_mac_wakeup	0x4003def8	USE lw slot=512	lw t1 512(a5)
+pm_mac_wakeup	0x4003defc	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_on_beacon_rx	0x4003eae4	USE lw slot=576	lw a5 576(a5)
+pm_on_beacon_rx	0x4003eb3c	USE lw slot=648	lw a5 648(a5)
+pm_on_beacon_rx	0x4003eb54	USE lw slot=664	lw a5 664(a5)
+pm_on_beacon_rx	0x4003eb6e	USE lw slot=652	lw a5 652(a1)
+pm_on_beacon_rx	0x4003eb74	ARG-ESCAPE a1=0	jalr a5
+pm_on_beacon_rx	0x4003eb88	USE lw slot=640	lw a6 640(a1)
+pm_on_beacon_rx	0x4003eba4	USE lw slot=644	lw a5 644(a5)
+pm_on_beacon_rx	0x4003ebc6	USE lw slot=660	lw a5 660(a5)
+pm_on_data_rx	0x4003ebf6	USE lw slot=424	lw a5 424(a5)
+pm_on_data_rx	0x4003ec18	USE lw slot=676	lw t1 676(a5)
+pm_on_data_rx	0x4003ec22	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_on_tbtt	0x4003eacc	USE lw slot=632	lw t1 632(a5)
+pm_on_tbtt	0x4003ead0	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_process_tim	0x4003e79a	USE lw slot=672	lw a5 672(a5)
+pm_process_tim	0x4003e808	USE lw slot=656	lw a5 656(a5)
+pm_process_tim	0x4003e842	USE lw slot=636	lw a5 636(a5)
+pm_process_tim	0x4003e876	USE lw slot=656	lw a5 656(a5)
+pm_process_tim	0x4003e8ce	USE lw slot=568	lw a5 568(a5)
+pm_process_tim	0x4003e8fc	USE lw slot=604	lw a5 604(a5)
+pm_process_tim	0x4003e91e	USE lw slot=568	lw t1 568(a5)
+pm_process_tim	0x4003e926	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_process_tim	0x4003e942	USE lw slot=608	lw t1 608(a5)
+pm_process_tim	0x4003e948	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_rx_beacon_process	0x4003e978	USE lw slot=668	lw a5 668(a4)
+pm_rx_beacon_process	0x4003e97c	ARG-ESCAPE a4=0	jalr a5
+pm_rx_data_process	0x4003ea0c	USE lw slot=612	lw a5 612(a5)
+pm_rx_data_process	0x4003ea3c	USE lw slot=564	lw t1 564(a5)
+pm_rx_data_process	0x4003ea4a	TAILCALL-ARG-ESCAPE a4	jr t1
+pm_rx_data_process	0x4003ea4a	TAILCALL-ARG-ESCAPE a5	jr t1
+pm_rx_data_process	0x4003ea78	USE lw slot=684	lw t1 684(a4)
+pm_tbtt_process	0x4003e27a	USE lw slot=612	lw a5 612(a5)
+pm_tbtt_process	0x4003e2b2	USE lw slot=628	lw a2 628(a2)
+pm_tbtt_process	0x4003e2ca	USE lw slot=584	lw a5 584(a5)
+pm_tbtt_process	0x4003e2d4	USE lw slot=624	lw a5 624(a5)
+pm_tbtt_process	0x4003e2e0	USE lw slot=620	lw a5 620(a5)
+pm_tbtt_process	0x4003e2ea	USE lw slot=580	lw a5 580(a5)
+pm_tbtt_process	0x4003e2f4	USE lw slot=616	lw a5 616(a5)
+pm_tbtt_process	0x4003e316	USE lw slot=572	lw a5 572(a2)
+pm_tbtt_process	0x4003e31a	ARG-ESCAPE a2=0	jalr a5
+pm_tx_data_done_process	0x4003ec54	USE lw slot=612	lw a5 612(a5)
+pm_tx_data_done_process	0x4003ec80	USE lw slot=564	lw t1 564(a5)
+pm_tx_data_done_process	0x4003ec86	TAILCALL-ARG-ESCAPE a5	jr t1
+ppAMPDU2Normal	0x4003fb26	USE lw slot=16	lw a6 16(a1)
+ppAMPDU2Normal	0x4003fb4e	USE lw slot=148	lw a5 148(a5)
+ppAssembleAMPDU	0x4003ff3c	USE lw slot=348	lw a3 348(a7)
+ppAssembleAMPDU	0x4003ff54	ARG-ESCAPE a7=0	jalr a3
+ppAssembleAMPDU	0x4003ff5c	USE lw slot=148	lw a5 148(a5)
+ppCalFrameTimes	0x4003f02a	USE lw slot=300	lw a5 300(a5)
+ppCalTxAMPDULength	0x4004002c	USE lw slot=340	lw a5 340(a7)
+ppCalTxAMPDULength	0x40040032	ARG-ESCAPE a7=0	jalr a5
+ppCalTxAMPDULength	0x40040084	USE lw slot=188	lw a3 188(a7)
+ppCalTxAMPDULength	0x4004008a	ARG-ESCAPE a7=0	jalr a3
+ppCalTxAMPDULength	0x40040110	USE lw slot=124	lw a4 124(a7)
+ppCalTxAMPDULength	0x40040116	ARG-ESCAPE a7=0	jalr a4
+ppCalTxAMPDULength	0x40040136	USE lw slot=340	lw a7 340(a7)
+ppCalTxAMPDULength	0x400401ac	USE lw slot=188	lw a4 188(a7)
+ppCalTxAMPDULength	0x400401b2	ARG-ESCAPE a7=0	jalr a4
+ppCalTxAMPDULength	0x400401d4	USE lw slot=344	lw a4 344(a4)
+ppCalTxAMPDULength	0x40040246	USE lw slot=188	lw a3 188(a7)
+ppCalTxAMPDULength	0x4004024c	ARG-ESCAPE a7=0	jalr a3
+ppDisableQueue	0x40041848	USE lw slot=324	lw t1 324(a3)
+ppDisableQueue	0x40041850	TAILCALL-ARG-ESCAPE a3	jr t1
+ppGetTxframe	0x4003f4e4	USE lw slot=108	lw a4 108(a4)
+ppGetTxframe	0x4003f544	USE lw slot=124	lw a5 124(a5)
+ppMapTxQueue	0x4003f992	USE lw slot=324	lw a5 324(a5)
+ppMapTxQueue	0x4003f9d6	USE lw slot=328	lw a4 328(a1)
+ppMapTxQueue	0x4003f9e0	ARG-ESCAPE a1=0	jalr a4
+ppMapTxQueue	0x4003fa38	USE lw slot=208	lw a5 208(a1)
+ppMapTxQueue	0x4003fa6e	USE lw slot=328	lw a5 328(a5)
+ppMapWaitTxq	0x4004194c	USE lw slot=4	lw a7 4(a4)
+ppMapWaitTxq	0x40041988	USE lw slot=208	lw a5 208(a4)
+ppMapWaitTxq	0x40041998	ARG-ESCAPE a4=0	jalr a5
+ppProcTxDone	0x400416da	USE lw slot=692	lw a5 692(a4)
+ppProcTxDone	0x400416de	ARG-ESCAPE a4=0	jalr a5
+ppProcTxDone	0x400416e8	USE lw slot=732	lw a5 732(a5)
+ppProcTxDone	0x400416f6	USE lw slot=696	lw a5 696(a5)
+ppProcTxDone	0x4004175e	USE lw slot=304	lw a5 304(a4)
+ppProcTxDone	0x40041764	ARG-ESCAPE a4=0	jalr a5
+ppProcTxDone	0x4004176a	USE lw slot=692	lw a5 692(a4)
+ppProcTxDone	0x4004176e	ARG-ESCAPE a4=0	jalr a5
+ppProcTxDone	0x4004177c	USE lw slot=140	lw a5 140(a5)
+ppProcTxDone	0x4004179a	USE lw slot=704	lw t1 704(a5)
+ppProcTxDone	0x400417ac	TAILCALL-ARG-ESCAPE a5	jr t1
+ppProcTxDone	0x400417c2	USE lw slot=700	lw a5 700(a4)
+ppProcTxDone	0x400417cc	ARG-ESCAPE a4=0	jalr a5
+ppProcessTxQ	0x4003fc3e	USE lw slot=220	lw a5 220(a5)
+ppProcessTxQ	0x4003fc70	USE lw slot=336	lw a5 336(a5)
+ppProcessTxQ	0x4003fc7e	USE lw slot=204	lw a5 204(a5)
+ppProcessTxQ	0x4003fcaa	USE lw slot=556	lw a5 556(a5)
+ppProcessTxQ	0x4003fcba	USE lw slot=128	lw a5 128(a5)
+ppProcessTxQ	0x4003fcce	USE lw slot=20	lw a5 20(a5)
+ppProcessTxQ	0x4003fcde	USE lw slot=24	lw a5 24(a5)
+ppProcessTxQ	0x4003fcec	USE lw slot=332	lw a5 332(a5)
+ppProcessTxQ	0x4003fd60	USE lw slot=196	lw a5 196(a5)
+ppProcessTxQ	0x4003fd8e	USE lw slot=244	lw a5 244(a5)
+ppProcessTxQ	0x4003fd9c	USE lw slot=152	lw a5 152(a5)
+ppProcessTxQ	0x4003fdaa	USE lw slot=248	lw a5 248(a5)
+ppProcessWaitingQueue	0x4004187e	USE lw slot=708	lw a5 708(a5)
+ppRecycleAmpdu	0x4003d686	USE lw slot=108	lw a5 108(a4)
+ppRecycleAmpdu	0x4003d69a	ARG-ESCAPE a4=0	jalr a5
+ppRecycleAmpdu	0x4003d6b4	USE lw slot=180	lw a3 180(a2)
+ppRecycleAmpdu	0x4003d6c2	ARG-ESCAPE a2=0	jalr a3
+ppRecycleAmpdu	0x4003d6ea	USE lw slot=256	lw a5 256(a5)
+ppRecycleAmpdu	0x4003d724	USE lw slot=256	lw t1 256(a5)
+ppRecycleAmpdu	0x4003d730	TAILCALL-ARG-ESCAPE a5	jr t1
+ppRecycleRxPkt	0x4004146c	USE lw slot=440	lw a5 440(a5)
+ppRecycleRxPkt	0x40041484	USE lw slot=304	lw t1 304(a5)
+ppRecycleRxPkt	0x4004148a	TAILCALL-ARG-ESCAPE a5	jr t1
+ppResortTxAMPDU	0x400402be	USE lw slot=108	lw a4 108(a4)
+ppResortTxAMPDU	0x400403be	USE lw slot=184	lw a4 184(a4)
+ppResortTxAMPDU	0x400403ce	USE lw slot=192	lw a4 192(a4)
+ppResortTxAMPDU	0x400403fe	USE lw slot=112	lw a5 112(a4)
+ppResortTxAMPDU	0x40040402	ARG-ESCAPE a4=0	jalr a5
+ppResortTxAMPDU	0x40040448	USE lw slot=120	lw a4 120(a4)
+ppResortTxAMPDU	0x40040478	USE lw slot=188	lw a5 188(a5)
+ppResortTxAMPDU	0x40040496	USE lw slot=12	lw a5 12(a5)
+ppResortTxAMPDU	0x400404a6	USE lw slot=20	lw a5 20(a5)
+ppResortTxAMPDU	0x400404b4	USE lw slot=24	lw a5 24(a5)
+ppResortTxAMPDU	0x4004051e	USE lw slot=352	lw a4 352(a2)
+ppResortTxAMPDU	0x40040540	USE lw slot=284	lw a5 284(a5)
+ppResortTxAMPDU	0x4004058e	USE lw slot=180	lw a5 180(a5)
+ppResortTxAMPDU	0x4004059a	USE lw slot=176	lw a5 176(a5)
+ppResortTxAMPDU	0x400405bc	USE lw slot=256	lw a5 256(a4)
+ppResortTxAMPDU	0x400405c2	ARG-ESCAPE a4=0	jalr a5
+ppResortTxAMPDU	0x400405dc	USE lw slot=120	lw a4 120(a4)
+ppResortTxAMPDU	0x400405e6	USE lw slot=188	lw a4 188(a4)
+ppResortTxAMPDU	0x4004069e	USE lw slot=180	lw a5 180(a2)
+ppResortTxAMPDU	0x400406a4	ARG-ESCAPE a2=0	jalr a5
+ppResortTxAMPDU	0x400406ae	USE lw slot=176	lw a5 176(a5)
+ppResortTxAMPDU	0x400406fe	USE lw slot=180	lw a5 180(a5)
+ppResortTxAMPDU	0x4004070a	USE lw slot=176	lw a5 176(a5)
+ppResortTxAMPDU	0x4004071e	USE lw slot=332	lw a5 332(a2)
+ppResortTxAMPDU	0x40040724	ARG-ESCAPE a2=0	jalr a5
+ppRxFragmentProc	0x400410ae	USE lw slot=412	lw a3 412(a3)
+ppRxFragmentProc	0x40041184	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x400411b8	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x40041212	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x4004122a	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x4004126a	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x40041276	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x400412ca	USE lw slot=436	lw a5 436(a5)
+ppRxFragmentProc	0x40041344	USE lw slot=492	lw a5 492(a3)
+ppRxFragmentProc	0x40041380	USE lw slot=160	lw a5 160(a5)
+ppRxPkt	0x400414f6	USE lw slot=448	lw a5 448(a5)
+ppRxPkt	0x40041504	USE lw slot=452	lw a5 452(a5)
+ppRxPkt	0x40041526	USE lw slot=408	lw a5 408(a5)
+ppRxPkt	0x40041534	USE lw slot=432	lw a5 432(a5)
+ppRxPkt	0x4004155a	USE lw slot=436	lw a5 436(a5)
+ppRxPkt	0x40041564	USE lw slot=448	lw a5 448(a5)
+ppRxPkt	0x40041588	USE lw slot=408	lw a5 408(a5)
+ppRxProtoProc	0x40040f46	USE lw slot=388	lw a5 388(a5)
+ppRxProtoProc	0x40040f58	USE lw slot=416	lw a5 416(a5)
+ppRxProtoProc	0x40040f94	USE lw slot=412	lw a5 412(a5)
+ppRxProtoProc	0x40040fc8	USE lw slot=424	lw a5 424(a5)
+ppRxProtoProc	0x40040fe8	USE lw slot=428	lw a5 428(a5)
+ppRxProtoProc	0x40041012	USE lw slot=420	lw a5 420(a5)
+ppSearchTxframe	0x4003f59a	USE lw slot=316	lw a5 316(a5)
+ppSearchTxframe	0x4003f5cc	USE lw slot=312	lw a5 312(a5)
+ppSearchTxframe	0x4003f5da	USE lw slot=312	lw a5 312(a5)
+ppSearchTxframe	0x4003f60e	USE lw slot=312	lw a5 312(a5)
+ppSearchTxframe	0x4003f676	USE lw slot=312	lw a5 312(a5)
+ppSearchTxframe	0x4003f6bc	USE lw slot=312	lw t1 312(a5)
+ppSearchTxframe	0x4003f6c4	TAILCALL-ARG-ESCAPE a5	jr t1
+ppSelectNextQueue	0x4003f77c	USE lw slot=320	lw a5 320(a5)
+ppTask	0x400407e8	USE lw slot=716	lw a5 716(a5)
+ppTask	0x4004089a	USE lw slot=384	lw a5 384(a5)
+ppTask	0x400408a6	USE lw slot=380	lw a5 380(a5)
+ppTask	0x400408b2	USE lw slot=376	lw a5 376(a5)
+ppTask	0x400408be	USE lw slot=372	lw a5 372(a5)
+ppTask	0x400408ce	USE lw slot=428	lw a5 428(a5)
+ppTask	0x400408e0	USE lw slot=560	lw a5 560(a5)
+ppTask	0x400408f0	USE lw slot=200	lw a5 200(a5)
+ppTask	0x400408fc	USE lw slot=360	lw a5 360(a5)
+ppTask	0x4004090a	USE lw slot=364	lw a5 364(a5)
+ppTask	0x40040934	USE lw slot=356	lw a5 356(a5)
+ppTask	0x40040968	USE lw slot=176	lw a5 176(a5)
+ppTask	0x40040978	USE lw slot=176	lw a5 176(a5)
+ppTask	0x40040986	USE lw slot=368	lw a5 368(a5)
+ppTxPkt	0x4003f324	USE lw slot=488	lw a5 488(a5)
+ppTxPkt	0x4003f356	USE lw slot=168	lw a3 168(a3)
+ppTxPkt	0x4003f36a	USE lw slot=216	lw a5 216(a5)
+ppTxPkt	0x4003f37c	USE lw slot=16	lw a5 16(a5)
+ppTxPkt	0x4003f386	USE lw slot=148	lw a5 148(a5)
+ppTxPkt	0x4003f392	USE lw slot=212	lw a5 212(a5)
+ppTxPkt	0x4003f3e6	USE lw slot=220	lw a5 220(a5)
+ppTxPkt	0x4003f404	USE lw slot=4	lw t1 4(a5)
+ppTxPkt	0x4003f410	TAILCALL-ARG-ESCAPE a5	jr t1
+ppTxPkt	0x4003f426	USE lw slot=304	lw a5 304(a5)
+ppTxPkt	0x4003f44a	USE lw slot=140	lw a5 140(a5)
+pp_process_hmac_waiting_txq	0x4004073c	USE lw slot=688	lw a5 688(a5)
+rcAmpduLowerRate	0x400425d6	USE lw slot=80	lw a5 80(a4)
+rcAmpduLowerRate	0x400425d8	USE lw slot=76	lw s1 76(a4)
+rcAmpduLowerRate	0x400425da	ARG-ESCAPE a4=0	jalr a5
+rcAmpduLowerRate	0x400425f4	USE lw slot=72	lw t1 72(a5)
+rcAmpduLowerRate	0x400425fa	TAILCALL-ARG-ESCAPE a5	jr t1
+rcAmpduLowerRate	0x40042600	USE lw slot=52	lw a5 52(a4)
+rcAmpduLowerRate	0x40042604	ARG-ESCAPE a4=0	jalr a5
+rcAmpduLowerRate	0x40042612	USE lw slot=60	lw a5 60(a5)
+rcAmpduLowerRate	0x40042624	USE lw slot=64	lw a5 64(a5)
+rcAmpduLowerRate	0x4004263c	USE lw slot=40	lw a5 40(a3)
+rcAmpduLowerRate	0x4004264a	ARG-ESCAPE a3=0	jalr a5
+rcAmpduLowerRate	0x40042666	USE lw slot=68	lw a5 68(a5)
+rcClearCurSched	0x40041c4a	USE lw slot=44	lw a4 44(a5)
+rcGetSched	0x40041b7a	USE lw slot=92	lw a5 92(a5)
+rcGetSched	0x40041bc6	USE lw slot=96	lw a5 96(a5)
+rcLowerSched	0x40041c7a	USE lw slot=40	lw a5 40(a5)
+rcUpSched	0x40041a9c	USE lw slot=40	lw a5 40(a5)
+rcUpdateRate	0x4004202c	USE lw slot=84	lw a5 84(a5)
+rcUpdateRate	0x4004204c	USE lw slot=84	lw a5 84(s2)
+rcUpdateRate	0x4004205e	USE lw slot=20	lw a5 20(a5)
+rcUpdateRate	0x4004207c	USE lw slot=40	lw a4 40(a4)
+rcUpdateRate	0x400420bc	USE lw slot=44	lw t1 44(s2)
+rcUpdateRate	0x4004213a	USE lw slot=84	lw a5 84(s2)
+rcUpdateRate	0x4004214e	USE lw slot=100	lw a5 100(a5)
+rcUpdateRate	0x40042194	USE lw slot=84	lw a5 84(s2)
+rcUpdateRate	0x400421b0	USE lw slot=84	lw a5 84(a5)
+rcUpdateRate	0x400421d8	USE lw slot=36	lw a5 36(a5)
+rcUpdateRate	0x40042210	USE lw slot=104	lw a5 104(a5)
+rcUpdateTxDone	0x40041da0	USE lw slot=32	lw t1 32(a2)
+rcUpdateTxDone	0x40041db0	TAILCALL-ARG-ESCAPE a2	jr t1
+rcUpdateTxDone	0x40041db0	TAILCALL-ARG-ESCAPE a4	jr t1
+rcUpdateTxDone	0x40041dc6	USE lw slot=28	lw a5 28(a4)
+rcUpdateTxDone	0x40041dcc	ARG-ESCAPE a4=0	jalr a5
+rcUpdateTxDone	0x40041dd2	USE lw slot=32	lw t1 32(a4)
+rcUpdateTxDoneAmpdu2	0x40042812	USE lw slot=20	lw a5 20(a5)
+rcUpdateTxDoneAmpdu2	0x400428ce	USE lw slot=52	lw a5 52(a5)
+rcUpdateTxDoneAmpdu2	0x400428e0	USE lw slot=84	lw a5 84(a5)
+rcUpdateTxDoneAmpdu2	0x40042950	USE lw slot=84	lw a5 84(a5)
+rcUpdateTxDoneAmpdu2	0x4004299c	USE lw slot=28	lw a5 28(a5)
+rcUpdateTxDoneAmpdu2	0x400429b2	USE lw slot=52	lw a5 52(a5)
+rcUpdateTxDoneAmpdu2	0x400429da	USE lw slot=48	lw t1 48(a5)
+rcUpdateTxDoneAmpdu2	0x400429f8	TAILCALL-ARG-ESCAPE a5	jr t1
+rcUpdateTxDoneAmpdu2	0x40042a52	USE lw slot=88	lw a5 88(a5)
+rcUpdateTxDoneAmpdu2	0x40042a6a	USE lw slot=84	lw a5 84(a5)
+rcUpdateTxDoneAmpdu2	0x40042a9e	USE lw slot=48	lw t1 48(a5)
+rcampduuprate	0x400427bc	USE lw slot=80	lw a4 80(a5)
+rcampduuprate	0x400427be	USE lw slot=76	lw s2 76(a5)
+rcampduuprate	0x400427c2	ARG-ESCAPE a5=0	jalr a4
+rcampduuprate	0x400427d8	USE lw slot=72	lw t1 72(a5)
+rcampduuprate	0x400427de	TAILCALL-ARG-ESCAPE a5	jr t1
+sta_input	0x40044d50	USE lw slot=680	lw a5 680(a5)
+trc_onAmpduOp	0x40042458	USE lw slot=60	lw a5 60(a5)
+trc_onAmpduOp	0x40042464	USE lw slot=64	lw a5 64(a5)
+trc_onAmpduOp	0x4004249c	USE lw slot=64	lw t1 64(a5)
+trc_onAmpduOp	0x400424a4	TAILCALL-ARG-ESCAPE a5	jr t1
+trc_onAmpduOp	0x400424d6	USE lw slot=64	lw a5 64(a5)
+wDev_DiscardFrame	0x40043026	USE lw slot=440	lw t1 440(a2)
+wDev_IndicateFrame	0x40043486	USE lw slot=460	lw t1 460(a5)
+wDev_IndicateFrame	0x40043494	TAILCALL-ARG-ESCAPE a5	jr t1
+wDev_IndicateFrame	0x4004349e	USE lw slot=392	lw a5 392(a5)
+wDev_IndicateFrame	0x400434c4	USE lw slot=464	lw a4 464(a5)
+wDev_IndicateFrame	0x400435b8	USE lw slot=472	lw a6 472(a5)
+wDev_IndicateFrame	0x400435dc	USE lw slot=460	lw a5 460(a5)
+wDev_IndicateFrame	0x40043638	USE lw slot=476	lw t1 476(a5)
+wDev_IndicateFrame	0x40043640	TAILCALL-ARG-ESCAPE a5	jr t1
+wDev_IndicateFrame	0x4004364a	USE lw slot=392	lw a5 392(a5)
+wDev_ProcessFiq	0x40042d5e	USE lw slot=544	lw a5 544(a5)
+wDev_ProcessFiq	0x40042d80	USE lw slot=712	lw a4 712(a5)
+wDev_ProcessFiq	0x40042d8a	ARG-ESCAPE a5=0	jalr a4
+wDev_ProcessFiq	0x40042d96	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042da8	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042dbc	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042dd0	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042de2	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042df6	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042e08	USE lw slot=4	lw a5 4(a5)
+wDev_ProcessFiq	0x40042e14	USE lw slot=544	lw a5 544(a5)
+wDev_ProcessRxSucData	0x40043710	USE lw slot=464	lw a5 464(a5)
+wDev_ProcessRxSucData	0x4004378e	USE lw slot=460	lw t1 460(a5)
+wDev_ProcessRxSucData	0x40043794	TAILCALL-ARG-ESCAPE a5	jr t1
+wDev_ProcessRxSucData	0x400437fc	USE lw slot=488	lw a5 488(a4)
+wDev_ProcessRxSucData	0x40043802	ARG-ESCAPE a4=0	jalr a5
+wDev_ProcessRxSucData	0x4004380e	USE lw slot=488	lw a5 488(a5)
+wDev_ProcessRxSucData	0x4004383c	USE lw slot=456	lw t1 456(a5)
+wDev_ProcessRxSucData	0x40043850	TAILCALL-ARG-ESCAPE a5	jr t1
+wDev_ProcessRxSucData	0x400438be	USE lw slot=504	lw a5 504(a5)
+wDev_ProcessRxSucData	0x400438da	USE lw slot=504	lw a5 504(a5)
+wDev_ProcessRxSucData	0x4004392e	USE lw slot=720	lw a5 720(a4)
+wDev_ProcessRxSucData	0x40043938	ARG-ESCAPE a4=0	jalr a5
+wDev_ProcessRxSucData	0x4004399e	USE lw slot=488	lw a4 488(a4)
+wDev_ProcessRxSucData	0x400439fe	USE lw slot=728	lw a5 728(a4)
+wDev_ProcessRxSucData	0x40043a08	ARG-ESCAPE a4=0	jalr a5
+wdevProcessRxSucDataAll	0x40043b0e	USE lw slot=500	lw a5 500(a5)
+wdev_mac_reg_load	0x4004305a	USE lw slot=536	lw a5 536(a5)
+wdev_mac_reg_load	0x4004307a	USE lw slot=536	lw a5 536(a5)
+wdev_mac_reg_load	0x40043092	USE lw slot=536	lw a5 536(a5)
+wdev_mac_reg_load	0x400430aa	USE lw slot=536	lw a5 536(a5)
+wdev_mac_reg_load	0x400430c0	USE lw slot=536	lw a5 536(a5)
+wdev_mac_reg_load	0x400430dc	USE lw slot=536	lw t1 536(a5)
+wdev_mac_reg_load	0x400430ec	TAILCALL-ARG-ESCAPE a5	jr t1
+wdev_mac_reg_store	0x400430fe	USE lw slot=532	lw a5 532(a5)
+wdev_mac_reg_store	0x4004311c	USE lw slot=532	lw a5 532(a5)
+wdev_mac_reg_store	0x40043134	USE lw slot=532	lw a5 532(a5)
+wdev_mac_reg_store	0x4004314c	USE lw slot=532	lw a5 532(a5)
+wdev_mac_reg_store	0x40043162	USE lw slot=532	lw a5 532(a5)
+wdev_mac_reg_store	0x4004317a	USE lw slot=532	lw t1 532(a5)
+wdev_mac_reg_store	0x4004318e	TAILCALL-ARG-ESCAPE a5	jr t1
+wdev_mac_sleep	0x40043382	USE lw slot=540	lw a5 540(a5)
+wdev_mac_sleep	0x4004339e	USE lw slot=528	lw a5 528(a4)
+wdev_mac_sleep	0x400433a2	ARG-ESCAPE a4=0	jalr a5
+wdev_mac_sleep	0x400433ce	USE lw slot=520	lw a5 520(a5)
+wdev_mac_wakeup	0x4004329c	USE lw slot=516	lw a5 516(a5)
+wdev_mac_wakeup	0x400432c0	USE lw slot=524	lw a5 524(a5)
+wifi_rf_phy_disable	0x40045860	USE lw slot=600	lw a5 600(a5)
+wifi_rf_phy_disable	0x40045886	USE lw slot=588	lw a5 588(a5)
+wifi_rf_phy_enable	0x400457e8	USE lw slot=596	lw a5 596(a5)
+wifi_rf_phy_enable	0x4004582a	USE lw slot=592	lw a5 592(a5)

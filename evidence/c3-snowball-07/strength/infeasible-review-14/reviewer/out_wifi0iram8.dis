@@ -1,0 +1,349 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Disassembly of section .wifi0iram.8:
+
+00000000 <ieee80211_output_process>:
+   0:	addi	sp,sp,-96
+   2:	sw	s3,76(sp)
+   4:	sw	s4,72(sp)
+   6:	lui	s3,0x0
+			6: R_RISCV_HI20	g_ic
+   a:	sw	ra,92(sp)
+   c:	sw	s0,88(sp)
+   e:	sw	s1,84(sp)
+  10:	sw	s2,80(sp)
+  12:	sw	s5,68(sp)
+  14:	sw	s6,64(sp)
+  16:	sw	s7,60(sp)
+  18:	sw	s8,56(sp)
+  1a:	sw	s9,52(sp)
+  1c:	sw	s10,48(sp)
+  1e:	sw	s11,44(sp)
+  20:	sw	zero,24(sp)
+  22:	auipc	ra,0x0
+			22: R_RISCV_CALL	chm_is_at_home_channel
+  26:	jalr	ra # 22 <ieee80211_output_process+0x22>
+  2a:	mv	a5,s3
+			2a: R_RISCV_LO12_I	g_ic
+  2e:	lw	a5,420(a5) # 1a4 <.L1258+0xa>
+  32:	mv	s4,a0
+  34:	mv	s3,s3
+			34: R_RISCV_LO12_I	g_ic
+  38:	beqz	a5,44 <.L1246>
+			38: R_RISCV_RVC_BRANCH	.L1246
+  3a:	beqz	a0,44 <.L1246>
+			3a: R_RISCV_RVC_BRANCH	.L1246
+  3c:	auipc	ra,0x0
+			3c: R_RISCV_CALL	ieee80211_output_pending_eb
+  40:	jalr	ra # 3c <ieee80211_output_process+0x3c>
+
+00000044 <.L1246>:
+  44:	lui	s1,0x0
+			44: R_RISCV_HI20	.LANCHOR1
+  48:	lui	s7,0x0
+			48: R_RISCV_HI20	g_hmac_cnt
+  4c:	lui	s5,0x0
+			4c: R_RISCV_HI20	g_wifi_global_lock
+  50:	lui	s6,0x0
+			50: R_RISCV_HI20	g_osi_funcs_p
+  54:	mv	s1,s1
+			54: R_RISCV_LO12_I	.LANCHOR1
+  58:	lui	s8,0x0
+			58: R_RISCV_HI20	.LANCHOR44
+  5c:	lui	s9,0x0
+			5c: R_RISCV_HI20	s_encap_amsdu_func
+  60:	mv	s7,s7
+			60: R_RISCV_LO12_I	g_hmac_cnt
+
+00000064 <.L1247>:
+  64:	lw	a5,0(s6) # 0 <ieee80211_output_process>
+			64: R_RISCV_LO12_I	g_osi_funcs_p
+  68:	lw	a0,0(s5) # 0 <ieee80211_output_process>
+			68: R_RISCV_LO12_I	g_wifi_global_lock
+  6c:	lw	a5,84(a5)
+  6e:	jalr	a5
+  70:	lw	s0,0(s1)
+  72:	beqz	s0,7c <.L1249>
+			72: R_RISCV_RVC_BRANCH	.L1249
+  74:	lw	a5,40(s0)
+  76:	sw	a5,0(s1)
+  78:	bnez	a5,7c <.L1249>
+			78: R_RISCV_RVC_BRANCH	.L1249
+  7a:	sw	s1,4(s1)
+
+0000007c <.L1249>:
+  7c:	lw	a5,0(s6)
+			7c: R_RISCV_LO12_I	g_osi_funcs_p
+  80:	lw	a0,0(s5)
+			80: R_RISCV_LO12_I	g_wifi_global_lock
+  84:	lw	a5,88(a5)
+  86:	jalr	a5
+  88:	beqz	s0,28e <.L1270>
+			88: R_RISCV_BRANCH	.L1270
+  8c:	lw	a5,44(s0)
+  8e:	lw	s2,16(a5)
+  92:	srli	s2,s2,0x13
+  96:	andi	s2,s2,1
+  9a:	auipc	ra,0x0
+			9a: R_RISCV_CALL	config_is_cache_tx_buf_enabled
+  9e:	jalr	ra # 9a <.L1249+0x1e>
+  a2:	beqz	a0,196 <.L1252>
+			a2: R_RISCV_RVC_BRANCH	.L1252
+  a4:	lhu	a7,22(s0)
+  a8:	lhu	a6,20(s0)
+  ac:	lw	a4,0(s0)
+  ae:	mv	a3,s8
+			ae: R_RISCV_LO12_I	.LANCHOR44
+  b2:	add	a5,a7,a6
+  b6:	li	a2,5
+  b8:	li	a1,64
+  bc:	li	a0,1
+  be:	auipc	ra,0x0
+			be: R_RISCV_CALL	wifi_log
+  c2:	jalr	ra # be <.L1249+0x42>
+  c6:	lw	a5,4(s0)
+  c8:	addi	a2,sp,24
+  ca:	mv	a0,s2
+  cc:	lw	a1,4(a5)
+  ce:	auipc	ra,0x0
+			ce: R_RISCV_CALL	ieee80211_search_node
+  d2:	jalr	ra # ce <.L1249+0x52>
+  d6:	lhu	a2,22(s0)
+  da:	lhu	s11,20(s0)
+  de:	lw	s10,4(s0)
+  e2:	beqz	a0,13c <.L1253>
+			e2: R_RISCV_RVC_BRANCH	.L1253
+  e4:	sw	a2,12(sp)
+  e6:	auipc	ra,0x0
+			e6: R_RISCV_CALL	is_wapi_alloc_tx_buf
+  ea:	jalr	ra # e6 <.L1249+0x6a>
+  ee:	lw	a2,12(sp)
+  f0:	beqz	a0,13c <.L1253>
+			f0: R_RISCV_RVC_BRANCH	.L1253
+  f2:	lw	a0,4(s10)
+  f6:	add	a1,s11,a2
+  fa:	auipc	ra,0x0
+			fa: R_RISCV_CALL	ieee80211_wapi_alloc_tx_buf
+  fe:	jalr	ra # fa <.L1249+0x7e>
+
+00000102 <.L1254>:
+ 102:	sw	a0,28(sp)
+ 104:	beqz	a0,14e <.L1255>
+			104: R_RISCV_RVC_BRANCH	.L1255
+ 106:	mv	a1,s0
+ 108:	auipc	ra,0x0
+			108: R_RISCV_CALL	ieee80211_copy_eb_header
+ 10c:	jalr	ra # 108 <.L1254+0x6>
+ 110:	mv	a0,s0
+ 112:	auipc	ra,0x0
+			112: R_RISCV_CALL	ieee80211_recycle_cache_eb
+ 116:	jalr	ra # 112 <.L1254+0x10>
+ 11a:	lw	a5,0(s9) # 0 <ieee80211_output_process>
+			11a: R_RISCV_LO12_I	s_encap_amsdu_func
+ 11e:	beqz	a5,124 <.L1256>
+			11e: R_RISCV_RVC_BRANCH	.L1256
+ 120:	addi	a0,sp,28
+ 122:	jalr	a5
+
+00000124 <.L1256>:
+ 124:	lw	a1,28(sp)
+ 126:	lw	a5,44(a1)
+ 128:	lw	a4,0(a5)
+ 12a:	lui	a5,0x4
+ 12c:	and	a5,a5,a4
+ 12e:	beqz	a5,19a <.L1258>
+			12e: R_RISCV_RVC_BRANCH	.L1258
+ 130:	mv	a0,s2
+ 132:	auipc	ra,0x0
+			132: R_RISCV_CALL	ieee80211_output_raw_process
+ 136:	jalr	ra # 132 <.L1256+0xe>
+ 13a:	j	64 <.L1247>
+			13a: R_RISCV_RVC_JUMP	.L1247
+
+0000013c <.L1253>:
+ 13c:	lw	a0,4(s10)
+ 140:	add	a2,a2,s11
+ 142:	li	a1,1
+ 144:	auipc	ra,0x0
+			144: R_RISCV_CALL	ic_ebuf_alloc
+ 148:	jalr	ra # 144 <.L1253+0x8>
+ 14c:	j	102 <.L1254>
+			14c: R_RISCV_RVC_JUMP	.L1254
+
+0000014e <.L1255>:
+ 14e:	lw	a5,0(s6)
+			14e: R_RISCV_LO12_I	g_osi_funcs_p
+ 152:	lw	a0,0(s5)
+			152: R_RISCV_LO12_I	g_wifi_global_lock
+ 156:	lw	a5,84(a5)
+ 158:	jalr	a5
+ 15a:	lw	a5,0(s1)
+ 15c:	sw	a5,40(s0)
+ 15e:	bnez	a5,166 <.L1257>
+			15e: R_RISCV_RVC_BRANCH	.L1257
+ 160:	addi	a5,s0,40
+ 164:	sw	a5,4(s1)
+
+00000166 <.L1257>:
+ 166:	lw	a5,0(s6)
+			166: R_RISCV_LO12_I	g_osi_funcs_p
+ 16a:	lw	a0,0(s5)
+			16a: R_RISCV_LO12_I	g_wifi_global_lock
+ 16e:	sw	s0,0(s1)
+ 170:	lw	a5,88(a5)
+ 172:	jalr	a5
+ 174:	li	a0,257
+
+00000178 <.L1245>:
+ 178:	lw	ra,92(sp)
+ 17a:	lw	s0,88(sp)
+ 17c:	lw	s1,84(sp)
+ 17e:	lw	s2,80(sp)
+ 180:	lw	s3,76(sp)
+ 182:	lw	s4,72(sp)
+ 184:	lw	s5,68(sp)
+ 186:	lw	s6,64(sp)
+ 188:	lw	s7,60(sp)
+ 18a:	lw	s8,56(sp)
+ 18c:	lw	s9,52(sp)
+ 18e:	lw	s10,48(sp)
+ 190:	lw	s11,44(sp)
+ 192:	addi	sp,sp,96
+ 194:	ret
+
+00000196 <.L1252>:
+ 196:	sw	s0,28(sp)
+ 198:	j	124 <.L1256>
+			198: R_RISCV_RVC_JUMP	.L1256
+
+0000019a <.L1258>:
+ 19a:	lw	a5,4(a1)
+ 19c:	addi	a2,sp,24
+ 19e:	mv	a0,s2
+ 1a0:	lw	s10,4(a5) # 4004 <.L483+0x3ada>
+ 1a4:	mv	a1,s10
+ 1a6:	auipc	ra,0x0
+			1a6: R_RISCV_CALL	ieee80211_search_node
+ 1aa:	jalr	ra # 1a6 <.L1258+0xc>
+ 1ae:	lw	a1,28(sp)
+ 1b0:	mv	s0,a0
+ 1b2:	bnez	a0,1c0 <.L1260>
+			1b2: R_RISCV_RVC_BRANCH	.L1260
+ 1b4:	mv	a0,a1
+ 1b6:	auipc	ra,0x0
+			1b6: R_RISCV_CALL	ic_ebuf_recycle_tx
+ 1ba:	jalr	ra # 1b6 <.L1258+0x1c>
+ 1be:	j	64 <.L1247>
+			1be: R_RISCV_RVC_JUMP	.L1247
+
+000001c0 <.L1260>:
+ 1c0:	lw	a3,44(a1)
+ 1c2:	lui	a5,0x8
+ 1c4:	lw	a2,0(a3)
+ 1c6:	and	a5,a5,a2
+ 1c8:	bnez	a5,216 <.L1262>
+			1c8: R_RISCV_RVC_BRANCH	.L1262
+ 1ca:	lbu	a5,13(s10)
+ 1ce:	lbu	a4,12(s10)
+ 1d2:	slli	a5,a5,0x8
+ 1d4:	or	a5,a5,a4
+ 1d6:	slli	a4,a5,0x8
+ 1da:	srli	a5,a5,0x8
+ 1dc:	or	a5,a5,a4
+ 1de:	slli	a5,a5,0x10
+ 1e0:	lui	a4,0x9
+ 1e2:	srli	a5,a5,0x10
+ 1e4:	addi	a0,a4,-1906 # 888e <.L483+0x8364>
+ 1e8:	beq	a5,a0,1f4 <.L1263>
+			1e8: R_RISCV_BRANCH	.L1263
+ 1ec:	addi	a4,a4,-1868
+ 1f0:	bne	a5,a4,216 <.L1262>
+			1f0: R_RISCV_BRANCH	.L1262
+
+000001f4 <.L1263>:
+ 1f4:	ori	a2,a2,4
+ 1f8:	sw	a2,0(a3)
+ 1fa:	bnez	s2,216 <.L1262>
+			1fa: R_RISCV_BRANCH	.L1262
+ 1fe:	lui	a4,0x9
+ 200:	addi	a4,a4,-1868 # 88b4 <.L483+0x838a>
+ 204:	bne	a5,a4,264 <.L1265>
+			204: R_RISCV_BRANCH	.L1265
+ 208:	lbu	a4,17(s10)
+ 20c:	li	a5,12
+ 20e:	bne	a4,a5,216 <.L1262>
+			20e: R_RISCV_BRANCH	.L1262
+ 212:	lui	a5,0x10
+
+00000214 <.L1293>:
+ 214:	sw	a5,20(a3)
+
+00000216 <.L1262>:
+ 216:	lw	a2,4(a3)
+ 218:	li	a5,15
+ 21a:	andi	a4,a2,15
+ 21e:	mv	a2,a4
+ 220:	bne	a4,a5,230 <.L1267>
+			220: R_RISCV_BRANCH	.L1267
+ 224:	mv	a0,s0
+ 226:	auipc	ra,0x0
+			226: R_RISCV_CALL	ieee80211_classify
+ 22a:	jalr	ra # 226 <.L1262+0x10>
+ 22e:	mv	a2,a0
+
+00000230 <.L1267>:
+ 230:	lw	a1,28(sp)
+ 232:	mv	a0,s0
+ 234:	auipc	ra,0x0
+			234: R_RISCV_CALL	ieee80211_encap_esfbuf
+ 238:	jalr	ra # 234 <.L1267+0x4>
+ 23c:	sw	a0,28(sp)
+ 23e:	beqz	a0,64 <.L1247>
+			23e: R_RISCV_BRANCH	.L1247
+ 242:	lw	a5,12(s0)
+ 244:	andi	a5,a5,16
+ 246:	beqz	a5,268 <.L1268>
+			246: R_RISCV_RVC_BRANCH	.L1268
+ 248:	beqz	s2,268 <.L1268>
+			248: R_RISCV_BRANCH	.L1268
+ 24c:	mv	a1,a0
+ 24e:	mv	a0,s0
+ 250:	auipc	ra,0x0
+			250: R_RISCV_CALL	ieee80211_pwrsave
+ 254:	jalr	ra # 250 <.L1267+0x20>
+ 258:	lhu	a5,48(s7) # 30 <ieee80211_output_process+0x30>
+ 25c:	addi	a5,a5,1 # 10001 <.L483+0xfad7>
+ 25e:	sh	a5,48(s7)
+ 262:	j	64 <.L1247>
+			262: R_RISCV_RVC_JUMP	.L1247
+
+00000264 <.L1265>:
+ 264:	li	a5,8
+ 266:	j	214 <.L1293>
+			266: R_RISCV_RVC_JUMP	.L1293
+
+00000268 <.L1268>:
+ 268:	beqz	s4,278 <.L1269>
+			268: R_RISCV_BRANCH	.L1269
+ 26c:	li	a1,1
+ 26e:	auipc	ra,0x0
+			26e: R_RISCV_CALL	ppTxPkt
+ 272:	jalr	ra # 26e <.L1268+0x6>
+ 276:	j	64 <.L1247>
+			276: R_RISCV_RVC_JUMP	.L1247
+
+00000278 <.L1269>:
+ 278:	lw	a5,424(s3) # 1a8 <.L1258+0xe>
+ 27c:	sw	zero,40(a0) # 28 <ieee80211_output_process+0x28>
+ 280:	sw	a0,0(a5)
+ 282:	lw	a5,28(sp)
+ 284:	addi	a5,a5,40
+ 288:	sw	a5,424(s3)
+ 28c:	j	64 <.L1247>
+			28c: R_RISCV_RVC_JUMP	.L1247
+
+0000028e <.L1270>:
+ 28e:	li	a0,0
+ 290:	j	178 <.L1245>
+			290: R_RISCV_RVC_JUMP	.L1245
+

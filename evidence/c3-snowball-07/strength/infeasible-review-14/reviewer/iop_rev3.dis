@@ -1,0 +1,240 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+40043ff2 <ieee80211_output_process>:
+40043ff2:	addi	sp,sp,-96
+40043ff4:	sw	s1,84(sp)
+40043ff6:	lui	s1,0x3fce0
+40043ffa:	addi	s1,s1,-1940 # 3fcdf86c <net80211_funcs>
+40043ffe:	lw	a5,0(s1)
+40044000:	sw	s7,60(sp)
+40044002:	sw	s9,52(sp)
+40044004:	lw	a5,8(a5)
+40044006:	sw	ra,92(sp)
+40044008:	sw	s0,88(sp)
+4004400a:	sw	s2,80(sp)
+4004400c:	sw	s3,76(sp)
+4004400e:	sw	s4,72(sp)
+40044010:	sw	s5,68(sp)
+40044012:	sw	s6,64(sp)
+40044014:	sw	s8,56(sp)
+40044016:	sw	s10,48(sp)
+40044018:	sw	s11,44(sp)
+4004401a:	sw	zero,24(sp)
+4004401c:	lui	s7,0x3fce0
+40044020:	jalr	a5
+40044022:	addi	s7,s7,-1952 # 3fcdf860 <g_ic_ptr>
+40044026:	lw	a5,0(s7)
+4004402a:	mv	s9,a0
+4004402c:	lw	a5,420(a5)
+40044030:	beqz	a5,40044036 <ieee80211_output_process+0x44>
+40044032:	bnez	a0,4004420e <ieee80211_output_process+0x21c>
+40044036:	lui	s8,0x9
+40044038:	lui	s4,0x3fce0
+4004403c:	addi	a5,s8,-1868 # 88b4 <RvExcFrameSize+0x8824>
+40044040:	lui	s2,0x3fce0
+40044044:	lui	s3,0x3fce0
+40044048:	addi	s4,s4,-1960 # 3fcdf858 <g_tx_cacheq_ptr>
+4004404c:	lui	s5,0x3fce0
+40044050:	lui	s6,0x3fce0
+40044054:	addi	s10,s8,-1906
+40044058:	sw	a5,12(sp)
+4004405a:	lw	a5,-1708(s3) # 3fcdf954 <g_osi_funcs_p>
+4004405e:	lw	a0,-1744(s2) # 3fcdf930 <g_wifi_global_lock>
+40044062:	lw	a5,84(a5)
+40044064:	jalr	a5
+40044066:	lw	a5,0(s4)
+4004406a:	lw	s0,0(a5)
+4004406c:	beqz	s0,400441c4 <ieee80211_output_process+0x1d2>
+40044070:	lw	a4,40(s0)
+40044072:	sw	a4,0(a5)
+40044074:	beqz	a4,4004418a <ieee80211_output_process+0x198>
+40044078:	lw	a5,-1708(s3)
+4004407c:	lw	a0,-1744(s2)
+40044080:	lw	a5,88(a5)
+40044082:	jalr	a5
+40044084:	lw	a5,-1704(s5) # 3fcdf958 <pp_wdev_funcs>
+40044088:	lw	a5,688(a5)
+4004408c:	jalr	a5
+4004408e:	beqz	a0,400440e8 <ieee80211_output_process+0xf6>
+40044090:	lw	a3,4(s0)
+40044092:	lw	a5,0(s1)
+40044094:	lhu	a2,22(s0)
+40044098:	lhu	a4,20(s0)
+4004409c:	lw	a5,44(a5)
+4004409e:	lw	a0,4(a3)
+400440a0:	add	a2,a2,a4
+400440a2:	li	a1,1
+400440a4:	jalr	a5
+400440a6:	sw	a0,28(sp)
+400440a8:	beqz	a0,40044232 <ieee80211_output_process+0x240>
+400440ac:	lw	a5,0(s1)
+400440ae:	mv	a1,s0
+400440b0:	lw	a5,12(a5)
+400440b2:	jalr	a5
+400440b4:	lw	a5,0(s1)
+400440b6:	mv	a0,s0
+400440b8:	lw	a5,32(a5)
+400440ba:	jalr	a5
+400440bc:	lw	a5,-1936(s6) # 3fcdf870 <s_encap_amsdu_func>
+400440c0:	beqz	a5,400440c6 <ieee80211_output_process+0xd4>
+400440c2:	addi	a0,sp,28
+400440c4:	jalr	a5
+400440c6:	lw	s0,28(sp)
+400440c8:	lw	a3,0(s1)
+400440ca:	lw	a4,44(s0)
+400440cc:	lw	a5,16(a4)
+400440ce:	lw	a4,0(a4)
+400440d0:	srli	a5,a5,0x13
+400440d2:	andi	s11,a5,1
+400440d6:	slli	a5,a4,0x11
+400440da:	bgez	a5,40044100 <ieee80211_output_process+0x10e>
+400440de:	lw	a4,40(a3)
+400440e0:	mv	a1,s0
+400440e2:	mv	a0,s11
+400440e4:	jalr	a4
+400440e6:	j	4004405a <ieee80211_output_process+0x68>
+400440e8:	lw	a4,44(s0)
+400440ea:	sw	s0,28(sp)
+400440ec:	lw	a3,0(s1)
+400440ee:	lw	a5,16(a4)
+400440f0:	lw	a4,0(a4)
+400440f2:	srli	a5,a5,0x13
+400440f4:	andi	s11,a5,1
+400440f8:	slli	a5,a4,0x11
+400440fc:	bltz	a5,400440de <ieee80211_output_process+0xec>
+40044100:	lw	a1,4(s0)
+40044102:	lw	a4,28(a3)
+40044104:	addi	a2,sp,24
+40044106:	lw	s8,4(a1)
+4004410a:	mv	a0,s11
+4004410c:	mv	a1,s8
+4004410e:	jalr	a4
+40044110:	mv	s0,a0
+40044112:	beqz	a0,400441a8 <ieee80211_output_process+0x1b6>
+40044114:	lw	a1,28(sp)
+40044116:	lw	a2,44(a1)
+40044118:	lw	a6,0(a2)
+4004411c:	slli	a5,a6,0x10
+40044120:	bltz	a5,40044146 <ieee80211_output_process+0x154>
+40044124:	lbu	a4,13(s8)
+40044128:	lbu	a0,12(s8)
+4004412c:	slli	a4,a4,0x8
+4004412e:	or	a4,a4,a0
+40044130:	slli	a0,a4,0x8
+40044134:	srli	a4,a4,0x8
+40044136:	or	a4,a4,a0
+40044138:	slli	a4,a4,0x10
+4004413a:	srli	a4,a4,0x10
+4004413c:	beq	a4,s10,400441b2 <ieee80211_output_process+0x1c0>
+40044140:	lw	a5,12(sp)
+40044142:	beq	a4,a5,40044216 <ieee80211_output_process+0x224>
+40044146:	lw	a4,4(a2)
+40044148:	li	a0,15
+4004414a:	lw	a3,0(s1)
+4004414c:	andi	a4,a4,15
+4004414e:	zext.b	a2,a4
+40044152:	bne	a4,a0,40044162 <ieee80211_output_process+0x170>
+40044156:	lw	a4,36(a3)
+40044158:	mv	a0,s0
+4004415a:	jalr	a4
+4004415c:	lw	a1,28(sp)
+4004415e:	lw	a3,0(s1)
+40044160:	mv	a2,a0
+40044162:	lw	a4,52(a3)
+40044164:	mv	a0,s0
+40044166:	jalr	a4
+40044168:	sw	a0,28(sp)
+4004416a:	beqz	a0,4004405a <ieee80211_output_process+0x68>
+4004416e:	lw	a4,12(s0)
+40044170:	andi	a4,a4,16
+40044172:	beqz	a4,40044178 <ieee80211_output_process+0x186>
+40044174:	bnez	s11,400441f0 <ieee80211_output_process+0x1fe>
+40044178:	beqz	s9,4004418e <ieee80211_output_process+0x19c>
+4004417c:	lw	a5,-1704(s5)
+40044180:	li	a1,1
+40044182:	lw	a5,172(a5)
+40044186:	jalr	a5
+40044188:	j	4004405a <ieee80211_output_process+0x68>
+4004418a:	sw	a5,4(a5)
+4004418c:	j	40044078 <ieee80211_output_process+0x86>
+4004418e:	lw	a4,0(s7)
+40044192:	sw	zero,40(a0)
+40044196:	lw	a5,424(a4)
+4004419a:	sw	a0,0(a5)
+4004419c:	lw	a5,28(sp)
+4004419e:	addi	a5,a5,40
+400441a2:	sw	a5,424(a4)
+400441a6:	j	4004405a <ieee80211_output_process+0x68>
+400441a8:	lw	a5,0(s1)
+400441aa:	lw	a0,28(sp)
+400441ac:	lw	a5,48(a5)
+400441ae:	jalr	a5
+400441b0:	j	4004405a <ieee80211_output_process+0x68>
+400441b2:	ori	a6,a6,4
+400441b6:	sw	a6,0(a2)
+400441ba:	bnez	s11,40044146 <ieee80211_output_process+0x154>
+400441be:	li	a4,8
+400441c0:	sw	a4,20(a2)
+400441c2:	j	40044146 <ieee80211_output_process+0x154>
+400441c4:	lw	a5,-1708(s3)
+400441c8:	lw	a0,-1744(s2)
+400441cc:	lw	a5,88(a5)
+400441ce:	jalr	a5
+400441d0:	li	a0,0
+400441d2:	lw	ra,92(sp)
+400441d4:	lw	s0,88(sp)
+400441d6:	lw	s1,84(sp)
+400441d8:	lw	s2,80(sp)
+400441da:	lw	s3,76(sp)
+400441dc:	lw	s4,72(sp)
+400441de:	lw	s5,68(sp)
+400441e0:	lw	s6,64(sp)
+400441e2:	lw	s7,60(sp)
+400441e4:	lw	s8,56(sp)
+400441e6:	lw	s9,52(sp)
+400441e8:	lw	s10,48(sp)
+400441ea:	lw	s11,44(sp)
+400441ec:	addi	sp,sp,96
+400441ee:	ret
+400441f0:	lw	a5,0(s1)
+400441f2:	mv	a1,a0
+400441f4:	mv	a0,s0
+400441f6:	lw	a5,56(a5)
+400441f8:	jalr	a5
+400441fa:	lui	a5,0x3fce0
+400441fe:	lw	a4,-1956(a5) # 3fcdf85c <g_hmac_cnt_ptr>
+40044202:	lhu	a5,48(a4)
+40044206:	addi	a5,a5,1
+40044208:	sh	a5,48(a4)
+4004420c:	j	4004405a <ieee80211_output_process+0x68>
+4004420e:	lw	a5,0(s1)
+40044210:	lw	a5,20(a5)
+40044212:	jalr	a5
+40044214:	j	40044036 <ieee80211_output_process+0x44>
+40044216:	ori	a6,a6,4
+4004421a:	sw	a6,0(a2)
+4004421e:	bnez	s11,40044146 <ieee80211_output_process+0x154>
+40044222:	lbu	a3,17(s8)
+40044226:	li	a4,12
+40044228:	bne	a3,a4,40044146 <ieee80211_output_process+0x154>
+4004422c:	lui	a4,0x10
+4004422e:	sw	a4,20(a2)
+40044230:	j	40044146 <ieee80211_output_process+0x154>
+40044232:	lw	a5,-1708(s3)
+40044236:	lw	a0,-1744(s2)
+4004423a:	lw	a5,84(a5)
+4004423c:	jalr	a5
+4004423e:	lw	a5,0(s4)
+40044242:	lw	a4,0(a5)
+40044244:	sw	a4,40(s0)
+40044246:	beqz	a4,4004425c <ieee80211_output_process+0x26a>
+40044248:	lw	a4,-1708(s3)
+4004424c:	lw	a0,-1744(s2)
+40044250:	sw	s0,0(a5)
+40044252:	lw	a5,88(a4)
+40044254:	jalr	a5
+40044256:	li	a0,257
+4004425a:	j	400441d2 <ieee80211_output_process+0x1e0>
+4004425c:	addi	a4,s0,40
+40044260:	sw	a4,4(a5)
+40044262:	j	40044248 <ieee80211_output_process+0x256>

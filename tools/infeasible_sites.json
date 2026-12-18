@@ -12789,6 +12789,16 @@
         "reviewer": "infeasible-review-12",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived the value sets with a constant-set abstract interpreter (absint.py) over the retail objects; 3 byte-patch mutations caught; dropping lemma M makes the arms reachable (dependency shown); checked every relocation for .L809 referrers and ppTxPkt's ROM binding."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x130",
+        "argument": "bnez s1 at 0x130 not taken (fall-through to .L818 0x132) needs kick == 0. s1 is the caller's a1 (saved at 0x14; the only other write, 0x42, is on .L801 which always returns; 0x130 is reached only by fall-through from 0xf2; the four ROM-bound callees before it, ic_interface_enabled, ppTxProtoProc, ppCalFrameTimes and eco7 ppProcTxSecFrame, preserve s1 in rev0/rev3/rev101). Every caller passes 1: five flash callers (ic_tx_pkt sets a1=1 itself) and the two ROM pp_wdev_funcs+172 callers (ieee80211_output_process and the retail-bound ieee80211_output_pending_eb) in every revision. No lemma or priority dependency. Scope: retail code only; ROM and library code follow the psABI for s1 (checked for the direct callees).",
+        "evidence": "evidence/c3-snowball-07/strength/txmap/PROOF-kick.md; evidence/c3-snowball-07/strength/infeasible-review-14/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-14",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived every flash and ROM caller with its own CFG slot scan (planted-site control caught) and an s1-preservation check over the ROM-bound callees and the C3 Wi-Fi libraries; mutating li a1,1 to li a1,0 at three real call sites is caught. Approved; corrections folded in (ppTxProtoProc is ROM-bound; the evidence is the reviewer's scan, not listing.txt; pending_eb resolves to ROM per the link map)."
       }
     ],
     "pm_coex_tbtt_process": [
