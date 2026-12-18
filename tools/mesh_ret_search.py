@@ -17,6 +17,9 @@ can return in the domain. Only these (callee, value) pairs are used; each names 
           osi_slot_52 (_semphr_create) -> 0: heap exhaustion
           esp_event_handler_register -> ESP_ERR_NO_MEM (0x101): its allocation failed
   QUEUE   osi_slot_120 (_queue_msg_waiting) -> any count the queue can hold (0, 1, 5)
+  WIFI    esp_wifi_set_mode / esp_wifi_set_config -> ESP_ERR_WIFI_NOT_INIT (documented; deinit race)
+  BOOL    ieee80211_is_mesh_roots_fixed / esp_mesh_match_self / mesh_is_new_found_conflict_root -> 0 or 1
+          (decided by received peer data)
   TIME    osi_slot_264 (_esp_timer_get_time) -> a 64-bit time with a nonzero high word (uptime past
           2^32 us, about 71.6 minutes)
 
@@ -41,6 +44,13 @@ RV32 = ROOT / "oracle/rv32"
 sys.path.insert(0, str(RV32))
 GENERIC = 12
 
+# libmesh bool callees whose result is decided by received peer data (callee-returns rule 1 with the
+# received-frame ruling); the field each reads.
+BOOL_IE = {
+    "ieee80211_is_mesh_roots_fixed": "the roots IE's fixed-root flag in a received beacon",
+    "esp_mesh_match_self": "an address field of a received mesh packet compared with this node's MAC",
+    "mesh_is_new_found_conflict_root": "a root address from a received conflict-roots IE",
+}
 ALLOC = {"mesh_malloc", "mesh_calloc", "mesh_zalloc", "osi_slot_360", "osi_slot_368", "osi_slot_372"}
 
 
@@ -56,6 +66,12 @@ def plan(callee, arena):
         return "ALLOC heap exhaustion (_semphr_create)", [0], lambda i: arena + 0x2f80
     if callee == "esp_event_handler_register":
         return "ALLOC heap exhaustion (ESP_ERR_NO_MEM)", [0x101], lambda i: 0
+    if callee in ("esp_wifi_set_mode", "esp_wifi_set_config"):
+        # Documented esp_err_t set (esp_wifi.h); ESP_ERR_WIFI_NOT_INIT is in domain by the deinit-race
+        # ruling (coordinator 2026-12-18, callee-returns rule 1).
+        return "WIFI documented ESP_ERR_WIFI_NOT_INIT (deinit race)", [0x3001], lambda i: 0
+    if callee in BOOL_IE:
+        return f"BOOL peer-controlled: {BOOL_IE[callee]}", [0, 1], None
     if callee == "osi_slot_120":
         return "QUEUE message count", [0, 1, 5], lambda i: 0
     if callee == "osi_slot_264":
@@ -104,7 +120,8 @@ def main(argv=None):
                 n = sum(1 for c in s.m.band_calls if c and c[0] == callee)
                 for k in range(max(n, 1)):
                     for fail in fails:
-                        seq = [ok(i) for i in range(k)] + [fail] + [ok(i) for i in range(k + 1, max(n, k + 1) + 2)]
+                        other = ok if ok else (lambda i, f=fail: 1 - f)
+                        seq = [other(i) for i in range(k)] + [fail] + [other(i) for i in range(k + 1, max(n, k + 1) + 2)]
                         mem = CaseMemory(bytes(bmem)); mem.ret_by_cb = {callee: seq}
                         s.m.edges = {pc: set() for pc in s.m.edges}
                         if s.try_case(tuple(bargs), mem, b) is None:

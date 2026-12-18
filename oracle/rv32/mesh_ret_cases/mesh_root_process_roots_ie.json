@@ -1,0 +1,24 @@
+{
+ "function": "mesh_root_process_roots_ie",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_memcmp_search.py",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    1,
+    4204544,
+    1
+   ],
+   "diff": [
+    [
+     10244,
+     "000000000000"
+    ]
+   ],
+   "generator": "mesh_memcmp_search.py (c3-snowball-08)",
+   "credited": "0xfe->0x100",
+   "domain": "memcmp at +0xf4 over case data made equal (memcmp over in-domain data, coordinator ruling 2026-12-18)"
+  }
+ ]
+}

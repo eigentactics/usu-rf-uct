@@ -483,3 +483,23 @@ outage was below that. Retail and the C agree.
 **Result.** No new `whole` libmesh body: the bodies on this path were already reached in scenario b.
 The round reached two candidates outside libmesh, libpp's offchan_in_progress@lmac.o and
 scan_set_pas_duration. Neither is promoted here (other archives' fences).
+
+## Callee-return pass 2 and memcmp data cases: 5 bodies gain arms (2026-12-18)
+
+The new cases are in `oracle/rv32/mesh_ret_cases/`: one scripted bool return (mesh_is_new_root_found
++0x110) and four memcmp data cases (`tools/mesh_memcmp_search.py`). Per-arm rules are in
+`domain-notes/callee-returns.md`.
+
+Graded at 3eb779a4, after narrowing the five bodies' exemption entries (never-executed ratchet
+1271 -> 1240). New branch coverage:
+
+| body | before | after |
+|---|---|---|
+| mesh_is_new_root_found | 16/18 | 17/18 |
+| esp_mesh_get_conflict_root_state | 5/18 | 6/18 |
+| mesh_check_rc_expire | 7/29 | 8/29 |
+| mesh_root_process_roots_ie | 6/18 | 7/18 |
+| mesh_set_router | 9/16 | 13/16 |
+
+All five stay `partial`. ledger_sync set mesh_set_router to strong mechanically; it was set back by
+hand, because its +0xa NULL arm needs a reviewed proof first.

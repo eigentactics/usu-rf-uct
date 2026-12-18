@@ -35,9 +35,13 @@ class OptIn(unittest.TestCase):
                 self.assertIn(case["base"], range(12))
                 if path.parent.name == "mesh_board_cases":
                     self.assertTrue(case["provenance"]["round"])
-                else:  # mesh_ret_cases: a generic base, no diff, one scripted callee with a stated rule
+                elif "ret_by_cb" in case:  # mesh_ret_cases: a generic base, no diff, one scripted callee
                     self.assertEqual(case["diff"], [])
                     self.assertEqual(len(case["ret_by_cb"]), 1)
+                    self.assertTrue(case["domain"])
+                else:  # a memcmp data case (tools/mesh_memcmp_search.py): one arena operand, no script
+                    self.assertTrue(case["generator"].startswith("mesh_memcmp_search.py"))
+                    self.assertTrue(case["diff"])
                     self.assertTrue(case["domain"])
 
     def test_board_cases_come_last(self):

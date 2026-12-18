@@ -1,0 +1,90 @@
+{
+ "function": "mesh_set_router",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_memcmp_search.py",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    4204544
+   ],
+   "diff": [
+    [
+     6668,
+     "03"
+    ],
+    [
+     6676,
+     "01"
+    ],
+    [
+     6680,
+     "02"
+    ],
+    [
+     6684,
+     "03"
+    ],
+    [
+     6692,
+     "01"
+    ],
+    [
+     6696,
+     "02"
+    ],
+    [
+     6700,
+     "03"
+    ],
+    [
+     6708,
+     "01"
+    ],
+    [
+     6712,
+     "02"
+    ],
+    [
+     6716,
+     "03"
+    ],
+    [
+     6724,
+     "01"
+    ],
+    [
+     6728,
+     "02"
+    ],
+    [
+     6732,
+     "03"
+    ],
+    [
+     6740,
+     "01"
+    ],
+    [
+     6744,
+     "02"
+    ],
+    [
+     6748,
+     "03"
+    ],
+    [
+     6756,
+     "01"
+    ],
+    [
+     6760,
+     "02"
+    ]
+   ],
+   "generator": "mesh_memcmp_search.py (c3-snowball-08)",
+   "credited": "0x196->0x1ce",
+   "domain": "memcmp at +0x18e over case data made equal (memcmp over in-domain data, coordinator ruling 2026-12-18)"
+  }
+ ]
+}

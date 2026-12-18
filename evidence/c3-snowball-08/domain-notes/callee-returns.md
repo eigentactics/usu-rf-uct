@@ -45,3 +45,57 @@ Not reached from a generic base case, so no shipped case:
   (received-frame ruling).
 - +0x38 and +0x5c: mesh_malloc returns for the context and its data buffer. NULL is allocation failure
   (in domain); non-NULL is the ordinary case.
+
+## Second pass (coordinator rulings of 2026-12-18 on Wi-Fi API errors and peer-driven bool callees)
+
+| body +site | callee | call | value | rule |
+|---|---|---|---|---|
+| mesh_is_new_root_found +0x110 | ieee80211_is_mesh_roots_fixed | 1st | 0 | BOOL: the roots IE's fixed-root flag in a received beacon (peer data; the callee returns only 0 or 1) |
+
+Not reached from a generic base case:
+- esp_mesh_set_config +0x4be (esp_wifi_set_mode = ESP_ERR_WIFI_NOT_INIT);
+- mesh_set_parent +0x56c (esp_wifi_set_config = ESP_ERR_WIFI_NOT_INIT);
+- mesh_remove_myself_from_forwarding +0x126 (esp_mesh_match_self);
+- mesh_root_process_roots_ie +0xbc (mesh_is_new_found_conflict_root).
+
+esp_wifi_scan_get_cur_ap_info is not a documented public API, so no plan is used for it.
+
+## memcmp data cases (coordinator ruling: memcmp over in-domain data)
+
+memcmp runs on case memory in the fixture. `tools/mesh_memcmp_search.py`:
+1. hooks memcmp's entry and records the operands of the call the site tests (matched by its return
+   address);
+2. sets the operand that lies in the case arena equal to the other operand, or one byte different;
+3. applies the same causality check.
+
+Where the changed operand's bytes come from in domain (coordinator, 2026-12-18):
+
+- **esp_mesh_get_conflict_root_state +0x5c** (memcmp +0x54, made equal; arena 0x2e11). The operand is
+  a stored conflict-roots table entry (`s_mesh_conflict_roots` table + 17). Two stack writes produce it:
+  - esp_mesh_add_conflict_root +0xf6 memcpy copies its caller's address there (a1+4);
+  - esp_mesh_add_conflict_root is called from mesh_is_new_found_conflict_root with addresses from
+    received roots / conflict IEs.
+  The other operand (a0+4) is likewise an address from a received IE
+  (mesh_root_process_roots_ie, esp_mesh_parse_conflict_assoc_ie). Both are peer data, so equal (the
+  same root seen again) and unequal both occur.
+- **mesh_check_rc_expire +0x108** (memcmp +0xfc, made unequal; arena 0x2800, the a1 buffer). In real
+  calls a1 is mesh_process_root_candidate's stack copy of g_mesh_ie+38, the root-candidate address of
+  the node's own mesh IE (+0x8e/+0x94 memcpy). It is compared with g_mesh_ie+2.
+  mesh_set_root_candidate_ie writes the candidate field from the vote result, the address of another
+  node (peer data), so it can differ from +2.
+- **mesh_root_process_roots_ie +0xfe** (memcmp +0xf4, made equal; arena 0x2804 = a1+4). a1 is the roots
+  IE that mesh_process_roots_ie passes from a received beacon (its param a2, from
+  esp_mesh_parse_beacon). Peer-controlled, so any bytes count.
+- **mesh_set_router +0x196** (memcmp +0x18e, made equal; arena 0x1a04 = g_mesh_ext_cfg+12 in wave50's
+  layout). The operand is the stored router config. mesh_set_router +0x1a2 / +0x1c6 memcpy writes the
+  application's router config there; it comes in through the public esp_mesh_set_router /
+  esp_mesh_set_config. So "equal" is the app setting the same router again, which the API accepts.
+
+13 of 17 memcmp arms are not reached this way: neither operand is case memory, or no generic base
+reaches the call.
+
+No body in this pass becomes strong:
+- mesh_set_router reaches 13/16 with no open one-way site, but its +0xa (`bnez a0`) NULL arm is not
+  in domain: esp_mesh_set_router NULL-checks first, and mesh_nwk_io_process passes a queued message's
+  argument. It stays `partial` (set by hand after ledger_sync) until that arm has a reviewed proof.
+- The other four gain one arm each.

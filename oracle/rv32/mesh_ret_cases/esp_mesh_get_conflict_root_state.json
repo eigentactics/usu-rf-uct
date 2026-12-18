@@ -1,0 +1,25 @@
+{
+ "function": "esp_mesh_get_conflict_root_state",
+ "family": "mesh-ret",
+ "generator": "tools/mesh_memcmp_search.py",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    4204544,
+    4204928,
+    1,
+    4205312
+   ],
+   "diff": [
+    [
+     11793,
+     "000000000300"
+    ]
+   ],
+   "generator": "mesh_memcmp_search.py (c3-snowball-08)",
+   "credited": "0x5c->0x60",
+   "domain": "memcmp at +0x54 over case data made equal (memcmp over in-domain data, coordinator ruling 2026-12-18)"
+  }
+ ]
+}
