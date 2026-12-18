@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".wifirxiram.25"
  },
- "branch_coverage": "32/33",
+ "branch_coverage": "31/33",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -19,15 +19,15 @@
  },
  "evidence_strength": "partial",
  "fixture": {
-  "cases": 59,
-  "digest": null
+  "cases": 62,
+  "digest": "cbb90e427a72a99bd4474f36bd74c97aa22b9043bec1946fa0db729d65a2f166"
  },
  "historical": false,
  "ledger_key": "ppRxFragmentProc",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "cbb90e427a72a99bd4474f36bd74c97aa22b9043bec1946fa0db729d65a2f166",
+  "recorded_in_commit": "c02a8cdbef74d5a5a384b28f205f9c315b087a42"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
