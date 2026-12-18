@@ -166,3 +166,12 @@ esp_mesh_set_ie_crypto_funcs, esp_mesh_set_ie_crypto_key and esp_mesh_switch_cha
   tool is reused.
 - By the coordinator's ruling, an untyped local anchor at offset 0 of a defined .bss section counts
   as a defined address.
+
+## Promotions: 4 bodies partial -> strong after review 08 (2026-12-18)
+
+esp_mesh_set_non_mesh_connections, mesh_set_id, mesh_root_process_connect and
+mesh_nwk_remove_conflict_roots.
+- Their arms are in `domain-notes/group-3.md`: ROUTER-BIT (g_mesh_ext_cfg+0xc4 bit 1), the
+  conflict-roots table's valid bit and its 10-entry loop, and esp_wifi_vnd_mesh_get's
+  NOT_INIT/NO_MEM returns (deinit race, heap exhaustion).
+- Graded at 803e37ca, after narrowing their verify.py exemption entries.
