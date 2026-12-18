@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Independent verdicts written BEFORE reading proofs/ (2026-12-18)
+Target: libpp.a sha256 cc2a0cf5... (all 17 pinned archives verified with sha256sum -c), member pm_coex.o,
+section .text.pm_coex_recalculate_wifi_time_slice (0x1ce bytes), body at offset 0.
+
+0x34 c.bnez s1,.L38(0x58)   s1 = a2 (copied at 0x24, callee-saved across osi[400]=_coex_status_get at 0x26)
+     taken arm (-> 0x58): LIVE.   fall-through arm (-> 0x36): DEAD.   Verdict: APPROVE as one-way (taken only).
+0x4c bltu s4,a5,.L36   both arms DEAD (instruction unreachable).  Verdict: APPROVE (unreachable; stronger than one-way).
+0x50 bne  a5,s4,.L38   both arms DEAD (instruction unreachable).  Verdict: APPROVE (unreachable; stronger than one-way).
+0x54 bltu s3,a4,.L36   both arms DEAD (instruction unreachable).  Verdict: APPROVE (unreachable; stronger than one-way).
+
+Basis:
+- Only reference to pm_coex_recalculate_wifi_time_slice in all 665 members of all 19 esp32c3 .a files under
+  components/ (17 pinned + others): R_RISCV_CALL at pm_coex.o .text.pm_coex_update_wifi_time_slice_state+0x12.
+  No other relocation of any type/section names the symbol, its section symbol, or any local symbol in its section
+  (tools/secrefs.py; INTRA branch relocs only).
+- Wrapper 0x0-0x12: addi sp / sw ra,s0,s1,s2 / mv s0,a0 / mv s1,a1 / lui s2 -> no a2 write, no label before 0x12
+  (first label .L59 at 0x3e), so body a2 == wrapper entry a2.
+- Only reference to pm_coex_update_wifi_time_slice_state: R_RISCV_CALL libnet80211.a ieee80211_scan.o
+  .text.scan_op_end+0x310. 0x30c (.L991, target of 0x304) `li a2,1`; 0x30e `mv a0,s3`; no branch target in
+  0x30d..0x318 other than .L991 at 0x30c. So a2 == 1 on every entry.
+- ROM: no pm_coex*/scan_op_end symbol in esp32c3_rev0/rev3/rev101 ROM ELFs; no binding in components/esp_rom/esp32c3/ld/*.ld;
+  string absent from ROM ELFs. Without an address-taking relocation, no RAM slot can hold either address for ROM to call.
+- No --wrap/defsym/PROVIDE anywhere under components/ or tools/ names either function (only esp32s31 rom.pp.ld matches
+  'wifi_time_slice', different chip).
+- Block 0x36-0x56: no symbol/label in [0x36,0x58); all branch relocs in the body target 0x58,0xd2,0xd4,0x120,0x186,0x1b4,0x1b8;
+  no jalr/jr through computed targets other than osi calls (return to next insn) and the tail-call at 0x1b2. Entry only by
+  0x34 fall-through.
+- Concurrency/peer frames: a2 is a register value fixed by an immediate at the only call site; no memory input.
+
+Control: tools/scan_refs.sh flagged planted CALL_PLT (with li a2,0 visible in disassembly), R_RISCV_32 data slot and
+HI20/LO12 address-take in control/planted.o added to a copy of libnet80211.a. It MISSED a local-label reference
+(control/planted2.o: `.word local_body+0x36` in a section named .text.pm_coex_recalculate_wifi_time_slice); secrefs.py
+was written to close that gap and flags it as EXTERNAL. Final sweep used both tools.

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_scan.o: in '.rela.text.scan_op_end' 00000310  00042712 R_RISCV_CALL           00000000   pm_coex_update_wifi_time_slice_state + 0
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libnet80211.a:ieee80211_scan.o: SYM   1063: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND pm_coex_update_wifi_time_slice_state
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a:pm_coex.o: in '.rela.text.pm_coex_update_wifi_time_slice_state' 00000012  00003f12 R_RISCV_CALL           00000000   pm_coex_recalculate_wifi_time_slice + 0
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a:pm_coex.o: SYM     63: 00000000   462 FUNC    GLOBAL DEFAULT   17 pm_coex_recalculate_wifi_time_slice
+$IDF_PATH/components/esp_wifi/lib/esp32c3/libpp.a:pm_coex.o: SYM     64: 00000000   178 FUNC    GLOBAL DEFAULT   19 pm_coex_update_wifi_time_slice_state

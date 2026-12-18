@@ -13044,6 +13044,48 @@
         "reviewed": "2026-12-18",
         "review_notes": "Coordinator re-derived the relocation set across every esp32c3 .a (only pp.o +0x7c/+0x80), the defining .bss section in wl_offchan.o with no references, and the absence from C3 ROM linker scripts (only an esp32s31 ROM ld mentions it); approved."
       }
+    ],
+    "pm_coex_recalculate_wifi_time_slice": [
+      {
+        "archive": "libpp.a",
+        "site": "0x34",
+        "argument": "0x34 bnez s1 (force, saved from a2 at 0x24): the fall-through (force == 0) is infeasible; the taken arm is live. The body's only reference in all 19 esp32c3 archives (name scan and section-based scan, which also catches local-label and section-symbol references) is the call at pm_coex_update_wifi_time_slice_state+0x12, which does not write a2 before it; that wrapper's only reference is the call at scan_op_end 0x310, preceded at 0x30c (.L991, the only way in) by li a2,1. Neither is in C3 rom.ld or referenced by C3 ROM rev0/3/101, and neither is declared in an ESP-IDF header. No priority or sdkconfig assumption. Scope: retail code, default OS adapter, no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/forceflag/PROOF-force.md; evidence/c3-snowball-07/strength/infeasible-review-20/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-20",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer wrote verdicts before opening the proof; scanned all 19 esp32c3 archives (665 members) by symbol name and by section (secrefs.py), tracked a2 through the wrapper and scan_op_end, and confirmed osi slot 400. Control: a planted reference via a local label in the body's section was missed by the name scan and caught by the section scan. Approved; amendments folded in (archive count, section-based scan, unreachable wording, no link-map reliance)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x4c",
+        "argument": "0x4c bltu s4,a5: instruction unreachable, both arms infeasible. 0x36..0x56 (the force == 0 deadline compare) has no label and is entered only by 0x34's fall-through, which is infeasible. The body's only reference in all 19 esp32c3 archives (name scan and section-based scan, which also catches local-label and section-symbol references) is the call at pm_coex_update_wifi_time_slice_state+0x12, which does not write a2 before it; that wrapper's only reference is the call at scan_op_end 0x310, preceded at 0x30c (.L991, the only way in) by li a2,1. Neither is in C3 rom.ld or referenced by C3 ROM rev0/3/101, and neither is declared in an ESP-IDF header. No priority or sdkconfig assumption. Scope: retail code, default OS adapter, no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/forceflag/PROOF-force.md; evidence/c3-snowball-07/strength/infeasible-review-20/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-20",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer wrote verdicts before opening the proof; scanned all 19 esp32c3 archives (665 members) by symbol name and by section (secrefs.py), tracked a2 through the wrapper and scan_op_end, and confirmed osi slot 400. Control: a planted reference via a local label in the body's section was missed by the name scan and caught by the section scan. Approved; amendments folded in (archive count, section-based scan, unreachable wording, no link-map reliance)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x50",
+        "argument": "0x50 bne a5,s4: instruction unreachable, both arms infeasible (as 0x4c). The body's only reference in all 19 esp32c3 archives (name scan and section-based scan, which also catches local-label and section-symbol references) is the call at pm_coex_update_wifi_time_slice_state+0x12, which does not write a2 before it; that wrapper's only reference is the call at scan_op_end 0x310, preceded at 0x30c (.L991, the only way in) by li a2,1. Neither is in C3 rom.ld or referenced by C3 ROM rev0/3/101, and neither is declared in an ESP-IDF header. No priority or sdkconfig assumption. Scope: retail code, default OS adapter, no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/forceflag/PROOF-force.md; evidence/c3-snowball-07/strength/infeasible-review-20/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-20",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer wrote verdicts before opening the proof; scanned all 19 esp32c3 archives (665 members) by symbol name and by section (secrefs.py), tracked a2 through the wrapper and scan_op_end, and confirmed osi slot 400. Control: a planted reference via a local label in the body's section was missed by the name scan and caught by the section scan. Approved; amendments folded in (archive count, section-based scan, unreachable wording, no link-map reliance)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x54",
+        "argument": "0x54 bltu s3,a4: instruction unreachable, both arms infeasible (as 0x4c). The body's only reference in all 19 esp32c3 archives (name scan and section-based scan, which also catches local-label and section-symbol references) is the call at pm_coex_update_wifi_time_slice_state+0x12, which does not write a2 before it; that wrapper's only reference is the call at scan_op_end 0x310, preceded at 0x30c (.L991, the only way in) by li a2,1. Neither is in C3 rom.ld or referenced by C3 ROM rev0/3/101, and neither is declared in an ESP-IDF header. No priority or sdkconfig assumption. Scope: retail code, default OS adapter, no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/forceflag/PROOF-force.md; evidence/c3-snowball-07/strength/infeasible-review-20/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-20",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer wrote verdicts before opening the proof; scanned all 19 esp32c3 archives (665 members) by symbol name and by section (secrefs.py), tracked a2 through the wrapper and scan_op_end, and confirmed osi slot 400. Control: a planted reference via a local label in the body's section was missed by the name scan and caught by the section scan. Approved; amendments folded in (archive count, section-based scan, unreachable wording, no link-map reliance)."
+      }
     ]
   }
 }
