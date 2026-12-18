@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 obj=ar/esp_wifi_lib_esp32c3_libpp/wdev.o syms=['g_pm'] target=0x1d4 width=1
   ESCAPE_MEM   1
 ESCAPE_MEM   .text.wdev_data_init                                       11c sw a5,0(a4) tags=[('P', 0)]

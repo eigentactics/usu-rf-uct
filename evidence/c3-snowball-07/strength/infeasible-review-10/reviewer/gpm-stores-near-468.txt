@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 flow-pm.json .text.pm_attach 0x76 sw a3,68(a4) ea=452 w=4
 flow-pm.json .text.pm_attach 0x94 sb zero,468(s0) ea=468 w=1
 flow-pm.json .text.pm_attach 0x1e6 sb s2,457(s0) ea=457 w=1
