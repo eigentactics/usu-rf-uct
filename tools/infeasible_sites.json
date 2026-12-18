@@ -12904,6 +12904,18 @@
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer emulated the retail body (emu.py) and fuzzed 40k states including wrapped slice_end values with 0 fall-throughs; a mutation control is caught; it independently confirmed the ppTask-only slice_end store set (including pm_attach's memset). Approved, with the stated residuals."
       }
+    ],
+    "hal_crypto_set_key_entry": [
+      {
+        "archive": "libpp.a",
+        "site": "0x24",
+        "argument": "0x24 beqz on key & 3: the fall-through (key not 4-byte aligned) is infeasible. The key reaches hal_crypto_set_key_entry only via ic_set_key -> wDev_Insert_KeyEntry, and every ic_set_key caller supplies a 4-byte-aligned buffer: AP keys through a stack buffer at sp+16; ESP-NOW at *(peer+20)+168 (a _wifi_malloc(192) block or 0); connect keys at g_ic+0x1ec; supplicant PTK/GTK at word-aligned offsets of struct wpa_sm / wpa_gtk_data or a stack buffer (peer key material is always copied into gd->gtk). ASSUMES DEFAULT SDKCONFIG: WAPI (CONFIG_ESP_WIFI_WAPI_PSK) and 802.11r (CONFIG_ESP_WIFI_11R_SUPPORT) off; key alignment in those configurations is not established. esp_wifi_set_sta_key_internal / esp_wifi_set_key_internal are declared only in the private esp_wifi_driver.h (not public API). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/keyalign/PROOF-keyalign.md; evidence/c3-snowball-07/strength/infeasible-review-18/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-18",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer confirmed every caller and offset in the retail build and in a pure-default ESP-IDF v6.1.1 build, checked peer key copying, wpa_sm_set_key forwarding and the IGTK path; controls on real code (an unaligned application LMK that is copied, and an out-of-domain FT frame offset on a non-key argument) are flagged as expected. Approved under the default sdkconfig."
+      }
     ]
   }
 }
