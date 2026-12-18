@@ -1,0 +1,43 @@
+{
+ "note": "libpp candidate bodies whose C ran only in the C3_ROM_OVERRIDE coverage image of this round (mask-ROM ppTask and the pp timer table do not reach these copies in a default image).",
+ "reached": {
+  "RC_GetAckTime": {
+   "caller_s07romov": "ppCalFrameTimes"
+  },
+  "RC_GetCtsTime": {
+   "caller_s07romov": "ppCalFrameTimes"
+  },
+  "RC_GetDuration": {
+   "caller_s07romov": "RC_GetCtsTime"
+  },
+  "hal_mac_is_txq_valid": {
+   "caller_s07romov": "lmacDisableTransmit"
+  },
+  "hal_mac_rx_get_last_dscr": {
+   "caller_s07romov": "wdevProcessRxSucDataAll"
+  },
+  "hal_mac_set_txq_invalid": {
+   "caller_s07romov": "lmacDisableTransmit"
+  },
+  "hal_mac_tx_set_cca": {
+   "caller_s07romov": "lmacDisableTransmit"
+  },
+  "hal_mac_txq_disable": {
+   "caller_s07romov": "lmacDisableTransmit"
+  },
+  "lmacDiscardFrameExchangeSequence": {
+   "caller_s07romov": "lmacProcessTxTimeout"
+  },
+  "lmacProcessTxTimeout": {
+   "caller_s07romov": "ppTask"
+  },
+  "offchan_in_progress": {
+   "caller_s07romov": "ieee80211_tx_mgt_cb"
+  },
+  "ppEnableQueue": {
+   "caller_s07romov": "ppSearchTxQueue"
+  }
+ },
+ "schema": "rom-override reached (rom_override.REACHED shape)",
+ "source": "evidence/c3-snowball-07/libpp-romov-cov-wpa2-softap-20261218T094708"
+}
