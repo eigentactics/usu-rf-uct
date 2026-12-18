@@ -193,6 +193,38 @@ The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 
   - 0x1c (`bgeu 13, chan-1`) checks the application's channel;
   - 0x78 (`bgez a2`) is the sign of the application's csa_count.
   - Promotable.
+- ROUTER-BIT: g_mesh_ext_cfg+0xc4 bit 1 (value 2). mesh_set_router +0x7a sets it (`ori 2`; reached
+  from the public esp_mesh_set_router), and mesh_set_parent +0x5c0 clears it (`andi -3`; reached
+  from the public esp_mesh_set_parent). mesh_set_router +0x212..0x216 also rewrites the low 2 bits.
+  Both states are in domain.
+- **mesh_root_process_connect**: 0x16 is ROUTER-BIT; 0x32 and 0x50 are MEMCMP; 0x36/0x38 are in
+  review 07. Promotable.
+- **mesh_nwk_remove_conflict_roots** (callers: mesh_nwk_check_conflict_roots and
+  mesh_nwk_task_main, table = &stack+360 in mesh_nwk_task_main):
+  - 0xa0 (`beqz (entry[1] >> 2) & 1`): the valid bit of each 7-byte entry of the 10-entry
+    conflict-roots table. mesh_nwk_add_conflict_roots fills the table from conflict-root
+    information received from other mesh nodes, which are in domain, so valid and empty entries
+    both occur;
+  - 0xfe (`bne i,10`): the loop test, both arms whenever the scan runs to the end without a match;
+  - 0xb0 is MEMCMP, and 0x20/0xd0 are LOG;
+  - 0x14/0x88 are in review 07.
+  - Promotable.
+- **esp_mesh_set_non_mesh_connections**:
+  - 0xa is in review 08;
+  - 0x1e (`bge 10 - ap_connections, num`): num is the application's mesh_cfg byte, and
+    ap_connections comes from the public esp_mesh_set_ap_connections. Both arms are in domain;
+  - the rest is LOG.
+  - Promotable.
+- **mesh_set_id**:
+  - 0x8 is in review 08;
+  - 0x14 is LOG;
+  - 0x88 (`bnez` on esp_wifi_vnd_mesh_get's return, libnet80211 ieee80211_api.o, read only): it
+    returns 0x3001 ESP_ERR_WIFI_NOT_INIT when wifi_init_completed() is false (deinit race, in
+    domain) and 0x101 ESP_ERR_NO_MEM when the OS-adapter allocation fails (heap exhaustion, in
+    domain). Otherwise it returns the result of a tail call that completes the request. Its other
+    error returns are 0x3002 (mode check), 258 (NULL output, impossible here since the caller
+    passes &stack+4) and -1. Both arms are in domain.
+  - Promotable.
 
 ## Open in this group
 

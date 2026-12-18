@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# reviewer-08 independent approval (libmesh.a sha256 5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70)
+# body	site	test	basis
+_mesh_check_window_open_expire	0x0	beqz a1	pointer rule chain
+_mesh_find_root_competitor	0x102	bnez a4	pointer rule chain
+esp_mesh_ap_list_find_invalid	0x12	beqz a1	pointer rule chain
+mesh_nwk_check_no_parent_found	0x86	beqz s1	pointer rule chain
+mesh_nwk_process_nvs_settings	0x14	bnez a0	pointer rule chain
+mesh_nwk_process_nvs_settings	0x1a	beqz a1	pointer rule chain
+mesh_select_parent_try_rssi	0x16	bnez a0	pointer rule chain
+mesh_select_parent_try_rssi	0x40	beqz a1	pointer rule chain
+mesh_select_set_ignore	0xc	bnez a0	pointer rule chain
+mesh_set_id	0x8	bnez a0	hand proof (path-sensitive guard in esp_mesh_set_id + rule chain via mesh_nwk_io_process)
+esp_mesh_set_non_mesh_connections	0xa	bltz a0	hand proof (sole caller passes lbu, 0..255)
