@@ -5,14 +5,40 @@
  "field": 8,
  "width": 1,
  "functions": 12,
- "followed": 0,
+ "followed": 3,
  "counts": {
+  "INDIRECT_JUMP": 4,
   "DERIVED": 7,
-  "STORE_ANY_OFFSET": 6,
   "ESCAPE_ARG": 3,
-  "STORE": 10
+  "STORE_ANY_OFFSET": 8,
+  "STORE": 12,
+  "UNRESOLVED": 1
  },
  "findings": [
+  {
+   "kind": "INDIRECT_JUMP",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x32",
+   "insn": "jr a5  tagged {}",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x15e",
+   "insn": "add a0,a0,a5",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0x166",
+   "insn": "jr t1 -> esf_buf_alloc_dynamic with {'a0': [None]}",
+   "context": ""
+  },
   {
    "kind": "DERIVED",
    "section": ".wifislprxiram.6",
@@ -38,35 +64,19 @@
    "context": ""
   },
   {
-   "kind": "DERIVED",
-   "section": ".wifislprxiram.6",
-   "function": "esf_buf_alloc",
-   "addr": "0x15e",
-   "insn": "add a0,a0,a5",
-   "context": ""
-  },
-  {
-   "kind": "ESCAPE_ARG",
-   "section": ".wifislprxiram.6",
-   "function": "esf_buf_alloc",
-   "addr": "0x166",
-   "insn": "jr t1 -> esf_buf_alloc_dynamic with {'a0': [None]}",
-   "context": ""
-  },
-  {
-   "kind": "DERIVED",
+   "kind": "INDIRECT_JUMP",
    "section": ".wifirxiram.8",
    "function": "esf_buf_recycle",
-   "addr": "0x7a",
-   "insn": "add a5,a5,a4",
+   "addr": "0x32",
+   "insn": "jr a5  tagged {}",
    "context": ""
   },
   {
-   "kind": "STORE_ANY_OFFSET",
+   "kind": "INDIRECT_JUMP",
    "section": ".wifirxiram.8",
    "function": "esf_buf_recycle",
-   "addr": "0x86",
-   "insn": "sw s0,0(a5)  (struct+unknown)",
+   "addr": "0xaa",
+   "insn": "jr a5  tagged {}",
    "context": ""
   },
   {
@@ -83,6 +93,22 @@
    "function": "esf_buf_recycle",
    "addr": "0xf6",
    "insn": "sh a5,14(s0)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "DERIVED",
+   "section": ".wifirxiram.8",
+   "function": "esf_buf_recycle",
+   "addr": "0x7a",
+   "insn": "add a5,a5,a4",
+   "context": ""
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".wifirxiram.8",
+   "function": "esf_buf_recycle",
+   "addr": "0x86",
+   "insn": "sw s0,0(a5)  (struct+unknown)",
    "context": ""
   },
   {
@@ -147,6 +173,14 @@
    "function": "esf_buf_free_static",
    "addr": "0x28",
    "insn": "sh zero,14(s0)  (struct+unknown)",
+   "context": ""
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "section": ".text.esf_buf_free_static",
+   "function": "esf_buf_free_static",
+   "addr": "0x60",
+   "insn": "jr a5  tagged {}",
    "context": ""
   },
   {
@@ -220,6 +254,46 @@
    "addr": "0x1ec",
    "insn": "sh a4,176(s1)  (struct+176)",
    "context": ""
+  },
+  {
+   "kind": "STORE",
+   "section": ".wifiextrairam.4",
+   "function": "esf_buf_alloc_dynamic",
+   "addr": "0x74",
+   "insn": "sh a4,14(s2)  (struct+14)",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "STORE",
+   "section": ".wifiextrairam.4",
+   "function": "esf_buf_alloc_dynamic",
+   "addr": "0x1da",
+   "insn": "sh a4,14(s2)  (struct+14)",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "UNRESOLVED",
+   "section": null,
+   "function": "wifi_log",
+   "addr": null,
+   "insn": "tagged {'a5': [0]}",
+   "context": "callee"
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".wifiextrairam.4",
+   "function": "esf_buf_alloc_dynamic",
+   "addr": "0x74",
+   "insn": "sh a4,14(s2)  (struct+unknown)",
+   "context": "entry {'a0': [None]}"
+  },
+  {
+   "kind": "STORE_ANY_OFFSET",
+   "section": ".wifiextrairam.4",
+   "function": "esf_buf_alloc_dynamic",
+   "addr": "0x1da",
+   "insn": "sh a4,14(s2)  (struct+unknown)",
+   "context": "entry {'a0': [None]}"
   }
  ]
 }

@@ -12683,6 +12683,46 @@
         "reviewer": "infeasible-review-09",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0xc6",
+        "argument": "bnez a5 on lbu a5,468(s0) at 0xc2 (s0 = &g_pm): g_pm+468 is always 0, so the taken arm is dead. Lemma Q (g_pm+468 is 0 for the whole run): the only non-zero writer pm_tbtt_quick_wake_configure is reached only from the undeclared esp_wifi_tbtt_quick_wake_configure (no referrer in the 17 pinned C3 archives; discarded from the retail link); no other store in libpp/libnet80211/libcore (relocation-aware dataflow with callees, timer callbacks and jump tables) or mask ROM rev0/rev3/rev101 (romflow over g_pm_ptr: offsets 1..156 only). Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
+        "evidence": "evidence/c3-snowball-07/strength/lemma-Q/LEMMA-Q.md; evidence/c3-snowball-07/strength/infeasible-review-10/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-10",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived lemma Q with its own relocation-aware dataflow (jump-table edges, interprocedural callee contexts), resolved every indirect escape, ran romflow with ROM mutation/entry-taint controls; approved all 4 pm_tbtt_process sites."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x15c",
+        "argument": "beqz a5 on lbu a5,468(s0) at 0x158: g_pm+468 is always 0, so the branch is always taken and its fall-through is dead. Lemma Q (g_pm+468 is 0 for the whole run): the only non-zero writer pm_tbtt_quick_wake_configure is reached only from the undeclared esp_wifi_tbtt_quick_wake_configure (no referrer in the 17 pinned C3 archives; discarded from the retail link); no other store in libpp/libnet80211/libcore (relocation-aware dataflow with callees, timer callbacks and jump tables) or mask ROM rev0/rev3/rev101 (romflow over g_pm_ptr: offsets 1..156 only). Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
+        "evidence": "evidence/c3-snowball-07/strength/lemma-Q/LEMMA-Q.md; evidence/c3-snowball-07/strength/infeasible-review-10/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-10",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived lemma Q with its own relocation-aware dataflow (jump-table edges, interprocedural callee contexts), resolved every indirect escape, ran romflow with ROM mutation/entry-taint controls; approved all 4 pm_tbtt_process sites."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x162",
+        "argument": "On 0x15e..0x174, entered only through the fall-through of 0x15c (no labels in that range); never executed under lemma Q. Lemma Q (g_pm+468 is 0 for the whole run): the only non-zero writer pm_tbtt_quick_wake_configure is reached only from the undeclared esp_wifi_tbtt_quick_wake_configure (no referrer in the 17 pinned C3 archives; discarded from the retail link); no other store in libpp/libnet80211/libcore (relocation-aware dataflow with callees, timer callbacks and jump tables) or mask ROM rev0/rev3/rev101 (romflow over g_pm_ptr: offsets 1..156 only). Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
+        "evidence": "evidence/c3-snowball-07/strength/lemma-Q/LEMMA-Q.md; evidence/c3-snowball-07/strength/infeasible-review-10/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-10",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived lemma Q with its own relocation-aware dataflow (jump-table edges, interprocedural callee contexts), resolved every indirect escape, ran romflow with ROM mutation/entry-taint controls; approved all 4 pm_tbtt_process sites."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x168",
+        "argument": "On 0x15e..0x174, entered only through the fall-through of 0x15c (no labels in that range); never executed under lemma Q. Lemma Q (g_pm+468 is 0 for the whole run): the only non-zero writer pm_tbtt_quick_wake_configure is reached only from the undeclared esp_wifi_tbtt_quick_wake_configure (no referrer in the 17 pinned C3 archives; discarded from the retail link); no other store in libpp/libnet80211/libcore (relocation-aware dataflow with callees, timer callbacks and jump tables) or mask ROM rev0/rev3/rev101 (romflow over g_pm_ptr: offsets 1..156 only). Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
+        "evidence": "evidence/c3-snowball-07/strength/lemma-Q/LEMMA-Q.md; evidence/c3-snowball-07/strength/infeasible-review-10/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-10",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived lemma Q with its own relocation-aware dataflow (jump-table edges, interprocedural callee contexts), resolved every indirect escape, ran romflow with ROM mutation/entry-taint controls; approved all 4 pm_tbtt_process sites."
       }
     ],
     "lmacSetTxFrame": [
@@ -12705,6 +12745,28 @@
         "reviewer": "infeasible-review-09",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
+      }
+    ],
+    "esf_buf_alloc_dynamic": [
+      {
+        "archive": "libpp.a",
+        "site": "0xa8",
+        "argument": "(type-1) > 3 on the type <= 6 path (type = lbu 8(a0), the descriptor's type byte): the taken arm needs type 0, 5 or 6, which no caller passes. Esf types: esf_buf_alloc_dynamic's only callers pass descriptor types {1,2,3,4,7,8} (flash esf_buf_alloc jump table; 0 and >10 go to the strong esf_buf_alloc_default_handler, which returns 0) and {1,8,9,10} (esf_buf_setup_static); the ROM loader of pp_wdev_funcs+396 is ROM esf_buf_alloc, reached only through a vector that only rom.eco7.ld binds (which also binds esf_buf_alloc_dynamic to ROM); the descriptor type bytes are never rewritten (flash and ROM scans). Scope: retail code only; assumes no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/PROOF-esf-types.md; evidence/c3-snowball-07/strength/infeasible-review-10/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-10",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer decoded the jump table from .rela.rodata (with a mutation control), checked every ROM load of slot 396 and the vector, and scanned descriptor writes in flash and ROM; approved 0xa8 (taken) and 0x166 (fall-through only)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x166",
+        "argument": "type == 10 on the type > 9 path: the fall-through needs type >= 11, which no caller passes; the taken arm (type 10) is reached through esf_buf_setup_static. Esf types: esf_buf_alloc_dynamic's only callers pass descriptor types {1,2,3,4,7,8} (flash esf_buf_alloc jump table; 0 and >10 go to the strong esf_buf_alloc_default_handler, which returns 0) and {1,8,9,10} (esf_buf_setup_static); the ROM loader of pp_wdev_funcs+396 is ROM esf_buf_alloc, reached only through a vector that only rom.eco7.ld binds (which also binds esf_buf_alloc_dynamic to ROM); the descriptor type bytes are never rewritten (flash and ROM scans). Scope: retail code only; assumes no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/PROOF-esf-types.md; evidence/c3-snowball-07/strength/infeasible-review-10/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-10",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer decoded the jump table from .rela.rodata (with a mutation control), checked every ROM load of slot 396 and the vector, and scanned descriptor writes in flash and ROM; approved 0xa8 (taken) and 0x166 (fall-through only)."
       }
     ]
   }

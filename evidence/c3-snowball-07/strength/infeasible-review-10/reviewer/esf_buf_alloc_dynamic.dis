@@ -1,0 +1,252 @@
+00000000 <esf_buf_alloc_dynamic>:
+   0:	lhu	a5,16(a0)
+   4:	addi	sp,sp,-48
+   6:	sw	s2,32(sp)
+   8:	sw	s4,24(sp)
+   a:	sw	s5,20(sp)
+   c:	sw	ra,44(sp)
+   e:	sw	s0,40(sp)
+  10:	sw	s1,36(sp)
+  12:	sw	s3,28(sp)
+  14:	sw	s6,16(sp)
+  16:	sw	s7,12(sp)
+  18:	lbu	s1,8(a0)
+  1c:	lbu	s3,12(a0)
+  20:	mv	s2,a0
+  22:	mv	s4,a1
+  24:	mv	s5,a2
+  26:	beqz	a5,92 <.L4>
+			26: R_RISCV_RVC_BRANCH	.L4
+  28:	lui	s6,0x0
+			28: R_RISCV_HI20	g_osi_funcs_p
+  2c:	lw	a5,0(s6) # 0 <esf_buf_alloc_dynamic>
+			2c: R_RISCV_LO12_I	g_osi_funcs_p
+  30:	lui	s0,0x0
+			30: R_RISCV_HI20	g_wifi_global_lock
+  34:	lw	a0,0(s0) # 0 <esf_buf_alloc_dynamic>
+			34: R_RISCV_LO12_I	g_wifi_global_lock
+  38:	lw	a5,84(a5)
+  3a:	jalr	a5
+  3c:	lhu	a4,14(s2)
+  40:	lhu	a3,16(s2)
+  44:	lui	a5,0x0
+			44: R_RISCV_HI20	g_lmac_cnt
+  48:	mv	a5,a5
+			48: R_RISCV_LO12_I	g_lmac_cnt
+  4c:	bltu	a4,a3,72 <.L5>
+			4c: R_RISCV_BRANCH	.L5
+  50:	li	a4,12
+  52:	mul	a4,s1,a4
+  56:	add	a5,a5,a4
+  58:	lhu	a4,10(a5) # a <esf_buf_alloc_dynamic+0xa>
+  5c:	addi	a4,a4,1
+  5e:	sh	a4,10(a5)
+  62:	lw	a5,0(s6)
+			62: R_RISCV_LO12_I	g_osi_funcs_p
+
+00000066 <.L39>:
+  66:	lw	a5,88(a5)
+  68:	lw	a0,0(s0)
+			68: R_RISCV_LO12_I	g_wifi_global_lock
+  6c:	li	s6,0
+  6e:	jalr	a5
+  70:	j	14c <.L3>
+			70: R_RISCV_RVC_JUMP	.L3
+
+00000072 <.L5>:
+  72:	addi	a4,a4,1
+  74:	sh	a4,14(s2)
+  78:	li	a4,12
+  7a:	mul	a4,s1,a4
+  7e:	lw	a0,0(s0)
+			7e: R_RISCV_LO12_I	g_wifi_global_lock
+  82:	add	a5,a5,a4
+  84:	lw	a4,0(a5)
+  86:	addi	a4,a4,1
+  88:	sw	a4,0(a5)
+  8a:	lw	a5,0(s6)
+			8a: R_RISCV_LO12_I	g_osi_funcs_p
+  8e:	lw	a5,88(a5)
+  90:	jalr	a5
+
+00000092 <.L4>:
+  92:	li	a5,9
+  94:	bltu	a5,s1,164 <.L7>
+			94: R_RISCV_BRANCH	.L7
+  98:	li	a5,6
+  9a:	bltu	a5,s1,176 <.L8>
+			9a: R_RISCV_BRANCH	.L8
+  9e:	addi	a5,s1,-1
+  a2:	zext.b	a5,a5
+  a6:	li	a4,3
+  a8:	bltu	a4,a5,16a <.L9>
+			a8: R_RISCV_BRANCH	.L9
+
+000000ac <.L10>:
+  ac:	lui	a5,0x0
+			ac: R_RISCV_HI20	g_osi_funcs_p
+  b0:	lw	a5,0(a5) # 0 <esf_buf_alloc_dynamic>
+			b0: R_RISCV_LO12_I	g_osi_funcs_p
+  b4:	addi	a0,s4,100
+  b8:	lw	a5,344(a5)
+
+000000bc <.L40>:
+  bc:	add	a0,a0,s3
+  be:	jalr	a5
+
+000000c0 <.L37>:
+  c0:	mv	s0,a0
+  c2:	beqz	a0,1ae <.L11>
+			c2: R_RISCV_RVC_BRANCH	.L11
+  c4:	li	a2,96
+  c8:	li	a1,0
+  ca:	auipc	ra,0x0
+			ca: R_RISCV_CALL	memset
+  ce:	jalr	ra # ca <.L37+0xa>
+  d2:	addi	a4,s0,96
+  d6:	addi	a5,s0,60
+  da:	addi	s7,s0,48
+  de:	sw	a5,44(s0)
+  e0:	sw	a4,16(s0)
+  e2:	mv	a2,s3
+  e4:	li	a1,0
+  e6:	mv	a0,a4
+  e8:	sw	s7,4(s0)
+  ec:	auipc	ra,0x0
+			ec: R_RISCV_CALL	memset
+  f0:	jalr	ra # ec <.L37+0x2c>
+  f4:	li	a5,1
+  f6:	sh	a5,12(s0)
+  fa:	lw	a5,4(s2)
+  fe:	mv	a4,a0
+ 100:	add	a0,a0,s3
+ 102:	sw	a5,60(s0)
+ 104:	lw	a5,64(s0)
+ 106:	slli	a2,s4,0x10
+ 10a:	sw	s7,8(s0)
+ 10e:	ori	a5,a5,15
+ 112:	sw	a5,64(s0)
+ 114:	lui	a5,0x1
+ 116:	sw	a0,52(s0)
+ 118:	add	a3,s3,s4
+ 11c:	addi	a1,a5,-5 # ffb <.L115+0xded>
+ 120:	mv	s6,s0
+ 122:	srli	a2,a2,0x10
+ 124:	bgeu	a1,a3,188 <.L13>
+			124: R_RISCV_BRANCH	.L13
+ 128:	lw	a4,48(s0)
+ 12a:	lui	a3,0xfffff
+ 12c:	addi	a5,a5,-4
+ 12e:	and	a4,a4,a3
+ 130:	or	a5,a5,a4
+
+00000132 <.L38>:
+ 132:	sw	a5,48(s0)
+ 134:	sh	a2,22(s0)
+ 138:	sb	s1,26(s0)
+ 13c:	beqz	s5,14c <.L3>
+			13c: R_RISCV_BRANCH	.L3
+ 140:	mv	a2,s4
+ 142:	mv	a1,s5
+ 144:	auipc	ra,0x0
+			144: R_RISCV_CALL	memcpy
+ 148:	jalr	ra # 144 <.L38+0x12>
+
+0000014c <.L3>:
+ 14c:	lw	ra,44(sp)
+ 14e:	lw	s0,40(sp)
+ 150:	lw	s1,36(sp)
+ 152:	lw	s2,32(sp)
+ 154:	lw	s3,28(sp)
+ 156:	lw	s4,24(sp)
+ 158:	lw	s5,20(sp)
+ 15a:	lw	s7,12(sp)
+ 15c:	mv	a0,s6
+ 15e:	lw	s6,16(sp)
+ 160:	addi	sp,sp,48
+ 162:	ret
+
+00000164 <.L7>:
+ 164:	li	a5,10
+ 166:	beq	s1,a5,ac <.L10>
+			166: R_RISCV_BRANCH	.L10
+
+0000016a <.L9>:
+ 16a:	mv	a0,s1
+ 16c:	auipc	ra,0x0
+			16c: R_RISCV_CALL	esf_buf_alloc_dynamic_default_handler
+ 170:	jalr	ra # 16c <.L9+0x2>
+ 174:	j	c0 <.L37>
+			174: R_RISCV_RVC_JUMP	.L37
+
+00000176 <.L8>:
+ 176:	lui	a5,0x0
+			176: R_RISCV_HI20	g_osi_funcs_p
+ 17a:	lw	a5,0(a5) # 0 <esf_buf_alloc_dynamic>
+			17a: R_RISCV_LO12_I	g_osi_funcs_p
+ 17e:	addi	a0,s4,100
+ 182:	lw	a5,360(a5)
+ 186:	j	bc <.L40>
+			186: R_RISCV_RVC_JUMP	.L40
+
+00000188 <.L13>:
+ 188:	add	a4,a4,a3
+ 18a:	lui	a3,0xdeadc
+ 18e:	addi	a3,a3,-273 # deadbeef <.L115+0xdeadbce1>
+ 192:	sw	a3,0(a4)
+ 194:	addi	a5,a5,-1
+ 196:	add	s3,s3,a2
+ 198:	and	s3,s3,a5
+ 19c:	lw	a5,48(s0)
+ 19e:	slli	s3,s3,0x10
+ 1a0:	lui	a4,0xfffff
+ 1a2:	srli	s3,s3,0x10
+ 1a6:	and	a5,a5,a4
+ 1a8:	or	a5,a5,s3
+ 1ac:	j	132 <.L38>
+			1ac: R_RISCV_RVC_JUMP	.L38
+
+000001ae <.L11>:
+ 1ae:	lhu	a5,16(s2)
+ 1b2:	li	s6,0
+ 1b4:	beqz	a5,14c <.L3>
+			1b4: R_RISCV_RVC_BRANCH	.L3
+ 1b6:	lui	s3,0x0
+			1b6: R_RISCV_HI20	g_osi_funcs_p
+ 1ba:	lw	a5,0(s3) # 0 <esf_buf_alloc_dynamic>
+			1ba: R_RISCV_LO12_I	g_osi_funcs_p
+ 1be:	lui	s0,0x0
+			1be: R_RISCV_HI20	g_wifi_global_lock
+ 1c2:	lw	a0,0(s0) # 0 <esf_buf_alloc_dynamic>
+			1c2: R_RISCV_LO12_I	g_wifi_global_lock
+ 1c6:	lw	a5,84(a5)
+ 1c8:	jalr	a5
+ 1ca:	lhu	a4,14(s2)
+ 1ce:	lui	a5,0x0
+			1ce: R_RISCV_HI20	g_lmac_cnt
+ 1d2:	mv	a5,a5
+			1d2: R_RISCV_LO12_I	g_lmac_cnt
+ 1d6:	beqz	a4,1ec <.L15>
+			1d6: R_RISCV_RVC_BRANCH	.L15
+ 1d8:	addi	a4,a4,-1 # ffffefff <.L115+0xffffedf1>
+ 1da:	sh	a4,14(s2)
+ 1de:	li	a4,12
+ 1e0:	mul	a4,s1,a4
+ 1e4:	add	a4,a4,a5
+ 1e6:	lw	a3,0(a4)
+ 1e8:	addi	a3,a3,1
+ 1ea:	sw	a3,0(a4)
+
+000001ec <.L15>:
+ 1ec:	li	a4,12
+ 1ee:	mul	s1,s1,a4
+ 1f2:	add	a5,a5,s1
+ 1f4:	lhu	a4,8(a5) # 8 <esf_buf_alloc_dynamic+0x8>
+ 1f8:	addi	a4,a4,1
+ 1fa:	sh	a4,8(a5)
+ 1fe:	lw	a5,0(s3)
+			1fe: R_RISCV_LO12_I	g_osi_funcs_p
+ 202:	j	66 <.L39>
+			202: R_RISCV_RVC_JUMP	.L39
+
+Disassembly of section .text.esf_buf_alloc_default_handler:

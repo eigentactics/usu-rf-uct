@@ -1,0 +1,222 @@
+00000000 <pm_tbtt_process>:
+   0:	addi	sp,sp,-32
+   2:	sw	s2,16(sp)
+   4:	lui	s2,0x0
+			4: R_RISCV_HI20	g_osi_funcs_p
+   8:	lw	a5,0(s2) # 0 <pm_tbtt_process>
+			8: R_RISCV_LO12_I	g_osi_funcs_p
+   c:	sw	ra,28(sp)
+   e:	sw	s1,20(sp)
+  10:	lw	a5,264(a5)
+  14:	sw	s3,12(sp)
+  16:	sw	s4,8(sp)
+  18:	sw	s5,4(sp)
+  1a:	sw	s0,24(sp)
+  1c:	jalr	a5
+  1e:	lui	s1,0x0
+			1e: R_RISCV_HI20	.LANCHOR0
+  22:	mv	s4,a0
+  24:	mv	s3,a1
+  26:	mv	s5,s1
+			26: R_RISCV_LO12_I	.LANCHOR0
+  2a:	auipc	ra,0x0
+			2a: R_RISCV_CALL	pm_check_state
+  2e:	jalr	ra # 2a <pm_tbtt_process+0x2a>
+  32:	lbu	a5,14(s5)
+  36:	bnez	a5,6c <.L1416>
+			36: R_RISCV_RVC_BRANCH	.L1416
+  38:	lw	a5,0(s2)
+			38: R_RISCV_LO12_I	g_osi_funcs_p
+  3c:	addi	a0,s5,240
+  40:	lw	a5,228(a5)
+  44:	jalr	a5
+  46:	li	a5,1
+  48:	sb	a5,26(s5)
+  4c:	auipc	ra,0x0
+			4c: R_RISCV_CALL	hal_pm_unblock_txq
+  50:	jalr	ra # 4c <pm_tbtt_process+0x4c>
+
+00000054 <.L1431>:
+  54:	lw	s0,24(sp)
+  56:	lw	ra,28(sp)
+  58:	lw	s1,20(sp)
+  5a:	lw	s2,16(sp)
+  5c:	lw	s3,12(sp)
+  5e:	lw	s4,8(sp)
+  60:	lw	s5,4(sp)
+  62:	addi	sp,sp,32
+  64:	auipc	t1,0x0
+			64: R_RISCV_CALL	hal_clear_sta_tsf_active_state
+  68:	jr	t1 # 64 <.L1431+0x10>
+
+0000006c <.L1416>:
+  6c:	mv	s0,s1
+			6c: R_RISCV_LO12_I	.LANCHOR0
+  70:	li	a5,1
+  72:	mv	a0,s1
+			72: R_RISCV_LO12_I	.LANCHOR0
+  76:	lbu	s5,19(s0)
+  7a:	sb	a5,19(s0)
+  7e:	auipc	ra,0x0
+			7e: R_RISCV_CALL	pm_save_tbtt_info
+  82:	jalr	ra # 7e <.L1416+0x12>
+  86:	mv	a0,s1
+			86: R_RISCV_LO12_I	.LANCHOR0
+  8a:	auipc	ra,0x0
+			8a: R_RISCV_CALL	pm_enable_beacon_monitor_timer
+  8e:	jalr	ra # 8a <.L1416+0x1e>
+  92:	bnez	a0,dc <.L1418>
+			92: R_RISCV_RVC_BRANCH	.L1418
+  94:	lbu	a5,360(s0)
+  98:	bnez	a5,c2 <.L1419>
+			98: R_RISCV_RVC_BRANCH	.L1419
+
+0000009a <.L1422>:
+  9a:	lw	a5,0(s2)
+			9a: R_RISCV_LO12_I	g_osi_funcs_p
+  9e:	lw	a5,400(a5)
+  a2:	jalr	a5
+  a4:	beqz	a0,dc <.L1418>
+			a4: R_RISCV_RVC_BRANCH	.L1418
+  a6:	auipc	ra,0x0
+			a6: R_RISCV_CALL	pm_coex_schm_overall_period_get
+  aa:	jalr	ra # a6 <.L1422+0xc>
+  ae:	li	a5,1
+  b0:	beq	a0,a5,dc <.L1418>
+			b0: R_RISCV_BRANCH	.L1418
+  b4:	mv	a0,s1
+			b4: R_RISCV_LO12_I	.LANCHOR0
+  b8:	auipc	ra,0x0
+			b8: R_RISCV_CALL	pm_beacon_monitor_tbtt_start
+  bc:	jalr	ra # b8 <.L1422+0x1e>
+  c0:	j	dc <.L1418>
+			c0: R_RISCV_RVC_JUMP	.L1418
+
+000000c2 <.L1419>:
+  c2:	lbu	a5,468(s0)
+  c6:	bnez	a5,9a <.L1422>
+			c6: R_RISCV_RVC_BRANCH	.L1422
+  c8:	lbu	a5,14(s0)
+  cc:	beqz	a5,9a <.L1422>
+			cc: R_RISCV_RVC_BRANCH	.L1422
+  ce:	mv	a0,s1
+			ce: R_RISCV_LO12_I	.LANCHOR0
+  d2:	auipc	ra,0x0
+			d2: R_RISCV_CALL	pm_beacon_monitor_tbtt_allowed
+  d6:	jalr	ra # d2 <.L1419+0x10>
+  da:	bnez	a0,9a <.L1422>
+			da: R_RISCV_RVC_BRANCH	.L1422
+
+000000dc <.L1418>:
+  dc:	li	a1,2
+  de:	li	a0,0
+  e0:	auipc	ra,0x0
+			e0: R_RISCV_CALL	wifi_gpio_debug
+  e4:	jalr	ra # e0 <.L1418+0x4>
+  e8:	lbu	a4,1(s0)
+  ec:	lui	s1,0x0
+			ec: R_RISCV_HI20	g_pm_cnt
+  f0:	li	a5,2
+  f2:	mv	s1,s1
+			f2: R_RISCV_LO12_I	g_pm_cnt
+  f6:	bne	a4,a5,10c <.L1423>
+			f6: R_RISCV_BRANCH	.L1423
+  fa:	auipc	ra,0x0
+			fa: R_RISCV_CALL	pm_dream
+  fe:	jalr	ra # fa <.L1418+0x1e>
+ 102:	lw	a5,16(s1)
+ 104:	sb	zero,20(s0)
+ 108:	addi	a5,a5,1
+ 10a:	sw	a5,16(s1)
+
+0000010c <.L1423>:
+ 10c:	beqz	s5,190 <.L1424>
+			10c: R_RISCV_BRANCH	.L1424
+
+00000110 <.L1428>:
+ 110:	lbu	a5,15(s0)
+ 114:	bnez	a5,122 <.L1425>
+			114: R_RISCV_RVC_BRANCH	.L1425
+
+00000116 <.L1426>:
+ 116:	lui	a5,0x60035
+ 11a:	lw	a5,0(a5)
+ 11c:	sw	zero,100(s0)
+ 120:	sw	a5,96(s0)
+
+00000122 <.L1425>:
+ 122:	lhu	a5,30(s0)
+ 126:	mv	a1,s3
+ 128:	mv	a0,s4
+ 12a:	addi	a5,a5,1 # 60035001 <.L742+0x60034d19>
+ 12c:	sh	a5,30(s0)
+ 130:	lw	a5,0(s1)
+ 132:	addi	a5,a5,1
+ 134:	sw	a5,0(s1)
+ 136:	auipc	ra,0x0
+			136: R_RISCV_CALL	pm_coex_tbtt_process
+ 13a:	jalr	ra # 136 <.L1425+0x14>
+ 13e:	auipc	ra,0x0
+			13e: R_RISCV_CALL	pm_noise_check
+ 142:	jalr	ra # 13e <.L1425+0x1c>
+ 146:	auipc	ra,0x0
+			146: R_RISCV_CALL	pm_mesh_set_next_tbtt
+ 14a:	jalr	ra # 146 <.L1425+0x24>
+ 14e:	bnez	a0,1a4 <.L1415>
+			14e: R_RISCV_RVC_BRANCH	.L1415
+ 150:	auipc	ra,0x0
+			150: R_RISCV_CALL	pm_set_next_tbtt
+ 154:	jalr	ra # 150 <.L1425+0x2e>
+ 158:	lbu	a5,468(s0)
+ 15c:	beqz	a5,176 <.L1430>
+			15c: R_RISCV_RVC_BRANCH	.L1430
+ 15e:	lbu	a5,15(s0)
+ 162:	beqz	a5,176 <.L1430>
+			162: R_RISCV_RVC_BRANCH	.L1430
+ 164:	lbu	a5,16(s0)
+ 168:	bnez	a5,176 <.L1430>
+			168: R_RISCV_RVC_BRANCH	.L1430
+ 16a:	li	a1,0
+ 16c:	li	a0,0
+ 16e:	auipc	ra,0x0
+			16e: R_RISCV_CALL	pm_go_to_wake
+ 172:	jalr	ra # 16e <.L1425+0x4c>
+
+00000176 <.L1430>:
+ 176:	auipc	ra,0x0
+			176: R_RISCV_CALL	pm_update_params
+ 17a:	jalr	ra # 176 <.L1430>
+ 17e:	lbu	a5,400(s0)
+ 182:	bnez	a5,54 <.L1431>
+			182: R_RISCV_BRANCH	.L1431
+ 186:	auipc	ra,0x0
+			186: R_RISCV_CALL	pm_update_by_connectionless_status
+ 18a:	jalr	ra # 186 <.L1430+0x10>
+ 18e:	j	54 <.L1431>
+			18e: R_RISCV_RVC_JUMP	.L1431
+
+00000190 <.L1424>:
+ 190:	lw	a5,0(s2)
+			190: R_RISCV_LO12_I	g_osi_funcs_p
+ 194:	lw	a5,400(a5)
+ 198:	jalr	a5
+ 19a:	beqz	a0,116 <.L1426>
+			19a: R_RISCV_RVC_BRANCH	.L1426
+ 19c:	lbu	a5,541(s0)
+ 1a0:	bnez	a5,110 <.L1428>
+			1a0: R_RISCV_RVC_BRANCH	.L1428
+ 1a2:	j	116 <.L1426>
+			1a2: R_RISCV_RVC_JUMP	.L1426
+
+000001a4 <.L1415>:
+ 1a4:	lw	ra,28(sp)
+ 1a6:	lw	s0,24(sp)
+ 1a8:	lw	s1,20(sp)
+ 1aa:	lw	s2,16(sp)
+ 1ac:	lw	s3,12(sp)
+ 1ae:	lw	s4,8(sp)
+ 1b0:	lw	s5,4(sp)
+ 1b2:	addi	sp,sp,32
+ 1b4:	ret
+
+Disassembly of section .wifislprxiram.41:

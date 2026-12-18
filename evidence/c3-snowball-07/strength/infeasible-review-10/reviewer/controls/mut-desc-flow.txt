@@ -1,0 +1,7 @@
+obj=mut_desc.o syms=['g_eb_list_desc'] target=0x6c width=1
+  DERIVED      1
+  STORE_HIT    1
+  STORE_UNK    1
+DERIVED      .text.mut_desc                                              10 add a5,a5,a0
+STORE_UNK    .text.mut_desc                                              12 sb a1,8(a5) ea=? w=1
+STORE_HIT    .text.mut_desc_fixed                                         6 sb a4,108(a5) ea=108 w=1

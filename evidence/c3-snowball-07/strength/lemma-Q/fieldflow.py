@@ -19,6 +19,8 @@ symbol address it directly. Reported:
   DERIVED      a tagged register used in arithmetic other than addi/mv; for add/sub/shNadd the result
                is kept as a pointer with an unknown offset
   STORE_ANY_OFFSET  a store through a pointer whose offset was widened (loops); a possible field write
+  INDIRECT_JUMP a `jr` with no call relocation (tail call through a pointer, or a switch); every local
+               label of the function is taken as a successor, so jump-table bodies are analysed
 
     python3 -B fieldflow.py LISTING SYMBOL[,ALIAS...] FIELD WIDTH [--json OUT]
 """
@@ -31,6 +33,7 @@ INSN = re.compile(r'^\s*([0-9a-f]+):\t(\S+)\t?([^#]*)')
 RELOC = re.compile(r'^\s*([0-9a-f]+): (R_RISCV_\S+)\t(\S+)')
 FUNC = re.compile(r'^([0-9a-f]+) <(.+)>:$')
 SECTION = re.compile(r'^Disassembly of section (\S+):')
+RAW = re.compile(r'^\s*[0-9a-f]+:\t[0-9a-f]{4}(?:[0-9a-f]{4})?\s+\t')
 MEM = re.compile(r'^(-?\d+)\((\w+)\)$')
 LOADS = {'lb', 'lbu', 'lh', 'lhu', 'lw'}
 STORES = {'sb': 1, 'sh': 2, 'sw': 4}
@@ -50,7 +53,8 @@ def target(sym_add, names):
 
 
 def parse(path, names):
-    """[(section, function, [(addr, mnemonic, ops, relocs)])], with sections restarting addresses."""
+    """[(section, function, [(addr, mnemonic, ops, relocs)], {local label addresses})], with sections
+    restarting addresses."""
     funcs, cur, sec = [], None, None
     for ln in open(path):
         ln = ln.rstrip('\n')
@@ -61,8 +65,9 @@ def parse(path, names):
         m = FUNC.match(ln)
         if m:
             if m.group(2).startswith('.L') and cur is not None:
+                cur[3].add(int(m.group(1), 16))
                 continue
-            cur = [sec, m.group(2), []]
+            cur = [sec, m.group(2), [], set()]
             funcs.append(cur)
             continue
         if cur is None:
@@ -71,6 +76,8 @@ def parse(path, names):
         if m and cur[2]:
             cur[2][-1][3].append((m.group(2), target(m.group(3), names), m.group(3)))
             continue
+        if RAW.match(ln):
+            sys.exit('%s: listing shows raw instruction bytes; make it with objdump -dr --no-show-raw-insn' % path)
         m = INSN.match(ln)
         if m:
             ops = [o.strip() for o in m.group(3).split(',')] if m.group(3).strip() else []
@@ -87,7 +94,7 @@ def widen(v):
     return v
 
 
-def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''):
+def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx='', labels=()):
     index = {a: i for i, (a, *_rest) in enumerate(insns)}
     state_in = {0: (dict(init or {}), {})}
     work = [0]
@@ -189,6 +196,16 @@ def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''
                     rec('ESCAPE_RET', a, text)
                 i = None
             elif mn == 'jr':
+                # An indirect jump with no call relocation: a tail call through a pointer or a switch.
+                # Report it; if an argument register is tagged it is also an escape. Its successors
+                # are every local label of the function (a sound over-approximation of any jump
+                # table), so case bodies are analysed with the state at the jump.
+                live = [r for r in ARGS if any(t == 'G' for t, _ in get(r))]
+                offs = {r: sorted((o for t, o in get(r) if t == 'G'), key=lambda x: (x is None, x or 0)) for r in live}
+                rec('INDIRECT_JUMP', a, '%s  tagged %s' % (text, offs))
+                if live:
+                    rec('ESCAPE_ARG', a, '%s -> indirect (tail) with %s' % (text, offs))
+                succ.extend(sorted(labels))
                 i = None
             elif ops and mn not in ('fence', 'nop', 'ebreak', 'ecall'):
                 srcs = [get(o) for o in ops[1:] if re.fullmatch(r'[a-z][a-z0-9]*', o)]
@@ -252,9 +269,9 @@ def main():
     table = {}
     for spec in specs:
         path, names = spec.split('=')
-        for sec, name, insns in parse(path, set(names.split(','))):
+        for sec, name, insns, labels in parse(path, set(names.split(','))):
             if insns and name not in table:
-                table[name] = (sec, insns, path.split('/')[-1])
+                table[name] = (sec, insns, path.split('/')[-1], labels)
     for _pass in (1, 2):
         out, done, queue = [], set(), []
 
@@ -264,8 +281,9 @@ def main():
                 done.add(key)
                 queue.append((callee, init, key))
 
-        for name, (sec, insns, _) in table.items():
-            analyse(sec, name, insns, field, width, out, on_call=on_call if specs[0:1] and argv[0] == '--follow' else None)
+        for name, (sec, insns, _, labels) in table.items():
+            analyse(sec, name, insns, field, width, out, on_call=on_call if specs[0:1] and argv[0] == '--follow' else None,
+                    labels=labels)
         for fn, init in entries:
             on_call(fn, init)
         while queue:
@@ -274,8 +292,8 @@ def main():
                 out.append({"kind": "UNRESOLVED", "section": None, "function": callee, "addr": None,
                             "insn": 'tagged %s' % {r: sorted(o for _, o in v) for r, v in init.items()}, "context": "callee"})
                 continue
-            sec, insns, _ = table[callee]
-            analyse(sec, callee, insns, field, width, out, init=init, on_call=on_call,
+            sec, insns, _, labels = table[callee]
+            analyse(sec, callee, insns, field, width, out, init=init, on_call=on_call, labels=labels,
                     ctx='entry %s' % {r: sorted(o for _, o in v) for r, v in init.items()})
 
         RET_PASS.update(f["function"] for f in out if f["kind"] == 'ESCAPE_RET')

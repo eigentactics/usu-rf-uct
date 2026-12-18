@@ -1,0 +1,81 @@
+Reviewer verdicts written BEFORE reading ~/scratch/infeasible-review-10/proofs/ (2026-12-18)
+Archive: libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333
+All 17 pinned archives re-hashed against analysis/c3-radio-archives.sha256 (archive-shas.txt): match.
+
+LEMMA Q  (g_pm+468 == 0 for the whole run)                       VERDICT: HOLDS
+  pm_tbtt_process 0xc6   (bnez on lbu 468(s0), s0=&g_pm): taken edge infeasible        APPROVE
+  pm_tbtt_process 0x15c  (beqz on lbu 468(s0)): fall-through infeasible                APPROVE
+  pm_tbtt_process 0x162  (only reachable via 0x15c fall-through; no branch targets it)  APPROVE
+  pm_tbtt_process 0x168  (same block chain as 0x162)                                    APPROVE
+
+  Evidence (reviewer's own):
+  - .LANCHOR0 in pm.o == g_pm (both section 327, offset 0); g_pm is GLOBAL, size 584.
+  - Relocations against g_pm/.LANCHOR0 exist only in libpp {pm, pm_coex, pm_beacon_offset,
+    hal_tsf, if_hwctrl, wdev}.o (all 17 archives scanned, all-relocs.txt). No R_RISCV_32 data
+    relocation names g_pm, no PCREL relocations anywhere.
+  - gpmflow.py (reloc-aware may-dataflow, derived bases, stack spills, jump tables, widening)
+    over all 125 sections: 294 stores into g_pm; byte 468 is hit only by
+      pm_attach+0x94  sb zero,468(s0)       (zero)
+      pm_tbtt_quick_wake_configure+0x4 sb a0,468(a5)
+    Neighbours: sw 464 (464..467), sb 469 -> 468 is a lone byte field.
+  - Bulk writes: pm_attach memset(&g_pm,0,584) (zero); pm_start memcpy(&g_pm+3,bssid,6).
+  - Escapes of &g_pm(+k) followed interprocedurally (ipa.py, 38 callee contexts incl.
+    esp_mesh_quick_funcs[+136/+140] -> esp_mesh_pm_go_to_sleep/wake (store 21,22 only),
+    ets timer callbacks pm_beacon_monitor_timeout / _tbtt_timeout -> pp_timer_process -> post
+    -> pp_timer_beacon_monitor[_tbtt] -> pm_beacon_monitor_[tbtt_]timeout_process,
+    ptr_beacon_offset_funcs[+16]/[+40] (void-arg callees), pp_wdev_funcs slots reached from ROM
+    with g_pm in an arg register (572 pm_dream, 564, 580, 612, 640, 684, 748, 752, 756)):
+    callee stores land on 19,21,22,385,388,470,471 only. No STORE_HIT, no STORE_UNK.
+  - Timer objects at g_pm+{180,200,240,260,296,316,336,364,492,512}: default adapter -> esp_coex
+    wrappers -> ets_timer_legacy.c writes only within the 20-byte ETSTimer.
+  - g_pm_ptr (0x3fcdf8f8) is set only by wdev_data_init. romflow.py (09 reviewer's tool, run by
+    me; must use objdump --no-show-raw-insn or it silently finds nothing) on rev0/rev3/rev101:
+    STORE_THROUGH offsets max 156; all ESCAPE_ARG/INDIRECT_JUMP sites resolved (osi timers at
+    +180/200/240/260, coex adapter calls with leftover a3/a4/a7, pp_wdev_funcs slots above,
+    memcmp read). ROM pm_disable_dream_timer (ROM-bound) re-run with a5 entry taint: unused.
+  - Reachability of pm_tbtt_quick_wake_configure: only reloc is the call in libnet80211
+    ieee80211_ioctl.o wifi_tbtt_quick_wake_configure_process, whose only reference is
+    esp_wifi_tbtt_quick_wake_configure (ieee80211_api.o) passing it to ieee80211_ioctl.
+    esp_wifi_tbtt_quick_wake_configure has zero references in all 17 archives; the string
+    "tbtt_quick" occurs nowhere in the ESP-IDF tree (headers, sources, ld, lf, Kconfig) and not in
+    the ROM ELFs. Not in pp_wdev_funcs. Outside the public API => not in domain.
+    NOTE the author's chain omits the ioctl hop; the conclusion is unaffected.
+  Controls: controls/mut.c (derived base, callee via arg, memset range, wide sw) -> caught
+    (mut-flow.txt, mut-ipa.txt); ROM mutation sb 1->468 in pm_dream -> off=468 caught
+    (rom-mutation.txt). Known positives: pm_attach 468 store, pm_dream ROM off=1.
+  Assumption stated: no out-of-bounds write from another object lands on g_pm (memory safety).
+
+ESF TYPES (esf_buf_alloc_dynamic never entered with desc type 0,5,6,>=11)  VERDICT: HOLDS
+  esf_buf_alloc_dynamic 0xa8  (bltu taken iff type in {0,5,6}) taken edge infeasible   APPROVE
+  esf_buf_alloc_dynamic 0x166 (beq type,10; fall-through iff type>=11) fall-through
+                              infeasible (taken edge, type 10, IS feasible via setup_static)
+                                                                                         APPROVE
+  Evidence:
+  - The type tested is the descriptor byte desc+8 (lbu s1,8(a0)), not an esf_buf_alloc argument.
+    g_eb_list_desc (.data, 11x20 bytes) initial bytes: entry i has type byte i (i=0..10).
+  - Jump table decoded from .rela.rodata (jt_decode.py): types 2,3,4,7 -> dynamic; 1,8 ->
+    menuconfig test then dynamic|static; 5,6,9,10 -> static; 0 and >10 -> global strong
+    esf_buf_alloc_default_handler which always returns 0 => NULL, never dynamic.
+  - esf_buf_setup_static: only caller esf_buf_setup with constant a0 in {8,1,9,10}.
+  - Direct callers of esf_buf_alloc_dynamic: esf_buf_alloc tail, esf_buf_setup_static; address
+    taken only by wdev_funcs_init (pp_wdev_funcs+396). No flash code reads pp_wdev_funcs.
+  - ROM: every "lw *,396(*)" in rev0/3/101 checked; only ROM esf_buf_alloc loads
+    pp_wdev_funcs+396 (romflow over slot 0x3fcdf958 agrees; its 27 UNRESOLVED_LO bases in ppTask /
+    TRC_* use offsets 56..740, never 396). ROM esf_buf_alloc body is referenced only by its
+    vector 0x400015bc (no jal/j/comment refs, no data word equal to vector or body address in any
+    PROGBITS section). Vector bound only by esp32c3.rom.eco7.ld, which also binds
+    esf_buf_alloc_dynamic to ROM (flash body then has no callers).
+  - Type bytes never rewritten: esf_buf.o stores into g_eb_list_desc are halfwords at +16 (fixed
+    entries) and sw +0 / sh +14 / sh +10 through k*20-indexed pointers; no other object
+    references g_eb_list_desc except wdev_data_init publishing g_eb_list_desc_ptr; ROM via
+    g_eb_list_desc_ptr stores only sw +0 / sh +14.
+  Controls: jump-table relocation mutation (type 5 -> .L48) flips result to [1,2,3,4,5,7,8]
+    (controls/jt-mutation.txt); indexed type-byte write compiled from C shows as STORE_UNK sb +8,
+    fixed one as STORE_HIT (controls/mut-desc-flow.txt).
+
+Weaknesses noted while reviewing (independent of the proofs):
+  - Both arguments rely on GNU ld letting a linker-script assignment override a library
+    definition (rom.ld / eco7.ld). Not re-verified by a link here.
+  - Return-value escapes (void callees leaving &g_pm in a0) were treated as dead; checked for
+    pm_beacon_monitor_timeout_process (caller pp_timer_beacon_monitor overwrites a0), not for
+    every ROM caller of ROM pm_enable_active_timer / pm_sleep.

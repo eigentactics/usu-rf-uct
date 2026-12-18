@@ -1,0 +1,10 @@
+obj=ar/esp_wifi_lib_esp32c3_libpp/pm_coex.o syms=['g_pm'] target=0x1d4 width=1
+  ESCAPE_ARG   7
+  STORE        17
+ESCAPE_ARG   .text.pm_coex_customized_wifi_time_slice                    62 call indirect:a5[g_osi_funcs_p->228] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_customized_wifi_time_slice                    76 call indirect:a5[g_osi_funcs_p->240] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_recalculate_wifi_time_slice                  174 call indirect:a5[g_osi_funcs_p->228] a4=[('P', 384)]
+ESCAPE_ARG   .text.pm_coex_recalculate_wifi_time_slice                  174 call indirect:a5[g_osi_funcs_p->228] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_recalculate_wifi_time_slice                  1b2 indirect-tail(jt=0) a5[g_osi_funcs_p->240] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_set_reconnect_policy                          32 tail wifi_log a5=[('HI', 457)]
+ESCAPE_ARG   .text.pm_coex_update_rx_beacon_pti                          36 call indirect:a4[g_osi_funcs_p->424] a5=[('P', 0)]

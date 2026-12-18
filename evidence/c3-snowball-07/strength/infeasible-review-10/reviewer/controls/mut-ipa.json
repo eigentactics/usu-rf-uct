@@ -1,0 +1,23 @@
+[
+ {
+  "func": "mut_callee",
+  "obj": "review-10/reviewer/controls/mut.o",
+  "entry": {
+   "a0": 460
+  },
+  "findings": [
+   {
+    "kind": "STORE_HIT",
+    "sec": ".text.mut_callee",
+    "addr": "0x0",
+    "detail": "sb a1,8(a0) ea=468 w=1"
+   },
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".text.mut_callee",
+    "addr": "0x4",
+    "detail": "a0=[('P', 460)]"
+   }
+  ]
+ }
+]

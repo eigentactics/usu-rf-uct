@@ -1,0 +1,21 @@
+obj=ar/esp_wifi_lib_esp32c3_libpp/esf_buf.o syms=['.LANCHOR2'] target=0x8 width=1
+  DERIVED      7
+  ESCAPE_ARG   3
+  STORE        10
+  STORE_UNK    6
+DERIVED      .text.esf_buf_free_static                                   24 add s0,s0,a5
+STORE_UNK    .text.esf_buf_free_static                                   28 sh zero,14(s0) ea=? w=2
+STORE_UNK    .text.esf_buf_free_static                                   68 sw a5,0(s0) ea=? w=4
+ESCAPE_ARG   .text.esf_buf_setup                                         72 call wifi_log a5=[('P', 0)]
+DERIVED      .text.esf_buf_setup_static                                  1c add s1,s1,a5
+STORE_UNK    .text.esf_buf_setup_static                                  22 sh a1,10(s1) ea=? w=2
+ESCAPE_ARG   .text.esf_buf_setup_static                                  34 call esf_buf_alloc_dynamic a0=[('P', '?')]
+DERIVED      .wifirxiram.8                                               7a add a5,a5,a4
+STORE_UNK    .wifirxiram.8                                               86 sw s0,0(a5) ea=? w=4
+DERIVED      .wifirxiram.8                                               d6 add s0,s0,a5
+STORE_UNK    .wifirxiram.8                                               f6 sh a5,14(s0) ea=? w=2
+DERIVED      .wifislprxiram.6                                            66 add s3,s3,a5
+STORE_UNK    .wifislprxiram.6                                            7c sw a4,0(s3) ea=? w=4
+DERIVED      .wifislprxiram.6                                            c2 add s2,s2,a4
+DERIVED      .wifislprxiram.6                                           15e add a0,a0,a5
+ESCAPE_ARG   .wifislprxiram.6                                           166 tail esf_buf_alloc_dynamic a0=[('P', '?')]

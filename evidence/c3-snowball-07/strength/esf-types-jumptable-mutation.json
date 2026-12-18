@@ -1,0 +1,28 @@
+{
+ "listings": [
+  "esf_buf-mut.dis"
+ ],
+ "field": 48,
+ "width": 1,
+ "functions": 12,
+ "followed": 0,
+ "counts": {
+  "INDIRECT_JUMP": 4,
+  "DERIVED": 7,
+  "ESCAPE_ARG": 3,
+  "STORE_FIELD": 1,
+  "STORE_ANY_OFFSET": 6,
+  "STORE": 10
+ },
+ "findings": [
+  {
+   "kind": "STORE_FIELD",
+   "section": ".wifislprxiram.6",
+   "function": "esf_buf_alloc",
+   "addr": "0xe0",
+   "insn": "sb zero,48(a5)  (struct+48)",
+   "context": ""
+  }
+ ],
+ "planted": "esf_buf_alloc .L47 (0xd8, reached only through the .rodata jump table .L46): base set to .LANCHOR2 (g_eb_list_desc) and 0xe0 replaced by sb zero,48(a5) = entry 2 type byte; the unmutated listing reports no STORE_FIELD at 48"
+}

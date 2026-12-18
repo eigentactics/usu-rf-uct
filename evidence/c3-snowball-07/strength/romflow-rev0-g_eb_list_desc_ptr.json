@@ -1,0 +1,126 @@
+{
+ "slot": "0x3fcdf940",
+ "summary": {
+  "LOAD_SLOT": 4,
+  "DERIVED": 4,
+  "READ_THROUGH": 7,
+  "STORE_THROUGH": 3,
+  "INDIRECT_JUMP": 1
+ },
+ "findings": [
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003ff5e",
+   "detail": "lw s3,-1728(a5)"
+  },
+  {
+   "kind": "DERIVED",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003ff72",
+   "detail": "add s3,s3,a5"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003ff9c",
+   "detail": "lw a3,0(s3) off=?"
+  },
+  {
+   "kind": "STORE_THROUGH",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003ffae",
+   "detail": "sw s0,0(s3) off=?"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003ffe0",
+   "detail": "lw s0,-1728(a4)"
+  },
+  {
+   "kind": "DERIVED",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003ffee",
+   "detail": "add s0,s0,a5"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_recycle",
+   "addr": "0x4003fff0",
+   "detail": "lhu a5,16(s0) off=?"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_recycle",
+   "addr": "0x4004000a",
+   "detail": "lhu a5,14(s0) off=?"
+  },
+  {
+   "kind": "STORE_THROUGH",
+   "func": "esf_buf_recycle",
+   "addr": "0x40040012",
+   "detail": "sh a5,14(s0) off=?"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040268",
+   "detail": "lw a0,-1728(a4)"
+  },
+  {
+   "kind": "DERIVED",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040274",
+   "detail": "add a0,a0,s0"
+  },
+  {
+   "kind": "INDIRECT_JUMP",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040290",
+   "detail": "live=['a0']"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "esf_buf_alloc",
+   "addr": "0x400402be",
+   "detail": "lw s2,-1728(a5)"
+  },
+  {
+   "kind": "DERIVED",
+   "func": "esf_buf_alloc",
+   "addr": "0x400402d4",
+   "detail": "add s2,s2,a5"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x400402d8",
+   "detail": "lw s1,0(s2) off=?"
+  },
+  {
+   "kind": "STORE_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x400402fa",
+   "detail": "sw a3,0(s2) off=?"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x4004031a",
+   "detail": "lbu a0,12(s2) off=?"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x4004034a",
+   "detail": "lw a3,4(s2) off=?"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "esf_buf_alloc",
+   "addr": "0x40040386",
+   "detail": "lbu a3,8(s2) off=?"
+  }
+ ]
+}
