@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+archives 17 objects 461
+  2c503e2f components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
+  7b17f76f components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a
+  4f006a2c components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a
+  faea63b2 components/bt/esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a
+  f0d97c7c components/esp_coex/lib/esp32c3/libcoexist.a
+  35cc7419 components/esp_phy/lib/esp32c3/libbtbb.a
+  3a5e0bda components/esp_phy/lib/esp32c3/libbttestmode.a
+  65d3591a components/esp_phy/lib/esp32c3/libphy.a
+  2502788b components/esp_phy/lib/esp32c3/librftest.a
+  f5b991eb components/esp_wifi/lib/esp32c3/libcore.a
+  5e122758 components/esp_wifi/lib/esp32c3/libespnow.a
+  5158635a components/esp_wifi/lib/esp32c3/libmesh.a
+  ce1d11b7 components/esp_wifi/lib/esp32c3/libnet80211.a
+  cc2a0cf5 components/esp_wifi/lib/esp32c3/libpp.a
+  ed4b637c components/esp_wifi/lib/esp32c3/libsmartconfig.a
+  75c66b36 components/esp_wifi/lib/esp32c3/libwapi.a
+  c652d2da components/openthread/lib/esp32c3/libopenthread_br.a
+R_RISCV_32 relocations outside .text (data/rodata tables) per archive: {'libbtdm_app.a': 1565, 'libbtdm_app_flash.a': 1747, 'libble_mesh.a': 370, 'libcoexist.a': 15, 'libbttestmode.a': 72, 'libphy.a': 29, 'librftest.a': 59, 'libcore.a': 1, 'libespnow.a': 1, 'libmesh.a': 479, 'libnet80211.a': 319, 'libpp.a': 143, 'libsmartconfig.a': 2, 'libwapi.a': 13}
+one data-section example per archive:
+  libbtdm_app.a ('co_utils.o', '.rodata.r_co_util_pack', '.L27')
+  libbtdm_app_flash.a ('co_utils.o', '.rodata.r_co_util_pack', '.L27')
+  libble_mesh.a ('agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'agg_cli_init')
+  libcoexist.a ('coexist_api.o', '.data.g_coex_adapter_funcs_md5', '.LC8')
+  libbttestmode.a ('bt_rw_testmode_v9.o', '.rodata.rw_frmv9_cntl_fsm_print', '.L139')
+  libphy.a ('phy_hw_freq.o', '.rodata.freq_i2c_write_set', '.L39')
+  librftest.a ('bb_common.o', '.rodata.ate_txframe_dut', '.L235')
+  libcore.a ('misc_nvs.o', '.data.libcore_reversion_git', '.LC1')
+  libespnow.a ('espnow.o', '.data.libespnow_reversion_git', '.LC11')
+  libmesh.a ('mesh_parent.o', '.rodata.mesh_wifi_event_cb', '.L2673')
+  libnet80211.a ('ieee80211_crypto_sms4.o', '.data.sms4', 'sms4_encap')
+  libpp.a ('pp_timer.o', '.data.g_pp_timer_info', 'pp_timer_noise_check')
+  libsmartconfig.a ('sc_sniffer.o', '.data.SC_TAG', '.LC21')
+  libwapi.a ('wapi.o', '.rodata.wapi_process_packet_type', '.L178')
+chan14_mic_enable 0 hits
+esp_tx_state_out 0 hits
+get_chip_version 0 hits
+get_max_power 0 hits
+get_pll_ref_code 0 hits
+get_rf_freq_cap 0 hits
+mac_debug 0 hits
+pa_i2c_track 0 hits
+phy_close_pa 0 hits
+phy_dig_ldo_cal 0 hits
+phy_eco_version_sel 0 hits
+phy_fft_scale_force 0 hits
+phy_force_rx_gain 0 hits
+phy_get_cca 0 hits
+phy_get_fetx_delay 0 hits
+phy_get_mac_addr 0 hits
+phy_get_rfdata_num 0 hits
+phy_get_rx_gain 0 hits
+phy_get_tx_rate 0 hits
+phy_get_txpwr_param 0 hits
+phy_param_set 0 hits
+phy_param_track 0 hits
+phy_reg_check 0 hits
+phy_rx11blr_cfg 0 hits
+phy_rx_band_set 0 hits
+phy_rx_rifs_en 0 hits
+phy_rx_sense_set 0 hits
+phy_set_rate_xiaomi 0 hits
+phy_set_wifi_mode_only 0 hits
+phy_txpwr_backoff 0 hits
+phy_txtone_stop 0 hits
+pll_cap_print 0 hits
+ram_check_noise_floor 0 hits
+ram_pll_vol_cal 0 hits
+rfrx_sat_check 0 hits
+rx_blocking_set 0 hits
+tx_ict_stg0_cal 0 hits
+write_freq_mem_all 0 hits
+sms4_encap 1 hits
+    ('components/esp_wifi/lib/esp32c3/libnet80211.a', 'ieee80211_crypto_sms4.o', '.data.sms4', 'R_RISCV_32', 'sms4_encap')
+agg_cli_init 2 hits
+    ('components/bt/esp_ble_mesh/lib/lib/esp32c3/libble_mesh.a', 'agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'R_RISCV_32', 'agg_cli_init')
+    ('components/bt/esp_ble_mesh/lib/lib/esp32c3/log_compressed/libble_mesh.a', 'agg_cli.c.o', '.srodata.bt_mesh_agg_cli_cb', 'R_RISCV_32', 'agg_cli_init')
