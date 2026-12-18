@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ex/net80211/ieee80211_ioctl.o	<wifi_set_config_process>:	  b6:	sw	zero,-32(a5) # fe0 <.L451+0x472>
+ex/net80211/ieee80211_sta.o	<sta_recv_assoc>:	 442:	sw	s0,-32(a5) # fffe0 <.L346+0xff158>
+ex/net80211/wl_cnx.o	<cnx_connect_to_bss>:	  ac:	sw	a5,-20(s2)
+ex/net80211/wl_cnx.o	<cnx_connect_to_bss>:	 1c4:	sw	a5,-24(s2)
+ex/net80211/wl_cnx.o	<cnx_remove_from_blacklist>:	  a0:	sw	a5,-40(s2)
+ex/net80211/wl_cnx.o	<cnx_add_to_blacklist>:	  a4:	sw	s2,-40(s0)
+ex/net80211/wl_cnx.o	<cnx_clear_blacklist>:	  3c:	sw	zero,-40(s0)
+ex/net80211/wl_cnx.o	<cnx_clear_blacklist>:	  60:	sw	a4,-40(s0)
+ex/net80211/wl_cnx.o	<cnx_do_handoff_internal>:	  b8:	sw	a4,-20(a5)
+ex/net80211/wl_cnx.o	<cnx_remove_rc_except>:	  78:	sw	s0,-56(s3)
+ex/net80211/wl_cnx.o	<cnx_sta_connect_cmd>:	  d6:	sw	zero,-32(a5) # fe0 <.L1233+0xa5e>
+ex/net80211/wl_cnx.o	<cnx_sta_leave>:	 192:	sw	s0,-28(a5) # fe4 <.L1233+0xa62>
+ex/net80211/wl_cnx.o	<cnx_sta_leave>:	 22c:	sw	zero,-32(s3)
+ex/pp/hal_crypto.o	<hal_crypto_disable>:	   a:	sw	a4,-2048(a5) # 60033800 <.L3+0x60033654>
+ex/pp/hal_crypto.o	<hal_crypto_disable>:	  30:	sw	a4,-2044(a5) # 60033804 <.L3+0x60033658>
+ex/pp/hal_mac.o	<hal_mac_interrupt_clr_event>:	   4:	sw	a0,-960(a5) # 60033c40 <.L69+0x60033ba4>
+ex/pp/pp.o	<ppTxFragmentProc>:	  22:	sw	zero,-104(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	  26:	sw	zero,-100(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	  2a:	sw	a5,-136(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	  74:	sw	a0,-132(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	  d2:	sw	a5,-140(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	  da:	sw	a5,-144(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 10a:	sw	zero,-120(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 10e:	sw	zero,-116(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 124:	sw	a2,-140(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 128:	sw	zero,-112(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 150:	sw	a4,-144(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 304:	sw	a5,-140(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 31a:	sw	a5,-144(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 404:	sw	a4,-140(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 474:	sw	a6,-148(s0)
+ex/pp/pp.o	<ppTxFragmentProc>:	 532:	sw	a6,-148(s0)
+ex/wapi/wapi_sms4_algo.o	<sms4_key_expansion>:	 13a:	sw	a7,-16(t3)
+ex/wapi/wapi_sms4_algo.o	<sms4_key_expansion>:	 1b4:	sw	a6,-12(t3)
+ex/wapi/wapi_sms4_algo.o	<sms4_key_expansion>:	 226:	sw	a0,-8(t3)
+ex/wapi/wapi_sms4_algo.o	<sms4_key_expansion>:	 298:	sw	a4,-4(t3)

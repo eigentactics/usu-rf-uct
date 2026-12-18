@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ex/pp/lmac.o: 0000007c <.L299>:
+ex/pp/lmac.o:   7c:	lw	a5,44(s1)
+ex/pp/lmac.o:   7e:	lbu	a4,6(a5)
+ex/pp/lmac.o:   82:	addi	a4,a4,1
+ex/pp/lmac.o:   84:	sb	a4,6(a5)
+ex/pp/lmac.o:   88:	bnez	s3,9a <.L300>
+ex/pp/lmac.o: 			88: R_RISCV_BRANCH	.L300
+ex/pp/lmac.o:   8c:	bnez	s2,9a <.L300>
+ex/pp/lmac.o: 			8c: R_RISCV_BRANCH	.L300
+ex/pp/lmac.o:   90:	lbu	a4,5(a5)
+ex/pp/lmac.o:   94:	addi	a4,a4,1
+ex/pp/lmac.o:   96:	sb	a4,5(a5)
+ex/pp/lmac.o: 
+ex/pp/lmac.o: 0000009a <.L300>:
+ex/pp/lmac.o:   9a:	lbu	a0,18(s0)
+ex/pp/lmac.o:   9e:	li	a3,1650
+ex/pp/lmac.o:   a2:	mv	a2,s7
+ex/pp/lmac.o: 			a2: R_RISCV_LO12_I	.LANCHOR13
+ex/pp/lmac.o: 			a2: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   a6:	addi	a0,a0,-1
+ex/pp/lmac.o:   a8:	sltiu	a0,a0,2
+ex/pp/lmac.o:   ac:	mv	a1,s6
+ex/pp/lmac.o: 			ac: R_RISCV_LO12_I	.LC0
+ex/pp/lmac.o: 			ac: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   b0:	auipc	ra,0x0
+ex/pp/lmac.o: 			b0: R_RISCV_CALL	wifi_assert
+ex/pp/lmac.o: 			b0: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   b4:	jalr	ra # b0 <.L300+0x16>
+ex/pp/lmac.o:   b8:	lw	a0,44(s1)
+ex/pp/lmac.o:   ba:	auipc	ra,0x0
+ex/pp/lmac.o: 			ba: R_RISCV_CALL	rcReachRetryLimit
+ex/pp/lmac.o: --
+ex/pp/lmac.o:   5c:	sb	a4,7(a5)
+ex/pp/lmac.o:   60:	bnez	s3,6e <.L349>
+ex/pp/lmac.o: 			60: R_RISCV_BRANCH	.L349
+ex/pp/lmac.o:   64:	lbu	a4,5(a5)
+ex/pp/lmac.o:   68:	addi	a4,a4,1
+ex/pp/lmac.o:   6a:	sb	a4,5(a5)
+ex/pp/lmac.o: 
+ex/pp/lmac.o: 0000006e <.L349>:
+ex/pp/lmac.o:   6e:	lbu	a0,18(s0)
+ex/pp/lmac.o:   72:	lui	s6,0x0
+ex/pp/lmac.o: 			72: R_RISCV_HI20	.LANCHOR15
+ex/pp/lmac.o: 			72: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   76:	lui	s5,0x0
+ex/pp/lmac.o: 			76: R_RISCV_HI20	.LC0
+ex/pp/lmac.o: 			76: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   7a:	addi	a0,a0,-1
+ex/pp/lmac.o:   7c:	sltiu	a0,a0,2
+ex/pp/lmac.o:   80:	li	a3,1863
+ex/pp/lmac.o:   84:	mv	a2,s6
+ex/pp/lmac.o: 			84: R_RISCV_LO12_I	.LANCHOR15
+ex/pp/lmac.o: 			84: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   88:	mv	a1,s5
+ex/pp/lmac.o: 			88: R_RISCV_LO12_I	.LC0
+ex/pp/lmac.o: 			88: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   8c:	auipc	ra,0x0
+ex/pp/lmac.o: 			8c: R_RISCV_CALL	wifi_assert
+ex/pp/lmac.o: 			8c: R_RISCV_RELAX	*ABS*
+ex/pp/lmac.o:   90:	jalr	ra # 8c <.L349+0x1e>
+ex/pp/lmac.o:   94:	lw	a0,44(s1)
+ex/pp/lmac.o:   96:	auipc	ra,0x0
+ex/pp/lmac.o: 			96: R_RISCV_CALL	rcReachRetryLimit
