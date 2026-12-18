@@ -1355,6 +1355,13 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         return
     if name == "ppCalTxAMPDULength":
         eb3 = arena + 0x1600
+        # Both real callers (flash ppProcessTxQ at 0x3a..0x46, ROM ppProcessTxQ through the
+        # wdev_funcs_init table) call this only when the head frame's descriptor word 0 has bit 18
+        # set and eb+36 (trc) is non-NULL (C3 snowball 07 domain audit): every case sets the bit, and
+        # cases without a trc are labelled beyond-domain.
+        HEAD_AMPDU = 0x00040000
+        import domain_label
+        no_trc = "trc (eb+36) NULL: ppProcessTxQ calls this only with eb+36 set"
         tx_ctrl2 = arena + 0x1680
         for has_trc, f0, f0_2, t130, chk_r, nxt, nxt2, q32, q32_nxt in (
             (0, 0, 0, 0, 100, 0, 0, 0, 0),
@@ -1369,7 +1376,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0x00404000, 0, 4, 1, 0, 0, eb2, 0),
             (1, 0x00004000, 0, 4, 100, 0, 0, 0, 0),
         ):
-            yield case((eb,), [
+            item = case((eb,), [
                 *pp_base,
                 (eb + 36, pack("<I", trc_p if has_trc else 0)),
                 (eb + 40, pack("<I", nxt)),
@@ -1379,13 +1386,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (eb3 + 4, pack("<II", pb, hdr)),
                 (eb3 + 16, pack("<IIHH", pkt_buf, hdr, 128, 128)),
                 (eb3 + 36, pack("<III", trc_p, 0, tx_ctrl2)),
-                (tx_ctrl, pack("<I", f0)),
+                (tx_ctrl, pack("<I", f0 | HEAD_AMPDU)),
                 (tx_ctrl2, pack("<I", f0_2)),
                 (trc_p + 130, bytes([t130])),
                 (txrx + 32, pack("<II", q32, q32_nxt or q32 or txrx + 32)),
                 (w41.RET_MAP["ppCheckTxAMPDUlength"], pack("<I", chk_r)),
                 (w41.RET_MAP["ppCalSubFrameLength"], pack("<I", 100)),
             ])
+            yield item if has_trc else (item[0], domain_label.label(item[1], no_trc))
         # Queue index other than 0 (word 4 bits 23:20, with bit 24 set beside
         # them), peer byte 130 just outside 4..5, flag words with bit 0 set,
         # nonzero descriptors, a rejected frame with followers, and requeue
@@ -1407,7 +1415,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         ):
             q = (qw >> 20) & 15
             qf = txrx + 32 + 48 * q
-            yield case((eb,), [
+            item = case((eb,), [
                 *pp_base,
                 (eb + 4, pack("<II", pb, d1)),
                 (eb + 27, bytes([7, 9])),
@@ -1423,7 +1431,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (d1, pack("<IIII", 0xc0000001, 0x11111111, 0x22222222, 0x33333333)),
                 (d2, pack("<IIII", 0xc0000003, 0x44444444, 0x55555555, 0x66666666)),
                 (d3, pack("<IIII", 0xc0000005, 0x77777777, 0x88888888, 0x99999999)),
-                (tx_ctrl, pack("<I", f0)),
+                (tx_ctrl, pack("<I", f0 | HEAD_AMPDU)),
                 (tx_ctrl + 16, pack("<I", qw)),
                 (tx_ctrl2, pack("<I", f0_2)),
                 (trc_p + 130, bytes([t130 or 0])),
@@ -1432,6 +1440,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w41.RET_MAP["ppCalSubFrameLength"], pack("<I", 100)),
                 (w41.RET_MAP["ppEmptyDelimiterLength"], pack("<I", 4)),
             ])
+            yield item if t130 is not None else (item[0], domain_label.label(item[1], no_trc))
         return
     if name == "ppRxFragmentProc":
         # s_fragment at arena+0x262c: {eb, uint16 len, pad, uint32 pn_lo, uint32 pn_hi}
