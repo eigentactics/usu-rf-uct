@@ -203,3 +203,18 @@ esp_mesh_remove_children.
   SELECT-NULL (parent/router selection may find nothing) and IE17. The fixed 10-slot loops have
   no exit inside the loop.
 - Graded at c74a4604, after narrowing their verify.py exemption entries.
+
+## Promotions: 8 more bodies partial -> strong (2026-12-18)
+
+mesh_nwk_process_conflict_discnx, mesh_nwk_check_no_parent_found, esp_mesh_ap_list_clear,
+esp_mesh_ap_list_clear_expire, esp_mesh_pm_tx_null_process, mesh_ps_control_set_awake,
+mesh_nwk_duty_check_duration_expire and ieee80211_recv_mesh_duty_signaling.
+- The notes are in `domain-notes/group-3.md`.
+- Two bodies are reached only through libnet80211 or libpp; their callers were read, not changed.
+  esp_mesh_pm_tx_null_process is called from libpp pm_tx_null_data_done_process with the PS
+  null-frame tx status and failure counter. ieee80211_recv_mesh_duty_signaling is called from
+  libnet80211's public-action receive handler with a received frame (peer-controlled).
+- The mesh_topo_get_ttl note now rests on the peer-controlled rx header, not on locally built
+  packets.
+- Graded at 9d1a47c3, after narrowing their verify.py exemption entries (never-executed ratchet
+  1280 -> 1275).

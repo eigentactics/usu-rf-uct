@@ -6492,7 +6492,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ieee80211_is_mesh_roots_valid": {0x88},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "ieee80211_is_mesh_roots_yield": {0x1a},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "ieee80211_mesh_quick_set": {0x12e, 0x136, 0x13a, 0x144},  # libmesh: 4 never executed
-        "ieee80211_recv_mesh_duty_signaling": {0x9a, 0xa2, 0xda},  # libmesh: 3 one-way, not reached by mesh_cases.py search
         "ieee80211_vnd_mesh_quick_get": {0x3a},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "ieee80211_vnd_mesh_quick_set": {0xb2, 0x116, 0x11a},  # libmesh: 3 one-way, not reached by mesh_cases.py search
         "ieee80211_vnd_mesh_roots_set": {0x18c, 0x1c6, 0x216, 0x232, 0x24c, 0x2b6, 0x2fe, 0x312, 0x368, 0x3b8, 0x3d4, 0x3e6},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 5 one-way, not reached by mesh_cases.py search
@@ -6520,14 +6519,12 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mesh_nwk_change_layer": {0x2e, 0x34, 0x7c},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "mesh_nwk_check_conflict_roots": {0x30, 0x36, 0x7e, 0x8a, 0x9c, 0xa2, 0x10a, 0x114, 0x12a, 0x132, 0x142, 0x14c, 0x166, 0x16e},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 9 never executed; 4 one-way, not reached by mesh_cases.py search
         "mesh_nwk_check_layer": {0x52, 0xcc},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
-        "mesh_nwk_check_no_parent_found": {0x3c, 0x42},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
+        "mesh_nwk_check_no_parent_found": {0x42},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "mesh_nwk_duty_check_allowed": {0x62, 0x6e, 0x74, 0x148, 0x156, 0x1d6, 0x1e2},  # libmesh: 3 never executed; 4 one-way, not reached by mesh_cases.py search
-        "mesh_nwk_duty_check_duration_expire": {0x46},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_nwk_duty_post_event": {0x92},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_nwk_duty_process_remaining": {0x88, 0x8e, 0xaa, 0x102, 0x106, 0x110, 0x1b4, 0x1e2, 0x224, 0x24a, 0x2a6},  # libmesh: 8 never executed; 3 one-way, not reached by mesh_cases.py search
         "mesh_nwk_manual_networking": {0x174, 0x17a, 0x204, 0x20a},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "mesh_nwk_process_child_event": {0x4a, 0xcc},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
-        "mesh_nwk_process_conflict_discnx": {0x18},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_nwk_process_ie_change": {0x348, 0x34e},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "mesh_nwk_process_leaf": {0x44},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_nwk_process_no_parent": {0x3a, 0x40},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
@@ -6551,7 +6548,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mesh_process_root_candidate": {0x30, 0x36},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "mesh_process_roots_ie": {0xa8, 0xc2, 0xdc, 0x198, 0x1a0, 0x230, 0x266, 0x276},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 2 never executed; 5 one-way, not reached by mesh_cases.py search
         "mesh_ps_control_get_min_duty": {0x11e, 0x124},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
-        "mesh_ps_control_set_awake": {0x20},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "mesh_ps_control_timeout_process": {0xdc, 0x128, 0x12e, 0x168, 0x1c0, 0x1c8, 0x1ce},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 3 never executed; 3 one-way, not reached by mesh_cases.py search
         "mesh_ps_get_duties": {0x36, 0x3c, 0x90, 0x96},  # libmesh: (c) 2 NULL _log_write slot (ESP-IDF always sets it); 2 one-way, not reached by mesh_cases.py search
         "mesh_ps_set_new_duty": {0x2, 0x36, 0x7e},  # libmesh: 3 one-way, not reached by mesh_cases.py search
@@ -6583,8 +6579,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_process_redundant_subchildren": {0x5c, 0xba, 0xc0, 0x180, 0x188, 0x1dc, 0x1e4, 0x23e, 0x24e, 0x260, 0x28e, 0x294, 0x2a6, 0x2b2, 0x2d4, 0x2e0, 0x2e6, 0x382, 0x38c, 0x392, 0x3cc},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 12 never executed; 6 one-way, not reached by mesh_cases.py search
         "dutytype2str": {0xe},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_ap_enqueue": {0x2e, 0x34, 0x78, 0x84, 0x96, 0x9c, 0xd8, 0xec, 0x104, 0x11e, 0x136, 0x166, 0x182, 0x188, 0x190},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 11 never executed; 3 one-way, not reached by mesh_cases.py search
-        "esp_mesh_ap_list_clear": {0x28, 0x2e, 0x88},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search; 1 reached only by out-of-domain cases (mesh_cases/excluded.json)
-        "esp_mesh_ap_list_clear_expire": {0x26, 0x2c, 0x68, 0x74, 0x86, 0x8c, 0xa8, 0xb8},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 3 one-way, not reached by mesh_cases.py search
+        "esp_mesh_ap_list_clear": {0x2e},  # libmesh: 1 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
+        "esp_mesh_ap_list_clear_expire": {0x2c, 0x8c},  # libmesh: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-05, tools/infeasible_sites.json; evidence/c3-snowball-08)
         "esp_mesh_ap_list_clear_invalid": {0x26, 0x2c, 0x68, 0x74, 0x86, 0x8c, 0xa8, 0xb8},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 4 never executed; 3 one-way, not reached by mesh_cases.py search
         "esp_mesh_ap_list_find": {0x14, 0x24, 0x26, 0x42, 0x4c, 0x52, 0x58, 0x68, 0x6e},  # libmesh: 8 never executed; 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_ap_list_find_expire": {0x38},  # libmesh: 1 one-way, not reached by mesh_cases.py search
@@ -6636,7 +6632,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "esp_mesh_pack_multi_routing_table": {0x48, 0x4e, 0x9e, 0xaa, 0xbc, 0xc2, 0x1e4, 0x1ea, 0x2e2, 0x2ea},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 3 never executed; 4 one-way, not reached by mesh_cases.py search
         "esp_mesh_pm_rx_beacon_process": {0x132},  # libmesh: 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_pm_tbtt_timeout_process": {0x1ac},  # libmesh: 1 one-way, not reached by mesh_cases.py search
-        "esp_mesh_pm_tx_null_process": {0x36, 0x48},  # libmesh: 1 never executed; 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_print_rxQ_waiting": {0x40, 0x46, 0xaa, 0xb0, 0x100, 0x106, 0x130, 0x136, 0x162, 0x182, 0x1ca, 0x1d2, 0x1f6},  # libmesh: (c) 5 NULL _log_write slot (ESP-IDF always sets it); 8 one-way, not reached by mesh_cases.py search
         "esp_mesh_print_txQ_waiting": {0x2e, 0x34},  # libmesh: (c) 1 NULL _log_write slot (ESP-IDF always sets it); 1 one-way, not reached by mesh_cases.py search
         "esp_mesh_process_bcast": {0x34, 0x3a, 0x8c, 0x92, 0xe2, 0xe8, 0xfe},  # libmesh: (c) 3 NULL _log_write slot (ESP-IDF always sets it); 4 one-way, not reached by mesh_cases.py search

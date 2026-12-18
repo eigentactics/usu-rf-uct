@@ -1,6 +1,6 @@
 {
  "_doc": "tools/strength_audit.py ratchets (2026-12-06 audit): never_executed_sites, unreproduced_entries and rust_unreproduced_entries may only go down (lower them when they drop); raw_receipts may only go up (raise it when it rises).",
- "never_executed_sites": 1280,
+ "never_executed_sites": 1275,
  "unreproduced_entries": 302,
  "raw_receipts": 6830,
  "history": [
@@ -34,7 +34,7 @@
   },
   {
    "date": "2026-12-18",
-   "never_executed_sites": 1280,
+   "never_executed_sites": 1275,
    "why": "snowball 08: 7 more libmesh exemption entries narrowed to today's one-way sites (ratchet lowered as the baseline's _doc directs)"
   }
  ],
