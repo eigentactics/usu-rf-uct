@@ -8,7 +8,7 @@
  },
  "branch_coverage": "7/7",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,21 +20,21 @@
  "evidence_strength": "strong",
  "fixture": {
   "cases": 15,
-  "digest": null
+  "digest": "5dbc8e5455a62cf5628da3349937dbed3d61e4019b1330aee165dacf1bf69161"
  },
  "historical": false,
  "ledger_key": "pm_scale_listen_interval",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "7b3572fdd6195bf77023d1e8be1ef5fdb725d5a0461dfe26a46841cc301f8538",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "5dbc8e5455a62cf5628da3349937dbed3d61e4019b1330aee165dacf1bf69161",
+  "recorded_in_commit": "e56a8a1b3115c65d0ff3f6cec5e4196a3884aac5"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
  "source": {
   "path": "targets/esp32c3/baseline/main/rate_helpers/pm_scale_listen_interval.c",
-  "published_sha256": "7dc44b5cbf8e0bb810b1c2ca453fb8d17e9ee77cebf873efb035ad3c1f0058c0",
-  "sha256": "7dc44b5cbf8e0bb810b1c2ca453fb8d17e9ee77cebf873efb035ad3c1f0058c0"
+  "published_sha256": "0bbf87e1b426ad7017d43845d030d6a20c93949460d7951801fe9252fee0a9b6",
+  "sha256": "0bbf87e1b426ad7017d43845d030d6a20c93949460d7951801fe9252fee0a9b6"
  },
  "target": "ESP32-C3 ESP-IDF v6.1.1"
 }
