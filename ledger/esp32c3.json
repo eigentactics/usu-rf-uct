@@ -19245,12 +19245,12 @@
       "evidence": "evidence/gemini-trial-01-wave33-board/link-audit.json",
       "contract": "RV32-verified replacement for esf_buf_alloc_dynamic in libpp.a(esf_buf.o) (Wave 33); the paired ESP32-C3 board run of wave33 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "5/11",
+      "branch_coverage": "7/11",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esf_buf_alloc_dynamic.json",
       "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller esf_buf_alloc",
-      "notes": "2026-12-18 C3 snowball 07: retail links the mask-ROM copy (esp32c3.rom.eco7.ld (ECO7 builds)); libpp body discarded in retail. Graded against the pinned libpp body (coordinator ruling); reach stays override-only. 2026-12-18 reproduction: branch_coverage 10/11 -> 5/11 (today's oracle, raw receipt)."
+      "notes": "2026-12-18 C3 snowball 07: retail links the mask-ROM copy (esp32c3.rom.eco7.ld (ECO7 builds)); libpp body discarded in retail. Graded against the pinned libpp body (coordinator ruling); reach stays override-only. 2026-12-18 reproduction: branch_coverage 10/11 -> 5/11 (today's oracle, raw receipt). 2026-12-18 C3 snowball 07: 5/11 -> 7/11 in domain (type 9 cache-tx cases, coordinator ruling: a hand-written wifi_init_config_t is in domain)."
     },
     "esf_buf_alloc_default_handler": {
       "archive": "libpp.a",
