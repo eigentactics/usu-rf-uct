@@ -6,7 +6,7 @@
   "offset": 0,
   "section": ".text.pm_coex_recalculate_wifi_time_slice"
  },
- "branch_coverage": "5/10",
+ "branch_coverage": "6/10",
  "coverage": "whole",
  "date": "2026-12-18",
  "engines": {
@@ -17,17 +17,17 @@
    "unicorn"
   ]
  },
- "evidence_strength": "partial",
+ "evidence_strength": "strong",
  "fixture": {
-  "cases": 21,
-  "digest": "2c8ba2e2ac77ea3801fb4f7fc1ec5dbca6cd49dff6b81708db54eda9c79ef18f"
+  "cases": 22,
+  "digest": "17434741b94fe8dd3aeb40519286fa2ce1478d176ab1dbeb46e48c8a994cb2a7"
  },
  "historical": false,
  "ledger_key": "pm_coex_recalculate_wifi_time_slice",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "2c8ba2e2ac77ea3801fb4f7fc1ec5dbca6cd49dff6b81708db54eda9c79ef18f",
-  "recorded_in_commit": "f92ab170a1689efdd4e36086cca080bbc26cd6f9"
+  "oracle_files_sha256": "17434741b94fe8dd3aeb40519286fa2ce1478d176ab1dbeb46e48c8a994cb2a7",
+  "recorded_in_commit": "811b9212a45589a311c398ca22d955481d487af4"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
