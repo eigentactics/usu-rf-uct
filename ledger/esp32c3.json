@@ -36539,16 +36539,15 @@
       "section": ".text.ant_btrx_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_btrx_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(ant_btrx_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_btrx_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller ant_rx_cfg"
     },
     "ant_bttx_cfg": {
       "archive": "libphy.a",
@@ -36557,16 +36556,15 @@
       "section": ".text.ant_bttx_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_bttx_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(ant_bttx_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_bttx_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller ant_tx_cfg"
     },
     "ant_dft_cfg": {
       "archive": "libphy.a",
@@ -36575,16 +36573,15 @@
       "section": ".text.ant_dft_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_dft_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(ant_dft_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_dft_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller phy_ant_update"
     },
     "ant_rx_cfg": {
       "archive": "libphy.a",
@@ -36593,16 +36590,15 @@
       "section": ".text.ant_rx_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_rx_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_api.o(ant_rx_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_rx_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller phy_ant_update"
     },
     "ant_tx_cfg": {
       "archive": "libphy.a",
@@ -36611,16 +36607,15 @@
       "section": ".text.ant_tx_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_tx_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_api.o(ant_tx_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_tx_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller phy_ant_update"
     },
     "ant_wifirx_cfg": {
       "archive": "libphy.a",
@@ -36629,16 +36624,15 @@
       "section": ".text.ant_wifirx_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_wifirx_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(ant_wifirx_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_wifirx_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller ant_rx_cfg"
     },
     "ant_wifitx_cfg": {
       "archive": "libphy.a",
@@ -36647,16 +36641,15 @@
       "section": ".text.ant_wifitx_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ant_wifitx_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(ant_wifitx_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ant_wifitx_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller ant_tx_cfg"
     },
     "bb_init": {
       "archive": "libphy.a",
@@ -37060,16 +37053,15 @@
       "section": ".text.phy_chan_dump_cfg",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/phy_chan_dump_cfg.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(phy_chan_dump_cfg) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/phy_chan_dump_cfg.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller ic_csi_set_config"
     },
     "phy_chan_filt_set": {
       "archive": "libphy.a",
@@ -37078,17 +37070,16 @@
       "section": ".text.phy_chan_filt_set",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/phy_chan_filt_set.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Replaces retail phy_feature.o(phy_chan_filt_set) preserving RV32IMC ABI, PHY MMIO/g_phyFuns/phy_param side effects, and return semantics.",
-      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (reach not shown).",
+      "notes": "Wave 44 (libphy.a Batch 2 \u2014 100% of libphy.a retired!): RV32 differential oracle verified; the paired ESP32-C3 board run of wave44 linked this C (board reach was not yet shown before 2026-12-18). 2026-12-18 C3 snowball 05: reached on a board; see reach_receipt.",
       "evidence": "evidence/gemini-trial-01-wave44-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/phy_chan_filt_set.json",
+      "promoted": "2026-12-18 C3 snowball 05: candidate -> whole: trace observation in c3-snowball-05/phy-local-trace-20261218T013703 (2026-12-18), caller ic_csi_set_config"
     },
     "phy_chan_pwr_backoff": {
       "archive": "libphy.a",
@@ -41688,15 +41679,19 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_derive_base_key) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_derive_base_key.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_derive_base_key.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/3",
-      "evidence_strength": "partial",
+      "branch_coverage": "1/3",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_derive_base_key.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_derive_base_key.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller ieee80211_sta_new_state"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller ieee80211_sta_new_state",
+      "infeasible_sites": [
+        "0x2e",
+        "0x7e"
+      ]
     },
     "wapi_get_bssid": {
       "archive": "libwapi.a",
@@ -41706,15 +41701,19 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_get_bssid) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_get_bssid.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_get_bssid.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "0/2",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_get_bssid.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_get_bssid.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_unicast_1_3"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_unicast_1_3",
+      "infeasible_sites": [
+        "0x4",
+        "0x6"
+      ]
     },
     "wapi_mk_mic.constprop.0.isra.0": {
       "archive": "libwapi.a",
@@ -41724,15 +41723,18 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_mk_mic.constprop.0.isra.0) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_mk_mic.constprop.0.isra.0.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_mk_mic.constprop.0.isra.0.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "0/1",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_mk_mic.constprop.0.isra.0.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_mk_mic.constprop.0.isra.0.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_unicast_1_3"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_unicast_1_3",
+      "infeasible_sites": [
+        "0x2c"
+      ]
     },
     "wapi_neg_complete": {
       "archive": "libwapi.a",
@@ -41760,15 +41762,18 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_parse_wapi_ie) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_parse_wapi_ie.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_parse_wapi_ie.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_parse_wapi_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_parse_wapi_ie.json",
-      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller scan_add_ssid_do"
+      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller scan_add_ssid_do",
+      "infeasible_sites": [
+        "0x14"
+      ]
     },
     "wapi_process_packet_type": {
       "archive": "libwapi.a",
@@ -41848,15 +41853,18 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_set_assoc_wapi_ie) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_set_assoc_wapi_ie.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_set_assoc_wapi_ie.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/2",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_set_assoc_wapi_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_set_assoc_wapi_ie.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller ieee80211_assoc_req_construct"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller ieee80211_assoc_req_construct",
+      "infeasible_sites": [
+        "0x14"
+      ]
     },
     "wapi_set_bssid": {
       "archive": "libwapi.a",
@@ -41866,15 +41874,18 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_set_bssid) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_set_bssid.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_set_bssid.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/2",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_set_bssid.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_set_bssid.json",
-      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller cnx_connect_op"
+      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller cnx_connect_op",
+      "infeasible_sites": [
+        "0xc"
+      ]
     },
     "wapi_set_key": {
       "archive": "libwapi.a",
@@ -41884,11 +41895,11 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi.o(wapi_set_key) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_set_key.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_set_key.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; in-domain cases reach every site both ways; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "0/1",
-      "evidence_strength": "partial",
+      "branch_coverage": "1/1",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_set_key.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_set_key.json",
@@ -42065,15 +42076,19 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi_glue.o(wapi_sm_set_ap_wapi_ie) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_ap_wapi_ie.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_ap_wapi_ie.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "3/4",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/4",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_ap_wapi_ie.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_sm_set_ap_wapi_ie.json",
-      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller ieee80211_parse_wapi"
+      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller ieee80211_parse_wapi",
+      "infeasible_sites": [
+        "0x3a",
+        "0x3e"
+      ]
     },
     "wapi_sm_set_assoc_wapi_ie_default": {
       "archive": "libwapi.a",
@@ -42083,15 +42098,21 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi_glue.o(wapi_sm_set_assoc_wapi_ie_default) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_assoc_wapi_ie_default.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_assoc_wapi_ie_default.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "7/11",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_assoc_wapi_ie_default.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_sm_set_assoc_wapi_ie_default.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_set_assoc_wapi_ie"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_set_assoc_wapi_ie",
+      "infeasible_sites": [
+        "0x11e",
+        "0x14a",
+        "0x150",
+        "0x34"
+      ]
     },
     "wapi_sm_set_header": {
       "archive": "libwapi.a",
@@ -42135,15 +42156,20 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi_glue.o(wapi_sm_set_param) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_param.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_param.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; one-way-in-domain sites reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_sm_set_param.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_sm_set_param.json",
-      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller wapi_parse_wapi_ie"
+      "promoted": "2026-12-17 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-hostapd-trace-20261217T220119 (2026-12-17), caller wapi_parse_wapi_ie",
+      "infeasible_sites": [
+        "0x0",
+        "0x14",
+        "0xc"
+      ]
     },
     "wapi_sm_wpi_calc_mic": {
       "archive": "libwapi.a",
@@ -42172,15 +42198,18 @@
       "offset": 0,
       "coverage": "whole",
       "contract": "Wave 47: retired whole wapi_sms4_algo.o(wapi_sm_wpi_crypt.part.0) from libwapi.a; RV32 differential oracle; the paired ESP32-C3 board run of wave47 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_wpi_crypt.part.0.c; 0 remaining exec sections in libwapi.a.",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/wapi_sm_wpi_crypt.part.0.c; 0 remaining exec sections in libwapi.a. 2026-12-18 C3 snowball 04: partial -> strong (coordinator strength review; 0x42 both ways from length-16 in-domain cases, 0x48 reviewed infeasible, infeasible-review-03; evidence/c3-snowball-04).",
       "evidence": "evidence/gemini-trial-01-wave47-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/2",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_sm_wpi_crypt.part.0.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/wapi_sm_wpi_crypt.part.0.json",
-      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_sm_wpi_encrypt"
+      "promoted": "2026-12-18 C3 snowball 04: candidate -> whole: trace observation in c3-snowball-04/wapi-sta-wai-trace-20261217T232929 (2026-12-17), caller wapi_sm_wpi_encrypt",
+      "infeasible_sites": [
+        "0x48"
+      ]
     },
     "wapi_sm_wpi_decrypt": {
       "archive": "libwapi.a",

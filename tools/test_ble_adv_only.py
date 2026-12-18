@@ -150,6 +150,16 @@ class WiringTest(unittest.TestCase):
         self.assertNotIn("esp_wifi_scan_get_ap_record", wapi)  # only the count is read
         self.assertIn("CONFIG_ESP_WIFI_WAPI_PSK=y",
                       (root / "targets/esp32c3/baseline/sdkconfig.wapi").read_text().splitlines())
+        self.assertIn("C3_PHY_LOCAL=1", (root / "targets/esp32c3/baseline/main/CMakeLists.txt").read_text())
+        self.assertIn('-D "C3_PHY_LOCAL=$phy_local"', script)
+        self.assertIn('grep -qx "CONFIG_ESP_WIFI_CSI_ENABLED=y"', script)
+        phy = (root / "targets/esp32c3/baseline/main/ble_phy_local.c").read_text()
+        self.assertIn("PHY_LOCAL_CHANNEL 1", phy)
+        self.assertIn("PHY_LOCAL_MAX_TX_QDBM 40", phy)
+        self.assertNotIn("esp_wifi_connect", phy)
+        self.assertNotIn("esp_wifi_scan_get_ap_record", phy)
+        self.assertIn("CONFIG_ESP_WIFI_CSI_ENABLED=y",
+                      (root / "targets/esp32c3/baseline/sdkconfig.phy").read_text().splitlines())
         layer = (root / "targets/esp32c3/baseline/sdkconfig.ble-hwcca").read_text()
         self.assertIn("CONFIG_BT_BLE_CCA_MODE_HW=y", layer.splitlines())
 

@@ -13,7 +13,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 | `blocked-wapi-peer` (open debt) | 0 | 1 (`wapi_validate_pdu`) |
 | libwapi in the link of the removed images | edited archive | out (`archives.json`) |
 
-Grades (`strong`/`partial`) are unchanged in this slice.
+Grades: see the end of this file.
 
 ## Census
 
@@ -126,3 +126,29 @@ build:
 
 `targets/esp32c3/gen/data-manifest.json` gains the two generated files. `c3_data_members(libwapi.a)`
 now runs in every removal build, and `tools/archive-out/archives.json` marks libwapi `out`.
+
+## Grades: 10 partial -> strong (2026-12-18)
+
+The domain of each body was taken from its real retail call sites (the g_ic+0x274 callback slots
+and sm->ops; `infeasible-review/PROOFS.md` lists every site). Generic wave47 cases outside those
+domains are labelled `beyond_domain`: they run and compare, but their branch outcomes do not count.
+New hand cases cover the in-domain arms.
+
+- `wapi_set_key` is strong with no proof needed. `wapi_txcb` installs the group key with the
+  broadcast address, and message 3/3 installs the pairwise key with the BSSID, so both arms run
+  in domain.
+- 9 bodies are strong because their remaining one-way-in-domain sites were reviewed infeasible
+  (infeasible-review-03, 17 sites; `tools/infeasible_sites.json`): `wapi_get_bssid`,
+  `wapi_set_bssid`, `wapi_parse_wapi_ie`, `wapi_set_assoc_wapi_ie`, `wapi_mk_mic`,
+  `wapi_sm_set_assoc_wapi_ie_default`, `wapi_derive_base_key`, `wapi_sm_set_param` and
+  `wapi_sm_set_ap_wapi_ie`.
+- `wapi_sm_wpi_crypt.part.0` became strong later the same day. The review rejected 0x42 as a
+  proof; length-16 cases now run it both ways. 0x48, the byte-tail loop, is infeasible: the
+  reviewer identified it independently (REVIEW.md L190), and the coordinator approved it
+  (`infeasible-review/PROOF-0x48.md`).
+- Still partial:
+  - `wapi_sm_rx_pkt`: 0x12, the deinit window.
+  - `wapi_supplicant_key_neg_complete`: whether its cipher arms are in domain is not settled.
+  - The no-c3-caller bodies `wapi_sm_get_param` and `wapi_sm_wpi_calc_mic`.
+
+libwapi grades: 38 `strong`, 4 `partial`; 130/158 sites reached both ways by in-domain cases.
