@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Package 4: `ppMapTxQueue` returns only 0 or 1 to `ppTxPkt` (libpp `pp.o`)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. It depends on lemma M
+Approved by independent review 12 (`../infeasible-review-12/REVIEW.md`); this version folds in its
+notes. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. It depends on lemma M
 (`g_mesh_is_started` is always 0; `../LEMMA-g_mesh_is_started.md`, review 09). The listing of the three
 functions is in `listing.txt`.
 
@@ -15,8 +16,10 @@ functions is in `listing.txt`.
 - 0x16c `bne a0,s2,.L809`, with `s2` = 1, set by `li s2,1` at 0xcc on the straight-line path to
   0xea. `s2` is callee-saved and has no other write before 0x16c.
   - **0x16c taken** (→ 0x1ae) needs `map` ∉ {0, 1}. Infeasible.
-- 0x1b0 `bne a0,2` (block `.L809` at 0x1ae). `.L809`'s only referrer is the branch at 0x16c. No
-  `.rodata` relocation names it.
+- 0x1b0 `li a5,2` then `bne a0,a5,.L818` (block `.L809` at 0x1ae).
+  - `.L809`'s only referrer is the branch at 0x16c. Every relocation section of every libpp member
+    was checked, including the `.wifi0iram.11` section symbol plus addend.
+  - The instruction before 0x1ae is `j .L818`, so nothing falls through into it.
   - **0x1b0 taken and not-taken** both need `map` ≥ 2. Infeasible.
 
 ## The call chain is direct
@@ -24,10 +27,21 @@ functions is in `listing.txt`.
 - `ppMapTxQueue`'s only direct caller is `ppTxPkt` 0xea.
 - `ppMapTxQueue` calls `pm_on_data_tx` directly (0xa2, 0xcc, 0x148). `pm_on_data_tx` is a tail call
   to `pm_tx_data_process` (`auipc t1` + `jr t1`).
-- Both have `pp_wdev_funcs` slots (`wdev_funcs_init`), but those serve ROM callers. ROM code does not
-  feed `ppTxPkt`'s `map`.
+- The decisive fact is that 0xea is a direct `R_RISCV_CALL`, so `a0` at 0xf2/0x16c comes only from
+  libpp's `ppMapTxQueue`. Its `pp_wdev_funcs` slot (+212) and `pm_on_data_tx`'s (+328) have ROM
+  readers, ROM `ppTxPkt` and ROM `ppMapTxQueue`. Those are ROM copies and cannot affect this value.
+- `s2` = 1 survives the calls between 0xcc and 0x16c:
+  - `rcGetSched` does not touch it;
+  - `ppMapTxQueue` saves it;
+  - the ROM-bound `ppCalFrameTimes` (0x400016ac) saves it or leaves it alone in rev0, rev3 and
+    rev101 (review 12).
 - None of the three is bound to ROM: `ppMapTxQueue` is commented out in `rom.eco3.ld` and
   `rom.eco7.ld`, and the other two are absent.
+- **`ppTxPkt` itself is not ROM-bound either.** `rom.ld` has only `//ppTxPkt = 0x40001724`, and a
+  retail ELF places it in IRAM (review 12, step 6).
+- **Extra callers of libpp `ppTxPkt`** (for reach, not feasibility): ROM `ieee80211_output_process`
+  calls it through `pp_wdev_funcs`+172 in every revision, and so does ROM
+  `ieee80211_output_pending_eb` in rev101.
 
 ## `ppMapTxQueue` returns 0, 1, or `pm_on_data_tx(…, 1)`
 

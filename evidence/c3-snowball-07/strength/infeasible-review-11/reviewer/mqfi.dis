@@ -1,0 +1,225 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+<local>     file format elf32-littleriscv
+00000000 <esp_mesh_quick_funcs_init>:
+   0:	000007b7          	lui	a5,0x0
+			0: R_RISCV_HI20	esp_mesh_quick_funcs
+   4:	00000737          	lui	a4,0x0
+			4: R_RISCV_HI20	esp_mesh_parse_beacon
+   8:	00078793          	mv	a5,a5
+			8: R_RISCV_LO12_I	esp_mesh_quick_funcs
+   c:	00070713          	mv	a4,a4
+			c: R_RISCV_LO12_I	esp_mesh_parse_beacon
+  10:	c398                	sw	a4,0(a5)
+  12:	00000737          	lui	a4,0x0
+			12: R_RISCV_HI20	esp_mesh_monitor_parent_ie
+  16:	00070713          	mv	a4,a4
+			16: R_RISCV_LO12_I	esp_mesh_monitor_parent_ie
+  1a:	c3d8                	sw	a4,4(a5)
+  1c:	00000737          	lui	a4,0x0
+			1c: R_RISCV_HI20	esp_mesh_check_vnd_ie
+  20:	00070713          	mv	a4,a4
+			20: R_RISCV_LO12_I	esp_mesh_check_vnd_ie
+  24:	c798                	sw	a4,8(a5)
+  26:	00000737          	lui	a4,0x0
+			26: R_RISCV_HI20	esp_mesh_map_change_beacon_interval
+  2a:	00070713          	mv	a4,a4
+			2a: R_RISCV_LO12_I	esp_mesh_map_change_beacon_interval
+  2e:	c7d8                	sw	a4,12(a5)
+  30:	00000737          	lui	a4,0x0
+			30: R_RISCV_HI20	esp_mesh_map_stop_beacon
+  34:	00070713          	mv	a4,a4
+			34: R_RISCV_LO12_I	esp_mesh_map_stop_beacon
+  38:	cb98                	sw	a4,16(a5)
+  3a:	00000737          	lui	a4,0x0
+			3a: R_RISCV_HI20	esp_mesh_parse_ext_assoc_ie
+  3e:	00070713          	mv	a4,a4
+			3e: R_RISCV_LO12_I	esp_mesh_parse_ext_assoc_ie
+  42:	cbd8                	sw	a4,20(a5)
+  44:	00000737          	lui	a4,0x0
+			44: R_RISCV_HI20	esp_mesh_parse_ps_ie
+  48:	00070713          	mv	a4,a4
+			48: R_RISCV_LO12_I	esp_mesh_parse_ps_ie
+  4c:	cf98                	sw	a4,24(a5)
+  4e:	00000737          	lui	a4,0x0
+			4e: R_RISCV_HI20	esp_mesh_map_probe_response
+  52:	00070713          	mv	a4,a4
+			52: R_RISCV_LO12_I	esp_mesh_map_probe_response
+  56:	d3d8                	sw	a4,36(a5)
+  58:	00000737          	lui	a4,0x0
+			58: R_RISCV_HI20	esp_mesh_sta_monitor_rssi
+  5c:	00070713          	mv	a4,a4
+			5c: R_RISCV_LO12_I	esp_mesh_sta_monitor_rssi
+  60:	cfd8                	sw	a4,28(a5)
+  62:	00000737          	lui	a4,0x0
+			62: R_RISCV_HI20	esp_mesh_map_reject_connection
+  66:	00070713          	mv	a4,a4
+			66: R_RISCV_LO12_I	esp_mesh_map_reject_connection
+  6a:	d398                	sw	a4,32(a5)
+  6c:	00000737          	lui	a4,0x0
+			6c: R_RISCV_HI20	esp_mesh_get_ap_assoc_expire
+  70:	00070713          	mv	a4,a4
+			70: R_RISCV_LO12_I	esp_mesh_get_ap_assoc_expire
+  74:	d798                	sw	a4,40(a5)
+  76:	00000737          	lui	a4,0x0
+			76: R_RISCV_HI20	esp_mesh_get_vnd_ssid_len
+  7a:	00070713          	mv	a4,a4
+			7a: R_RISCV_LO12_I	esp_mesh_get_vnd_ssid_len
+  7e:	d7d8                	sw	a4,44(a5)
+  80:	00000737          	lui	a4,0x0
+			80: R_RISCV_HI20	esp_mesh_get_vnd_roots_len
+  84:	00070713          	mv	a4,a4
+			84: R_RISCV_LO12_I	esp_mesh_get_vnd_roots_len
+  88:	db98                	sw	a4,48(a5)
+  8a:	00000737          	lui	a4,0x0
+			8a: R_RISCV_HI20	esp_mesh_get_vnd_ext_assoc_len
+  8e:	00070713          	mv	a4,a4
+			8e: R_RISCV_LO12_I	esp_mesh_get_vnd_ext_assoc_len
+  92:	dbd8                	sw	a4,52(a5)
+  94:	00000737          	lui	a4,0x0
+			94: R_RISCV_HI20	ieee80211_add_mesh_roots_ie
+  98:	00070713          	mv	a4,a4
+			98: R_RISCV_LO12_I	ieee80211_add_mesh_roots_ie
+  9c:	df98                	sw	a4,56(a5)
+  9e:	00000737          	lui	a4,0x0
+			9e: R_RISCV_HI20	ieee80211_add_mesh_assoc_ie
+  a2:	00070713          	mv	a4,a4
+			a2: R_RISCV_LO12_I	ieee80211_add_mesh_assoc_ie
+  a6:	dfd8                	sw	a4,60(a5)
+  a8:	00000737          	lui	a4,0x0
+			a8: R_RISCV_HI20	ieee80211_add_mesh_ext_assoc_ie
+  ac:	00070713          	mv	a4,a4
+			ac: R_RISCV_LO12_I	ieee80211_add_mesh_ext_assoc_ie
+  b0:	c3b8                	sw	a4,64(a5)
+  b2:	00000737          	lui	a4,0x0
+			b2: R_RISCV_HI20	ieee80211_add_mesh_ssid_ie
+  b6:	00070713          	mv	a4,a4
+			b6: R_RISCV_LO12_I	ieee80211_add_mesh_ssid_ie
+  ba:	c3f8                	sw	a4,68(a5)
+  bc:	00000737          	lui	a4,0x0
+			bc: R_RISCV_HI20	ieee80211_add_mesh_ps_ie
+  c0:	00070713          	mv	a4,a4
+			c0: R_RISCV_LO12_I	ieee80211_add_mesh_ps_ie
+  c4:	000006b7          	lui	a3,0x0
+			c4: R_RISCV_HI20	ieee80211_add_mesh_duty_signaling
+  c8:	c7b8                	sw	a4,72(a5)
+  ca:	00068693          	mv	a3,a3
+			ca: R_RISCV_LO12_I	ieee80211_add_mesh_duty_signaling
+  ce:	08078713          	addi	a4,a5,128 # 80 <esp_mesh_quick_funcs_init+0x80>
+  d2:	d714                	sw	a3,40(a4)
+  d4:	000006b7          	lui	a3,0x0
+			d4: R_RISCV_HI20	ieee80211_recv_mesh_duty_signaling
+  d8:	00068693          	mv	a3,a3
+			d8: R_RISCV_LO12_I	ieee80211_recv_mesh_duty_signaling
+  dc:	d754                	sw	a3,44(a4)
+  de:	000006b7          	lui	a3,0x0
+			de: R_RISCV_HI20	is_esp_mesh_assoc
+  e2:	00068693          	mv	a3,a3
+			e2: R_RISCV_LO12_I	is_esp_mesh_assoc
+  e6:	c7f4                	sw	a3,76(a5)
+  e8:	000006b7          	lui	a3,0x0
+			e8: R_RISCV_HI20	is_esp_mesh_ext_assoc
+  ec:	00068693          	mv	a3,a3
+			ec: R_RISCV_LO12_I	is_esp_mesh_ext_assoc
+  f0:	cbb4                	sw	a3,80(a5)
+  f2:	000006b7          	lui	a3,0x0
+			f2: R_RISCV_HI20	is_esp_mesh_ssid
+  f6:	00068693          	mv	a3,a3
+			f6: R_RISCV_LO12_I	is_esp_mesh_ssid
+  fa:	cbf4                	sw	a3,84(a5)
+  fc:	000006b7          	lui	a3,0x0
+			fc: R_RISCV_HI20	is_esp_mesh_roots_announce
+ 100:	00068693          	mv	a3,a3
+			100: R_RISCV_LO12_I	is_esp_mesh_roots_announce
+ 104:	cfb4                	sw	a3,88(a5)
+ 106:	000006b7          	lui	a3,0x0
+			106: R_RISCV_HI20	is_esp_mesh_roots_yield
+ 10a:	00068693          	mv	a3,a3
+			10a: R_RISCV_LO12_I	is_esp_mesh_roots_yield
+ 10e:	cff4                	sw	a3,92(a5)
+ 110:	000006b7          	lui	a3,0x0
+			110: R_RISCV_HI20	is_esp_mesh_roots_fixed
+ 114:	00068693          	mv	a3,a3
+			114: R_RISCV_LO12_I	is_esp_mesh_roots_fixed
+ 118:	d3b4                	sw	a3,96(a5)
+ 11a:	000006b7          	lui	a3,0x0
+			11a: R_RISCV_HI20	is_esp_mesh_roots_gone
+ 11e:	00068693          	mv	a3,a3
+			11e: R_RISCV_LO12_I	is_esp_mesh_roots_gone
+ 122:	d3f4                	sw	a3,100(a5)
+ 124:	000006b7          	lui	a3,0x0
+			124: R_RISCV_HI20	is_esp_mesh_ps
+ 128:	00068693          	mv	a3,a3
+			128: R_RISCV_LO12_I	is_esp_mesh_ps
+ 12c:	d7b4                	sw	a3,104(a5)
+ 12e:	000006b7          	lui	a3,0x0
+			12e: R_RISCV_HI20	esp_mesh_channel_enable_jp
+ 132:	00068693          	mv	a3,a3
+			132: R_RISCV_LO12_I	esp_mesh_channel_enable_jp
+ 136:	d7f4                	sw	a3,108(a5)
+ 138:	000006b7          	lui	a3,0x0
+			138: R_RISCV_HI20	esp_mesh_is_scan_allowed
+ 13c:	00068693          	mv	a3,a3
+			13c: R_RISCV_LO12_I	esp_mesh_is_scan_allowed
+ 140:	dbb4                	sw	a3,112(a5)
+ 142:	000006b7          	lui	a3,0x0
+			142: R_RISCV_HI20	esp_mesh_sync_interface_tsf
+ 146:	00068693          	mv	a3,a3
+			146: R_RISCV_LO12_I	esp_mesh_sync_interface_tsf
+ 14a:	dbf4                	sw	a3,116(a5)
+ 14c:	000006b7          	lui	a3,0x0
+			14c: R_RISCV_HI20	esp_mesh_pm_tbtt_timeout_process
+ 150:	00068693          	mv	a3,a3
+			150: R_RISCV_LO12_I	esp_mesh_pm_tbtt_timeout_process
+ 154:	dfb4                	sw	a3,120(a5)
+ 156:	000006b7          	lui	a3,0x0
+			156: R_RISCV_HI20	esp_mesh_pm_rx_beacon_process
+ 15a:	00068693          	mv	a3,a3
+			15a: R_RISCV_LO12_I	esp_mesh_pm_rx_beacon_process
+ 15e:	dff4                	sw	a3,124(a5)
+ 160:	000007b7          	lui	a5,0x0
+			160: R_RISCV_HI20	esp_mesh_pm_tx_data_process
+ 164:	00078793          	mv	a5,a5
+			164: R_RISCV_LO12_I	esp_mesh_pm_tx_data_process
+ 168:	c31c                	sw	a5,0(a4)
+ 16a:	000007b7          	lui	a5,0x0
+			16a: R_RISCV_HI20	esp_mesh_pm_tx_null_process
+ 16e:	00078793          	mv	a5,a5
+			16e: R_RISCV_LO12_I	esp_mesh_pm_tx_null_process
+ 172:	c35c                	sw	a5,4(a4)
+ 174:	000007b7          	lui	a5,0x0
+			174: R_RISCV_HI20	esp_mesh_pm_go_to_sleep
+ 178:	00078793          	mv	a5,a5
+			178: R_RISCV_LO12_I	esp_mesh_pm_go_to_sleep
+ 17c:	c71c                	sw	a5,8(a4)
+ 17e:	000007b7          	lui	a5,0x0
+			17e: R_RISCV_HI20	esp_mesh_pm_go_to_wake
+ 182:	00078793          	mv	a5,a5
+			182: R_RISCV_LO12_I	esp_mesh_pm_go_to_wake
+ 186:	c75c                	sw	a5,12(a4)
+ 188:	000007b7          	lui	a5,0x0
+			188: R_RISCV_HI20	esp_mesh_is_start_pm_now
+ 18c:	00078793          	mv	a5,a5
+			18c: R_RISCV_LO12_I	esp_mesh_is_start_pm_now
+ 190:	cb1c                	sw	a5,16(a4)
+ 192:	000007b7          	lui	a5,0x0
+			192: R_RISCV_HI20	esp_mesh_root_process_duty_duration_expire
+ 196:	00078793          	mv	a5,a5
+			196: R_RISCV_LO12_I	esp_mesh_root_process_duty_duration_expire
+ 19a:	cb5c                	sw	a5,20(a4)
+ 19c:	000007b7          	lui	a5,0x0
+			19c: R_RISCV_HI20	esp_mesh_ps_duty_cycle_get_process
+ 1a0:	00078793          	mv	a5,a5
+			1a0: R_RISCV_LO12_I	esp_mesh_ps_duty_cycle_get_process
+ 1a4:	cf1c                	sw	a5,24(a4)
+ 1a6:	000007b7          	lui	a5,0x0
+			1a6: R_RISCV_HI20	esp_mesh_ps_duty_cycle_set_process
+ 1aa:	00078793          	mv	a5,a5
+			1aa: R_RISCV_LO12_I	esp_mesh_ps_duty_cycle_set_process
+ 1ae:	cf5c                	sw	a5,28(a4)
+ 1b0:	000007b7          	lui	a5,0x0
+			1b0: R_RISCV_HI20	esp_mesh_ps_duty_ext_get_process
+ 1b4:	00078793          	mv	a5,a5
+			1b4: R_RISCV_LO12_I	esp_mesh_ps_duty_ext_get_process
+ 1b8:	d35c                	sw	a5,36(a4)
+ 1ba:	8082                	ret

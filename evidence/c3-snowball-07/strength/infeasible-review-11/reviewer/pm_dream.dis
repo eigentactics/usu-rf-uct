@@ -1,0 +1,159 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+pp/pm.o:     file format elf32-littleriscv
+00000000 <pm_dream>:
+   0:	1101                	addi	sp,sp,-32
+   2:	cc22                	sw	s0,24(sp)
+   4:	00000437          	lui	s0,0x0
+			4: R_RISCV_HI20	.LANCHOR0
+   8:	00040793          	mv	a5,s0
+			8: R_RISCV_LO12_I	.LANCHOR0
+   c:	ce06                	sw	ra,28(sp)
+   e:	ca26                	sw	s1,20(sp)
+  10:	c84a                	sw	s2,16(sp)
+  12:	0017c703          	lbu	a4,1(a5)
+  16:	4789                	li	a5,2
+  18:	00040413          	mv	s0,s0
+			18: R_RISCV_LO12_I	.LANCHOR0
+  1c:	0af71f63          	bne	a4,a5,da <.L191>
+			1c: R_RISCV_BRANCH	.L191
+  20:	4501                	li	a0,0
+  22:	00000097          	auipc	ra,0x0
+			22: R_RISCV_CALL	wifi_rf_phy_enable
+  26:	000080e7          	jalr	ra # 22 <pm_dream+0x22>
+  2a:	000007b7          	lui	a5,0x0
+			2a: R_RISCV_HI20	g_mesh_is_started
+  2e:	0007c783          	lbu	a5,0(a5) # 0 <pm_dream>
+			2e: R_RISCV_LO12_I	g_mesh_is_started
+  32:	cb9d                	beqz	a5,68 <.L192>
+			32: R_RISCV_RVC_BRANCH	.L192
+  34:	000007b7          	lui	a5,0x0
+			34: R_RISCV_HI20	g_mesh_is_root
+  38:	0007c783          	lbu	a5,0(a5) # 0 <pm_dream>
+			38: R_RISCV_LO12_I	g_mesh_is_root
+  3c:	e795                	bnez	a5,68 <.L192>
+			3c: R_RISCV_RVC_BRANCH	.L192
+  3e:	000007b7          	lui	a5,0x0
+			3e: R_RISCV_HI20	g_mesh_init_ps_type
+  42:	0007a783          	lw	a5,0(a5) # 0 <pm_dream>
+			42: R_RISCV_LO12_I	g_mesh_init_ps_type
+  46:	c38d                	beqz	a5,68 <.L192>
+			46: R_RISCV_RVC_BRANCH	.L192
+  48:	0068                	addi	a0,sp,12
+  4a:	c602                	sw	zero,12(sp)
+  4c:	00000097          	auipc	ra,0x0
+			4c: R_RISCV_CALL	esp_wifi_get_mode
+  50:	000080e7          	jalr	ra # 4c <pm_dream+0x4c>
+  54:	e911                	bnez	a0,68 <.L192>
+			54: R_RISCV_RVC_BRANCH	.L192
+  56:	4732                	lw	a4,12(sp)
+  58:	478d                	li	a5,3
+  5a:	00f71763          	bne	a4,a5,68 <.L192>
+			5a: R_RISCV_BRANCH	.L192
+  5e:	4505                	li	a0,1
+  60:	00000097          	auipc	ra,0x0
+			60: R_RISCV_CALL	wifi_rf_phy_enable
+  64:	000080e7          	jalr	ra # 60 <pm_dream+0x60>
+00000068 <.L192>:
+  68:	000007b7          	lui	a5,0x0
+			68: R_RISCV_HI20	g_osi_funcs_p
+  6c:	0007a783          	lw	a5,0(a5) # 0 <pm_dream>
+			6c: R_RISCV_LO12_I	g_osi_funcs_p
+  70:	1087a783          	lw	a5,264(a5)
+  74:	9782                	jalr	a5
+  76:	000007b7          	lui	a5,0x0
+			76: R_RISCV_HI20	g_pm_cnt
+  7a:	00078793          	mv	a5,a5
+			7a: R_RISCV_LO12_I	g_pm_cnt
+  7e:	57d8                	lw	a4,44(a5)
+  80:	08040693          	addi	a3,s0,128 # 80 <.L192+0x18>
+  84:	42d0                	lw	a2,4(a3)
+  86:	0705                	addi	a4,a4,1
+  88:	d7d8                	sw	a4,44(a5)
+  8a:	4298                	lw	a4,0(a3)
+  8c:	c688                	sw	a0,8(a3)
+  8e:	c6cc                	sw	a1,12(a3)
+  90:	40e50733          	sub	a4,a0,a4
+  94:	00e53533          	sltu	a0,a0,a4
+  98:	8d91                	sub	a1,a1,a2
+  9a:	5b90                	lw	a2,48(a5)
+  9c:	8d89                	sub	a1,a1,a0
+  9e:	5bc8                	lw	a0,52(a5)
+  a0:	00e60833          	add	a6,a2,a4
+  a4:	00c83633          	sltu	a2,a6,a2
+  a8:	952e                	add	a0,a0,a1
+  aa:	962a                	add	a2,a2,a0
+  ac:	dbd0                	sw	a2,52(a5)
+  ae:	43b0                	lw	a2,64(a5)
+  b0:	43e8                	lw	a0,68(a5)
+  b2:	0307a823          	sw	a6,48(a5) # 30 <pm_dream+0x30>
+  b6:	00e60833          	add	a6,a2,a4
+  ba:	00c83633          	sltu	a2,a6,a2
+  be:	952e                	add	a0,a0,a1
+  c0:	962a                	add	a2,a2,a0
+  c2:	c3f0                	sw	a2,68(a5)
+  c4:	0507a023          	sw	a6,64(a5)
+  c8:	4e9c                	lw	a5,24(a3)
+  ca:	4ed0                	lw	a2,28(a3)
+  cc:	973e                	add	a4,a4,a5
+  ce:	00f737b3          	sltu	a5,a4,a5
+  d2:	962e                	add	a2,a2,a1
+  d4:	97b2                	add	a5,a5,a2
+  d6:	ce98                	sw	a4,24(a3)
+  d8:	cedc                	sw	a5,28(a3)
+000000da <.L191>:
+  da:	1d544783          	lbu	a5,469(s0)
+  de:	cbb1                	beqz	a5,132 <.L195>
+			de: R_RISCV_RVC_BRANCH	.L195
+  e0:	00000937          	lui	s2,0x0
+			e0: R_RISCV_HI20	g_osi_funcs_p
+  e4:	00092783          	lw	a5,0(s2) # 0 <pm_dream>
+			e4: R_RISCV_LO12_I	g_osi_funcs_p
+  e8:	1907a783          	lw	a5,400(a5)
+  ec:	9782                	jalr	a5
+  ee:	c131                	beqz	a0,132 <.L195>
+			ee: R_RISCV_RVC_BRANCH	.L195
+  f0:	00092783          	lw	a5,0(s2)
+			f0: R_RISCV_LO12_I	g_osi_funcs_p
+  f4:	1087a783          	lw	a5,264(a5)
+  f8:	9782                	jalr	a5
+  fa:	5c7c                	lw	a5,124(s0)
+  fc:	84aa                	mv	s1,a0
+  fe:	00f5e763          	bltu	a1,a5,10c <.L199>
+			fe: R_RISCV_BRANCH	.L199
+ 102:	04b79263          	bne	a5,a1,146 <.L197>
+			102: R_RISCV_BRANCH	.L197
+ 106:	5c3c                	lw	a5,120(s0)
+ 108:	02f57f63          	bgeu	a0,a5,146 <.L197>
+			108: R_RISCV_BRANCH	.L197
+0000010c <.L199>:
+ 10c:	00092783          	lw	a5,0(s2)
+			10c: R_RISCV_LO12_I	g_osi_funcs_p
+ 110:	0f040513          	addi	a0,s0,240
+ 114:	0e47a783          	lw	a5,228(a5)
+ 118:	9782                	jalr	a5
+ 11a:	00092783          	lw	a5,0(s2)
+			11a: R_RISCV_LO12_I	g_osi_funcs_p
+ 11e:	5c2c                	lw	a1,120(s0)
+ 120:	00000737          	lui	a4,0x0
+			120: R_RISCV_HI20	.LANCHOR0+0xf0
+ 124:	0f07a783          	lw	a5,240(a5)
+ 128:	4601                	li	a2,0
+ 12a:	8d85                	sub	a1,a1,s1
+ 12c:	0f070513          	addi	a0,a4,240 # f0 <.L191+0x16>
+			12c: R_RISCV_LO12_I	.LANCHOR0+0xf0
+ 130:	9782                	jalr	a5
+00000132 <.L195>:
+ 132:	4462                	lw	s0,24(sp)
+ 134:	40f2                	lw	ra,28(sp)
+ 136:	44d2                	lw	s1,20(sp)
+ 138:	4942                	lw	s2,16(sp)
+ 13a:	4505                	li	a0,1
+ 13c:	6105                	addi	sp,sp,32
+ 13e:	00000317          	auipc	t1,0x0
+			13e: R_RISCV_CALL	pm_set_state
+ 142:	00030067          	jr	t1 # 13e <.L195+0xc>
+00000146 <.L197>:
+ 146:	00040d23          	sb	zero,26(s0)
+ 14a:	b7e5                	j	132 <.L195>
+			14a: R_RISCV_RVC_JUMP	.L195

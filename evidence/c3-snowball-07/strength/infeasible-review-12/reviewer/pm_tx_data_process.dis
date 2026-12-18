@@ -1,0 +1,696 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+
+pm.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text.hal_pm_unblock_txq:
+
+Disassembly of section .text.hal_clear_sta_tsf_active_state:
+
+Disassembly of section .text.pm_incr_coex_active_cnt:
+
+Disassembly of section .text.pm_disable_active_timer:
+
+Disassembly of section .text.pm_illegal_beacon_logger:
+
+Disassembly of section .text.pm_set_state:
+
+Disassembly of section .text.pm_beacon_monitor_tbtt_timeout:
+
+Disassembly of section .text.pm_coex_restart_timeout:
+
+Disassembly of section .text.pm_keep_alive_timeout:
+
+Disassembly of section .text.pm_beacon_monitor_timeout:
+
+Disassembly of section .text.pm_connectionless_wake_window_timeout:
+
+Disassembly of section .text.pm_connectionless_wake_interval_timeout:
+
+Disassembly of section .text.pm_disconnected_sleep_delay_timeout:
+
+Disassembly of section .text.pm_coex_slice_wifi_timeout:
+
+Disassembly of section .text.pm_sleep_delay_timeout:
+
+Disassembly of section .text.pm_active_timeout:
+
+Disassembly of section .text.pm_dream_timeout:
+
+Disassembly of section .text.wifi_pm_sleep_lock_acquire:
+
+Disassembly of section .text.wifi_pm_sleep_lock_release:
+
+Disassembly of section .wifislprxiram.2:
+
+Disassembly of section .text.pm_is_dream:
+
+Disassembly of section .text.pm_is_sleeping:
+
+Disassembly of section .text.pm_is_open:
+
+Disassembly of section .wifislprxiram.3:
+
+Disassembly of section .text.pm_allow_tx:
+
+Disassembly of section .text.pm_allow_to_enable_bcn_filter:
+
+Disassembly of section .wifislpiram.4:
+
+Disassembly of section .iram1.7:
+
+Disassembly of section .text.pm_mac_sleep_init:
+
+Disassembly of section .text.pm_mac_sleep_deinit:
+
+Disassembly of section .text.pm_enable_keep_alive_timer:
+
+Disassembly of section .text.pm_disable_keep_alive_timer:
+
+Disassembly of section .text.pm_is_sending_keep_alive:
+
+Disassembly of section .text.pm_set_bss_max_idle:
+
+Disassembly of section .text.pm_noise_check_disable:
+
+Disassembly of section .text.pm_noise_check_enable:
+
+Disassembly of section .wifirxiram.17:
+
+Disassembly of section .wifislpiram.18:
+
+Disassembly of section .wifislpiram.19:
+
+Disassembly of section .wifislprxiram.20:
+
+Disassembly of section .text.pm_enable_sleep_delay_timer:
+
+Disassembly of section .text.pm_disable_disconnected_sleep_delay_timer:
+
+Disassembly of section .text.pm_enable_disconnected_sleep_delay_timer:
+
+Disassembly of section .text.pm_noise_check:
+
+Disassembly of section .text.pm_pend_noise_check:
+
+Disassembly of section .text.pm_noise_check_process:
+
+Disassembly of section .text.pm_register_pm_tx_null_cb:
+
+Disassembly of section .text.pm_send_nullfunc:
+
+Disassembly of section .text.pm_mac_wakeup:
+
+Disassembly of section .text.pm_mac_sleep:
+
+Disassembly of section .wifislprxiram.22:
+
+Disassembly of section .wifislprxiram.23:
+
+Disassembly of section .wifislprxiram.24:
+
+Disassembly of section .wifislprxiram.25:
+
+Disassembly of section .wifislprxiram.26:
+
+Disassembly of section .wifislprxiram.27:
+
+Disassembly of section .wifislprxiram.29:
+
+Disassembly of section .text.pm_beacon_monitor_init:
+
+Disassembly of section .wifislprxiram.30:
+
+Disassembly of section .text.pm_disconnected_wake:
+
+Disassembly of section .wifislprxiram.31:
+
+Disassembly of section .text.pm_disconnected_sleep:
+
+Disassembly of section .text.is_off_channel:
+
+Disassembly of section .text.pm_enable_send_wake_null_on_channel:
+
+Disassembly of section .text.pm_offchan_is_waiting:
+
+Disassembly of section .text.pm_is_force_return_home_chan:
+
+Disassembly of section .text.pm_offchan_execute_ready_cb:
+
+Disassembly of section .text.pm_wake_up:
+
+Disassembly of section .text.pm_send_probe_start:
+
+Disassembly of section .text.pm_off_channel:
+
+Disassembly of section .text.pm_wake_done:
+
+Disassembly of section .text.pm_coex_separate_connectionless_window:
+
+Disassembly of section .wifislpiram.21:
+
+Disassembly of section .wifislprxiram.34:
+
+Disassembly of section .text.pm_go_to_sleep:
+
+Disassembly of section .wifislpiram.35:
+
+Disassembly of section .text.pm_update_tsf_tick_interval:
+
+Disassembly of section .text.pm_mesh_set_next_tbtt:
+
+Disassembly of section .text.pm_update_at_next_beacon:
+
+Disassembly of section .text.pm_set_next_tbtt:
+
+Disassembly of section .wifislpiram.36:
+
+Disassembly of section .wifislpiram.38:
+
+Disassembly of section .text.pm_set_beacon_filter:
+
+Disassembly of section .text.pm_beacon_timestamp_statistic:
+
+Disassembly of section .text.pm_beacon_misc_process:
+
+Disassembly of section .text.pm_is_in_wifi_slice_threshold:
+
+Disassembly of section .text.pm_coex_schm_process:
+
+Disassembly of section .text.pm_coex_schm_process_restart:
+
+Disassembly of section .text.pm_coex_go_to_sleep:
+
+Disassembly of section .text.pm_coex_slice_timeout_process:
+
+Disassembly of section .text.pm_active_timeout_process:
+
+Disassembly of section .text.pm_dream_timeout_process:
+
+Disassembly of section .text.pm_sleep_delay_timeout_process:
+
+Disassembly of section .text.pm_disconnected_sleep_delay_timeout_process:
+
+Disassembly of section .wifislpiram.42:
+
+Disassembly of section .wifislpiram.43:
+
+Disassembly of section .text.pm_coex_restart_timeout_process:
+
+Disassembly of section .wifirxiram.48:
+
+Disassembly of section .wifirxiram.49:
+
+Disassembly of section .text.pm_tx_data_done_process:
+
+Disassembly of section .text.pm_tx_null_data_done_quick_wake_process:
+
+Disassembly of section .text.pm_tx_null_data_done_process:
+
+Disassembly of section .text.pm_go_to_wake:
+
+Disassembly of section .text.pm_send_probe_stop:
+
+Disassembly of section .text.pm_on_channel:
+
+Disassembly of section .text.pm_offchan_ready_or_defer:
+
+Disassembly of section .text.pm_update_params:
+
+Disassembly of section .wifislprxiram.39:
+
+Disassembly of section .wifislprxiram.46:
+
+Disassembly of section .text.pm_coex_tbtt_process:
+
+Disassembly of section .text.pm_keep_alive_timeout_process:
+
+Disassembly of section .wifiextrairam.47:
+
+00000000 <pm_tx_data_process>:
+   0:	00000737          	lui	a4,0x0
+			0: R_RISCV_HI20	g_mesh_is_started
+			0: R_RISCV_RELAX	*ABS*
+   4:	00074703          	lbu	a4,0(a4) # 0 <pm_tx_data_process>
+			4: R_RISCV_LO12_I	g_mesh_is_started
+			4: R_RISCV_RELAX	*ABS*
+   8:	7179                	addi	sp,sp,-48
+   a:	d226                	sw	s1,36(sp)
+   c:	d606                	sw	ra,44(sp)
+   e:	d422                	sw	s0,40(sp)
+  10:	d04a                	sw	s2,32(sp)
+  12:	ce4e                	sw	s3,28(sp)
+  14:	cc52                	sw	s4,24(sp)
+  16:	ca56                	sw	s5,20(sp)
+  18:	000107a3          	sb	zero,15(sp)
+  1c:	87aa                	mv	a5,a0
+  1e:	84ae                	mv	s1,a1
+  20:	cf0d                	beqz	a4,5a <.L984>
+			20: R_RISCV_RVC_BRANCH	.L984
+  22:	000006b7          	lui	a3,0x0
+			22: R_RISCV_HI20	g_mesh_is_root
+			22: R_RISCV_RELAX	*ABS*
+  26:	0006c683          	lbu	a3,0(a3) # 0 <pm_tx_data_process>
+			26: R_RISCV_LO12_I	g_mesh_is_root
+			26: R_RISCV_RELAX	*ABS*
+  2a:	ea85                	bnez	a3,5a <.L984>
+			2a: R_RISCV_RVC_BRANCH	.L984
+  2c:	000006b7          	lui	a3,0x0
+			2c: R_RISCV_HI20	g_mesh_init_ps_type
+			2c: R_RISCV_RELAX	*ABS*
+  30:	0006a683          	lw	a3,0(a3) # 0 <pm_tx_data_process>
+			30: R_RISCV_LO12_I	g_mesh_init_ps_type
+			30: R_RISCV_RELAX	*ABS*
+  34:	c29d                	beqz	a3,5a <.L984>
+			34: R_RISCV_RVC_BRANCH	.L984
+  36:	000007b7          	lui	a5,0x0
+			36: R_RISCV_HI20	esp_mesh_quick_funcs+0x80
+			36: R_RISCV_RELAX	*ABS*+0x80
+  3a:	0807a783          	lw	a5,128(a5) # 80 <.L987+0x4>
+			3a: R_RISCV_LO12_I	esp_mesh_quick_funcs+0x80
+			3a: R_RISCV_RELAX	*ABS*+0x80
+  3e:	00f10513          	addi	a0,sp,15
+  42:	9782                	jalr	a5
+
+00000044 <.L1000>:
+  44:	00f14503          	lbu	a0,15(sp)
+
+00000048 <.L985>:
+  48:	50b2                	lw	ra,44(sp)
+  4a:	5422                	lw	s0,40(sp)
+  4c:	5492                	lw	s1,36(sp)
+  4e:	5902                	lw	s2,32(sp)
+  50:	49f2                	lw	s3,28(sp)
+  52:	4a62                	lw	s4,24(sp)
+  54:	4ad2                	lw	s5,20(sp)
+  56:	6145                	addi	sp,sp,48
+  58:	8082                	ret
+
+0000005a <.L984>:
+  5a:	00000437          	lui	s0,0x0
+			5a: R_RISCV_HI20	.LANCHOR0
+			5a: R_RISCV_RELAX	*ABS*
+  5e:	00040693          	mv	a3,s0
+			5e: R_RISCV_LO12_I	.LANCHOR0
+			5e: R_RISCV_RELAX	*ABS*
+  62:	0026c683          	lbu	a3,2(a3)
+  66:	00040413          	mv	s0,s0
+			66: R_RISCV_LO12_I	.LANCHOR0
+			66: R_RISCV_RELAX	*ABS*
+  6a:	4501                	li	a0,0
+  6c:	fcf69ee3          	bne	a3,a5,48 <.L985>
+			6c: R_RISCV_BRANCH	.L985
+  70:	cf39                	beqz	a4,ce <.L986>
+			70: R_RISCV_RVC_BRANCH	.L986
+  72:	00000097          	auipc	ra,0x0
+			72: R_RISCV_CALL	pm_check_state
+			72: R_RISCV_RELAX	*ABS*
+  76:	000080e7          	jalr	ra # 72 <.L984+0x18>
+  7a:	d569                	beqz	a0,44 <.L1000>
+			7a: R_RISCV_RVC_BRANCH	.L1000
+
+0000007c <.L987>:
+  7c:	00e44783          	lbu	a5,14(s0) # e <pm_tx_data_process+0xe>
+  80:	e7c5                	bnez	a5,128 <.L988>
+			80: R_RISCV_RVC_BRANCH	.L988
+  82:	00000a37          	lui	s4,0x0
+			82: R_RISCV_HI20	g_osi_funcs_p
+			82: R_RISCV_RELAX	*ABS*
+  86:	000a2783          	lw	a5,0(s4) # 0 <pm_tx_data_process>
+			86: R_RISCV_LO12_I	g_osi_funcs_p
+			86: R_RISCV_RELAX	*ABS*
+  8a:	1087a783          	lw	a5,264(a5)
+  8e:	9782                	jalr	a5
+  90:	6605                	lui	a2,0x1
+  92:	38860613          	addi	a2,a2,904 # 1388 <.L742+0x10a0>
+  96:	84aa                	mv	s1,a0
+  98:	892e                	mv	s2,a1
+  9a:	00000097          	auipc	ra,0x0
+			9a: R_RISCV_CALL	pm_is_in_wifi_slice_threshold
+			9a: R_RISCV_RELAX	*ABS*
+  9e:	000080e7          	jalr	ra # 9a <.L987+0x1e>
+  a2:	5830                	lw	a2,112(s0)
+  a4:	587c                	lw	a5,116(s0)
+  a6:	c90d                	beqz	a0,d8 <.L989>
+			a6: R_RISCV_RVC_BRANCH	.L989
+  a8:	00f96663          	bltu	s2,a5,b4 <.L1014>
+			a8: R_RISCV_BRANCH	.L1014
+  ac:	01279c63          	bne	a5,s2,c4 <.L990>
+			ac: R_RISCV_BRANCH	.L990
+  b0:	00c4fa63          	bgeu	s1,a2,c4 <.L990>
+			b0: R_RISCV_BRANCH	.L990
+
+000000b4 <.L1014>:
+  b4:	000a2783          	lw	a5,0(s4)
+			b4: R_RISCV_LO12_I	g_osi_funcs_p
+			b4: R_RISCV_RELAX	*ABS*
+  b8:	8e05                	sub	a2,a2,s1
+  ba:	4581                	li	a1,0
+  bc:	1987a783          	lw	a5,408(a5)
+  c0:	4505                	li	a0,1
+  c2:	9782                	jalr	a5
+
+000000c4 <.L990>:
+  c4:	00000097          	auipc	ra,0x0
+			c4: R_RISCV_CALL	pm_disconnected_wake
+			c4: R_RISCV_RELAX	*ABS*
+  c8:	000080e7          	jalr	ra # c4 <.L990>
+  cc:	bfa5                	j	44 <.L1000>
+			cc: R_RISCV_RVC_JUMP	.L1000
+
+000000ce <.L986>:
+  ce:	00000097          	auipc	ra,0x0
+			ce: R_RISCV_CALL	pm_check_state
+			ce: R_RISCV_RELAX	*ABS*
+  d2:	000080e7          	jalr	ra # ce <.L986>
+  d6:	b75d                	j	7c <.L987>
+			d6: R_RISCV_RVC_JUMP	.L987
+
+000000d8 <.L989>:
+  d8:	1b042983          	lw	s3,432(s0)
+  dc:	1b442703          	lw	a4,436(s0)
+  e0:	99b2                	add	s3,s3,a2
+  e2:	00c9b633          	sltu	a2,s3,a2
+  e6:	97ba                	add	a5,a5,a4
+  e8:	963e                	add	a2,a2,a5
+  ea:	00c96663          	bltu	s2,a2,f6 <.L1015>
+			ea: R_RISCV_BRANCH	.L1015
+  ee:	03261863          	bne	a2,s2,11e <.L993>
+			ee: R_RISCV_BRANCH	.L993
+  f2:	0334f663          	bgeu	s1,s3,11e <.L993>
+			f2: R_RISCV_BRANCH	.L993
+
+000000f6 <.L1015>:
+  f6:	000a2783          	lw	a5,0(s4)
+			f6: R_RISCV_LO12_I	g_osi_funcs_p
+			f6: R_RISCV_RELAX	*ABS*
+  fa:	20040513          	addi	a0,s0,512
+  fe:	0e47a783          	lw	a5,228(a5)
+ 102:	9782                	jalr	a5
+ 104:	000a2783          	lw	a5,0(s4)
+			104: R_RISCV_LO12_I	g_osi_funcs_p
+			104: R_RISCV_RELAX	*ABS*
+ 108:	00000737          	lui	a4,0x0
+			108: R_RISCV_HI20	.LANCHOR0+0x200
+			108: R_RISCV_RELAX	*ABS*+0x200
+ 10c:	4601                	li	a2,0
+ 10e:	0f07a783          	lw	a5,240(a5)
+ 112:	409985b3          	sub	a1,s3,s1
+ 116:	20070513          	addi	a0,a4,512 # 200 <.L1006+0x2>
+			116: R_RISCV_LO12_I	.LANCHOR0+0x200
+			116: R_RISCV_RELAX	*ABS*+0x200
+ 11a:	9782                	jalr	a5
+ 11c:	b725                	j	44 <.L1000>
+			11c: R_RISCV_RVC_JUMP	.L1000
+
+0000011e <.L993>:
+ 11e:	00000097          	auipc	ra,0x0
+			11e: R_RISCV_CALL	pm_coex_schm_process_restart
+			11e: R_RISCV_RELAX	*ABS*
+ 122:	000080e7          	jalr	ra # 11e <.L993>
+ 126:	bf39                	j	44 <.L1000>
+			126: R_RISCV_RVC_JUMP	.L1000
+
+00000128 <.L988>:
+ 128:	00144903          	lbu	s2,1(s0)
+ 12c:	4a05                	li	s4,1
+ 12e:	09491063          	bne	s2,s4,1ae <.L995>
+			12e: R_RISCV_BRANCH	.L995
+ 132:	00000ab7          	lui	s5,0x0
+			132: R_RISCV_HI20	g_osi_funcs_p
+			132: R_RISCV_RELAX	*ABS*
+ 136:	000aa783          	lw	a5,0(s5) # 0 <pm_tx_data_process>
+			136: R_RISCV_LO12_I	g_osi_funcs_p
+			136: R_RISCV_RELAX	*ABS*
+ 13a:	1087a783          	lw	a5,264(a5)
+ 13e:	9782                	jalr	a5
+ 140:	6605                	lui	a2,0x1
+ 142:	38860613          	addi	a2,a2,904 # 1388 <.L742+0x10a0>
+ 146:	89aa                	mv	s3,a0
+ 148:	8a2e                	mv	s4,a1
+ 14a:	00000097          	auipc	ra,0x0
+			14a: R_RISCV_CALL	pm_is_in_wifi_slice_threshold
+			14a: R_RISCV_RELAX	*ABS*
+ 14e:	000080e7          	jalr	ra # 14a <.L988+0x22>
+ 152:	c539                	beqz	a0,1a0 <.L996>
+			152: R_RISCV_RVC_BRANCH	.L996
+ 154:	587c                	lw	a5,116(s0)
+ 156:	5830                	lw	a2,112(s0)
+ 158:	00fa6663          	bltu	s4,a5,164 <.L1016>
+			158: R_RISCV_BRANCH	.L1016
+ 15c:	03479063          	bne	a5,s4,17c <.L997>
+			15c: R_RISCV_BRANCH	.L997
+ 160:	00c9fe63          	bgeu	s3,a2,17c <.L997>
+			160: R_RISCV_BRANCH	.L997
+
+00000164 <.L1016>:
+ 164:	00f44783          	lbu	a5,15(s0)
+ 168:	cb91                	beqz	a5,17c <.L997>
+			168: R_RISCV_RVC_BRANCH	.L997
+ 16a:	000aa783          	lw	a5,0(s5)
+			16a: R_RISCV_LO12_I	g_osi_funcs_p
+			16a: R_RISCV_RELAX	*ABS*
+ 16e:	41360633          	sub	a2,a2,s3
+ 172:	4581                	li	a1,0
+ 174:	1987a783          	lw	a5,408(a5)
+ 178:	4505                	li	a0,1
+ 17a:	9782                	jalr	a5
+
+0000017c <.L997>:
+ 17c:	ec0484e3          	beqz	s1,44 <.L1000>
+			17c: R_RISCV_BRANCH	.L1000
+ 180:	4585                	li	a1,1
+ 182:	4501                	li	a0,0
+ 184:	00000097          	auipc	ra,0x0
+			184: R_RISCV_CALL	pm_go_to_wake
+			184: R_RISCV_RELAX	*ABS*
+ 188:	000080e7          	jalr	ra # 184 <.L997+0x8>
+ 18c:	4785                	li	a5,1
+ 18e:	00a7e463          	bltu	a5,a0,196 <.L1002>
+			18e: R_RISCV_BRANCH	.L1002
+ 192:	00f107a3          	sb	a5,15(sp)
+
+00000196 <.L1002>:
+ 196:	00000097          	auipc	ra,0x0
+			196: R_RISCV_CALL	pm_incr_coex_active_cnt
+			196: R_RISCV_RELAX	*ABS*
+ 19a:	000080e7          	jalr	ra # 196 <.L1002>
+ 19e:	b55d                	j	44 <.L1000>
+			19e: R_RISCV_RVC_JUMP	.L1000
+
+000001a0 <.L996>:
+ 1a0:	ea0482e3          	beqz	s1,44 <.L1000>
+			1a0: R_RISCV_BRANCH	.L1000
+ 1a4:	01240da3          	sb	s2,27(s0)
+ 1a8:	012107a3          	sb	s2,15(sp)
+ 1ac:	b7ed                	j	196 <.L1002>
+			1ac: R_RISCV_RVC_JUMP	.L1002
+
+000001ae <.L995>:
+ 1ae:	4789                	li	a5,2
+ 1b0:	08f91763          	bne	s2,a5,23e <.L1004>
+			1b0: R_RISCV_BRANCH	.L1004
+ 1b4:	00000ab7          	lui	s5,0x0
+			1b4: R_RISCV_HI20	g_osi_funcs_p
+			1b4: R_RISCV_RELAX	*ABS*
+ 1b8:	000aa783          	lw	a5,0(s5) # 0 <pm_tx_data_process>
+			1b8: R_RISCV_LO12_I	g_osi_funcs_p
+			1b8: R_RISCV_RELAX	*ABS*
+ 1bc:	1087a783          	lw	a5,264(a5)
+ 1c0:	9782                	jalr	a5
+ 1c2:	6605                	lui	a2,0x1
+ 1c4:	38860613          	addi	a2,a2,904 # 1388 <.L742+0x10a0>
+ 1c8:	892a                	mv	s2,a0
+ 1ca:	89ae                	mv	s3,a1
+ 1cc:	00000097          	auipc	ra,0x0
+			1cc: R_RISCV_CALL	pm_is_in_wifi_slice_threshold
+			1cc: R_RISCV_RELAX	*ABS*
+ 1d0:	000080e7          	jalr	ra # 1cc <.L995+0x1e>
+ 1d4:	cd39                	beqz	a0,232 <.L1005>
+			1d4: R_RISCV_RVC_BRANCH	.L1005
+ 1d6:	587c                	lw	a5,116(s0)
+ 1d8:	5830                	lw	a2,112(s0)
+ 1da:	00f9e663          	bltu	s3,a5,1e6 <.L1017>
+			1da: R_RISCV_BRANCH	.L1017
+ 1de:	03379063          	bne	a5,s3,1fe <.L1006>
+			1de: R_RISCV_BRANCH	.L1006
+ 1e2:	00c97e63          	bgeu	s2,a2,1fe <.L1006>
+			1e2: R_RISCV_BRANCH	.L1006
+
+000001e6 <.L1017>:
+ 1e6:	00f44783          	lbu	a5,15(s0)
+ 1ea:	cb91                	beqz	a5,1fe <.L1006>
+			1ea: R_RISCV_RVC_BRANCH	.L1006
+ 1ec:	000aa783          	lw	a5,0(s5)
+			1ec: R_RISCV_LO12_I	g_osi_funcs_p
+			1ec: R_RISCV_RELAX	*ABS*
+ 1f0:	41260633          	sub	a2,a2,s2
+ 1f4:	4581                	li	a1,0
+ 1f6:	1987a783          	lw	a5,408(a5)
+ 1fa:	4505                	li	a0,1
+ 1fc:	9782                	jalr	a5
+
+000001fe <.L1006>:
+ 1fe:	00000097          	auipc	ra,0x0
+			1fe: R_RISCV_CALL	pm_dream
+			1fe: R_RISCV_RELAX	*ABS*
+ 202:	000080e7          	jalr	ra # 1fe <.L1006>
+ 206:	cc81                	beqz	s1,21e <.L1009>
+			206: R_RISCV_RVC_BRANCH	.L1009
+ 208:	4585                	li	a1,1
+ 20a:	4501                	li	a0,0
+ 20c:	00000097          	auipc	ra,0x0
+			20c: R_RISCV_CALL	pm_go_to_wake
+			20c: R_RISCV_RELAX	*ABS*
+ 210:	000080e7          	jalr	ra # 20c <.L1006+0xe>
+ 214:	4785                	li	a5,1
+ 216:	00a7e463          	bltu	a5,a0,21e <.L1009>
+			216: R_RISCV_BRANCH	.L1009
+ 21a:	00f107a3          	sb	a5,15(sp)
+
+0000021e <.L1009>:
+ 21e:	000007b7          	lui	a5,0x0
+			21e: R_RISCV_HI20	g_pm_cnt
+			21e: R_RISCV_RELAX	*ABS*
+ 222:	00078793          	mv	a5,a5
+			222: R_RISCV_LO12_I	g_pm_cnt
+			222: R_RISCV_RELAX	*ABS*
+ 226:	4f98                	lw	a4,24(a5)
+ 228:	0705                	addi	a4,a4,1
+ 22a:	cf98                	sw	a4,24(a5)
+
+0000022c <.L1011>:
+ 22c:	e0048ce3          	beqz	s1,44 <.L1000>
+			22c: R_RISCV_BRANCH	.L1000
+ 230:	b79d                	j	196 <.L1002>
+			230: R_RISCV_RVC_JUMP	.L1002
+
+00000232 <.L1005>:
+ 232:	d4f5                	beqz	s1,21e <.L1009>
+			232: R_RISCV_RVC_BRANCH	.L1009
+ 234:	01440da3          	sb	s4,27(s0)
+ 238:	014107a3          	sb	s4,15(sp)
+ 23c:	b7cd                	j	21e <.L1009>
+			23c: R_RISCV_RVC_JUMP	.L1009
+
+0000023e <.L1004>:
+ 23e:	fe0917e3          	bnez	s2,22c <.L1011>
+			23e: R_RISCV_BRANCH	.L1011
+ 242:	e00481e3          	beqz	s1,44 <.L1000>
+			242: R_RISCV_BRANCH	.L1000
+ 246:	505c                	lw	a5,36(s0)
+ 248:	d7b9                	beqz	a5,196 <.L1002>
+			248: R_RISCV_RVC_BRANCH	.L1002
+ 24a:	00000097          	auipc	ra,0x0
+			24a: R_RISCV_CALL	pm_enable_active_timer
+			24a: R_RISCV_RELAX	*ABS*
+ 24e:	000080e7          	jalr	ra # 24a <.L1004+0xc>
+ 252:	b791                	j	196 <.L1002>
+			252: R_RISCV_RVC_JUMP	.L1002
+
+Disassembly of section .text.pm_send_sleep_null_cb:
+
+Disassembly of section .text.pm_send_wake_null_cb:
+
+Disassembly of section .text.pm_on_coex_schm_process_restart:
+
+Disassembly of section .text.pm_on_coex_schm_status_config:
+
+Disassembly of section .text.pm_on_coex_start:
+
+Disassembly of section .wifirxiram.56:
+
+Disassembly of section .wifiextrairam.57:
+
+Disassembly of section .text.pm_on_data_tx_done:
+
+Disassembly of section .text.pm_on_sample_beacon:
+
+Disassembly of section .wifislprxiram.5:
+
+Disassembly of section .wifislprxiram.12:
+
+Disassembly of section .wifislprxiram.55:
+
+Disassembly of section .text.pm_on_probe_resp_rx:
+
+Disassembly of section .text.pm_disconnected_start:
+
+Disassembly of section .text.pm_disconnected_stop:
+
+Disassembly of section .text.pm_tbtt_quick_wake_configure:
+
+Disassembly of section .text.pm_start:
+
+Disassembly of section .text.pm_stop:
+
+Disassembly of section .text.pm_attach:
+
+Disassembly of section .text.pm_deattach:
+
+Disassembly of section .text.pm_set_sleep_type:
+
+Disassembly of section .text.pm_get_sleep_type:
+
+Disassembly of section .text.pm_beacon_monitor_configure:
+
+Disassembly of section .text.pm_update_modem_sleep_default_params:
+
+Disassembly of section .text.pm_update_light_sleep_default_params:
+
+Disassembly of section .text.pm_set_sleep_min_active_time:
+
+Disassembly of section .text.pm_set_keep_alive_time:
+
+Disassembly of section .text.pm_get_keep_alive_time:
+
+Disassembly of section .text.pm_set_sleep_wait_broadcast_data_time:
+
+Disassembly of section .text.pm_scan_lock:
+
+Disassembly of section .text.pm_scan_unlock:
+
+Disassembly of section .text.pm_try_scan_unlock:
+
+Disassembly of section .text.pm_force_scan_unlock:
+
+Disassembly of section .text.pm_get_idle_wait_time:
+
+Disassembly of section .text.pm_enable_sta_disconnected_power_management:
+
+Disassembly of section .text.pm_register_connectionless_wake_window:
+
+Disassembly of section .text.pm_unregister_connectionless_wake_window:
+
+Disassembly of section .text.pm_connectionless_module_set_wake_interval:
+
+Disassembly of section .text.pm_is_hw_beacon_filter_active:
+
+Disassembly of section .iram1.64:
+
+Disassembly of section .wifislprxiram.65:
+
+Disassembly of section .text.pm_get_beacon_duration:
+
+Disassembly of section .text.pm_beacon_add_total_counter:
+
+Disassembly of section .wifislprxiram.28:
+
+Disassembly of section .wifislprxiram.45:
+
+Disassembly of section .wifislprxiram.41:
+
+Disassembly of section .wifislprxiram.52:
+
+Disassembly of section .wifislprxiram.53:
+
+Disassembly of section .text.pm_beacon_add_loss_counter:
+
+Disassembly of section .wifislprxiram.40:
+
+Disassembly of section .text.pm_beacon_loss_info_get:
+
+Disassembly of section .text.pm_beacon_loss_info_clean:
+
+Disassembly of section .text.pm_get_tx_blocks_retention_mask:

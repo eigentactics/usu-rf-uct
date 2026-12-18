@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+<local>     file format elf32-littleriscv
+00000000 <chm_acquire_lock>:
+   0:	1101                	addi	sp,sp,-32
+   2:	c64e                	sw	s3,12(sp)
+   4:	000009b7          	lui	s3,0x0
+			4: R_RISCV_HI20	g_chm
+   8:	0009a783          	lw	a5,0(s3) # 0 <chm_acquire_lock>
+			8: R_RISCV_LO12_I	g_chm
+   c:	cc22                	sw	s0,24(sp)
+   e:	ca26                	sw	s1,20(sp)
+  10:	04c7c703          	lbu	a4,76(a5)
+  14:	c84a                	sw	s2,16(sp)
+  16:	ce06                	sw	ra,28(sp)
+  18:	842a                	mv	s0,a0
+  1a:	892e                	mv	s2,a1
+  1c:	84b2                	mv	s1,a2
+  1e:	cb11                	beqz	a4,32 <.L29>
+			1e: R_RISCV_RVC_BRANCH	.L29
+  20:	04d7c783          	lbu	a5,77(a5)
+  24:	450d                	li	a0,3
+  26:	0287e163          	bltu	a5,s0,48 <.L28>
+			26: R_RISCV_BRANCH	.L28
+  2a:	00000097          	auipc	ra,0x0
+			2a: R_RISCV_CALL	chm_cancel_op
+  2e:	000080e7          	jalr	ra # 2a <chm_acquire_lock+0x2a>
+00000032 <.L29>:
+  32:	0009a783          	lw	a5,0(s3)
+			32: R_RISCV_LO12_I	g_chm
+  36:	4705                	li	a4,1
+  38:	4501                	li	a0,0
+  3a:	04e78623          	sb	a4,76(a5)
+  3e:	048786a3          	sb	s0,77(a5)
+  42:	0127ae23          	sw	s2,28(a5)
+  46:	d384                	sw	s1,32(a5)
+00000048 <.L28>:
+  48:	40f2                	lw	ra,28(sp)
+  4a:	4462                	lw	s0,24(sp)
+  4c:	44d2                	lw	s1,20(sp)
+  4e:	4942                	lw	s2,16(sp)
+  50:	49b2                	lw	s3,12(sp)
+  52:	6105                	addi	sp,sp,32
+  54:	8082                	ret

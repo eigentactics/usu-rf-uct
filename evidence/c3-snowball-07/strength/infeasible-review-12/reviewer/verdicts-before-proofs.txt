@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading proofs/ (2026-12-18)
+Target: libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, member pp.o, section .wifi0iram.11 (ppTxPkt, 0x1ce bytes)
+Domain: post esp_wifi_init()==ESP_OK, default OS adapter/crypto; races, alloc failure, public API, hand-written wifi_init_config_t, peer frames all in domain. Lemma M assumed (g_mesh_is_started == 0).
+
+ppTxPkt 0x16c (bne a0,s2,.L809) taken arm        : APPROVE (never taken)
+ppTxPkt .L809 block 0x1ae-0x1cc                   : APPROVE (never executes)
+ppTxPkt 0x1b0 (bne a0,a5,.L818) both arms         : APPROVE (instruction never executes, so neither arm)
+
+Basis (independently re-derived):
+- pm_tx_data_process (pm.o .wifiextrairam.47) returns {0,1}: exits are 0x6a li a0,0 and .L1000 lbu a0,15(sp).
+  sp+15 is initialised sb zero at 0x18; other stores: 0x192 (a5=1), 0x1a8 (s2, ==1 because bne s2,s4(=1) at 0x12e fell through),
+  0x21a (a5=1), 0x238 (s4, still 1 from 0x12c). The only escape of &sp+15 is 0x3e (arg to esp_mesh_quick_funcs[+0x80]) on the
+  path gated by lbu g_mesh_is_started at 0x4 / beqz at 0x20 -> dead by Lemma M. No other callee receives a stack address.
+- pm_on_data_tx is a pure tail call (auipc t1/jr t1) to pm_tx_data_process -> {0,1}.
+- ppMapTxQueue (pp.o .wifi0iram.65) returns s1 in {0,1}: .L758 li 0; 0xd4 li 0 (+ .L745 li 1); .L746 li 0 / .L745 li 1;
+  .L744 path s1 = 0x2000-masked but then either .L745 (1) or s1 = pm_on_data_tx(...) at 0x150 ({0,1});
+  .L747/.L748/.L759 only entered with s1 == 0 (beqz s1 at 0x110) and keep it 0, or .L745 (1).
+- ppTxPkt: s2 = 1 at 0xcc, preserved across rcGetSched (libpp trc.o), ppCalFrameTimes (ROM 0x400016ac; s-regs saved in rev0/3/101),
+  ppMapTxQueue (saves s2). .L805 (0x16c) referrers: only R_RISCV_RVC_BRANCH at 0xf2 (bnez a0 after the 0xea call); previous insn 0x168 is
+  jr t1 (no fall-through). So a0 at 0x16c is in {1}; bne a0,s2 never taken.
+- .L809 referrers: only R_RISCV_BRANCH at 0x16c; insn before 0x1ae is j .L818 (0x1ac), no fall-through; no reloc in any libpp member against
+  .wifi0iram.11 section symbol or any address in it other than labels listed; no other symbol in section 185 at/inside 0x1ae..0x1cc.
+- ROM binding: ppMapTxQueue appears only commented in eco3.ld/eco7.ld, absent from rom.ld; ppTxPkt only as //comment in rom.ld;
+  pm_on_data_tx / pm_tx_data_process absent from all C3 ld files. Retail-built ELF (local/rate-retail, REV_MIN_FULL=3) places
+  ppTxPkt 0x4038bfba, ppMapTxQueue 0x4038bcdc, pm_tx_data_process/pm_on_data_tx in flash. No other archive under components defines them.
+  ppTxPkt is a direct R_RISCV_CALL so pp_wdev_funcs slots (+172 ppTxPkt, +212 ppMapTxQueue, +328 pm_on_data_tx) cannot alter the map value;
+  ROM readers found: ieee80211_output_process(/_pending_eb rev101) -> +172; ROM ppTxPkt -> +212; ROM ppMapTxQueue -> +328. These are other
+  callers/copies, not feeders of libpp ppTxPkt's a0 at 0x16c.
+- Mechanical check: tools/absint.py (constant-set abstract interpreter over objdump -dr text) gives {0,1},{0,1},{0,1}; 0x1ae/0x1b0 unreached.
+
+Controls (control/control-results.txt): byte-patched objects, re-disassembled, re-analysed:
+  A pm_tx_data_process 0x6a li a0,0 -> li a0,2   : ppMapTxQueue {0,1,2}, .L809/0x1b0 REACHED (caught)
+  B pm_tx_data_process 0x18c li a5,1 -> li a5,2  : sp+15 gets 2, .L809 REACHED (caught)
+  C ppMapTxQueue 0x106 li s1,1 -> li s1,2         : .L809 REACHED (caught)
+  D drop Lemma M                                  : returns TOP, .L809 REACHED (claim depends on Lemma M)

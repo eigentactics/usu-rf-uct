@@ -1,0 +1,168 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ADDR-TAKEN ampdu_dispatch by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch
+ADDR-TAKEN ampdu_dispatch_all by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_all
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_all
+ADDR-TAKEN ampdu_dispatch_as_many_as_possible by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_as_many_as_possible
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_as_many_as_possible
+ADDR-TAKEN ampdu_dispatch_upto by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto
+ADDR-TAKEN cnx_connect_op by [('cnx_connect_to_bss', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_mlme_connect_bss <- cnx_connect_op
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_mlme_connect_bss <- cnx_connect_op
+ADDR-TAKEN cnx_obss_scan_timeout by [('cnx_start_obss_scan', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- scan_pm_offchan <- scan_start <- cnx_obss_scan <- cnx_obss_scan_timeout
+ADDR-TAKEN esp_mesh_parse_beacon by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- esp_mesh_parse_beacon
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- esp_mesh_parse_beacon
+ADDR-TAKEN esp_mesh_parse_ps_ie by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- esp_mesh_ps_duty_cycle_set_process <- esp_mesh_parse_ps_ie
+ADDR-TAKEN esp_mesh_pm_tx_null_process by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- esp_mesh_pm_tx_null_process
+ADDR-TAKEN esp_mesh_ps_duty_cycle_get_process by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- esp_mesh_ps_duty_cycle_set_process <- mesh_nwk_duty_process_remaining <- esp_mesh_ps_duty_cycle_get_process
+ADDR-TAKEN esp_mesh_ps_duty_cycle_set_process by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- esp_mesh_ps_duty_cycle_set_process
+ADDR-TAKEN esp_mesh_root_process_duty_duration_expire by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- esp_mesh_ps_duty_cycle_set_process <- mesh_nwk_duty_process_remaining <- esp_mesh_root_process_duty_duration_expire
+ADDR-TAKEN esp_wifi_ftm_end_session_local by [('esp_wifi_ftm_end_session', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_abort <- ftm_initiator_end_session_local <- esp_wifi_ftm_end_session_local
+ADDR-TAKEN esp_wifi_send_deauth_local by [('esp_wifi_internal_issue_disconnect', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- esp_wifi_deauthenticate_internal <- esp_wifi_send_deauth_local
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- esp_wifi_deauthenticate_internal <- esp_wifi_send_deauth_local
+ADDR-TAKEN hostap_input by [('net80211_softap_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- hostap_recv_ctl <- hostap_input
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- hostap_recv_ctl <- hostap_input
+ADDR-TAKEN ieee80211_ampdu_age_handle by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_ampdu_age_bss.isra.0 <- ieee80211_ampdu_age_all <- ieee80211_ampdu_age_handle
+ADDR-TAKEN ieee80211_ampdu_reorder by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ieee80211_ampdu_reorder
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ieee80211_ampdu_reorder
+ADDR-TAKEN ieee80211_ap_sa_query_timeout by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- ap_sa_query_timeout_process <- ieee80211_ap_sa_query_timeout
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- ap_sa_query_timeout_process <- ieee80211_ap_sa_query_timeout
+ADDR-TAKEN ieee80211_ap_try_sa_query by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- ap_sa_query_timeout_process <- ap_try_sa_query_process <- ieee80211_ap_try_sa_query
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- ap_sa_query_timeout_process <- ap_try_sa_query_process <- ieee80211_ap_try_sa_query
+ADDR-TAKEN ieee80211_assoc by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- cnx_assoc_timeout_process <- ieee80211_assoc
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- cnx_assoc_timeout_process <- ieee80211_assoc
+ADDR-TAKEN ieee80211_auth by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- cnx_auth_timeout_process <- ieee80211_auth
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- cnx_auth_timeout_process <- ieee80211_auth
+ADDR-TAKEN ieee80211_beacon by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- ieee80211_beacon
+ADDR-TAKEN ieee80211_csa by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_mlme_connect_bss <- cnx_connect_op <- cnx_connect_to_bss <- cnx_csa_fn_process <- ieee80211_csa
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_mlme_connect_bss <- cnx_connect_op <- cnx_connect_to_bss <- cnx_csa_fn_process <- ieee80211_csa
+ADDR-TAKEN ieee80211_ftm_req_timeout by [('ieee80211_register_ftm_timer', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ieee80211_ftm_req_timeout_process <- ieee80211_ftm_req_timeout
+ADDR-TAKEN ieee80211_ftm_request_txcb by [('ieee80211_ftm_attach', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_abort <- ieee80211_ftm_request_txcb
+ADDR-TAKEN ieee80211_handshake by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- cnx_handshake_timeout_process <- ieee80211_handshake
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- cnx_handshake_timeout_process <- ieee80211_handshake
+ADDR-TAKEN ieee80211_hostap_handle by [('ieee80211_register_hostap_timer', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- hostap_handle_timer_process <- ieee80211_hostap_handle
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- hostap_handle_timer_process <- ieee80211_hostap_handle
+ADDR-TAKEN ieee80211_probe_send by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- mgd_probe_send_timeout_process <- ieee80211_probe_send
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- mgd_probe_send_timeout_process <- ieee80211_probe_send
+ADDR-TAKEN ieee80211_recv_mesh_duty_signaling by [('esp_mesh_quick_funcs_init', 'libmesh')]
+     pm_stop <- esp_mesh_ps_duty_cycle_set_process <- esp_mesh_parse_ps_ie <- ieee80211_recv_mesh_duty_signaling
+ADDR-TAKEN ieee80211_scan_enter_op_chan by [('.data.g_timer_info', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- scan_pm_offchan <- scan_enter_oper_channel_process <- ieee80211_scan_enter_op_chan
+ADDR-TAKEN ieee80211_sta_retry_assoc by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_retry_assoc <- ieee80211_sta_retry_assoc
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_retry_assoc <- ieee80211_sta_retry_assoc
+ADDR-TAKEN ieee80211_sta_sa_query_timeout by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_sa_query_process_timeout <- ieee80211_sta_sa_query_timeout
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_sa_query_process_timeout <- ieee80211_sta_sa_query_timeout
+ADDR-TAKEN ieee80211_sta_try_sa_query by [('.data.g_timer_info', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_sa_query_process_timeout <- sta_try_sa_query_process <- ieee80211_sta_try_sa_query
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_sa_query_process_timeout <- sta_try_sa_query_process <- ieee80211_sta_try_sa_query
+ADDR-TAKEN public_recv_action_ftm_resp by [('ieee80211_ftm_attach', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- public_recv_action_ftm_resp
+ADDR-TAKEN roc_op_start by [('roc_sess_handler', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_abort <- ftm_initiator_offchan_negotiate_sess <- roc_op_start
+ADDR-TAKEN sta_input by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input
+ADDR-TAKEN sta_recv_ctl by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- sta_recv_ctl
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- ampdu_dispatch <- ampdu_dispatch_upto <- ieee80211_process_bar_info <- ieee80211_recv_bar <- sta_recv_ctl
+ADDR-TAKEN sta_recv_mgmt by [('net80211_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt
+ADDR-TAKEN sta_rx_cb by [('wifi_create_sta', 'libnet80211')]
+     pm_stop <- cnx_beacon_timeout_process <- sta_recv_mgmt <- sta_input <- sta_rx_cb
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- sta_recv_mgmt <- sta_input <- sta_rx_cb
+ADDR-TAKEN wapi_sm_rx_pkt by [('wapi_sm_init', 'libwapi')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- esp_wifi_deauthenticate_internal <- wapi_sm_rx_pkt
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- esp_wifi_deauthenticate_internal <- wapi_sm_rx_pkt
+ADDR-TAKEN wifi_action_tx_process by [('esp_now_switch_channel_tx', 'libespnow'), ('esp_wifi_action_tx_req', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_action_tx_req <- wifi_action_tx_process
+ADDR-TAKEN wifi_ap_remove_sta_node_process by [('esp_mesh_map_deauth', 'libnet80211'), ('esp_wifi_ap_deauth_internal', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_ap_remove_sta_node_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_ap_remove_sta_node_process
+ADDR-TAKEN wifi_connect_process by [('esp_wifi_connect_internal', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- scan_pm_offchan <- scan_start <- cnx_sta_connect_cmd <- ieee80211_sta_connect <- wifi_connect_process
+ADDR-TAKEN wifi_deauth_sta_process by [('esp_wifi_deauth_sta', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_deauth_sta_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_deauth_sta_process
+ADDR-TAKEN wifi_disconnect_process by [('esp_wifi_disconnect_internal', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process
+ADDR-TAKEN wifi_ftm_start_initiator_process by [('esp_wifi_ftm_initiate_session', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_abort <- ftm_start_initiator_local <- wifi_ftm_start_initiator_process
+ADDR-TAKEN wifi_init_process by [('esp_wifi_init_internal', 'libnet80211')]
+     pm_attach <- ic_init <- wifi_lmac_init <- wifi_init_process
+ADDR-TAKEN wifi_mesh_ie_set_progress by [('esp_wifi_vnd_mesh_set', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- ieee80211_vnd_mesh_quick_set <- wifi_mesh_ie_set_progress
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- ieee80211_vnd_mesh_quick_set <- wifi_mesh_ie_set_progress
+ADDR-TAKEN wifi_mesh_sta_disassoc_progress by [('esp_mesh_sta_disassoc', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_mesh_sta_disassoc <- wifi_mesh_sta_disassoc_progress
+ADDR-TAKEN wifi_restart_process by [('esp_wifi_restart', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- wifi_restart_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- wifi_restart_process
+ADDR-TAKEN wifi_roc_process by [('esp_now_remain_on_channel', 'libespnow'), ('esp_wifi_remain_on_channel', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- wifi_roc_process
+ADDR-TAKEN wifi_scan_start_process by [('esp_wifi_promiscuous_scan_start', 'libnet80211'), ('esp_wifi_scan_start', 'libnet80211')]
+     pm_off_channel <- pm_offchan_ready_or_defer <- scan_pm_offchan <- scan_start <- cnx_sta_scan_cmd <- ieee80211_sta_scan <- wifi_scan_start_process
+ADDR-TAKEN wifi_send_mgmt_frame by [('esp_wifi_send_mgmt_frm_internal', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_send_mgmt_frame
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_send_mgmt_frame
+ADDR-TAKEN wifi_set_band_mode_process by [('esp_wifi_set_band_mode', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_band_mode_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_band_mode_process
+ADDR-TAKEN wifi_set_bw_process by [('esp_wifi_set_bandwidth', 'libnet80211'), ('esp_wifi_set_bandwidths', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_bw_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_bw_process
+ADDR-TAKEN wifi_set_country by [('esp_wifi_set_country', 'libnet80211'), ('esp_wifi_set_country_code', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_check_home_channel <- wifi_set_country
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_check_home_channel <- wifi_set_country
+ADDR-TAKEN wifi_set_mac_process by [('esp_wifi_set_mac', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_mac_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_mac_process
+ADDR-TAKEN wifi_set_mode_process by [('esp_wifi_set_mode', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_stop_old_mode <- wifi_set_mode_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_stop_old_mode <- wifi_set_mode_process
+ADDR-TAKEN wifi_set_protocol_process by [('esp_wifi_set_protocol', 'libnet80211'), ('esp_wifi_set_protocols', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_protocol_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_set_protocol_process
+ADDR-TAKEN wifi_softap_stop by [('net80211_softap_funcs_init', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_softap_stop
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_auth_construct <- ieee80211_send_mgmt <- wifi_softap_stop
+ADDR-TAKEN wifi_sta_connect_internal_process by [('esp_wifi_sta_connect_internal', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_mlme_connect_bss <- cnx_connect_op <- cnx_connect_to_bss <- cnx_do_handoff_internal <- wifi_sta_connect_internal_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_mlme_connect_bss <- cnx_connect_op <- cnx_connect_to_bss <- cnx_do_handoff_internal <- wifi_sta_connect_internal_process
+ADDR-TAKEN wifi_stop_process by [('esp_wifi_stop', 'libnet80211')]
+     pm_stop <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_stop_process
+     pm_off_channel <- pm_offchan_ready_or_defer <- offchan_roc_req <- ftm_initiator_session_end <- ftm_initiator_on_disconnect <- cnx_sta_leave <- ieee80211_sta_new_state <- ieee80211_sta_disconnect <- _do_wifi_disconnect <- wifi_disconnect_process <- wifi_station_stop <- _do_wifi_stop <- wifi_stop_process

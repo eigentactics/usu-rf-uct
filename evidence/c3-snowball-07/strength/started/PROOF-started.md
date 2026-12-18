@@ -4,7 +4,19 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Package 3: `started` (`g_pm+14`) is non-zero whenever `pm_coex_tbtt_process` tests it (libpp `pm_coex.o`)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. Domain: the class A
+Approved by independent review 11 (`../infeasible-review-11/REVIEW.md`); this version adds the
+review's required amendments. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18.
+
+**Assumes default task priorities** (coordinator ruling: proofs that rely on task priorities or kernel
+config are accepted under the pinned default sdkconfig):
+- `configMAX_PRIORITIES` 25;
+- `ppTask` 23;
+- `esp_timer` 22 (`ESP_TASK_TIMER_PRIO`);
+- BT controller 23 (`ESP_TASK_BT_CONTROLLER_PRIO`);
+- `configUSE_TIME_SLICING` 1 and a single core.
+
+It also assumes `CONFIG_ESP_COEX_GPIO_DEBUG` at its default (n). With it enabled, the conclusion
+still holds (part D). Domain: the class A
 sentence (default OS adapter). Concurrency races are in domain (ruling 1). This package therefore
 argues about every task and interrupt context, not only about one call path.
 
@@ -89,11 +101,38 @@ OS-adapter slot 236 (`_timer_setfn` = `ets_timer_setfn`, `ESP_TIMER_TASK` dispat
 `started-scan.json` (`setfn_callbacks`) lists 87 functions whose address is taken next to a slot-236
 call. That list is a superset: it also catches tx and action callbacks registered beside a timer.
 - Following direct calls only, one of them reaches a pm writer: `cnx_obss_scan_timeout` →
-  `pm_off_channel`. Its paths into table-dispatched code are:
+  `pm_off_channel`. Review 11 enumerated every non-OS-adapter indirect call in that callback's closure
+  and expanded it with each call's possible targets (`../infeasible-review-11/reviewer/indirect-esptimer*.txt`,
+  `fwd-esptimer-expanded.txt`). None of the following reaches `pm_stop` or `pm_attach`:
+  - `scan_done`'s done callback (`jalr s4`): `cnx_start_handoff_cb`, `cnx_obss_scan_done_cb`,
+    `scan_done_restore_mac_wrapper`, or an application callback from
+    `esp_wifi_promiscuous_scan_start`. An application callback uses only public APIs, which post to
+    `ppTask` when called outside it.
+  - `pm_offchan_execute_ready_cb` (`g_offchan_ready_cb`): `scan_start_handler`, `roc_sess_handler`,
+    `offchan_action_tx_sess_handler`.
+  - `chm_change_channel` (`g_chm`+20 start callback, status 0): `scan_op_start`, `roc_op_start`,
+    `offchan_txop_start`, `cnx_probe_rc`. `cnx_connect_op` is installed as a start callback only by
+    `cnx_connect_to_bss`, which is not in the `esp_timer` closure.
+  - `chm_end_op` (`g_chm`+24): `scan_op_end`, `roc_op_end`, `offchan_txop_end`.
+  - The ROC user callback at +16 (`roc_op_end`/`roc_sess_handler`): ftm, espnow and application
+    callbacks.
+  - `cnx_do_handoff` → `g_ic`+436, the ESP-IDF `wpa_funcs` `wpa_sta_disconnected_cb` and
+    `wpa_sta_connect`. They read; no deauth.
+  - `pm_send_nullfunc` → `ieee80211_pm_tx_null_process`.
+  - `pp_process_hmac_waiting_txq` → `ieee80211_output_process`.
+
+  The cases already covered here:
   - `chm_cancel_op`/`chm_end_op`, whose callbacks it invokes with status 4. Among chm callbacks only
     `cnx_connect_op` reaches `pm_stop`, and not on status 4.
   - `pm_tx_null_data_done_process` 0x44. Its call to mesh slot 132 is behind `g_mesh_is_started`
     (0x26), which is always 0 (lemma M, review 09).
+- **Other contexts named.**
+  - **Mesh:** the mesh task and the mesh timers (`esp_mesh_nwk_task_init`) appear in `setfn_callbacks`
+    and reach no writer.
+  - **Other OS-adapter timer callbacks** (pm/pp): post to `ppTask` (`pp_timer_process`).
+  - **Interrupt:** `wDev_ProcessFiq` posts only.
+  - **Coex callbacks** (`esp_wifi_internal_on_coex_*`): IPC.
+  - **The tx path** from application or tcpip tasks: no writer in its closure (review 11, step 3).
 - No ESP-IDF-declared `esp_wifi`/`esp_mesh`/`esp_now`/`esp_smartconfig`/`esp_coex` function is a
   direct-call ancestor of any `started` or `on_channel` writer.
 - No function in that ancestor set is an interrupt handler.
@@ -113,6 +152,15 @@ So `pm_stop` runs only in `ppTask`.
   - `ppTask` may block in that window: `pm_dream` reaches `wifi_rf_phy_enable` → `esp_phy_enable`,
     which takes `s_phy_access_lock`. That doesn't matter, because no other task runs a clearer.
   - `wifi_api_lock` skips its mutex in the Wi-Fi task (0x22 `bnez` on `current_task_is_wifi_task`).
+  - **Indirect calls in the window that don't go through the OS adapter:**
+    - `ptr_beacon_offset_funcs` slots +12/+16/+36: the beacon-offset functions or their `empty_func`
+      stand-ins. They reach no writer.
+    - The `wifi_gpio_debug` hook, the pointer stored by `wifi_set_gpio_debug_cb`. Its only caller in
+      the archives or ESP-IDF is `esp_coexist_debug_init` (`components/esp_coex/src/coexist_debug.c`),
+      which registers ESP-IDF's `wifi_set_gpio_debug(int evt, coex_gpio_debug_sig_t sig)`. That
+      function only writes GPIO.
+      - That code is compiled only under `CONFIG_ESP_COEX_GPIO_DEBUG` (default n).
+      - Under the default sdkconfig the hook stays NULL and `wifi_gpio_debug` returns (0x8 `beqz` → 0xc `ret`).
 - **0x11e.** The calls between 0xfe and 0x11e are `hal_pm_unblock_txq` and
   `ppCheckTxConnTrafficIdle`.
   - They reach only `lmacGetTxFrame`, `ppCheckIsConnTraffic` and `__ctzsi2`. None of the five has an
@@ -120,8 +168,15 @@ So `pm_stop` runs only in `ppTask`.
   - Writers of +15 (`fieldflow.py`): `pm_off_channel`, `pm_on_channel`, `pm_disconnected_start`,
     `pm_start` and `pm_attach`. They run in `ppTask`, or in the `esp_timer` task (priority 22,
     through `cnx_obss_scan_timeout` and the chm callbacks it cancels).
-  - `ppTask` runs at priority 23 (`pp_create_task` 0x148), and the ESP32-C3 has one core. Neither the
-    timer task nor any context that runs a writer can preempt it in a window where it does not block.
+  - `ppTask` runs at priority 23 (`pp_create_task` 0x148), and the ESP32-C3 has one core. In a window
+    where `ppTask` does not block, only an interrupt or a task at priority 23 or higher can run.
+    - **The BT controller task** (priority 23, time-sliced with `ppTask`) is the one ESP-IDF task that
+      can preempt there. It reaches no writer of +15.
+    - **Application tasks at 23 or 24** reach the Wi-Fi code only through public APIs, which post
+      through `ieee80211_ioctl`.
+    - **The interrupt** (`wDev_ProcessFiq`) posts only.
+    - **`esp_timer`** (22) cannot run while `ppTask` is ready.
+
     So +15 is the value 0xfe tested.
 
 ## Files

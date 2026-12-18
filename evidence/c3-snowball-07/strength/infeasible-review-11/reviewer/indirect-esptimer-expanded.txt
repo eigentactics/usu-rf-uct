@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+chm_cancel_op                            jr a5  <=  lw a5,28(a4)  | lw a4,0(s0) g_chm | lui s0,0x0 g_chm
+chm_change_channel                       jalr s4  <=  lw s4,20(s0)  | lw s0,0(s2) g_chm | lui s2,0x0 g_chm
+chm_end_op                               jr a5  <=  mv a5,s2  | lw s2,24(s0)  | lw s0,0(a5) g_chm | lui a5,0x0 g_chm
+cnx_do_handoff                           jalr a5  <=  lw a5,16(a5)  | lw a5,436(s1)  | mv s1,s1 g_ic | lui s1,0x0 g_ic
+cnx_do_handoff                           jalr a5  <=  lw a5,8(a5)  | lw a5,436(s1)  | mv s1,s1 g_ic | lui s1,0x0 g_ic
+esf_buf_alloc                            jr a5  <=  lw a5,0(a5)  | add a5,a5,a4 
+esf_buf_recycle                          jr a5  <=  lw a5,0(a5)  | add a5,a5,a4 
+ieee80211_crypto_bip_encrypt             jalr a4  <=  lw a4,24(s1)  | mv s1,s1 .LANCHOR2 | lui s1,0x0 .LANCHOR2
+ieee80211_crypto_bip_encrypt             jalr a7  <=  lw a7,36(s1)  | mv s1,s1 .LANCHOR2 | lui s1,0x0 .LANCHOR2
+ieee80211_crypto_encap                   jalr a5  <=  lw a5,16(a5)  | lw a5,160(s0)  | lw s0,0(a5)  | add a5,a5,a4 
+ieee80211_send_action                    jr a5  <=  lw a5,0(a5) .LANCHOR1 | lui a5,0x0 .LANCHOR1
+phy_11p_set                              jalr a6  <=  jalr a6 
+pm_go_to_wake                            jalr a5  <=  lw a5,140(a5) esp_mesh_quick_funcs+0x8c | lui a5,0x0 esp_mesh_quick_funcs+0x8c
+pm_offchan_execute_ready_cb              jr a4  <=  lw a4,0(s0)  | mv s0,s0 .LANCHOR8 | lui s0,0x0 .LANCHOR8
+pm_send_nullfunc                         jalr a5  <=  lw a5,0(a5) .LANCHOR5 | lui a5,0x0 .LANCHOR5
+pm_tx_data_process                       jalr a5  <=  lw a5,128(a5) esp_mesh_quick_funcs+0x80 | lui a5,0x0 esp_mesh_quick_funcs+0x80
+pm_tx_null_data_done_process             jalr a5  <=  lw a5,132(a5) esp_mesh_quick_funcs+0x84 | lui a5,0x0 esp_mesh_quick_funcs+0x84
+pp_post                                  jalr a5  <=  jalr a5 
+pp_process_hmac_waiting_txq              jr a5  <=  lw a5,0(a5) g_net80211_tx_func | lui a5,0x0 g_net80211_tx_func
+rcUpdateRate                             jalr a5  <=  lw a5,116(s0)  | mv s0,a0 
+roc_op_end                               jalr a5  <=  lw a5,16(s0)  | mv s0,s2 .LANCHOR0 | lui s2,0x0 .LANCHOR0
+roc_sess_handler                         jalr a5  <=  lw a5,16(s1)  | mv s1,s2 .LANCHOR0 | lui s2,0x0 .LANCHOR0
+rom_set_tx_gain_mem                      jalr a5  <=  lw a5,236(a4)  | jalr a4 
+rssi_margin                              jr a4  <=  lw a4,0(a0)  | add a0,a0,a4 
+scan_done                                jalr s4  <=  lw s4,40(sp)  | addi sp,sp,-64 
+scan_pm_offchan                          jalr s0  <=  mv s0,a0 
+wifi_gpio_debug                          jr a5  <=  lw a5,0(a5) .LANCHOR0 | lui a5,0x0 .LANCHOR0
+wifi_set_rmac_timer                      jalr a5  <=  jr a5 
+wifi_set_rx_policy                       jr a5  <=  lw a5,0(a5)  | add a5,a5,a4 

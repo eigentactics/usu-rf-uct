@@ -12768,6 +12768,60 @@
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer decoded the jump table from .rela.rodata (with a mutation control), checked every ROM load of slot 396 and the vector, and scanned descriptor writes in flash and ROM; approved 0xa8 (taken) and 0x166 (fall-through only)."
       }
+    ],
+    "ppTxPkt": [
+      {
+        "archive": "libpp.a",
+        "site": "0x16c",
+        "argument": "bne a0,s2,.L809 with s2 = 1 (0xcc) and a0 = ppMapTxQueue's return (direct call at 0xea): the taken arm needs map not in {0,1}. ppMapTxQueue returns only 0 or 1 to ppTxPkt: its only data-dependent return is pm_on_data_tx(...,1) -> pm_tx_data_process, which returns 0 or the stack byte sp+15, written only with 0/1 off the mesh path; the byte's address escapes only to the mesh callee behind g_mesh_is_started. DEPENDS ON LEMMA M (g_mesh_is_started is 0 for the whole run; infeasible-review-09). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/txmap/PROOF-txmap.md; evidence/c3-snowball-07/strength/infeasible-review-12/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-12",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the value sets with a constant-set abstract interpreter (absint.py) over the retail objects; 3 byte-patch mutations caught; dropping lemma M makes the arms reachable (dependency shown); checked every relocation for .L809 referrers and ppTxPkt's ROM binding."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x1b0",
+        "argument": "li a5,2; bne a0,a5 at 0x1b0 lies in .L809 (0x1ae), entered only by the taken arm of 0x16c (every libpp relocation checked; 0x1ac is j .L818): never executed, both arms. ppMapTxQueue returns only 0 or 1 to ppTxPkt: its only data-dependent return is pm_on_data_tx(...,1) -> pm_tx_data_process, which returns 0 or the stack byte sp+15, written only with 0/1 off the mesh path; the byte's address escapes only to the mesh callee behind g_mesh_is_started. DEPENDS ON LEMMA M (g_mesh_is_started is 0 for the whole run; infeasible-review-09). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/txmap/PROOF-txmap.md; evidence/c3-snowball-07/strength/infeasible-review-12/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-12",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the value sets with a constant-set abstract interpreter (absint.py) over the retail objects; 3 byte-patch mutations caught; dropping lemma M makes the arms reachable (dependency shown); checked every relocation for .L809 referrers and ppTxPkt's ROM binding."
+      }
+    ],
+    "pm_coex_tbtt_process": [
+      {
+        "archive": "libpp.a",
+        "site": "0x7c",
+        "argument": "lbu 14(s0)==0 -> 0x8a: started is non-zero on entry. started (g_pm+14) is cleared only by pm_stop and pm_attach's memset, both of which run only in ppTask (every call-graph root classified; esp_timer-task callbacks, including every indirect call in cnx_obss_scan_timeout's closure, reach neither); the only caller pm_tbtt_process tests started at 0x32/0x36 and runs only in ppTask, and nothing it calls before the test site reaches a clearer. ASSUMES DEFAULT TASK PRIORITIES (configMAX_PRIORITIES 25; ppTask 23; esp_timer 22; BT controller 23) and default CONFIG_ESP_COEX_GPIO_DEBUG=n (pinned default sdkconfig, coordinator ruling). Also depends on lemma M. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/started/PROOF-started.md; evidence/c3-snowball-07/strength/infeasible-review-11/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-11",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the +14/+15 writers (gpmflow, IPA), built its own reverse-reference database over the 17 archives, classified every context (ppTask, BT controller, esp_timer, mesh, ISR, app tasks) and expanded every non-adapter indirect call in the esp_timer closure; graph-plant, asm-plant and positive controls pass. Approved all 3 sites, with documentation amendments (folded in)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0xf8",
+        "argument": "lbu 14(s0)==0 -> 0x106: started is non-zero on entry. started (g_pm+14) is cleared only by pm_stop and pm_attach's memset, both of which run only in ppTask (every call-graph root classified; esp_timer-task callbacks, including every indirect call in cnx_obss_scan_timeout's closure, reach neither); the only caller pm_tbtt_process tests started at 0x32/0x36 and runs only in ppTask, and nothing it calls before the test site reaches a clearer. ASSUMES DEFAULT TASK PRIORITIES (configMAX_PRIORITIES 25; ppTask 23; esp_timer 22; BT controller 23) and default CONFIG_ESP_COEX_GPIO_DEBUG=n (pinned default sdkconfig, coordinator ruling). Also depends on lemma M. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/started/PROOF-started.md; evidence/c3-snowball-07/strength/infeasible-review-11/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-11",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the +14/+15 writers (gpmflow, IPA), built its own reverse-reference database over the 17 archives, classified every context (ppTask, BT controller, esp_timer, mesh, ISR, app tasks) and expanded every non-adapter indirect call in the esp_timer closure; graph-plant, asm-plant and positive controls pass. Approved all 3 sites, with documentation amendments (folded in)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x11e",
+        "argument": "lbu 15(s0)==0 -> 0x13a: with started non-zero the path passed 0xfe with on_channel non-zero; between 0xfe and 0x11e ppTask runs only hal_pm_unblock_txq and ppCheckTxConnTrafficIdle (no OS adapter, no indirect calls), so only an ISR or a priority>=23 task could interleave, and none runs an on_channel writer (BT controller included). ASSUMES DEFAULT TASK PRIORITIES (configMAX_PRIORITIES 25; ppTask 23; esp_timer 22; BT controller 23) and default CONFIG_ESP_COEX_GPIO_DEBUG=n (pinned default sdkconfig, coordinator ruling). Also depends on lemma M. Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/started/PROOF-started.md; evidence/c3-snowball-07/strength/infeasible-review-11/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-11",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the +14/+15 writers (gpmflow, IPA), built its own reverse-reference database over the 17 archives, classified every context (ppTask, BT controller, esp_timer, mesh, ISR, app tasks) and expanded every non-adapter indirect call in the esp_timer closure; graph-plant, asm-plant and positive controls pass. Approved all 3 sites, with documentation amendments (folded in)."
+      }
     ]
   }
 }

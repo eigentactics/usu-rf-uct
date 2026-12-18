@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+ANCESTORS 31
+== address-taken frontier
+ADDR lmacDiscardAgedMSDU                           by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacDiscardMSDU                               by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacEndFrameExchangeSequence                  by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacEndRetryAMPDUFail                         by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacProcessCollisions_task                    by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacProcessTxComplete                         by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacProcessTxTimeout                          by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacRecycleMPDU                               by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacRetryTxFrame                              by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacTxDone                                    by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR lmacTxFrame                                   by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppProcTxCallback                              by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppProcTxDone                                  by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppProcessTxQ                                  by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppReSendBar                                   by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppRecycleAmpdu                                by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppResortTxAMPDU                               by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+ADDR ppTask                                        by pp_create_task                           R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/pp.o
+ADDR ppTask                                        by wdev_funcs_init                          R_RISCV_HI20 esp_wifi_lib_esp32c3_libpp/wdev.o
+== no in-archive refs (entry from IDF source / ROM / linker)
+NOREF lmacProcessTBSuccess

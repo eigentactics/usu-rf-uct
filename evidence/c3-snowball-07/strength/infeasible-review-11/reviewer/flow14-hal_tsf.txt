@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+obj=pp/hal_tsf.o syms=['g_pm'] target=0xe width=2
+  ESCAPE_ARG   1
+ESCAPE_ARG   .wifislpiram.8                                              1e call hal_get_sta_tsf a5=[('HI', 280)]

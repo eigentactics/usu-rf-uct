@@ -1,0 +1,224 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+<local>     file format elf32-littleriscv
+00000000 <cnx_connect_op>:
+   0:	7139                	addi	sp,sp,-64
+   2:	da26                	sw	s1,52(sp)
+   4:	000004b7          	lui	s1,0x0
+			4: R_RISCV_HI20	g_ic
+   8:	de06                	sw	ra,60(sp)
+   a:	dc22                	sw	s0,56(sp)
+   c:	d84a                	sw	s2,48(sp)
+   e:	842a                	mv	s0,a0
+  10:	892e                	mv	s2,a1
+  12:	00048493          	mv	s1,s1
+			12: R_RISCV_LO12_I	g_ic
+  16:	d402                	sw	zero,40(sp)
+  18:	d602                	sw	zero,44(sp)
+  1a:	00000097          	auipc	ra,0x0
+			1a: R_RISCV_CALL	chm_release_lock
+  1e:	000080e7          	jalr	ra # 1a <cnx_connect_op+0x1a>
+  22:	1fd4c783          	lbu	a5,509(s1) # 1fd <.L481+0x1>
+  26:	1fe4c503          	lbu	a0,510(s1)
+  2a:	ce3e                	sw	a5,28(sp)
+  2c:	00000097          	auipc	ra,0x0
+			2c: R_RISCV_CALL	ieee80211_cipher_name
+  30:	000080e7          	jalr	ra # 2c <cnx_connect_op+0x2c>
+  34:	47f2                	lw	a5,28(sp)
+  36:	000006b7          	lui	a3,0x0
+			36: R_RISCV_HI20	.LANCHOR3
+  3a:	882a                	mv	a6,a0
+  3c:	874a                	mv	a4,s2
+  3e:	00068693          	mv	a3,a3
+			3e: R_RISCV_LO12_I	.LANCHOR3
+  42:	4611                	li	a2,4
+  44:	4591                	li	a1,4
+  46:	4505                	li	a0,1
+  48:	00000097          	auipc	ra,0x0
+			48: R_RISCV_CALL	wifi_log
+  4c:	000080e7          	jalr	ra # 48 <cnx_connect_op+0x48>
+  50:	16091d63          	bnez	s2,1ca <.L54>
+			50: R_RISCV_BRANCH	.L54
+  54:	4501                	li	a0,0
+  56:	00000097          	auipc	ra,0x0
+			56: R_RISCV_CALL	ic_del_key
+  5a:	000080e7          	jalr	ra # 56 <cnx_connect_op+0x56>
+  5e:	4505                	li	a0,1
+  60:	00000097          	auipc	ra,0x0
+			60: R_RISCV_CALL	ic_del_key
+  64:	000080e7          	jalr	ra # 60 <cnx_connect_op+0x60>
+  68:	4511                	li	a0,4
+  6a:	00000097          	auipc	ra,0x0
+			6a: R_RISCV_CALL	ic_del_key
+  6e:	000080e7          	jalr	ra # 6a <cnx_connect_op+0x6a>
+  72:	4515                	li	a0,5
+  74:	00000097          	auipc	ra,0x0
+			74: R_RISCV_CALL	ic_del_key
+  78:	000080e7          	jalr	ra # 74 <cnx_connect_op+0x74>
+  7c:	4501                	li	a0,0
+  7e:	00000097          	auipc	ra,0x0
+			7e: R_RISCV_CALL	ic_del_ptk_and_gtk_alg
+  82:	000080e7          	jalr	ra # 7e <cnx_connect_op+0x7e>
+  86:	13444503          	lbu	a0,308(s0)
+  8a:	00000097          	auipc	ra,0x0
+			8a: R_RISCV_CALL	clear_ic_key
+  8e:	000080e7          	jalr	ra # 8a <cnx_connect_op+0x8a>
+  92:	4501                	li	a0,0
+  94:	00000097          	auipc	ra,0x0
+			94: R_RISCV_CALL	clear_ic_key
+  98:	000080e7          	jalr	ra # 94 <cnx_connect_op+0x94>
+  9c:	4505                	li	a0,1
+  9e:	00000097          	auipc	ra,0x0
+			9e: R_RISCV_CALL	clear_ic_key
+  a2:	000080e7          	jalr	ra # 9e <cnx_connect_op+0x9e>
+  a6:	4515                	li	a0,5
+  a8:	00000097          	auipc	ra,0x0
+			a8: R_RISCV_CALL	clear_ic_key
+  ac:	000080e7          	jalr	ra # a8 <cnx_connect_op+0xa8>
+  b0:	1fd4c703          	lbu	a4,509(s1)
+  b4:	4785                	li	a5,1
+  b6:	06f70763          	beq	a4,a5,124 <.L56>
+			b6: R_RISCV_BRANCH	.L56
+  ba:	000006b7          	lui	a3,0x0
+			ba: R_RISCV_HI20	.LANCHOR4
+  be:	00068693          	mv	a3,a3
+			be: R_RISCV_LO12_I	.LANCHOR4
+  c2:	4611                	li	a2,4
+  c4:	4591                	li	a1,4
+  c6:	4505                	li	a0,1
+  c8:	00000097          	auipc	ra,0x0
+			c8: R_RISCV_CALL	wifi_log
+  cc:	000080e7          	jalr	ra # c8 <cnx_connect_op+0xc8>
+  d0:	2744a783          	lw	a5,628(s1)
+  d4:	c791                	beqz	a5,e0 <.L57>
+			d4: R_RISCV_RVC_BRANCH	.L57
+  d6:	4b9c                	lw	a5,16(a5)
+  d8:	c781                	beqz	a5,e0 <.L57>
+			d8: R_RISCV_RVC_BRANCH	.L57
+  da:	00440513          	addi	a0,s0,4
+  de:	9782                	jalr	a5
+000000e0 <.L57>:
+  e0:	57fd                	li	a5,-1
+  e2:	12f40aa3          	sb	a5,309(s0)
+  e6:	12f40ba3          	sb	a5,311(s0)
+  ea:	12f41c23          	sh	a5,312(s0)
+  ee:	12f40d23          	sb	a5,314(s0)
+000000f2 <.L58>:
+  f2:	00000097          	auipc	ra,0x0
+			f2: R_RISCV_CALL	scan_get_type
+  f6:	000080e7          	jalr	ra # f2 <.L58>
+  fa:	000017b7          	lui	a5,0x1
+			fa: R_RISCV_HI20	g_cnxMgr+0xfe4
+  fe:	fe47a783          	lw	a5,-28(a5) # fe4 <.L1233+0xa62>
+			fe: R_RISCV_LO12_I	g_cnxMgr+0xfe4
+ 102:	cfcd                	beqz	a5,1bc <.L65>
+			102: R_RISCV_RVC_BRANCH	.L65
+ 104:	43d8                	lw	a4,4(a5)
+ 106:	e701                	bnez	a4,10e <.L61>
+			106: R_RISCV_RVC_BRANCH	.L61
+ 108:	0087d783          	lhu	a5,8(a5)
+ 10c:	cbc5                	beqz	a5,1bc <.L65>
+			10c: R_RISCV_RVC_BRANCH	.L65
+0000010e <.L61>:
+ 10e:	000017b7          	lui	a5,0x1
+			10e: R_RISCV_HI20	g_cnxMgr+0x1000
+ 112:	00078793          	mv	a5,a5
+			112: R_RISCV_LO12_I	g_cnxMgr+0x1000
+ 116:	ff07c783          	lbu	a5,-16(a5) # ff0 <.L1233+0xa6e>
+ 11a:	4585                	li	a1,1
+ 11c:	c3cd                	beqz	a5,1be <.L60>
+			11c: R_RISCV_RVC_BRANCH	.L60
+ 11e:	4601                	li	a2,0
+ 120:	4585                	li	a1,1
+ 122:	a879                	j	1c0 <.L74>
+			122: R_RISCV_RVC_JUMP	.L74
+00000124 <.L56>:
+ 124:	1fe4c783          	lbu	a5,510(s1)
+ 128:	471d                	li	a4,7
+ 12a:	04e79763          	bne	a5,a4,178 <.L59>
+			12a: R_RISCV_BRANCH	.L59
+ 12e:	00000937          	lui	s2,0x0
+			12e: R_RISCV_HI20	g_ic+0x1ec
+ 132:	4491                	li	s1,4
+ 134:	00440593          	addi	a1,s0,4
+ 138:	4895                	li	a7,5
+ 13a:	1ec90813          	addi	a6,s2,492 # 1ec <.L1110+0x6>
+			13a: R_RISCV_LO12_I	g_ic+0x1ec
+ 13e:	47a1                	li	a5,8
+ 140:	1038                	addi	a4,sp,40
+ 142:	4685                	li	a3,1
+ 144:	4601                	li	a2,0
+ 146:	c026                	sw	s1,0(sp)
+ 148:	4505                	li	a0,1
+ 14a:	ce2e                	sw	a1,28(sp)
+ 14c:	00000097          	auipc	ra,0x0
+			14c: R_RISCV_CALL	ppInstallKey
+ 150:	000080e7          	jalr	ra # 14c <.L56+0x28>
+ 154:	45f2                	lw	a1,28(sp)
+ 156:	4795                	li	a5,5
+ 158:	c03e                	sw	a5,0(sp)
+ 15a:	4895                	li	a7,5
+ 15c:	1ec90813          	addi	a6,s2,492
+			15c: R_RISCV_LO12_I	g_ic+0x1ec
+ 160:	47a1                	li	a5,8
+ 162:	1038                	addi	a4,sp,40
+ 164:	4685                	li	a3,1
+ 166:	4605                	li	a2,1
+ 168:	4505                	li	a0,1
+0000016a <.L73>:
+ 16a:	00000097          	auipc	ra,0x0
+			16a: R_RISCV_CALL	ppInstallKey
+ 16e:	000080e7          	jalr	ra # 16a <.L73>
+ 172:	12940aa3          	sb	s1,309(s0)
+ 176:	bfb5                	j	f2 <.L58>
+			176: R_RISCV_RVC_JUMP	.L58
+00000178 <.L59>:
+ 178:	4721                	li	a4,8
+ 17a:	f6e79ce3          	bne	a5,a4,f2 <.L58>
+			17a: R_RISCV_BRANCH	.L58
+ 17e:	00000937          	lui	s2,0x0
+			17e: R_RISCV_HI20	g_ic+0x1ec
+ 182:	4491                	li	s1,4
+ 184:	00440593          	addi	a1,s0,4
+ 188:	48b5                	li	a7,13
+ 18a:	1ec90813          	addi	a6,s2,492 # 1ec <.L1110+0x6>
+			18a: R_RISCV_LO12_I	g_ic+0x1ec
+ 18e:	47a1                	li	a5,8
+ 190:	1038                	addi	a4,sp,40
+ 192:	4685                	li	a3,1
+ 194:	4601                	li	a2,0
+ 196:	c026                	sw	s1,0(sp)
+ 198:	4515                	li	a0,5
+ 19a:	ce2e                	sw	a1,28(sp)
+ 19c:	00000097          	auipc	ra,0x0
+			19c: R_RISCV_CALL	ppInstallKey
+ 1a0:	000080e7          	jalr	ra # 19c <.L59+0x24>
+ 1a4:	4795                	li	a5,5
+ 1a6:	c03e                	sw	a5,0(sp)
+ 1a8:	45f2                	lw	a1,28(sp)
+ 1aa:	48b5                	li	a7,13
+ 1ac:	1ec90813          	addi	a6,s2,492
+			1ac: R_RISCV_LO12_I	g_ic+0x1ec
+ 1b0:	47a1                	li	a5,8
+ 1b2:	1038                	addi	a4,sp,40
+ 1b4:	4685                	li	a3,1
+ 1b6:	4605                	li	a2,1
+ 1b8:	4515                	li	a0,5
+ 1ba:	bf45                	j	16a <.L73>
+			1ba: R_RISCV_RVC_JUMP	.L73
+000001bc <.L65>:
+ 1bc:	4581                	li	a1,0
+000001be <.L60>:
+ 1be:	4605                	li	a2,1
+000001c0 <.L74>:
+ 1c0:	8522                	mv	a0,s0
+ 1c2:	00000097          	auipc	ra,0x0
+			1c2: R_RISCV_CALL	ieee80211_mlme_connect_bss
+ 1c6:	000080e7          	jalr	ra # 1c2 <.L74+0x2>
+000001ca <.L54>:
+ 1ca:	50f2                	lw	ra,60(sp)
+ 1cc:	5462                	lw	s0,56(sp)
+ 1ce:	54d2                	lw	s1,52(sp)
+ 1d0:	5942                	lw	s2,48(sp)
+ 1d2:	6121                	addi	sp,sp,64
+ 1d4:	8082                	ret

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+obj=pp/pm_beacon_offset.o syms=['g_pm'] target=0xe width=2
+  ESCAPE_ARG   5
+  STORE        6
+ESCAPE_ARG   .wifislpiram.3                                              b2 call __floatunsisf a5=[('P', 0)]
+ESCAPE_ARG   .wifislpiram.4                                              46 call pm_beacon_offset_get_average a5=[('P', 0)]
+ESCAPE_ARG   .wifislprxiram.10                                           44 call indirect:a5[g_osi_funcs_p->176] a3=[('P', 0)]
+ESCAPE_ARG   .wifislprxiram.10                                           60 call memset a5=[('HI', 0)]
+ESCAPE_ARG   .wifislprxiram.10                                           60 call memset a3=[('P', 0)]
