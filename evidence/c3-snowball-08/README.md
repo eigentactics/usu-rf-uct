@@ -37,3 +37,24 @@ ESP-IDF reference files and the ROM fields. Whole bodies keep only their caller 
   infeasible_sites entries only. Bodies are promoted one at a time, after their remaining both-ways
   coverage is checked against their real callers. The 263 "other" one-way sites wait until after
   that review.
+
+## Class A/B logging guards: 580 sites reviewed infeasible (infeasible-review-05)
+
+- 116 class A sites and 464 class B sites, in 172 bodies (`tools/infeasible_sites.json`, reviewer
+  "infeasible-review-05"). The independent reviewer worked from a blind site list and agrees with
+  the class of every site. Its report is `infeasible-review-05/REVIEW.md`, and the approved list is
+  `infeasible-review-05/approved-sites.txt`.
+- Domain, as amended by this review:
+
+  > After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip
+  > reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs =
+  > &g_wifi_osi_funcs), and the call containing the site was entered after that return.
+
+- No evidence_strength changes (option b). A body is promoted only after its other counted arms
+  are checked against the coordinator's domain rule for arms:
+  - callee returns: what the real callee can return in domain;
+  - globals: a named in-domain writer;
+  - arguments: what real callers pass.
+- Tool defects the reviewer found (the classifier treats `jr` as an exit, which drops jump-table
+  edges; the store scan is single-pass) are recorded in REVIEW.md. The local tools will be fixed,
+  or replaced by the reviewer's scripts, before they are reused.

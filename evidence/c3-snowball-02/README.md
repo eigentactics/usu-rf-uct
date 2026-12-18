@@ -84,6 +84,13 @@ of the pinned `libespnow.a`.
 > reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs =
 > &g_wifi_osi_funcs).
 
+**Amended 2026-12-18 (infeasible-review-05, coordinator).** The sentence now ends "..., and the call
+containing the site was entered after that return." Without that clause there is a window of a few
+instructions: a call that loaded `g_osi_funcs_p` while it was still NULL, while another task's first
+`esp_wifi_init()` returned before the test, would take the NULL arm. Calling these APIs before init
+returns is misuse. The amendment supersedes review 02's wording for class A; class B is unaffected.
+The contracts already in the ledger keep the older sentence until they are next edited.
+
 **Class A argument.** `g_osi_funcs_p` is never NULL after `esp_wifi_init()` returns `ESP_OK`.
 - It is ROM-owned bss at `0x3fcdf954` (`esp32c3.rom.ld`).
 - ROM reset code zeroes it in revisions 0, 3 and 101.
