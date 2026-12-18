@@ -17,7 +17,11 @@ import json
 import re
 from pathlib import Path
 
-VOLATILE = re.compile(r"\s*\b(disconnects)=\S+")
+# disconnects: how many times the station saw a disconnect while the AP was down (timing).
+# li: esp_wifi_update_listen_interval()'s return, whose value comes from a0 left over in the
+# libnet80211 ioctl path; retail, ours and traced return 1, the libpp coverage image another word
+# (C3 snowball 07 api-sweep rounds; reported to the coordinator: libnet80211 is outside this lane).
+VOLATILE = re.compile(r"\s*\b(disconnects|li)=\S+")
 PHASES = ("ps-max", "beacon-miss", "csi", "connectionless")
 
 RADIO = "country 01 channels 1-6 manual; board TX capped at 10 dBm"

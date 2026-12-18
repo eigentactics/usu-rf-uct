@@ -1,0 +1,1359 @@
+{
+ "elf_sha256": "83efa72bed5ae4806d6dffc4119a931dea59cee3080331663ef8da764899522b",
+ "probe": {
+  "functions": 284,
+  "overflow": 0
+ },
+ "reached": 224,
+ "reached_bodies": [
+  {
+   "caller": "lmacInit",
+   "coverage": "whole",
+   "key": "RC_SetBasicRate",
+   "member": "rate_control.o"
+  },
+  {
+   "caller": "pp_attach",
+   "coverage": "whole",
+   "key": "dbg_lmac_init",
+   "member": "pp_debug.o"
+  },
+  {
+   "caller": "esf_buf_setup",
+   "coverage": "whole",
+   "key": "esf_buf_setup_static",
+   "member": "esf_buf.o"
+  },
+  {
+   "caller": "wifi_free",
+   "coverage": "whole",
+   "key": "esp_wifi_internal_free_rx_buffer",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ic_add_rx_ba",
+   "coverage": "whole",
+   "key": "hal_agreement_add_rx_ba",
+   "member": "hal_ampdu.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_attenna_init",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "pm_on_beacon_rx",
+   "coverage": "whole",
+   "key": "hal_clear_rx_beacon_pti",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_coex_pti_init",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "wDev_remove_KeyEntry",
+   "coverage": "whole",
+   "key": "hal_crypto_clr_key_entry",
+   "member": "hal_crypto.o"
+  },
+  {
+   "caller": "wDev_Crypto_Disable",
+   "coverage": "whole",
+   "key": "hal_crypto_disable",
+   "member": "hal_crypto.o"
+  },
+  {
+   "caller": "wDev_Insert_KeyEntry",
+   "coverage": "whole",
+   "key": "hal_crypto_enable",
+   "member": "hal_crypto.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_crypto_init",
+   "member": "hal_crypto.o"
+  },
+  {
+   "caller": "pm_handle_tbtt_interval",
+   "coverage": "whole",
+   "key": "hal_disable_sta_beacon_filter",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "pm_update_next_tbtt",
+   "coverage": "whole",
+   "key": "hal_disable_sta_tbtt",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "pm_update_next_tbtt",
+   "coverage": "whole",
+   "key": "hal_enable_sta_tbtt",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "wifi_station_start",
+   "coverage": "whole",
+   "key": "hal_enable_sta_tsf",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "pm_update_next_tbtt",
+   "coverage": "whole",
+   "key": "hal_get_sta_tsf",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "ic_set_interrupt_handler",
+   "coverage": "whole",
+   "key": "hal_init",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "lmacProcessTxComplete",
+   "coverage": "whole",
+   "key": "hal_mac_clr_txq_state",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "lmacProcessTxComplete",
+   "coverage": "whole",
+   "key": "hal_mac_get_txq_state",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "ic_mac_init",
+   "coverage": "whole",
+   "key": "hal_mac_init",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "wDev_ProcessFiq",
+   "coverage": "whole",
+   "key": "hal_mac_interrupt_clr_event",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "wDev_ProcessFiq",
+   "coverage": "whole",
+   "key": "hal_mac_interrupt_get_event",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_mac_rate_autoack_init",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "wDev_AppendRxBlocks",
+   "coverage": "whole",
+   "key": "hal_mac_rx_is_dscr_reload",
+   "member": "hal_mac_rx.o"
+  },
+  {
+   "caller": "wDev_AppendRxBlocks",
+   "coverage": "whole",
+   "key": "hal_mac_rx_read_rxdscrnext",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "wDev_AppendRxBlocks",
+   "coverage": "whole",
+   "key": "hal_mac_rx_set_dscr_reload",
+   "member": "hal_mac_rx.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_mac_rx_set_policy",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "ic_set_mac",
+   "coverage": "whole",
+   "key": "hal_mac_set_addr",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "wifi_set_rx_policy",
+   "coverage": "whole",
+   "key": "hal_mac_set_bssid",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "ic_set_rx_policy_ubssid_check",
+   "coverage": "whole",
+   "key": "hal_mac_set_rxq_policy",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "lmacTxFrame",
+   "coverage": "whole",
+   "key": "hal_mac_tx_config_edca",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "lmacSetTxFrame",
+   "coverage": "whole",
+   "key": "hal_mac_tx_config_timeout",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "lmacSetTxFrame",
+   "coverage": "whole",
+   "key": "hal_mac_tx_set_ppdu",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "lmacTxFrame",
+   "coverage": "whole",
+   "key": "hal_mac_txq_enable",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "wDev_ProcessFiq",
+   "coverage": "whole",
+   "key": "hal_pwr_interrupt_clr_event",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "wDev_ProcessFiq",
+   "coverage": "whole",
+   "key": "hal_pwr_interrupt_get_event",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "lmacTxFrame",
+   "coverage": "whole",
+   "key": "hal_random",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_set_rx_ack_pti",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_set_rx_active_pti",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "pm_coex_update_rx_beacon_pti",
+   "coverage": "whole",
+   "key": "hal_set_rx_beacon_pti",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "pm_start",
+   "coverage": "whole",
+   "key": "hal_set_rx_beacon_time",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "pm_update_next_tbtt",
+   "coverage": "whole",
+   "key": "hal_set_sta_tbtt",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "ic_update_sta_tsf",
+   "coverage": "whole",
+   "key": "hal_set_sta_tsf",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "pm_attach",
+   "coverage": "whole",
+   "key": "hal_set_sta_tsf_wakeup",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "mac_tx_set_pti",
+   "coverage": "whole",
+   "key": "hal_set_tx_pti",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_set_wifi_default_pti",
+   "member": "hal_coex.o"
+  },
+  {
+   "caller": "wdev_set_promis_ctrl_pkt",
+   "coverage": "whole",
+   "key": "hal_sniffer_rx_set_promis",
+   "member": "hal_sniffer.o"
+  },
+  {
+   "caller": "wdev_set_promis_misc_pkt",
+   "coverage": "whole",
+   "key": "hal_sniffer_set_promis_misc_pkt",
+   "member": "hal_sniffer.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "hal_timer_update_by_rtc",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "pm_get_tbtt_count",
+   "coverage": "whole",
+   "key": "hal_tsf_get_tbttstart",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "addba_response_txcb",
+   "coverage": "whole",
+   "key": "ic_add_rx_ba",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_init",
+   "coverage": "candidate",
+   "key": "ic_beacon_monitor_configure",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_init_in_caller_task",
+   "coverage": "whole",
+   "key": "ic_create_wifi_task",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "whole",
+   "key": "ic_del_key",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "cnx_connect_op",
+   "coverage": "whole",
+   "key": "ic_del_ptk_and_gtk_alg",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_station_start",
+   "coverage": "whole",
+   "key": "ic_disable_crypto",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "ic_enable_rx",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_encap_null_data",
+   "coverage": "whole",
+   "key": "ic_get_addr",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_internal_get_fix_rate",
+   "coverage": "candidate",
+   "key": "ic_get_fix_rate",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_get_sta_key_internal",
+   "coverage": "whole",
+   "key": "ic_get_key",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_init",
+   "coverage": "whole",
+   "key": "ic_get_pp_hdl",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_get_promiscuous_ctrl_filter",
+   "coverage": "candidate",
+   "key": "ic_get_promis_ctrl_filter",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_get_promiscuous_filter",
+   "coverage": "candidate",
+   "key": "ic_get_promis_filter",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ppRxFragmentProc",
+   "coverage": "whole",
+   "key": "ic_get_ptk_alg",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_lmac_init",
+   "coverage": "whole",
+   "key": "ic_init",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "chm_phy_change_channel",
+   "coverage": "whole",
+   "key": "ic_mac_deinit",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "ic_mac_init",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_init",
+   "coverage": "whole",
+   "key": "ic_register_config_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_create_sta",
+   "coverage": "whole",
+   "key": "ic_register_michael_mic_failure_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_output_init",
+   "coverage": "whole",
+   "key": "ic_register_net80211_tx_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_hmac_init",
+   "coverage": "whole",
+   "key": "ic_register_pm_tx_null_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_create_sta",
+   "coverage": "whole",
+   "key": "ic_register_rx_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_hmac_init",
+   "coverage": "whole",
+   "key": "ic_register_timer_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_init",
+   "coverage": "whole",
+   "key": "ic_register_timer_post_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_ifattach",
+   "coverage": "whole",
+   "key": "ic_register_tx_cb",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_config_80211_tx_rate",
+   "coverage": "candidate",
+   "key": "ic_set_80211_tx_rate",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_config_80211_tx",
+   "coverage": "candidate",
+   "key": "ic_set_80211_tx_rate_config",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_wme_updateparams",
+   "coverage": "whole",
+   "key": "ic_set_ac_param",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_lmac_init",
+   "coverage": "whole",
+   "key": "ic_set_beacon_int",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "chm_set_current_channel",
+   "coverage": "whole",
+   "key": "ic_set_current_channel",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_process",
+   "coverage": "whole",
+   "key": "ic_set_fix_rate",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_create_sta",
+   "coverage": "whole",
+   "key": "ic_set_interface",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "ic_set_interrupt_handler",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_init",
+   "coverage": "whole",
+   "key": "ic_set_keep_alive_time",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ppInstallKey",
+   "coverage": "whole",
+   "key": "ic_set_key",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_set_promis_ctrl_filter_process",
+   "coverage": "whole",
+   "key": "ic_set_promis_ctrl_filter",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_set_promis_filter_process",
+   "coverage": "whole",
+   "key": "ic_set_promis_filter",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "wifi_set_rx_policy",
+   "coverage": "whole",
+   "key": "ic_set_rx_policy_ubssid_check",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_init",
+   "coverage": "whole",
+   "key": "ic_set_sleep_min_active_time",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "esp_wifi_init",
+   "coverage": "whole",
+   "key": "ic_set_sleep_wait_broadcast_data_time",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ic_set_sta",
+   "coverage": "whole",
+   "key": "ic_set_trc",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_classify",
+   "coverage": "whole",
+   "key": "ic_trc_set_per_pkt_rate",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_phy_init",
+   "coverage": "whole",
+   "key": "ic_trc_update_ifx_phy_mode",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_send_probereq",
+   "coverage": "whole",
+   "key": "ic_tx_pkt",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "phase_api_sweep",
+   "coverage": "candidate",
+   "key": "ic_update_light_sleep_default_params",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_process",
+   "coverage": "candidate",
+   "key": "ic_update_listen_interval",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "phase_api_sweep",
+   "coverage": "candidate",
+   "key": "ic_update_modem_sleep_default_params",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "sta_recv_assoc",
+   "coverage": "whole",
+   "key": "ic_update_sta_tsf",
+   "member": "if_hwctrl.o"
+  },
+  {
+   "caller": "0x4003f548",
+   "coverage": "whole",
+   "key": "lmacAdjustTimestamp",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacProcessTxSuccess",
+   "coverage": "whole",
+   "key": "lmacEndFrameExchangeSequence",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "ppCheckTxConnTrafficIdle",
+   "coverage": "whole",
+   "key": "lmacGetTxFrame",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "ic_init",
+   "coverage": "whole",
+   "key": "lmacInit",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacInit",
+   "coverage": "whole",
+   "key": "lmacInitAc",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacProcessTxComplete",
+   "coverage": "whole",
+   "key": "lmacProcessAckTimeout",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacProcessTxComplete",
+   "coverage": "whole",
+   "key": "lmacProcessCtsTimeout",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacProcessAckTimeout",
+   "coverage": "whole",
+   "key": "lmacProcessLongRetryFail",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacProcessAckTimeout",
+   "coverage": "whole",
+   "key": "lmacProcessShortRetryFail",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "0x400408b8",
+   "coverage": "whole",
+   "key": "lmacProcessTxComplete",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacProcessTxComplete",
+   "coverage": "whole",
+   "key": "lmacProcessTxSuccess",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "ic_set_ac_param",
+   "coverage": "whole",
+   "key": "lmacSetAcParam",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacTxFrame",
+   "coverage": "whole",
+   "key": "lmacSetTxFrame",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "lmacEndFrameExchangeSequence",
+   "coverage": "whole",
+   "key": "lmacTxDone",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "ppProcessTxQ",
+   "coverage": "whole",
+   "key": "lmacTxFrame",
+   "member": "lmac.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "mac_last_rxbuf_init",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "mac_rxbuf_init",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "hal_mac_tx_set_ppdu",
+   "coverage": "whole",
+   "key": "mac_tx_set_htsig",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "hal_mac_tx_set_ppdu",
+   "coverage": "whole",
+   "key": "mac_tx_set_plcp1",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "hal_mac_tx_set_ppdu",
+   "coverage": "whole",
+   "key": "mac_tx_set_txop_q",
+   "member": "hal_mac_tx.o"
+  },
+  {
+   "caller": "hal_init",
+   "coverage": "whole",
+   "key": "mac_txrx_init",
+   "member": "hal_mac.o"
+  },
+  {
+   "caller": "timer_process_alarm",
+   "coverage": "whole",
+   "key": "pm_active_timeout",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_enable_beacon_monitor_timer",
+   "coverage": "candidate",
+   "key": "pm_beacon_miss_exceeded_wakeup_disabled",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_beacon_monitor_configure",
+   "coverage": "candidate",
+   "key": "pm_beacon_monitor_configure",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_enable_beacon_monitor_timer",
+   "coverage": "candidate",
+   "key": "pm_beacon_monitor_tbtt_allowed",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_enable_beacon_monitor_timer",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_add_total_counter",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pm_funcs_init",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_funcs_init",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pm_start",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_init",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pm_enable_beacon_monitor_timer",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_is_enabled",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pm_update_next_tbtt",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_is_sampling",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pm_update_next_tbtt",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_sample",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pm_on_sample_beacon",
+   "coverage": "candidate",
+   "key": "pm_beacon_offset_sample_start",
+   "member": "pm_beacon_offset.o"
+  },
+  {
+   "caller": "pp_coex_tx_request",
+   "coverage": "whole",
+   "key": "pm_coex_reconnect_policy",
+   "member": "pm_coex.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_process",
+   "coverage": "whole",
+   "key": "pm_disconnected_sleep",
+   "member": "pm.o"
+  },
+  {
+   "caller": "timer_process_alarm",
+   "coverage": "whole",
+   "key": "pm_disconnected_sleep_delay_timeout",
+   "member": "pm.o"
+  },
+  {
+   "caller": "wifi_start_process",
+   "coverage": "whole",
+   "key": "pm_disconnected_start",
+   "member": "pm.o"
+  },
+  {
+   "caller": "timer_process_alarm",
+   "coverage": "candidate",
+   "key": "pm_dream_timeout",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pp_timer_dream",
+   "coverage": "candidate",
+   "key": "pm_dream_timeout_process",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_init",
+   "coverage": "whole",
+   "key": "pm_enable_sta_disconnected_power_management",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_on_coex_schm_status_config",
+   "coverage": "whole",
+   "key": "pm_get_connectionless_status",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_save_tbtt_info",
+   "coverage": "whole",
+   "key": "pm_get_tbtt_count",
+   "member": "pm.o"
+  },
+  {
+   "caller": "hal_mac_init",
+   "coverage": "whole",
+   "key": "pm_get_tx_blocks_retention_mask",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pp_timer_active",
+   "coverage": "whole",
+   "key": "pm_go_to_sleep",
+   "member": "pm.o"
+  },
+  {
+   "caller": "scan_op_end",
+   "coverage": "whole",
+   "key": "pm_is_open",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ieee80211_pm_tx_null_process",
+   "coverage": "whole",
+   "key": "pm_is_sending_keep_alive",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_coex_tbtt_process",
+   "coverage": "whole",
+   "key": "pm_is_sleeping",
+   "member": "pm.o"
+  },
+  {
+   "caller": "timer_process_alarm",
+   "coverage": "whole",
+   "key": "pm_keep_alive_timeout",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pp_timer_keep_alive",
+   "coverage": "whole",
+   "key": "pm_keep_alive_timeout_process",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_tbtt_process",
+   "coverage": "whole",
+   "key": "pm_noise_check",
+   "member": "pm.o"
+  },
+  {
+   "caller": "wifi_hw_start",
+   "coverage": "whole",
+   "key": "pm_noise_check_enable",
+   "member": "pm.o"
+  },
+  {
+   "caller": "scan_done",
+   "coverage": "whole",
+   "key": "pm_offchan_is_waiting",
+   "member": "pm.o"
+  },
+  {
+   "caller": "scan_pm_offchan",
+   "coverage": "whole",
+   "key": "pm_offchan_ready_or_defer",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ppRxProtoProc",
+   "coverage": "whole",
+   "key": "pm_on_beacon_rx",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ppMapTxQueue",
+   "coverage": "whole",
+   "key": "pm_on_data_tx",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ppProcTxDone",
+   "coverage": "whole",
+   "key": "pm_on_data_tx_done",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_register_pm_tx_null_cb",
+   "coverage": "whole",
+   "key": "pm_register_pm_tx_null_cb",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_tbtt_process",
+   "coverage": "whole",
+   "key": "pm_save_tbtt_info",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_start",
+   "coverage": "whole",
+   "key": "pm_scale_listen_interval",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_go_to_sleep",
+   "coverage": "whole",
+   "key": "pm_send_nullfunc",
+   "member": "pm.o"
+  },
+  {
+   "caller": "0x40041658",
+   "coverage": "whole",
+   "key": "pm_send_sleep_null_cb",
+   "member": "pm.o"
+  },
+  {
+   "caller": "0x40041658",
+   "coverage": "whole",
+   "key": "pm_send_wake_null_cb",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_on_beacon_rx",
+   "coverage": "whole",
+   "key": "pm_set_beacon_filter",
+   "member": "pm.o"
+  },
+  {
+   "caller": "cnx_sta_pm.part.0",
+   "coverage": "whole",
+   "key": "pm_set_bss_max_idle",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_set_keep_alive_time",
+   "coverage": "whole",
+   "key": "pm_set_keep_alive_time",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_set_sleep_min_active_time",
+   "coverage": "whole",
+   "key": "pm_set_sleep_min_active_time",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_set_sleep_wait_broadcast_data_time",
+   "coverage": "whole",
+   "key": "pm_set_sleep_wait_broadcast_data_time",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pm_attach",
+   "coverage": "whole",
+   "key": "pm_set_state",
+   "member": "pm.o"
+  },
+  {
+   "caller": "timer_process_alarm",
+   "coverage": "whole",
+   "key": "pm_sleep_delay_timeout",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ic_update_light_sleep_default_params",
+   "coverage": "candidate",
+   "key": "pm_update_light_sleep_default_params",
+   "member": "pm.o"
+  },
+  {
+   "caller": "ieee80211_ioctl_process",
+   "coverage": "whole",
+   "key": "pm_wake_up",
+   "member": "pm.o"
+  },
+  {
+   "caller": "pp_list_has_conn_traffic",
+   "coverage": "whole",
+   "key": "ppCheckIsConnTraffic",
+   "member": "pp.o"
+  },
+  {
+   "caller": "pm_coex_tbtt_process",
+   "coverage": "whole",
+   "key": "ppCheckTxConnTrafficIdle",
+   "member": "pp.o"
+  },
+  {
+   "caller": "pm_disconnected_sleep",
+   "coverage": "whole",
+   "key": "ppCheckTxIdle",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_get_pp_hdl",
+   "coverage": "whole",
+   "key": "ppGetTaskHdl",
+   "member": "pp.o"
+  },
+  {
+   "caller": "pp_attach",
+   "coverage": "whole",
+   "key": "ppInitTxq",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ppTxPkt",
+   "coverage": "whole",
+   "key": "ppMapTxQueue",
+   "member": "pp.o"
+  },
+  {
+   "caller": "0x40041884",
+   "coverage": "whole",
+   "key": "ppMapWaitTxq",
+   "member": "pp.o"
+  },
+  {
+   "caller": "pp_attach",
+   "coverage": "whole",
+   "key": "ppPrepareBarFrame",
+   "member": "pp.o"
+  },
+  {
+   "caller": "0x40040910",
+   "coverage": "whole",
+   "key": "ppProcTxDone",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ppTxPkt",
+   "coverage": "whole",
+   "key": "ppProcTxSecFrame",
+   "member": "pp.o"
+  },
+  {
+   "caller": "0x4004097e",
+   "coverage": "whole",
+   "key": "ppProcessTxQ",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_register_rx_cb",
+   "coverage": "whole",
+   "key": "ppRegisterRxCallback",
+   "member": "pp.o"
+  },
+  {
+   "caller": "pm_attach",
+   "coverage": "whole",
+   "key": "ppRegisterTxCallback",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ppRxPkt",
+   "coverage": "whole",
+   "key": "ppRxFragmentProc",
+   "member": "pp.o"
+  },
+  {
+   "caller": "0x40040902",
+   "coverage": "whole",
+   "key": "ppRxPkt",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ppRxPkt",
+   "coverage": "whole",
+   "key": "ppRxProtoProc",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_set_interface",
+   "coverage": "whole",
+   "key": "ppSetInterface",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_tx_pkt",
+   "coverage": "whole",
+   "key": "ppTxPkt",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_register_config_cb",
+   "coverage": "whole",
+   "key": "pp_register_config_cb",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_register_michael_mic_failure_cb",
+   "coverage": "whole",
+   "key": "pp_register_michael_mic_failure_cb",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_register_net80211_tx_cb",
+   "coverage": "whole",
+   "key": "pp_register_net80211_tx_cb",
+   "member": "pp.o"
+  },
+  {
+   "caller": "ic_register_timer_cb",
+   "coverage": "whole",
+   "key": "pp_register_timer_cb",
+   "member": "pp.o"
+  },
+  {
+   "caller": "pp_timer_do_process",
+   "coverage": "whole",
+   "key": "pp_timer_active",
+   "member": "pp_timer.o"
+  },
+  {
+   "caller": "pp_timer_do_process",
+   "coverage": "whole",
+   "key": "pp_timer_disconnected_sleep_delay",
+   "member": "pp_timer.o"
+  },
+  {
+   "caller": "pp_timer_do_process",
+   "coverage": "candidate",
+   "key": "pp_timer_dream",
+   "member": "pp_timer.o"
+  },
+  {
+   "caller": "pp_timer_do_process",
+   "coverage": "whole",
+   "key": "pp_timer_keep_alive",
+   "member": "pp_timer.o"
+  },
+  {
+   "caller": "ic_register_timer_post_cb",
+   "coverage": "whole",
+   "key": "pp_timer_register_post_cb",
+   "member": "pp_timer.o"
+  },
+  {
+   "caller": "pp_timer_do_process",
+   "coverage": "whole",
+   "key": "pp_timer_sleep_delay",
+   "member": "pp_timer.o"
+  },
+  {
+   "caller": "lmacInit",
+   "coverage": "whole",
+   "key": "rcAttach",
+   "member": "trc.o"
+  },
+  {
+   "caller": "rcAttach",
+   "coverage": "whole",
+   "key": "rcBuildIndex",
+   "member": "trc.o"
+  },
+  {
+   "caller": "rcGetHighestRateIdx",
+   "coverage": "whole",
+   "key": "rcGetDefaultHigestRateIdx",
+   "member": "trc.o"
+  },
+  {
+   "caller": "rcUpdatePhyMode",
+   "coverage": "whole",
+   "key": "rcGetHighestRateIdx",
+   "member": "trc.o"
+  },
+  {
+   "caller": "lmacRetryTxFrame",
+   "coverage": "whole",
+   "key": "rcGetRate",
+   "member": "trc.o"
+  },
+  {
+   "caller": "ppPrepareBarFrame",
+   "coverage": "whole",
+   "key": "rcGetSched",
+   "member": "trc.o"
+  },
+  {
+   "caller": "ic_set_trc",
+   "coverage": "whole",
+   "key": "rcUpdateAMPDUParam",
+   "member": "trc.o"
+  },
+  {
+   "caller": "lmacTxDone",
+   "coverage": "whole",
+   "key": "rcUpdateTxDone",
+   "member": "trc.o"
+  },
+  {
+   "caller": "ic_get_fix_rate",
+   "coverage": "candidate",
+   "key": "rc_get_fix_rate",
+   "member": "trc.o"
+  },
+  {
+   "caller": "ic_set_fix_rate",
+   "coverage": "whole",
+   "key": "rc_set_fix_rate",
+   "member": "trc.o"
+  },
+  {
+   "caller": "ic_set_80211_tx_rate",
+   "coverage": "candidate",
+   "key": "trc_set_80211_tx_rate",
+   "member": "trc.o"
+  },
+  {
+   "caller": "ic_trc_set_per_pkt_rate",
+   "coverage": "whole",
+   "key": "trc_set_per_pkt_rate",
+   "member": "trc.o"
+  },
+  {
+   "caller": "pm_get_tbtt_count",
+   "coverage": "whole",
+   "key": "tsf_hal_get_tbtt_interval",
+   "member": "hal_tsf.o"
+  },
+  {
+   "caller": "wDev_IndicateFrame",
+   "coverage": "whole",
+   "key": "wDev_AppendRxBlocks",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "ic_disable_crypto",
+   "coverage": "whole",
+   "key": "wDev_Crypto_Disable",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "wDev_ProcessRxSucData",
+   "coverage": "whole",
+   "key": "wDev_IndicateFrame",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "ic_set_key",
+   "coverage": "whole",
+   "key": "wDev_Insert_KeyEntry",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "_global_interrupt_handler",
+   "coverage": "whole",
+   "key": "wDev_ProcessFiq",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "0x40043b16",
+   "coverage": "whole",
+   "key": "wDev_ProcessRxSucData",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "ic_set_current_channel",
+   "coverage": "whole",
+   "key": "wDev_SetCurChannel",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "ic_set_beacon_int",
+   "coverage": "whole",
+   "key": "wDev_Set_Beacon_Int",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "ieee80211_phy_init",
+   "coverage": "whole",
+   "key": "wDev_disable_low_rate",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "ic_del_key",
+   "coverage": "whole",
+   "key": "wDev_remove_KeyEntry",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "wdev_funcs_init",
+   "coverage": "whole",
+   "key": "wdev_data_init",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "wDev_ProcessFiq",
+   "coverage": "whole",
+   "key": "wdev_process_tbtt",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "wdev_set_promis_ctrl_filter",
+   "coverage": "whole",
+   "key": "wdev_set_promis_ctrl_pkt",
+   "member": "wdev.o"
+  },
+  {
+   "caller": "wdev_set_promis_filter",
+   "coverage": "whole",
+   "key": "wdev_set_promis_misc_pkt",
+   "member": "wdev.o"
+  }
+ ],
+ "reached_by_status": {
+  "candidate": 25,
+  "whole": 199
+ },
+ "schema": "c3-reach-coverage/1"
+}

@@ -1,0 +1,26 @@
+{
+ "ap_tx_power_dbm": 0,
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "ours": "46efc84c4d76ea7af5ad4ddf577197c7e6db6a38a89f01232b2492dc423738bd",
+  "retail": "597c52ad2eb91fbc519b6337906d71ead7f5251eedc28b9e1c8afc7bcced9617",
+  "source": "183fd02af144041a3ea1814f98d7353678ced5ffb7f0d9e27b293db4b8cb1dd3",
+  "traced": "0c5627c08730dfeaa85168dc2598d3285d04dae9335763e04394eb3a2416d917"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload": {
+  "api_sweep": "on the rig's own link: fixed TX rate set/get/clear, 80211_tx rate and config, 11b rates off and on, promiscuous and ctrl filter get/set/restore (promiscuous mode never enabled), modem/light sleep default parameters, listen interval 3 -> 5 -> 3 under maximum modem sleep",
+  "app": "bench/app-ab/apps/pp-features (CONFIG_APP_PP_API_SWEEP)",
+  "phases": [
+   "api-sweep"
+  ],
+  "radio": "country 01 channels 1-6 manual; board TX capped at 10 dBm"
+ },
+ "workload_flags": [
+  "pp-features",
+  "api-sweep"
+ ]
+}
