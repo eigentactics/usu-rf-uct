@@ -1,0 +1,241 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
+# libmesh domain notes, group 3 (bodies with no unresolved one-way site once review 07 lands)
+
+The candidate list and the mechanical arm tags come from an arm tagger (armtag.py, shipped with review 07: rd.analyse
+reaching definitions over the receipts' both-ways sites that no review covers yet). Tags:
+- LOG: `bgeu/bltu 2, g_log_level`. Writer: esp_wifi_internal_set_log_level from esp_wifi_init's
+  CONFIG_LOG_MAXIMUM_LEVEL, so both arms are in domain.
+- MALLOC: a zero-test of the mesh_malloc/os_malloc return. Heap exhaustion is in domain (ruling of
+  2026-12-18).
+- MEMCMP: a zero-test or sign test of a memcmp/strncmp return over in-domain data (addresses,
+  IDs). Equal and unequal both occur.
+- STARTED: g_is_mesh_started, set through esp_mesh_start and cleared by esp_mesh_stop.
+
+The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 7 STARTED and
+858 other arms. Hand notes follow, starting with the bodies that have the fewest other arms.
+
+## Notes written
+
+- **mesh_send_roots_gone, mesh_send_roots_stop, mesh_send_roots_fixed**:
+  - 0x8 is in review 07;
+  - 0x14 is LOG;
+  - roots_fixed 0xae is MEMCMP (memcmp against g_mesh_self_map_addr).
+  - Promotable once review 07 is approved.
+- **esp_mesh_clear_parent.part.0**:
+  - 0x24 is MALLOC (ruling);
+  - 0x9e (g_mesh_manual_nwk == 1) and 0xda (g_is_root_fixed): mesh_set_type stores 1, 0 and its
+    parameter (addrscan), so both arms are in domain;
+  - the rest is LOG.
+  - Promotable now: no review-07 site.
+- **mesh_node_process_cycle**:
+  - 0x2a is MALLOC;
+  - 0x90 (`bne s1,22`, s1 = param a0): mesh_nwk_task_main calls it with 10 (+0x19ae) and 22
+    (+0x1aba), so both arms are in domain.
+  - Promotable now.
+- **mesh_set_io_process**:
+  - 0xa is in review 07;
+  - 0x16 is LOG;
+  - 0xc2 (esp_mesh_push_to_nwk_queue() != 0): it returns 0x400c when the OS-adapter queue send
+    (osi +112, timeout 0) fails, that is when the queue is full. That is in domain by the
+    queue-full ruling. It returns 0 on success.
+  - Promotable once review 07 is approved.
+- **esp_mesh_check_nonassociated_children**:
+  - 0x1e (`beq lh 14(sp), -1`): esp_mesh_lookup_route(addr, &sp+11, &sp+12) first stores -1 into
+    out+2 (+0x88/+0x8e) and overwrites it with the sub-route index only on a hit (+0x14a). So the
+    arms are "the address is in the routing table" and "it is not", and both are in domain.
+  - Other arms: LOG.
+  - Promotable now.
+- **esp_mesh_get_total_node_num**:
+  - 0x34 (`beq` cached count .LANCHOR4+20 vs esp_wifi_vnd_mesh_get's fresh count): the counts
+    differ on the first call after a change and are equal on a repeat call, so both arms are in
+    domain.
+  - Promotable now.
+- **esp_mesh_is_my_group**:
+  - 0x24 (`blt i, count`, count = s_mesh_group_addr+0, written by esp_mesh_insert_group_addr from
+    the public esp_mesh_set_group_id): this is the loop test. A count >= 1 gives both arms, and a
+    count of 0 gives the exit arm alone. Both are in domain.
+  - Other arms: MEMCMP.
+  - Promotable now.
+- **esp_mesh_get_parent_bssid** (public, esp_mesh.h):
+  - 0x8 is PTR (application out-pointer);
+  - 0x6e g_mesh_is_root: mesh_set_parent +0x4a4 stores 1, mesh_set_type stores its parameter, 1
+    and 0, and esp_mesh_init / clear_parent.part.0 / parent_reselect store 0. Both arms are in
+    domain;
+  - 0x82 g_is_wifi_connected (mesh_parent.o .bss, through .LANCHOR2): mesh_nwk_task_main +0xf40
+    stores 1, and mesh_nwk_process_disconnected +0x4 and nwk_task_main +0x1be/+0x24a/+0x2266 store
+    0. Both arms are in domain;
+  - the rest is LOG.
+  - Promotable now.
+- Shared facts for the public setters (mesh.o):
+  - INITED: .LANCHOR8 is g_is_mesh_inited. esp_mesh_init +0x222 stores 1, and esp_mesh_stop +0x126
+    stores 0. esp_mesh_stop is called from esp_mesh_deinit and from esp_mesh_start's failure path.
+  - STARTED: .LANCHOR0 is g_is_mesh_started. esp_mesh_start +0x1e8 stores 1, and esp_mesh_stop
+    +0x11e stores 0.
+  - NWK-INITED: esp_mesh_is_nwk_inited() returns mesh_parent.o's is_nwk_running byte. Its only
+    writer is mesh_nwk_task_main +0xbe (stores 1), and the byte is never cleared. So it is 0 until
+    the network task first runs (an API called after esp_mesh_init and before esp_mesh_start) and 1
+    afterwards. Both arms are in domain.
+  - NWK-TASK: esp_mesh_is_nwk_running(current task) is "the caller runs on the mesh network task".
+    Application event handlers never run there: esp_mesh_send_event_internal is
+    esp_event_post(MESH_EVENT, ...) (esp_wifi/src/mesh_event.c:22), so they run on the event-loop
+    task. The "on the network task" arm is therefore in domain only where an internal caller runs on
+    that task.
+- **esp_mesh_set_router** (public):
+  - 0x8 is PTR;
+  - 0x7a is NWK-INITED;
+  - 0x9e is NWK-TASK, and both arms are in domain: an application task gives 0 (the io path,
+    mesh_set_io_process type 9), and mesh_set_parent (run on the network task through
+    mesh_nwk_io_process) calls esp_mesh_set_router, which gives 1;
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_set_capacity_num** (public):
+  - 0x8 is INITED;
+  - 0x6a is STARTED;
+  - 0x74 (`bltu 999, num-1`) is a range check on the application argument, so both arms are in
+    domain;
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_set_ap_password** (public):
+  - 0x8 is PTR;
+  - 0x68 (`bltu 63, len-1`) is the application argument's length;
+  - 0x78 (`lw 200(g_mesh_ext_cfg)` == 0): the authmode field, written by the public
+    esp_mesh_set_ap_authmode +0x12 `sw a0,200(a5)`. Open and non-open are both in domain;
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_set_type 0x9a, esp_mesh_get_subnet_nodes_num 0xd4, esp_mesh_ps_get_duties 0xd0**
+  (NWK-TASK): **in domain**, by the coordinator's ruling of 2026-12-18. Application callbacks that
+  run on the network task, such as the IE crypto callbacks, may call public mesh APIs. Retail
+  already counts these arms both ways, so the three bodies are promotable once their other arms
+  (below) are noted. Background: None of these has an internal caller, so the
+  "on the network task" arm needs application code running on that task. The only such code is an
+  application-supplied mesh IE crypto callback (esp_mesh_set_ie_crypto_funcs), and nothing documents
+  calling these APIs from it. Their other arms are in domain: 0x10 STARTED or INITED, 0x64 PTR,
+  0x76 NWK-INITED, and LOG.
+- Ruling of 2026-12-18 (MBOX-RACE): a mesh mailbox handle that is NULL because of a deinit race is
+  in domain. Concurrency and deinit races are in domain, as in the ESP_ERR_WIFI_NOT_INIT ruling.
+  Queue-full returns from the OS adapter (queue send with timeout 0 != pdPASS) are in domain under
+  the queue-full ruling.
+- **esp_mesh_push_to_ack_state_queue** (mesh_schedule.o):
+  - 0x8 is in review 07;
+  - 0x70 (`lw` mbox .LANCHOR6, NULL?) is MBOX-RACE: esp_mesh_tx_task_init creates the mbox
+    (esp_mesh_create_mbox), mesh_tx_task_deinit +0x16a zeroes it, and the caller is mesh_tx_cb
+    (the TX-done callback);
+  - 0xb4 (`bne ret,1`, osi +108 queue send with timeout 0): queue full is in domain;
+  - the rest is LOG.
+  - Promotable once review 07 is approved.
+- **esp_mesh_push_to_xmit_state_queue** (mesh.o):
+  - 0x8 is in review 07;
+  - 0x72 (mesh_xmit_state_mbox, .LANCHOR33) is MBOX-RACE: esp_mesh_start creates it (+0x19c) and
+    esp_mesh_stop frees and zeroes it (+0x4a4/+0x4ac);
+  - 0xb8: queue full is in domain;
+  - the rest is LOG.
+  - Promotable once review 07 is approved.
+- **esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties** (public):
+  - 0x10 is STARTED;
+  - 0x64 (`bnez a0`, a0 = the application's out-pointer) is PTR;
+  - 0xd4/0xd0 are NWK-TASK (in domain, see above);
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_set_type** (public):
+  - 0x10 is INITED;
+  - 0x76 is NWK-INITED;
+  - 0x9a is NWK-TASK;
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_push_to_rx_queue** (mesh_wifi.o):
+  - 0xa is in review 07;
+  - 0x76 (rx mbox NULL) is MBOX-RACE;
+  - 0xd0: queue full is in domain;
+  - 0xbc (`bltu 63, osi+120(mbox)`, messages waiting > 63): esp_mesh_rx_task_init +0x3a creates
+    this mbox (.LANCHOR0, mesh_wifi.o) with depth 64, so the arm means "the queue is full". That
+    is in domain under the queue-full ruling.
+  - Promotable once review 07 is approved.
+- More mechanical tags (the arm tagger, extended 2026-12-18):
+  - INITED / STARTED: loads of g_is_mesh_inited / g_is_mesh_started, through the local anchor
+    resolved by section name;
+  - NWK-INITED / NWK-TASK: returns of esp_mesh_is_nwk_inited / esp_mesh_is_nwk_running;
+  - PUBLIC-ARG: a zero-test of an entry parameter in a function declared in esp_mesh*.h. Applications
+    may pass any value, so both arms are in domain.
+- CONFIGURED: g_mesh_ext_cfg byte 0 (mesh.o .LANCHOR6+0) is the "configured" flag.
+  esp_mesh_set_config +0x4ae stores 1 (`li a5,1; sb a5,0(s3)`), and esp_mesh_init's memset of
+  g_mesh_ext_cfg (+0x11e) clears it. No other store reaches byte 0 (addrscan over every libmesh
+  member: the THROUGH/DIRECT stores at offset 0 are only +0x4ae; the escapes are reads, i.e.
+  memcpy/memcmp sources, or other offsets). APIs called before or after esp_mesh_set_config give
+  both arms.
+- MYSELF-MBOX: mesh_myself_mbox (mesh.o .LANCHOR2) is created by esp_mesh_start (create_mbox +0x16c)
+  and zeroed by esp_mesh_stop (+0x314). A NULL after the STARTED check is MBOX-RACE, in domain.
+- **esp_mesh_set_id** (public): INITED 0x10, PUBLIC-ARG 0x64, MEMCMP 0xce, STARTED 0xd8,
+  NWK-INITED 0xfe, NWK-TASK 0x122, and LOG. Promotable.
+- **esp_mesh_get_subnet_nodes_list** (public): STARTED 0x10, PUBLIC-ARG 0x64/0xba/0xf4, NWK-TASK
+  0x110, and LOG. Promotable.
+- **esp_mesh_recv** (public): INITED 0x12, STARTED 0x6c, 0xb4 MYSELF-MBOX, PUBLIC-ARG 0x108/0x13c,
+  and LOG. Promotable.
+- **esp_mesh_set_parent** (public): INITED 0x14, 0x72 CONFIGURED, PUBLIC-ARG 0xb4, NWK-INITED
+  0x122, NWK-TASK 0x14c, and LOG. Promotable.
+- **esp_mesh_set_ie_crypto_funcs** (public): INITED 0x12, 0x72 CONFIGURED, NWK-INITED 0x92, NWK-TASK
+  0xfa, and LOG.
+  - 0xa0 (`beqz a0`, a0 = mesh_set_io_process() on the application-task path or
+    mesh_set_ie_crypto_funcs() on the network-task path): mesh_set_io_process returns
+    esp_mesh_push_to_nwk_queue's result, which is 0 on success and 0x400c when the queue is full.
+    Both arms are in domain.
+  - Promotable.
+- **esp_mesh_set_ie_crypto_key** (public): INITED 0x14, PUBLIC-ARG 0x6e, NWK-INITED 0x112,
+  NWK-TASK 0x138, and LOG.
+  - 0xd0 (`bltu 56, len-8`) checks the application's key length;
+  - 0xdc is CONFIGURED;
+  - 0x14c is the mesh_set_io_process return, as above.
+  - Promotable.
+- **esp_mesh_switch_channel** (public): NWK-INITED 0xe8, NWK-TASK 0x10c, PUBLIC-ARG 0xd8, and LOG.
+  - 0x8 g_mesh_is_root: writers as for get_parent_bssid;
+  - 0x1c (`bgeu 13, chan-1`) checks the application's channel;
+  - 0x78 (`bgez a2`) is the sign of the application's csa_count.
+  - Promotable.
+- ROUTER-BIT: g_mesh_ext_cfg+0xc4 bit 1 (value 2). mesh_set_router +0x7a sets it (`ori 2`; reached
+  from the public esp_mesh_set_router), and mesh_set_parent +0x5c0 clears it (`andi -3`; reached
+  from the public esp_mesh_set_parent). mesh_set_router +0x212..0x216 also rewrites the low 2 bits.
+  Both states are in domain.
+- **mesh_root_process_connect**: 0x16 is ROUTER-BIT; 0x32 and 0x50 are MEMCMP; 0x36/0x38 are in
+  review 07. Promotable.
+- **mesh_nwk_remove_conflict_roots** (callers: mesh_nwk_check_conflict_roots and
+  mesh_nwk_task_main, table = &stack+360 in mesh_nwk_task_main):
+  - 0xa0 (`beqz (entry[1] >> 2) & 1`): the valid bit of each 7-byte entry of the 10-entry
+    conflict-roots table. mesh_nwk_add_conflict_roots fills the table from conflict-root
+    information received from other mesh nodes, which are in domain, so valid and empty entries
+    both occur;
+  - 0xfe (`bne i,10`): the loop test, both arms whenever the scan runs to the end without a match;
+  - 0xb0 is MEMCMP, and 0x20/0xd0 are LOG;
+  - 0x14/0x88 are in review 07.
+  - Promotable.
+- **esp_mesh_set_non_mesh_connections**:
+  - 0xa is in review 08;
+  - 0x1e (`bge 10 - ap_connections, num`): num is the application's mesh_cfg byte, and
+    ap_connections comes from the public esp_mesh_set_ap_connections. Both arms are in domain;
+  - the rest is LOG.
+  - Promotable.
+- **mesh_set_id**:
+  - 0x8 is in review 08;
+  - 0x14 is LOG;
+  - 0x88 (`bnez` on esp_wifi_vnd_mesh_get's return, libnet80211 ieee80211_api.o, read only): it
+    returns 0x3001 ESP_ERR_WIFI_NOT_INIT when wifi_init_completed() is false (deinit race, in
+    domain) and 0x101 ESP_ERR_NO_MEM when the OS-adapter allocation fails (heap exhaustion, in
+    domain). Otherwise it returns the result of a tail call that completes the request. Its other
+    error returns are 0x3002 (mode check), 258 (NULL output, impossible here since the caller
+    passes &stack+4) and -1. Both arms are in domain.
+  - Promotable.
+
+## Open in this group
+
+- **esp_mesh_set_non_mesh_connections**: 0xa (`bltz` on the lbu argument) needs a hand proof;
+  0x1e is in domain (app config).
+- **mesh_set_id**: 0x8 needs a hand proof (esp_mesh_set_id's NULL guard; mesh_nwk_io_process
+  passes s0+4); 0x88 needs esp_wifi_vnd_mesh_get's return set.
+- **esp_mesh_free_context**: 0x8 depends on whether the send-block mbox enqueuer can enqueue a NULL
+  context; 0x6e needs the ctx field writer.
+- **esp_mesh_get_optlen**: 0x0 needs a hand proof (packet pointer + 14).
+- **esp_mesh_send_rtable_request**: 0x8 needs the redundant_route stack slot 44(sp) traced.
+- **mesh_nwk_io_process**: 0x6e (`bltu 12, type`) is a jump-table bound. It is infeasible if every
+  io message type pushed is <= 12, which makes it a proof candidate.
+- **mesh_root_process_connect**: 0x16 (flag bit 2) and two RET arms.

@@ -94,3 +94,84 @@ Why they are strong:
 - Each contract gets the amended domain sentence.
 - Grades are from regress.py at 9c31b820, applied with ledger_sync and grade_reproduce.
 - Coverage is unchanged (candidate or whole as before): reach is a separate receipt.
+
+## Promotions: 9 more bodies partial -> strong (2026-12-18)
+
+The 9 bodies are esp_mesh_clear_parent.part.0, mesh_node_process_cycle,
+esp_mesh_check_nonassociated_children, esp_mesh_get_total_node_num, esp_mesh_is_my_group,
+esp_mesh_get_parent_bssid, esp_mesh_set_router, esp_mesh_set_capacity_num and
+esp_mesh_set_ap_password.
+- Every one-way site is in review 05 or 06. Every arm counted both ways has a note in
+  `domain-notes/group-3.md`. That includes heap exhaustion as an in-domain mesh_malloc() == NULL
+  (the coordinator's ruling of 2026-12-18), and the confirmed writers of g_is_wifi_connected,
+  g_mesh_is_root, g_is_mesh_inited and is_nwk_running.
+- Graded with regress.py at 307bdb27, after narrowing five verify.py exemption entries to the
+  sites that are still one-way (all reviewed infeasible); see that commit.
+
+## Promotions: 3 more bodies partial -> strong (2026-12-18)
+
+esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties and esp_mesh_set_type.
+- Their "called on the mesh network task" arm is in domain by the coordinator's ruling of
+  2026-12-18: application callbacks that run on that task may call public APIs.
+- The other arms are in `domain-notes/group-3.md` (STARTED, INITED, NWK-INITED, PTR, LOG).
+- Graded at b16cc931, after narrowing three verify.py exemption entries to the sites that are still
+  one-way (all reviewed infeasible).
+
+## Pointer-argument NULL tests: 58 sites reviewed infeasible (infeasible-review-07)
+
+- These are 58 sites in 44 bodies (`tools/infeasible_sites.json`, reviewer "infeasible-review-07").
+  Each tests a pointer parameter that no real caller can pass as NULL. Every direct call passes a
+  stack address, the address of a defined object, or a caller parameter proven non-NULL the same
+  way, plus a constant below 2048. The function's address is never taken.
+- The reviewer re-derived every call argument with backward slices and its own controls.
+  - 51 sites passed under the narrow rule the coordinator gave the reviewer
+    (`infeasible-review-07/approved-sites.txt`).
+  - The other 7 (`infeasible-review-07/rejected-sites.txt`) were rejected only under that narrow
+    rule. The reviewer verified their facts independently, and the coordinator ruled the wider
+    rule sound on 2026-12-18: parameter plus a constant c < 2048, and chains through proven
+    parameters. The reason is that no C3 address plus such a c wraps to 0. So all 58 count, and
+    the 7 carry that note in `review_notes`.
+
+## Promotions: 7 bodies partial -> strong after review 07 (2026-12-18)
+
+mesh_send_roots_gone, mesh_send_roots_stop, mesh_send_roots_fixed, mesh_set_io_process,
+esp_mesh_push_to_ack_state_queue, esp_mesh_push_to_xmit_state_queue and esp_mesh_push_to_rx_queue.
+- The pointer-argument NULL test in each is in review 07.
+- The other arms are in `domain-notes/group-3.md`. That includes the 2026-12-18 rulings on queue
+  full (OS-adapter queue send with timeout 0) and on a NULL mailbox handle from a deinit race.
+  push_to_rx_queue 0xbc is "the rx queue is full": its mailbox depth is 64, set at
+  esp_mesh_rx_task_init +0x3a.
+- Graded at 709936e3, after narrowing those 7 bodies' verify.py exemption entries to their remaining
+  one-way sites.
+
+## Promotions: 7 public-API bodies partial -> strong (2026-12-18)
+
+esp_mesh_set_id, esp_mesh_get_subnet_nodes_list, esp_mesh_recv, esp_mesh_set_parent,
+esp_mesh_set_ie_crypto_funcs, esp_mesh_set_ie_crypto_key and esp_mesh_switch_channel.
+- Their arms are in `domain-notes/group-3.md`. That covers the mechanical tags INITED, STARTED,
+  NWK-INITED, NWK-TASK and PUBLIC-ARG, plus CONFIGURED: g_mesh_ext_cfg byte 0, set only by
+  esp_mesh_set_config +0x4ae and cleared by esp_mesh_init's memset.
+- Graded at 9131a72c, after narrowing their verify.py exemption entries to the one-way review-05 log
+  guards. The never-executed ratchet is now 1280.
+
+## 11 more sites reviewed infeasible (infeasible-review-08)
+
+- 9 pointer-argument NULL tests whose non-NULL chain passes through parameters of other libmesh
+  functions (argaddr_verify v2 with the wider fixpoint), plus 2 hand proofs
+  (`infeasible-review-08/PROOFS-hand.md`):
+  - mesh_set_id 0x8 (path-sensitive);
+  - esp_mesh_set_non_mesh_connections 0xa (`bltz` on an `lbu` argument).
+- The reviewer re-derived every chain link and both hand proofs, and checked argaddr_verify v2's
+  controls. It found further tool gaps, none affecting this batch; they will be fixed before the
+  tool is reused.
+- By the coordinator's ruling, an untyped local anchor at offset 0 of a defined .bss section counts
+  as a defined address.
+
+## Promotions: 4 bodies partial -> strong after review 08 (2026-12-18)
+
+esp_mesh_set_non_mesh_connections, mesh_set_id, mesh_root_process_connect and
+mesh_nwk_remove_conflict_roots.
+- Their arms are in `domain-notes/group-3.md`: ROUTER-BIT (g_mesh_ext_cfg+0xc4 bit 1), the
+  conflict-roots table's valid bit and its 10-entry loop, and esp_wifi_vnd_mesh_get's
+  NOT_INIT/NO_MEM returns (deinit race, heap exhaustion).
+- Graded at 803e37ca, after narrowing their verify.py exemption entries.
