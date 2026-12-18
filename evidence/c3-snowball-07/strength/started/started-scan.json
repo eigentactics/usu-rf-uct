@@ -1,0 +1,1633 @@
+{
+ "roots_by_writer": {
+  "pm_stop": {
+   "ampdu_dispatch": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_all": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_as_many_as_possible": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_upto": [
+    "address taken in net80211_funcs_init"
+   ],
+   "cnx_connect_op": [
+    "address taken in cnx_connect_to_bss"
+   ],
+   "cnx_sta_pm": [
+    "no referrer (dead)"
+   ],
+   "esp_mesh_parse_beacon": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_mesh_parse_ps_ie": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_mesh_pm_tx_null_process": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_mesh_ps_duty_cycle_get_process": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_mesh_ps_duty_cycle_set_process": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_mesh_root_process_duty_duration_expire": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_wifi_send_deauth_local": [
+    "ipc handler (esp_wifi_internal_issue_disconnect posts it to ppTask)"
+   ],
+   "hostap_input": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "ieee80211_ampdu_age_handle": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ampdu_reorder": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ieee80211_ap_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ap_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_auth": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_beacon": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_csa": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_handshake": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_hostap_handle": [
+    "address taken in ieee80211_register_hostap_timer"
+   ],
+   "ieee80211_probe_send": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_recv_mesh_duty_signaling": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "ieee80211_sta_retry_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "sta_input": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_ctl": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_mgmt": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_rx_cb": [
+    "address taken in wifi_create_sta"
+   ],
+   "wapi_sm_rx_pkt": [
+    "address taken in wapi_sm_init"
+   ],
+   "wifi_ap_remove_sta_node_process": [
+    "ipc handler (esp_mesh_map_deauth posts it to ppTask)",
+    "ipc handler (esp_wifi_ap_deauth_internal posts it to ppTask)"
+   ],
+   "wifi_deauth_sta_process": [
+    "ipc handler (esp_wifi_deauth_sta posts it to ppTask)"
+   ],
+   "wifi_disconnect_process": [
+    "ipc handler (esp_wifi_disconnect_internal posts it to ppTask)"
+   ],
+   "wifi_mesh_ie_set_progress": [
+    "ipc handler (esp_wifi_vnd_mesh_set posts it to ppTask)"
+   ],
+   "wifi_mesh_sta_disassoc_progress": [
+    "ipc handler (esp_mesh_sta_disassoc posts it to ppTask)"
+   ],
+   "wifi_restart_process": [
+    "ipc handler (esp_wifi_restart posts it to ppTask)"
+   ],
+   "wifi_send_mgmt_frame": [
+    "ipc handler (esp_wifi_send_mgmt_frm_internal posts it to ppTask)"
+   ],
+   "wifi_set_band_mode_process": [
+    "ipc handler (esp_wifi_set_band_mode posts it to ppTask)"
+   ],
+   "wifi_set_bw_process": [
+    "ipc handler (esp_wifi_set_bandwidth posts it to ppTask)",
+    "ipc handler (esp_wifi_set_bandwidths posts it to ppTask)"
+   ],
+   "wifi_set_country": [
+    "ipc handler (esp_wifi_set_country posts it to ppTask)",
+    "ipc handler (esp_wifi_set_country_code posts it to ppTask)"
+   ],
+   "wifi_set_mac_process": [
+    "ipc handler (esp_wifi_set_mac posts it to ppTask)"
+   ],
+   "wifi_set_mode_process": [
+    "ipc handler (esp_wifi_set_mode posts it to ppTask)"
+   ],
+   "wifi_set_phy_2nd_chan_process": [
+    "no referrer (dead)"
+   ],
+   "wifi_set_protocol_process": [
+    "ipc handler (esp_wifi_set_protocol posts it to ppTask)",
+    "ipc handler (esp_wifi_set_protocols posts it to ppTask)"
+   ],
+   "wifi_softap_stop": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "wifi_sta_connect_internal_process": [
+    "ipc handler (esp_wifi_sta_connect_internal posts it to ppTask)"
+   ],
+   "wifi_stop_process": [
+    "ipc handler (esp_wifi_stop posts it to ppTask)"
+   ]
+  },
+  "pm_off_channel": {
+   "ampdu_dispatch": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_all": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_as_many_as_possible": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_upto": [
+    "address taken in net80211_funcs_init"
+   ],
+   "cnx_connect_op": [
+    "address taken in cnx_connect_to_bss"
+   ],
+   "cnx_obss_scan_timeout": [
+    "TIMER CALLBACK via _timer_setfn in cnx_start_obss_scan (esp_timer task)"
+   ],
+   "esp_mesh_parse_beacon": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_wifi_ftm_end_session_local": [
+    "ipc handler (esp_wifi_ftm_end_session posts it to ppTask)"
+   ],
+   "esp_wifi_send_deauth_local": [
+    "ipc handler (esp_wifi_internal_issue_disconnect posts it to ppTask)"
+   ],
+   "hostap_input": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "ieee80211_ampdu_age_handle": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ampdu_reorder": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ieee80211_ap_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ap_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_auth": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_csa": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ftm_req_timeout": [
+    "address taken in ieee80211_register_ftm_timer"
+   ],
+   "ieee80211_ftm_request_txcb": [
+    "address taken in ieee80211_ftm_attach"
+   ],
+   "ieee80211_handshake": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_hostap_handle": [
+    "address taken in ieee80211_register_hostap_timer"
+   ],
+   "ieee80211_probe_send": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_scan_enter_op_chan": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_retry_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "public_recv_action_ftm_resp": [
+    "address taken in ieee80211_ftm_attach"
+   ],
+   "roc_op_start": [
+    "address taken in roc_sess_handler"
+   ],
+   "scan_connect_state": [
+    "no referrer (dead)"
+   ],
+   "sta_input": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_ctl": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_mgmt": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_rx_cb": [
+    "address taken in wifi_create_sta"
+   ],
+   "wapi_sm_rx_pkt": [
+    "address taken in wapi_sm_init"
+   ],
+   "wifi_action_tx_process": [
+    "ipc handler (esp_now_switch_channel_tx posts it to ppTask)",
+    "ipc handler (esp_wifi_action_tx_req posts it to ppTask)"
+   ],
+   "wifi_ap_remove_sta_node_process": [
+    "ipc handler (esp_mesh_map_deauth posts it to ppTask)",
+    "ipc handler (esp_wifi_ap_deauth_internal posts it to ppTask)"
+   ],
+   "wifi_connect_process": [
+    "ipc handler (esp_wifi_connect_internal posts it to ppTask)"
+   ],
+   "wifi_deauth_sta_process": [
+    "ipc handler (esp_wifi_deauth_sta posts it to ppTask)"
+   ],
+   "wifi_disconnect_process": [
+    "ipc handler (esp_wifi_disconnect_internal posts it to ppTask)"
+   ],
+   "wifi_ftm_start_initiator_process": [
+    "ipc handler (esp_wifi_ftm_initiate_session posts it to ppTask)"
+   ],
+   "wifi_mesh_ie_set_progress": [
+    "ipc handler (esp_wifi_vnd_mesh_set posts it to ppTask)"
+   ],
+   "wifi_mesh_sta_disassoc_progress": [
+    "ipc handler (esp_mesh_sta_disassoc posts it to ppTask)"
+   ],
+   "wifi_restart_process": [
+    "ipc handler (esp_wifi_restart posts it to ppTask)"
+   ],
+   "wifi_roc_process": [
+    "ipc handler (esp_now_remain_on_channel posts it to ppTask)",
+    "ipc handler (esp_wifi_remain_on_channel posts it to ppTask)"
+   ],
+   "wifi_scan_start_process": [
+    "ipc handler (esp_wifi_promiscuous_scan_start posts it to ppTask)",
+    "ipc handler (esp_wifi_scan_start posts it to ppTask)"
+   ],
+   "wifi_send_mgmt_frame": [
+    "ipc handler (esp_wifi_send_mgmt_frm_internal posts it to ppTask)"
+   ],
+   "wifi_set_band_mode_process": [
+    "ipc handler (esp_wifi_set_band_mode posts it to ppTask)"
+   ],
+   "wifi_set_bw_process": [
+    "ipc handler (esp_wifi_set_bandwidth posts it to ppTask)",
+    "ipc handler (esp_wifi_set_bandwidths posts it to ppTask)"
+   ],
+   "wifi_set_country": [
+    "ipc handler (esp_wifi_set_country posts it to ppTask)",
+    "ipc handler (esp_wifi_set_country_code posts it to ppTask)"
+   ],
+   "wifi_set_mac_process": [
+    "ipc handler (esp_wifi_set_mac posts it to ppTask)"
+   ],
+   "wifi_set_mode_process": [
+    "ipc handler (esp_wifi_set_mode posts it to ppTask)"
+   ],
+   "wifi_set_phy_2nd_chan_process": [
+    "no referrer (dead)"
+   ],
+   "wifi_set_protocol_process": [
+    "ipc handler (esp_wifi_set_protocol posts it to ppTask)",
+    "ipc handler (esp_wifi_set_protocols posts it to ppTask)"
+   ],
+   "wifi_softap_stop": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "wifi_sta_connect_internal_process": [
+    "ipc handler (esp_wifi_sta_connect_internal posts it to ppTask)"
+   ],
+   "wifi_stop_process": [
+    "ipc handler (esp_wifi_stop posts it to ppTask)"
+   ]
+  },
+  "pm_start": {
+   "ampdu_dispatch": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_all": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_as_many_as_possible": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_upto": [
+    "address taken in net80211_funcs_init"
+   ],
+   "cnx_connect_op": [
+    "address taken in cnx_connect_to_bss"
+   ],
+   "cnx_sta_pm": [
+    "no referrer (dead)"
+   ],
+   "esp_mesh_parse_beacon": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_wifi_send_deauth_local": [
+    "ipc handler (esp_wifi_internal_issue_disconnect posts it to ppTask)"
+   ],
+   "hostap_input": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "ieee80211_ampdu_age_handle": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ampdu_reorder": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ieee80211_ap_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ap_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_auth": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_csa": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_handshake": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_hostap_handle": [
+    "address taken in ieee80211_register_hostap_timer"
+   ],
+   "ieee80211_probe_send": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_retry_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "sta_input": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_ctl": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_mgmt": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_rx_cb": [
+    "address taken in wifi_create_sta"
+   ],
+   "wapi_neg_complete": [
+    "no referrer (dead)"
+   ],
+   "wapi_sm_rx_pkt": [
+    "address taken in wapi_sm_init"
+   ],
+   "wapi_txcb": [
+    "address taken in wapi_set_assoc_wapi_ie"
+   ],
+   "wifi_ap_remove_sta_node_process": [
+    "ipc handler (esp_mesh_map_deauth posts it to ppTask)",
+    "ipc handler (esp_wifi_ap_deauth_internal posts it to ppTask)"
+   ],
+   "wifi_deauth_sta_process": [
+    "ipc handler (esp_wifi_deauth_sta posts it to ppTask)"
+   ],
+   "wifi_disconnect_process": [
+    "ipc handler (esp_wifi_disconnect_internal posts it to ppTask)"
+   ],
+   "wifi_mesh_ie_set_progress": [
+    "ipc handler (esp_wifi_vnd_mesh_set posts it to ppTask)"
+   ],
+   "wifi_mesh_sta_disassoc_progress": [
+    "ipc handler (esp_mesh_sta_disassoc posts it to ppTask)"
+   ],
+   "wifi_restart_process": [
+    "ipc handler (esp_wifi_restart posts it to ppTask)"
+   ],
+   "wifi_send_mgmt_frame": [
+    "ipc handler (esp_wifi_send_mgmt_frm_internal posts it to ppTask)"
+   ],
+   "wifi_set_band_mode_process": [
+    "ipc handler (esp_wifi_set_band_mode posts it to ppTask)"
+   ],
+   "wifi_set_bw_process": [
+    "ipc handler (esp_wifi_set_bandwidth posts it to ppTask)",
+    "ipc handler (esp_wifi_set_bandwidths posts it to ppTask)"
+   ],
+   "wifi_set_country": [
+    "ipc handler (esp_wifi_set_country posts it to ppTask)",
+    "ipc handler (esp_wifi_set_country_code posts it to ppTask)"
+   ],
+   "wifi_set_mac_process": [
+    "ipc handler (esp_wifi_set_mac posts it to ppTask)"
+   ],
+   "wifi_set_mode_process": [
+    "ipc handler (esp_wifi_set_mode posts it to ppTask)"
+   ],
+   "wifi_set_phy_2nd_chan_process": [
+    "no referrer (dead)"
+   ],
+   "wifi_set_protocol_process": [
+    "ipc handler (esp_wifi_set_protocol posts it to ppTask)",
+    "ipc handler (esp_wifi_set_protocols posts it to ppTask)"
+   ],
+   "wifi_softap_stop": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "wifi_sta_connect_internal_process": [
+    "ipc handler (esp_wifi_sta_connect_internal posts it to ppTask)"
+   ],
+   "wifi_stop_process": [
+    "ipc handler (esp_wifi_stop posts it to ppTask)"
+   ]
+  },
+  "pm_attach": {
+   "wifi_init_process": [
+    "ipc handler (esp_wifi_init_internal posts it to ppTask)"
+   ]
+  },
+  "pm_on_channel": {
+   "ampdu_dispatch": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_all": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_as_many_as_possible": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ampdu_dispatch_upto": [
+    "address taken in net80211_funcs_init"
+   ],
+   "cnx_connect_op": [
+    "address taken in cnx_connect_to_bss"
+   ],
+   "cnx_obss_scan_timeout": [
+    "TIMER CALLBACK via _timer_setfn in cnx_start_obss_scan (esp_timer task)"
+   ],
+   "esp_mesh_parse_beacon": [
+    "address taken in esp_mesh_quick_funcs_init"
+   ],
+   "esp_wifi_ftm_end_session_local": [
+    "ipc handler (esp_wifi_ftm_end_session posts it to ppTask)"
+   ],
+   "esp_wifi_send_deauth_local": [
+    "ipc handler (esp_wifi_internal_issue_disconnect posts it to ppTask)"
+   ],
+   "hostap_input": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "ieee80211_ampdu_age_handle": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ampdu_reorder": [
+    "address taken in net80211_funcs_init"
+   ],
+   "ieee80211_ap_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ap_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_auth": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_csa": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_ftm_req_timeout": [
+    "address taken in ieee80211_register_ftm_timer"
+   ],
+   "ieee80211_ftm_request_txcb": [
+    "address taken in ieee80211_ftm_attach"
+   ],
+   "ieee80211_handshake": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_hostap_handle": [
+    "address taken in ieee80211_register_hostap_timer"
+   ],
+   "ieee80211_probe_send": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_scan_enter_op_chan": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_scan_inter_chan": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_retry_assoc": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_sa_query_timeout": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "ieee80211_sta_try_sa_query": [
+    "pointer in data .data.g_timer_info"
+   ],
+   "offchan_action_tx_sess_handler": [
+    "address taken in offchan_action_tx_req"
+   ],
+   "offchan_txop_end": [
+    "address taken in offchan_action_tx_req",
+    "address taken in offchan_action_tx_sess_handler"
+   ],
+   "public_recv_action_ftm_resp": [
+    "address taken in ieee80211_ftm_attach"
+   ],
+   "roc_op_end": [
+    "address taken in offchan_roc_req",
+    "address taken in roc_sess_handler"
+   ],
+   "roc_op_start": [
+    "address taken in roc_sess_handler"
+   ],
+   "roc_sess_handler": [
+    "address taken in offchan_roc_req"
+   ],
+   "scan_connect_state": [
+    "no referrer (dead)"
+   ],
+   "scan_done": [
+    "address taken in scan_start"
+   ],
+   "scan_enter_oper_channel_handler": [
+    "address taken in scan_enter_oper_channel_process"
+   ],
+   "scan_op_end": [
+    "address taken in scan_next_channel"
+   ],
+   "scan_start_handler": [
+    "address taken in scan_start"
+   ],
+   "sta_input": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_ctl": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_recv_mgmt": [
+    "address taken in net80211_funcs_init"
+   ],
+   "sta_rx_cb": [
+    "address taken in wifi_create_sta"
+   ],
+   "wapi_sm_rx_pkt": [
+    "address taken in wapi_sm_init"
+   ],
+   "wifi_action_tx_process": [
+    "ipc handler (esp_now_switch_channel_tx posts it to ppTask)",
+    "ipc handler (esp_wifi_action_tx_req posts it to ppTask)"
+   ],
+   "wifi_ap_remove_sta_node_process": [
+    "ipc handler (esp_mesh_map_deauth posts it to ppTask)",
+    "ipc handler (esp_wifi_ap_deauth_internal posts it to ppTask)"
+   ],
+   "wifi_connect_process": [
+    "ipc handler (esp_wifi_connect_internal posts it to ppTask)"
+   ],
+   "wifi_deauth_sta_process": [
+    "ipc handler (esp_wifi_deauth_sta posts it to ppTask)"
+   ],
+   "wifi_disconnect_process": [
+    "ipc handler (esp_wifi_disconnect_internal posts it to ppTask)"
+   ],
+   "wifi_ftm_start_initiator_process": [
+    "ipc handler (esp_wifi_ftm_initiate_session posts it to ppTask)"
+   ],
+   "wifi_mesh_ie_set_progress": [
+    "ipc handler (esp_wifi_vnd_mesh_set posts it to ppTask)"
+   ],
+   "wifi_mesh_sta_disassoc_progress": [
+    "ipc handler (esp_mesh_sta_disassoc posts it to ppTask)"
+   ],
+   "wifi_restart_process": [
+    "ipc handler (esp_wifi_restart posts it to ppTask)"
+   ],
+   "wifi_roc_process": [
+    "ipc handler (esp_now_remain_on_channel posts it to ppTask)",
+    "ipc handler (esp_wifi_remain_on_channel posts it to ppTask)"
+   ],
+   "wifi_scan_start_process": [
+    "ipc handler (esp_wifi_promiscuous_scan_start posts it to ppTask)",
+    "ipc handler (esp_wifi_scan_start posts it to ppTask)"
+   ],
+   "wifi_send_mgmt_frame": [
+    "ipc handler (esp_wifi_send_mgmt_frm_internal posts it to ppTask)"
+   ],
+   "wifi_set_band_mode_process": [
+    "ipc handler (esp_wifi_set_band_mode posts it to ppTask)"
+   ],
+   "wifi_set_bw_process": [
+    "ipc handler (esp_wifi_set_bandwidth posts it to ppTask)",
+    "ipc handler (esp_wifi_set_bandwidths posts it to ppTask)"
+   ],
+   "wifi_set_country": [
+    "ipc handler (esp_wifi_set_country posts it to ppTask)",
+    "ipc handler (esp_wifi_set_country_code posts it to ppTask)"
+   ],
+   "wifi_set_mac_process": [
+    "ipc handler (esp_wifi_set_mac posts it to ppTask)"
+   ],
+   "wifi_set_mode_process": [
+    "ipc handler (esp_wifi_set_mode posts it to ppTask)"
+   ],
+   "wifi_set_phy_2nd_chan_process": [
+    "no referrer (dead)"
+   ],
+   "wifi_set_protocol_process": [
+    "ipc handler (esp_wifi_set_protocol posts it to ppTask)",
+    "ipc handler (esp_wifi_set_protocols posts it to ppTask)"
+   ],
+   "wifi_softap_stop": [
+    "address taken in net80211_softap_funcs_init"
+   ],
+   "wifi_sta_connect_internal_process": [
+    "ipc handler (esp_wifi_sta_connect_internal posts it to ppTask)"
+   ],
+   "wifi_stop_process": [
+    "ipc handler (esp_wifi_stop posts it to ppTask)"
+   ]
+  },
+  "pm_disconnected_start": {
+   "wifi_set_mode_process": [
+    "ipc handler (esp_wifi_set_mode posts it to ppTask)"
+   ],
+   "wifi_set_promis_process": [
+    "ipc handler (esp_wifi_set_promiscuous posts it to ppTask)"
+   ],
+   "wifi_start_process": [
+    "ipc handler (esp_wifi_start posts it to ppTask)"
+   ]
+  }
+ },
+ "writers_reach": {
+  "pm_stop_direct_ancestors": 94,
+  "roots": {
+   "ampdu_dispatch": {
+    "called_directly_by": [
+     "ampdu_dispatch_all",
+     "ampdu_dispatch_as_many_as_possible",
+     "ampdu_dispatch_upto",
+     "ieee80211_ampdu_reorder"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "ampdu_dispatch_all": {
+    "called_directly_by": [
+     "ieee80211_ampdu_reorder"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "ampdu_dispatch_as_many_as_possible": {
+    "called_directly_by": [
+     "ieee80211_ampdu_reorder"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "ampdu_dispatch_upto": {
+    "called_directly_by": [
+     "ieee80211_ampdu_age_bss.isra.0",
+     "ieee80211_ampdu_reorder",
+     "ieee80211_process_bar_info"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "cnx_connect_op": {
+    "called_directly_by": [
+     "cnx_connect_to_bss"
+    ],
+    "address_taken_in_code": [
+     "cnx_connect_to_bss"
+    ],
+    "address_in_data": []
+   },
+   "cnx_sta_pm": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": []
+   },
+   "esp_mesh_parse_beacon": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "esp_mesh_parse_ps_ie": {
+    "called_directly_by": [
+     "ieee80211_recv_mesh_duty_signaling"
+    ],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "esp_mesh_pm_tx_null_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "esp_mesh_ps_duty_cycle_get_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "esp_mesh_ps_duty_cycle_set_process": {
+    "called_directly_by": [
+     "esp_mesh_parse_ps_ie",
+     "mesh_nwk_duty_process_remaining"
+    ],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "esp_mesh_root_process_duty_duration_expire": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "esp_wifi_send_deauth_local": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_internal_issue_disconnect"
+    ],
+    "address_in_data": []
+   },
+   "hostap_input": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "net80211_softap_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "ieee80211_ampdu_age_handle": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_ampdu_reorder": {
+    "called_directly_by": [
+     "hostap_input",
+     "sta_input"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "ieee80211_ap_sa_query_timeout": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_ap_try_sa_query": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_assoc": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_auth": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_beacon": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_csa": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_handshake": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_hostap_handle": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "ieee80211_register_hostap_timer"
+    ],
+    "address_in_data": []
+   },
+   "ieee80211_probe_send": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_recv_mesh_duty_signaling": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_quick_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "ieee80211_sta_retry_assoc": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_sta_sa_query_timeout": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "ieee80211_sta_try_sa_query": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": [
+     ".data.g_timer_info"
+    ]
+   },
+   "sta_input": {
+    "called_directly_by": [
+     "ampdu_dispatch",
+     "sta_rx_cb"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "sta_recv_ctl": {
+    "called_directly_by": [
+     "sta_input"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "sta_recv_mgmt": {
+    "called_directly_by": [
+     "sta_input"
+    ],
+    "address_taken_in_code": [
+     "net80211_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "sta_rx_cb": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "wifi_create_sta"
+    ],
+    "address_in_data": []
+   },
+   "wapi_sm_rx_pkt": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "wapi_sm_init"
+    ],
+    "address_in_data": []
+   },
+   "wifi_ap_remove_sta_node_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_map_deauth",
+     "esp_wifi_ap_deauth_internal"
+    ],
+    "address_in_data": []
+   },
+   "wifi_deauth_sta_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_deauth_sta"
+    ],
+    "address_in_data": []
+   },
+   "wifi_disconnect_process": {
+    "called_directly_by": [
+     "esp_mesh_parse_beacon",
+     "ieee80211_vnd_mesh_quick_set",
+     "sta_recv_mgmt",
+     "wifi_station_stop"
+    ],
+    "address_taken_in_code": [
+     "esp_wifi_disconnect_internal"
+    ],
+    "address_in_data": []
+   },
+   "wifi_mesh_ie_set_progress": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_vnd_mesh_set"
+    ],
+    "address_in_data": []
+   },
+   "wifi_mesh_sta_disassoc_progress": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_mesh_sta_disassoc"
+    ],
+    "address_in_data": []
+   },
+   "wifi_restart_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_restart"
+    ],
+    "address_in_data": []
+   },
+   "wifi_send_mgmt_frame": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_send_mgmt_frm_internal"
+    ],
+    "address_in_data": []
+   },
+   "wifi_set_band_mode_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_set_band_mode"
+    ],
+    "address_in_data": []
+   },
+   "wifi_set_bw_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_set_bandwidth",
+     "esp_wifi_set_bandwidths"
+    ],
+    "address_in_data": []
+   },
+   "wifi_set_country": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_set_country",
+     "esp_wifi_set_country_code"
+    ],
+    "address_in_data": []
+   },
+   "wifi_set_mac_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_set_mac"
+    ],
+    "address_in_data": []
+   },
+   "wifi_set_mode_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_set_mode"
+    ],
+    "address_in_data": []
+   },
+   "wifi_set_phy_2nd_chan_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [],
+    "address_in_data": []
+   },
+   "wifi_set_protocol_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_set_protocol",
+     "esp_wifi_set_protocols"
+    ],
+    "address_in_data": []
+   },
+   "wifi_softap_stop": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "net80211_softap_funcs_init"
+    ],
+    "address_in_data": []
+   },
+   "wifi_sta_connect_internal_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_sta_connect_internal"
+    ],
+    "address_in_data": []
+   },
+   "wifi_stop_process": {
+    "called_directly_by": [],
+    "address_taken_in_code": [
+     "esp_wifi_stop"
+    ],
+    "address_in_data": []
+   }
+  }
+ },
+ "setfn_callbacks": [
+  {
+   "registered_in": "KISS_Find_channel_direct",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "KISS_Find_channel_end",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "TOUCH_Deal_with",
+   "callback": "restart_delay_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "TOUCH_Find_sync_ht20",
+   "callback": "restart_delay_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "TOUCH_Find_sync_ht20",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "TOUCH_Find_sync_ht20_end.constprop.0",
+   "callback": "restart_delay_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "TOUCH_Find_sync_ht20_end.constprop.0",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "TOUCH_Find_sync_ht40",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "ap_try_sa_query_process",
+   "callback": "ap_sa_query_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ap_try_sa_query_process",
+   "callback": "ap_try_sa_query",
+   "reaches": []
+  },
+  {
+   "registered_in": "chm_init",
+   "callback": "chm_end_op_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_beacon_timeout_process",
+   "callback": "mgd_probe_send_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_connect_next_ap",
+   "callback": "cnx_connect_next_ap_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_softap_csa",
+   "callback": "cnx_csa_fn",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_sta_associated",
+   "callback": "cnx_beacon_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_sta_associated",
+   "callback": "cnx_handshake_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_sta_connect_cmd",
+   "callback": "cnx_sta_connect_led_timer_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_sta_connect_cmd",
+   "callback": "cnx_start_handoff_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "cnx_start_obss_scan",
+   "callback": "cnx_obss_scan_timeout",
+   "reaches": [
+    "pm_off_channel",
+    "pm_on_channel"
+   ]
+  },
+  {
+   "registered_in": "create_new_bss_for_sa_query_failed_sta",
+   "callback": "hostap_handle_timer",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_bcn_change_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_candidate_monitor_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_ie_monitor_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_nwk_task_main",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_ps_control_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_root_connect_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_route_announce_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_nwk_task_init",
+   "callback": "mesh_timer_do_process",
+   "reaches": []
+  },
+  {
+   "registered_in": "esp_mesh_route_init",
+   "callback": "mesh_rt_change_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ftm_initiator_negotiate_session",
+   "callback": "ftm_request_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ftm_initiator_process_resp",
+   "callback": "ftm_request_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ftm_initiator_process_resp",
+   "callback": "ftm_send_request",
+   "reaches": []
+  },
+  {
+   "registered_in": "ftm_send_initial_resp",
+   "callback": "ftm_send_msmt_pkt",
+   "reaches": []
+  },
+  {
+   "registered_in": "ftm_send_initial_resp",
+   "callback": "ftm_session_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "hostap_auth_open",
+   "callback": "hostap_handle_timer",
+   "reaches": []
+  },
+  {
+   "registered_in": "hostap_recv_mgmt",
+   "callback": "hostap_handle_timer",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ampdu_request",
+   "callback": "addba_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_hostap_attach",
+   "callback": "ieee80211_hostap_send_beacon",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_hostap_attach",
+   "callback": "ieee80211_hostapd_beacon_txcb",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_hostap_attach",
+   "callback": "ieee80211_hostapd_ps_txcb",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "addba_response_txcb",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "ht_recv_action_ba_addba_request",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "ht_recv_action_ba_addba_response",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "ht_recv_action_ba_delba",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "ht_send_action_ba_addba",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "ht_send_action_ba_delba",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "ieee80211_ampdu_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_ht_attach",
+   "callback": "public_recv_action_ht2040_coex",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_scan_attach",
+   "callback": "scan_enter_oper_channel",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_scan_attach",
+   "callback": "scan_inter_channel_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_send_ftmr_process",
+   "callback": "ftm_request_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_send_ftmr_process",
+   "callback": "ftm_send_request",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_sta_new_state",
+   "callback": "cnx_assoc_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_sta_new_state",
+   "callback": "cnx_auth_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_sta_new_state",
+   "callback": "send_wake_null_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "ieee80211_tx_ftm_msmt_process",
+   "callback": "ftm_send_msmt_pkt",
+   "reaches": []
+  },
+  {
+   "registered_in": "mgd_probe_send_timeout_process",
+   "callback": "cnx_beacon_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "mgd_probe_send_timeout_process",
+   "callback": "mgd_probe_send_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_active_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_beacon_monitor_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_coex_restart_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_coex_slice_wifi_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_connectionless_wake_interval_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_connectionless_wake_window_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_disconnected_sleep_delay_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_dream_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_keep_alive_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_send_sleep_null_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_send_wake_null_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_attach",
+   "callback": "pm_sleep_delay_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_beacon_monitor_init",
+   "callback": "pm_beacon_monitor_tbtt_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "pm_beacon_offset_init",
+   "callback": "pm_beacon_offset_resample_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "public_recv_action_ftm_req",
+   "callback": "ftm_send_msmt_pkt",
+   "reaches": []
+  },
+  {
+   "registered_in": "public_recv_action_ftm_req",
+   "callback": "ftm_session_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "public_recv_action_ftm_resp",
+   "callback": "ftm_request_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "sc_recv_callback_broadcast",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "sc_recv_callback_ht40_ctrl",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "sc_restart_switch_channel",
+   "callback": "sc_channel_timer_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "sc_smartconfig_restart_local",
+   "callback": "sc_smartconfig_restart",
+   "reaches": []
+  },
+  {
+   "registered_in": "sc_wifi_scan_done",
+   "callback": "sc_PackCallback",
+   "reaches": []
+  },
+  {
+   "registered_in": "sc_wifi_scan_done",
+   "callback": "sc_channel_timer_cb",
+   "reaches": []
+  },
+  {
+   "registered_in": "sta_auth_sae",
+   "callback": "cnx_auth_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "sta_recv_assoc",
+   "callback": "sta_assoc_comeback",
+   "reaches": []
+  },
+  {
+   "registered_in": "sta_rx_csa",
+   "callback": "cnx_csa_fn",
+   "reaches": []
+  },
+  {
+   "registered_in": "sta_try_sa_query_process",
+   "callback": "sta_sa_query_timeout",
+   "reaches": []
+  },
+  {
+   "registered_in": "sta_try_sa_query_process",
+   "callback": "sta_try_sa_query",
+   "reaches": []
+  },
+  {
+   "registered_in": "wifi_set_rmac_timer",
+   "callback": "sta_set_rmac_restart",
+   "reaches": []
+  }
+ ],
+ "window": {
+  "callees": [
+   "hal_clear_sta_tsf_active_state",
+   "hal_pm_unblock_txq",
+   "pm_beacon_monitor_tbtt_allowed",
+   "pm_beacon_monitor_tbtt_start",
+   "pm_coex_schm_overall_period_get",
+   "pm_coex_schm_process_restart",
+   "pm_dream",
+   "pm_enable_beacon_monitor_timer",
+   "pm_is_sleeping",
+   "pm_save_tbtt_info",
+   "ppCheckTxConnTrafficIdle",
+   "wifi_gpio_debug"
+  ],
+  "reached": 45,
+  "targets_reached": [],
+  "osi_slots": {
+   "4": [
+    "wifi_rf_phy_enable"
+   ],
+   "76": [
+    "wifi_api_lock"
+   ],
+   "84": [
+    "wifi_api_lock"
+   ],
+   "88": [
+    "wifi_api_unlock"
+   ],
+   "164": [
+    "current_task_is_wifi_task"
+   ],
+   "200": [
+    "wifi_rf_phy_enable"
+   ],
+   "212": [
+    "wifi_rf_phy_enable"
+   ],
+   "228": [
+    "pm_coex_tbtt_process",
+    "pm_dream",
+    "pm_tbtt_process"
+   ],
+   "240": [
+    "pm_beacon_monitor_tbtt_start",
+    "pm_dream",
+    "pm_enable_beacon_monitor_timer"
+   ],
+   "248": [
+    "wifi_rf_phy_enable"
+   ],
+   "260": [
+    "wdev_mac_wakeup"
+   ],
+   "264": [
+    "pm_dream",
+    "pm_tbtt_process"
+   ],
+   "332": [
+    "wifi_log"
+   ],
+   "336": [
+    "wifi_log"
+   ],
+   "340": [
+    "wifi_log"
+   ],
+   "400": [
+    "pm_coex_tbtt_process",
+    "pm_dream",
+    "pm_tbtt_process"
+   ],
+   "408": [
+    "pm_coex_tbtt_process"
+   ],
+   "436": [
+    "pm_coex_tbtt_process"
+   ],
+   "444": [
+    "pm_coex_schm_overall_period_get"
+   ],
+   "452": [
+    "pm_coex_schm_process_restart"
+   ],
+   "468": [
+    "pm_coex_schm_overall_period_get"
+   ]
+  }
+ }
+}

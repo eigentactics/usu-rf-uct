@@ -1,0 +1,1581 @@
+{
+ "note": "fieldflow.py --loads [--pointer] over st/*.dis of the 14 extracted C3 archives; one key per table slot",
+ "runs": {
+  "n80211-load-120": [],
+  "n80211-load-124": [],
+  "n80211-load-128": [],
+  "n80211-load-132": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "net80211_softap_funcs_init",
+    "addr": "0x20",
+    "insn": "sw a4,4(a5)  (struct+132)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "ap_rx_cb",
+    "addr": "0x10",
+    "insn": "lw a6,132(a4)  (struct+132)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "ampdu_dispatch",
+    "addr": "0x64",
+    "insn": "lw a5,132(a5)  (struct+132)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "wifi_nvs_cfg_init",
+    "addr": "0xae",
+    "insn": "lw a5,132(a5)  (struct+132)"
+   }
+  ],
+  "n80211-load-136": [],
+  "n80211-load-144": [],
+  "n80211-load-148": [],
+  "n80211-load-204": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "net80211_softap_funcs_init",
+    "addr": "0x48",
+    "insn": "sw a4,76(a5)  (struct+204)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "_do_wifi_stop",
+    "addr": "0x12e",
+    "insn": "lw a5,204(a5)  (struct+204)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "wifi_softap_set_config",
+    "addr": "0x416",
+    "insn": "lw a5,204(a5)  (struct+204)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "wifi_restart_process",
+    "addr": "0x34",
+    "insn": "lw a5,204(a5)  (struct+204)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "wifi_disable_pmf_config_process",
+    "addr": "0x120",
+    "insn": "lw a5,204(a5)  (struct+204)"
+   }
+  ],
+  "n80211-load-88": [],
+  "n80211-load-92": [],
+  "mq-load-0": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0x10",
+    "insn": "sw a4,0(a5)  (struct+0)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "sta_recv_mgmt",
+    "addr": "0x464",
+    "insn": "lw a6,0(s6)  (struct+0)"
+   }
+  ],
+  "mq-load-132": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0x172",
+    "insn": "sw a5,4(a4)  (struct+132)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "pm_tx_null_data_done_process",
+    "addr": "0x44",
+    "insn": "lw a5,132(a5)  (struct+132)"
+   }
+  ],
+  "mq-load-148": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0x19a",
+    "insn": "sw a5,20(a4)  (struct+148)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "pm_on_beacon_rx",
+    "addr": "0x78",
+    "insn": "lw a5,148(a5)  (struct+148)"
+   }
+  ],
+  "mq-load-152": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0x1a4",
+    "insn": "sw a5,24(a4)  (struct+152)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "wifi_mesh_ps_duty_cycle_get_process",
+    "addr": "0x10",
+    "insn": "lw a5,152(a5)  (struct+152)"
+   }
+  ],
+  "mq-load-156": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0x1ae",
+    "insn": "sw a5,28(a4)  (struct+156)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "wifi_mesh_ps_duty_cycle_set_process",
+    "addr": "0x10",
+    "insn": "lw a5,156(a5)  (struct+156)"
+   }
+  ],
+  "mq-load-172": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0xdc",
+    "insn": "sw a3,44(a4)  (struct+172)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   }
+  ],
+  "mq-load-24": [
+   {
+    "kind": "STORE_FIELD",
+    "function": "esp_mesh_quick_funcs_init",
+    "addr": "0x4c",
+    "insn": "sw a4,24(a5)  (struct+24)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "net80211_data_ptr_init",
+    "addr": "0x8a",
+    "insn": "sw a4,0(a3)  (struct+[0])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "hostap_recv_mgmt",
+    "addr": "0xf3c",
+    "insn": "lw a5,24(s6)  (struct+24)"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "sta_recv_assoc",
+    "addr": "0x3aa",
+    "insn": "lw a5,24(s4)  (struct+24)"
+   }
+  ],
+  "txrx-936": [
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacSetTxFrame",
+    "addr": "0x11e",
+    "insn": "lbu a4,0(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacDiscardMSDU",
+    "addr": "0x46",
+    "insn": "lw a6,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacProcessTxopQComplete",
+    "addr": "0xd0",
+    "insn": "lw a2,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacStopTransmit",
+    "addr": "0x9c",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacStopTransmit",
+    "addr": "0x106",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxConnTrafficIdle",
+    "addr": "0xd4",
+    "insn": "lw s3,0(s2)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxConnTrafficIdle",
+    "addr": "0x72",
+    "insn": "lw s3,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxConnTrafficIdle",
+    "addr": "0x84",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppProcTxCallback",
+    "addr": "0x58",
+    "insn": "lw a5,12(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxQFirstAvail_Locked",
+    "addr": "0x20",
+    "insn": "lbu a4,0(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxQFirstAvail_Locked",
+    "addr": "0x2c",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFetchTxQFirstAvail",
+    "addr": "0x20",
+    "insn": "lbu a3,0(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFetchTxQFirstAvail",
+    "addr": "0x2e",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppFetchTxQFirstAvail",
+    "addr": "0x4a",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppDequeueTxQ",
+    "addr": "0x1a",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueTxQ",
+    "addr": "0x2a",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppRollBackTxQ",
+    "addr": "0x1a",
+    "insn": "lw a2,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSetBarRate",
+    "addr": "0x22",
+    "insn": "lw a5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFillAMPDUBar",
+    "addr": "0x44",
+    "insn": "lw s5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxAMPDUlength",
+    "addr": "0xa6",
+    "insn": "lbu a5,47(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppReSendBar",
+    "addr": "0x38",
+    "insn": "lw s1,0(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqUpdateBitmap",
+    "addr": "0x14",
+    "insn": "lbu a3,40(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueTxDone_Locked",
+    "addr": "0x1a",
+    "insn": "sw a4,840(a5)  (struct+[836])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueRxq_Locked",
+    "addr": "0x1a",
+    "insn": "sw a4,848(a5)  (struct+[844])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "ppRxPkt",
+    "addr": "0xb2",
+    "insn": "lw a4,936(a4)  (struct+936)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "pp_deattach",
+    "addr": "0x20",
+    "insn": "lw a0,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x1e",
+    "insn": "lbu a5,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x58",
+    "insn": "lbu a1,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x66",
+    "insn": "lw a0,4(s0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x6a",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppGetTxframe",
+    "addr": "0x7a",
+    "insn": "sw a5,36(a4)  (struct+[None])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppInitTxq",
+    "addr": "0x14",
+    "insn": "sw a4,4(a4)  (struct+[32])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppEnableQueue",
+    "addr": "0x30",
+    "insn": "lw a2,4(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x14",
+    "insn": "lw s7,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x50",
+    "insn": "lbu a4,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x58",
+    "insn": "lbu a4,45(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x60",
+    "insn": "lbu a5,46(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0xbe",
+    "insn": "lbu a1,24(s6)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x8c",
+    "insn": "lbu s0,24(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqEmpty",
+    "addr": "0x2a",
+    "insn": "lbu a2,9(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqEmpty",
+    "addr": "0x30",
+    "insn": "lw a2,20(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqEmpty",
+    "addr": "0x34",
+    "insn": "lw a2,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppMapWaitTxq",
+    "addr": "0x38",
+    "insn": "lw s8,820(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppMapWaitTxq",
+    "addr": "0x50",
+    "insn": "sw a4,824(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppMapWaitTxq",
+    "addr": "0xb8",
+    "insn": "lw a5,36(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppMapWaitTxq",
+    "addr": "0x104",
+    "insn": "lw a5,824(s6)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppDisableQueue",
+    "addr": "0x12",
+    "insn": "lw a5,4(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxIdle",
+    "addr": "0x80",
+    "insn": "lw a4,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxIdle",
+    "addr": "0x8e",
+    "insn": "lw a4,4(s0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxIdle",
+    "addr": "0x92",
+    "insn": "lbu a5,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x1c",
+    "insn": "lbu s2,24(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x24",
+    "insn": "lw a4,4(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x38",
+    "insn": "lbu a4,49(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x3e",
+    "insn": "lw a4,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x48",
+    "insn": "lw a5,52(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x5e",
+    "insn": "lw a3,4(s3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxframe",
+    "addr": "0x3a",
+    "insn": "lbu s0,24(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxframe",
+    "addr": "0x4c",
+    "insn": "lw s5,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxframe",
+    "addr": "0x88",
+    "insn": "lbu a5,1(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxopDur",
+    "addr": "0x2e",
+    "insn": "lw s1,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxopDur",
+    "addr": "0xae",
+    "insn": "lbu a5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxopDur",
+    "addr": "0xf2",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppCalTxopDur",
+    "addr": "0x104",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxPkt",
+    "addr": "0x11a",
+    "insn": "lw a5,36(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxPkt",
+    "addr": "0x194",
+    "insn": "lw a5,8(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0x84",
+    "insn": "sw a3,56(a4)  (struct+[820])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0x8e",
+    "insn": "sw a3,64(a4)  (struct+[828])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0x98",
+    "insn": "sw a3,72(a4)  (struct+[836])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0xa2",
+    "insn": "sw a5,80(a4)  (struct+[844])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0xca",
+    "insn": "lbu a0,76(a2)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x132",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x174",
+    "insn": "lw s7,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x27c",
+    "insn": "lbu a0,76(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x2c8",
+    "insn": "lw a0,32(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x2d4",
+    "insn": "sw a4,36(a1)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppProcessTxQ",
+    "addr": "0x104",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x2e",
+    "insn": "lbu s0,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x6a",
+    "insn": "lw s11,52(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x72",
+    "insn": "lbu a5,41(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0xca",
+    "insn": "lbu a5,77(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0xd2",
+    "insn": "lbu a3,65(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0xdc",
+    "insn": "lw s8,68(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x104",
+    "insn": "lhu a5,42(s3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x10a",
+    "insn": "lw a5,60(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x10e",
+    "insn": "lw a5,56(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x114",
+    "insn": "lbu a5,40(s3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x36e",
+    "insn": "lw a5,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x394",
+    "insn": "lw a2,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x204",
+    "insn": "lbu a3,77(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x20a",
+    "insn": "lbu a5,65(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x1a",
+    "insn": "lbu a4,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x2a",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearAlldataTxq_ifx",
+    "addr": "0x42",
+    "insn": "lw a0,820(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearAlldataTxq_ifx",
+    "addr": "0x6a",
+    "insn": "lbu a5,46(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppClearAlldataTxq_ifx",
+    "addr": "0xba",
+    "insn": "sw a5,824(a4)  (struct+[None])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_stop_sw_txq",
+    "addr": "0x30",
+    "insn": "sw a4,824(a5)  (struct+[820])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_stop_sw_txq",
+    "addr": "0x42",
+    "insn": "sw a4,832(a5)  (struct+[828])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppRegressAmpdu",
+    "addr": "0x3c",
+    "insn": "lw a3,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x1a",
+    "insn": "lbu a4,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x2a",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppDequeueTxQ",
+    "addr": "0x1a",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueTxQ",
+    "addr": "0x2a",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFillAMPDUBar",
+    "addr": "0x44",
+    "insn": "lw s5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x1e",
+    "insn": "lbu a5,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x58",
+    "insn": "lbu a1,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x66",
+    "insn": "lw a0,4(s0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x6a",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppGetTxframe",
+    "addr": "0x7a",
+    "insn": "sw a5,36(a4)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0x98",
+    "insn": "lw t3,68(a0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0xb8",
+    "insn": "lbu a0,64(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0xd4",
+    "insn": "lbu a0,65(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0x12a",
+    "insn": "lw a4,68(a1)  (struct+unknown)"
+   }
+  ],
+  "txrx-940": [
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacSetTxFrame",
+    "addr": "0x11e",
+    "insn": "lbu a4,0(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacDiscardMSDU",
+    "addr": "0x46",
+    "insn": "lw a6,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacProcessTxopQComplete",
+    "addr": "0xd0",
+    "insn": "lw a2,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacStopTransmit",
+    "addr": "0x9c",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "lmacStopTransmit",
+    "addr": "0x106",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxConnTrafficIdle",
+    "addr": "0xd4",
+    "insn": "lw s3,0(s2)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxConnTrafficIdle",
+    "addr": "0x72",
+    "insn": "lw s3,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxConnTrafficIdle",
+    "addr": "0x84",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppProcTxCallback",
+    "addr": "0x58",
+    "insn": "lw a5,12(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxQFirstAvail_Locked",
+    "addr": "0x20",
+    "insn": "lbu a4,0(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxQFirstAvail_Locked",
+    "addr": "0x2c",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFetchTxQFirstAvail",
+    "addr": "0x20",
+    "insn": "lbu a3,0(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFetchTxQFirstAvail",
+    "addr": "0x2e",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppFetchTxQFirstAvail",
+    "addr": "0x4a",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppDequeueTxQ",
+    "addr": "0x1a",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueTxQ",
+    "addr": "0x2a",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppRollBackTxQ",
+    "addr": "0x1a",
+    "insn": "lw a2,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSetBarRate",
+    "addr": "0x22",
+    "insn": "lw a5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFillAMPDUBar",
+    "addr": "0x44",
+    "insn": "lw s5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxAMPDUlength",
+    "addr": "0xa6",
+    "insn": "lbu a5,47(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppReSendBar",
+    "addr": "0x38",
+    "insn": "lw s1,0(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqUpdateBitmap",
+    "addr": "0x14",
+    "insn": "lbu a3,40(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueTxDone_Locked",
+    "addr": "0x1a",
+    "insn": "sw a4,840(a5)  (struct+[836])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueRxq_Locked",
+    "addr": "0x1a",
+    "insn": "sw a4,848(a5)  (struct+[844])"
+   },
+   {
+    "kind": "LOAD_FIELD",
+    "function": "ppRxPkt",
+    "addr": "0x114",
+    "insn": "lw a5,940(a5)  (struct+940)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "pp_deattach",
+    "addr": "0x20",
+    "insn": "lw a0,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x1e",
+    "insn": "lbu a5,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x58",
+    "insn": "lbu a1,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x66",
+    "insn": "lw a0,4(s0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x6a",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppGetTxframe",
+    "addr": "0x7a",
+    "insn": "sw a5,36(a4)  (struct+[None])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppInitTxq",
+    "addr": "0x14",
+    "insn": "sw a4,4(a4)  (struct+[32])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppEnableQueue",
+    "addr": "0x30",
+    "insn": "lw a2,4(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x14",
+    "insn": "lw s7,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x50",
+    "insn": "lbu a4,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x58",
+    "insn": "lbu a4,45(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x60",
+    "insn": "lbu a5,46(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0xbe",
+    "insn": "lbu a1,24(s6)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxQueue",
+    "addr": "0x8c",
+    "insn": "lbu s0,24(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqEmpty",
+    "addr": "0x2a",
+    "insn": "lbu a2,9(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqEmpty",
+    "addr": "0x30",
+    "insn": "lw a2,20(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxqEmpty",
+    "addr": "0x34",
+    "insn": "lw a2,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppMapWaitTxq",
+    "addr": "0x38",
+    "insn": "lw s8,820(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppMapWaitTxq",
+    "addr": "0x50",
+    "insn": "sw a4,824(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppMapWaitTxq",
+    "addr": "0xb8",
+    "insn": "lw a5,36(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppMapWaitTxq",
+    "addr": "0x104",
+    "insn": "lw a5,824(s6)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppDisableQueue",
+    "addr": "0x12",
+    "insn": "lw a5,4(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxIdle",
+    "addr": "0x80",
+    "insn": "lw a4,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxIdle",
+    "addr": "0x8e",
+    "insn": "lw a4,4(s0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCheckTxIdle",
+    "addr": "0x92",
+    "insn": "lbu a5,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x1c",
+    "insn": "lbu s2,24(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x24",
+    "insn": "lw a4,4(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x38",
+    "insn": "lbu a4,49(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x3e",
+    "insn": "lw a4,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x48",
+    "insn": "lw a5,52(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSelectNextQueue",
+    "addr": "0x5e",
+    "insn": "lw a3,4(s3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxframe",
+    "addr": "0x3a",
+    "insn": "lbu s0,24(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxframe",
+    "addr": "0x4c",
+    "insn": "lw s5,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppSearchTxframe",
+    "addr": "0x88",
+    "insn": "lbu a5,1(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxopDur",
+    "addr": "0x2e",
+    "insn": "lw s1,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxopDur",
+    "addr": "0xae",
+    "insn": "lbu a5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxopDur",
+    "addr": "0xf2",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppCalTxopDur",
+    "addr": "0x104",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxPkt",
+    "addr": "0x11a",
+    "insn": "lw a5,36(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppTxPkt",
+    "addr": "0x194",
+    "insn": "lw a5,8(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0x84",
+    "insn": "sw a3,56(a4)  (struct+[820])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0x8e",
+    "insn": "sw a3,64(a4)  (struct+[828])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0x98",
+    "insn": "sw a3,72(a4)  (struct+[836])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_attach",
+    "addr": "0xa2",
+    "insn": "sw a5,80(a4)  (struct+[844])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0xca",
+    "insn": "lbu a0,76(a2)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x132",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x174",
+    "insn": "lw s7,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x27c",
+    "insn": "lbu a0,76(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x2c8",
+    "insn": "lw a0,32(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppCalTxAMPDULength",
+    "addr": "0x2d4",
+    "insn": "sw a4,36(a1)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppProcessTxQ",
+    "addr": "0x104",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x2e",
+    "insn": "lbu s0,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x6a",
+    "insn": "lw s11,52(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x72",
+    "insn": "lbu a5,41(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0xca",
+    "insn": "lbu a5,77(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0xd2",
+    "insn": "lbu a3,65(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0xdc",
+    "insn": "lw s8,68(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x104",
+    "insn": "lhu a5,42(s3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x10a",
+    "insn": "lw a5,60(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x10e",
+    "insn": "lw a5,56(s1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x114",
+    "insn": "lbu a5,40(s3)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x36e",
+    "insn": "lw a5,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x394",
+    "insn": "lw a2,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x204",
+    "insn": "lbu a3,77(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppResortTxAMPDU",
+    "addr": "0x20a",
+    "insn": "lbu a5,65(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x1a",
+    "insn": "lbu a4,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x2a",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearAlldataTxq_ifx",
+    "addr": "0x42",
+    "insn": "lw a0,820(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearAlldataTxq_ifx",
+    "addr": "0x6a",
+    "insn": "lbu a5,46(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppClearAlldataTxq_ifx",
+    "addr": "0xba",
+    "insn": "sw a5,824(a4)  (struct+[None])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_stop_sw_txq",
+    "addr": "0x30",
+    "insn": "sw a4,824(a5)  (struct+[820])"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "pp_stop_sw_txq",
+    "addr": "0x42",
+    "insn": "sw a4,832(a5)  (struct+[828])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppRegressAmpdu",
+    "addr": "0x3c",
+    "insn": "lw a3,32(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x1a",
+    "insn": "lbu a4,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppClearTxq",
+    "addr": "0x2a",
+    "insn": "lw a0,4(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppDequeueTxQ",
+    "addr": "0x1a",
+    "insn": "lw a0,32(a3)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppDequeueTxQ",
+    "addr": "0x2a",
+    "insn": "sw a4,36(a3)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppFillAMPDUBar",
+    "addr": "0x44",
+    "insn": "lw s5,0(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x1e",
+    "insn": "lbu a5,44(a5)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x58",
+    "insn": "lbu a1,41(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x66",
+    "insn": "lw a0,4(s0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "ppGetTxframe",
+    "addr": "0x6a",
+    "insn": "lw a0,32(a4)  (struct+unknown)"
+   },
+   {
+    "kind": "ESCAPE_MEM",
+    "function": "ppGetTxframe",
+    "addr": "0x7a",
+    "insn": "sw a5,36(a4)  (struct+[None])"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0x98",
+    "insn": "lw t3,68(a0)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0xb8",
+    "insn": "lbu a0,64(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0xd4",
+    "insn": "lbu a0,65(a1)  (struct+unknown)"
+   },
+   {
+    "kind": "LOAD_ANY_OFFSET",
+    "function": "mac_tx_set_htsig",
+    "addr": "0x12a",
+    "insn": "lw a4,68(a1)  (struct+unknown)"
+   }
+  ],
+  "g_chm+28": [
+   "STORE_FIELD  chm_release_lock                         0xc      sw zero,28(a5)  (struct+28)",
+   "LOAD_FIELD   chm_cancel_op                            0x4e     lw a5,28(a4)  (struct+28)",
+   "STORE_FIELD  chm_acquire_lock                         0x42     sw s2,28(a5)  (struct+28)",
+   "STORE_ANY_OFFSET chm_init                                 0x62     sw s9,8(s1)  (struct+unknown)",
+   "STORE_ANY_OFFSET chm_init                                 0x68     sh a5,2(s1)  (struct+unknown)",
+   "LOAD_ANY_OFFSET chm_init                                 0x74     lbu a5,0(s1)  (struct+unknown)",
+   "LOAD_ANY_OFFSET chm_init                                 0x7a     lhu a0,2(s1)  (struct+unknown)",
+   "STORE_ANY_OFFSET chm_init                                 0x8a     sb a0,0(s1)  (struct+unknown)",
+   "LOAD_FIELD   offchan_roc_req                          0x266    lw a4,28(a5)  (struct+28)",
+   "LOAD_FIELD   offchan_action_tx_req                    0x2fc    lw a4,28(a5)  (struct+28)"
+  ],
+  "g_chm+32": [
+   "STORE_FIELD  chm_release_lock                         0x8      sw zero,32(a5)  (struct+32)",
+   "LOAD_FIELD   chm_cancel_op                            0x58     lw a0,32(a4)  (struct+32)",
+   "STORE_FIELD  chm_acquire_lock                         0x46     sw s1,32(a5)  (struct+32)",
+   "STORE_ANY_OFFSET chm_init                                 0x62     sw s9,8(s1)  (struct+unknown)",
+   "STORE_ANY_OFFSET chm_init                                 0x68     sh a5,2(s1)  (struct+unknown)",
+   "LOAD_ANY_OFFSET chm_init                                 0x74     lbu a5,0(s1)  (struct+unknown)",
+   "LOAD_ANY_OFFSET chm_init                                 0x7a     lhu a0,2(s1)  (struct+unknown)",
+   "STORE_ANY_OFFSET chm_init                                 0x8a     sb a0,0(s1)  (struct+unknown)"
+  ]
+ }
+}

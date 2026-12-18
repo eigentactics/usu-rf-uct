@@ -19,6 +19,7 @@ symbol address it directly. Reported:
   DERIVED      a tagged register used in arithmetic other than addi/mv; for add/sub/shNadd the result
                is kept as a pointer with an unknown offset
   STORE_ANY_OFFSET  a store through a pointer whose offset was widened (loops); a possible field write
+  LOAD_FIELD   (--loads) a load overlapping the field; LOAD_ANY_OFFSET a load through a widened pointer
   INDIRECT_JUMP a `jr` with no call relocation (tail call through a pointer, or a switch); every local
                label of the function is taken as a successor, so jump-table bodies are analysed
 
@@ -43,6 +44,12 @@ CALLER = ['ra'] + ['t%d' % i for i in range(7)] + ARGS
 BULK = {'memset', 'memcpy', 'memmove', 'bzero', 'memset_s'}
 ALIAS = {'s0': 's0', 'fp': 's0', 'x8': 's0'}
 RET_PASS = set()  # functions seen returning a tagged a0; their callers keep a0 tagged across the call
+MODE = {'loads': False, 'pointer': False}
+OKEY = lambda x: (x is None, x or 0)  # noqa: E731  (offsets may be None: widened)
+# --loads: also report loads that overlap the field (LOAD_FIELD), e.g. to find every reader of one slot
+#          of a function table.
+# --pointer: SYMBOL holds a pointer to the struct (as `net80211_funcs` does). The symbol's own address
+#          is tagged A(off); a word load from A(0) yields the struct pointer, tagged G(0).
 
 
 def target(sym_add, names):
@@ -136,7 +143,7 @@ def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''
             elif mn in ('addi', 'mv') and len(ops) >= 2:
                 src = get(ops[1])
                 if lo_i is not None and any(t == 'H' for t, _ in src):
-                    setr(ops[0], {('G', lo_i)})
+                    setr(ops[0], {('A' if MODE['pointer'] else 'G', lo_i)})
                 elif mn == 'mv' or (len(ops) == 3 and re.fullmatch(r'-?\d+', ops[2])):
                     k = 0 if mn == 'mv' else int(ops[2])
                     setr(ops[0], {(t, (o + k) if o is not None else None) for t, o in src if t == 'G'})
@@ -147,7 +154,29 @@ def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''
                 if m and m.group(2) == 'sp' and int(m.group(1)) in stk:
                     setr(ops[0], set(stk[int(m.group(1))]))
                 else:
-                    setr(ops[0], set())
+                    loff, lbase = (int(m.group(1)), m.group(2)) if m else (0, None)
+                    bt = get(lbase) if lbase else set()
+                    if MODE['loads']:
+                        eos = set()
+                        if lo_i is not None and not MODE['pointer']:
+                            eos.add(lo_i)
+                        for t, o in bt:
+                            if t == 'G':
+                                eos.add(o + loff if o is not None else None)
+                        if None in eos:
+                            rec('LOAD_ANY_OFFSET', a, '%s  (struct+unknown)' % text)
+                            eos.discard(None)
+                        w = {'lb': 1, 'lbu': 1, 'lh': 2, 'lhu': 2, 'lw': 4}[mn]
+                        for eo in eos:
+                            if eo < field + width and field < eo + w:
+                                rec('LOAD_FIELD', a, '%s  (struct+%d)' % (text, eo))
+                    newv = set()
+                    if MODE['pointer'] and mn == 'lw':
+                        if lo_i == 0 and any(t == 'H' for t, _ in bt):
+                            newv = {('G', 0)}   # lw rd,%lo(sym)(rd): the pointer itself
+                        elif any(t == 'A' and o is not None and o + loff == 0 for t, o in bt):
+                            newv = {('G', 0)}
+                    setr(ops[0], newv)
             elif mn in STORES and len(ops) == 2:
                 m = MEM.match(ops[1])
                 off, base = int(m.group(1)), m.group(2)
@@ -168,7 +197,7 @@ def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''
                 if base == 'sp':
                     stk[off] = src
                 elif src:
-                    rec('ESCAPE_MEM', a, '%s  (struct+%s)' % (text, sorted(o for _, o in src)))
+                    rec('ESCAPE_MEM', a, '%s  (struct+%s)' % (text, sorted((o for _, o in src), key=OKEY)))
             elif mn in BR:
                 succ.append(int(ops[-1].split()[0], 16))
             elif mn == 'j' or (mn == 'jal' and ops and ops[0] in ('zero', 'x0')):
@@ -180,7 +209,7 @@ def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''
                 live = [r for r in ARGS if any(t == 'G' for t, _ in get(r))]
                 if live:
                     kind = 'BULK' if callee in BULK and 'a0' in live else 'ESCAPE_ARG'
-                    offs = {r: sorted((o for t, o in get(r) if t == 'G'), key=lambda x: (x is None, x or 0)) for r in live}
+                    offs = {r: sorted((o for t, o in get(r) if t == 'G'), key=OKEY) for r in live}
                     rec(kind, a, '%s -> %s with %s' % (text, callee or 'indirect', offs))
                     if on_call is not None and callee is not None and kind == 'ESCAPE_ARG':
                         on_call(callee, {r: {('G', o) for o in v} for r, v in offs.items()})
@@ -201,7 +230,7 @@ def analyse(sec, name, insns, field, width, out, init=None, on_call=None, ctx=''
                 # are every local label of the function (a sound over-approximation of any jump
                 # table), so case bodies are analysed with the state at the jump.
                 live = [r for r in ARGS if any(t == 'G' for t, _ in get(r))]
-                offs = {r: sorted((o for t, o in get(r) if t == 'G'), key=lambda x: (x is None, x or 0)) for r in live}
+                offs = {r: sorted((o for t, o in get(r) if t == 'G'), key=OKEY) for r in live}
                 rec('INDIRECT_JUMP', a, '%s  tagged %s' % (text, offs))
                 if live:
                     rec('ESCAPE_ARG', a, '%s -> indirect (tail) with %s' % (text, offs))
@@ -258,6 +287,10 @@ def main():
         fn, regs = argv[k + 1].split(':')
         entries.append((fn, {r: {('G', int(o, 0))} for r, o in (x.split('=') for x in regs.split(','))}))
         del argv[k:k + 2]
+    for flag in ('loads', 'pointer'):
+        if '--' + flag in argv:
+            MODE[flag] = True
+            argv.remove('--' + flag)
     if '--json' in argv:
         k = argv.index('--json')
         jout = argv[k + 1]
@@ -276,7 +309,7 @@ def main():
         out, done, queue = [], set(), []
 
         def on_call(callee, init):
-            key = (callee, tuple(sorted((r, tuple(sorted(o for _, o in v))) for r, v in init.items())))
+            key = (callee, tuple(sorted((r, tuple(sorted((o for _, o in v), key=OKEY))) for r, v in init.items())))
             if key not in done:
                 done.add(key)
                 queue.append((callee, init, key))
@@ -290,11 +323,11 @@ def main():
             callee, init, key = queue.pop()
             if callee not in table:
                 out.append({"kind": "UNRESOLVED", "section": None, "function": callee, "addr": None,
-                            "insn": 'tagged %s' % {r: sorted(o for _, o in v) for r, v in init.items()}, "context": "callee"})
+                            "insn": 'tagged %s' % {r: sorted((o for _, o in v), key=OKEY) for r, v in init.items()}, "context": "callee"})
                 continue
             sec, insns, _, labels = table[callee]
             analyse(sec, callee, insns, field, width, out, init=init, on_call=on_call, labels=labels,
-                    ctx='entry %s' % {r: sorted(o for _, o in v) for r, v in init.items()})
+                    ctx='entry %s' % {r: sorted((o for _, o in v), key=OKEY) for r, v in init.items()})
 
         RET_PASS.update(f["function"] for f in out if f["kind"] == 'ESCAPE_RET')
     counts = defaultdict(int)
