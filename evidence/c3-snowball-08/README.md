@@ -533,3 +533,29 @@ at 1240; only one-way reviewed sites that are now reached both ways were dropped
 All seven go partial -> strong through ledger_sync. Their contracts carry the domain sentence. Bodies
 held back are listed at the end of group-4.md: esp_mesh_free_context 0x6e, and two bodies with
 never-executed sites.
+
+## Review 22: the io-queue argument; 2 bodies partial -> strong (2026-12-18)
+
+`infeasible-review-22/` approves two sites:
+- mesh_nwk_io_process +0x6e (subtype > 12);
+- mesh_set_router +0xa (NULL).
+
+Both rest on one fact: only mesh_set_io_process produces network message type 39 for
+mesh_nwk_mbox. It needed the follow-up buffer's overflow closure (`proofs/overflow-closure.md`, 65
+rows) and an argument for aborted waits:
+- an aborted mbox receive returns failure, and mesh_nwk_task_main +0x166 skips dispatch;
+- each iteration resets the buffer first.
+
+The reviewer's evidence fixes are folded into `proofs/push-sites-msgtype.txt` (erratum) and
+`PROOFS.md`. The reviewer's retail listings and extracted objects are not shipped. Regenerate them
+with `riscv32-esp-elf-objdump -dr --no-show-raw-insn` on the pinned libmesh.a members.
+
+mesh_add_invalid_rc +0xa was withdrawn: "faults first" is not an infeasibility basis. It will be
+argued from its list-count invariant.
+
+Graded at 6d7a2f96 (mesh_nwk_io_process narrowed to its two one-way reviewed sites):
+- mesh_nwk_io_process 4/8 -> 6/8, partial -> strong;
+- mesh_set_router 13/16, partial -> strong.
+
+mesh_set_router had been set back to partial by hand in the callee-return pass 2 commit. Its ledger
+notes now record the return to strong. Domain notes: `domain-notes/group-5.md`.
