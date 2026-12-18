@@ -285,7 +285,15 @@ def compare(entries, variant, compiled, owners=None):
 def source_root(build):
     cache = (build / "CMakeCache.txt").read_text()
     home = re.search(r"^CMAKE_HOME_DIRECTORY:INTERNAL=(.*)$", cache, re.M)
-    return Path(os.path.realpath(home[1])).parents[2]  # the project is <repo>/targets/esp32c3/baseline
+    project = Path(os.path.realpath(home[1]))
+    # The diagnostic's project is <repo>/targets/esp32c3/baseline. An app-ab wrapper project
+    # (bench/app-ab/build.sh: OUT_DIR/project, anywhere) symlinks main/ into the repository, and its
+    # depth below the repository depends on OUT_DIR: find the repository by its ledger instead.
+    for start in (project, Path(os.path.realpath(project / "main"))):
+        for candidate in (start, *start.parents):
+            if (candidate / "ledger/esp32c3.json").is_file():
+                return candidate
+    return project.parents[2]
 
 
 def relative(path, root):

@@ -226,3 +226,27 @@ class StagedOriginsTest(unittest.TestCase):
 
     def test_modified_app_ab_copy_is_still_a_mismatch(self):
         self.assertIsNone(self.staged(self.build, "int free_bss_info(void) { return 1; }\n"))
+
+
+class SourceRootTest(unittest.TestCase):
+    """The repository is found from the build's CMake project however deep an app-ab OUT_DIR is."""
+
+    def build_at(self, root, project):
+        build = project.parent / "ours"
+        build.mkdir(parents=True)
+        (build / "CMakeCache.txt").write_text(f"CMAKE_HOME_DIRECTORY:INTERNAL={project}\n")
+        return build
+
+    def test_diagnostic_and_app_ab_depths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            (root / "ledger").mkdir(parents=True)
+            (root / "ledger/esp32c3.json").write_text("{}")
+            (root / "targets/esp32c3/baseline").mkdir(parents=True)
+            diag = root / "targets/esp32c3/baseline"
+            (diag / "CMakeCache.txt").write_text(f"CMAKE_HOME_DIRECTORY:INTERNAL={diag}\n")
+            self.assertEqual(audit.source_root(diag), root.resolve())
+            for out in ("local/a", "local/coex-check/a", "x/y/z/w"):
+                project = root / out / "project"
+                project.mkdir(parents=True)
+                self.assertEqual(audit.source_root(self.build_at(root, project)), root.resolve(), out)
