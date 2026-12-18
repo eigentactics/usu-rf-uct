@@ -74,6 +74,11 @@ ble_adv_only=${C3_BLE_ADV_ONLY:-OFF}
 # BLE CCA) on every variant; checked in the built sdkconfig like the TX level.
 ble_hwcca=${C3_BLE_HWCCA:-OFF}
 [[ $ble_hwcca == ON || $ble_hwcca == OFF ]] || { echo "C3_BLE_HWCCA must be ON or OFF" >&2; exit 2; }
+# C3_ESPNOW_LOCAL=ON (opt-in, evidence/c3-snowball-02-reach): the GATT variants run the local ESP-NOW
+# peer-table workload instead of BLE (Wi-Fi STA on channel 1 at <= 10 dBm, no ESP-NOW send); run
+# them with tools/ble-board-pair.py --adv-only --pass-marker espnow_local.
+espnow_local=${C3_ESPNOW_LOCAL:-OFF}
+[[ $espnow_local == ON || $espnow_local == OFF ]] || { echo "C3_ESPNOW_LOCAL must be ON or OFF" >&2; exit 2; }
 failed=()
 for variant in "${variants[@]}"; do
     build_dir="$out/$variant"
@@ -141,7 +146,7 @@ for variant in "${variants[@]}"; do
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
-        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" "${extra[@]}" build
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" -D "C3_ESPNOW_LOCAL=$espnow_local" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
         rm -f "$build_dir/c3_diagnostic.bin"

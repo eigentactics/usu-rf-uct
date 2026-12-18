@@ -55,13 +55,13 @@ GOOD = [b"=== BLE diagnostic start variant=removed ===",
         b"=== BLE diagnostic finished without test errors ==="]
 
 
-def run(lines, adv_only=True):
+def run(lines, adv_only=True, pass_marker="adv_only"):
     ns = load(lines)
     with tempfile.TemporaryDirectory() as tmp:
         image = Path(tmp) / "img.bin"
         image.write_bytes(b"\0")
         args = SimpleNamespace(adv_only=adv_only, port=Path("/dev/null"), output=Path(tmp), serial_timeout=5,
-                               linger=0, peer_port=None)
+                               linger=0, peer_port=None, pass_marker=pass_marker)
         return ns["capture_scenario"](args, "removed", image, lambda message: None)
 
 
@@ -89,6 +89,27 @@ class AdvOnlyScoringTest(unittest.TestCase):
         self.assertEqual(run(lines, adv_only=False)["outcome"], "failed")
 
 
+class EspnowLocalTest(unittest.TestCase):
+    LINES = [b"=== BLE diagnostic start variant=removed ===",
+             b"BLE PASS espnow_init", b"BLE VALUE peers_total=1 peers_encrypted=1",
+             b"BLE PASS espnow_local", b"=== BLE diagnostic finished without test errors ==="]
+
+    def test_passes_on_its_own_marker(self):
+        record = run(self.LINES, pass_marker="espnow_local")
+        self.assertEqual(record["outcome"], "passed", record)
+        self.assertEqual(record["markers"]["value"], ["peers_total=1 peers_encrypted=1"])
+
+    def test_the_default_marker_is_still_adv_only(self):
+        self.assertEqual(run(self.LINES)["outcome"], "failed")
+
+    def test_differing_values_fail_the_comparison(self):
+        compare = load([])["pass_marker_comparison"]
+        a = {"markers": {"pass": ["espnow_local"], "value": ["peers_total=1 peers_encrypted=1"]}}
+        b = {"markers": {"pass": ["espnow_local"], "value": ["peers_total=1 peers_encrypted=0"]}}
+        self.assertTrue(compare({"x": a, "y": dict(a)})["pass_markers_match"])
+        self.assertFalse(compare({"x": a, "y": b})["pass_markers_match"])
+
+
 class PassMarkerComparisonTest(unittest.TestCase):
     def compare(self, scenarios):
         return load([])["pass_marker_comparison"](scenarios)
@@ -113,6 +134,12 @@ class WiringTest(unittest.TestCase):
         script = (HERE / "check-ble-workload.sh").read_text()
         self.assertIn('-D "C3_BLE_ADV_ONLY=$ble_adv_only"', script)
         self.assertIn('grep -qx "CONFIG_BT_BLE_CCA_MODE=1"', script)
+        self.assertIn("C3_ESPNOW_LOCAL=1", (root / "targets/esp32c3/baseline/main/CMakeLists.txt").read_text())
+        self.assertIn('-D "C3_ESPNOW_LOCAL=$espnow_local"', script)
+        local = (root / "targets/esp32c3/baseline/main/ble_espnow_local.c").read_text()
+        self.assertNotIn("esp_now_send", local.split("*/", 2)[-1])  # the code never transmits ESP-NOW
+        self.assertIn("ESPNOW_LOCAL_CHANNEL 1", local)
+        self.assertIn("ESPNOW_LOCAL_MAX_TX_QDBM 40", local)
         layer = (root / "targets/esp32c3/baseline/sdkconfig.ble-hwcca").read_text()
         self.assertIn("CONFIG_BT_BLE_CCA_MODE_HW=y", layer.splitlines())
 

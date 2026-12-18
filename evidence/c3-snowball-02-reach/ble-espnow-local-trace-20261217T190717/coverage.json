@@ -1,0 +1,37 @@
+{
+ "elf_sha256": "518dabed4c46961364e9166cc950f3b0c28379f739a74600c6b477233576be96",
+ "probe": {
+  "functions": 2,
+  "overflow": 0
+ },
+ "reached": 2,
+ "reached_bodies": [
+  {
+   "caller": "mt_add_peer",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "mt_set_lmk",
+   "member": "manatick.o"
+  },
+  {
+   "caller": "wifi_ipc_process",
+   "coverage": "candidate",
+   "how": "jalr (indirect)",
+   "key": "wifi_sta_restore_default_mac_wrapper",
+   "member": "espnow.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 2,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 2,
+  "t0_scanned": 2,
+  "tail_chains": [],
+  "unattributed": [],
+  "unknown_addresses": [],
+  "wrapped": 2
+ }
+}

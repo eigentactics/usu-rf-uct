@@ -11,8 +11,9 @@ timer firmware (timer_check=pass) unless --no-restore.
 
 With --adv-only (images built with C3_BLE_ADV_ONLY=ON, for a bench with no usable BLE peer), no
 host check runs and no adapter is used: a scenario passes when the firmware prints its completion
-line and "BLE PASS adv_only", with no BLE FAIL; and every scenario must print the same BLE PASS
-step list (pass_markers_match in outcome.json).
+line and "BLE PASS adv_only" (or --pass-marker NAME, e.g. espnow_local for C3_ESPNOW_LOCAL images),
+with no BLE FAIL; and every scenario must print the same BLE PASS step list and the same BLE VALUE
+lines (pass_markers_match in outcome.json).
 
 Holds the same board lock as capture-passive-pair.py and the board queue
 ($XDG_RUNTIME_DIR/c3-<port name>.lock) for the whole session, plus a lock on the
@@ -168,11 +169,13 @@ def capture_scenario(args, name, image, update):
         "probe": [m.decode() for m in re.findall(rb"^BLE probe (.+)$", text, re.M)],
         # C3_BLE_HCI_REACH images: every HCI sweep line, compared across scenarios (hci_lines_match)
         "hci": [m.decode() for m in re.findall(rb"^BLE HCI (.+?)\r?$", text, re.M)],
+        # C3_ESPNOW_LOCAL images: observed values, compared across scenarios with --adv-only
+        "value": [m.decode() for m in re.findall(rb"^BLE VALUE (.+?)\r?$", text, re.M)],
     }
     if args.adv_only:
         # No host step: the firmware's own markers decide (C3_BLE_ADV_ONLY images).
         record["host"] = {"skipped": "--adv-only: no host peer", "passed": None}
-        host_passed = "adv_only" in record["markers"]["pass"] and not record["markers"]["fail"]
+        host_passed = args.pass_marker in record["markers"]["pass"] and not record["markers"]["fail"]
     else:
         host_passed = bool(record["host"] and record["host"].get("passed"))
     if record["firmware"] == "passed" and host_passed:
@@ -191,8 +194,9 @@ def capture_scenario(args, name, image, update):
 
 
 def pass_marker_comparison(scenarios):
-    """--adv-only: every scenario must print the same BLE PASS step list as the first."""
-    lists = {name: (s.get("markers") or {}).get("pass") or [] for name, s in scenarios.items()}
+    """--adv-only: every scenario must print the same BLE PASS step list and BLE VALUE lines as the first."""
+    lists = {name: ((s.get("markers") or {}).get("pass") or []) + ["VALUE " + v for v in (s.get("markers") or {}).get("value") or []]
+             for name, s in scenarios.items()}
     reference_name = next(iter(lists), None)
     differences = [{"scenario": name, "against": reference_name, "expected": lists[reference_name], "got": got}
                    for name, got in lists.items() if got != lists[reference_name]]
@@ -239,6 +243,8 @@ def main():
                              "COVER done line (coverage images)")
     parser.add_argument("--adv-only", action="store_true",
                         help="C3_BLE_ADV_ONLY images: no host check and no adapter; firmware markers decide")
+    parser.add_argument("--pass-marker", default="adv_only",
+                        help="with --adv-only: the BLE PASS step that marks success (espnow_local for C3_ESPNOW_LOCAL)")
     parser.add_argument("--lock-timeout", type=int, default=900)
     parser.add_argument("--task", default="BLE GATT workload")
     args = parser.parse_args()

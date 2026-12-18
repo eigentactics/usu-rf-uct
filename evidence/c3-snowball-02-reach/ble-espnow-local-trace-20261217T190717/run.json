@@ -1,0 +1,22 @@
+{
+ "ble_peer": null,
+ "channel": 1,
+ "images": {
+  "removed-plain": "03256b1a84f4a09d1fd19e21924010b498dd7752a1648fb5cff7cb46fb5f10af",
+  "retail": "a121d38bfcaacf1648daf2a83ca0ab11671d57610110f6ee28d5e7652fd5bb68",
+  "source": "5b8e2d4ecbfc00136343487f2e774e369cd0b74ad4c1bf8125b1543975cab6c4"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "espnow-local",
+ "softap_client": false,
+ "workload_flags": [
+  "espnow-local",
+  "no-espnow-send",
+  "wifi-sta-no-connect",
+  "channel=1",
+  "wifi-tx<=10dBm",
+  "privacy-enhancements-session",
+  "wrap-trace=libespnow+first-caller",
+  "tail-chains"
+ ]
+}

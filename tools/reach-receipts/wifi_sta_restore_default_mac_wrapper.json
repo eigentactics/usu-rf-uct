@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wifi_sta_restore_default_mac_wrapper",
+ "body": {
+  "archive": "libespnow.a",
+  "archive_sha256": "5e12275896a7d56ca2cef900ad8a0a8a6dc8a0279c58bf4a7bf55f996620c226",
+  "member": "espnow.o",
+  "section": ".text.wifi_sta_restore_default_mac_wrapper",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "5b8e2d4ecbfc00136343487f2e774e369cd0b74ad4c1bf8125b1543975cab6c4",
+   "caller": "wifi_ipc_process",
+   "site": null,
+   "workload": "c3-snowball-02-reach/ble-espnow-local-trace-20261217T190717",
+   "result": "pass",
+   "date": "2026-12-17",
+   "evidence": "evidence/c3-snowball-02-reach/ble-espnow-local-trace-20261217T190717/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}
