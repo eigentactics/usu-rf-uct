@@ -72,3 +72,25 @@ ESP-IDF reference files and the ROM fields. Whole bodies keep only their caller 
 - The report is `infeasible-review-06/REVIEW.md`, and the approved list is
   `infeasible-review-06/approved-sites.txt`.
 - The domain is review 05's amended sentence (above).
+
+## Promotions: 13 bodies partial -> strong (2026-12-18)
+
+The 13 bodies:
+- esp_mesh_channel_enable_jp, esp_mesh_connect, esp_mesh_disconnect, esp_mesh_get_attempts,
+  esp_mesh_get_beacon_interval;
+- esp_mesh_get_config, esp_mesh_get_id, esp_mesh_get_router, esp_mesh_get_switch_parent_paras,
+  esp_mesh_get_tx_pending, esp_mesh_get_group_list;
+- esp_mesh_print_txQ_waiting, esp_mesh_set_ap_connections.
+
+Why they are strong:
+- Every one-way site is in review 05 or review 06.
+- Every arm counted both ways has a domain note under the coordinator's rule
+  (`domain-notes/pilot-5.md`, `domain-notes/group-2.md`):
+  - log level: esp_wifi_internal_set_log_level from CONFIG_LOG_MAXIMUM_LEVEL;
+  - public-API pointer and integer arguments;
+  - g_is_mesh_started (esp_mesh_start/esp_mesh_stop);
+  - esp_wifi_set_country's ESP_ERR_WIFI_NOT_INIT;
+  - the confirmed writers of s_mesh_group_addr, is_mesh_tx_started and g_mesh_ext_cfg+188/+189.
+- Each contract gets the amended domain sentence.
+- Grades are from regress.py at 9c31b820, applied with ledger_sync and grade_reproduce.
+- Coverage is unchanged (candidate or whole as before): reach is a separate receipt.

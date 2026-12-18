@@ -8,7 +8,7 @@
  },
  "branch_coverage": "4/5",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -17,7 +17,7 @@
    "unicorn"
   ]
  },
- "evidence_strength": "partial",
+ "evidence_strength": "strong",
  "fixture": {
   "cases": 14,
   "digest": "30a5e6c5916dd92786ef94379fbddc377dc0591fcd1329c5d1b12d828dbaa1bf"
@@ -26,8 +26,8 @@
  "ledger_key": "esp_mesh_set_ap_connections",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "e98c6034ccfd9bb98801a081a4a55bf51005d3a81b7cce1bc45428cd0add9395",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "5588f36f2182b1d961f9d06aad848a4ca5f6bfe153439e47d7a76642c8a9102e",
+  "recorded_in_commit": "9c31b8206313b9869ed8ea6224b84935526bd916"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

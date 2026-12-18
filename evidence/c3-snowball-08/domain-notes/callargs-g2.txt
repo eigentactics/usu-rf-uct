@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+## esp_mesh_get_optlen
+  mesh_process_mcast_cover_node+0x16e: a0={addi s3,14 @15c}; a1=mv .LANCHOR3[s5]; a2=489
+## esp_mesh_send_rtable_request
+  esp_mesh_nwk_redundant_route+0xd0: a0={lw 44(sp) @a2}; a1=lw 44(sp) @a2; a2=ret(esp_mesh_get_child_idx)
+## esp_mesh_set_non_mesh_connections
+  esp_mesh_set_config+0x282: a0=lbu 177(s2) @27a; a1=ret(esp_mesh_set_ap_connections); a2=ret(esp_mesh_set_ap_connections)
+## esp_mesh_free_context
+  esp_mesh_send+0x3ba: a0={{ret(esp_mesh_create_context)}}; a1=mv .LANCHOR31[s6]; a2=1111
+  esp_mesh_send_mgmt+0x29c: a0={{ret(esp_mesh_create_context)}}; a1=mv .LANCHOR29[s8]; a2=883
+  mesh_recv+0x3c0: a0=lw 28(sp) @356; a1=mv .LANCHOR34[s4]; a2=1449
+  mesh_recv+0x3da: a0=lw 28(sp) @17e; a1=mv .LANCHOR34[s4]; a2=1374
+  mesh_send_stop_vote+0x15c: a0=lw 4(sp) @14c; a1=mv .LANCHOR43[s2]; a2=addi a2,-1644 @150
+  mesh_stop_recv+0x1c0: a0=lw 12(sp) @1b2; a1=mv .LANCHOR24[s7]; a2=422
+  esp_mesh_process_bcast+0x19a: a0=lw 28(sp) @18c; a1=mv .LANCHOR4[s3]; a2=757
+  esp_mesh_process_bcast+0x2e8: a0=lw 28(sp) @2da; a1=mv .LANCHOR4[s3]; a2=840
+  esp_mesh_process_bcast+0x368: a0=lw 28(sp) @35a; a1=mv .LANCHOR4[s1]; a2=875
+  mesh_process_mcast_cover_node+0x2a0: a0=lw 12(sp) @292; a1=mv .LANCHOR3[s5]; a2=529
+  mesh_process_mcast_cover_node+0x338: a0=lw 28(sp) @32a; a1=mv .LANCHOR3[s5]; a2=557
+  mesh_process_mcast_cover_node+0x394: a0=lw 12(sp) @382; a1=mv .LANCHOR3[a1]; a2=634
+  mesh_process_mcast_cover_node+0x438: a0=lw 28(sp) @42a; a1=mv .LANCHOR3[s2]; a2=605
+  esp_mesh_discard_context+0xea: a0={{param:a0}}; a1=mv .LANCHOR24[a1]; a2=addi a2,-1549 @dc
+  esp_mesh_send_block_deinit+0xac: a0=lw 8(sp) @a0; a1=mv .LANCHOR36[s4]; a2={addi s2,-538 @58}
+  esp_mesh_send_xon+0x266: a0=lw 88(sp) @258; a1=mv .LANCHOR25[s3]; a2=1230
+  esp_mesh_send_xon+0x680: a0=lw 88(sp) @676; a1=mv .LANCHOR25[s3]; a2=1155|1165
+  mesh_flush_txQ+0xa0: a0=lw 8(sp) @92; a1=mv .LANCHOR21[s6]; a2=1875
+  mesh_flush_txQ+0x13a: a0=lw 8(sp) @12c; a1=mv .LANCHOR21[s3]; a2=1857
+  mesh_send_block_deinit+0x86: a0=0; a1=mv .LANCHOR38[s5]; a2=addi a2,-525 @78
+  mesh_send_block_main+0x15c: a0=lw 40(sp) @14a; a1=mv .LANCHOR40[a1]; a2=368
+  mesh_send_block_main+0x4a4: a0=lw 40(sp) @492; a1=mv .LANCHOR40[a1]; a2=440
+  mesh_tx_task_deinit+0x52: a0=lw 4(sp) @46; a1=mv .LANCHOR34[s6]; a2={addi s2,-644 @2e}
+  esp_mesh_wifi_recv_cb+0x700: a0=lw 144(sp) @6f2; a1=mv .LANCHOR4[s3]; a2=554
+  mesh_rx_task_deinit+0x84: a0=lw 12(sp) @74; a1=mv .LANCHOR6[s5]; a2=616
+  mesh_rx_task_main+0x1da: a0=lw 28(sp) @1cc; a1=mv .LANCHOR8[a1]; a2=164|229
+## esp_mesh_clear_parent.part.0
+  esp_mesh_clear_parent+0xe (tail): a0=param:a0; a1=param:a1; a2=param:a2
+  esp_mesh_clear_parent.constprop.0.isra.0+0xe (tail): a0=param:a0; a1=param:a1; a2=param:a2
+## mesh_node_process_cycle
+  mesh_nwk_task_main+0x19ae: a0=10; a1=ret(esp_wifi_disconnect)|ret(?)|ret(mesh_nwk_process_reselect); a2=ret(esp_wifi_disconnect)|ret(?)|ret(mesh_nwk_process_reselect)
+  mesh_nwk_task_main+0x1aba: a0=22; a1=ret(?)|ret(?); a2=ret(?)|lw 432(sp) @16a
+## mesh_send_roots_gone
+  mesh_nwk_check_conflict_roots+0x15a: a0={{param:a1}}; a1=lbu 0(s0) @150; a2=ret(mesh_nwk_remove_conflict_roots)
+## mesh_send_roots_stop
+  mesh_nwk_check_conflict_roots+0x192: a0={addi s1,4 @da}; a1=ret(mesh_send_roots_fixed); a2=ret(mesh_send_roots_fixed)
+  mesh_nwk_task_main+0x2eee: a0=&stack+439; a1=ret(memcpy)|ret(esp_mesh_send_event_internal)|ret(mesh_nwk_remove_conflict_roots); a2=ret(memcpy)|ret(esp_mesh_send_event_internal)|ret(mesh_nwk_remove_conflict_roots)
+## mesh_send_roots_fixed
+  mesh_nwk_check_conflict_roots+0x188: a0={addi s1,4 @da}; a1=lbu 0(s0) @17e; a2=ret(mesh_nwk_remove_conflict_roots)|ret(mesh_nwk_remove_conflict_roots)
+  mesh_nwk_task_main+0x2faa: a0=&stack+439; a1=lbu 360(sp) @2f9e; a2=ret(esp_mesh_is_roots_found)|ret(?)
+## mesh_set_id
+  esp_mesh_set_id+0x106: a0={{param:a0}}; a1=ret(esp_mesh_is_nwk_inited)|ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_inited)|ret(esp_mesh_is_nwk_running)
+  mesh_nwk_io_process+0x112: a0=addi s0,4 @10a; a1=ret(?)|param:a1; a2=ret(?)|param:a2
+## mesh_set_io_process
+  esp_mesh_get_subnet_nodes_list+0x134: a0=&stack+28; a1=lw 12(sp) @10e; a2=lw 8(sp) @10c
+  esp_mesh_get_subnet_nodes_num+0xf6: a0=&stack+28; a1=lw 12(sp) @d2; a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_look_for_network+0x48: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_ps_get_duties+0xf0: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_set_id+0x13c: a0=&stack+12; a1=ret(memcpy); a2=ret(memcpy)
+  esp_mesh_set_ie_crypto_funcs+0x108: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_set_ie_crypto_key+0x146: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_set_parent+0x160: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_set_router+0xac: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_set_self_organized+0x60: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_set_type+0xa8: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_switch_channel+0x120: a0=&stack+28; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
+  esp_mesh_stop_parent_reconnection+0x54: a0=&stack+12; a1=ret(esp_mesh_is_nwk_running); a2=ret(esp_mesh_is_nwk_running)
