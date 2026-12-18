@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ../proofs/  (2026-12-18)
+Target: libpp.a sha256 cc2a0cf532757f79..., pm.o, .text.pm_coex_separate_connectionless_window
+Reading of "site X taken/not-taken": the listed direction is the one claimed infeasible.
+
+0x18c taken      APPROVE  needs only (W): window_time hi word == 0 at 0xaa. Branch is
+                          bltu diff_hi, wt_hi; with wt_hi == 0 unsigned "< 0" never holds.
+                          (W) holds: writers are memset 0 (pm_attach), pm_attach 0x1ac/0x1be (0),
+                          pm_update_by_connectionless_status 0xf0/0xf8 (0xffff or u16*1000, hi=srai
+                          of a value < 2^31 = 0), body 0x9a/0x9e (max(0, ws+wt-now) <= wt when
+                          ws <= now; ws written only by the body at 0x1ea with its own later now).
+0x190 taken      REJECT   needs (S) as an unsigned 64-bit fact (diff = slice_end-now < 2^32).
+                          pm_coex_recalculate_wifi_time_slice stores slice_end = T - r + s5 where
+                          r = (TSF32 - g_pm[96]) mod P, P = overall*interval*100, interval set from
+                          the peer's beacon interval in pm_parse_beacon ((BI<<10)/100, up to 671078).
+                          When T (us since boot at scan end) < r - s5 the 64-bit value wraps to
+                          ~2^64. Retail recalc + retail body, emulated from the listing:
+                          T=8e6, TSF=6e7, BI=65535, phase0=50 -> slice_end=0xfffffffffee688ec;
+                          body afterwards (via pm_update_by_connectionless_status tail call) takes
+                          0x190. The "|delta| < 2^32" premise does not exclude now_w+delta < 0.
+                          Reachability preconditions are in-domain on my reading (coex build + BLE
+                          up, peer-controlled BI and TSF, public wake-interval/window API, a
+                          connected scan within ~P-s5 us of boot) but not hardware-demonstrated.
+0x262 taken      APPROVE  needs t1.hi == t2.hi == 0 on .L354. t1 = max(0, is + u16*1000 - now)
+                          < 65,535,001 given (I) is <= now; t2 = max(0, rest + slice_end - now)
+                          with slice_end <= now (path) and rest in (-2^32, 2^32) (both rest writers
+                          store P-s sign-extended from a 32-bit borrow) -> t2 < 2^32.
+0x282 taken      APPROVE  bltu a3, wt_hi; wt_hi == 0 by (W).
+0x286 taken      APPROVE  bne wt_hi(0), a3; a3 = hi((t1-t2)<<1) = 0 since t1 < 2^26 (needs (I)).
+0x2bc not-taken  APPROVE  bgeu t1.hi(0), t2.hi(0) always taken (needs (I) and rest bound).
+
+Supporting checks
+- Store census (gpmflow, known positive: finds the body's own 0x9a/0x1ea stores): pm.o, pm_coex.o,
+  pm_beacon_offset.o, hal_tsf.o, if_hwctrl.o, wdev.o; no STORE_UNK. &g_pm escapes followed (ipa):
+  timer arg -> pp_timer_process -> pm_beacon_monitor_(tbtt_)timeout_process, beacon-offset table
+  slots, pm_save_tbtt_info etc.: no stores to 112..119/408..439. Only other archive reference:
+  none (only libpp members relocate g_pm/g_pm_ptr). ROM (rev0/3/101, romflow, known positive
+  needs --no-show-raw-insn listing): no STORE_THROUGH g_pm_ptr at these offsets.
+- Contexts: body and every writer run in the wifi task (ioctl/esp_wifi_ipc_internal -> wifi task,
+  pp_timer posts to the task, ROM rev101 pm_tbtt_process calls pucs through pp_wdev_funcs+764 as a
+  pp timer handler). Between 0x4e and 0xae only osi+228 (_timer_disarm -> ets_timer_disarm ->
+  esp_timer_stop: critical section, no block). No same-task writer can interleave.
+  Not exhaustively proven for every caller chain; the (I)-dependent sites would need an
+  out-of-task pucs caller plus ~70 min preemption to fail.
+- now: esp_timer_get_time = systimer ticks/16, monotonic; 52-bit counter wraps after ~8.9 years
+  (outside reviewed Lemma; noted only).
+- Controls (scenarios.py on the retail listing): mutations now+2^32+50000 -> 0x190 taken;
+  window_time=2^32+5 -> 0x18c / 0x282 taken; interval_start=now+2^32 -> 0x262 and 0x286 taken;
+  rest=2^33 -> 0x2bc not-taken. 20000 random in-invariant states: no claimed direction hit.

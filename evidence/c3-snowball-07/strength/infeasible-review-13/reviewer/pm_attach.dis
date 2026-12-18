@@ -1,0 +1,258 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <pm_attach>:
+   0:	1101                	addi	sp,sp,-32
+   2:	c64e                	sw	s3,12(sp)
+   4:	000009b7          	lui	s3,0x0
+			4: R_RISCV_HI20	.LANCHOR0
+			4: R_RISCV_RELAX	*ABS*
+   8:	24800613          	li	a2,584
+   c:	4581                	li	a1,0
+   e:	00098513          	mv	a0,s3
+			e: R_RISCV_LO12_I	.LANCHOR0
+			e: R_RISCV_RELAX	*ABS*
+  12:	ce06                	sw	ra,28(sp)
+  14:	cc22                	sw	s0,24(sp)
+  16:	ca26                	sw	s1,20(sp)
+  18:	c84a                	sw	s2,16(sp)
+  1a:	00000097          	auipc	ra,0x0
+			1a: R_RISCV_CALL	memset
+			1a: R_RISCV_RELAX	*ABS*
+  1e:	000080e7          	jalr	ra # 1a <pm_attach+0x1a>
+  22:	00098413          	mv	s0,s3
+			22: R_RISCV_LO12_I	.LANCHOR0
+			22: R_RISCV_RELAX	*ABS*
+  26:	4905                	li	s2,1
+  28:	4501                	li	a0,0
+  2a:	03242223          	sw	s2,36(s0)
+  2e:	00000097          	auipc	ra,0x0
+			2e: R_RISCV_CALL	pm_set_state
+			2e: R_RISCV_RELAX	*ABS*
+  32:	000080e7          	jalr	ra # 2e <pm_attach+0x2e>
+  36:	000007b7          	lui	a5,0x0
+			36: R_RISCV_HI20	.LANCHOR4
+			36: R_RISCV_RELAX	*ABS*
+  3a:	00078793          	mv	a5,a5
+			3a: R_RISCV_LO12_I	.LANCHOR4
+			3a: R_RISCV_RELAX	*ABS*
+  3e:	4798                	lw	a4,8(a5)
+  40:	43f4                	lw	a3,68(a5)
+  42:	00000537          	lui	a0,0x0
+			42: R_RISCV_HI20	pm_send_sleep_null_cb
+			42: R_RISCV_RELAX	*ABS*
+  46:	d458                	sw	a4,44(s0)
+  48:	4b98                	lw	a4,16(a5)
+  4a:	4601                	li	a2,0
+  4c:	4595                	li	a1,5
+  4e:	d818                	sw	a4,48(s0)
+  50:	4bd8                	lw	a4,20(a5)
+  52:	00050513          	mv	a0,a0
+			52: R_RISCV_LO12_I	pm_send_sleep_null_cb
+			52: R_RISCV_RELAX	*ABS*
+  56:	012405a3          	sb	s2,11(s0)
+  5a:	dc58                	sw	a4,60(s0)
+  5c:	6765                	lui	a4,0x19
+  5e:	d858                	sw	a4,52(s0)
+  60:	5398                	lw	a4,32(a5)
+  62:	53dc                	lw	a5,36(a5)
+  64:	03241123          	sh	s2,34(s0)
+  68:	dc18                	sw	a4,56(s0)
+  6a:	c03c                	sw	a5,64(s0)
+  6c:	18040713          	addi	a4,s0,384
+  70:	000307b7          	lui	a5,0x30
+  74:	c35c                	sw	a5,4(a4)
+  76:	c374                	sw	a3,68(a4)
+  78:	01240623          	sb	s2,12(s0)
+  7c:	01241d23          	sh	s2,26(s0)
+  80:	012407a3          	sb	s2,15(s0)
+  84:	04042423          	sw	zero,72(s0)
+  88:	00040ba3          	sb	zero,23(s0)
+  8c:	180400a3          	sb	zero,385(s0)
+  90:	18041123          	sh	zero,386(s0)
+  94:	1c040a23          	sb	zero,468(s0)
+  98:	00000097          	auipc	ra,0x0
+			98: R_RISCV_CALL	ppRegisterTxCallback
+			98: R_RISCV_RELAX	*ABS*
+  9c:	000080e7          	jalr	ra # 98 <pm_attach+0x98>
+  a0:	00000537          	lui	a0,0x0
+			a0: R_RISCV_HI20	pm_send_wake_null_cb
+			a0: R_RISCV_RELAX	*ABS*
+  a4:	4601                	li	a2,0
+  a6:	4599                	li	a1,6
+  a8:	00050513          	mv	a0,a0
+			a8: R_RISCV_LO12_I	pm_send_wake_null_cb
+			a8: R_RISCV_RELAX	*ABS*
+  ac:	000004b7          	lui	s1,0x0
+			ac: R_RISCV_HI20	g_osi_funcs_p
+			ac: R_RISCV_RELAX	*ABS*
+  b0:	00000097          	auipc	ra,0x0
+			b0: R_RISCV_CALL	ppRegisterTxCallback
+			b0: R_RISCV_RELAX	*ABS*
+  b4:	000080e7          	jalr	ra # b0 <pm_attach+0xb0>
+  b8:	0004a783          	lw	a5,0(s1) # 0 <pm_attach>
+			b8: R_RISCV_LO12_I	g_osi_funcs_p
+			b8: R_RISCV_RELAX	*ABS*
+  bc:	000005b7          	lui	a1,0x0
+			bc: R_RISCV_HI20	pm_dream_timeout
+			bc: R_RISCV_RELAX	*ABS*
+  c0:	0b440513          	addi	a0,s0,180
+  c4:	0ec7a783          	lw	a5,236(a5) # 300ec <.L742+0x2fe04>
+  c8:	4601                	li	a2,0
+  ca:	00058593          	mv	a1,a1
+			ca: R_RISCV_LO12_I	pm_dream_timeout
+			ca: R_RISCV_RELAX	*ABS*
+  ce:	9782                	jalr	a5
+  d0:	0004a783          	lw	a5,0(s1)
+			d0: R_RISCV_LO12_I	g_osi_funcs_p
+			d0: R_RISCV_RELAX	*ABS*
+  d4:	000005b7          	lui	a1,0x0
+			d4: R_RISCV_HI20	pm_active_timeout
+			d4: R_RISCV_RELAX	*ABS*
+  d8:	0c840513          	addi	a0,s0,200
+  dc:	0ec7a783          	lw	a5,236(a5)
+  e0:	4601                	li	a2,0
+  e2:	00058593          	mv	a1,a1
+			e2: R_RISCV_LO12_I	pm_active_timeout
+			e2: R_RISCV_RELAX	*ABS*
+  e6:	9782                	jalr	a5
+  e8:	0004a783          	lw	a5,0(s1)
+			e8: R_RISCV_LO12_I	g_osi_funcs_p
+			e8: R_RISCV_RELAX	*ABS*
+  ec:	000005b7          	lui	a1,0x0
+			ec: R_RISCV_HI20	pm_sleep_delay_timeout
+			ec: R_RISCV_RELAX	*ABS*
+  f0:	10440513          	addi	a0,s0,260
+  f4:	0ec7a783          	lw	a5,236(a5)
+  f8:	4601                	li	a2,0
+  fa:	00058593          	mv	a1,a1
+			fa: R_RISCV_LO12_I	pm_sleep_delay_timeout
+			fa: R_RISCV_RELAX	*ABS*
+  fe:	9782                	jalr	a5
+ 100:	0004a783          	lw	a5,0(s1)
+			100: R_RISCV_LO12_I	g_osi_funcs_p
+			100: R_RISCV_RELAX	*ABS*
+ 104:	000005b7          	lui	a1,0x0
+			104: R_RISCV_HI20	pm_coex_slice_wifi_timeout
+			104: R_RISCV_RELAX	*ABS*
+ 108:	0f040513          	addi	a0,s0,240
+ 10c:	0ec7a783          	lw	a5,236(a5)
+ 110:	4601                	li	a2,0
+ 112:	00058593          	mv	a1,a1
+			112: R_RISCV_LO12_I	pm_coex_slice_wifi_timeout
+			112: R_RISCV_RELAX	*ABS*
+ 116:	9782                	jalr	a5
+ 118:	0004a783          	lw	a5,0(s1)
+			118: R_RISCV_LO12_I	g_osi_funcs_p
+			118: R_RISCV_RELAX	*ABS*
+ 11c:	000005b7          	lui	a1,0x0
+			11c: R_RISCV_HI20	pm_disconnected_sleep_delay_timeout
+			11c: R_RISCV_RELAX	*ABS*
+ 120:	12840513          	addi	a0,s0,296
+ 124:	0ec7a783          	lw	a5,236(a5)
+ 128:	4601                	li	a2,0
+ 12a:	00058593          	mv	a1,a1
+			12a: R_RISCV_LO12_I	pm_disconnected_sleep_delay_timeout
+			12a: R_RISCV_RELAX	*ABS*
+ 12e:	9782                	jalr	a5
+ 130:	0004a783          	lw	a5,0(s1)
+			130: R_RISCV_LO12_I	g_osi_funcs_p
+			130: R_RISCV_RELAX	*ABS*
+ 134:	000005b7          	lui	a1,0x0
+			134: R_RISCV_HI20	pm_connectionless_wake_interval_timeout
+			134: R_RISCV_RELAX	*ABS*
+ 138:	13c40513          	addi	a0,s0,316
+ 13c:	0ec7a783          	lw	a5,236(a5)
+ 140:	4601                	li	a2,0
+ 142:	00058593          	mv	a1,a1
+			142: R_RISCV_LO12_I	pm_connectionless_wake_interval_timeout
+			142: R_RISCV_RELAX	*ABS*
+ 146:	9782                	jalr	a5
+ 148:	0004a783          	lw	a5,0(s1)
+			148: R_RISCV_LO12_I	g_osi_funcs_p
+			148: R_RISCV_RELAX	*ABS*
+ 14c:	000005b7          	lui	a1,0x0
+			14c: R_RISCV_HI20	pm_connectionless_wake_window_timeout
+			14c: R_RISCV_RELAX	*ABS*
+ 150:	15040513          	addi	a0,s0,336
+ 154:	0ec7a783          	lw	a5,236(a5)
+ 158:	4601                	li	a2,0
+ 15a:	00058593          	mv	a1,a1
+			15a: R_RISCV_LO12_I	pm_connectionless_wake_window_timeout
+			15a: R_RISCV_RELAX	*ABS*
+ 15e:	9782                	jalr	a5
+ 160:	0004a783          	lw	a5,0(s1)
+			160: R_RISCV_LO12_I	g_osi_funcs_p
+			160: R_RISCV_RELAX	*ABS*
+ 164:	000005b7          	lui	a1,0x0
+			164: R_RISCV_HI20	pm_beacon_monitor_timeout
+			164: R_RISCV_RELAX	*ABS*
+ 168:	00098613          	mv	a2,s3
+			168: R_RISCV_LO12_I	.LANCHOR0
+			168: R_RISCV_RELAX	*ABS*
+ 16c:	0ec7a783          	lw	a5,236(a5)
+ 170:	16c40513          	addi	a0,s0,364
+ 174:	00058593          	mv	a1,a1
+			174: R_RISCV_LO12_I	pm_beacon_monitor_timeout
+			174: R_RISCV_RELAX	*ABS*
+ 178:	9782                	jalr	a5
+ 17a:	0004a783          	lw	a5,0(s1)
+			17a: R_RISCV_LO12_I	g_osi_funcs_p
+			17a: R_RISCV_RELAX	*ABS*
+ 17e:	000005b7          	lui	a1,0x0
+			17e: R_RISCV_HI20	pm_keep_alive_timeout
+			17e: R_RISCV_RELAX	*ABS*
+ 182:	1ec40513          	addi	a0,s0,492
+ 186:	0ec7a783          	lw	a5,236(a5)
+ 18a:	4601                	li	a2,0
+ 18c:	00058593          	mv	a1,a1
+			18c: R_RISCV_LO12_I	pm_keep_alive_timeout
+			18c: R_RISCV_RELAX	*ABS*
+ 190:	9782                	jalr	a5
+ 192:	0004a783          	lw	a5,0(s1)
+			192: R_RISCV_LO12_I	g_osi_funcs_p
+			192: R_RISCV_RELAX	*ABS*
+ 196:	000005b7          	lui	a1,0x0
+			196: R_RISCV_HI20	pm_coex_restart_timeout
+			196: R_RISCV_RELAX	*ABS*
+ 19a:	4601                	li	a2,0
+ 19c:	0ec7a783          	lw	a5,236(a5)
+ 1a0:	00058593          	mv	a1,a1
+			1a0: R_RISCV_LO12_I	pm_coex_restart_timeout
+			1a0: R_RISCV_RELAX	*ABS*
+ 1a4:	20040513          	addi	a0,s0,512
+ 1a8:	9782                	jalr	a5
+ 1aa:	4781                	li	a5,0
+ 1ac:	1af42423          	sw	a5,424(s0)
+ 1b0:	0004a783          	lw	a5,0(s1)
+			1b0: R_RISCV_LO12_I	g_osi_funcs_p
+			1b0: R_RISCV_RELAX	*ABS*
+ 1b4:	120400a3          	sb	zero,289(s0)
+ 1b8:	4801                	li	a6,0
+ 1ba:	0f87a783          	lw	a5,248(a5)
+ 1be:	1b042623          	sw	a6,428(s0)
+ 1c2:	18041723          	sh	zero,398(s0)
+ 1c6:	9782                	jalr	a5
+ 1c8:	4501                	li	a0,0
+ 1ca:	00000097          	auipc	ra,0x0
+			1ca: R_RISCV_CALL	hal_set_sta_tsf_wakeup
+			1ca: R_RISCV_RELAX	*ABS*
+ 1ce:	000080e7          	jalr	ra # 1ca <pm_attach+0x1ca>
+ 1d2:	00000097          	auipc	ra,0x0
+			1d2: R_RISCV_CALL	hal_clear_sta_tsf_active_state
+			1d2: R_RISCV_RELAX	*ABS*
+ 1d6:	000080e7          	jalr	ra # 1d2 <pm_attach+0x1d2>
+ 1da:	0004a783          	lw	a5,0(s1)
+			1da: R_RISCV_LO12_I	g_osi_funcs_p
+			1da: R_RISCV_RELAX	*ABS*
+ 1de:	0fc7a783          	lw	a5,252(a5)
+ 1e2:	9782                	jalr	a5
+ 1e4:	40f2                	lw	ra,28(sp)
+ 1e6:	1d2404a3          	sb	s2,457(s0)
+ 1ea:	01240023          	sb	s2,0(s0)
+ 1ee:	4462                	lw	s0,24(sp)
+ 1f0:	44d2                	lw	s1,20(sp)
+ 1f2:	4942                	lw	s2,16(sp)
+ 1f4:	49b2                	lw	s3,12(sp)
+ 1f6:	6105                	addi	sp,sp,32
+ 1f8:	8082                	ret
+

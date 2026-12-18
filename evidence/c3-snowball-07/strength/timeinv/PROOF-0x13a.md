@@ -72,5 +72,7 @@ Neither path reaches 0x13a with `s6:s5` = 0.
 Retail code only; no memory corruption. As in `PROOF-timeinv.md`, the ROM never stores at these
 offsets.
 
-**This also strengthens `PROOF-timeinv.md` (S)**, which is in review 13. `slice_end` is written only in
-`ppTask`, so the ordering step there does not need the `esp_timer`/`ppTask` priority comparison.
+This proof does not use the withdrawn invariant (S) of `PROOF-timeinv.md` (review 13 found the
+`recalculate` wrap). Path 1 needs only now < `slice_end`, so a wrapped `slice_end` (about 2⁶⁴) gives
+a non-zero `s6:s5` too. The `ppTask`-only fact above also settles review 13's torn-store gap, and is
+recorded in `PROOF-timeinv.md`.

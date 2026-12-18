@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <pm_beacon_monitor_init>:
+   0:	000007b7          	lui	a5,0x0
+			0: R_RISCV_HI20	.LANCHOR4
+			0: R_RISCV_RELAX	*ABS*
+   4:	00078793          	mv	a5,a5
+			4: R_RISCV_LO12_I	.LANCHOR4
+			4: R_RISCV_RELAX	*ABS*
+   8:	03c7c683          	lbu	a3,60(a5) # 3c <pm_beacon_monitor_init+0x3c>
+   c:	00000637          	lui	a2,0x0
+			c: R_RISCV_HI20	.LANCHOR0
+			c: R_RISCV_RELAX	*ABS*
+  10:	00060713          	mv	a4,a2
+			10: R_RISCV_LO12_I	.LANCHOR0
+			10: R_RISCV_RELAX	*ABS*
+  14:	16d70423          	sb	a3,360(a4)
+  18:	c29d                	beqz	a3,3e <.L186>
+			18: R_RISCV_RVC_BRANCH	.L186
+  1a:	03d7c683          	lbu	a3,61(a5)
+  1e:	180700a3          	sb	zero,385(a4)
+  22:	18d70023          	sb	a3,384(a4)
+  26:	03e7c683          	lbu	a3,62(a5)
+  2a:	18d71323          	sh	a3,390(a4)
+  2e:	03f7c683          	lbu	a3,63(a5)
+  32:	0407c783          	lbu	a5,64(a5)
+  36:	18d70123          	sb	a3,386(a4)
+  3a:	18f701a3          	sb	a5,387(a4)
+
+0000003e <.L186>:
+  3e:	00000537          	lui	a0,0x0
+			3e: R_RISCV_HI20	.LANCHOR7
+			3e: R_RISCV_RELAX	*ABS*
+  42:	00050793          	mv	a5,a0
+			42: R_RISCV_LO12_I	.LANCHOR7
+			42: R_RISCV_RELAX	*ABS*
+  46:	18f72423          	sw	a5,392(a4)
+  4a:	000007b7          	lui	a5,0x0
+			4a: R_RISCV_HI20	g_osi_funcs_p
+			4a: R_RISCV_RELAX	*ABS*
+  4e:	0007a783          	lw	a5,0(a5) # 0 <pm_beacon_monitor_init>
+			4e: R_RISCV_LO12_I	g_osi_funcs_p
+			4e: R_RISCV_RELAX	*ABS*
+  52:	000005b7          	lui	a1,0x0
+			52: R_RISCV_HI20	pm_beacon_monitor_tbtt_timeout
+			52: R_RISCV_RELAX	*ABS*
+  56:	00060613          	mv	a2,a2
+			56: R_RISCV_LO12_I	.LANCHOR0
+			56: R_RISCV_RELAX	*ABS*
+  5a:	0ec7a783          	lw	a5,236(a5)
+  5e:	00058593          	mv	a1,a1
+			5e: R_RISCV_LO12_I	pm_beacon_monitor_tbtt_timeout
+			5e: R_RISCV_RELAX	*ABS*
+  62:	00050513          	mv	a0,a0
+			62: R_RISCV_LO12_I	.LANCHOR7
+			62: R_RISCV_RELAX	*ABS*
+  66:	8782                	jr	a5
+

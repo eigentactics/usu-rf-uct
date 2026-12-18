@@ -1,0 +1,208 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+00000000 <pm_coex_recalculate_wifi_time_slice>:
+   0:	7179                	addi	sp,sp,-48
+   2:	d04a                	sw	s2,32(sp)
+   4:	00000937          	lui	s2,0x0
+			4: R_RISCV_HI20	g_osi_funcs_p
+   8:	00092783          	lw	a5,0(s2) # 0 <pm_coex_recalculate_wifi_time_slice>
+			8: R_RISCV_LO12_I	g_osi_funcs_p
+   c:	d226                	sw	s1,36(sp)
+   e:	ce4e                	sw	s3,28(sp)
+  10:	1907a783          	lw	a5,400(a5)
+  14:	cc52                	sw	s4,24(sp)
+  16:	d606                	sw	ra,44(sp)
+  18:	d422                	sw	s0,40(sp)
+  1a:	ca56                	sw	s5,20(sp)
+  1c:	c85a                	sw	s6,16(sp)
+  1e:	c65e                	sw	s7,12(sp)
+  20:	89aa                	mv	s3,a0
+  22:	8a2e                	mv	s4,a1
+  24:	84b2                	mv	s1,a2
+  26:	9782                	jalr	a5
+  28:	18050863          	beqz	a0,1b8 <.L36>
+			28: R_RISCV_BRANCH	.L36
+  2c:	00000437          	lui	s0,0x0
+			2c: R_RISCV_HI20	g_pm
+  30:	00040413          	mv	s0,s0
+			30: R_RISCV_LO12_I	g_pm
+  34:	e095                	bnez	s1,58 <.L38>
+			34: R_RISCV_RVC_BRANCH	.L38
+  36:	18040613          	addi	a2,s0,384 # 180 <.L42+0x60>
+  3a:	583c                	lw	a5,112(s0)
+  3c:	5a18                	lw	a4,48(a2)
+  3e:	5874                	lw	a3,116(s0)
+  40:	5a50                	lw	a2,52(a2)
+  42:	973e                	add	a4,a4,a5
+  44:	00f737b3          	sltu	a5,a4,a5
+  48:	96b2                	add	a3,a3,a2
+  4a:	97b6                	add	a5,a5,a3
+  4c:	16fa6663          	bltu	s4,a5,1b8 <.L36>
+			4c: R_RISCV_BRANCH	.L36
+  50:	01479463          	bne	a5,s4,58 <.L38>
+			50: R_RISCV_BRANCH	.L38
+  54:	16e9e263          	bltu	s3,a4,1b8 <.L36>
+			54: R_RISCV_BRANCH	.L36
+
+00000058 <.L38>:
+  58:	00000097          	auipc	ra,0x0
+			58: R_RISCV_CALL	pm_coex_schm_overall_period_get
+  5c:	000080e7          	jalr	ra # 58 <.L38>
+  60:	00092783          	lw	a5,0(s2)
+			60: R_RISCV_LO12_I	g_osi_funcs_p
+  64:	84aa                	mv	s1,a0
+  66:	1b87a783          	lw	a5,440(a5)
+  6a:	9782                	jalr	a5
+  6c:	02a484b3          	mul	s1,s1,a0
+  70:	06400613          	li	a2,100
+  74:	600357b7          	lui	a5,0x60035
+  78:	439c                	lw	a5,0(a5)
+  7a:	5038                	lw	a4,96(s0)
+  7c:	506c                	lw	a1,100(s0)
+  7e:	4681                	li	a3,0
+  80:	40e78733          	sub	a4,a5,a4
+  84:	00e7b7b3          	sltu	a5,a5,a4
+  88:	40b005b3          	neg	a1,a1
+  8c:	02c48633          	mul	a2,s1,a2
+  90:	853a                	mv	a0,a4
+  92:	8d9d                	sub	a1,a1,a5
+  94:	00000097          	auipc	ra,0x0
+			94: R_RISCV_CALL	__umoddi3
+  98:	000080e7          	jalr	ra # 94 <.L38+0x3c>
+  9c:	00092783          	lw	a5,0(s2)
+			9c: R_RISCV_LO12_I	g_osi_funcs_p
+  a0:	84aa                	mv	s1,a0
+  a2:	4501                	li	a0,0
+  a4:	1d87a783          	lw	a5,472(a5) # 600351d8 <.L36+0x60035020>
+  a8:	8b2e                	mv	s6,a1
+  aa:	9782                	jalr	a5
+  ac:	8aaa                	mv	s5,a0
+  ae:	e11d                	bnez	a0,d4 <.L40>
+			ae: R_RISCV_RVC_BRANCH	.L40
+  b0:	00000737          	lui	a4,0x0
+			b0: R_RISCV_HI20	.LC0
+  b4:	000006b7          	lui	a3,0x0
+			b4: R_RISCV_HI20	.LANCHOR1
+  b8:	05900793          	li	a5,89
+  bc:	00070713          	mv	a4,a4
+			bc: R_RISCV_LO12_I	.LC0
+  c0:	00068693          	mv	a3,a3
+			c0: R_RISCV_LO12_I	.LANCHOR1
+  c4:	4605                	li	a2,1
+  c6:	6585                	lui	a1,0x1
+  c8:	4519                	li	a0,6
+  ca:	00000097          	auipc	ra,0x0
+			ca: R_RISCV_CALL	wifi_log
+  ce:	000080e7          	jalr	ra # ca <.L38+0x72>
+
+000000d2 <.L41>:
+  d2:	a001                	j	d2 <.L41>
+			d2: R_RISCV_RVC_JUMP	.L41
+
+000000d4 <.L40>:
+  d4:	00092783          	lw	a5,0(s2)
+			d4: R_RISCV_LO12_I	g_osi_funcs_p
+  d8:	416a0b33          	sub	s6,s4,s6
+  dc:	1bc7a783          	lw	a5,444(a5)
+  e0:	9782                	jalr	a5
+  e2:	00092783          	lw	a5,0(s2)
+			e2: R_RISCV_LO12_I	g_osi_funcs_p
+  e6:	8baa                	mv	s7,a0
+  e8:	1b87a783          	lw	a5,440(a5)
+  ec:	9782                	jalr	a5
+  ee:	000aca83          	lbu	s5,0(s5)
+  f2:	409987b3          	sub	a5,s3,s1
+  f6:	00f9b733          	sltu	a4,s3,a5
+  fa:	02aa8ab3          	mul	s5,s5,a0
+  fe:	40eb0b33          	sub	s6,s6,a4
+ 102:	00e44603          	lbu	a2,14(s0)
+ 106:	3e800693          	li	a3,1000
+ 10a:	037a8ab3          	mul	s5,s5,s7
+ 10e:	01578733          	add	a4,a5,s5
+ 112:	00f737b3          	sltu	a5,a4,a5
+ 116:	97da                	add	a5,a5,s6
+ 118:	d838                	sw	a4,112(s0)
+ 11a:	d87c                	sw	a5,116(s0)
+ 11c:	c211                	beqz	a2,120 <.L42>
+			11c: R_RISCV_RVC_BRANCH	.L42
+ 11e:	4034                	lw	a3,64(s0)
+
+00000120 <.L42>:
+ 120:	40d706b3          	sub	a3,a4,a3
+ 124:	00d73733          	sltu	a4,a4,a3
+ 128:	8f99                	sub	a5,a5,a4
+ 12a:	dc34                	sw	a3,120(s0)
+ 12c:	dc7c                	sw	a5,124(s0)
+ 12e:	00000097          	auipc	ra,0x0
+			12e: R_RISCV_CALL	pm_coex_schm_overall_period_get
+ 132:	000080e7          	jalr	ra # 12e <.L42+0xe>
+ 136:	00092783          	lw	a5,0(s2)
+			136: R_RISCV_LO12_I	g_osi_funcs_p
+ 13a:	84aa                	mv	s1,a0
+ 13c:	1b87a783          	lw	a5,440(a5)
+ 140:	9782                	jalr	a5
+ 142:	02a487b3          	mul	a5,s1,a0
+ 146:	06400713          	li	a4,100
+ 14a:	000004b7          	lui	s1,0x0
+			14a: R_RISCV_HI20	g_pm+0xf0
+ 14e:	0f048513          	addi	a0,s1,240 # f0 <.L40+0x1c>
+			14e: R_RISCV_LO12_I	g_pm+0xf0
+ 152:	02e787b3          	mul	a5,a5,a4
+ 156:	18040713          	addi	a4,s0,384
+ 15a:	41578ab3          	sub	s5,a5,s5
+ 15e:	0157b7b3          	sltu	a5,a5,s5
+ 162:	40f007b3          	neg	a5,a5
+ 166:	db5c                	sw	a5,52(a4)
+ 168:	00092783          	lw	a5,0(s2)
+			168: R_RISCV_LO12_I	g_osi_funcs_p
+ 16c:	03572823          	sw	s5,48(a4) # 30 <pm_coex_recalculate_wifi_time_slice+0x30>
+ 170:	0e47a783          	lw	a5,228(a5)
+ 174:	9782                	jalr	a5
+ 176:	5c7c                	lw	a5,124(s0)
+ 178:	5c2c                	lw	a1,120(s0)
+ 17a:	00fa6663          	bltu	s4,a5,186 <.L46>
+			17a: R_RISCV_BRANCH	.L46
+ 17e:	03479b63          	bne	a5,s4,1b4 <.L43>
+			17e: R_RISCV_BRANCH	.L43
+ 182:	02b9f963          	bgeu	s3,a1,1b4 <.L43>
+			182: R_RISCV_BRANCH	.L43
+
+00000186 <.L46>:
+ 186:	4785                	li	a5,1
+ 188:	00f40d23          	sb	a5,26(s0)
+ 18c:	00092783          	lw	a5,0(s2)
+			18c: R_RISCV_LO12_I	g_osi_funcs_p
+ 190:	5422                	lw	s0,40(sp)
+ 192:	50b2                	lw	ra,44(sp)
+ 194:	5902                	lw	s2,32(sp)
+ 196:	4a62                	lw	s4,24(sp)
+ 198:	4ad2                	lw	s5,20(sp)
+ 19a:	4b42                	lw	s6,16(sp)
+ 19c:	4bb2                	lw	s7,12(sp)
+ 19e:	0f07a783          	lw	a5,240(a5)
+ 1a2:	413585b3          	sub	a1,a1,s3
+ 1a6:	0f048513          	addi	a0,s1,240
+			1a6: R_RISCV_LO12_I	g_pm+0xf0
+ 1aa:	49f2                	lw	s3,28(sp)
+ 1ac:	5492                	lw	s1,36(sp)
+ 1ae:	4601                	li	a2,0
+ 1b0:	6145                	addi	sp,sp,48
+ 1b2:	8782                	jr	a5
+
+000001b4 <.L43>:
+ 1b4:	00040d23          	sb	zero,26(s0)
+
+000001b8 <.L36>:
+ 1b8:	50b2                	lw	ra,44(sp)
+ 1ba:	5422                	lw	s0,40(sp)
+ 1bc:	5492                	lw	s1,36(sp)
+ 1be:	5902                	lw	s2,32(sp)
+ 1c0:	49f2                	lw	s3,28(sp)
+ 1c2:	4a62                	lw	s4,24(sp)
+ 1c4:	4ad2                	lw	s5,20(sp)
+ 1c6:	4b42                	lw	s6,16(sp)
+ 1c8:	4bb2                	lw	s7,12(sp)
+ 1ca:	6145                	addi	sp,sp,48
+ 1cc:	8082                	ret
+
+Disassembly of section .text.pm_coex_update_wifi_time_slice_state:

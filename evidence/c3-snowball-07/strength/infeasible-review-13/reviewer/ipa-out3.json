@@ -1,0 +1,17 @@
+[
+ {
+  "func": "pm_beacon_offset_add_loss_counter",
+  "obj": "libpp/pm_beacon_offset.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".text.pm_beacon_offset_add_loss_counter",
+    "addr": "0xe",
+    "detail": "a0=[('P', 0)]"
+   }
+  ]
+ }
+]

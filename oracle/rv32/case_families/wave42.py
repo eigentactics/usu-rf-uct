@@ -1111,9 +1111,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     if name == "pm_coex_separate_connectionless_window":
         # Conservative labels (C3 snowball 07 audit, strength/audit-C.md; they only under-count):
         # window_time (+424/+428) has hi word 0 (at most 65,535,000 us); window_start (+416/+420)
-        # and interval_start (+408/+412) are not later than now; slice_end (+112/+116) is not
-        # 2^32 us ahead of now; rest (+432/+436) has hi word 0. Now is osi slot 264 (the stub's hi
-        # word is 1 only for lo 0xffffffff/0xfffffffe/55).
+        # and interval_start (+408/+412) are not later than now; rest (+432/+436) has hi word 0.
+        # slice_end 2^32 us or more ahead of now IS in domain (review 13: the
+        # pm_coex_recalculate_wifi_time_slice store now - r + d wraps to ~2^64 early in uptime under
+        # a peer beacon interval of 65535 and a peer TSF), so that label is gone. Now is osi slot
+        # 264 (the stub's hi word is 1 only for lo 0xffffffff/0xfffffffe/55).
         import domain_label
 
         def now_of(lo):
@@ -1174,6 +1176,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 1, 0, 10, 0xffffffff, 200, 0, 100, 0, 200, 0, 50, 0, 500, 0),
             (1, 0, 1, 0, 1, 5000, 200, 0, 100, 0, 200, 0, 50, 0, 500, 0),
             (1, 0, 1, 0, 10, 5000, 200, 0, 100, 0, 200, 0, 50, 0, 500, 0),
+            # Review 13's retail witness (0x190 taken): now = 8 s, slice_end = 0xfffffffffee688ec
+            # as stored by pm_coex_recalculate_wifi_time_slice (TSF 60 s, beacon interval 65535,
+            # phase0 50), with a wake interval and window set.
+            (1, 0, 1, 0, 10, 8000000, 0xfee688ec, 0xffffffff, 0, 0, 0, 0, 50, 0, 500, 0),
         )
         for o400, g289, g14, g396, g398, o264, g112, g116, g408, g412, g432, g436, c32, c36, c40, c44 in rows:
             now = now_of(o264)
@@ -1181,7 +1187,6 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 ("window_time hi word set", c44),
                 ("window_start later than now", ((c36 << 32) | c32) > now),
                 ("interval_start later than now", ((g412 << 32) | g408) > now),
-                ("slice_end 2^32 us or more ahead of now", ((g116 << 32) | g112) - now >= 1 << 32),
                 ("rest hi word set", g436)) if bad]
             item = case((), [
                 *pm_base, (w42.RET_MAP["osi_slot_400"], pack("<I", o400)),

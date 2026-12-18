@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333, pm.o,
+# .text.pm_coex_separate_connectionless_window; direction listed = the one claimed infeasible
+0x18c taken      # needs (W) only
+0x262 taken      # needs (I) + rest in [-2^32, 2^32)
+0x282 taken      # needs (W)
+0x286 taken      # needs (W) + (I)
+0x2bc not-taken  # needs (I) + rest bound

@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".wifislpiram.3",
+  "addr": "0xb2",
+  "detail": "call __floatunsisf a5=[('P', 0)]"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".wifislpiram.4",
+  "addr": "0x46",
+  "detail": "call pm_beacon_offset_get_average a5=[('P', 0)]"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".wifislpiram.4",
+  "addr": "0x1e8",
+  "detail": "sw a5,460(s9) ea=460 w=4"
+ },
+ {
+  "kind": "STORE_HIT",
+  "sec": ".wifislpiram.4",
+  "addr": "0x206",
+  "detail": "sb a5,384(s4) ea=384 w=1"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".wifislpiram.4",
+  "addr": "0x23a",
+  "detail": "sb s1,540(s9) ea=540 w=1"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".wifislprxiram.10",
+  "addr": "0x26",
+  "detail": "sw zero,460(a3) ea=460 w=4"
+ },
+ {
+  "kind": "STORE_HIT",
+  "sec": ".wifislprxiram.10",
+  "addr": "0x2a",
+  "detail": "sb a2,384(a3) ea=384 w=1"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".wifislprxiram.10",
+  "addr": "0x44",
+  "detail": "call indirect:a5[g_osi_funcs_p->176] a3=[('P', 0)]"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".wifislprxiram.10",
+  "addr": "0x60",
+  "detail": "call memset a3=[('P', 0)]"
+ },
+ {
+  "kind": "ESCAPE_ARG",
+  "sec": ".wifislprxiram.10",
+  "addr": "0x60",
+  "detail": "call memset a5=[('HI', 0)]"
+ },
+ {
+  "kind": "STORE",
+  "sec": ".wifislprxiram.10",
+  "addr": "0x6c",
+  "detail": "sb zero,540(s1) ea=540 w=1"
+ }
+]

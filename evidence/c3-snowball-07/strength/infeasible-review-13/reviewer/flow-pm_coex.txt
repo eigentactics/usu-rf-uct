@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+obj=pp/pm_coex.o syms=['g_pm'] target=0x70 width=328
+  ESCAPE_ARG   7
+  STORE        7
+  STORE_HIT    10
+STORE_HIT    .text.pm_coex_customized_wifi_time_slice                    2a sw a4,112(a2) ea=112 w=4
+STORE_HIT    .text.pm_coex_customized_wifi_time_slice                    2c sw a5,116(a2) ea=116 w=4
+STORE_HIT    .text.pm_coex_customized_wifi_time_slice                    4e sw a5,124(s0) ea=124 w=4
+STORE_HIT    .text.pm_coex_customized_wifi_time_slice                    58 sw a3,120(s0) ea=120 w=4
+ESCAPE_ARG   .text.pm_coex_customized_wifi_time_slice                    62 call indirect:a5[g_osi_funcs_p->228] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_customized_wifi_time_slice                    76 call indirect:a5[g_osi_funcs_p->240] a0=[('P', 240)]
+STORE_HIT    .text.pm_coex_recalculate_wifi_time_slice                  118 sw a4,112(s0) ea=112 w=4
+STORE_HIT    .text.pm_coex_recalculate_wifi_time_slice                  11a sw a5,116(s0) ea=116 w=4
+STORE_HIT    .text.pm_coex_recalculate_wifi_time_slice                  12a sw a3,120(s0) ea=120 w=4
+STORE_HIT    .text.pm_coex_recalculate_wifi_time_slice                  12c sw a5,124(s0) ea=124 w=4
+STORE_HIT    .text.pm_coex_recalculate_wifi_time_slice                  166 sw a5,52(a4) ea=436 w=4
+STORE_HIT    .text.pm_coex_recalculate_wifi_time_slice                  16c sw s5,48(a4) ea=432 w=4
+ESCAPE_ARG   .text.pm_coex_recalculate_wifi_time_slice                  174 call indirect:a5[g_osi_funcs_p->228] a4=[('P', 384)]
+ESCAPE_ARG   .text.pm_coex_recalculate_wifi_time_slice                  174 call indirect:a5[g_osi_funcs_p->228] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_recalculate_wifi_time_slice                  1b2 indirect-tail(jt=0) a5[g_osi_funcs_p->240] a0=[('P', 240)]
+ESCAPE_ARG   .text.pm_coex_set_reconnect_policy                          32 tail wifi_log a5=[('HI', 457)]
+ESCAPE_ARG   .text.pm_coex_update_rx_beacon_pti                          36 call indirect:a4[g_osi_funcs_p->424] a5=[('P', 0)]

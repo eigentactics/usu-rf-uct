@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+obj=pp/if_hwctrl.o syms=['g_pm'] target=0x70 width=328
+  STORE        1
