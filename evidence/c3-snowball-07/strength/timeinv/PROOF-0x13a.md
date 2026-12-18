@@ -4,7 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # `pm_coex_separate_connectionless_window` 0x13a: the fall-through is infeasible
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. Companion to
+Approved by independent review 15 (`../infeasible-review-15/REVIEW.md`). The review fuzzed 40k
+states with an emulator over the retail body and found 0 fall-throughs, and a mutation control is
+caught. This version folds in its notes. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. Companion to
 `PROOF-timeinv.md` (same listing, same field names). No task-priority assumption.
 
 ## Site
@@ -27,12 +29,14 @@ The `jalr a5` at 0x134 is adapter slot 408, `coex_wifi_request` (`a5` is loaded 
   value tested if `slice_end` was not rewritten between 0xae and 0x10c.
 - **`slice_end` is written only in `ppTask`.** Its writers (`PROOF-timeinv.md`, `timing-writers.json`)
   are:
+  - `pm_attach`'s `memset(g_pm, 0, 584)`, which writes 0. It runs in `ppTask`, because
+    `wifi_init_process` is posted through `ieee80211_ioctl`, and is harmless here;
   - `pm_coex_schm_process`, reached only from the IPC handler `wifi_on_coex_schm_phase_process`;
   - `pm_coex_customized_wifi_time_slice` and `pm_coex_recalculate_wifi_time_slice`, reached only from
     `scan_op_end` (0x294; 0x310 through `pm_coex_update_wifi_time_slice_state`).
 - **`scan_op_end` writes only on status 0.**
   - 0x13c `beqz s5,.L977` sends status 0 to the code that holds both writes. Status ≠ 0 does a timer
-    disarm (adapter slot 228) and `wifi_log`, then returns into `scan_done`.
+    disarm (adapter slot 228) and `wifi_log`, then tail-calls `scan_done(0, 1)`.
   - `scan_done`'s direct closure (170 functions) contains no `slice_end` writer. Neither does that of
     any done or chm callback it can invoke: `cnx_start_handoff_cb`, `cnx_obss_scan_done_cb`,
     `scan_done_restore_mac_wrapper`, the roc, offchan and scan op callbacks, and `cnx_probe_rc`.
@@ -69,7 +73,13 @@ Neither path reaches 0x13a with `s6:s5` = 0.
 
 ## Scope
 
-Retail code only; no memory corruption. As in `PROOF-timeinv.md`, the ROM never stores at these
+Retail code only; no memory corruption.
+
+Stated limits (review 15, residual, not closed):
+- Not every indirect call inside the `esp_timer`-task closures was enumerated.
+- Not every trigger of `wpa_sm_pmksa_free_cb` was enumerated.
+
+Either would matter only if it reached a `slice_end` writer, or ran this body, outside `ppTask`. As in `PROOF-timeinv.md`, the ROM never stores at these
 offsets.
 
 This proof does not use the withdrawn invariant (S) of `PROOF-timeinv.md` (review 13 found the

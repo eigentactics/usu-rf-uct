@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+LOADSLOT pm_is_waked 4003d19e
+LOADSLOT pm_sleep_for 4003d1c2
+ESCAPE_ARG pm_sleep_for 4003d1ea a1 ('T', 3)
+LOADSLOT pm_enable_active_timer 4003d228
+ESCAPE_ARG pm_enable_active_timer 4003d234 a0 ('T', 200)
+LOADSLOT pm_enable_active_timer 4003d236
+LOADSLOT pm_disable_dream_timer 4003d2d2
+LOADSLOT pm_dream 4003d44a
+STORE_store pm_dream 4003d45c sb a4,1(a5) off= 1
+LOADSLOT pm_disable_sleep_delay_timer 4003d57a
+LOADSLOT pm_sleep 4003d59e
+LOADSLOT pm_check_state 4003d72a
+LOADSLOT pm_tbtt_process 4003d7ce
+STORE_store pm_tbtt_process 4003d7d6 sw a0,96(a4) off= 96
+STORE_store pm_tbtt_process 4003d7d8 sw a1,100(a4) off= 100
+ESCAPE_ARG pm_tbtt_process 4003d7dc a4 ('T', 0)
+LOADSLOT pm_tbtt_process 4003d7de
+STORE_store pm_tbtt_process 4003d7ec sb a5,19(a0) off= 19
+STORE_store pm_tbtt_process 4003d80e sh a4,30(a0) off= 30
+LOADSLOT pm_local_tsf_process 4003d904
+STORE_store pm_local_tsf_process 4003d928 sb a3,18(a5) off= 18
+STORE_store pm_local_tsf_process 4003d92c sw a1,104(a5) off= 104
+STORE_store pm_local_tsf_process 4003d92e sw a4,108(a5) off= 108
+STORE_store pm_local_tsf_process 4003d93e sw a1,104(a5) off= 104
+STORE_store pm_local_tsf_process 4003d940 sw a4,108(a5) off= 108
+LOADSLOT pm_set_beacon_filter 4003d948
+LOADSLOT pm_is_in_wifi_slice_threshold 4003da0c
+LOADSLOT pm_parse_beacon 4003da6e
+STORE_store pm_parse_beacon 4003dae6 sw s2,52(a7) off= 52
+STORE_store pm_parse_beacon 4003daf0 sb a5,11(a7) off= 11
+ESCAPE_ARG pm_parse_beacon 4003db00 a7 ('T', 0)
+LOADSLOT pm_parse_beacon 4003db02
+ESCAPE_ARG pm_parse_beacon 4003db1e a3 ('T', 0)
+LOADSLOT pm_parse_beacon 4003db20
+STORE_store pm_parse_beacon 4003db38 sb a2,17(a3) off= 17
+LOADSLOT pm_keep_alive 4003dc4c
+LOADSLOT pm_process_tim 4003dd10
+STORE_store pm_process_tim 4003dd26 sb zero,20(a5) off= 20
+LOADSLOT pm_rx_beacon_process 4003deac
+STORE_store pm_rx_beacon_process 4003deb4 sb zero,19(a4) off= 19
+LOADSLOT pm_rx_data_process 4003df62
+STORE_store pm_rx_data_process 4003df6e sw a4,76(a5) off= 76
+LOADSLOT pm_enable_sleep_delay_timer 4003dfd8
+ESCAPE_ARG pm_enable_sleep_delay_timer 4003dfe4 a0 ('T', 260)
+LOADSLOT pm_enable_sleep_delay_timer 4003dfe6
+LOADSLOT pm_on_beacon_rx 4003e072
+LOADSLOT pm_on_beacon_rx 4003e0be
+STORE_store pm_on_beacon_rx 4003e0d8 sh a4,32(a2) off= 32
+ESCAPE_ARG pm_on_beacon_rx 4003e0e0 a2 ('T', 0)
+LOADSLOT pm_tx_data_done_process 4003e1a4
+STORE_store pm_tx_data_done_process 4003e1b2 sw a4,76(a5) off= 76
+LOADSLOT pm_tx_data_done_process 4003e1da
+STORE_store pm_tx_data_done_process 4003e1e6 sw a5,72(a4) off= 72
+LOADSLOT pm_allow_tx 4003e1f6

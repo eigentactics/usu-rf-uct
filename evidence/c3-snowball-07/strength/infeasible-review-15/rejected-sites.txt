@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# reviewer-15: no site rejected.
+# Note (not a rejection): PROOF-timeinv.md invariant (S) "slice_end < now + 2^32" is contradicted by the
+# review-13 finding (beacon interval 65535 wrap in pm_coex_recalculate_wifi_time_slice).  PROOF-0x13a.md
+# does not use (S); the 0x13a approval stands independently of it.

@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+== ar/libpp/pm.o
+INDIRECT	.text.pm_disable_active_timer	pm_disable_active_timer	0x14	jr a5	all labels
+ESCAPE_ARG	.text.pm_set_state	pm_set_state	0x2c	jalr ra	a4={('P', 0)} -> ['wifi_gpio_debug']
+ESCAPE_ARG	.wifislprxiram.3	pm_sleep_for	0x34	jalr ra	a1={('P', 3)} -> ['memcmp']
+INDIRECT	.text.pm_enable_keep_alive_timer	pm_enable_keep_alive_timer	0x58	jr a5	all labels
+ESCAPE_RET	.text.pm_enable_keep_alive_timer	pm_enable_keep_alive_timer	0x7c	ret 	
+INDIRECT	.text.pm_disable_keep_alive_timer	pm_disable_keep_alive_timer	0x14	jr a5	all labels
+ESCAPE_ARG	.wifirxiram.17	pm_enable_active_timer	0x22	jalr a5	a0={('P', 200)} -> ['a5']
+INDIRECT	.wifirxiram.17	pm_enable_active_timer	0x6a	jr a5	all labels
+ESCAPE_RET	.wifirxiram.17	pm_enable_active_timer	0x76	ret 	
+INDIRECT	.wifislpiram.18	pm_disable_dream_timer	0x14	jr a5	all labels
+ESCAPE_ARG	.wifislpiram.19	pm_enable_dream_timer	0x20	jalr a5	a0={('P', 180)} -> ['a5']
+INDIRECT	.wifislpiram.19	pm_enable_dream_timer	0x40	jr a5	all labels
+INDIRECT	.wifislprxiram.20	pm_disable_sleep_delay_timer	0x1c	jr a5	all labels
+ESCAPE_ARG	.text.pm_enable_sleep_delay_timer	pm_enable_sleep_delay_timer	0x20	jalr a5	a0={('P', 260)} -> ['a5']
+ESCAPE_ARG	.text.pm_enable_sleep_delay_timer	pm_enable_sleep_delay_timer	0x36	jalr a5	a0={('P', 260)} -> ['a5']
+INDIRECT	.text.pm_disable_disconnected_sleep_delay_timer	pm_disable_disconnected_sleep_delay_timer	0x1c	jr a5	all labels
+ESCAPE_ARG	.text.pm_enable_disconnected_sleep_delay_timer	pm_enable_disconnected_sleep_delay_timer	0x34	jalr a5	a0={('P', 296)} -> ['a5']
+ESCAPE_ARG	.text.pm_enable_disconnected_sleep_delay_timer	pm_enable_disconnected_sleep_delay_timer	0x4c	jalr a5	a0={('P', 296)} -> ['a5']
+INDIRECT	.wifislprxiram.26	pm_beacon_monitor_tbtt_start	0xc6	jr a5	all labels
+INDIRECT	.wifislprxiram.27	pm_beacon_monitor_tbtt_stop	0x10	jr a5	all labels
+INDIRECT	.text.pm_beacon_monitor_init	pm_beacon_monitor_init	0x66	jr a5	all labels
+ESCAPE_ARG	.wifislprxiram.30	pm_dream	0xec	jalr a5	a3={None, ('P', 128)} -> ['a5']
+ESCAPE_ARG	.wifislprxiram.30	pm_dream	0x142	jr t1	a3={None, ('P', 128)} -> ['pm_set_state']
+ESCAPE_ARG	.wifislprxiram.30	pm_dream	0x118	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.wifislprxiram.30	pm_dream	0x130	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.wifislprxiram.31	pm_sleep	0xfc	jalr a5	a0={('P', 240)} -> ['a5']
+INDIRECT	.text.pm_offchan_execute_ready_cb	pm_offchan_execute_ready_cb	0x4c	jr a4	all labels
+INDIRECT	.wifislpiram.21	pm_update_by_connectionless_status	0x172	jr a5	all labels
+ESCAPE_RET	.wifislpiram.21	pm_update_by_connectionless_status	0x182	ret 	
+INDIRECT	.text.pm_go_to_sleep	pm_go_to_sleep	0x6a	jr a5	all labels
+ESCAPE_ARG	.text.pm_go_to_sleep	pm_go_to_sleep	0x80	jr t1	a1={None, ('P', 22)} -> ['pm_send_nullfunc']
+ESCAPE_ARG	.text.pm_go_to_sleep	pm_go_to_sleep	0x80	jr t1	a2={None, ('P', 21)} -> ['pm_send_nullfunc']
+ESCAPE_ARG	.text.pm_mesh_set_next_tbtt	pm_mesh_set_next_tbtt	0x40	jalr a4	a5={('P', 0)} -> ['a4']
+ESCAPE_ARG	.wifislpiram.38	pm_update_next_tbtt	0x168	jalr ra	a5={('P', 256)} -> ['hal_set_sta_tbtt']
+ESCAPE_ARG	.text.pm_set_beacon_filter	pm_set_beacon_filter	0x4c	jalr ra	a5={('P', 0)} -> ['hal_set_sta_beacon_filter']
+ESCAPE_ARG	.text.pm_set_beacon_filter	pm_set_beacon_filter	0x28	jr t1	a5={None, ('P', 0)} -> ['hal_disable_sta_beacon_filter']
+ESCAPE_ARG	.text.pm_beacon_timestamp_statistic	pm_beacon_timestamp_statistic	0x28	jalr ra	a5={('P', 0)} -> ['__umoddi3']
+STORE_HIT	.text.pm_coex_schm_process	pm_coex_schm_process	0xb2	sw s3,112(s5)	off=112 w=4
+STORE_HIT	.text.pm_coex_schm_process	pm_coex_schm_process	0xb6	sw s0,116(s5)	off=116 w=4
+ESCAPE_ARG	.text.pm_coex_schm_process	pm_coex_schm_process	0x160	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.text.pm_coex_schm_process	pm_coex_schm_process	0x17a	jalr s5	a0={('P', 240)} -> ['s5']
+INDIRECT	.text.pm_coex_schm_process_restart	pm_coex_schm_process_restart	0xc	jr a5	all labels
+ESCAPE_ARG	.wifirxiram.48	pm_rx_data_process	0x4a	jr t1	a5={('P', 0)} -> ['pm_enable_dream_timer']
+ESCAPE_ARG	.wifirxiram.48	pm_rx_data_process	0x56	jalr ra	a5={('P', 0)} -> ['pm_disable_dream_timer']
+ESCAPE_ARG	.wifirxiram.48	pm_rx_data_process	0x8e	jr t1	a5={('P', 0)} -> ['pm_enable_active_timer']
+ESCAPE_ARG	.text.pm_tx_data_done_process	pm_tx_data_done_process	0xec	jalr ra	a5={('P', 0)} -> ['pm_enable_disconnected_sleep_delay_timer']
+ESCAPE_ARG	.text.pm_go_to_wake	pm_go_to_wake	0x9c	jalr a5	a1={('P', 22)} -> ['a5']
+ESCAPE_ARG	.text.pm_go_to_wake	pm_go_to_wake	0x9c	jalr a5	a2={('P', 21)} -> ['a5']
+ESCAPE_ARG	.text.pm_send_probe_stop	pm_send_probe_stop	0x38	jalr ra	a5={('P', 0)} -> ['pm_go_to_wake']
+ESCAPE_ARG	.text.pm_send_probe_stop	pm_send_probe_stop	0x38	jalr ra	a5={None, ('P', 0)} -> ['pm_go_to_wake']
+ESCAPE_ARG	.text.pm_coex_tbtt_process	pm_coex_tbtt_process	0x2a	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.text.pm_keep_alive_timeout_process	pm_keep_alive_timeout_process	0x5a	jalr ra	a5={('P', 0)} -> ['pm_go_to_wake']
+INDIRECT	.text.pm_on_coex_schm_status_config	pm_on_coex_schm_status_config	0x62	jr a5	all labels
+INDIRECT	.text.pm_on_coex_schm_status_config	pm_on_coex_schm_status_config	0x9c	jr a4	all labels
+ESCAPE_ARG	.wifislprxiram.55	pm_on_beacon_rx	0x32	jalr ra	a0={('P', 0)} -> ['pm_disable_beacon_monitor_timer']
+ESCAPE_ARG	.wifislprxiram.55	pm_on_beacon_rx	0x5c	jalr ra	a0={('P', 0)} -> ['pm_beacon_monitor_tbtt_stop']
+ESCAPE_ARG	.text.pm_disconnected_start	pm_disconnected_start	0x18	jalr ra	a5={('P', 0)} -> ['pm_on_coex_schm_status_config']
+ESCAPE_ARG	.text.pm_disconnected_stop	pm_disconnected_stop	0x22	jalr a5	a0={('P', 240)} -> ['a5']
+INDIRECT	.text.pm_tbtt_quick_wake_configure	pm_tbtt_quick_wake_configure	0x16	jr a5	all labels
+ESCAPE_ARG	.text.pm_start	pm_start	0x7e	jalr ra	a0={('P', 3)} -> ['memcpy']
+ESCAPE_ARG	.text.pm_stop	pm_stop	0x88	jalr a5	a0={('P', 180)} -> ['a5']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0x1e	jalr ra	a0={('P', 0)} -> ['memset']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0xce	jalr a5	a0={('P', 180)} -> ['a5']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0xe6	jalr a5	a0={('P', 200)} -> ['a5']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0xfe	jalr a5	a0={('P', 260)} -> ['a5']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0x116	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0x12e	jalr a5	a0={('P', 296)} -> ['a5']
+ESCAPE_ARG	.text.pm_attach	pm_attach	0x178	jalr a5	a2={('P', 0)} -> ['a5']
+ESCAPE_ARG	.text.pm_deattach	pm_deattach	0x2a	jalr a5	a0={('P', 180)} -> ['a5']
+ESCAPE_ARG	.text.pm_deattach	pm_deattach	0x38	jalr a5	a0={('P', 200)} -> ['a5']
+ESCAPE_ARG	.text.pm_deattach	pm_deattach	0x46	jalr a5	a0={('P', 260)} -> ['a5']
+ESCAPE_ARG	.text.pm_deattach	pm_deattach	0x54	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.text.pm_deattach	pm_deattach	0x62	jalr a5	a0={('P', 296)} -> ['a5']
+INDIRECT	.text.pm_beacon_add_total_counter	pm_beacon_add_total_counter	0x1e	jr a5	all labels
+ESCAPE_ARG	.wifislprxiram.45	pm_tbtt_process	0x44	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.wifislprxiram.45	pm_tbtt_process	0x82	jalr ra	a0={('P', 0)} -> ['pm_save_tbtt_info']
+ESCAPE_ARG	.wifislprxiram.45	pm_tbtt_process	0x8e	jalr ra	a0={('P', 0)} -> ['pm_enable_beacon_monitor_timer']
+ESCAPE_ARG	.wifislprxiram.45	pm_tbtt_process	0xbc	jalr ra	a0={('P', 0)} -> ['pm_beacon_monitor_tbtt_start']
+ESCAPE_ARG	.wifislprxiram.45	pm_tbtt_process	0xd6	jalr ra	a0={('P', 0)} -> ['pm_beacon_monitor_tbtt_allowed']
+INDIRECT	.text.pm_beacon_add_loss_counter	pm_beacon_add_loss_counter	0x1e	jr a5	all labels
+== ar/libpp/pm_coex.o
+STORE_HIT	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x118	sw a4,112(s0)	off=112 w=4
+STORE_HIT	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x11a	sw a5,116(s0)	off=116 w=4
+ESCAPE_ARG	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x174	jalr a5	a0={('P', 240)} -> ['a5']
+INDIRECT	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x1b2	jr a5	all labels
+ESCAPE_ARG	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x5c	jalr ra	a0={None, ('P', 240)} -> ['pm_coex_schm_overall_period_get']
+ESCAPE_RET	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x1cc	ret 	
+ESCAPE_ARG	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0xe0	jalr a5	a0={None, ('P', 240)} -> ['a5']
+ESCAPE_ARG	.text.pm_coex_recalculate_wifi_time_slice	pm_coex_recalculate_wifi_time_slice	0x132	jalr ra	a0={None, ('P', 240)} -> ['pm_coex_schm_overall_period_get']
+INDIRECT	.text.pm_coex_update_wifi_time_slice_state	pm_coex_update_wifi_time_slice_state	0xb0	jr a5	all labels
+INDIRECT	.text.pm_coex_update_wifi_time_slice_state	pm_coex_update_wifi_time_slice_state	0x9a	jr a5	all labels
+STORE_HIT	.text.pm_coex_customized_wifi_time_slice	pm_coex_customized_wifi_time_slice	0x2a	sw a4,112(a2)	off=112 w=4
+STORE_HIT	.text.pm_coex_customized_wifi_time_slice	pm_coex_customized_wifi_time_slice	0x2c	sw a5,116(a2)	off=116 w=4
+ESCAPE_ARG	.text.pm_coex_customized_wifi_time_slice	pm_coex_customized_wifi_time_slice	0x62	jalr a5	a0={('P', 240)} -> ['a5']
+ESCAPE_ARG	.text.pm_coex_customized_wifi_time_slice	pm_coex_customized_wifi_time_slice	0x76	jalr a5	a0={('P', 240)} -> ['a5']
+INDIRECT	.text.pm_coex_customized_wifi_time_slice	pm_coex_customized_wifi_time_slice	0x94	jr a5	all labels
+ESCAPE_ARG	.text.pm_coex_update_rx_beacon_pti	pm_coex_update_rx_beacon_pti	0x36	jalr a4	a5={None, ('P', 0)} -> ['a4']
+== ar/libpp/pm_beacon_offset.o
+ESCAPE_ARG	.wifislpiram.3	pm_beacon_offset_get_expect	0xb2	jalr ra	a5={('P', 0)} -> ['__floatunsisf']
+ESCAPE_ARG	.wifislpiram.4	pm_beacon_offset_get_params	0x46	jalr ra	a5={('P', 0)} -> ['pm_beacon_offset_get_average']
+ESCAPE_ARG	.wifislprxiram.10	pm_beacon_offset_reset	0x44	jalr a5	a3={('P', 0)} -> ['a5']
+ESCAPE_ARG	.wifislprxiram.10	pm_beacon_offset_reset	0x60	jalr ra	a3={None, ('P', 0)} -> ['memset']
+INDIRECT	.text.pm_beacon_offset_init	pm_beacon_offset_init	0x2e	jr a5	all labels
+INDIRECT	.wifislprxiram.6	pm_beacon_offset_sample_start	0xb0	jr a5	all labels
+== ar/libpp/hal_tsf.o
+== ar/libpp/if_hwctrl.o
+INDIRECT	.text.ic_bb_check_noise_init	ic_bb_check_noise_init	0x48	jr a5	all labels
+INDIRECT	.text.ic_set_interrupt_handler	ic_set_interrupt_handler	0x60	jr a5	all labels
+INDIRECT	.text.ic_beacon_offset_configure	ic_beacon_offset_configure	0xc	jr a5	all labels
+INDIRECT	.text.ic_beacon_offset_set_rx_beacon_standard	ic_beacon_offset_set_rx_beacon_standard	0xc	jr a5	all labels
+== ar/libpp/wdev.o
+INDIRECT	.text.wDev_ftm_set_t1t4	wDev_ftm_set_t1t4	0xa	jr a5	all labels
+INDIRECT	.wifi0iram.13	wdev_mac_sleep	0x90	jr a5	all labels
+INDIRECT	.text.wdev_csi_rx_process	wdev_csi_rx_process	0x104	jr a5	all labels
+INDIRECT	.text.wDev_SnifferRxData	wDev_SnifferRxData	0xe0	jr a5	all labels
+INDIRECT	.text.wDev_SnifferRxAmpdu	wDev_SnifferRxAmpdu	0x6c	jr a5	all labels
+INDIRECT	.text.wDev_ftm_record_t1t4	wDev_ftm_record_t1t4	0xe	jr t1	all labels
+INDIRECT	.text.wDev_ftm_record_t2t3	wDev_ftm_record_t2t3	0xc	jr t1	all labels
+INDIRECT	.wifislprxiram.24	wdevProcessRxSucDataAll	0x96	jr a5	all labels
+ESCAPE_MEM	.text.wdev_data_init	wdev_data_init	0x11c	sw a5,0(a4)	value {('P', 0)}
