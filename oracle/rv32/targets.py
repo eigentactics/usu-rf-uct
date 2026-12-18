@@ -181,6 +181,13 @@ def mesh_extra_cases(name, base):
     yield from searched_cases("mesh_cases", name, base)
 
 
+def mesh_board_cases(name, base):
+    """Board-derived libmesh cases (c3-snowball-08 option ii; tools/mesh_state_dump/to_cases.py) in
+    mesh_board_cases/<name>.json: opt-in per body (no file, no cases), applied as byte diffs to their
+    generic base case and run after every other libmesh case, so the cases before them are unchanged."""
+    yield from searched_cases("mesh_board_cases", name, base)
+
+
 def sc_extra_cases(name, base):
     """Searched libsmartconfig cases (sc_cases.py) applied as byte diffs to their base case."""
     yield from searched_cases("sc_cases", name, base)
@@ -318,6 +325,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             # Topology, root and PS state in domain for the bodies that read it (mesh_state_cases.py).
             import mesh_state_cases
             yield from mesh_state_cases.cases(name, family, base, arena)
+            yield from mesh_board_cases(name, base)
         return
     if family == "scan_beacon":
         result = yield from _family_cases("scan_beacon", name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)

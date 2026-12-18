@@ -102,6 +102,57 @@
     },
     "problems": []
    }
+  },
+  "meshscen-c-20261218T193922": {
+   "coverage_build": {
+    "archive_out_failures": [],
+    "data_verify_retail_data": 0,
+    "graded_built_failing": 0,
+    "libmesh_out": true,
+    "link_owners": {
+     "linked_ledger_bodies": 2020,
+     "owner_unknown": 0,
+     "retail_owned": 0
+    },
+    "retail_wifi_code_bytes": 0,
+    "shadow": {
+     "c_shadows_idf": 0,
+     "idf_default_not_c": 0
+    },
+    "source_image_sha256": "4a0545ed9d36e211ecae07548ef5b9ec83be92c3d88dc8cd44411feb712eacca"
+   },
+   "coverage_round_cand_lines_match": true,
+   "round": "meshscen-c-20261218T193922",
+   "uninstrumented_parity": {
+    "audits": {
+     "archive_out_failures": [],
+     "data_verify_retail_data": 0,
+     "graded_built_failing": 0,
+     "libmesh_out": true,
+     "link_owners": {
+      "linked_ledger_bodies": 2020,
+      "owner_unknown": 0,
+      "retail_owned": 0
+     },
+     "retail_wifi_code_bytes": 0,
+     "shadow": {
+      "c_shadows_idf": 0,
+      "idf_default_not_c": 0
+     },
+     "source_image_sha256": "f80e3a8cdaf6154e27c6c486a0d0bf955b2587054b603aadab314e842ff292f2"
+    },
+    "cand_lines": 27,
+    "cand_lines_match": true,
+    "images": {
+     "retail": "c475e07b579aa8ecc68dfcf7cec758435d173f74a2a724d1339464415c16d27c",
+     "source": "f80e3a8cdaf6154e27c6c486a0d0bf955b2587054b603aadab314e842ff292f2"
+    },
+    "outcome": {
+     "retail": "passed",
+     "source": "passed"
+    },
+    "problems": []
+   }
   }
  }
 }
