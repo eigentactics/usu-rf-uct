@@ -84,7 +84,8 @@ def base_commit():
                      and (ROOT / "oracle/rv32/calleeargs_live.json").is_file(),
                      "needs uv, ESP-IDF v6.1.1 (IDF_PATH) and the generated oracle tables (tier 3)")
 class OtherTargetsUnchanged(unittest.TestCase):
-    BODIES = ("sms4_crypt", "hal_mac_set_addr", "ppTxPkt", "ble_chan_trans")
+    # wave53: a body graded from its tracked hand cases (bttm_cases/), so no generated pool is needed.
+    BODIES = ("sms4_crypt", "hal_mac_set_addr", "ppTxPkt", "rw_le_v9_testmode_tx_init")
 
     def setUp(self):
         self.base = base_commit()
@@ -100,6 +101,7 @@ class OtherTargetsUnchanged(unittest.TestCase):
     def old_oracle(self, tmp):
         archive = subprocess.run(["git", "archive", self.base, *ORACLE_PATHS], cwd=ROOT, capture_output=True,
                                  check=True)
+        tmp.mkdir(parents=True)
         subprocess.run(["tar", "-x", "-C", str(tmp)], input=archive.stdout, check=True)
         # Generated (untracked) tables and case pools are the same for both oracles.
         others = git("ls-files", "--others", "-z", "--", "oracle/rv32").stdout.split("\0")
