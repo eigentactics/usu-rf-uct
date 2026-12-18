@@ -1,0 +1,188 @@
+{
+ "elf_sha256": "bd7f8a4d4611c48cbaf9f1bb4c16ffd161d277c84e6f6cb9c83f3ee741c1004f",
+ "probe": {
+  "functions": 19,
+  "overflow": 0
+ },
+ "reached": 19,
+ "reached_bodies": [
+  {
+   "caller": "bt_bb_gain_set",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_agc_gain_max",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_corr_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_detect_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_dpo_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_init_cmplx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_filter_sel",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_gain_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_restart_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "tail via bt_bb_v2_rx_set",
+   "key": "bt_bb_rx_inter_opt",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "esp_ble_internal_test_reset",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_set_max_gain",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "esp_ble_internal_test_reset",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_set_rx_sense",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_target_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "r_rf_rw_v9_le_init",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_tx_cca_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "btdm_controller_task",
+   "coverage": "candidate",
+   "how": "call",
+   "key": "bt_bb_v2_init_cmplx",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_recorrect",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_rx_rssi_thresh",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_init_cmplx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_rx_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_init_cmplx",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_bb_v2_tx_set",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "bt_bb_v2_rx_set_impl",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "bt_rx_gain_comp",
+   "member": "bt_bb_v2.o"
+  },
+  {
+   "caller": "esp_bt_controller_enable",
+   "coverage": "candidate",
+   "how": "jal",
+   "key": "coex_pti_v2",
+   "member": "bt_bb_v2.o"
+  }
+ ],
+ "schema": "c3-wrap-trace-coverage/1",
+ "wrap_trace": {
+  "controls": {},
+  "linked": 20,
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "seen": 19,
+  "t0_scanned": 20,
+  "tail_chains": [
+   {
+    "call_in": "bt_bb_v2_init_cmplx",
+    "calls": "__wrap_bt_bb_v2_rx_set",
+    "closure": {
+     "__wrap_bt_bb_v2_rx_set": [
+      {
+       "at": "0x4202bd8a",
+       "to": "bt_bb_v2_rx_set"
+      }
+     ],
+     "bt_bb_v2_rx_set": [
+      {
+       "at": "0x4202e08c",
+       "to": "bt_bb_v2_rx_set_impl"
+      }
+     ],
+     "bt_bb_v2_rx_set_impl": [
+      {
+       "at": "0x4202e08a",
+       "to": "__wrap_bt_bb_rx_inter_opt"
+      }
+     ]
+    },
+    "ra": "0x420290d2",
+    "site": {
+     "at": "0x4202e08a",
+     "function": "bt_bb_v2_rx_set_impl"
+    },
+    "symbol": "bt_bb_rx_inter_opt",
+    "via": "bt_bb_v2_rx_set"
+   }
+  ],
+  "unattributed": [],
+  "unknown_addresses": [],
+  "wrapped": 20
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "ble_peer": null,
+ "channel": null,
+ "images": {
+  "removed-plain": "7a6fc3c29e4887e166f49054ba78a095d31aefad6625f2ee7da8add0b70461df",
+  "retail": "7f4c14e21fd51609712b25510a415b1313cf1ccb004c7f96b851926425b31bf7",
+  "source": "7003aecc82e02d0cea94d8ed92050fc09b1f1565b743fa3f73e6f5eea6f75068"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-adv-only=20s",
+  "ble-tx=0dBm",
+  "no-peer",
+  "wrap-trace=libbtbb",
+  "tail-chains"
+ ]
+}

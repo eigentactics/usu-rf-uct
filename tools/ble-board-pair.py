@@ -9,6 +9,11 @@ prints its completion line and the host check passes. Writes run.json, outcome.j
 per-image <name>-serial.log / <name>-host.json / <name>-flash.log, then restores the
 timer firmware (timer_check=pass) unless --no-restore.
 
+With --adv-only (images built with C3_BLE_ADV_ONLY=ON, for a bench with no usable BLE peer), no
+host check runs and no adapter is used: a scenario passes when the firmware prints its completion
+line and "BLE PASS adv_only", with no BLE FAIL; and every scenario must print the same BLE PASS
+step list (pass_markers_match in outcome.json).
+
 Holds the same board lock as capture-passive-pair.py and the board queue
 ($XDG_RUNTIME_DIR/c3-<port name>.lock) for the whole session, plus a lock on the
 host adapter (c3-bt-<adapter>.lock). Run it with a Python that has esptool and
@@ -57,10 +62,12 @@ class HostCheck:
 
     def __call__(self, line):
         match = READY.match(line)
-        if match and self.thread is None:
+        if match and self.thread is None and self.ready is None:
             self.ready = {"name": match[1].decode(), "addr": match[2].decode(), "token": match[3].decode()}
             addr_type = re.search(rb" type=(\d+) ", line)
             self.ready["addr_type"] = addr_type[1].decode() if addr_type else "0"
+            if self.args.adv_only:
+                return
             self.thread = threading.Thread(target=self._run, daemon=True)
             self.thread.start()
 
@@ -154,16 +161,6 @@ def capture_scenario(args, name, image, update):
     record["firmware"] = firmware or "timeout"
     if firmware is None:
         detail = f"no completion line within {args.serial_timeout}s"
-    host_passed = bool(record["host"] and record["host"].get("passed"))
-    if record["firmware"] == "passed" and host_passed:
-        record["outcome"] = "passed"
-    elif record["firmware"] == "timeout" and record["host"] is None:
-        record["outcome"] = "timeout"
-    else:
-        record["outcome"] = "failed"
-        if detail is None:
-            detail = (record["host"] or {}).get("error") or f"firmware {record['firmware']}"
-    record["detail"] = detail
     text = log.read_bytes()
     record["markers"] = {
         "pass": [m.decode() for m in re.findall(rb"^BLE PASS (\S+)", text, re.M)],
@@ -172,7 +169,34 @@ def capture_scenario(args, name, image, update):
         # C3_BLE_HCI_REACH images: every HCI sweep line, compared across scenarios (hci_lines_match)
         "hci": [m.decode() for m in re.findall(rb"^BLE HCI (.+?)\r?$", text, re.M)],
     }
+    if args.adv_only:
+        # No host step: the firmware's own markers decide (C3_BLE_ADV_ONLY images).
+        record["host"] = {"skipped": "--adv-only: no host peer", "passed": None}
+        host_passed = "adv_only" in record["markers"]["pass"] and not record["markers"]["fail"]
+    else:
+        host_passed = bool(record["host"] and record["host"].get("passed"))
+    if record["firmware"] == "passed" and host_passed:
+        record["outcome"] = "passed"
+    elif record["firmware"] == "timeout" and (record["host"] is None or args.adv_only):
+        record["outcome"] = "timeout"
+    else:
+        record["outcome"] = "failed"
+        if detail is None:
+            if args.adv_only:
+                detail = f"firmware {record['firmware']}; markers {record['markers']['pass']} fail {record['markers']['fail']}"
+            else:
+                detail = (record["host"] or {}).get("error") or f"firmware {record['firmware']}"
+    record["detail"] = detail
     return record
+
+
+def pass_marker_comparison(scenarios):
+    """--adv-only: every scenario must print the same BLE PASS step list as the first."""
+    lists = {name: (s.get("markers") or {}).get("pass") or [] for name, s in scenarios.items()}
+    reference_name = next(iter(lists), None)
+    differences = [{"scenario": name, "against": reference_name, "expected": lists[reference_name], "got": got}
+                   for name, got in lists.items() if got != lists[reference_name]]
+    return {"pass_markers_match": not differences, "pass_marker_differences": differences}
 
 
 def hci_comparison(scenarios):
@@ -213,6 +237,8 @@ def main():
     parser.add_argument("--linger", type=float, default=0,
                         help="after the completion line, read up to this many seconds more, until a "
                              "COVER done line (coverage images)")
+    parser.add_argument("--adv-only", action="store_true",
+                        help="C3_BLE_ADV_ONLY images: no host check and no adapter; firmware markers decide")
     parser.add_argument("--lock-timeout", type=int, default=900)
     parser.add_argument("--task", default="BLE GATT workload")
     args = parser.parse_args()
@@ -236,7 +262,11 @@ def main():
         with ExitStack() as stack:
             cpp.lock(stack, f"c3-{args.port.name}.lock", args.lock_timeout)
             update = stack.enter_context(cpp.activity("board", args.port.name, args.task, "Preparing"))
-            if args.peer_port:
+            if args.adv_only:
+                if args.peer_port:
+                    raise cpp.RigError("--adv-only takes no --peer-port")
+                (args.output / "adapter.txt").write_text("none (--adv-only)\n")
+            elif args.peer_port:
                 cpp.lock(stack, f"c3-{args.peer_port.name}.lock", args.lock_timeout)
                 (args.output / "adapter.txt").write_text("c3-peer\n")
             else:
@@ -249,7 +279,8 @@ def main():
             if args.restore:
                 all_images["restore"] = args.restore
             (args.output / "run.json").write_text(json.dumps({
-                "port": str(args.port), "adapter": "c3-peer" if args.peer_port else args.adapter,
+                "port": str(args.port),
+                "adapter": "none (--adv-only)" if args.adv_only else "c3-peer" if args.peer_port else args.adapter,
                 "images": {n: hashlib.sha256(p.read_bytes()).hexdigest() for n, p in all_images.items()},
             }, indent=2) + "\n")
             update("Checking the board's partition table")
@@ -272,6 +303,14 @@ def main():
             outcome["restore_timer_check"] = b"timer_check=pass" in restore_log.read_bytes()
         (args.output / "outcome.json").write_text(json.dumps(outcome, indent=2) + "\n")
     results = {name: s["outcome"] for name, s in outcome["scenarios"].items()}
+    if args.adv_only and outcome["scenarios"]:
+        markers = pass_marker_comparison(outcome["scenarios"])
+        outcome.update(markers)
+        (args.output / "outcome.json").write_text(json.dumps(outcome, indent=2) + "\n")
+        if not markers["pass_markers_match"]:
+            for name in results:
+                results[name] = "failed" if results[name] == "passed" else results[name]
+            print(f"BLE PASS step lists differ: {markers['pass_marker_differences'][:3]}", flush=True)
     hci = hci_comparison(outcome["scenarios"])
     if hci is not None:
         outcome.update(hci)

@@ -1,0 +1,39 @@
+{
+ "order": [
+  "retail",
+  "removed-plain",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "removed-plain": {
+   "outcome": "passed",
+   "pass": [
+    "controller_init",
+    "host_synced",
+    "advertising",
+    "adv_only"
+   ]
+  },
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "controller_init",
+    "host_synced",
+    "advertising",
+    "adv_only"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "controller_init",
+    "host_synced",
+    "advertising",
+    "adv_only"
+   ]
+  }
+ },
+ "seconds": 271.4
+}

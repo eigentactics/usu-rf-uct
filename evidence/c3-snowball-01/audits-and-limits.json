@@ -1,0 +1,166 @@
+{
+ "images": {
+  "default": {
+   "retail": "7f4c14e21fd51609712b25510a415b1313cf1ccb004c7f96b851926425b31bf7",
+   "removed-plain": "7a6fc3c29e4887e166f49054ba78a095d31aefad6625f2ee7da8add0b70461df",
+   "removed-traced": "7003aecc82e02d0cea94d8ed92050fc09b1f1565b743fa3f73e6f5eea6f75068"
+  },
+  "hwcca": {
+   "retail": "03db082c560d7f3333d39755ed1d2e8581175bc1232b9c66523d59724db48d5c",
+   "removed-plain": "33307a8a8152238f8a7370c5249c0a85518abf7353a6c6ea1c4f3f9e21d2c9cd",
+   "removed-traced-first-caller": "61ee5ae01ed72edb453dd629d0b397b9cd0d0a1ccbcdd9c80dbbc9b785528b6d"
+  }
+ },
+ "audits": {
+  "default/removed-plain": {
+   "link_owners": {
+    "linked_ledger_bodies": 716,
+    "retail_owned": 0,
+    "idf_source": 5,
+    "owner_unknown": 0
+   },
+   "retail_radio_code_bytes": 0,
+   "libbtbb_out": true,
+   "libbtbb_linked": "20/35",
+   "libbtdm_app_linked": "490/1515",
+   "data_verify": "PASS",
+   "bt_regions": "PASS",
+   "graded_built": "PASS",
+   "graded_built_findings": []
+  },
+  "default/removed-traced": {
+   "link_owners": {
+    "linked_ledger_bodies": 716,
+    "retail_owned": 0,
+    "idf_source": 5,
+    "owner_unknown": 0
+   },
+   "retail_radio_code_bytes": 0,
+   "libbtbb_out": true,
+   "libbtbb_linked": "20/35",
+   "libbtdm_app_linked": "490/1515",
+   "data_verify": "PASS",
+   "bt_regions": "PASS",
+   "graded_built": "PASS",
+   "graded_built_findings": []
+  },
+  "hwcca/removed-plain": {
+   "link_owners": {
+    "linked_ledger_bodies": 720,
+    "retail_owned": 0,
+    "idf_source": 5,
+    "owner_unknown": 0
+   },
+   "retail_radio_code_bytes": 0,
+   "libbtbb_out": true,
+   "libbtbb_linked": "20/35",
+   "libbtdm_app_linked": "494/1515",
+   "data_verify": "PASS",
+   "bt_regions": "PASS",
+   "graded_built": "FAIL 7 (config-dependent runs_from of libbtdm_app rows; coordinator ruling 2026-12-17)",
+   "graded_built_findings": [
+    "RUNS_FROM       r_ble_sw_cca_check_isr: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_cca_alloc: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_cca_data_reset: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_cca_free: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_hw_cca_end_isr: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_hw_cca_evt_handler: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_sw_cca_evt_handler: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\""
+   ]
+  },
+  "hwcca/removed-traced-first-caller": {
+   "link_owners": {
+    "linked_ledger_bodies": 720,
+    "retail_owned": 0,
+    "idf_source": 5,
+    "owner_unknown": 0
+   },
+   "retail_radio_code_bytes": 0,
+   "libbtbb_out": true,
+   "libbtbb_linked": "20/35",
+   "libbtdm_app_linked": "494/1515",
+   "data_verify": "PASS",
+   "bt_regions": "PASS",
+   "graded_built": "FAIL 7 (as above)",
+   "graded_built_findings": [
+    "RUNS_FROM       r_ble_sw_cca_check_isr: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_cca_alloc: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_cca_data_reset: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_cca_free: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_hw_cca_end_isr: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_hw_cca_evt_handler: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\"",
+    "RUNS_FROM       r_lld_sw_cca_evt_handler: ledger runs_from=stub; build resolved to rom: mark it \"runs_from\": \"rom\""
+   ]
+  }
+ },
+ "behaviour": {
+  "workload": "C3_BLE_ADV_ONLY=ON: controller init and enable, NimBLE sync, 20 s of connectable advertising at 0 dBm, stop; no peer",
+  "default": {
+   "retail": "passed",
+   "removed-plain": "passed",
+   "removed-traced": "passed",
+   "pass_markers_match": true
+  },
+  "hwcca": {
+   "retail": "passed",
+   "removed-plain": "passed",
+   "removed-traced": "passed",
+   "pass_markers_match": true
+  },
+  "pass_markers": [
+   "controller_init",
+   "host_synced",
+   "advertising",
+   "adv_only"
+  ]
+ },
+ "trace": {
+  "default": {
+   "wrapped": 20,
+   "linked": 20,
+   "seen": 18,
+   "attributable": 17,
+   "tail_chains": {
+    "bt_bb_rx_inter_opt": "attributed (tail via bt_bb_v2_rx_set)",
+    "bt_agc_gain_max": "refused: 2 sites in the closure of __wrap_bt_bb_set_max_gain"
+   },
+   "not_entered": [
+    "bt_bb_tx_cca_set (needs BLE CCA mode)",
+    "bt_bb_v2_version (negative control)"
+   ]
+  },
+  "hwcca": {
+   "wrapped": 20,
+   "linked": 20,
+   "seen": 19,
+   "attributable": 19,
+   "first_caller": true,
+   "tail_chains": {
+    "bt_bb_rx_inter_opt": "attributed (tail via bt_bb_v2_rx_set)"
+   },
+   "not_entered": [
+    "bt_bb_v2_version (negative control)"
+   ]
+  },
+  "registers_read_on_entry_t0_t6": 0
+ },
+ "result": {
+  "whole": 19,
+  "proposed_no_c3_caller": 13,
+  "proposed_cert_test_only": 3,
+  "total": 35
+ },
+ "stays_candidate": {
+  "proposed_dispositions": "evidence/c3-snowball-01/dispositions.json (16 bodies)"
+ },
+ "times_seconds": {
+  "read_and_census_by_hand_minutes": 32,
+  "caller_census_script": 249,
+  "build_default_set_3_images": 101,
+  "build_hwcca_set_3_images": 90,
+  "build_hwcca_first_caller_traced": 32,
+  "hci0_check_round": 94,
+  "board_round_default_3_images": 271,
+  "board_round_hwcca_3_images": 272
+ }
+}

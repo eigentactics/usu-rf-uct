@@ -137,6 +137,9 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 METHODS = ("coverage", "trace", "override", "behavioural")
 OBS_KEYS = {"method", "image_sha256", "caller", "site", "workload", "result", "date", "evidence"}
+# Optional observation key: a trace observation attributed by wrap_trace_report.py --tail-chains
+# (coordinator ruling 2026-12-17, evidence/c3-snowball-01) says so, so such receipts can be found.
+TAIL_HOW = re.compile(r"^tail via [A-Za-z_][A-Za-z0-9_.$]*$")
 # Privacy: what a receipt must never carry (MACs, IPv4, serial ids, home or local paths, SSID/BSSID
 # fields, host names of the lab's machines).
 PRIVATE = [
@@ -200,9 +203,12 @@ def job_date(path, fallback):
     return f"{m[1]}-{m[2]}-{m[3]}" if m else fallback
 
 
-def observation(method, image, caller, site, workload, result, date, evidence):
-    return {"method": method, "image_sha256": image, "caller": caller, "site": site, "workload": workload,
-            "result": result, "date": date, "evidence": evidence}
+def observation(method, image, caller, site, workload, result, date, evidence, how=None):
+    obs = {"method": method, "image_sha256": image, "caller": caller, "site": site, "workload": workload,
+           "result": result, "date": date, "evidence": evidence}
+    if how is not None:
+        obs["how"] = how
+    return obs
 
 
 STATIC_DEF = re.compile(r"^static\b[^;{=()]*?\b([A-Za-z_]\w*)\s*\(", re.M)
@@ -266,8 +272,9 @@ def collect(entries, root=ROOT, dates=None):
         for row in report.get("reached_bodies", []):
             key, caller = row["key"], row.get("caller") or ""
             if key in entries and entries[key]["member"] == row["member"] and valid_caller(caller):
+                how = row.get("how") if method == "trace" and str(row.get("how", "")).startswith("tail") else None
                 add(key, observation(method, image, caller, None, workload, "pass",
-                                     job_date(directory, dates.get(path)), path))
+                                     job_date(directory, dates.get(path)), path, how))
     # trace: link-audit observed callers on the entry's own source object
     for audit in sorted(fixtures.rglob("link-audit.json")):
         data = json.loads(audit.read_text())
@@ -524,9 +531,11 @@ def receipt_problems(key, entry, receipt, root=ROOT, evidence_files=True, schema
     if not observations:
         problems.append("no observation")
     for i, obs in enumerate(observations):
-        if set(obs) != OBS_KEYS:
-            problems.append(f"observation {i}: keys {sorted(set(obs) ^ OBS_KEYS)}")
+        if set(obs) - {"how"} != OBS_KEYS:
+            problems.append(f"observation {i}: keys {sorted((set(obs) - {'how'}) ^ OBS_KEYS)}")
             continue
+        if "how" in obs and not (obs["method"] == "trace" and TAIL_HOW.match(str(obs["how"]))):
+            problems.append(f"observation {i}: how {obs['how']!r} (only a trace's 'tail via G')")
         if obs["method"] not in METHODS:
             problems.append(f"observation {i}: method {obs['method']!r}")
         if not HEX64.match(obs["image_sha256"] or ""):

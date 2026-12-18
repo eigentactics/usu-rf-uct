@@ -1,0 +1,832 @@
+{
+ "archive": "libbtbb.a",
+ "archives_searched": [
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+  "components/esp_coex/lib/esp32c3/libcoexist.a",
+  "components/esp_phy/lib/esp32c3/libbtbb.a",
+  "components/esp_phy/lib/esp32c3/libbttestmode.a",
+  "components/esp_phy/lib/esp32c3/libphy.a",
+  "components/esp_phy/lib/esp32c3/librftest.a",
+  "components/esp_wifi/lib/esp32c3/libcore.a",
+  "components/esp_wifi/lib/esp32c3/libespnow.a",
+  "components/esp_wifi/lib/esp32c3/libmesh.a",
+  "components/esp_wifi/lib/esp32c3/libnet80211.a",
+  "components/esp_wifi/lib/esp32c3/libpp.a",
+  "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+  "components/esp_wifi/lib/esp32c3/libwapi.a",
+  "components/openthread/lib/esp32c3/libopenthread_br.a"
+ ],
+ "bodies": {
+  "bt_agc_gain_max": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_gain_set",
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_set_max_gain"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1304: bt_agc_gain_max = 0x40002604;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "ble_ext_funcs_list": [],
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "llm_hci_command_handler_tab_ro": [],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "ble_ext_funcs_list",
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "llm_hci_command_handler_tab_ro",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_corr_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_detect_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_dpo_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_filter_sel": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_init_cmplx"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_gain_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_get_tx_pwr_table": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_tx_pwr_table_get"
+   ],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:12: extern const int8_t *bt_bb_get_tx_pwr_table(uint8_t *length);",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:28: return bt_bb_get_tx_pwr_table(length);",
+    "components/ieee802154/driver/esp_ieee802154_pib.c:17: extern const int8_t* bt_bb_get_tx_pwr_table(uint8_t *length);",
+    "components/ieee802154/driver/esp_ieee802154_pib.c:22: const int8_t *tx_pwr_table = bt_bb_get_tx_pwr_table(&length);",
+    "components/ieee802154/driver/esp_ieee802154_pib.c:33: const int8_t *tx_pwr_table = bt_bb_get_tx_pwr_table(&length);",
+    "components/ieee802154/driver/esp_ieee802154_pib.c:79: const int8_t *tx_pwr_table = bt_bb_get_tx_pwr_table(&length);",
+    "components/ieee802154/driver/esp_ieee802154_util.c:88: __attribute__((weak)) const int8_t* bt_bb_get_tx_pwr_table(uint8_t *length)",
+    "components/ieee802154/driver/esp_ieee802154_util.c:90: ESP_LOGE(IEEE802154_TAG, \"bt_bb_get_tx_pwr_table is not implemented\");"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "bt_bb_tx_pwr_table_get": [
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:13: extern const int8_t *bt_bb_tx_pwr_table_get(uint8_t *length, uint8_t modem_cfg);",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:23: return bt_bb_tx_pwr_table_get(length, modem_cfg);",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:27: // TODO: replace with bt_bb_tx_pwr_table_get when all the targets(h4, s31, etc) support this API"
+    ]
+   },
+   "roots": [
+    "bt_bb_tx_pwr_table_get"
+   ]
+  },
+  "bt_bb_restart_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_rx_inter_opt": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_set_max_gain": {
+   "callers": [
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:vshci_task.o:esp_ble_internal_test_reset",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:vshci_task.o:hci_vs_ble_qa_set_bb_agc_gain_cmd_handler",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:vshci_task.o:esp_ble_internal_test_reset",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:vshci_task.o:hci_vs_ble_qa_set_bb_agc_gain_cmd_handler"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "ble_ext_funcs_list": [],
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "llm_hci_command_handler_tab_ro": []
+   },
+   "roots": [
+    "ble_ext_funcs_list",
+    "btdm_controller_init",
+    "llm_hci_command_handler_tab_ro"
+   ]
+  },
+  "bt_bb_set_rx_sense": {
+   "callers": [
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:vshci_task.o:esp_ble_internal_test_reset",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:vshci_task.o:hci_vs_ble_qa_set_rx_sense_thresh_cmd_handler",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:vshci_task.o:esp_ble_internal_test_reset",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:vshci_task.o:hci_vs_ble_qa_set_rx_sense_thresh_cmd_handler",
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:ieee802154_set_rx_sense"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "ble_ext_funcs_list": [],
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "ieee802154_set_rx_sense": [],
+    "llm_hci_command_handler_tab_ro": []
+   },
+   "roots": [
+    "ble_ext_funcs_list",
+    "btdm_controller_init",
+    "ieee802154_set_rx_sense",
+    "llm_hci_command_handler_tab_ro"
+   ]
+  },
+  "bt_bb_target_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_tx_cca_set": {
+   "callers": [
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:bt_rw_v9.o:r_rf_rw_v9_le_init",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:lld_cca.o:r_lld_cca_sw_init",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:vshci_task.o:esp_ble_internal_test_reset",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:vshci_task.o:hci_vs_ble_qa_enable_cca_cmd_handler",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:bt_rw_v9.o:r_rf_rw_v9_le_init",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:lld_cca.o:r_lld_cca_sw_init",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:vshci_task.o:esp_ble_internal_test_reset",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:vshci_task.o:hci_vs_ble_qa_enable_cca_cmd_handler",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "esp_phy/lib/esp32c3/librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1318: bt_bb_tx_cca_set = 0x4000263c;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "ble_ext_funcs_list": [],
+    "btdm_cca_feature_enable": [
+     "components/bt/controller/esp32c3/bt.c:312: extern void btdm_cca_feature_enable(void);",
+     "components/bt/controller/esp32c3/bt.c:1349: btdm_cca_feature_enable();"
+    ],
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "llm_hci_command_handler_tab_ro": [],
+    "run_bt_testmode_case": [],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "ble_ext_funcs_list",
+    "btdm_cca_feature_enable",
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "llm_hci_command_handler_tab_ro",
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_tx_pwr_table_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:13: extern const int8_t *bt_bb_tx_pwr_table_get(uint8_t *length, uint8_t modem_cfg);",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:23: return bt_bb_tx_pwr_table_get(length, modem_cfg);",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c:27: // TODO: replace with bt_bb_tx_pwr_table_get when all the targets(h4, s31, etc) support this API"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "bt_bb_v2_init_cmplx": {
+   "callers": [
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a:arch_main.o:btdm_controller_task",
+    "bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a:arch_main.o:btdm_controller_task",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init"
+   ],
+   "idf_refs": [
+    "components/bt/controller/esp32c2/bt.c:162: extern void bt_bb_v2_init_cmplx(uint8_t i);",
+    "components/bt/controller/esp32c2/bt.c:1106: bt_bb_v2_init_cmplx(1);",
+    "components/bt/controller/esp32c3/bt.c:2083: * Notice the init order: esp_phy_enable() -> bt_bb_v2_init_cmplx() -> coex_pti_v2()",
+    "components/esp_phy/include/esp_private/btbb.h:19: void bt_bb_v2_init_cmplx(int print_version);",
+    "components/esp_phy/src/btbb_init.c:99: bt_bb_v2_init_cmplx(BTBB_ENABLE_VERSION_PRINT);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_v2_recorrect": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_v2_rx_rssi_thresh": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_set_rx_sense",
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "ble_ext_funcs_list": [],
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "ieee802154_set_rx_sense": [],
+    "llm_hci_command_handler_tab_ro": [],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "ble_ext_funcs_list",
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "ieee802154_set_rx_sense",
+    "llm_hci_command_handler_tab_ro",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_v2_rx_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_init_cmplx"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1316: bt_bb_v2_rx_set = 0x40002634;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_v2_tx_set": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_init_cmplx"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1317: bt_bb_v2_tx_set = 0x40002638;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_bb_v2_version": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_init_cmplx",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_version_print"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_get_channel_pwr": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "bt_get_channel_pwr_set": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "bt_get_channel_pwr_unset": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "bt_rx_gain_comp": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_rx_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "btdm_controller_init": [
+     "components/bt/controller/esp32c3/bt.c:265: extern int btdm_controller_init(esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32c3/bt.c:1923: err = btdm_controller_init(cfg);",
+     "components/bt/controller/esp32/bt.c:207: extern int btdm_controller_init(uint32_t config_mask, esp_bt_controller_config_t *config_opts);",
+     "components/bt/controller/esp32/bt.c:1748: err = btdm_controller_init(btdm_cfg_mask, cfg);"
+    ],
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "bt_rx_sat_gain": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "bt_set_chn": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_pti_print": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_reg_check"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "phy_reg_check": [
+     "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:200: __attribute__((weak)) void phy_reg_check(void)",
+     "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:202: ESP_LOGE(\"\", \"phy_reg_check not in phylib\");",
+     "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:208: extern void phy_reg_check(void);",
+     "examples/ieee802154/components/cmd_ieee802154_debug/ieee802154_debug.c:215: phy_reg_check();"
+    ]
+   },
+   "roots": [
+    "phy_reg_check"
+   ]
+  },
+  "coex_pti_v2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init"
+   ],
+   "idf_refs": [
+    "components/bt/controller/esp32c3/bt.c:298: extern void coex_pti_v2(void);",
+    "components/bt/controller/esp32c3/bt.c:2083: * Notice the init order: esp_phy_enable() -> bt_bb_v2_init_cmplx() -> coex_pti_v2()",
+    "components/bt/controller/esp32c3/bt.c:2127: coex_pti_v2();",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1325: coex_pti_v2 = 0x40002658;"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "force_coex_timer0_wifi_pti_v2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:t0_toggle_force_wifi_v2",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_service_polling",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_stop"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_bt_testmode_case": [],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "esp_phy_rftest_init",
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ]
+  },
+  "force_coex_timer0_wifi_v2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_phy_rftest_init": [
+     "components/esp_phy/include/esp_phy_cert_test.h:112: void esp_phy_rftest_init(void);",
+     "examples/phy/cert_test/main/cert_test.c:49: esp_phy_rftest_init();"
+    ],
+    "run_rftest_case": []
+   },
+   "roots": [
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ]
+  },
+  "force_coex_timer11_bt_pti_v2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_get_channel_pwr_set",
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_get_channel_pwr_unset"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "bt_get_channel_pwr_set": [],
+    "bt_get_channel_pwr_unset": []
+   },
+   "roots": [
+    "bt_get_channel_pwr_set",
+    "bt_get_channel_pwr_unset"
+   ]
+  },
+  "force_coex_timer11_bt_v2": {
+   "callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_get_channel_pwr_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "bt_get_channel_pwr_set": []
+   },
+   "roots": [
+    "bt_get_channel_pwr_set"
+   ]
+  },
+  "force_coex_timer1_bt_pti_v2": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "force_coex_timer1_bt_v2": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "ieee802154_set_rx_sense": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  }
+ },
+ "idf": "ESP-IDF v6.1.1 as pinned by sdk/esp-idf.lock (sdk/fetch-and-verify.sh)",
+ "idf_suffixes": [
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".ld",
+  ".lf"
+ ],
+ "idf_trees_searched": [
+  "components",
+  "examples"
+ ],
+ "rom_elfs_searched": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ],
+ "rom_ld_searched": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+ ]
+}

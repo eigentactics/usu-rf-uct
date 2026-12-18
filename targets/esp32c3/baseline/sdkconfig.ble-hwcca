@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Opt-in layer for the BLE board workload (tools/check-ble-workload.sh, C3_BLE_HWCCA=ON):
+# hardware-triggered BLE CCA (ble_cca_mode 1), with which the controller calls bt_bb_tx_cca_set
+# at init (evidence/c3-snowball-01). CCA only cancels a transmission when the channel is busy;
+# it never adds one. Applied to retail and reconstructed alike.
+# (CONFIG_BT_CTRL_HW_CCA, which BT_CTRL_HW_CCA_EFF names, is not defined for the C3 in v6.1.1.)
+CONFIG_BT_BLE_CCA_MODE_HW=y

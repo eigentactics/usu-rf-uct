@@ -1,0 +1,240 @@
+{
+ "archive": "libbtbb.a",
+ "bodies": {
+  "bt_bb_get_tx_pwr_table": {
+   "callers_found": "callers: bt_bb_tx_pwr_table_get (libbtbb; no C3 caller, above); ESP-IDF: btdm_external.c (porting_btdm) and the ieee802154 driver (esp_ieee802154_pib.c); no ROM.",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_tx_pwr_table_get"
+   ],
+   "census_roots": [
+    "bt_bb_tx_pwr_table_get"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "components/bt/porting_btdm (btdm_external.c) is built only with CONFIG_SOC_ESP_NIMBLE_CONTROLLER and CONFIG_BT_DUAL_MODE_ARCH (components/bt/CMakeLists.txt); the C3 has neither: its controller is controller/esp32c3 with libbtdm_app. ESP32-C3 has no IEEE 802.15.4 radio: soc_caps defines no SOC_IEEE802154_SUPPORTED. components/ieee802154 compiles its driver only with CONFIG_IEEE802154_ENABLED, whose menu is 'visible if SOC_IEEE802154_SUPPORTED' (invisible on the C3, so the default n stands).",
+   "rom": false
+  },
+  "bt_bb_tx_pwr_table_get": {
+   "callers_found": "no relocation names it in any pinned C3 archive; the only ESP-IDF caller is components/bt/porting_btdm/controller/btdm_common/src/btdm_external.c; no ROM.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "components/bt/porting_btdm (btdm_external.c) is built only with CONFIG_SOC_ESP_NIMBLE_CONTROLLER and CONFIG_BT_DUAL_MODE_ARCH (components/bt/CMakeLists.txt); the C3 has neither: its controller is controller/esp32c3 with libbtdm_app.",
+   "rom": false
+  },
+  "bt_bb_v2_version": {
+   "callers_found": "callers: bt_bb_v2_init_cmplx (libbtbb), only when its argument is non-zero (retail: 'mv s1,a0 ... beqz s1' skips the call), and bt_version_print (libbttestmode). Both C3 controllers call bt_bb_v2_init_cmplx with 0 (retail libbtdm_app.a arch_main.o and libbtdm_app_flash.a btdm_controller_task: 'li a0,0' before the call). ESP-IDF's esp_btbb_enable passes BTBB_ENABLE_VERSION_PRINT but is called only by the esp32c5/c6/h2 controllers, porting_btdm and ieee802154, none built for the C3. Board: linked and wrap-traced in both rounds, slot empty (the negative control).",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_bb_v2_init_cmplx",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_version_print"
+   ],
+   "census_roots": [
+    "btdm_controller_init",
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "libbttestmode.a and librftest.a are linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST (components/esp_phy/CMakeLists.txt, has_libbttestmode/has_librftest); their entry is esp_phy_rftest_init (examples/phy/cert_test). libbttestmode is owner 'not pursued' and cert test transmits continuously (coordinator ruling 2026-12-17: no test-mode workload).",
+   "rom": false
+  },
+  "bt_get_channel_pwr": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "bt_get_channel_pwr_set": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "bt_get_channel_pwr_unset": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "bt_rx_sat_gain": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "bt_set_chn": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "coex_pti_print": {
+   "callers_found": "its only caller is phy_reg_check (libphy.a phy_debug.o), which no pinned C3 archive calls; the only ESP-IDF source calling phy_reg_check is examples/ieee802154/components/cmd_ieee802154_debug (an 802.15.4 example whose README lists ESP32-C5/C6/H2/H21/H4/S31, not the C3); no ROM.",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libphy.a:phy_debug.o:phy_reg_check"
+   ],
+   "census_roots": [
+    "phy_reg_check"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "ESP32-C3 has no IEEE 802.15.4 radio: soc_caps defines no SOC_IEEE802154_SUPPORTED. components/ieee802154 compiles its driver only with CONFIG_IEEE802154_ENABLED, whose menu is 'visible if SOC_IEEE802154_SUPPORTED' (invisible on the C3, so the default n stands).",
+   "rom": false
+  },
+  "force_coex_timer0_wifi_pti_v2": {
+   "callers_found": "callers: bt_testmode_init, run_bt_testmode_case, t0_toggle_force_wifi_v2, wifi_pti_toggle_service_polling, wifi_pti_toggle_stop (all libbttestmode.a bt_rw_le_testmode_v9.o); no ESP-IDF source or ROM.",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:run_bt_testmode_case",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:t0_toggle_force_wifi_v2",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_service_polling",
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:wifi_pti_toggle_stop"
+   ],
+   "census_roots": [
+    "esp_phy_rftest_init",
+    "run_bt_testmode_case",
+    "run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "libbttestmode.a and librftest.a are linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST (components/esp_phy/CMakeLists.txt, has_libbttestmode/has_librftest); their entry is esp_phy_rftest_init (examples/phy/cert_test). libbttestmode is owner 'not pursued' and cert test transmits continuously (coordinator ruling 2026-12-17: no test-mode workload).",
+   "rom": false
+  },
+  "force_coex_timer0_wifi_v2": {
+   "callers_found": "its only caller is bt_testmode_init (libbttestmode.a); no ESP-IDF source or ROM.",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libbttestmode.a:bt_rw_le_testmode_v9.o:bt_testmode_init"
+   ],
+   "census_roots": [
+    "esp_phy_rftest_init",
+    "run_rftest_case"
+   ],
+   "disposition": "cert-test-only",
+   "gate": "libbttestmode.a and librftest.a are linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST (components/esp_phy/CMakeLists.txt, has_libbttestmode/has_librftest); their entry is esp_phy_rftest_init (examples/phy/cert_test). libbttestmode is owner 'not pursued' and cert test transmits continuously (coordinator ruling 2026-12-17: no test-mode workload).",
+   "rom": false
+  },
+  "force_coex_timer11_bt_pti_v2": {
+   "callers_found": "its only callers are bt_get_channel_pwr_set and bt_get_channel_pwr_unset (libbtbb), which have no caller; no ESP-IDF source or ROM names it.",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_get_channel_pwr_set",
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_get_channel_pwr_unset"
+   ],
+   "census_roots": [
+    "bt_get_channel_pwr_set",
+    "bt_get_channel_pwr_unset"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: none needed.",
+   "rom": false
+  },
+  "force_coex_timer11_bt_v2": {
+   "callers_found": "its only caller is bt_get_channel_pwr_set (libbtbb), which itself has no caller (above); no ESP-IDF source or ROM names it.",
+   "census_callers": [
+    "esp_phy/lib/esp32c3/libbtbb.a:bt_bb_v2.o:bt_get_channel_pwr_set"
+   ],
+   "census_roots": [
+    "bt_get_channel_pwr_set"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "transitive: none needed.",
+   "rom": false
+  },
+  "force_coex_timer1_bt_pti_v2": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "force_coex_timer1_bt_v2": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "none needed: no caller exists in any configuration.",
+   "rom": false
+  },
+  "ieee802154_set_rx_sense": {
+   "callers_found": "no relocation names it in any pinned C3 archive, no ESP-IDF source names it, and no C3 ROM linker script or ROM ELF has it.",
+   "census_callers": [],
+   "census_roots": [],
+   "disposition": "no-c3-caller",
+   "gate": "ESP32-C3 has no IEEE 802.15.4 radio: soc_caps defines no SOC_IEEE802154_SUPPORTED. components/ieee802154 compiles its driver only with CONFIG_IEEE802154_ENABLED, whose menu is 'visible if SOC_IEEE802154_SUPPORTED' (invisible on the C3, so the default n stands).",
+   "rom": false
+  }
+ },
+ "date": "2026-12-17",
+ "dispositions": {
+  "cert-test-only": "reachable only in a cert-test build (CONFIG_ESP_PHY_ENABLE_CERT_TEST)",
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1"
+ },
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "sources_searched": {
+  "archives": [
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "components/esp_phy/lib/esp32c3/libbtbb.a",
+   "components/esp_phy/lib/esp32c3/libbttestmode.a",
+   "components/esp_phy/lib/esp32c3/libphy.a",
+   "components/esp_phy/lib/esp32c3/librftest.a",
+   "components/esp_wifi/lib/esp32c3/libcore.a",
+   "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "components/esp_wifi/lib/esp32c3/libpp.a",
+   "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "components/openthread/lib/esp32c3/libopenthread_br.a"
+  ],
+  "census": "evidence/c3-snowball-01/census.json (tools/caller_census.py --archive libbtbb.a)",
+  "idf_suffixes": [
+   ".c",
+   ".h",
+   ".cpp",
+   ".cc",
+   ".ld",
+   ".lf"
+  ],
+  "idf_trees": [
+   "components",
+   "examples"
+  ],
+  "link": "not linked in the archive-out BLE removed image (libbtbb 20/35 linked, both configurations): corroboration only; the census is the proof",
+  "rom_elfs": [
+   "esp32c3_rev0_rom.elf",
+   "esp32c3_rev101_rom.elf",
+   "esp32c3_rev3_rom.elf"
+  ],
+  "rom_ld": [
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+   "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+  ]
+ }
+}

@@ -66,6 +66,14 @@ ble_hci_reach=${C3_BLE_HCI_REACH:-OFF}
 # C3_BLE_HCI_P256=ON (opt-in, with C3_BLE_HCI_REACH): the sweep also sends the controller's P-256 commands.
 ble_hci_p256=${C3_BLE_HCI_P256:-OFF}
 [[ $ble_hci_p256 == ON || $ble_hci_p256 == OFF ]] || { echo "C3_BLE_HCI_P256 must be ON or OFF" >&2; exit 2; }
+# C3_BLE_ADV_ONLY=ON (opt-in, evidence/c3-snowball-01): the GATT variants advertise for a fixed time
+# and finish without a host peer (run them with tools/ble-board-pair.py --adv-only).
+ble_adv_only=${C3_BLE_ADV_ONLY:-OFF}
+[[ $ble_adv_only == ON || $ble_adv_only == OFF ]] || { echo "C3_BLE_ADV_ONLY must be ON or OFF" >&2; exit 2; }
+# C3_BLE_HWCCA=ON (opt-in, evidence/c3-snowball-01): layer sdkconfig.ble-hwcca (hardware-triggered
+# BLE CCA) on every variant; checked in the built sdkconfig like the TX level.
+ble_hwcca=${C3_BLE_HWCCA:-OFF}
+[[ $ble_hwcca == ON || $ble_hwcca == OFF ]] || { echo "C3_BLE_HWCCA must be ON or OFF" >&2; exit 2; }
 failed=()
 for variant in "${variants[@]}"; do
     build_dir="$out/$variant"
@@ -125,6 +133,7 @@ for variant in "${variants[@]}"; do
     echo "$ble_tx_option=y" > "$build_dir/sdkconfig.ble-tx"
     [[ $ble_smp == ON ]] && echo "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" >> "$build_dir/sdkconfig.ble-tx"
     defaults+=";$build_dir/sdkconfig.ble-tx"
+    [[ $ble_hwcca == ON ]] && defaults+=";$PWD/targets/esp32c3/baseline/sdkconfig.ble-hwcca"
     # A fresh sdkconfig each time so the layered defaults always apply.
     rm -f "$build_dir/sdkconfig"
     idf.py -C targets/esp32c3/baseline -B "$build_dir" -D "SDKCONFIG=$build_dir/sdkconfig" \
@@ -132,9 +141,14 @@ for variant in "${variants[@]}"; do
         -D C3_GETTER_PILOT=OFF -D C3_BULK_SCAN_API=OFF -D C3_QUEUE_WRAPPERS=OFF -D C3_RATE_PROBE=OFF \
         -D C3_FREE_BSS_PROBE=OFF -D C3_CLEAR_BSS_PROBE=OFF -D C3_FREE_BSS_SOURCE= -D C3_CLEAR_BSS_SOURCE= \
         -D "C3_COVERAGE=${C3_COVERAGE:-OFF}" -D "C3_COVERAGE_ARCHIVES=${C3_COVERAGE_ARCHIVES:-libnet80211.a}" -D C3_LINK_GROUP=ON -D "C3_RATE_HELPERS=$helpers" \
-        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" "${extra[@]}" build
+        -D "C3_DATA_DROP_PENDING=${C3_DATA_DROP_PENDING:-OFF}" -D "C3_ARCHIVE_OUT=$archive_out" -D "C3_WRAP_TRACE_DIR=$wrap_trace" -D "C3_BLE_HCI_REACH=$ble_hci_reach" -D "C3_BLE_HCI_P256=$ble_hci_p256" -D "C3_BLE_ADV_ONLY=$ble_adv_only" "${extra[@]}" build
     if [[ $ble_smp == ON ]] && ! grep -qx "CONFIG_BT_NIMBLE_SECURITY_ENABLE=y" "$build_dir/sdkconfig"; then
         echo "$variant: C3_BLE_SMP=ON but $build_dir/sdkconfig does not enable NimBLE security" >&2
+        rm -f "$build_dir/c3_diagnostic.bin"
+        exit 1
+    fi
+    if [[ $ble_hwcca == ON ]] && ! grep -qx "CONFIG_BT_BLE_CCA_MODE=1" "$build_dir/sdkconfig"; then
+        echo "$variant: C3_BLE_HWCCA=ON but $build_dir/sdkconfig does not set CONFIG_BT_BLE_CCA_MODE=1 (hardware CCA)" >&2
         rm -f "$build_dir/c3_diagnostic.bin"
         exit 1
     fi

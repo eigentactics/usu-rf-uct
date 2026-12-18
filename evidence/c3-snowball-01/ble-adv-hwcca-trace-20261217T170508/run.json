@@ -1,0 +1,20 @@
+{
+ "ble_peer": null,
+ "channel": null,
+ "images": {
+  "removed-plain": "33307a8a8152238f8a7370c5249c0a85518abf7353a6c6ea1c4f3f9e21d2c9cd",
+  "retail": "03db082c560d7f3333d39755ed1d2e8581175bc1232b9c66523d59724db48d5c",
+  "source": "61ee5ae01ed72edb453dd629d0b397b9cd0d0a1ccbcdd9c80dbbc9b785528b6d"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "ble",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-adv-only=20s",
+  "ble-tx=0dBm",
+  "no-peer",
+  "wrap-trace=libbtbb+first-caller",
+  "tail-chains",
+  "sdkconfig.ble-hwcca"
+ ]
+}
