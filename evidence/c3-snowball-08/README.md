@@ -517,7 +517,7 @@ justified in `domain-notes/group-4.md`:
 - ieee80211_vnd_mesh_quick_get by the deinit-race ruling (esp_mesh_appie and ic+116 are set and
   cleared together) and the callers' NULL / stack a1.
 
-Graded at 952a91ab, after narrowing their exemption entries (the never-executed ratchet is unchanged
+Graded at bc85734f, after narrowing their exemption entries (the never-executed ratchet is unchanged
 at 1240; only one-way reviewed sites that are now reached both ways were dropped):
 
 | body | before | after |
@@ -553,7 +553,7 @@ with `riscv32-esp-elf-objdump -dr --no-show-raw-insn` on the pinned libmesh.a me
 mesh_add_invalid_rc +0xa was withdrawn: "faults first" is not an infeasibility basis. It will be
 argued from its list-count invariant.
 
-Graded at 6d7a2f96 (mesh_nwk_io_process narrowed to its two one-way reviewed sites):
+Graded at f4935f44 (mesh_nwk_io_process narrowed to its two one-way reviewed sites):
 - mesh_nwk_io_process 4/8 -> 6/8, partial -> strong;
 - mesh_set_router 13/16, partial -> strong.
 
