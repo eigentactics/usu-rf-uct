@@ -173,7 +173,8 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
     - `g_coa_funcs_p`+24 is `_semphr_take` = `esp_coex_common_semphr_take_wrapper`
       (`components/esp_coex/esp32c3/esp_coex_adapter.c`). For `block_time_tick` =
       `OSI_FUNCS_TIME_BLOCKING` (0xffffffff) it calls `xSemaphoreTake(semphr, portMAX_DELAY)`.
-    - So `ppTask` can block there while another task holds the coex schedule lock.
+    - So `ppTask` can block there while another task holds the coex schedule lock, or have the wait
+      aborted (`xTaskAbortDelay`); either way +15 can change before 0x60.
   - **The writer:** meanwhile the `esp_timer` task (priority 22) may run `cnx_obss_scan_timeout` →
     `cnx_obss_scan` → `scan_start` → `scan_pm_offchan` → `pm_offchan_ready_or_defer` →
     `pm_off_channel`. With `started` set it clears +15 at 0xc8.

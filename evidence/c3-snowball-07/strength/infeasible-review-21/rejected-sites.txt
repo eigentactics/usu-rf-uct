@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Sites rejected by the independent reviewer (2026-12-18)
+libpp.a cc2a0cf5 pm_coex.o .text.pm_coex_recalculate_wifi_time_slice +0xae (fall-through 0xb0 assert, wifi_log line 89)
+  Claim: never taken. Verdict: REJECTED. Reachable in domain (concurrency + public API) in a BT+Wi-Fi coex build.
+  Counter-path:
+    1. A coex build (CONFIG_ESP_COEX_SW_COEXIST_ENABLE, the default once BT is enabled) with BLE active.
+       Some BT/ext-coex schm status counter is non-zero, so
+       coex_status_get(1) != 0 and 0x28 falls through to 0xa4.
+    2. Another context holds the coex_schm semaphore (env+16, a counting semaphore 1/1).
+       Examples: the BT controller in coex_schm_status_bit_set/clear, or coex_schm_timeout_process.
+    3. The task running scan_op_end -> pm_coex_update_wifi_time_slice_state ->
+       pm_coex_recalculate_wifi_time_slice calls osi+472 = coex_schm_get_phase_by_idx(0).
+       That calls coex_schm_lock (ROM 0x400018e8), then g_coa_funcs+24 =
+       esp_coex_common_semphr_take_wrapper(sem, 0xffffffff), then xSemaphoreTake(sem, portMAX_DELAY),
+       and the task blocks.
+    4. The application calls xTaskAbortDelay() on that task. This is a public FreeRTOS API,
+       enabled by INCLUDE_xTaskAbortDelay 1 in components/freertos/config/include/freertos/FreeRTOSConfig.h:214.
+       eTaskGetState reports eBlocked for an indefinite block, because the task is on
+       xSuspendedTaskList and its event item is in a list. ucDelayAborted is set.
+    5. xTaskCheckForTimeOut checks ucDelayAborted BEFORE the portMAX_DELAY case and returns pdTRUE.
+       The semaphore is still empty, so xQueueSemaphoreTake returns errQUEUE_EMPTY (0).
+       coex_schm_lock returns -1. coex_schm_get_phase_by_idx returns NULL at 0x14 -> 0x36.
+       0xae is not taken as a branch, and control falls into the assert arm.
+  Point of failure in the proof: step 2's "xSemaphoreTake(sem, portMAX_DELAY) returns pdTRUE
+  (INCLUDE_vTaskSuspend = 1)". The shipped config also sets INCLUDE_xTaskAbortDelay = 1.
+  Would hold if: the domain excluded xTaskAbortDelay on system tasks, or the build had no
+  coex (no BT / no ext coex). In that case the wrapper returns 0 and 0x28 always exits.

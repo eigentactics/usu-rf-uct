@@ -56,6 +56,8 @@ The `jalr a5` at 0x134 is adapter slot 408, `coex_wifi_request` (`a5` is loaded 
 - **Blocking between 0xae and 0x10c is possible but harmless.** The coex getters behind slots 440 and
   444 take `coex_schm_lock`, a semaphore taken with `portMAX_DELAY`, when software coex is enabled.
   While `ppTask` waits there, no other context writes `slice_end`.
+  If the wait is aborted (`xTaskAbortDelay`), the getters return 0/1. Those values reach only the
+  timer duration at 0xfe; `s5`/`s6` are rewritten at 0x122/0x12a (amended after review 21).
 
 So the re-loaded `slice_end` equals the one compared, and `s6:s5` = `slice_end` − now ≥ 1.
 

@@ -2,9 +2,19 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# `pm_coex_recalculate_wifi_time_slice` 0xae not-taken (NULL phase): infeasible
+# `pm_coex_recalculate_wifi_time_slice` 0xae not-taken (NULL phase): REJECTED (reachable)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18.
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. **Rejected by review 21**
+(`../infeasible-review-21/REVIEW.md`, `rejected-sites.txt`). 0xae's fall-through is reachable in
+domain:
+- in a coex build, the task running `scan_op_end` blocks in `coex_schm_lock`'s `portMAX_DELAY` take;
+- the application calls the public `xTaskAbortDelay()` on it (`INCLUDE_xTaskAbortDelay` = 1);
+- the take returns 0, the lock fails, and slot 472 returns NULL.
+
+The failing step is argument step 2, "a `portMAX_DELAY` take does not fail". A coordinator ruling now
+forbids that assumption. Two facts below still hold, and the review confirmed them: `coex_schm_env`+0
+is never NULL after the first counter change, and every scheme table has phase count 1–5. The
+document is kept as the record of the rejected claim.
 
 ## Site
 
@@ -95,7 +105,8 @@ So `_coex_schm_get_phase_by_idx(0)` is non-NULL whenever 0xa4 runs, and 0xae alw
 
 - Retail code only; no memory corruption.
 - Default OS adapter (class A).
-- FreeRTOS `INCLUDE_vTaskSuspend` = 1 (ESP-IDF default), so a `portMAX_DELAY` take does not time out.
+- (Rejected) FreeRTOS `INCLUDE_vTaskSuspend` = 1 was taken to mean a `portMAX_DELAY` take cannot
+  fail; `xTaskAbortDelay` breaks that (review 21).
 - The application does not define its own strong `coex_schm_*` tables. They are undeclared library
   internals, not public API.
 - No task-priority assumption: the argument holds for any interleaving, because each fact used is
