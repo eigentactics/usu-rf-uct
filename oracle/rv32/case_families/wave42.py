@@ -733,6 +733,19 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
             why = [w for w, bad in (("g_pm+14 (started) 0 on entry: not shown in domain", not g14),) if bad]
             yield (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
+        # on_channel (g_pm+15) changes between the 0x46 test and the 0x60 re-read (0x68): ppTask
+        # waits in coex_schm_lock (pm_coex_schm_overall_period_get, 0x48) while the esp_timer task's
+        # cnx_obss_scan_timeout -> pm_off_channel clears +15 (0xc8, started set). Concurrency is in
+        # domain; assumes default task priorities (strength/DOMAINS.md, pm_coex_tbtt_process 0x68).
+        yield _targets.with_read_seq(case((1000, 0), [
+            *pm_base, (w42.RET_MAP["osi_slot_400"], pack("<I", 1)),
+            (g_pm + 14, bytes([1, 1])), (g_pm + 542, bytes([0])),
+            (g_pm + 36, pack("<I", 0)), (g_pm + 27, bytes([0])),
+            (g_pm + 52, pack("<I", 102400)), (g_pm + 60, pack("<I", 50000)),
+            (w42.RET_MAP["pm_is_sleeping"], pack("<I", 0)),
+            (w42.RET_MAP["ppCheckTxConnTrafficIdle"], pack("<I", 0)),
+            (w42.RET_MAP["pm_coex_schm_overall_period_get"], pack("<I", 200)),
+        ]), {g_pm + 15: [1, 0]})
         # 64-bit deadline arithmetic on both coex paths (on_channel 0: lo + beacon
         # interval; on_channel 1: lo + period * interval): a nonzero hi word and a lo
         # whose top byte is set make the +4 word store observable; lo = 0 lands the sum

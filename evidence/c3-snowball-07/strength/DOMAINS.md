@@ -158,3 +158,18 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
   - **Assumes default task priorities** (coordinator ruling on priority-dependent arguments, under the
     pinned default sdkconfig): `configMAX_PRIORITIES` 25, `ppTask` 23, `esp_timer` 22, BT controller
     23. The race needs the timer task to be preemptible by `ppTask`, that is 22 < 23.
+- **0x68 not-taken (`on_channel` = 0 at the re-read): in domain, by a race.**
+  - **The window:** 0x46 tests `on_channel` (+15) ≠ 0. The path then calls
+    `pm_coex_schm_overall_period_get` (0x48), which calls the coex getters through adapter slots
+    444/468.
+  - **Blocking:** with software coex enabled (a Wi-Fi + BLE coex build), those getters take
+    `coex_schm_lock` (`g_coa_funcs_p`+24, `a1` = -1, i.e. `portMAX_DELAY`). So `ppTask` can block
+    there while the lock is held elsewhere.
+  - **The writer:** meanwhile the `esp_timer` task (priority 22) may run `cnx_obss_scan_timeout` →
+    `cnx_obss_scan` → `scan_start` → `scan_pm_offchan` → `pm_offchan_ready_or_defer` →
+    `pm_off_channel`. With `started` set it clears +15 at 0xc8.
+  - **The re-read:** 0x60 then reads 0 and 0x68 falls through to 0x6a. Modelled by a `read_seq`
+    case: +15 reads 1, then 0.
+  - **Assumes default task priorities** (`configMAX_PRIORITIES` 25, `ppTask` 23, `esp_timer` 22,
+    BT controller 23) and a coex build (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE`, default y when Wi-Fi and BT are both enabled; `CONFIG_SW_COEXIST_ENABLE` is its renamed alias). Without
+    coex the getter wrappers return without the lock, and this arm is not reachable this way.
