@@ -160,9 +160,14 @@
    "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
   },
   "libwapi.a": {
-   "status": "hardware-blocked",
-   "since": "2026-12-01",
-   "note": "needs a WAPI AP (owner: hardware-blocked, not pursued)"
+   "status": "out",
+   "since": "2026-12-18",
+   "images": [
+    "ble-wapi"
+   ],
+   "evidence": "evidence/c3-snowball-04",
+   "method": "board",
+   "built_from": "b9bbb3d6"
   },
   "libopenthread_br.a": {
    "status": "hardware-blocked",

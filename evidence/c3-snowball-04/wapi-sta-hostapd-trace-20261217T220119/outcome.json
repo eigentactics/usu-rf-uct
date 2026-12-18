@@ -1,0 +1,114 @@
+{
+ "order": [
+  "retail",
+  "removed-plain",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "removed-plain": {
+   "outcome": "passed",
+   "pass": [
+    "event_loop",
+    "event_handler",
+    "wifi_init",
+    "wifi_storage",
+    "wifi_mode_sta",
+    "wifi_start",
+    "wifi_max_tx",
+    "wifi_channel",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wapi_set_config",
+    "wapi_scan",
+    "wapi_scan_num",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wapi_connect",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wifi_stop",
+    "wifi_deinit",
+    "wapi_local"
+   ],
+   "value": [
+    "start wifi_max_tx_qdbm=40 wifi_channel=1",
+    "scan_ours=1",
+    "scan wifi_max_tx_qdbm=40 wifi_channel=1",
+    "connected=0 disconnected=1",
+    "disc_reason=2",
+    "connect wifi_max_tx_qdbm=40 wifi_channel=1"
+   ]
+  },
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "event_loop",
+    "event_handler",
+    "wifi_init",
+    "wifi_storage",
+    "wifi_mode_sta",
+    "wifi_start",
+    "wifi_max_tx",
+    "wifi_channel",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wapi_set_config",
+    "wapi_scan",
+    "wapi_scan_num",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wapi_connect",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wifi_stop",
+    "wifi_deinit",
+    "wapi_local"
+   ],
+   "value": [
+    "start wifi_max_tx_qdbm=40 wifi_channel=1",
+    "scan_ours=1",
+    "scan wifi_max_tx_qdbm=40 wifi_channel=1",
+    "connected=0 disconnected=1",
+    "disc_reason=2",
+    "connect wifi_max_tx_qdbm=40 wifi_channel=1"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "event_loop",
+    "event_handler",
+    "wifi_init",
+    "wifi_storage",
+    "wifi_mode_sta",
+    "wifi_start",
+    "wifi_max_tx",
+    "wifi_channel",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wapi_set_config",
+    "wapi_scan",
+    "wapi_scan_num",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wapi_connect",
+    "wifi_get_tx",
+    "wifi_get_channel",
+    "wifi_stop",
+    "wifi_deinit",
+    "wapi_local"
+   ],
+   "value": [
+    "start wifi_max_tx_qdbm=40 wifi_channel=1",
+    "scan_ours=1",
+    "scan wifi_max_tx_qdbm=40 wifi_channel=1",
+    "connected=0 disconnected=1",
+    "disc_reason=2",
+    "connect wifi_max_tx_qdbm=40 wifi_channel=1"
+   ]
+  }
+ },
+ "seconds": 287.2
+}
