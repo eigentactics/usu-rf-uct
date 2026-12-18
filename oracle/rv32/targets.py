@@ -225,6 +225,22 @@ def _relabel(gen, fn):
         yield fn(item)
 
 
+def _pm_handle_tbtt_interval_domain(item):
+    """Label a searched pm_handle_tbtt_interval case beyond-domain when g_pm+11 (the stored DTIM
+    period, wave42's g_pm = arena + 0x2000) is 0: pm_attach and pm_stop store 1 and
+    pm_parse_beacon stores the beacon's DTIM period with 0 replaced by 1 (C3 snowball 07)."""
+    import domain_label
+    args, memory = item
+    if bytes(memory)[0x2000 + 11] == 0 and not domain_label.reason_of(memory):
+        return args, domain_label.label(memory, "g_pm+11 (stored DTIM period) 0: no writer stores 0 "
+                                                "after pm_attach (pm_attach/pm_stop store 1, pm_parse_beacon 1..255)")
+    return item
+
+
+# Searched libpp cases that can leave a body's domain, labelled per target (domain_label).
+PP_SEARCH_DOMAIN = {"pm_handle_tbtt_interval": _pm_handle_tbtt_interval_domain}
+
+
 def _w49_domain(item):
     """Label a wave49 case beyond-domain when it leaves the OS adapter or its log slot NULL."""
     import domain_label
@@ -285,7 +301,9 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         # cases in PHY_SEARCH_DIRS[family]/<name>.json (case_search.py), in search order.
         base = list(cases(name, arena, nvs, ic, case, base_only=True))
         yield from base
-        yield from searched_cases(PHY_SEARCH_DIRS[family], name, base)
+        domain = PP_SEARCH_DOMAIN.get(name)
+        searched = searched_cases(PHY_SEARCH_DIRS[family], name, base)
+        yield from (map(domain, searched) if domain else searched)
         return
     if family in ("wave49", "wave50", "wave51") and not base_only:
         # libsmartconfig: searched cases in sc_cases/<name>.json (sc_cases.py).
