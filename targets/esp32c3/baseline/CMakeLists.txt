@@ -2918,6 +2918,7 @@ if("chm_init" IN_LIST C3_RATE_HELPERS AND TARGET esp_wifi_smartconfig)
         set_delay_restart_flag
         smartconfig_get_status)
     get_target_property(stock_sc esp_wifi_smartconfig IMPORTED_LOCATION)
+    c3_data_members(libsmartconfig.a sc_edits)
     string(SHA256 sc_variant "${sc_edits}")
     set(sc_dir "${CMAKE_CURRENT_BINARY_DIR}/wifi-abi/sc-${sc_variant}")
     set(sc_archive "${sc_dir}/libsmartconfig.a")
