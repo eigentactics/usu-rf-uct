@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".wifi0iram.41"
  },
- "branch_coverage": "19/20",
+ "branch_coverage": "18/20",
  "coverage": "whole",
- "date": "2026-12-07",
+ "date": "2026-12-18",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,14 +20,14 @@
  "evidence_strength": "partial",
  "fixture": {
   "cases": 20,
-  "digest": null
+  "digest": "0566250be845940c8995786a2e69fd31f0cf9e01da510768dec4dc150620591e"
  },
  "historical": false,
  "ledger_key": "ppCalTxAMPDULength",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "551a43122b140c83b41ba328cf411f836e756099cf0df127f3c8180941185ed2",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "0566250be845940c8995786a2e69fd31f0cf9e01da510768dec4dc150620591e",
+  "recorded_in_commit": "f8238fa7fe05eec5a7a4768c4e40d015aa7215d5"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
