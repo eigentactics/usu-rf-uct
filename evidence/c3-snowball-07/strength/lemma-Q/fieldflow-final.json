@@ -1,0 +1,1204 @@
+{
+ "listings": [
+  "libcore-misc_nvs.dis",
+  "libnet80211-ieee80211_action.dis",
+  "libnet80211-ieee80211_action_vendor.dis",
+  "libnet80211-ieee80211_api.dis",
+  "libnet80211-ieee80211_btwt.dis",
+  "libnet80211-ieee80211_crypto_ccmp.dis",
+  "libnet80211-ieee80211_crypto.dis",
+  "libnet80211-ieee80211_crypto_gcmp.dis",
+  "libnet80211-ieee80211_crypto_sms4.dis",
+  "libnet80211-ieee80211_crypto_tkip.dis",
+  "libnet80211-ieee80211_crypto_wep.dis",
+  "libnet80211-ieee80211_debug.dis",
+  "libnet80211-ieee80211.dis",
+  "libnet80211-ieee80211_ets.dis",
+  "libnet80211-ieee80211_ftm.dis",
+  "libnet80211-ieee80211_he.dis",
+  "libnet80211-ieee80211_hostap.dis",
+  "libnet80211-ieee80211_ht.dis",
+  "libnet80211-ieee80211_ie_vendor.dis",
+  "libnet80211-ieee80211_input.dis",
+  "libnet80211-ieee80211_ioctl.dis",
+  "libnet80211-ieee80211_mbssid.dis",
+  "libnet80211-ieee80211_mesh_quick.dis",
+  "libnet80211-ieee80211_nan_common.dis",
+  "libnet80211-ieee80211_nan_datapath.dis",
+  "libnet80211-ieee80211_nan_disc.dis",
+  "libnet80211-ieee80211_nan_sd.dis",
+  "libnet80211-ieee80211_node.dis",
+  "libnet80211-ieee80211_nvs.dis",
+  "libnet80211-ieee80211_output.dis",
+  "libnet80211-ieee80211_phy.dis",
+  "libnet80211-ieee80211_power.dis",
+  "libnet80211-ieee80211_proto.dis",
+  "libnet80211-ieee80211_regdomain.dis",
+  "libnet80211-ieee80211_rfid.dis",
+  "libnet80211-ieee80211_scan.dis",
+  "libnet80211-ieee80211_sta.dis",
+  "libnet80211-ieee80211_supplicant.dis",
+  "libnet80211-ieee80211_timer.dis",
+  "libnet80211-ieee80211_twt.dis",
+  "libnet80211-ieee80211_vht.dis",
+  "libnet80211-if_eagle.dis",
+  "libnet80211-test.dis",
+  "libnet80211-test_rx_bfee.dis",
+  "libnet80211-test_rx_htc.dis",
+  "libnet80211-test_rx_sniffer.dis",
+  "libnet80211-test_rx_trig.dis",
+  "libnet80211-test_tx_mbssid.dis",
+  "libnet80211-wl_chm.dis",
+  "libnet80211-wl_cnx.dis",
+  "libnet80211-wl_offchan.dis",
+  "libpp-esf_buf.dis",
+  "libpp-hal_ampdu.dis",
+  "libpp-hal_coex.dis",
+  "libpp-hal_crypto.dis",
+  "libpp-hal_he_common.dis",
+  "libpp-hal_mac.dis",
+  "libpp-hal_mac_rx.dis",
+  "libpp-hal_mac_tx.dis",
+  "libpp-hal_pwr.dis",
+  "libpp-hal_sniffer.dis",
+  "libpp-hal_tsf.dis",
+  "libpp-if_hecfg.dis",
+  "libpp-if_hwctrl.dis",
+  "libpp-lmac.dis",
+  "libpp-pm_beacon_offset.dis",
+  "libpp-pm_coex.dis",
+  "libpp-pm.dis",
+  "libpp-pm_extend.dis",
+  "libpp-pm_mbssid.dis",
+  "libpp-pm_twt.dis",
+  "libpp-pp_debug.dis",
+  "libpp-pp.dis",
+  "libpp-pp_he_ctrl.dis",
+  "libpp-pp_he.dis",
+  "libpp-pp_test.dis",
+  "libpp-pp_timer.dis",
+  "libpp-pp_vht.dis",
+  "libpp-rate_control.dis",
+  "libpp-trc.dis",
+  "libpp-wdev.dis"
+ ],
+ "field": 468,
+ "width": 1,
+ "functions": 2144,
+ "followed": 43,
+ "counts": {
+  "STORE": 327,
+  "ESCAPE_ARG": 124,
+  "STORE_FIELD": 2,
+  "BULK": 2,
+  "ESCAPE_MEM": 1,
+  "ESCAPE_RET": 5,
+  "UNRESOLVED": 4
+ },
+ "findings": [
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.3",
+   "function": "pm_beacon_offset_get_expect",
+   "addr": "0xb2",
+   "insn": "jalr ra -> __floatunsisf with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.4",
+   "function": "pm_beacon_offset_get_params",
+   "addr": "0x46",
+   "insn": "jalr ra -> pm_beacon_offset_get_average with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.10",
+   "function": "pm_beacon_offset_reset",
+   "addr": "0x44",
+   "insn": "jalr a5 -> indirect with {'a3': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.10",
+   "function": "pm_beacon_offset_reset",
+   "addr": "0x60",
+   "insn": "jalr ra -> memset with {'a3': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_recalculate_wifi_time_slice",
+   "function": "pm_coex_recalculate_wifi_time_slice",
+   "addr": "0x174",
+   "insn": "jalr a5 -> indirect with {'a0': [240], 'a4': [384]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_customized_wifi_time_slice",
+   "function": "pm_coex_customized_wifi_time_slice",
+   "addr": "0x62",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_customized_wifi_time_slice",
+   "function": "pm_coex_customized_wifi_time_slice",
+   "addr": "0x76",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_update_rx_beacon_pti",
+   "function": "pm_coex_update_rx_beacon_pti",
+   "addr": "0x36",
+   "insn": "jalr a4 -> indirect with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_set_state",
+   "function": "pm_set_state",
+   "addr": "0x2c",
+   "insn": "jalr ra -> wifi_gpio_debug with {'a4': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.3",
+   "function": "pm_sleep_for",
+   "addr": "0x34",
+   "insn": "jalr ra -> memcmp with {'a1': [3]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_keep_alive_timer",
+   "function": "pm_enable_keep_alive_timer",
+   "addr": "0x3c",
+   "insn": "jalr a5 -> indirect with {'a0': [492]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifirxiram.17",
+   "function": "pm_enable_active_timer",
+   "addr": "0x22",
+   "insn": "jalr a5 -> indirect with {'a0': [200]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.19",
+   "function": "pm_enable_dream_timer",
+   "addr": "0x20",
+   "insn": "jalr a5 -> indirect with {'a0': [180]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_sleep_delay_timer",
+   "function": "pm_enable_sleep_delay_timer",
+   "addr": "0x20",
+   "insn": "jalr a5 -> indirect with {'a0': [260]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_sleep_delay_timer",
+   "function": "pm_enable_sleep_delay_timer",
+   "addr": "0x36",
+   "insn": "jalr a5 -> indirect with {'a0': [260]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_disconnected_sleep_delay_timer",
+   "function": "pm_enable_disconnected_sleep_delay_timer",
+   "addr": "0x34",
+   "insn": "jalr a5 -> indirect with {'a0': [296]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_disconnected_sleep_delay_timer",
+   "function": "pm_enable_disconnected_sleep_delay_timer",
+   "addr": "0x4c",
+   "insn": "jalr a5 -> indirect with {'a0': [296]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0xec",
+   "insn": "jalr a5 -> indirect with {'a3': [128]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x142",
+   "insn": "jr t1 -> pm_set_state with {'a3': [128]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x118",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x130",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.31",
+   "function": "pm_sleep",
+   "addr": "0xfc",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0x6c",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0xd0",
+   "insn": "jalr a5 -> indirect with {'a0': [316]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0xfe",
+   "insn": "jalr s8 -> indirect with {'a0': [316]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0x1de",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.21",
+   "function": "pm_update_by_connectionless_status",
+   "addr": "0x26",
+   "insn": "jalr a5 -> indirect with {'a0': [316]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.21",
+   "function": "pm_update_by_connectionless_status",
+   "addr": "0x40",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.21",
+   "function": "pm_update_by_connectionless_status",
+   "addr": "0xae",
+   "insn": "jalr a5 -> indirect with {'a0': [316]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_mesh_set_next_tbtt",
+   "function": "pm_mesh_set_next_tbtt",
+   "addr": "0x40",
+   "insn": "jalr a4 -> indirect with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.38",
+   "function": "pm_update_next_tbtt",
+   "addr": "0x168",
+   "insn": "jalr ra -> hal_set_sta_tbtt with {'a5': [256]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_set_beacon_filter",
+   "function": "pm_set_beacon_filter",
+   "addr": "0x4c",
+   "insn": "jalr ra -> hal_set_sta_beacon_filter with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_set_beacon_filter",
+   "function": "pm_set_beacon_filter",
+   "addr": "0x28",
+   "insn": "jr t1 -> hal_disable_sta_beacon_filter with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_beacon_timestamp_statistic",
+   "function": "pm_beacon_timestamp_statistic",
+   "addr": "0x28",
+   "insn": "jalr ra -> __umoddi3 with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_schm_process",
+   "function": "pm_coex_schm_process",
+   "addr": "0xf4",
+   "insn": "jalr ra -> pm_coex_separate_connectionless_window with {'a4': [384]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_schm_process",
+   "function": "pm_coex_schm_process",
+   "addr": "0x160",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_schm_process",
+   "function": "pm_coex_schm_process",
+   "addr": "0x17a",
+   "insn": "jalr s5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_go_to_sleep",
+   "function": "pm_coex_go_to_sleep",
+   "addr": "0x106",
+   "insn": "jalr a5 -> indirect with {'a0': [512]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_go_to_sleep",
+   "function": "pm_coex_go_to_sleep",
+   "addr": "0x122",
+   "insn": "jalr a5 -> indirect with {'a0': [512]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifirxiram.48",
+   "function": "pm_rx_data_process",
+   "addr": "0x4a",
+   "insn": "jr t1 -> pm_enable_dream_timer with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifirxiram.48",
+   "function": "pm_rx_data_process",
+   "addr": "0x56",
+   "insn": "jalr ra -> pm_disable_dream_timer with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifirxiram.48",
+   "function": "pm_rx_data_process",
+   "addr": "0x8e",
+   "insn": "jr t1 -> pm_enable_active_timer with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_tx_data_done_process",
+   "function": "pm_tx_data_done_process",
+   "addr": "0xec",
+   "insn": "jalr ra -> pm_enable_disconnected_sleep_delay_timer with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_go_to_wake",
+   "function": "pm_go_to_wake",
+   "addr": "0x9c",
+   "insn": "jalr a5 -> indirect with {'a1': [22], 'a2': [21]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_send_probe_stop",
+   "function": "pm_send_probe_stop",
+   "addr": "0x38",
+   "insn": "jalr ra -> pm_go_to_wake with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_tbtt_process",
+   "function": "pm_coex_tbtt_process",
+   "addr": "0x2a",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_keep_alive_timeout_process",
+   "function": "pm_keep_alive_timeout_process",
+   "addr": "0x5a",
+   "insn": "jalr ra -> pm_go_to_wake with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifiextrairam.47",
+   "function": "pm_tx_data_process",
+   "addr": "0x102",
+   "insn": "jalr a5 -> indirect with {'a0': [512]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifiextrairam.47",
+   "function": "pm_tx_data_process",
+   "addr": "0x11a",
+   "insn": "jalr a5 -> indirect with {'a0': [512]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.55",
+   "function": "pm_on_beacon_rx",
+   "addr": "0x32",
+   "insn": "jalr ra -> pm_disable_beacon_monitor_timer with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.55",
+   "function": "pm_on_beacon_rx",
+   "addr": "0x42",
+   "insn": "jalr a5 -> indirect with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.55",
+   "function": "pm_on_beacon_rx",
+   "addr": "0x5c",
+   "insn": "jalr ra -> pm_beacon_monitor_tbtt_stop with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_disconnected_start",
+   "function": "pm_disconnected_start",
+   "addr": "0x18",
+   "insn": "jalr ra -> pm_on_coex_schm_status_config with {'a5': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_disconnected_stop",
+   "function": "pm_disconnected_stop",
+   "addr": "0x22",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "STORE_FIELD",
+   "section": ".text.pm_tbtt_quick_wake_configure",
+   "function": "pm_tbtt_quick_wake_configure",
+   "addr": "0x4",
+   "insn": "sb a0,468(a5)  (struct+468)",
+   "context": ""
+  },
+  {
+   "kind": "BULK",
+   "section": ".text.pm_start",
+   "function": "pm_start",
+   "addr": "0x7e",
+   "insn": "jalr ra -> memcpy with {'a0': [3]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_stop",
+   "function": "pm_stop",
+   "addr": "0x88",
+   "insn": "jalr a5 -> indirect with {'a0': [180]}",
+   "context": ""
+  },
+  {
+   "kind": "BULK",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x1e",
+   "insn": "jalr ra -> memset with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "STORE_FIELD",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x94",
+   "insn": "sb zero,468(s0)  (struct+468)",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x9c",
+   "insn": "jalr ra -> ppRegisterTxCallback with {'a4': [384]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0xce",
+   "insn": "jalr a5 -> indirect with {'a0': [180]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0xe6",
+   "insn": "jalr a5 -> indirect with {'a0': [200]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0xfe",
+   "insn": "jalr a5 -> indirect with {'a0': [260]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x116",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x12e",
+   "insn": "jalr a5 -> indirect with {'a0': [296]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x146",
+   "insn": "jalr a5 -> indirect with {'a0': [316]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x15e",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x178",
+   "insn": "jalr a5 -> indirect with {'a0': [364], 'a2': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x190",
+   "insn": "jalr a5 -> indirect with {'a0': [492]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_attach",
+   "function": "pm_attach",
+   "addr": "0x1a8",
+   "insn": "jalr a5 -> indirect with {'a0': [512]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x2a",
+   "insn": "jalr a5 -> indirect with {'a0': [180]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x38",
+   "insn": "jalr a5 -> indirect with {'a0': [200]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x46",
+   "insn": "jalr a5 -> indirect with {'a0': [260]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x54",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x62",
+   "insn": "jalr a5 -> indirect with {'a0': [296]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x70",
+   "insn": "jalr a5 -> indirect with {'a0': [316]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x7e",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x8c",
+   "insn": "jalr a5 -> indirect with {'a0': [364]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0x9a",
+   "insn": "jalr a5 -> indirect with {'a0': [492]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_deattach",
+   "function": "pm_deattach",
+   "addr": "0xa8",
+   "insn": "jalr a5 -> indirect with {'a0': [512]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.45",
+   "function": "pm_tbtt_process",
+   "addr": "0x44",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.45",
+   "function": "pm_tbtt_process",
+   "addr": "0x82",
+   "insn": "jalr ra -> pm_save_tbtt_info with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.45",
+   "function": "pm_tbtt_process",
+   "addr": "0x8e",
+   "insn": "jalr ra -> pm_enable_beacon_monitor_timer with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.45",
+   "function": "pm_tbtt_process",
+   "addr": "0xbc",
+   "insn": "jalr ra -> pm_beacon_monitor_tbtt_start with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.45",
+   "function": "pm_tbtt_process",
+   "addr": "0xd6",
+   "insn": "jalr ra -> pm_beacon_monitor_tbtt_allowed with {'a0': [0]}",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_MEM",
+   "section": ".text.wdev_data_init",
+   "function": "wdev_data_init",
+   "addr": "0x11c",
+   "insn": "sw a5,0(a4)  (struct+[0])",
+   "context": ""
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.46",
+   "function": "pm_rx_beacon_process",
+   "addr": "0x32",
+   "insn": "jalr a5 -> indirect with {'a2': [0]}",
+   "context": "entry {'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.46",
+   "function": "pm_rx_beacon_process",
+   "addr": "0x56",
+   "insn": "jalr ra -> wifi_gpio_debug with {'a2': [0]}",
+   "context": "entry {'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_sleep_delay_timer",
+   "function": "pm_enable_sleep_delay_timer",
+   "addr": "0x20",
+   "insn": "jalr a5 -> indirect with {'a0': [260], 'a4': [0]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_sleep_delay_timer",
+   "function": "pm_enable_sleep_delay_timer",
+   "addr": "0x36",
+   "insn": "jalr a5 -> indirect with {'a0': [260]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0xec",
+   "insn": "jalr a5 -> indirect with {'a0': [0], 'a3': [128]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x142",
+   "insn": "jr t1 -> pm_set_state with {'a3': [128]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x118",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x130",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.34",
+   "function": "pm_check_state",
+   "addr": "0x2a",
+   "insn": "jalr ra -> pm_dream with {'a4': [0]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.34",
+   "function": "pm_check_state",
+   "addr": "0x50",
+   "insn": "jalr a5 -> indirect with {'a4': [0]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0xec",
+   "insn": "jalr a5 -> indirect with {'a3': [128]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x142",
+   "insn": "jr t1 -> pm_set_state with {'a3': [128]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x118",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.30",
+   "function": "pm_dream",
+   "addr": "0x130",
+   "insn": "jalr a5 -> indirect with {'a0': [240]}",
+   "context": "entry {'a4': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.3",
+   "function": "pp_timer_do_process",
+   "addr": "0x90",
+   "insn": "jalr a5 -> indirect with {'a0': [0]}",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.3",
+   "function": "pp_timer_do_process",
+   "addr": "0xa4",
+   "insn": "jalr a5 -> indirect with {'a0': [0]}",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.3",
+   "function": "pp_timer_do_process",
+   "addr": "0xb4",
+   "insn": "jalr a5 -> indirect with {'a0': [0]}",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.40",
+   "function": "pm_beacon_monitor_timeout_process",
+   "addr": "0x1e",
+   "insn": "jalr ra -> pm_beacon_add_loss_counter with {'a0': [0], 'a1': [0], 'a2': [0]}",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_RET",
+   "section": ".wifislprxiram.40",
+   "function": "pm_beacon_monitor_timeout_process",
+   "addr": "0x8c",
+   "insn": "ret ",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_RET",
+   "section": ".wifislprxiram.40",
+   "function": "pm_beacon_monitor_timeout_process",
+   "addr": "0x8e",
+   "insn": "ret ",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_RET",
+   "section": ".text.pm_beacon_add_loss_counter",
+   "function": "pm_beacon_add_loss_counter",
+   "addr": "0x20",
+   "insn": "ret ",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pp_timer_beacon_monitor",
+   "function": "pp_timer_beacon_monitor",
+   "addr": "0xa",
+   "insn": "jalr ra -> pm_beacon_monitor_timeout_process with {'a1': [0], 'a2': [0]}",
+   "context": "entry {'a0': [0], 'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.40",
+   "function": "pm_beacon_monitor_timeout_process",
+   "addr": "0x1e",
+   "insn": "jalr ra -> pm_beacon_add_loss_counter with {'a1': [0], 'a2': [0]}",
+   "context": "entry {'a1': [0], 'a2': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_beacon_monitor_timeout",
+   "function": "pm_beacon_monitor_timeout",
+   "addr": "0x8",
+   "insn": "jr t1 -> pp_timer_process with {'a1': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.25",
+   "function": "pm_beacon_monitor_tbtt_allowed",
+   "addr": "0xe",
+   "insn": "jalr ra -> pm_beacon_miss_exceeded_wakeup_disabled with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.26",
+   "function": "pm_beacon_monitor_tbtt_start",
+   "addr": "0xc8",
+   "insn": "jalr a5 -> indirect with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.28",
+   "function": "pm_enable_beacon_monitor_timer",
+   "addr": "0xd8",
+   "insn": "jalr ra -> pm_beacon_miss_exceeded_wakeup_disabled with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.28",
+   "function": "pm_enable_beacon_monitor_timer",
+   "addr": "0x10e",
+   "insn": "jalr a5 -> indirect with {'a0': [364]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.28",
+   "function": "pm_enable_beacon_monitor_timer",
+   "addr": "0x116",
+   "insn": "jalr ra -> pm_beacon_monitor_tbtt_allowed with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.28",
+   "function": "pm_enable_beacon_monitor_timer",
+   "addr": "0x124",
+   "insn": "jalr ra -> pm_beacon_monitor_tbtt_start with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.28",
+   "function": "pm_enable_beacon_monitor_timer",
+   "addr": "0x64",
+   "insn": "jalr a5 -> indirect with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_on_coex_schm_status_config",
+   "function": "pm_on_coex_schm_status_config",
+   "addr": "0x10",
+   "insn": "jalr ra -> pm_get_connectionless_status with {'a5': [0]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.29",
+   "function": "pm_disable_beacon_monitor_timer",
+   "addr": "0x2a",
+   "insn": "jalr a5 -> indirect with {'a0': [364]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislprxiram.29",
+   "function": "pm_disable_beacon_monitor_timer",
+   "addr": "0x32",
+   "insn": "jalr ra -> pm_beacon_monitor_tbtt_stop with {'a0': [0]}",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_RET",
+   "section": ".wifislprxiram.29",
+   "function": "pm_disable_beacon_monitor_timer",
+   "addr": "0x44",
+   "insn": "ret ",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_RET",
+   "section": ".wifislprxiram.29",
+   "function": "pm_disable_beacon_monitor_timer",
+   "addr": "0x46",
+   "insn": "ret ",
+   "context": "entry {'a0': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_go_to_wake",
+   "function": "pm_go_to_wake",
+   "addr": "0x9c",
+   "insn": "jalr a5 -> indirect with {'a1': [22], 'a2': [21]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_disconnected_sleep_delay_timer",
+   "function": "pm_enable_disconnected_sleep_delay_timer",
+   "addr": "0x34",
+   "insn": "jalr a5 -> indirect with {'a0': [296]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_enable_disconnected_sleep_delay_timer",
+   "function": "pm_enable_disconnected_sleep_delay_timer",
+   "addr": "0x4c",
+   "insn": "jalr a5 -> indirect with {'a0': [296]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifirxiram.17",
+   "function": "pm_enable_active_timer",
+   "addr": "0x22",
+   "insn": "jalr a5 -> indirect with {'a0': [200]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.19",
+   "function": "pm_enable_dream_timer",
+   "addr": "0x20",
+   "insn": "jalr a5 -> indirect with {'a0': [180]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0x22",
+   "insn": "jalr a5 -> indirect with {'a4': [384]}",
+   "context": "entry {'a4': [384]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0x6c",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": "entry {'a4': [384]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0xd0",
+   "insn": "jalr a5 -> indirect with {'a0': [316]}",
+   "context": "entry {'a4': [384]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0xfe",
+   "insn": "jalr s8 -> indirect with {'a0': [316]}",
+   "context": "entry {'a4': [384]}"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_coex_separate_connectionless_window",
+   "function": "pm_coex_separate_connectionless_window",
+   "addr": "0x1de",
+   "insn": "jalr a5 -> indirect with {'a0': [336]}",
+   "context": "entry {'a4': [384]}"
+  },
+  {
+   "kind": "UNRESOLVED",
+   "section": null,
+   "function": "__umoddi3",
+   "addr": null,
+   "insn": "tagged {'a5': [0]}",
+   "context": "callee"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".text.pm_set_state",
+   "function": "pm_set_state",
+   "addr": "0x2c",
+   "insn": "jalr ra -> wifi_gpio_debug with {'a3': [128], 'a4': [0]}",
+   "context": "entry {'a3': [128]}"
+  },
+  {
+   "kind": "UNRESOLVED",
+   "section": null,
+   "function": "memcmp",
+   "addr": null,
+   "insn": "tagged {'a1': [3]}",
+   "context": "callee"
+  },
+  {
+   "kind": "UNRESOLVED",
+   "section": null,
+   "function": "memset",
+   "addr": null,
+   "insn": "tagged {'a3': [0]}",
+   "context": "callee"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "section": ".wifislpiram.2",
+   "function": "pm_beacon_offset_get_average",
+   "addr": "0x34",
+   "insn": "jalr ra -> __floatunsisf with {'a5': [0]}",
+   "context": "entry {'a5': [0]}"
+  },
+  {
+   "kind": "UNRESOLVED",
+   "section": null,
+   "function": "__floatunsisf",
+   "addr": null,
+   "insn": "tagged {'a5': [0]}",
+   "context": "callee"
+  }
+ ]
+}
