@@ -248,6 +248,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 yield case((a0,), [*base, (arena + 0x890, pack("<I", seed)), (arena + 0x898, b"MMIO")])
         return
     if name == "hal_crypto_set_key_entry":
+        # Conservative label (C3 snowball 07; only under-counts): under the default sdkconfig every
+        # key buffer that reaches this body is 4-byte aligned (strength/keyalign/PROOF-keyalign.md,
+        # independent review 18), so cases with an unaligned key are beyond the domain.
+        import domain_label
+        KEYALIGN = "key not 4-byte aligned: infeasible under default sdkconfig; keyalign proof"
+
+        def keyalign_case(item, key_ptr):
+            return (item[0], domain_label.label(item[1], KEYALIGN)) if key_ptr & 3 else item
         key_al = arena + 0x1000
         key_un = arena + 0x1001
         tmp_buf = arena + 0x1100
@@ -261,7 +269,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (2, key_un, 16, 2, 0, tmp_buf + 1),
         ):
             ibuf = bytes([1, algo, ktype, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff])
-            yield case((idx, key_ptr, klen, info), [
+            item = case((idx, key_ptr, klen, info), [
                 *base,
                 (arena + 0x890, pack("<I", 0)),
                 (osi + 360, pack("<I", _cb("osi_malloc"))),
@@ -269,6 +277,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (key_al, bytes(range(32))),
                 (info, ibuf),
             ])
+            yield keyalign_case(item, key_ptr)
         # WEP-40/104 key lengths (5 and 13: the rounding to whole words and the
         # zero padding of the aligned copy show), entry 3 at the 3/4 mode split,
         # odd params[7] (bit 0 beside the 0x1c0000 test and the 0xffff keep mask),
@@ -281,7 +290,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (6, key_un, 7, 4, 0, tmp_buf, 0x33),
         ):
             ibuf = bytes([2, algo, ktype, 0xaa, 0xbb, 0xcc, 0xdd, p7, 0x9e])
-            yield case((idx, key_ptr, klen, info), [
+            item = case((idx, key_ptr, klen, info), [
                 *base,
                 (arena + 0x890, pack("<I", 0)),
                 (osi + 360, pack("<I", _cb("osi_malloc"))),
@@ -290,6 +299,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (tmp_buf, b"\xa5" * 32),
                 (info, ibuf),
             ])
+            yield keyalign_case(item, key_ptr)
         return
     if name == "hal_crypto_get_key_entry":
         out_al = arena + 0x1000
