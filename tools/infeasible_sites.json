@@ -2230,6 +2230,18 @@
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived callers from the retail archives (all sections, ROM ELFs checked: nothing) before reading the proofs; approved (17 of 18; wapi_sm_wpi_crypt.part.0 0x42 rejected as a loop-top test)."
       }
+    ],
+    "wapi_sm_wpi_crypt.part.0": [
+      {
+        "archive": "libwapi.a",
+        "site": "0x48",
+        "argument": "Byte-tail loop entry (bne s4,a5 with s4 = len & 15 at +0x30): the only live caller chain is wapi_process_packet_type +0x54e (li a2,16 at +0x54a) -> wapi_sm_wpi_encrypt (passes a2 unchanged) -> tail call; wapi_sm_wpi_decrypt, the other tail caller, has no caller. len = 16, so s4 = 0 and the tail arm is unreachable. Unstated assumptions as for infeasible-review-03.",
+        "evidence": "evidence/c3-snowball-04/infeasible-review/PROOF-0x48.md; evidence/c3-snowball-04/infeasible-review/REVIEW.md",
+        "author": "claude/snowball-lane (session 'SNOWBALL-BRIEF.md coordination with Usufructuary')",
+        "reviewer": "infeasible-review-03 (identified independently, REVIEW.md L190)",
+        "reviewed": "2026-12-18",
+        "review_notes": "The independent reviewer named 0x48 as the dead site before the author's write-up existed; the write-up (snapshot 0882a610) matches."
+      }
     ]
   }
 }
