@@ -7,13 +7,14 @@
 #include "pp/pm.h"
 
 extern uint32_t pm_coex_schm_overall_period_get(void);
-extern uint32_t pm_update_at_next_beacon(void);
+/* Leaves a0 as it was entered (retail), so the status value is passed. */
+extern uint32_t pm_update_at_next_beacon(uint32_t);
 
 /* Tell coexistence how many beacon intervals Wi-Fi may sleep through.
  * Retail's a0 on return is defined on every path and reaches pm_scale_listen_interval,
  * ic_update_listen_interval and esp_wifi_update_listen_interval() (snowball 07): the period
  * getter's a0 when power management is not started, 0 when coexistence reports no status, and
- * otherwise pm_update_at_next_beacon()'s (a tail call). */
+ * otherwise the status itself, which the tail call to pm_update_at_next_beacon() leaves in a0. */
 uint32_t pm_coex_pwr_update(void)
 {
     const uint32_t sleep_type = g_pm.sleep_type;
@@ -35,7 +36,8 @@ uint32_t pm_coex_pwr_update(void)
     g_pm.coex_period = (uint8_t)period;
     if (!started)
         return period;
-    if (g_osi_funcs_p->_coex_status_get() == 0)
+    uint32_t status = g_osi_funcs_p->_coex_status_get();
+    if (status == 0)
         return 0;
-    return pm_update_at_next_beacon();
+    return pm_update_at_next_beacon(status);
 }
