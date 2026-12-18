@@ -175,3 +175,31 @@ mesh_nwk_remove_conflict_roots.
   conflict-roots table's valid bit and its 10-entry loop, and esp_wifi_vnd_mesh_get's
   NOT_INIT/NO_MEM returns (deinit race, heap exhaustion).
 - Graded at 803e37ca, after narrowing their verify.py exemption entries.
+
+## Parked: mesh_nwk_io_process 0x6e (`bltu 12, type`, the "io type > 12" arm)
+
+Proof drafted, open: overflow bound for ~70 lower stack objects.
+- Done, stack-slot reaching definitions at all 41 esp_mesh_push_to_nwk_queue call sites, rx paths
+  included:
+  - only mesh_set_io_process produces nwk message type 39 (io), and its 13 callers store io types
+    0..12;
+  - every other producer stores a constant type, or a computed type in 27..30
+    (mesh_wifi_event_cb);
+  - every store to the type word of mesh_nwk_task_main's follow-up buffer is a constant other than
+    39.
+- Open: about 70 calls pass the address of a different, lower stack object in mesh_nwk_task_main
+  to libc, ESP-IDF or libmesh helpers. Each could reach the follow-up buffer only by writing past its
+  own object, so each needs a size bound. Two smaller steps also remain: the type-39 dispatch passes
+  that payload to io_process, and the memory reaching definitions at each mesh_set_io_process call.
+- Parked on 2026-12-18 by the coordinator in favour of the domain notes. The body stays partial.
+
+## Promotions: 8 protocol-state bodies partial -> strong (2026-12-18)
+
+esp_mesh_get_routing_table, mesh_scan_done_process_weak, esp_mesh_set_parent_candidate_config,
+esp_mesh_is_switch_parent, mesh_update_current_parent, mesh_topo_get_ttl, mesh_nwk_check_layer and
+esp_mesh_remove_children.
+- New shared facts are in `domain-notes/group-3.md`: TOPO, MAXLAYER, CONN-SLOT (the 10-slot
+  child-connection array), AP-IE (the AP-list record's mesh-IE copy, NULL for plain router APs),
+  SELECT-NULL (parent/router selection may find nothing) and IE17. The fixed 10-slot loops have
+  no exit inside the loop.
+- Graded at c74a4604, after narrowing their verify.py exemption entries.
