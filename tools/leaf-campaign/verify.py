@@ -194,7 +194,8 @@ class Machine:
         # The entry register file, for stubs that model a callee that never returns
         # (rv32-capacity wave41: ppTask's pp_default_event_handler, opt-in).
         self.entry_regs = tuple(regs)
-        cpu.emu_start(self.entry, STOP, count=500000)
+        # Opt-in per-target bound (rv32 verify.py INSTRUCTION_BOUNDS); 500000 everywhere else.
+        cpu.emu_start(self.entry, STOP, count=getattr(self, "instruction_bound", 500000))
         if cpu.reg_read(rv.UC_RISCV_REG_PC) != STOP:
             raise ValueError("function failed to return within the instruction bound")
         spoiled = [i for i in PRESERVED if cpu.reg_read(rv.UC_RISCV_REG_X0 + i) != regs[i]]

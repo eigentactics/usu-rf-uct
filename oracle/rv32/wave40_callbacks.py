@@ -297,6 +297,10 @@ def observe(machine, callback, arena, cpu, rv):
         return
     if callback == "hal_mac_rx_is_dscr_reload":
         machine.band_calls.append(("hal_mac_rx_is_dscr_reload",))
+        if getattr(machine, "read_seq", None) and RET_MAP[callback] in machine.read_seq:
+            # A case's read_seq for the return slot (verify.py READ_SEQ_TARGETS bodies only): this
+            # host-side read does not fire the emulator's read hook, so apply the sequence here.
+            machine.read_seq_read(cpu, None, RET_MAP[callback], 4, 0, None)
         v = _u32(cpu, RET_MAP[callback])
         cpu.reg_write(rv.UC_RISCV_REG_A0, v)
         if v:
