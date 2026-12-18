@@ -1,0 +1,51 @@
+{
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "ours": "b932ef343d5520ca7deb9de6c67b4784b7dec051eaa8458e5c2840debbe9a759",
+  "retail": "190c0236e88fce2ace7f3880c220ac382a84738507ecb7a1b1ed6725a102d174",
+  "source": "b05df1b5f85f7b1dcdcfa18760e9091766ac6ba4a75c8744d02e30a9bcfc2aa5",
+  "traced": "1a54f7b63b2ade014311997d75633b12261f0b9cdb19c35aa233fe00db3a7d9f"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload": {
+  "ap_tx_power_dbm": 0,
+  "app": "bench/app-ab/apps/smartconfig-station",
+  "board_tx_power": "CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10, esp_wifi_set_max_tx_power(40)",
+  "frames": [
+   "FromDS QoS data frames injected as synthetic copies of the rig AP's relay (transmitter = the rig AP's own BSSID, SA = the phone address); no real AP relayed them"
+  ],
+  "phase_s": 90,
+  "plan": "tabvcnpwxfr",
+  "radio_guard": "country 01, channels 1-6, manual policy; esp_wifi_set_channel wrapped to refuse a primary channel above 6; esp_wifi_promiscuous_scan_start wrapped to a passive 120 ms scan on channel bitmap 0x7E (1-6); identical in every image",
+  "senders": [
+   "v1-rel",
+   "ak-rel",
+   "v1-rel",
+   "v2-rel",
+   "v2c-rel",
+   "v2n-rel",
+   "v2p-rel",
+   "v2w-rel",
+   "v2x-rel",
+   "v1-rel",
+   "guide-rel"
+  ],
+  "smartconfig_log": "off"
+ },
+ "workload_flags": [
+  "smartconfig",
+  "radio-guard-ch1-6",
+  "sender-ak-rel",
+  "sender-guide-rel",
+  "sender-v1-rel",
+  "sender-v2-rel",
+  "sender-v2c-rel",
+  "sender-v2n-rel",
+  "sender-v2p-rel",
+  "sender-v2w-rel",
+  "sender-v2x-rel"
+ ]
+}

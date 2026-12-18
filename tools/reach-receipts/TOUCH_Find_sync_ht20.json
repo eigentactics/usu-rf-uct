@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "TOUCH_Find_sync_ht20",
+ "body": {
+  "archive": "libsmartconfig.a",
+  "archive_sha256": "ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf",
+  "member": "sc_esptouch.o",
+  "section": ".text.TOUCH_Find_sync_ht20",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "b05df1b5f85f7b1dcdcfa18760e9091766ac6ba4a75c8744d02e30a9bcfc2aa5",
+   "caller": "sc_PackCallback",
+   "site": null,
+   "workload": "c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

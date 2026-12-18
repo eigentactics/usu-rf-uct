@@ -244,6 +244,11 @@ def search(name, source, seconds, seed, resume=None):
             raise SystemExit(f"build failed: {error}")
         s = Searcher(work / "retail.elf", name, work / "candidate.elf" if source else None)
         base = list(M.T.cases(name, M.ARENA, M.V.NVS, M.V.IC, M.V.case, mesh_base_only=True))
+        # The shared mutate() reads these; case_search.py's own driver sets them from the config the
+        # same way (SmartconfigConfig keeps ArchiveConfig's defaults: no fixed arguments, no NULL words).
+        s.fixed_args = s.cfg.fixed_args(name, base)
+        s.null_words = s.cfg.nullable(name, base)
+        s.forbidden = s.cfg.forbidden(name)
         cb = wave49_callbacks
         slots = lambda: sorted({cb.RET_MAP[c[0]] for c in s.m.band_calls if isinstance(c, tuple) and c and c[0] in cb.RET_MAP})
         corpus, divergences, accepted = [], [], []

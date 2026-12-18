@@ -3711,6 +3711,206 @@
    "aliases": []
   },
   {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_airkiss.o",
+   "objects": [
+    {
+     "symbol": "AK_Group_bssid"
+    },
+    {
+     "symbol": "KissRes_ht20_timer"
+    },
+    {
+     "symbol": "pAKGuideGlob"
+    },
+    {
+     "symbol": "pAkDiret"
+    },
+    {
+     "symbol": "pAkTrans"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_broadcast.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_broadcast.o",
+   "objects": [
+    {
+     "symbol": "sc_sync_frame"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_esptouch.o",
+   "objects": [
+    {
+     "symbol": "Restart_delay_timer"
+    },
+    {
+     "symbol": "TouchRestart_ht20_timer"
+    },
+    {
+     "symbol": "TouchRestart_ht40_timer"
+    },
+    {
+     "symbol": "g_ET_TimeOut"
+    },
+    {
+     "symbol": "pCHListHead"
+    },
+    {
+     "symbol": "pCHListTral"
+    },
+    {
+     "symbol": "pETGuideGlob"
+    },
+    {
+     "symbol": "pTouchGlob"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_esptouch_v2.o",
+   "objects": [
+    {
+     "symbol": "g_change_ap"
+    },
+    {
+     "symbol": "g_config_data"
+    },
+    {
+     "symbol": "g_touch_timeout"
+    },
+    {
+     "symbol": "lock_type"
+    },
+    {
+     "symbol": "restart_ht20_timer"
+    },
+    {
+     "symbol": "restart_ht40_timer"
+    },
+    {
+     "symbol": "sc_fixed_offset"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_ht40.o",
+   "objects": [
+    {
+     "symbol": "ht40_channel"
+    },
+    {
+     "symbol": "ht40_channel_filter"
+    },
+    {
+     "symbol": "ht40_filter"
+    },
+    {
+     "symbol": "ht40_qos"
+    },
+    {
+     "symbol": "ht40_rssi_high"
+    },
+    {
+     "symbol": "ht40_rssi_low"
+    },
+    {
+     "symbol": "ht40_sc_frame_cnt"
+    },
+    {
+     "symbol": "ht40_state"
+    },
+    {
+     "symbol": "ht40_timestamp"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_ieee80211.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_ieee80211.o",
+   "objects": [
+    {
+     "symbol": "br_addr"
+    },
+    {
+     "symbol": "zero_mac"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+   "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "member": "sc_sniffer.o",
+   "objects": [
+    {
+     "symbol": "CHANGE_CH_FREQ"
+    },
+    {
+     "symbol": "ET_Broadcast_bssid"
+    },
+    {
+     "symbol": "ET_Multicast_bssid"
+    },
+    {
+     "symbol": "SC_TAG"
+    },
+    {
+     "symbol": "SC_VERSION"
+    },
+    {
+     "symbol": "SnifGlob"
+    },
+    {
+     "symbol": "channel_timer"
+    },
+    {
+     "symbol": "g_SC_Select"
+    },
+    {
+     "symbol": "g_channel_timer_init"
+    },
+    {
+     "symbol": "g_encrypt_enable"
+    },
+    {
+     "symbol": "g_pwd_max_len"
+    },
+    {
+     "symbol": "g_sync_len_min"
+    },
+    {
+     "symbol": "g_sync_min"
+    },
+    {
+     "symbol": "pAPListHead"
+    },
+    {
+     "symbol": "pAPListTral"
+    },
+    {
+     "symbol": "psni_info"
+    }
+   ],
+   "aliases": []
+  },
+  {
    "out": "targets/esp32c3/gen/data/libwapi_wapi.c",
    "archive": "components/esp_wifi/lib/esp32c3/libwapi.a",
    "member": "wapi.o",

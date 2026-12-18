@@ -43461,7 +43461,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Get_sequ_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Get_sequ_data) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Get_sequ_data.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43469,10 +43469,9 @@
       "branch_coverage": "47/53",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Get_sequ_data.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Get_sequ_data.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Deal_with_ht20"
     },
     "KISS_Deal_with_ht20": {
       "archive": "libsmartconfig.a",
@@ -43480,7 +43479,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Deal_with_ht20",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Deal_with_ht20) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 2 of 84 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43488,10 +43487,9 @@
       "branch_coverage": "36/84",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Deal_with_ht20.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Deal_with"
     },
     "KISS_Init_guide_glob": {
       "archive": "libsmartconfig.a",
@@ -43499,7 +43497,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Init_guide_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Init_guide_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Init_guide_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43507,10 +43505,9 @@
       "branch_coverage": "2/4",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_guide_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Init_guide_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "KISS_Free_guide_glob": {
       "archive": "libsmartconfig.a",
@@ -43518,7 +43515,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Free_guide_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Free_guide_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Free_guide_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43526,10 +43523,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Free_guide_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Free_guide_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "KISS_Init_Glob_Trans": {
       "archive": "libsmartconfig.a",
@@ -43537,7 +43533,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Init_Glob_Trans",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Init_Glob_Trans) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Init_Glob_Trans.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43545,10 +43541,9 @@
       "branch_coverage": "2/6",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_Glob_Trans.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Init_Glob_Trans.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel_end"
     },
     "KISS_Init_Glob_Diret": {
       "archive": "libsmartconfig.a",
@@ -43575,7 +43570,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Free_Glob_Trans",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Free_Glob_Trans) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Free_Glob_Trans.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43583,10 +43578,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Free_Glob_Trans.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Free_Glob_Trans.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "KISS_Free_Glob_Diret": {
       "archive": "libsmartconfig.a",
@@ -43594,7 +43588,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Free_Glob_Diret",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Free_Glob_Diret) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Free_Glob_Diret.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43602,10 +43596,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Free_Glob_Diret.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Free_Glob_Diret.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "KISS_Find_channel_end": {
       "archive": "libsmartconfig.a",
@@ -43613,7 +43606,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Find_channel_end",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Find_channel_end) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_end.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43621,10 +43614,9 @@
       "branch_coverage": "8/22",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_end.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Find_channel_end.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel_trans"
     },
     "KISS_Find_channel_trans": {
       "archive": "libsmartconfig.a",
@@ -43632,7 +43624,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Find_channel_trans",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Find_channel_trans) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_trans.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43640,10 +43632,9 @@
       "branch_coverage": "25/34",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_trans.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Find_channel_trans.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel"
     },
     "KISS_Find_channel_direct": {
       "archive": "libsmartconfig.a",
@@ -43670,7 +43661,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Find_channel",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Find_channel) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43678,10 +43669,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Find_channel.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_PackCallback"
     },
     "KISS_Deal_with": {
       "archive": "libsmartconfig.a",
@@ -43689,7 +43679,7 @@
       "member": "sc_airkiss.o",
       "section": ".text.KISS_Deal_with",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_airkiss.o(KISS_Deal_with) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43697,10 +43687,9 @@
       "branch_coverage": "3/3",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/KISS_Deal_with.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_PackCallback"
     },
     "sc_is_sync_frame": {
       "archive": "libsmartconfig.a",
@@ -43708,18 +43697,17 @@
       "member": "sc_broadcast.o",
       "section": ".text.sc_is_sync_frame",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_broadcast.o(sc_is_sync_frame) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
-      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_is_sync_frame.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-07 reproduction: evidence_strength partial -> unreproduced (pool: infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x20c']).",
+      "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_is_sync_frame.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-07 reproduction: evidence_strength partial -> unreproduced (pool: infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x20c']). 2026-12-17 snowball 06: evidence_strength unreproduced -> partial (coordinator ruling): the 'pool' failure was a harness bug (oracle/rv32/sc_cases.py never set the s.fixed_args/s.null_words that case_search.mutate() reads, so every search raised AttributeError; fixed in 28d99b44); with the pool regenerated (seed 1) regress.py accepts the body, 16/24 branch sites both ways.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "14/24",
-      "evidence_strength": "unreproduced",
+      "branch_coverage": "16/24",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_is_sync_frame.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_is_sync_frame.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_get_data_score": {
       "archive": "libsmartconfig.a",
@@ -43727,7 +43715,7 @@
       "member": "sc_broadcast.o",
       "section": ".text.sc_get_data_score",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_broadcast.o(sc_get_data_score) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_data_score.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43735,10 +43723,9 @@
       "branch_coverage": "5/5",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_data_score.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_data_score.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_try_to_sync_pos": {
       "archive": "libsmartconfig.a",
@@ -43746,7 +43733,7 @@
       "member": "sc_broadcast.o",
       "section": ".text.sc_try_to_sync_pos",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_broadcast.o(sc_try_to_sync_pos) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_try_to_sync_pos.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43754,10 +43741,9 @@
       "branch_coverage": "30/34",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_try_to_sync_pos.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_try_to_sync_pos.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_try_to_replace_same_pos": {
       "archive": "libsmartconfig.a",
@@ -43765,7 +43751,7 @@
       "member": "sc_broadcast.o",
       "section": ".text.sc_try_to_replace_same_pos",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_broadcast.o(sc_try_to_replace_same_pos) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_try_to_replace_same_pos.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43773,10 +43759,9 @@
       "branch_coverage": "7/7",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_try_to_replace_same_pos.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_try_to_replace_same_pos.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_recv_callback_broadcast": {
       "archive": "libsmartconfig.a",
@@ -43784,7 +43769,7 @@
       "member": "sc_broadcast.o",
       "section": ".text.sc_recv_callback_broadcast",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_broadcast.o(sc_recv_callback_broadcast) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_broadcast.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43792,10 +43777,9 @@
       "branch_coverage": "46/55",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback_broadcast.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_recv_callback_broadcast.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback"
     },
     "sc_get_encrypt_type": {
       "archive": "libsmartconfig.a",
@@ -43821,17 +43805,16 @@
       "member": "sc_crypt.o",
       "section": ".text.sc_aes_crypt_init",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_crypt.o(sc_aes_crypt_init) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_aes_crypt_init.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_aes_crypt_init.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_aes_crypt_init.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "sc_set_key": {
       "archive": "libsmartconfig.a",
@@ -43839,7 +43822,7 @@
       "member": "sc_crypt.o",
       "section": ".text.sc_set_key",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_crypt.o(sc_set_key) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_set_key.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43847,10 +43830,9 @@
       "branch_coverage": "2/4",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_set_key.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_set_key.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "sc_get_key": {
       "archive": "libsmartconfig.a",
@@ -43858,17 +43840,16 @@
       "member": "sc_crypt.o",
       "section": ".text.sc_get_key",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_crypt.o(sc_get_key) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_key.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_key.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_key.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_get_ssid_passwd"
     },
     "TOUCH_Find_sync_ht20_end.constprop.0": {
       "archive": "libsmartconfig.a",
@@ -43876,7 +43857,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Find_sync_ht20_end.constprop.0",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Find_sync_ht20_end.constprop.0) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht20_end.constprop.0.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43884,10 +43865,9 @@
       "branch_coverage": "10/24",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht20_end.constprop.0.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Find_sync_ht20_end.constprop.0.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller TOUCH_Find_sync_ht20"
     },
     "restart_delay_cb_local": {
       "archive": "libsmartconfig.a",
@@ -43895,17 +43875,16 @@
       "member": "sc_esptouch.o",
       "section": ".text.restart_delay_cb_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(restart_delay_cb_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/restart_delay_cb_local.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/restart_delay_cb_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/restart_delay_cb_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "restart_delay_cb": {
       "archive": "libsmartconfig.a",
@@ -43913,17 +43892,16 @@
       "member": "sc_esptouch.o",
       "section": ".text.restart_delay_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(restart_delay_cb) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/restart_delay_cb.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/restart_delay_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/restart_delay_cb.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller timer_process_alarm"
     },
     "get_delay_restart_flag": {
       "archive": "libsmartconfig.a",
@@ -43931,17 +43909,16 @@
       "member": "sc_esptouch.o",
       "section": ".text.get_delay_restart_flag",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(get_delay_restart_flag) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/get_delay_restart_flag.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/get_delay_restart_flag.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/get_delay_restart_flag.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_smartconfig_restart_local"
     },
     "set_delay_restart_flag": {
       "archive": "libsmartconfig.a",
@@ -43967,7 +43944,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Init_guide_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Init_guide_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Init_guide_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43975,10 +43952,9 @@
       "branch_coverage": "3/4",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Init_guide_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Init_guide_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "TOUCH_Free_guide_glob": {
       "archive": "libsmartconfig.a",
@@ -43986,7 +43962,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Free_guide_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Free_guide_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Free_guide_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -43994,10 +43970,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Free_guide_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Free_guide_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "TOUCH_Init_glob": {
       "archive": "libsmartconfig.a",
@@ -44005,7 +43980,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Init_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Init_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Init_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44013,10 +43988,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Init_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Init_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller TOUCH_Find_sync_ht20_end"
     },
     "TOUCH_Free_glob": {
       "archive": "libsmartconfig.a",
@@ -44024,7 +43998,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Free_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Free_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Free_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44032,10 +44006,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Free_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Free_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "TOUCH_Find_sync_ht20": {
       "archive": "libsmartconfig.a",
@@ -44043,7 +44016,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Find_sync_ht20",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Find_sync_ht20) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht20.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44051,10 +44024,9 @@
       "branch_coverage": "52/77",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht20.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Find_sync_ht20.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_PackCallback"
     },
     "TOUCH_Find_sync_ht40": {
       "archive": "libsmartconfig.a",
@@ -44081,7 +44053,7 @@
       "member": "sc_esptouch.o",
       "section": ".text.TOUCH_Deal_with",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch.o(TOUCH_Deal_with) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Deal_with.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 7 of 245 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44089,10 +44061,9 @@
       "branch_coverage": "164/245",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Deal_with.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_Deal_with.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_PackCallback"
     },
     "sc_decode_data.part.0": {
       "archive": "libsmartconfig.a",
@@ -44100,7 +44071,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_decode_data.part.0",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_decode_data.part.0) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_decode_data.part.0.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44108,10 +44079,9 @@
       "branch_coverage": "5/5",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_decode_data.part.0.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_decode_data.part.0.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_get_ssid_passwd"
     },
     "sc_uptime_ms": {
       "archive": "libsmartconfig.a",
@@ -44119,17 +44089,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_uptime_ms",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_uptime_ms) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_uptime_ms.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_uptime_ms.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_uptime_ms.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_os_get_time_ms"
     },
     "sc_os_get_time_ms": {
       "archive": "libsmartconfig.a",
@@ -44137,7 +44106,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_os_get_time_ms",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_os_get_time_ms) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_os_get_time_ms.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44145,10 +44114,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_os_get_time_ms.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_os_get_time_ms.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_get_status": {
       "archive": "libsmartconfig.a",
@@ -44175,17 +44143,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_set_state",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_set_state) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_set_state.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_set_state.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_set_state.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller on_sync"
     },
     "sc_set_dst_chan": {
       "archive": "libsmartconfig.a",
@@ -44247,7 +44214,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_zero_ssid",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_zero_ssid) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_zero_ssid.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44255,10 +44222,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_zero_ssid.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_zero_ssid.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_completed"
     },
     "sc_start_frame": {
       "archive": "libsmartconfig.a",
@@ -44266,7 +44232,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_start_frame",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_start_frame) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_start_frame.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44274,10 +44240,9 @@
       "branch_coverage": "4/4",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_start_frame.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_start_frame.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_get_group_index"
     },
     "sc_group_frame": {
       "archive": "libsmartconfig.a",
@@ -44285,17 +44250,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_group_frame",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_group_frame) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_group_frame.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_group_frame.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_group_frame.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_get_group_index": {
       "archive": "libsmartconfig.a",
@@ -44303,7 +44267,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_get_group_index",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_group_index) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_group_index.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44311,10 +44275,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_group_index.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_group_index.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_data_frame": {
       "archive": "libsmartconfig.a",
@@ -44322,7 +44285,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_data_frame",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_data_frame) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_data_frame.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44330,10 +44293,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_data_frame.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_data_frame.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_get_data_index": {
       "archive": "libsmartconfig.a",
@@ -44341,17 +44303,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_get_data_index",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_data_index) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_data_index.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_data_index.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_data_index.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_pkg_cmp": {
       "archive": "libsmartconfig.a",
@@ -44359,17 +44320,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_pkg_cmp",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_pkg_cmp) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_pkg_cmp.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_pkg_cmp.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_pkg_cmp.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_pkg_save": {
       "archive": "libsmartconfig.a",
@@ -44377,17 +44337,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_pkg_save",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_pkg_save) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_pkg_save.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_pkg_save.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_pkg_save.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_decode_data": {
       "archive": "libsmartconfig.a",
@@ -44395,7 +44354,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_decode_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_decode_data) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_decode_data.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44403,10 +44362,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_decode_data.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_decode_data.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_get_ssid_passwd"
     },
     "sc_dec_to_bin": {
       "archive": "libsmartconfig.a",
@@ -44414,7 +44372,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_dec_to_bin",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_dec_to_bin) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_dec_to_bin.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44422,10 +44380,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_dec_to_bin.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_dec_to_bin.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-log-beaconB-20261218T072143 (2026-12-18), caller sc_recv_completed"
     },
     "sc_get_encode_len": {
       "archive": "libsmartconfig.a",
@@ -44433,7 +44390,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_get_encode_len",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_encode_len) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_encode_len.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44441,10 +44398,9 @@
       "branch_coverage": "9/9",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_encode_len.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_encode_len.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_completed"
     },
     "sc_get_data_len": {
       "archive": "libsmartconfig.a",
@@ -44452,7 +44408,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_get_data_len",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_data_len) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_data_len.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44460,10 +44416,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_data_len.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_data_len.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_try_to_sync_pos"
     },
     "sc_recv_completed": {
       "archive": "libsmartconfig.a",
@@ -44471,7 +44426,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_recv_completed",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_recv_completed) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_completed.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 32 of 100 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44479,10 +44434,9 @@
       "branch_coverage": "25/100",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_recv_completed.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_recv_completed.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_set_mask_status": {
       "archive": "libsmartconfig.a",
@@ -44490,17 +44444,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_set_mask_status",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_set_mask_status) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_set_mask_status.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_set_mask_status.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_set_mask_status.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller TOUCH_v2_init_glob"
     },
     "TOUCH_v2_init_glob": {
       "archive": "libsmartconfig.a",
@@ -44508,7 +44461,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.TOUCH_v2_init_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(TOUCH_v2_init_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_v2_init_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44516,10 +44469,9 @@
       "branch_coverage": "4/6",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_v2_init_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_v2_init_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "TOUCH_v2_free_glob": {
       "archive": "libsmartconfig.a",
@@ -44527,7 +44479,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.TOUCH_v2_free_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(TOUCH_v2_free_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_v2_free_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44535,10 +44487,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_v2_free_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/TOUCH_v2_free_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "sc_get_ssid_passwd": {
       "archive": "libsmartconfig.a",
@@ -44546,7 +44497,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_get_ssid_passwd",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_get_ssid_passwd) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_ssid_passwd.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 3 of 110 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44554,10 +44505,9 @@
       "branch_coverage": "52/110",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_ssid_passwd.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_ssid_passwd.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
     },
     "sc_time_elapsed_ms_since": {
       "archive": "libsmartconfig.a",
@@ -44583,17 +44533,16 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_restart_switch_channel",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_restart_switch_channel) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_restart_switch_channel.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_restart_switch_channel.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_restart_switch_channel.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_sniffer_cb"
     },
     "sc_ciper_type_transfer": {
       "archive": "libsmartconfig.a",
@@ -44601,7 +44550,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_ciper_type_transfer",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_ciper_type_transfer) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ciper_type_transfer.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44609,10 +44558,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_ciper_type_transfer.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_ciper_type_transfer.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_add_bss"
     },
     "sc_recv_callback": {
       "archive": "libsmartconfig.a",
@@ -44620,7 +44568,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_recv_callback",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_recv_callback) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44628,10 +44576,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_recv_callback.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_recv_callback.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_sniffer_cb"
     },
     "sc_is_invalid_pkg": {
       "archive": "libsmartconfig.a",
@@ -44657,7 +44604,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_sniffer_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_sniffer_cb) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_sniffer_cb.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44665,10 +44612,9 @@
       "branch_coverage": "3/5",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_sniffer_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_sniffer_cb.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_pack_handle"
     },
     "sc_pack_handle": {
       "archive": "libsmartconfig.a",
@@ -44676,7 +44622,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_pack_handle",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_pack_handle) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_pack_handle.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44684,10 +44630,9 @@
       "branch_coverage": "4/4",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_pack_handle.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_pack_handle.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_PackCallback"
     },
     "ht40_init": {
       "archive": "libsmartconfig.a",
@@ -44789,7 +44734,7 @@
       "member": "sc_ieee80211.o",
       "section": ".text.sc_get_apinfo",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_ieee80211.o(sc_get_apinfo) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_get_apinfo.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44797,10 +44742,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_get_apinfo.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_get_apinfo.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_ieee80211_data_extract"
     },
     "sc_cmp_bssid_crc": {
       "archive": "libsmartconfig.a",
@@ -44864,7 +44808,7 @@
       "member": "sc_ieee80211.o",
       "section": ".text.sc_ieee80211_data_extract",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_ieee80211.o(sc_ieee80211_data_extract) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_data_extract.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 8 of 28 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44872,10 +44816,9 @@
       "branch_coverage": "18/28",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_ieee80211_data_extract.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_ieee80211_data_extract.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback"
     },
     "esp_smartconfig_fast_mode_local": {
       "archive": "libsmartconfig.a",
@@ -44883,7 +44826,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_fast_mode_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_fast_mode_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_fast_mode_local.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44891,10 +44834,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_fast_mode_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_fast_mode_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "sc_smartconfig_restart": {
       "archive": "libsmartconfig.a",
@@ -44902,17 +44844,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_smartconfig_restart",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_smartconfig_restart) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_smartconfig_restart.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_smartconfig_restart.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_smartconfig_restart.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller timer_process_alarm"
     },
     "sc_smartconfig_restart_local": {
       "archive": "libsmartconfig.a",
@@ -44920,7 +44861,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_smartconfig_restart_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_smartconfig_restart_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_smartconfig_restart_local.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44928,10 +44869,9 @@
       "branch_coverage": "1/3",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_smartconfig_restart_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_smartconfig_restart_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "sc_channel_timer_cb": {
       "archive": "libsmartconfig.a",
@@ -44939,17 +44879,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_channel_timer_cb",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_channel_timer_cb) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_channel_timer_cb.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_channel_timer_cb.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_channel_timer_cb.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_wifi_scan_done"
     },
     "sc_channel_timer_cb_local": {
       "archive": "libsmartconfig.a",
@@ -44957,7 +44896,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_channel_timer_cb_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_channel_timer_cb_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_channel_timer_cb_local.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44965,10 +44904,9 @@
       "branch_coverage": "15/15",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_channel_timer_cb_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_channel_timer_cb_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "sc_PackCallback": {
       "archive": "libsmartconfig.a",
@@ -44976,7 +44914,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_PackCallback",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_PackCallback) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_PackCallback.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44984,10 +44922,9 @@
       "branch_coverage": "12/12",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_PackCallback.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_PackCallback.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller 0x40040eaa"
     },
     "sc_init_sniffer_glob": {
       "archive": "libsmartconfig.a",
@@ -44995,7 +44932,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_init_sniffer_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_init_sniffer_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_init_sniffer_glob.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 2 of 4 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45003,10 +44940,9 @@
       "branch_coverage": "1/4",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_init_sniffer_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_init_sniffer_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "sc_free_sniffer_glob": {
       "archive": "libsmartconfig.a",
@@ -45014,7 +44950,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_free_sniffer_glob",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_free_sniffer_glob) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_free_sniffer_glob.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45022,10 +44958,9 @@
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_free_sniffer_glob.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_free_sniffer_glob.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop_local"
     },
     "esp_smartconfig_stop_local": {
       "archive": "libsmartconfig.a",
@@ -45033,7 +44968,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_stop_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_stop_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_stop_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 8 of 16 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45041,10 +44976,9 @@
       "branch_coverage": "2/16",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_stop_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_stop_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "sc_listen_next_channel": {
       "archive": "libsmartconfig.a",
@@ -45052,7 +44986,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_listen_next_channel",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_listen_next_channel) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_listen_next_channel.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45060,10 +44994,9 @@
       "branch_coverage": "7/7",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_listen_next_channel.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_listen_next_channel.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_channel_timer_cb_local"
     },
     "sc_add_bss": {
       "archive": "libsmartconfig.a",
@@ -45071,7 +45004,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_add_bss",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_add_bss) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_add_bss.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45079,10 +45012,9 @@
       "branch_coverage": "4/6",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_add_bss.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_add_bss.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_wifi_scan_done"
     },
     "sc_system_init_done": {
       "archive": "libsmartconfig.a",
@@ -45090,7 +45022,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_system_init_done",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_system_init_done) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_system_init_done.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45098,10 +45030,9 @@
       "branch_coverage": "3/5",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_system_init_done.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_system_init_done.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
     },
     "sc_wifi_scan_done": {
       "archive": "libsmartconfig.a",
@@ -45109,7 +45040,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.sc_wifi_scan_done",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(sc_wifi_scan_done) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_wifi_scan_done.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 7 of 37 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45117,10 +45048,9 @@
       "branch_coverage": "5/37",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_wifi_scan_done.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/sc_wifi_scan_done.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller scan_done"
     },
     "esp_smartconfig_internal_start": {
       "archive": "libsmartconfig.a",
@@ -45128,17 +45058,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_internal_start",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_internal_start) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_internal_start.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_internal_start.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_internal_start.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start"
     },
     "esp_smartconfig_start_local": {
       "archive": "libsmartconfig.a",
@@ -45146,7 +45075,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_start_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_start_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 9 of 24 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45154,10 +45083,9 @@
       "branch_coverage": "2/24",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_start_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "esp_smartconfig_internal_stop": {
       "archive": "libsmartconfig.a",
@@ -45165,17 +45093,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_internal_stop",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_internal_stop) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_internal_stop.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_internal_stop.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_internal_stop.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_stop"
     },
     "smartconfig_get_status": {
       "archive": "libsmartconfig.a",
@@ -45183,7 +45110,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.smartconfig_get_status",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(smartconfig_get_status) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/smartconfig_get_status.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45191,10 +45118,9 @@
       "branch_coverage": "17/17",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/smartconfig_get_status.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/smartconfig_get_status.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_set_type_local"
     },
     "esp_esptouch_set_timeout_local": {
       "archive": "libsmartconfig.a",
@@ -45202,7 +45128,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_esptouch_set_timeout_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_esptouch_set_timeout_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_esptouch_set_timeout_local.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45210,10 +45136,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_esptouch_set_timeout_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_esptouch_set_timeout_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "esp_smartconfig_set_type_local": {
       "archive": "libsmartconfig.a",
@@ -45221,7 +45146,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_set_type_local",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_set_type_local) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_set_type_local.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45229,10 +45154,9 @@
       "branch_coverage": "2/2",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_set_type_local.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_set_type_local.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
     },
     "esp_smartconfig_get_version": {
       "archive": "libsmartconfig.a",
@@ -45240,17 +45164,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_get_version",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_get_version) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_version.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_version.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_get_version.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller app_main"
     },
     "esp_esptouch_set_timeout": {
       "archive": "libsmartconfig.a",
@@ -45258,17 +45181,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_esptouch_set_timeout",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_esptouch_set_timeout) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_esptouch_set_timeout.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_esptouch_set_timeout.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_esptouch_set_timeout.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller run_phase"
     },
     "esp_smartconfig_set_type": {
       "archive": "libsmartconfig.a",
@@ -45276,17 +45198,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_set_type",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_set_type) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_set_type.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_set_type.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_set_type.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller run_phase"
     },
     "esp_smartconfig_get_type": {
       "archive": "libsmartconfig.a",
@@ -45312,17 +45233,16 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_fast_mode",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_fast_mode) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_fast_mode.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_fast_mode.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_fast_mode.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller run_phase"
     },
     "esp_smartconfig_get_rvd_data": {
       "archive": "libsmartconfig.a",
@@ -45330,7 +45250,7 @@
       "member": "sc_sniffer.o",
       "section": ".text.esp_smartconfig_get_rvd_data",
       "offset": 0,
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "Wave 49: retired whole sc_sniffer.o(esp_smartconfig_get_rvd_data) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_rvd_data.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -45338,10 +45258,9 @@
       "branch_coverage": "4/8",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_rvd_data.c",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_smartconfig_get_rvd_data.json",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller on_event"
     },
     "esp_smartconfig_internal_set_encrypt": {
       "archive": "libsmartconfig.a",
@@ -157165,6 +157084,534 @@
       "source": "targets/esp32c3/baseline/main/rate_helpers/wapi_w47_data.c",
       "coverage": "whole",
       "evidence": "evidence/c3-snowball-04/README.md"
+    },
+    "AK_Group_bssid": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_airkiss.o",
+      "section": ".data.AK_Group_bssid",
+      "offset": 0,
+      "size": 6,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pAKGuideGlob": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_airkiss.o",
+      "section": ".bss.pAKGuideGlob",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pAkTrans": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_airkiss.o",
+      "section": ".bss.pAkTrans",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pAkDiret": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_airkiss.o",
+      "section": ".bss.pAkDiret",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "KissRes_ht20_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_airkiss.o",
+      "section": ".bss.KissRes_ht20_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_airkiss.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "sc_sync_frame": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_broadcast.o",
+      "section": ".rodata.sc_sync_frame",
+      "offset": 0,
+      "size": 18,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_broadcast.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pCHListTral": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.pCHListTral",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pCHListHead": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.pCHListHead",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pETGuideGlob": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.pETGuideGlob",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pTouchGlob": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.pTouchGlob",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "Restart_delay_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.Restart_delay_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "TouchRestart_ht40_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.TouchRestart_ht40_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "TouchRestart_ht20_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".bss.TouchRestart_ht20_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_ET_TimeOut": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch.o",
+      "section": ".data.g_ET_TimeOut",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "sc_fixed_offset": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".rodata.sc_fixed_offset",
+      "offset": 0,
+      "size": 10,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "lock_type": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".bss.lock_type",
+      "offset": 0,
+      "size": 8,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "restart_ht40_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".bss.restart_ht40_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "restart_ht20_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".bss.restart_ht20_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_change_ap": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".bss.g_change_ap",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_config_data": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".bss.g_config_data",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_touch_timeout": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_esptouch_v2.o",
+      "section": ".data.g_touch_timeout",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_esptouch_v2.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_qos": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_qos",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_state": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_state",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_channel_filter": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_channel_filter",
+      "offset": 0,
+      "size": 15,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_channel": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_channel",
+      "offset": 0,
+      "size": 15,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_timestamp": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_timestamp",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_rssi_high": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_rssi_high",
+      "offset": 0,
+      "size": 2,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_rssi_low": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_rssi_low",
+      "offset": 0,
+      "size": 2,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_filter": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_filter",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ht40_sc_frame_cnt": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ht40.o",
+      "section": ".bss.ht40_sc_frame_cnt",
+      "offset": 0,
+      "size": 64,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ht40.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "zero_mac": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ieee80211.o",
+      "section": ".bss.zero_mac",
+      "offset": 0,
+      "size": 6,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ieee80211.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "br_addr": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_ieee80211.o",
+      "section": ".data.br_addr",
+      "offset": 0,
+      "size": 6,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_ieee80211.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_pwd_max_len": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.g_pwd_max_len",
+      "offset": 0,
+      "size": 2,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_sync_len_min": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.g_sync_len_min",
+      "offset": 0,
+      "size": 2,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_sync_min": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.g_sync_min",
+      "offset": 0,
+      "size": 2,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_encrypt_enable": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.g_encrypt_enable",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_SC_Select": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.g_SC_Select",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ET_Broadcast_bssid": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.ET_Broadcast_bssid",
+      "offset": 0,
+      "size": 6,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "ET_Multicast_bssid": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.ET_Multicast_bssid",
+      "offset": 0,
+      "size": 6,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "psni_info": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.psni_info",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pAPListTral": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.pAPListTral",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "pAPListHead": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.pAPListHead",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "SC_VERSION": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".rodata.SC_VERSION",
+      "offset": 0,
+      "size": 7,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "SnifGlob": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.SnifGlob",
+      "offset": 0,
+      "size": 32,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "g_channel_timer_init": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.g_channel_timer_init",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "channel_timer": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".bss.channel_timer",
+      "offset": 0,
+      "size": 20,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "SC_TAG": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.SC_TAG",
+      "offset": 0,
+      "size": 4,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
+    },
+    "CHANGE_CH_FREQ": {
+      "kind": "data",
+      "archive": "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+      "member": "sc_sniffer.o",
+      "section": ".data.CHANGE_CH_FREQ",
+      "offset": 0,
+      "size": 1,
+      "source": "targets/esp32c3/gen/data/libsmartconfig_sc_sniffer.c",
+      "coverage": "pending",
+      "evidence": "evidence/data-members/README.md"
     }
   }
 }

@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+menu "Smartconfig station"
+    config APP_WIFI_SSID
+        string "Rig AP SSID the sender provisions (compared, never printed)"
+        default "usu-test"
+    config APP_WIFI_PASSWORD
+        string "Rig AP passphrase the sender provisions (compared, never printed)"
+        default ""
+    config APP_SC_PLAN
+        string "Phases, one letter each: t=ESP-Touch, a=AirKiss, b=ESP-Touch+AirKiss, v=ESP-Touch v2, c=ESP-Touch v2 with crypt (APP_SC_V2_KEY), n=ESP-Touch v2 (host sends no SSID, reserved data), p=ESP-Touch v2 with band mode AUTO requested (host sends a foreign BSSID CRC), w=ESP-Touch v2 timeout (host stops after 4 s; no credentials expected), x=ESP-Touch v2 with lossy passes, l=ESP-Touch v2 with smartconfig's log on, d=ESP-Touch v2 from a second BSSID whose beacons name channel 5, f=ESP-Touch fast mode, r=ESP-Touch timeout/restart (no credentials expected)"
+        default "tavbfr"
+    config APP_SC_PHASE_S
+        int "Seconds a phase waits for credentials before it gives up"
+        default 90
+    config APP_SC_TIMEOUT_S
+        int "esp_esptouch_set_timeout (15..255)"
+        default 15
+    config APP_SC_LOG
+        bool "smartconfig_start_config_t.enable_log (development only: may print other devices' addresses)"
+        default n
+    config APP_SC_RXDIAG
+        bool "Development: count the frames of our own phone address smartconfig receives (wraps esp_wifi_set_promiscuous_rx_cb)"
+        default n
+    config APP_SC_PHONE
+        string "The sender's locally administered phone address (APP_SC_RXDIAG only)"
+        default "02:c3:5c:00:00:01"
+    config APP_SC_V2_KEY
+        string "Throwaway ESP-Touch v2 key for 'c' phases (16 characters; set in the rig layer)"
+        default "0000000000000000"
+endmenu
