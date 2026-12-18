@@ -32,6 +32,8 @@ for a in archives:
             for t in targets:
                 if sym == t or sym == f'.text.{t}':
                     hits[t].append((os.path.relpath(a, idf), obj, sec, f[2], sym))
+print('# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>')
+print('# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0')
 print('archives', len(archives), 'objects', nobj)
 for a in archives: print(' ', hashlib.sha256(open(a,'rb').read()).hexdigest()[:8], os.path.relpath(a, idf))
 print('R_RISCV_32 relocations outside .text (data/rodata tables) per archive:', dict(datarel))

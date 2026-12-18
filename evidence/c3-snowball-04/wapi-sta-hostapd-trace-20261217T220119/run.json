@@ -1,0 +1,24 @@
+{
+ "ble_peer": null,
+ "channel": 1,
+ "images": {
+  "removed-plain": "563b31b30ddb05a59f8c9e5cb3286a440f0c88323058027331ec7fa031d718c3",
+  "retail": "0b13b18596657eadfae2c2a89b53c75ae67f90462bda3c5d6080004a49460a3e",
+  "source": "3778a0424fefcc7d98dfaf14338f123ee2ef1db3f8851800ecf5106aeb3ca949"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wapi-psk",
+ "softap_client": false,
+ "workload_flags": [
+  "wapi-local",
+  "wapi-psk-sta",
+  "archive-out=libwapi.a",
+  "peer=hostapd-wapi-ie(own card)",
+  "channel=1",
+  "wifi-tx<=10dBm",
+  "peer-tx<=10dBm",
+  "no-association",
+  "wrap-trace=libwapi+first-caller",
+  "tail-chains"
+ ]
+}

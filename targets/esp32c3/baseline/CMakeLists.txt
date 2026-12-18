@@ -33,6 +33,7 @@ option(C3_BLE_HCI_REACH "With C3_BLE_WORKLOAD (GATT): a radio-free HCI command s
 option(C3_BLE_HCI_P256 "With C3_BLE_HCI_REACH: also the controller's P-256 commands (LE Read Local P-256 Public Key, LE Generate DHKey)" OFF)
 option(C3_BLE_ADV_ONLY "With C3_BLE_WORKLOAD (GATT): advertise for a fixed time and finish without a host peer (main/ble_diagnostic.c)" OFF)
 option(C3_ESPNOW_LOCAL "With C3_BLE_WORKLOAD (GATT): run the local ESP-NOW peer-table workload instead of BLE (main/ble_espnow_local.c; no ESP-NOW send)" OFF)
+option(C3_WAPI_LOCAL "With C3_BLE_WORKLOAD (GATT): run the WAPI-PSK station workload instead of BLE (main/ble_wapi_local.c; needs sdkconfig.wapi)" OFF)
 option(C3_BLE_MESH_RETAIL "Keep retail libble_mesh.a even with C3_RATE_HELPERS (the mesh-ctrl-only diagnostic variant)" OFF)
 option(C3_EXTRA_WORKLOADS "Getters, power save, background scan, reconnect and SoftAP deauth in the probe" OFF)
 option(C3_CANDIDATE_WORKLOADS "With C3_EXTRA_WORKLOADS: candidate-reach API steps (vendor IEs, passive scans, promiscuous RX, ROC, action TX, ESP-NOW, raw TX, country)" OFF)
@@ -2730,6 +2731,8 @@ if("chm_init" IN_LIST C3_RATE_HELPERS AND TARGET esp_wifi_wapi)
         wapi_supplicant_key_neg_complete
         wapi_txcb)
     get_target_property(stock_wapi esp_wifi_wapi IMPORTED_LOCATION)
+    # libwapi's retail data in C (evidence/c3-snowball-04), so the archive can stay out of the link.
+    c3_data_members(libwapi.a wapi_edits)
     string(SHA256 wapi_variant "${wapi_edits}")
     set(wapi_dir "${CMAKE_CURRENT_BINARY_DIR}/wifi-abi/wapi-${wapi_variant}")
     set(wapi_archive "${wapi_dir}/libwapi.a")
