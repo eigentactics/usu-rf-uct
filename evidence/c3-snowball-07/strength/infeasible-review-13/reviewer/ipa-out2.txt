@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+== pm_beacon_offset_is_enabled libpp/pm_beacon_offset.o {'a0': 0}
+== pm_beacon_monitor_tbtt_timeout_process libpp/pm.o {'a0': 0}
+== pm_beacon_monitor_timeout_process libpp/pm.o {'a0': 0}
+   ESCAPE_ARG    0x1e call pm_beacon_add_loss_counter a0=[('P', 0)]
+   STORE         0x3c sh a5,388(s0) ea=388 w=2
+   STORE         0x48 sb zero,19(s0) ea=19 w=1
+   STORE         0x52 sb a5,385(s0) ea=385 w=1
+   ESCAPE_RET    0x8c a0=[('P', 0)]
+   ESCAPE_RET    0x8e a0=[('P', 0)]
+== pm_beacon_add_loss_counter libpp/pm.o {'a0': 0}
+   ESCAPE_ARG    0x1e indirect-tail(jt=0) a5[ptr_beacon_offset_funcs->40] a0=[('P', 0)]
+   ESCAPE_RET    0x20 a0=[('P', 0)]

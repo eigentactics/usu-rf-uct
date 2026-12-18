@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+== pm_on_coex_schm_status_config libpp/pm.o {'a5': 0}
+   ESCAPE_ARG    0x10 call pm_get_connectionless_status a5=[('P', 0)]
+== pm_get_connectionless_status libpp/pm.o {'a5': 0}
+== pm_coex_separate_connectionless_window libpp/pm.o {'a4': 384}
+   ESCAPE_ARG    0x22 call indirect:a5[g_osi_funcs_p->400] a4=[('P', 384)]
+== ppRegisterTxCallback libpp/pp.o {'a4': 384}
+== pm_set_state libpp/pm.o {'a3': 128}
+   ESCAPE_ARG    0x2c call wifi_gpio_debug a3=[('P', 128)]
+wifi_gpio_debug                               {'a3': 128} LIBRARY
+== pm_beacon_monitor_tbtt_stop libpp/pm.o {'a0': 0}
+== pm_disable_beacon_monitor_timer libpp/pm.o {'a0': 0}
+   ESCAPE_ARG    0x2a call indirect:a5[g_osi_funcs_p->228] a0=[('P', 364)]
+   ESCAPE_ARG    0x32 call pm_beacon_monitor_tbtt_stop a0=[('P', 0)]
+   STORE         0x36 sh zero,388(s0) ea=388 w=2
+   STORE         0x3a sb zero,385(s0) ea=385 w=1
+   ESCAPE_RET    0x44 a0=[('P', 0)]
+   ESCAPE_RET    0x46 a0=[('P', 0)]
+== pm_beacon_monitor_tbtt_allowed libpp/pm.o {'a0': 0}
+   ESCAPE_ARG     0xe call pm_beacon_miss_exceeded_wakeup_disabled a0=[('P', 0)]
+== pm_beacon_miss_exceeded_wakeup_disabled libpp/pm.o {'a0': 0}
+== pm_beacon_monitor_tbtt_start libpp/pm.o {'a0': 0}
+   ESCAPE_ARG    0xc8 call indirect:a5[ptr_beacon_offset_funcs->16] a0=[('P', 0)]
+== pm_enable_beacon_monitor_timer libpp/pm.o {'a0': 0}
+   ESCAPE_ARG    0x64 call indirect:a5[ptr_beacon_offset_funcs->16] a0=[('P', 0)]
+   ESCAPE_ARG    0xd8 call pm_beacon_miss_exceeded_wakeup_disabled a0=[('P', 0)]
+   ESCAPE_ARG   0x10e call indirect:a5[g_osi_funcs_p->240] a0=[('P', 364)]
+   ESCAPE_ARG   0x116 call pm_beacon_monitor_tbtt_allowed a0=[('P', 0)]
+   ESCAPE_ARG   0x124 call pm_beacon_monitor_tbtt_start a0=[('P', 0)]
+   STORE        0x12a sh zero,388(s0) ea=388 w=2
+== pm_save_tbtt_info libpp/pm.o {'a0': 0}
+   STORE         0x18 sb a5,470(s0) ea=470 w=1
+   STORE         0x1e sb a5,471(s0) ea=471 w=1
+== pm_beacon_monitor_tbtt_timeout libpp/pm.o {'a0': 0}
+   ESCAPE_ARG     0x8 tail pp_timer_process a1=[('P', 0)]
+== pp_timer_process libpp/pp_timer.o {'a1': 0}
+   ESCAPE_ARG    0x10 indirect-tail(jt=0) a5[.LANCHOR3] a2=[('P', 0)]
+== pm_beacon_monitor_timeout libpp/pm.o {'a0': 0}
+   ESCAPE_ARG     0x8 tail pp_timer_process a1=[('P', 0)]

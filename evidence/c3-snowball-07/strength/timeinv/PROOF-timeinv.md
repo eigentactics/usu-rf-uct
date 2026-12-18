@@ -4,7 +4,11 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Time invariants for `pm_coex_separate_connectionless_window` (libpp `pm.o`)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. Domain: the class A
+Reviewed by independent review 13 (`../infeasible-review-13/REVIEW.md`). It approved 0x18c, 0x262,
+0x282, 0x286 and 0x2bc, and **rejected 0x190** with a retail witness, so 0x190 is now an in-domain
+case. This version corrects (S) and adds the `ppTask`-only `slice_end` fact.
+
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. Domain: the class A
 sentence (default OS adapter). Concurrency races are in domain, so each ordering step below gives
 its task argument.
 
@@ -56,17 +60,32 @@ offsets 1–156, and 112/116 are not among them (`../lemma-Q/romflow-rev*-g_pm_p
   - The third stores 0, or `window_start` + `window_time` − now with `window_start` ≤ now. That
     holds because `window_start` is only ever an earlier now (or 0), and both fields are written only
     by `ppTask` code (below). The result is at most the old `window_time`.
-- **(S) `slice_end` < now + 2³²**, for any now read after the store.
-  - Every store is now_w + δ with δ < 2³² (`schm_process`, `customized`) or δ = d − r < 2³²
-    (`recalculate`), and later nows are ≥ now_w.
+- **(S) is withdrawn: `slice_end` < now + 2³² does NOT hold.**
+  - `recalculate` stores now_w − r + d, where r = (TSF − `g_pm`[96]) mod P and
+    P = overall × interval × 100.
+  - The interval follows the peer's beacon interval: `pm_parse_beacon`, (BI << 10) / 100, with no
+    clamp in `coex_schm_interval_set`. So P can be over 67 s for BI = 65535, and r can be any value
+    in [0, P) under a peer-controlled TSF.
+  - Early in uptime, now_w < r − d, so the 64-bit result wraps to about 2⁶⁴. Review 13 reproduced
+    this on the retail listing: T = 8 s, TSF = 60 s, BI 65535, phase0 50 → `slice_end`
+    0xfffffffffee688ec.
+  - My bound covered only δ < 2³² from above. 0x190 is therefore reachable, and in domain by the
+    received-frame ruling; it is a case in `wave42.py`. The ordering facts below still hold and are
+    used by `PROOF-0x13a.md`.
   - **Ordering inside the body:** it reads now at 0x46–0x4e and `slice_end` at 0xae. A store between
     the two would need `ppTask` to block or be preempted there.
     - The only call in between is slot 228 `_timer_disarm` (0x6c): `esp_coex_common_timer_disarm_wrapper`
       → `ets_timer_disarm` → `esp_timer_stop`. That takes only `portENTER_CRITICAL_SAFE`, a spinlock,
       so it cannot block.
-    - The writers run in `ppTask`. `scan_op_end` is also a chm op callback that the `esp_timer` task
-      can call (priority 22, through `chm_end_op`; see package 3). Neither can preempt `ppTask`
-      (priority 23) on the single core, so the body reads a `slice_end` stored before its now.
+    - **Every `slice_end` write runs in `ppTask`** (`PROOF-0x13a.md`).
+      - `scan_op_end`, the only route to the `customized` and `recalculate` writes, writes only on
+        status 0 (0x13c `beqz s5`, the only entry into its writer region).
+      - Status 0 comes only from `chm_end_op_timeout_process`, which is dispatched from the
+        ieee80211 timer table in `ppTask`.
+      - The `esp_timer`-task route (`chm_cancel_op` → `chm_end_op(4)`) writes nothing.
+      - This answers review 13's second gap, a torn 64-bit store if `scan_op_end` were preempted
+        between `sw 112` and `sw 116` in the `esp_timer` task. No writer runs outside `ppTask`, so no
+        store can be torn and the order needs no priority comparison.
 - **(I) `interval_start` ≤ now.** Its only writer stores now, and it runs only in `ppTask` contexts
   (the callers' roots in `../started/started-scan.json` method: IPC handlers, `ppTask` timers and rx).
   So it is never written between the body's now and its read at 0x212.
@@ -83,8 +102,8 @@ Registers: `s1`:`s3` = `slice_end` (0xae/0xb2), `s0`:`s7` = now, `s6`:`s5` = `wi
 
 - **0x18c taken.** At `.L370` (0x17c, `slice_end` > now) it tests `(slice_end − now)_hi <
   window_time_hi`. That needs `window_time_hi` > 0, which (W) excludes.
-- **0x190 taken.** It tests `window_time_hi` ≠ `(slice_end − now)_hi`. `window_time_hi` = 0, so this
-  needs `slice_end − now` ≥ 2³², which (S) excludes.
+- **0x190 taken: REACHABLE** (review 13). It needs `slice_end − now` ≥ 2³², which the wrapped
+  `recalculate` value gives (see (S)). It is now an in-domain case.
 - `.L354` (0x20a) is entered only when `slice_end` ≤ now (0x174/0x178). There:
   - `a4` is the nonzero `u16` +398 (`lhu` at 0xbc, unchanged on 0xc0 → 0x170 → 0x20a).
   - **next − now** = max(0, `interval_start` + `a4`·1000 − now) (0x20a–0x238), which is at most
@@ -104,7 +123,9 @@ Registers: `s1`:`s3` = `slice_end` (0xae/0xb2), `s0`:`s7` = now, `s6`:`s5` = `wi
 
 ## Scope
 
-Retail code only; no memory corruption; `esp_timer_get_time` behaves as above. The cases labelled in
-`wave42.py` for this body (window hi set, starts later than now, `slice_end` 2³² ahead, `rest` hi 1)
-are the states these invariants exclude. `rest` hi 0xffffffff is not excluded, and it does not
-matter on these paths.
+Retail code only; no memory corruption; `esp_timer_get_time` behaves as above.
+- The cases labelled in `wave42.py` for this body (window hi set, starts later than now, `rest` hi 1)
+  are states that (W) and (I) exclude.
+- **`slice_end` 2³² or more ahead of now is NOT excluded.** That label is removed, and a case built
+  from review 13's witness reaches 0x190.
+- `rest` hi 0xffffffff is not excluded either; it does not matter on the approved paths.

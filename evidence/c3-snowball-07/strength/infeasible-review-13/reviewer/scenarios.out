@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+random in-invariant states: 20000; site directions exercised: 0x18c:N=2143, 0x190:N=2143, 0x262:N=1703, 0x282:N=1302, 0x286:N=1302, 0x2bc:T=402
+  claimed-infeasible directions hit: none
+C1 slice_end writer stores now+2^32+50000 (breaks S) -> claimed-infeasible directions hit: ['0x190 taken']
+C2 window_time writer stores 2^32+5 (breaks W) -> claimed-infeasible directions hit: ['0x18c taken']
+C3 window_time hi=1, .L354 path -> claimed-infeasible directions hit: ['0x282 taken']
+C4 interval_start = now+2^32 (breaks I) -> claimed-infeasible directions hit: ['0x262 taken', '0x286 taken']
+C5 rest = 2^33 (breaks rest bound) -> claimed-infeasible directions hit: ['0x2bc not-taken']
+C0 unmutated, same shape -> claimed-infeasible directions hit: none
+C0 unmutated, slice_end ahead -> claimed-infeasible directions hit: none
+recalc(T=8000000, tsf=60000000, interval=671078, overall=1, curr=1, phase0=50): slice_end=0xfffffffffee688ec rest=0x1fffdec wrapped=True
+   -> body at now=10000000: claimed-infeasible directions hit: ['0x190 taken']
+recalc(T=8000000, tsf=3000000, interval=671078, overall=1, curr=1, phase0=50): slice_end=0x24c492c rest=0x1fffdec wrapped=False
+   -> body at now=10000000: claimed-infeasible directions hit: none
+recalc(T=30000000, tsf=66000000, interval=671078, overall=1, curr=1, phase0=30): slice_end=0xffffffffff0de0f4 rest=0x2ccc9e4 wrapped=True
+   -> body at now=32000000: claimed-infeasible directions hit: ['0x190 taken']
+recalc(T=200000000, tsf=66000000, interval=671078, overall=1, curr=1, phase0=50): slice_end=0x9fcab6c rest=0x1fffdec wrapped=False
+   -> body at now=202000000: claimed-infeasible directions hit: none

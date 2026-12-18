@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# libpp.a sha256 cc2a0cf5..., pm.o, .text.pm_coex_separate_connectionless_window
+0x190 taken      # (S) fails as an unsigned 64-bit fact: pm_coex_recalculate_wifi_time_slice stores
+                 # now_w - r + d, which wraps to ~2^64 when r > now_w + d (r < P, P peer-scaled via
+                 # beacon interval). Retail recalc+body emulation takes 0x190. Secondary: torn
+                 # 64-bit store if scan_op_end runs in the esp_timer task (author's own premise).

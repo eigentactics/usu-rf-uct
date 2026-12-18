@@ -1,0 +1,84 @@
+[
+ {
+  "func": "pm_beacon_offset_is_enabled",
+  "obj": "libpp/pm_beacon_offset.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_beacon_monitor_tbtt_timeout_process",
+  "obj": "libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": []
+ },
+ {
+  "func": "pm_beacon_monitor_timeout_process",
+  "obj": "libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".wifislprxiram.40",
+    "addr": "0x1e",
+    "detail": "call pm_beacon_add_loss_counter a0=[('P', 0)]"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.40",
+    "addr": "0x3c",
+    "detail": "sh a5,388(s0) ea=388 w=2"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.40",
+    "addr": "0x48",
+    "detail": "sb zero,19(s0) ea=19 w=1"
+   },
+   {
+    "kind": "STORE",
+    "sec": ".wifislprxiram.40",
+    "addr": "0x52",
+    "detail": "sb a5,385(s0) ea=385 w=1"
+   },
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".wifislprxiram.40",
+    "addr": "0x8c",
+    "detail": "a0=[('P', 0)]"
+   },
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".wifislprxiram.40",
+    "addr": "0x8e",
+    "detail": "a0=[('P', 0)]"
+   }
+  ]
+ },
+ {
+  "func": "pm_beacon_add_loss_counter",
+  "obj": "libpp/pm.o",
+  "entry": {
+   "a0": 0
+  },
+  "findings": [
+   {
+    "kind": "ESCAPE_ARG",
+    "sec": ".text.pm_beacon_add_loss_counter",
+    "addr": "0x1e",
+    "detail": "indirect-tail(jt=0) a5[ptr_beacon_offset_funcs->40] a0=[('P', 0)]"
+   },
+   {
+    "kind": "ESCAPE_RET",
+    "sec": ".text.pm_beacon_add_loss_counter",
+    "addr": "0x20",
+    "detail": "a0=[('P', 0)]"
+   }
+  ]
+ }
+]

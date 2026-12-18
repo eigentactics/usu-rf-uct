@@ -12822,6 +12822,58 @@
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived the +14/+15 writers (gpmflow, IPA), built its own reverse-reference database over the 17 archives, classified every context (ppTask, BT controller, esp_timer, mesh, ISR, app tasks) and expanded every non-adapter indirect call in the esp_timer closure; graph-plant, asm-plant and positive controls pass. Approved all 3 sites, with documentation amendments (folded in)."
       }
+    ],
+    "pm_coex_separate_connectionless_window": [
+      {
+        "archive": "libpp.a",
+        "site": "0x18c",
+        "argument": "(slice_end - now)_hi < window_time_hi at .L370 needs window_time_hi > 0. (W) window_time (+424/+428) always has hi word 0: every writer stores hi 0 (u16 x 1000, 0xffff, 0) or max(0, window_start + window_time - now) with window_start an earlier now. now is esp_timer_get_time (adapter slot 264). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/timeinv/PROOF-timeinv.md; evidence/c3-snowball-07/strength/infeasible-review-13/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-13",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the writers (gpmflow, IPA), emulated the retail listing (lstemu.py, scenarios.py) and approved 5 of 6 sites; it rejected 0x190 with a retail witness (now an in-domain case)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x262",
+        "argument": "s1 (period-now hi) != a5 (next-now hi) needs one of them non-zero; both are 0. On .L354 (slice_end <= now as an unsigned 64-bit compare) next - now <= 65,535,000 and period - now = max(0, slice_end + rest - now) <= rest, so both hi words are 0 whatever the sign of rest. (I) interval_start (+408) <= now: its only writer stores now, in ppTask. now is esp_timer_get_time (adapter slot 264). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/timeinv/PROOF-timeinv.md; evidence/c3-snowball-07/strength/infeasible-review-13/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-13",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the writers (gpmflow, IPA), emulated the retail listing (lstemu.py, scenarios.py) and approved 5 of 6 sites; it rejected 0x190 with a retail witness (now an in-domain case)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x282",
+        "argument": "(2*gap)_hi < window_time_hi needs window_time_hi > 0. (W) window_time (+424/+428) always has hi word 0: every writer stores hi 0 (u16 x 1000, 0xffff, 0) or max(0, window_start + window_time - now) with window_start an earlier now. now is esp_timer_get_time (adapter slot 264). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/timeinv/PROOF-timeinv.md; evidence/c3-snowball-07/strength/infeasible-review-13/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-13",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the writers (gpmflow, IPA), emulated the retail listing (lstemu.py, scenarios.py) and approved 5 of 6 sites; it rejected 0x190 with a retail witness (now an in-domain case)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x286",
+        "argument": "window_time_hi != (2*gap)_hi: both are 0 (gap = next - period in [0, 65,535,000] after 0x266). (W) window_time (+424/+428) always has hi word 0: every writer stores hi 0 (u16 x 1000, 0xffff, 0) or max(0, window_start + window_time - now) with window_start an earlier now. (I) interval_start (+408) <= now: its only writer stores now, in ppTask. On .L354 (slice_end <= now as an unsigned 64-bit compare) next - now <= 65,535,000 and period - now = max(0, slice_end + rest - now) <= rest, so both hi words are 0 whatever the sign of rest. now is esp_timer_get_time (adapter slot 264). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/timeinv/PROOF-timeinv.md; evidence/c3-snowball-07/strength/infeasible-review-13/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-13",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the writers (gpmflow, IPA), emulated the retail listing (lstemu.py, scenarios.py) and approved 5 of 6 sites; it rejected 0x190 with a retail witness (now an in-domain case)."
+      },
+      {
+        "archive": "libpp.a",
+        "site": "0x2bc",
+        "argument": "bgeu a5 (next-now hi), s1 (period-now hi) is 0 >= 0, always taken; the not-taken arm needs next_hi < period_hi. On .L354 (slice_end <= now as an unsigned 64-bit compare) next - now <= 65,535,000 and period - now = max(0, slice_end + rest - now) <= rest, so both hi words are 0 whatever the sign of rest. (I) interval_start (+408) <= now: its only writer stores now, in ppTask. now is esp_timer_get_time (adapter slot 264). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/strength/timeinv/PROOF-timeinv.md; evidence/c3-snowball-07/strength/infeasible-review-13/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-13",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independent reviewer re-derived the writers (gpmflow, IPA), emulated the retail listing (lstemu.py, scenarios.py) and approved 5 of 6 sites; it rejected 0x190 with a retail witness (now an in-domain case)."
+      }
     ]
   }
 }
