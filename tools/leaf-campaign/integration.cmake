@@ -5986,6 +5986,23 @@ if(C3_WRAP_TRACE_DIR)
     endif()
 endif()
 
+# C3_STATE_DUMP_DIR (opt-in, c3-snowball-08 option ii): entry-state dump wrappers for retail libmesh bodies
+# from tools/mesh_state_dump/gen.py (--wrap=<body>); the diagnostic prints the dump at its end.
+if(C3_STATE_DUMP_DIR)
+    if(NOT C3_RATE_PROBE)
+        message(FATAL_ERROR "C3_STATE_DUMP_DIR needs C3_RATE_PROBE (the diagnostic prints the dump)")
+    endif()
+    target_sources(${main_lib} PRIVATE "${C3_STATE_DUMP_DIR}/c3sd_wrappers.c")
+    file(READ "${C3_STATE_DUMP_DIR}/wrap-symbols.txt" c3sd_symbols)
+    string(STRIP "${c3sd_symbols}" c3sd_symbols)
+    foreach(symbol IN LISTS c3sd_symbols)
+        target_link_options(${main_lib} INTERFACE "LINKER:--wrap=${symbol}")
+    endforeach()
+    target_compile_definitions(${main_lib} PRIVATE C3_STATE_DUMP)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${C3_STATE_DUMP_DIR}/wrap-symbols.txt"
+                 "${C3_STATE_DUMP_DIR}/c3sd_wrappers.c")
+endif()
+
 # C3_COVERAGE comes last: it flags sources already in ${main_lib}, and the BT controller bodies
 # (C3_BTDM_SRC_DIR, C3_ROM_OVERRIDE_BT) and other late registry sources are only added above. At its
 # old place (before them) a rom-override-bt coverage build instrumented 0 of the 615 BT sources

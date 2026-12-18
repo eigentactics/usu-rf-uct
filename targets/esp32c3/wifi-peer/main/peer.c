@@ -10,6 +10,7 @@
 // Radio rules: the SoftAP is hidden, uses locally administered MACs and stays on the rig's
 // channel at the rig's TX cap; ESP-NOW replies go only to C3_PEER_BOARD_MAC.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "esp_event.h"
 #include "esp_mac.h"
@@ -104,6 +105,9 @@ static void mesh_up(void)
 {
     ESP_ERROR_CHECK(esp_mesh_init());
     ESP_ERROR_CHECK(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, on_mesh, NULL));
+#ifdef C3_PEER_MESH_ROOT
+    ESP_ERROR_CHECK(esp_mesh_set_type(MESH_ROOT));  // scenario b: the peer is the fixed root
+#endif
     ESP_ERROR_CHECK(esp_mesh_fix_root(true));
     ESP_ERROR_CHECK(esp_mesh_set_max_layer(2));
     ESP_ERROR_CHECK(esp_mesh_disable_ps());
@@ -154,13 +158,15 @@ static void mesh_main(void)
         }
         buffer[data.size] = 0;
         printf("PEER mesh got %s from " MACSTR "\n", (char *)buffer, MAC2STR(from.addr));
-        if (strcmp((char *)buffer, "c3m leave soft") == 0) {
-            // Scenario a: leave gracefully, then join again.
+        if (strncmp((char *)buffer, "c3m leave soft", 14) == 0) {
+            // Scenarios a/b: leave gracefully, then join again ("c3m leave soft N": wait N s, default 5).
+            int pause = atoi((char *)buffer + 14);
+            pause = pause > 0 && pause <= 120 ? pause : 5;
             // esp_mesh_stop() leaves the stack uninitialised: deinit, wait, then bring it up again.
             printf("PEER mesh stop err=0x%x\n", (unsigned)esp_mesh_stop());
             esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, on_mesh);
             printf("PEER mesh deinit err=0x%x\n", (unsigned)esp_mesh_deinit());
-            vTaskDelay(pdMS_TO_TICKS(5000));
+            vTaskDelay(pdMS_TO_TICKS(pause * 1000));
             printf("PEER wifi start err=0x%x\n", (unsigned)esp_wifi_start());
             mesh_up();
             announced = false;
@@ -177,7 +183,9 @@ static void mesh_main(void)
             snprintf(text, sizeof text, "c3m pong%s", (char *)buffer + 8);
             mesh_data_t pong = {.data = (uint8_t *)text, .size = strlen(text) + 1, .proto = MESH_PROTO_BIN,
                                 .tos = MESH_TOS_P2P};
-            printf("PEER mesh pong err=0x%x\n", (unsigned)esp_mesh_send(NULL, &pong, MESH_DATA_P2P, NULL, 0));
+            // A child answers the root (NULL); the root answers the sender.
+            printf("PEER mesh pong err=0x%x\n",
+                   (unsigned)esp_mesh_send(esp_mesh_is_root() ? &from : NULL, &pong, MESH_DATA_P2P, NULL, 0));
         }
     }
 }
