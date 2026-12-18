@@ -17,6 +17,13 @@
     "sw_chan_test"
    ]
   },
+  "chan14_mic_cfg": {
+   "callers_found": "Its only C3 call site, chip_v7_set_chan +0xba, runs only when phy_param+230 != 0 (+0xaa lbu a5,230(s0); +0xae beqz). phy_param (libphy phy_init.o .data, 0x34c bytes, no relocations) starts with +230 = 0. The only store to +230 in libphy is chan14_mic_enable +0x8 (sb a0,230(a3)), which has the approved no-c3-caller disposition; the only wider stores covering 228..239 (freq_i2c_write_set, ram1_set_pbus_reg: MMIO bases 0x6000e000/0x60006000; phy_get_romfunc_addr: the g_phyFuns slot table) do not address phy_param; no memcpy/memset/memmove targets phy_param. ROM: phy-param-flags/romscan-out.txt finds no constant-address store into phy_param's range in the rev0/rev3/rev101 ROM ELFs (known positives in the ROM's own .bss found). Its other caller, chan14_mic_enable, has no caller.",
+   "conditional": true,
+   "disposition": "no-c3-caller",
+   "group": "D",
+   "rom": false
+  },
   "chan14_mic_enable": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives (controls found); its ESP-IDF references are only other chips' ROM linker scripts (components/esp_rom/esp32c2/ld/esp32c2.rom.ld), which the ESP32-C3 build never reads.",
    "disposition": "no-c3-caller",
@@ -117,6 +124,12 @@
    "roots": [
     "run_rftest_case"
    ]
+  },
+  "phy_11p_set": {
+   "callers_found": "Callers: chip_v7_set_chan +0xcc, run only when phy_param+239 != 0 (+0xc2 lbu a0,239(s2); +0xc6 beqz), and run_rftest_case (librftest, linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST). +239 starts at 0 and its only store is phy_11p_set's own (+0x1a sb a0,239(s0)); no wider store or memcpy covers it and no ROM constant-address store reaches phy_param (phy-param-flags/romscan-out.txt). So only run_rftest_case can make the chip_v7_set_chan call happen.",
+   "disposition": "cert-test-only",
+   "group": "D",
+   "rom": false
   },
   "phy_bt_power_track": {
    "census_callers": [
@@ -665,6 +678,12 @@
    "group": "A",
    "rom": false
   },
+  "rom1_txpwr_cal_track": {
+   "disposition": "blocked-rom-equiv",
+   "evidence": "Rounds phy-local-trace (Wi-Fi), the BLE adv-only diagnostic and a C3_ROM_OVERRIDE diagnostic: entered every time by a tail jump from mask-ROM rom_wifi_track_tx_power / rom_bt_track_tx_power (via phy_param_track_tot), which have no C equivalent in the ROM-override set; a tail entry from ROM is not an attributable caller.",
+   "group": "D",
+   "rom": true
+  },
   "rx_blocking_set": {
    "callers_found": "reloc-search.txt: 0 relocations in any section of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "disposition": "no-c3-caller",
@@ -767,6 +786,7 @@
   "pa_reg_opt": "librftest.a wifi.o; reloc-search-2.txt: 0 relocations name it in any section of the 17 pinned C3 archives; no ESP-IDF reference (grep -w over components/ and examples/ C, H, ld, lf: none); and librftest.a is linked only with CONFIG_ESP_PHY_ENABLE_CERT_TEST."
  },
  "dispositions": {
+  "blocked-rom-equiv": "entered only from mask-ROM code that has no C equivalent here (open debt)",
   "cert-test-only": "reachable only in a cert-test build (CONFIG_ESP_PHY_ENABLE_CERT_TEST)",
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
   "superseded-by-esp-idf": "libphy defines the name weak; ESP-IDF's components/esp_phy/src/phy_override.c defines it strong and is force-linked (-u include_esp_phy_override), so the retail body is never in a C3 image built with ESP-IDF (paid off)"

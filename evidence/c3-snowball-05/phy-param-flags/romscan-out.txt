@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# python3 -I romscan.py 3fc92a60 3fc94480 3fcdf000 3fcdf900  (phy_param in this lane's C3_PHY_LOCAL / BLE images: 0x3fc92a60 and 0x3fc94134, 0x34c bytes)
+esp32c3_rev0_rom.elf constant-address stores 1291 hits in 0x3fc92a60 0x3fc94480 : [] | known positive in 0x3fcdf000 0x3fcdf900 : [('40031468', 'r_sdk_config_set_hl_derived_opts', 'sb', '0x3fcdf2a4'), ('40031470', 'r_sdk_config_set_hl_derived_opts', 'sb', '0x3fcdf2a5'), ('40040d9c', 'ppProcessWaitingQueue', 'sb', '0x3fcdf4f4')]
+esp32c3_rev101_rom.elf constant-address stores 1311 hits in 0x3fc92a60 0x3fc94480 : [] | known positive in 0x3fcdf000 0x3fcdf900 : [('40013d6c', 'r_lld_adv_direct_adv_use_rpa_addr_state_set', 'sb', '0x3fcdf0c8'), ('4001f374', 'r_lld_init_evt_end_type_check_state_set', 'sb', '0x3fcdf0c9'), ('400205ac', 'r_lld_init_evt_end_type_set', 'sb', '0x3fcdf0f4')]
+esp32c3_rev3_rom.elf constant-address stores 1317 hits in 0x3fc92a60 0x3fc94480 : [] | known positive in 0x3fcdf000 0x3fcdf900 : [('40013472', 'r_lld_adv_direct_adv_use_rpa_addr_state_set', 'sb', '0x3fcdf09c'), ('4001d252', 'r_lld_init_evt_end_type_check_state_set', 'sb', '0x3fcdf09d'), ('4001e3fa', 'r_lld_init_evt_end_type_set', 'sb', '0x3fcdf0a8')]
+# phy_param initial bytes (libphy.a 65d3591a phy_init.o .data.phy_param, 844 bytes, no relocations): +230 = 0x00, +239 = 0x00

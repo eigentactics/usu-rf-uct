@@ -115,3 +115,26 @@ identical markers).
 - `rom1_txpwr_cal_track` was entered only by a tail jump from the ROM's `rom_bt_track_tx_power`, and
   in round 2 from `rom_wifi_track_tx_power`, both via `phy_param_track_tot`. A tail entry does not
   count.
+
+## More dispositions and grades (2026-12-18, coordinator rulings)
+
+- `chan14_mic_cfg`: no-c3-caller (conditionally dead). `phy_11p_set`: cert-test-only. They are gated
+  on `phy_param` +230 and +239, whose initial bytes are 0 and whose only writers are
+  `chan14_mic_enable` (no caller) and `phy_11p_set` itself (enabled only by `run_rftest_case`).
+  `phy-param-flags/romscan-out.txt` shows that no ROM constant-address store reaches `phy_param`;
+  known positives in the ROM's own `.bss` are found.
+- `rom1_txpwr_cal_track`: blocked-rom-equiv. It is only ever tail-entered from mask-ROM
+  `rom_wifi_track_tx_power`/`rom_bt_track_tx_power`. A `C3_ROM_OVERRIDE` diagnostic round did not
+  change this.
+- Open (debt): six tracking bodies were not entered in a 20 s window: `rfcal_track`,
+  `rx_table_track`, `rom2_ulp_code_track`, `rom2_ulp_ext_code_set`, `bt_track_pll_cap` and
+  `ram1_bt_track_pll_cap`. Six calibration-data bodies are also open: `chip_v7_set_chan_offset`,
+  `phy_freq_correct`, `get_iq_value`, `phy_rfcal_data_check_value`, `rf_cal_data_recovery` and
+  `rom1_get_rate_fcc_index`. `register_chipv7_phy` reaches them only for certain calibration
+  modes, stored-data checks or a `phy_param`+286 flag. No NVS erase was done.
+- `set_rx_sense`: partial -> strong. Its searched pool was regenerated (18/20 sites both ways), and
+  the remaining sites 0x1cc and 0x206 were reviewed infeasible (infeasible-review-04,
+  `set_rx_sense-review/`).
+- Parked: `bias_dreg_i2c_set`, `rom_agc_reg_init` and `rx_agc_reg_opt`. Their `verify.py`
+  exemption entries list section-wide sites, and the offset convention of those entries is a
+  question for the coordinator.

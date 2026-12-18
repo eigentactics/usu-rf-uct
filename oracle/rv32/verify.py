@@ -6074,7 +6074,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "rom_write_txrate_power_offset": {0xac, 0x1c4, 0x1f4, 0x20a, 0x3a2},  # libphy: (x) 5 in another function of the same section
         "rx_11b_opt": {0x25c, 0x374, 0x3a4, 0x3ba, 0x552},  # libphy: (x) 5 in another function of the same section
         "rx_agc_reg_opt": {0xa4, 0x2f6, 0x40e, 0x43e, 0x454, 0x5ec},  # libphy: 1 never executed; (x) 5 in another function of the same section
-        "set_rx_sense": {0x1cc, 0x206},  # libphy: 2 one-way, not reached by case_search.py search
+        "set_rx_sense": {0x1cc, 0x206},  # libphy: 2 one-way, reviewed infeasible (infeasible-review-04, tools/infeasible_sites.json; evidence/c3-snowball-05)
         "ieee80211_beacon_alloc": {0x22, 0x2a, 0x1c4},  # libnet80211: (a) assert/hang exit 0x22, 0x2a, 0x1c4
         "ht_recv_action_ba_delba": {0xa},  # libnet80211: (a) assert/hang exit 0xa
         "ampdu_alloc_rx_ba_index": {0x0},  # libnet80211: (a) assert/hang exit 0x0
