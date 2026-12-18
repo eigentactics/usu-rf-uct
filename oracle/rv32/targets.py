@@ -131,6 +131,17 @@ class CaseMemory(bytes):
     ret_by_cb = None
     fill_by_cb = None
     mmio_reads = None
+    read_seq = None  # verify.py READ_SEQ_TARGETS only: {address: [value per read, ...]}
+
+
+def with_read_seq(item, read_seq):
+    """A generated case (args, memory) whose reads of each address in read_seq = {address: [value
+    per read, ...]} follow the list (verify.py READ_SEQ_TARGETS bodies only)."""
+    args, memory = item
+    out = CaseMemory(memory)
+    out.__dict__.update(getattr(memory, "__dict__", {}))
+    out.read_seq = {address: list(values) for address, values in read_seq.items()}
+    return args, out
 
 
 def searched_cases(directory, name, base):

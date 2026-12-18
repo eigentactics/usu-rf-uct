@@ -116,6 +116,21 @@ OUTCOMES = {0: "accepted", 1: "infrastructure_failure", 20: "compile_failure",
 # the word the load sees after the family's own read models ran (they are registered
 # first), so it is a deterministic function of the case and the trace.
 MMIO_LOAD_LO, MMIO_LOAD_HI = 0x60000000, 0x600fffff
+
+# Opt-in per-case read sequences at any address (C3 snowball 07, libpp): for these targets only, a
+# case may carry `read_seq` = {address: [value, ...]}; the k-th read of that exact address in a run
+# returns the k-th value (the last one repeats), written with the access size. It models a register
+# a poll loop waits on, a global a concurrent task changes between two reads, or a stub return slot
+# read once per call. Every other target installs nothing and reads exactly as before
+# (tools/test_read_seq.py).
+READ_SEQ_TARGETS = frozenset({
+    # libpp MAC poll loops: the register's ready/busy bit is not yet in its final state on the
+    # first poll (real hardware), so the loop's back edge runs.
+    "hal_init", "hal_deinit", "hal_mac_deinit",
+    # A global another task changes between two reads in the body: pm_allow_tx's
+    # g_mesh_is_root (mesh network task).
+    "pm_allow_tx",
+})
 # Opt-out only: body name -> (written reason, ((lo, hi), ...) inclusive address ranges whose
 # loads are left out of the comparison for that body). Empty: the whole-ledger survey found
 # no body whose MMIO load trace differs. An entry may only mask a nondeterministic or
@@ -746,6 +761,10 @@ class Machine(shared.Machine):
                 raise RuntimeError(f"{image}: retail image has no {COUNTRY} symbol")
         if self._rom:
             self._rom.finish()
+        self.read_seq, self._read_seq_n = None, {}
+        if name in READ_SEQ_TARGETS:
+            # After every family read model, before record_mmio_load: the sequence wins.
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self.read_seq_read, begin=1, end=0)
         # Registered last so the recorded value is the one the family's read models produced.
         self.mmio_loads = []
         self._mmio_exempt = mmio_load_exempt_ranges(name)
@@ -1023,6 +1042,14 @@ class Machine(shared.Machine):
         if cnt >= 2:
             val = 0xffffffff if cnt == 2 else (0 if cnt == 3 else (((cnt - 3) & 0xff) * 0x01010101))
             cpu.mem_write(address, val.to_bytes(4, "little"))
+
+    def read_seq_read(self, cpu, access, address, size, value, user_data):
+        seq = self.read_seq.get(address) if self.read_seq else None
+        if seq is None:
+            return
+        n = self._read_seq_n.get(address, 0)
+        self._read_seq_n[address] = n + 1
+        cpu.mem_write(address, (seq[n] if n < len(seq) else seq[-1]).to_bytes(size, "little", signed=False))
 
     def wave31_mmio_write(self, cpu, access, address, size, value, user_data):
         self.band_calls.append(("mmio_w", address, size, value & ((1 << (8 * size)) - 1)))
@@ -1330,6 +1357,8 @@ class Machine(shared.Machine):
         self.fill_by_cb = getattr(args[1], "fill_by_cb", None)
         # Per-case MMIO read sequences (wave53 hand cases): None elsewhere.
         self.mmio_reads = getattr(args[1], "mmio_reads", None) if TARGETS[self.name][3] == "wave53" else None
+        if self.name in READ_SEQ_TARGETS:
+            self.read_seq, self._read_seq_n = getattr(args[1], "read_seq", None), {}
         if TARGETS[self.name][3] == "wave47":
             # The opt-in model triggers are read from the case's memory once, before the
             # run, so code under test cannot change its own stubs' behaviour.

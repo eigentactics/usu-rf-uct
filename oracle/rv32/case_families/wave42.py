@@ -453,6 +453,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 1, 0, 0, 0), (1, 0, 1, 1, 0, 0), (1, 0, 1, 1, 1, 0), (1, 0, 1, 1, 0, 1), (1, 0, 1, 1, 1, 1),
         ):
             yield case((a0,), [*pm_base, (arena + 0x3be4, bytes([mst])), (arena + 0x367c, bytes([mrt])), (arena + 0x3be8, pack("<I", mps)), (g_pm + 1, bytes([g1, g2]))])
+        # g_mesh_is_root re-read at 0x32: the mesh network task (mesh_nwk_task_main,
+        # mesh_set_parent) makes this node root between the read at 0x1e (not root) and the one
+        # at 0x32, which pm_allow_tx (pp task) can see (verify.py read_seq).
+        for g2, a0 in ((0, 0), (0, 1)):
+            yield _targets.with_read_seq(
+                case((a0,), [*pm_base, (arena + 0x3be4, bytes([1])), (arena + 0x367c, bytes([0])),
+                             (arena + 0x3be8, pack("<I", 1)), (g_pm + 1, bytes([1, g2]))]),
+                {arena + 0x367c: [0, 1]})
         return
     if name == "pm_beacon_monitor_tbtt_allowed":
         for dis, g360, g468, g14, g470, g471, bof_null, bof_ret in (
