@@ -705,11 +705,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             ])
         return
     if name == "pm_coex_tbtt_process":
-        # Conservative labels (C3 snowball 07; they can only under-count): the flash caller
+        # Conservative label (C3 snowball 07; it can only under-count): the flash caller
         # pm_tbtt_process returns at 0x32 unless g_pm+14 (started) is set, so started == 0 on entry
-        # is not shown in domain; g_pm+542 is set only inside pm_off_channel, which clears it before
-        # returning. Cases with started == 0 or +542 set are labelled until a proof (calls between
-        # 0x32 and the call; the ROM-table callers; task contexts) settles them.
+        # is not shown in domain. g_pm+542 set IS in domain (DOMAINS.md): pm_off_channel holds it at 1
+        # between 0x5a and 0xcc, and when it runs in the esp_timer task (cnx_obss_scan_timeout) a
+        # TBTT event lets ppTask (priority 23) preempt it there and reach this body.
         import domain_label
         rows = (
             (0, 1, 1, 0, 1, 0, 0, 0, 200), (0, 1, 1, 0, 0, 0, 0, 0, 200), (0, 1, 1, 0, 0, 0, 0, 1, 200),
@@ -731,8 +731,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w42.RET_MAP["ppCheckTxConnTrafficIdle"], pack("<I", idle)),
                 (w42.RET_MAP["pm_coex_schm_overall_period_get"], pack("<I", per)),
             ])
-            why = [w for w, bad in (("g_pm+14 (started) 0 on entry: not shown in domain", not g14),
-                                    ("g_pm+542 set outside pm_off_channel: not shown in domain", g542)) if bad]
+            why = [w for w, bad in (("g_pm+14 (started) 0 on entry: not shown in domain", not g14),) if bad]
             yield (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         # 64-bit deadline arithmetic on both coex paths (on_channel 0: lo + beacon
         # interval; on_channel 1: lo + period * interval): a nonzero hi word and a lo

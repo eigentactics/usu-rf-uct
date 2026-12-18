@@ -130,3 +130,28 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
   - In rev0 and rev3 the arm is infeasible. While the old task still has `s_wifi_queue` to clear,
     `pp_task_hdl` is still set, and 0x5a deletes the old task before 0x9a.
   - Concurrency is in domain (ruling 1), and rev101 is a C3 revision in the field.
+
+## pm_coex_tbtt_process
+
+- **0x88 taken, 0x104 taken (`g_pm+542` != 0 on entry): in domain, by a race.**
+  - **Writers of +542:** `pm_off_channel` stores 1 at 0x5a and 0 at 0xcc. Every path from 0x5a
+    reaches 0xcc, so the flag is 1 only while `pm_off_channel` runs. `pm_start` 0x21a and
+    `pm_attach`'s `memset` store 0.
+  - **`pm_off_channel` can run in the `esp_timer` task.** `cnx_start_obss_scan` registers
+    `cnx_obss_scan_timeout` through OS-adapter slot 236 (`_timer_setfn`). In ESP-IDF v6.1.1 that
+    slot is `esp_coex_common_timer_setfn_wrapper` → `ets_timer_setfn`
+    (`components/esp_timer/src/ets_timer_legacy.c`, `dispatch_method = ESP_TIMER_TASK`).
+    - The callback's direct calls reach the store with no task check:
+      `cnx_obss_scan_timeout` → `cnx_obss_scan` → `scan_start` → `scan_pm_offchan` →
+      `pm_offchan_ready_or_defer` → `pm_off_channel`.
+    - On that path `started` (+14) is non-zero (checked at `pm_off_channel` 0x44), and
+      `on_channel` (+15) stays 1 until 0xc8.
+  - **Priorities:** `pp_create_task` creates `ppTask` at `_task_get_max_priority() - 2`
+    (0x148 `addi a4,a0,-2`), which is 23. The `esp_timer` task runs at `ESP_TASK_TIMER_PRIO` =
+    `ESP_TASK_PRIO_MAX - 3` (`components/esp_system/include/esp_task.h`), which is 22.
+  - **The race:** the ESP32-C3 has one core. A TBTT event posted while the timer task is between
+    0x5a and 0xcc (which includes the calls to `pm_dream`, `pm_send_nullfunc` and `pm_wake_up`)
+    lets `ppTask` preempt it. `ppTask` then runs ROM `ppTask` → `pp_wdev_funcs`+560
+    (`pm_on_tbtt`) → +632 (`pm_tbtt_process`) → `pm_coex_tbtt_process` and sees +542 = 1 with
+    +14 and +15 set.
+  - Concurrency races are in domain (ruling 1).
