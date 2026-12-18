@@ -132,6 +132,8 @@ READ_SEQ_TARGETS = frozenset({
     "pm_allow_tx",
     # pp_create_task's s_wifi_queue re-read (0xea): the rev101 mask-ROM ppTask exit tail.
     "pp_create_task",
+    # ppRxFragmentProc's fragment age-out (0x46): the MAC timer at 0x60035000 pinned per case.
+    "ppRxFragmentProc",
 })
 # Opt-out only: body name -> (written reason, ((lo, hi), ...) inclusive address ranges whose
 # loads are left out of the comparison for that body). Empty: the whole-ledger survey found
