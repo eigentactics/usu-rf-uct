@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+GetAccess:a4	NOT_READ
+TRC_AMPDU_PER_DOWN_THRESHOLD:a4	NOT_READ
+esf_buf_alloc:a3	UNKNOWN_CALLEE	esf_buf_alloc	32
+esf_buf_alloc:a3	UNKNOWN_CALLEE	esf_buf_alloc_dynamic	esf_buf_alloc@166 > 3a
+esf_buf_alloc:a3	UNKNOWN_CALLEE	esf_buf_alloc_dynamic	esf_buf_alloc@166 > be
+esf_buf_alloc:a3	NO_BODY	memcpy	esf_buf_alloc@b6
+esf_buf_alloc:a3	UNKNOWN_CALLEE	esf_buf_alloc	5a
+esf_buf_alloc:a5	NOT_READ
+esf_buf_alloc_dynamic:a5	NOT_READ
+esf_buf_recycle:a2	UNKNOWN_CALLEE	esf_buf_recycle	32
+esf_buf_recycle:a2	UNKNOWN_CALLEE	esf_buf_recycle	aa
+esf_buf_recycle:a2	UNKNOWN_CALLEE	esf_buf_recycle	ce
+esf_buf_recycle:a4	NOT_READ
+esf_buf_recycle:a5	NOT_READ
+hal_mac_tx_get_blockack:a4	NOT_READ
+ic_interface_enabled:a4	NOT_READ
+lmacAdjustTimestamp:a2	NOT_READ
+lmacAdjustTimestamp:a7	NOT_READ
+lmacDiscardAgedMSDU:a4	NOT_READ
+lmacDiscardAgedMSDU:a5	NOT_READ
+lmacDiscardMSDU:a5	NOT_READ
+lmacEndRetryAMPDUFail:a4	NOT_READ
+lmacIsLongFrame:a4	NOT_READ
+lmacReachShortLimit:a2	NOT_READ
+lmacReachShortLimit:a3	NOT_READ
+lmacRecycleMPDU:a4	NOT_READ
+lmacReleaseTxopQueue:a2	NOT_READ
+lmacRequestTxopQueue:a4	NOT_READ
+lmacRetryTxFrame:a4	NOT_READ
+lmacRxDone:a2	NOT_READ
+lmacRxDone:a5	NOT_READ
+lmacTxDone:a5	NOT_READ
+lmacTxDone:a6	NO_BODY	__ctzsi2	lmacTxDone@18 > ppProcTxCallback@38
+lmac_record_txtime:a5	NOT_READ
+pm_disable_dream_timer:a3	UNKNOWN_CALLEE	pm_disable_dream_timer	14
+pm_dream:a2	NO_BODY	wifi_rf_phy_enable	pm_dream@26
+pm_dream:a2	UNKNOWN_CALLEE	pm_dream	ec
+pm_dream:a2	UNKNOWN_CALLEE	wifi_gpio_debug	pm_dream@142 > pm_set_state@2c > a
+pm_enable_active_timer:a3	UNKNOWN_CALLEE	pm_enable_active_timer	22
+pm_enable_active_timer:a4	UNKNOWN_CALLEE	pm_enable_active_timer	22
+pm_enable_active_timer:a5	NOT_READ
+pm_enable_dream_timer:a3	UNKNOWN_CALLEE	pm_enable_dream_timer	20
+pm_enable_dream_timer:a5	NOT_READ
+pm_enable_sleep_delay_timer:a3	UNKNOWN_CALLEE	pm_enable_sleep_delay_timer	20
+pm_enable_sleep_delay_timer:a4	UNKNOWN_CALLEE	pm_enable_sleep_delay_timer	20
+pm_enable_sleep_delay_timer:a5	NOT_READ
+pm_on_data_tx:a1	COPY	pm_tx_data_process	pm_on_data_tx@4 > 1e mv s1,a1
+pm_on_data_tx:a1	UNKNOWN_CALLEE	pm_tx_data_process	pm_on_data_tx@4 > 42
+pm_on_data_tx:a1	NO_BODY	wifi_rf_phy_enable	pm_on_data_tx@4 > pm_tx_data_process@76 > pm_check_state@2a > pm_dream@26
+pm_on_data_tx:a1	UNKNOWN_CALLEE	pm_dream	pm_on_data_tx@4 > pm_tx_data_process@76 > pm_check_state@2a > ec
+pm_on_data_tx:a1	UNKNOWN_CALLEE	pm_check_state	pm_on_data_tx@4 > pm_tx_data_process@76 > 50
+pm_on_data_tx:a1	USE	pm_tx_data_process	pm_on_data_tx@4 > 17c beqz s1,44 <.L1000>
+pm_on_data_tx:a1	USE	pm_tx_data_process	pm_on_data_tx@4 > 1a0 beqz s1,44 <.L1000>
+pm_on_data_tx:a1	USE	pm_tx_data_process	pm_on_data_tx@4 > 206 beqz s1,21e <.L1009>
+pm_on_data_tx:a1	USE	pm_tx_data_process	pm_on_data_tx@4 > 22c beqz s1,44 <.L1000>
+pm_on_data_tx:a1	USE	pm_tx_data_process	pm_on_data_tx@4 > 232 beqz s1,21e <.L1009>
+pm_on_data_tx:a1	USE	pm_tx_data_process	pm_on_data_tx@4 > 242 beqz s1,44 <.L1000>
+pm_on_data_tx:a2	UNKNOWN_CALLEE	pm_tx_data_process	pm_on_data_tx@4 > 42
+pm_on_data_tx:a2	NO_BODY	wifi_rf_phy_enable	pm_on_data_tx@4 > pm_tx_data_process@76 > pm_check_state@2a > pm_dream@26
+pm_on_data_tx:a2	UNKNOWN_CALLEE	pm_dream	pm_on_data_tx@4 > pm_tx_data_process@76 > pm_check_state@2a > ec
+pm_on_data_tx:a2	UNKNOWN_CALLEE	wifi_gpio_debug	pm_on_data_tx@4 > pm_tx_data_process@76 > pm_check_state@2a > pm_dream@142 > pm_set_state@2c > a
+pm_on_data_tx:a2	UNKNOWN_CALLEE	pm_check_state	pm_on_data_tx@4 > pm_tx_data_process@76 > 50
+pm_process_tim:a4	UNKNOWN_CALLEE	pm_process_tim	32
+pm_process_tim:a4	UNKNOWN_CALLEE	pm_process_tim	ae
+pm_process_tim:a4	UNKNOWN_CALLEE	pm_disable_sleep_delay_timer	pm_process_tim@12c > 1c
+pm_process_tim:a4	UNKNOWN_CALLEE	pm_disable_active_timer	pm_process_tim@160 > 14
+pm_rx_data_process:a5	NOT_READ
+pm_send_nullfunc:a5	NOT_READ
+pm_set_beacon_filter:a1	NOT_READ
+pm_sleep:a5	NOT_READ
+pm_tbtt_process:a5	NOT_READ
+pm_tx_data_done_process:a5	NOT_READ
+ppAMPDU2Normal:a2	NOT_READ
+ppAMPDU2Normal:a4	NOT_READ
+ppCheckTxAMPDUlength:a7	NO_BODY	roundup2	ppCheckTxAMPDUlength@2e
+ppDequeueTxDone_Locked:a4	NOT_READ
+ppEmptyDelimiterLength:a2	NOT_READ
+ppEmptyDelimiterLength:a7	NOT_READ
+ppGetTxframe:a5	NOT_READ
+ppProcTxDone:a2	NOT_READ
+ppProcessTxQ:a2	NOT_READ
+ppProcessTxQ:a5	NOT_READ
+ppProcessWaitingQueue:a3	NOT_READ
+ppProcessWaitingQueue:a5	NOT_READ
+ppRecordBarRRC:a3	NOT_READ
+ppRecordBarRRC:a4	NOT_READ
+ppRecycleAmpdu:a3	NOT_READ
+ppRecycleAmpdu:a4	NOT_READ
+ppRecycleRxPkt:a5	NOT_READ
+ppResumeTxAMPDU:a2	NOT_READ
+ppSearchTxQueue:a4	NO_BODY	__ctzsi2	ppSearchTxQueue@46
+ppTxPkt:a2	NOT_READ
+pp_coex_tx_request:a4	NOT_READ
+pp_post:a5	NOT_READ
+rcAmpduLowerRate:a5	NOT_READ
+rcClearCurAMPDUSched:a5	NOT_READ
+rcClearCurSched:a3	NOT_READ
+rcClearCurStat:a1	NOT_READ
+rcClearCurStat:a5	NOT_READ
+rcGetAmpduSched:a7	NO_BODY	wifi_assert	rcGetAmpduSched@2a
+rcLowerSched:a5	NOT_READ
+rcTxUpdatePer:a2	NOT_READ
+rcTxUpdatePer:a4	NOT_READ
+rcTxUpdatePer:a5	NOT_READ
+rcUpdateAckSnr:a4	NOT_READ
+rc_get_trc_by_index:a5	NOT_READ
+rx11NRate2AMPDULimit:a4	NOT_READ
+rx11NRate2AMPDULimit:a5	NOT_READ
+trc_SetTxAmpduState:a5	NOT_READ
+trc_isTxAmpduOperational:a4	NOT_READ
+trc_onPPTxDone:a4	NOT_READ
+wDev_AppendRxBlocks:a4	NO_BODY	wifi_assert	wDev_AppendRxBlocks@30
+wDev_DiscardFrame:a3	NOT_READ
+wDev_DiscardFrame:a4	NOT_READ
+wDev_DiscardFrame:a5	NOT_READ
+wDev_IndicateCtrlFrame:a4	NOT_READ
+wDev_IndicateFrame:a5	NOT_READ
+wDev_SnifferRxAmpdu:a2	UNKNOWN_CALLEE	wDev_SnifferRxAmpdu	30
+wDev_ftm_set_t1t4:a5	NOT_READ
+wDev_record_ftm_data:a4	NOT_READ
+wdev_bank_load:a5	NO_BODY	ets_backup_dma_copy	wdev_bank_load@6
+wdev_bank_store:a5	NOT_READ
+wdev_csi_hw_bug_check:a5	NOT_READ
+wdev_mac_sleep:a5	NOT_READ
+wdev_mac_special_reg_store:a4	NOT_READ
+wdev_mac_wakeup:a5	NOT_READ

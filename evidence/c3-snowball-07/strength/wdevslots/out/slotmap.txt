@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-0 ppCheckTxIdle
-4 pm_enable_disconnected_sleep_delay_timer
-8 pm_scale_listen_interval
-12 ppProcessLifeTime
+0 wDev_ProcessFiq
+4 pp_post
+8 rcUpdateTxDone
+12 rcUpdateTxDoneAmpdu2
 16 rcGetSched
 20 trc_isTxAmpduOperational
 24 trc_tid_isTxAmpduOperational
@@ -191,3 +191,7 @@
 756 pm_enable_beacon_monitor_timer
 760 pm_noise_check
 764 pm_update_by_connectionless_status
+768 ppCheckTxIdle
+772 pm_enable_disconnected_sleep_delay_timer
+776 pm_scale_listen_interval
+780 ppProcessLifeTime
