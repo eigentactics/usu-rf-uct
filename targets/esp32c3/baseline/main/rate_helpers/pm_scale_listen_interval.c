@@ -7,8 +7,14 @@
 
 extern uint32_t wifi_nvs_get_sta_listen_interval(void);
 extern void wifi_log(unsigned, unsigned, unsigned, const char *, ...);
-extern void pm_coex_pwr_update(void);
-extern uint32_t pm_on_sample_beacon(void);
+extern uint32_t pm_coex_pwr_update(void);
+/* Retail ends with pm_coex_pwr_update() (itself a tail call to an OS-adapter slot, so it returns
+ * that slot's a0) followed by a tail call to pm_on_sample_beacon with a0 untouched, and
+ * pm_on_sample_beacon returns its entry a0 on its early paths. The value reaches
+ * ic_update_listen_interval and so esp_wifi_update_listen_interval(), so it is declared and
+ * passed (snowball 07 api-sweep round: the coverage image's counter stores between the two calls
+ * changed it). It still compiles to a call and a bare tail call. */
+extern uint32_t pm_on_sample_beacon(uint32_t);
 
 /*
  * Round the configured listen interval (in 102400 us units) to the nearest
@@ -63,6 +69,5 @@ uint32_t pm_scale_listen_interval(void)
             g_pm.tbtt_update_pending = 1;
     }
 
-    pm_coex_pwr_update();
-    return pm_on_sample_beacon();
+    return pm_on_sample_beacon(pm_coex_pwr_update());
 }
