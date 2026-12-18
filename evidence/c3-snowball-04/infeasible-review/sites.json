@@ -1,0 +1,128 @@
+[
+ {
+  "body": "wapi_get_bssid",
+  "site": "0x4",
+  "test": "beqz a5,16 (a5 = a0, src)",
+  "never_taken_arm": "src NULL",
+  "class_": "NULL-arg"
+ },
+ {
+  "body": "wapi_get_bssid",
+  "site": "0x6",
+  "test": "beqz a1,16 (dst)",
+  "never_taken_arm": "dst NULL",
+  "class_": "NULL-arg"
+ },
+ {
+  "body": "wapi_set_bssid",
+  "site": "0xc",
+  "test": "beqz a1,1c (a1 = a0, bssid; reached only with gWapiSm set)",
+  "never_taken_arm": "bssid NULL",
+  "class_": "NULL-arg"
+ },
+ {
+  "body": "wapi_parse_wapi_ie",
+  "site": "0x14",
+  "test": "beqz a2,52 (out)",
+  "never_taken_arm": "out NULL",
+  "class_": "NULL-arg"
+ },
+ {
+  "body": "wapi_set_assoc_wapi_ie",
+  "site": "0x14",
+  "test": "bnez a1,1e (a1 = a0, ie)",
+  "never_taken_arm": "ie NULL",
+  "class_": "NULL-arg"
+ },
+ {
+  "body": "wapi_mk_mic.constprop.0.isra.0",
+  "site": "0x2c",
+  "test": "beqz a6,4c (a6 = wpa_crypto_funcs.hmac_sha256_vector)",
+  "never_taken_arm": "hmac_sha256_vector NULL",
+  "class_": "domain-clause"
+ },
+ {
+  "body": "wapi_sm_set_assoc_wapi_ie_default",
+  "site": "0x34",
+  "test": "bgeu a5,s5,14 (capacity < 24)",
+  "never_taken_arm": "capacity < 24",
+  "class_": "single-caller-constant"
+ },
+ {
+  "body": "wapi_sm_set_assoc_wapi_ie_default",
+  "site": "0x11e",
+  "test": "bgeu s5,a5,14a (written > capacity: assert hang)",
+  "never_taken_arm": "written > capacity",
+  "class_": "constant"
+ },
+ {
+  "body": "wapi_sm_set_assoc_wapi_ie_default",
+  "site": "0x14a",
+  "test": "bltz a5,14 (written negative)",
+  "never_taken_arm": "written < 0",
+  "class_": "constant"
+ },
+ {
+  "body": "wapi_sm_set_assoc_wapi_ie_default",
+  "site": "0x150",
+  "test": "beq a5,a4,17c (written == 24, else assert hang)",
+  "never_taken_arm": "written != 24",
+  "class_": "constant"
+ },
+ {
+  "body": "wapi_sm_wpi_crypt.part.0",
+  "site": "0x42",
+  "test": "bne s0,s5,60 (loop back: another full block)",
+  "never_taken_arm": "length >= 32",
+  "class_": "single-caller-constant"
+ },
+ {
+  "body": "wapi_derive_base_key",
+  "site": "0x2e",
+  "test": "bnez s3,5c (s3 = a1, hex_mode)",
+  "never_taken_arm": "hex_mode non-NULL",
+  "class_": "single-caller-constant"
+ },
+ {
+  "body": "wapi_derive_base_key",
+  "site": "0x7e",
+  "test": "beqz a0,98 (hexstr2bin result; inside the hex path)",
+  "never_taken_arm": "any outcome (site only on the hex path)",
+  "class_": "single-caller-constant"
+ },
+ {
+  "body": "wapi_sm_set_param",
+  "site": "0x0",
+  "test": "beqz a0,2e (sm)",
+  "never_taken_arm": "sm NULL",
+  "class_": "single-caller"
+ },
+ {
+  "body": "wapi_sm_set_param",
+  "site": "0xc",
+  "test": "bnez a1,1c (id != 0)",
+  "never_taken_arm": "id 0",
+  "class_": "single-caller-constant"
+ },
+ {
+  "body": "wapi_sm_set_param",
+  "site": "0x14",
+  "test": "beq a1,a5,28 (id == 3, after id > 2)",
+  "never_taken_arm": "id > 3",
+  "class_": "single-caller-constant"
+ },
+ {
+  "body": "wapi_sm_set_ap_wapi_ie",
+  "site": "0x3a",
+  "test": "beqz s2,40 (s2 = a1, ie)",
+  "never_taken_arm": "ie NULL",
+  "class_": "single-caller"
+ },
+ {
+  "body": "wapi_sm_set_ap_wapi_ie",
+  "site": "0x3e",
+  "test": "bnez s1,62 (s1 = a2, len)",
+  "never_taken_arm": "len 0",
+  "class_": "single-caller"
+ }
+]

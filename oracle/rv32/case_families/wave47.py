@@ -20,6 +20,10 @@ _BEYOND_SET_PARAM_ID = "parameter id outside 1-3: the only caller, wapi_parse_wa
 _BEYOND_SET_AP_IE = ("IE NULL or shorter than 22: the only caller chain, ieee80211_parse_wapi +0x58 via "
                      "wapi_set_ap_wapi_ie, passes the IE it checked non-NULL and ie[1] + 2 with ie[1] >= 20")
 
+_BEYOND_WPI_CRYPT = ("length other than 16: the only live caller, wapi_sm_wpi_encrypt from "
+                     "wapi_process_packet_type +0x54e (li a2,16 at +0x54a), passes 16; "
+                     "wapi_sm_wpi_decrypt has no caller")
+
 
 def _beyond(item, reason):
     import domain_label
@@ -38,6 +42,8 @@ def _wapi_domain(name, raw_args):
             return _BEYOND_SET_PARAM_ID
     if name == "wapi_sm_set_ap_wapi_ie" and (raw_args[1] == 0 or raw_args[2] < 22):
         return _BEYOND_SET_AP_IE
+    if name == "wapi_sm_wpi_crypt.part.0" and raw_args[2] != 16:
+        return _BEYOND_WPI_CRYPT
     return None
 
 
@@ -822,6 +828,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # wapi_parse_wapi_ie sets parameters 3, 1 and 2 (AKM, pairwise, group) with gWapiSm set.
         for pid, value in ((1, 0x400), (2, 0x400), (3, 0x1000), (3, 0x2000)):
             yield case((sm_obj, pid, value), [*base_writes])
+    if name == "wapi_sm_wpi_crypt.part.0":
+        # Message 1/2: wapi_sm_wpi_encrypt(iv = key announcement id, in = encrypted NMK, 16,
+        # KEK, out) decrypts one 16-byte block (SMS4-OFB).
+        for fill in (0x11, 0xa5):
+            yield case((bufs[0], bufs[1], 16, bufs[2], bufs[3], 0),
+                       [*base_writes, (bufs[0], bytes(range(fill, fill + 16))),
+                        (bufs[1], bytes((fill * 3 + i) & 0xff for i in range(16))),
+                        (bufs[2], bytes((fill + 7 * i) & 0xff for i in range(16)))])
     if name == "wapi_supplicant_key_neg_complete":
         # wapi_txcb calls it after a negotiation whose association IE was accepted, which needs
         # pairwise = group = 1024 (wapi_sm_set_assoc_wapi_ie_default).
