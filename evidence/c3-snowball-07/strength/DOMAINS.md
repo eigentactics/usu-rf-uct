@@ -162,9 +162,18 @@ Sites are retail offsets. "Case" refers to the wave31/wave42 family cases in `or
   - **The window:** 0x46 tests `on_channel` (+15) ≠ 0. The path then calls
     `pm_coex_schm_overall_period_get` (0x48), which calls the coex getters through adapter slots
     444/468.
-  - **Blocking:** with software coex enabled (a Wi-Fi + BLE coex build), those getters take
-    `coex_schm_lock` (`g_coa_funcs_p`+24, `a1` = -1, i.e. `portMAX_DELAY`). So `ppTask` can block
-    there while the lock is held elsewhere.
+  - **Blocking:** with software coex enabled (an application using BLE plus Wi-Fi, in domain), the
+    getters take `coex_schm_lock`. The adapter's `coex_schm_interval_get_wrapper` and
+    `coex_schm_curr_period_get_wrapper` call libcoexist `coex_schm_interval_get` and
+    `coex_schm_curr_period_get`, and each calls `coex_schm_lock` at its entry (+0x6).
+    - Retail binds `coex_schm_lock` to ROM (`rom.ld`, 0x400018e8). The ROM body loads
+      `g_coa_funcs_p`+24 and calls it with `a1` = -1 (rev0 0x4004567a–0x4004567e, rev3
+      0x40045ea6–0x40045eaa, rev101 0x40047a66–0x40047a6c). The flash copy does the same at
+      0x18–0x1e.
+    - `g_coa_funcs_p`+24 is `_semphr_take` = `esp_coex_common_semphr_take_wrapper`
+      (`components/esp_coex/esp32c3/esp_coex_adapter.c`). For `block_time_tick` =
+      `OSI_FUNCS_TIME_BLOCKING` (0xffffffff) it calls `xSemaphoreTake(semphr, portMAX_DELAY)`.
+    - So `ppTask` can block there while another task holds the coex schedule lock.
   - **The writer:** meanwhile the `esp_timer` task (priority 22) may run `cnx_obss_scan_timeout` →
     `cnx_obss_scan` → `scan_start` → `scan_pm_offchan` → `pm_offchan_ready_or_defer` →
     `pm_off_channel`. With `started` set it clears +15 at 0xc8.
