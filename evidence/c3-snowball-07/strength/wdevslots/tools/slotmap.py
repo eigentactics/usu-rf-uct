@@ -15,7 +15,10 @@ for l in sys.stdin:
     if not m or 'R_RISCV' in l: continue
     a, op, args = m.groups(); x = [t.strip() for t in args.split('#')[0].split(',')]; pend = None
     if op == 'mv' and x == ['a5', 'a0']: base = {'a5': 0}; continue
-    if op in ('mv', 'addi') and x[0] == x[1] and (op == 'mv' or len(x) == 3): pend = x[0]; continue
+    if op == 'mv' and x[0] == x[1]: pend = x[0]; continue
+    if op == 'addi' and len(x) == 3 and x[0] == x[1] and x[0] not in base: pend = x[0]; continue
+    # addi on a table base is a base advance (e.g. `addi a5,a5,768`), not a %lo materialisation
+    # (review 23): wdev_funcs_init never builds a symbol address in a base register.
     if op == 'addi' and len(x) == 3 and x[1] in base: base[x[0]] = base[x[1]] + int(x[2]); val.pop(x[0], None); continue
     if op == 'sw':
         mm = re.match(r'(-?\d+)\((\w+)\)', x[1])

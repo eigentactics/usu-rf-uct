@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# No lemma W site is rejected. The reader set and all 21 load addresses (7 per revision) reproduce.
+# Rejected evidence (fix before reuse; the conclusion does not depend on it):
+proofs/.../wdevslots/out/slotmap.txt offsets +0,+4,+8,+12 (wrong symbols) and missing +768..+780: tools/slotmap.py misreads `addi a5,a5,768` as a %lo materialisation
+proofs/.../wdevslots/out/escapes-rev*.tsv slot-4 rows: callee should be pp_post, not pm_enable_disconnected_sleep_delay_timer (re-checked: pp_post a5 not read)
+proofs/.../wdevslots/tools/firstuse.py "DEAD" verdicts on paths past switch jr or indirect calls (esf_buf_alloc, esf_buf_recycle, pm_* timer helpers, wDev_SnifferRxAmpdu): unsound path handling; re-checked: cleared by callee prototypes

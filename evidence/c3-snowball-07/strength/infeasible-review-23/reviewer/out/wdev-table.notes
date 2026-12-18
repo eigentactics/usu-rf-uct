@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+LABEL 00000000 <wdev_funcs_init>:
+LABEL 00000062 <.L480>:
+LABEL 0000006a <.L481>:
+CTRL 72 beqz ['a4', '7c <.L483>']
+LABEL 0000007c <.L483>:
+CTRL 7e beqz ['s0', '8b6 <.L488>']
+LABEL 00000092 <.L485>:
+CTRL 8b2 j ['62 <.L480>']
+LABEL 000008b6 <.L488>:
+CTRL 8ba j ['92 <.L485>']

@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ~/scratch/infeasible-review-23/proofs/  (2026-12-18)
+
+LEMMA W: TRUE (reader set), with two wording caveats below.
+
+ROM readers found (whole-ROM interprocedural dataflow, tools/slotflow.py; out/readers.tsv):
+  slot  flash body (wdev_funcs_init)  readers (identical in rev0, rev3, rev101)
+  +196  ppCalTxAMPDULength            ppProcessTxQ (1 load, 1 call)
+  +200  ppResortTxAMPDU               lmacEndFrameExchangeSequence (2 loads, 2 calls), ppTask (1)
+  +216  ppProcTxSecFrame              ppTxPkt (1)
+  +224  ppEnqueueTxDone               lmacTxDone (1)
+  +344  ppAssembleAMPDU               ppCalTxAMPDULength (1)
+  Each read is lw of the slot from a register holding exactly the table pointer (table+0)
+  and the loaded value is used only as the jalr target (no other use, no store, no arg).
+  No missing readers. No partial/indexed/advanced-pointer reads anywhere in ROM.
+
+Table-pointer loads: 333 / 326 / 317 (rev0/rev3/rev101), all `lw rd,-1704(lui 0x3fce0)`.
+  rev101 has 319 `-1704(` displacements; the 2 extra (r_lld_cca_chan_sel_1/2) are
+  r_ip_funcs_p+0x1000-1704, not the slot.  No store to the slot or into the table in ROM.
+  No spill, no memory escape, no return of the pointer, no ROM->ROM argument escape,
+  no derived arithmetic, no data word anywhere in the ROM images equal to 0x3fcdf958 or
+  its IBUS alias.
+
+Escapes into argument registers: 91/88/65 call sites (102 distinct flash-callee/register
+  pairs over the 3 revisions) — every one is a call or tail call THROUGH a table slot, i.e.
+  into flash libpp, with the stale table pointer left in a non-target register.
+
+Caveat 1 (wording "Flash code never reads the table"):
+  - TRUE for the table contents: no flash code in the 19 esp32c3 archives loads through
+    the table pointer.  Only wdev.o references pp_wdev_funcs: wdev_funcs_init (store
+    calloc result, fill 196 slots straight-line; +196/+200/+216/+224/+344 unconditional)
+    and wdev_funcs_deinit (reads the SLOT to pass the pointer to osi free, then zeroes it).
+  - But the escaped pointer IS used by flash in one case: rev0 and rev3 ppMapTxQueue
+    calls slot +328 (pm_on_data_tx) with the table pointer in a1; flash pm_on_data_tx
+    tail-calls pm_tx_data_process(a0, a1) whose 2nd parameter is real (mv s1,a1;
+    beqz s1 at 0x17c/0x1a0/0x206/0x22c/0x232/0x242).  The flash body treats the non-NULL
+    table pointer as "true".  No dereference, so the lemma's slot-reader set is
+    unaffected, but any claim that all 97 escape pairs are dead in the callee is FALSE
+    for pm_on_data_tx:a1 (rev0/rev3).  (rev101 passes it in a2 there: dead.)
+  - All other pairs: not read (82) or reach only callees whose prototypes cannot read the
+    register (osi _mutex_lock/_mutex_unlock/_free/_timer_disarm/_esp_timer_get_time/
+    _wifi_malloc/_coex_status_get/_wifi_pm_sleep_lock_acquire; memcpy; __ctzsi2;
+    ROM roundup2/ets_backup_dma_copy write or ignore the reg; wifi_assert (4 args;
+    wifi_log va_start spills a7 only); wifi_gpio_debug hook; mesh
+    esp_mesh_pm_tx_data_process -> pm_check_state, a1/a2 not read on any path).
+
+Caveat 2 (wording "Each loads the slot and calls it directly"):
+  rev101 ppTask's +200 call site at 0x40042e26 is a join: the same jalr calls either
+  slot +176 or +200 depending on path.  Still a direct call of the loaded slot.
+
+Control: controls/planted.dis appended to rev3 (10 planted ROM-style readers: pointer
+  loaded with base set before two calls, spilled, reloaded, moved to s-reg across a call;
+  advanced pointer (+200 then 24(.)); passed as argument; returned by getter; stored to a
+  global and reloaded elsewhere; slot ADDRESS passed as argument and loaded in callee;
+  partial lhu overlapping +224).  All 10 detected as HIT reads (controls/flow-planted.tsv).
