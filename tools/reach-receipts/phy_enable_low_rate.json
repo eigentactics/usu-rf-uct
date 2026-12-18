@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "phy_enable_low_rate",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_feature.o",
+  "section": ".text.phy_enable_low_rate",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "c1e92ef4893a56076d59ad192d20995d497ada9a85e19bdef7ca7157e3231fe9",
+   "caller": "hal_mac_enable_low_rate",
+   "site": null,
+   "workload": "c3-snowball-05/phy-local-lr-trace-20261218T020149",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-05/phy-local-lr-trace-20261218T020149/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

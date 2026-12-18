@@ -1,0 +1,25 @@
+{
+ "ble_peer": null,
+ "channel": 1,
+ "images": {
+  "removed-plain": "04f4ac016118a754b4d50efabe219d67a4808c4a0ca1cbfc434596c1ae106455",
+  "retail": "34d0aad5dc6df77015ff0b3b4a255b1942ee659425d21db101d4d83edc420204",
+  "source": "c1e92ef4893a56076d59ad192d20995d497ada9a85e19bdef7ca7157e3231fe9"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "open-sta-no-connect",
+ "softap_client": false,
+ "workload_flags": [
+  "phy-local",
+  "wifi-sta-no-connect",
+  "channel=1",
+  "wifi-tx<=10dBm",
+  "phy-antenna-api(default config, no GPIO)",
+  "wifi-csi-config(no callback)",
+  "passive-scan-ch1",
+  "lr-session(protocol 11b/g/n+LR, passive scan)",
+  "archive-out(default list: libphy out)",
+  "wrap-trace=libphy candidates+first-caller (IDF-overridden names excluded)",
+  "tail-chains"
+ ]
+}

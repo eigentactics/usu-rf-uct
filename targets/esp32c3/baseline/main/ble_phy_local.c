@@ -15,7 +15,8 @@
  *     on and off (no receive callback is registered and nothing is printed from frames);
  *   - one passive scan of channel 1; no scan result is read;
  *   - a 20 s idle period with Wi-Fi on, for the PHY's periodic tracking;
- *   - Wi-Fi stop and deinit, then a second Wi-Fi start/stop cycle (PHY disable and re-enable).
+ *   - Wi-Fi stop and deinit, then a second Wi-Fi session with the station's protocol set to
+ *     11b/g/n plus LR (Espressif long range) before start, one passive scan, and stop/deinit.
  *
  * Console markers, compared between images by tools/ble-board-pair.py --adv-only
  * --pass-marker phy_local:
@@ -68,12 +69,14 @@ static bool radio_rule(const char *when)
     return ok;
 }
 
-static bool wifi_up(void)
+static bool wifi_up(bool long_range)
 {
     wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
     return step("wifi_init", esp_wifi_init(&init)) &&
            step("wifi_storage", esp_wifi_set_storage(WIFI_STORAGE_RAM)) &&
            step("wifi_mode_sta", esp_wifi_set_mode(WIFI_MODE_STA)) &&
+           (!long_range || step("wifi_protocol_lr", esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B |
+                                WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N | WIFI_PROTOCOL_LR))) &&
            step("wifi_start", esp_wifi_start()) &&
            step("wifi_max_tx", esp_wifi_set_max_tx_power(PHY_LOCAL_MAX_TX_QDBM)) &&
            step("wifi_channel", esp_wifi_set_channel(PHY_LOCAL_CHANNEL, WIFI_SECOND_CHAN_NONE)) &&
@@ -118,11 +121,14 @@ static void phy_steps(void)
 void c3_phy_local(void)
 {
     if (step("event_loop", esp_event_loop_create_default())) {
-        if (wifi_up()) {
+        if (wifi_up(false)) {
             phy_steps();
         }
         wifi_down();
-        if (failures == 0 && wifi_up()) {
+        if (failures == 0 && wifi_up(true)) {
+            /* The second session enables 802.11 LR (Espressif long range) for the station. */
+            step("lr_scan", esp_wifi_scan_start(&(wifi_scan_config_t){.channel = PHY_LOCAL_CHANNEL,
+                                                 .scan_type = WIFI_SCAN_TYPE_PASSIVE}, true));
             vTaskDelay(pdMS_TO_TICKS(2000));
         }
         wifi_down();
