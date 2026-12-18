@@ -43,7 +43,8 @@ stems_c="coex_schm_flexible_period_get coex_schm_flexible_period_set coex_schm_g
 stems_e="esp_coex_external_set esp_coex_external_stop esp_coex_external_set_wire_type ic_set_extern_coex
 ic_stop_extern_coex hal_clr_extern_pti hal_coex_set_wait_time hal_disable_extern_coex hal_enable_extern_coex
 hal_set_extern_coex_gpio hal_set_extern_pti"
-romov_only="coex_hw_timer_set;coex_hw_timer_disable"
+# COEX_ROMOV_ONLY (optional) replaces set d's override list; the default is unchanged.
+romov_only=${COEX_ROMOV_ONLY:-"coex_hw_timer_set;coex_hw_timer_disable"}
 
 layer() {  # layer SET -> path of the sdkconfig file for that set
     local file=$out/sdkconfig-$1

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "coex_schm_unlock",
+ "body": {
+  "archive": "libcoexist.a",
+  "archive_sha256": "f0d97c7cd5bbad8d242c0c2decbd63414e968d6c24225b474de3d324fdab1ed5",
+  "member": "coexist_scheme.o",
+  "section": ".coexiram.2",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "96fdd899de8ceb5fb0b29a7e04397b271434bb119a2fef52695726fba793a062",
+   "caller": "coex_schm_register_callback",
+   "site": null,
+   "workload": "c3-snowball-07/coex-romov-6-20261218T234521",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/coex-romov-6-20261218T234521/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

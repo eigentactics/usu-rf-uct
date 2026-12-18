@@ -1,0 +1,44 @@
+{
+ "schema": "c3-snowball-dispositions/1 (superseding record)",
+ "archive": "libcoexist.a",
+ "date": "2026-12-18",
+ "supersedes": "evidence/c3-snowball-03/dispositions.json (blocked-rom-equiv entries)",
+ "bodies": {
+  "coex_core_pti_get": {
+   "was": "blocked-rom-equiv",
+   "now": "whole",
+   "equivalence": "evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md (rom_override.py TRIAGE_04_EQUAL; boot-time allocation failure out of domain, coordinator ruling 2026-12-18)",
+   "reach": "evidence/c3-snowball-07/coex-romov-6-20261218T234521 (C3_ROM_OVERRIDE_ONLY coex-station round, coverage image; first caller coex_pti_get)"
+  },
+  "coex_core_request": {
+   "was": "blocked-rom-equiv",
+   "now": "whole",
+   "equivalence": "evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md (rom_override.py TRIAGE_04_EQUAL; boot-time allocation failure out of domain, coordinator ruling 2026-12-18)",
+   "reach": "evidence/c3-snowball-07/coex-romov-6-20261218T234521 (C3_ROM_OVERRIDE_ONLY coex-station round, coverage image; first caller coex_wifi_request)"
+  },
+  "coex_core_status_get": {
+   "was": "blocked-rom-equiv",
+   "now": "whole",
+   "equivalence": "evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md (rom_override.py TRIAGE_04_EQUAL; boot-time allocation failure out of domain, coordinator ruling 2026-12-18)",
+   "reach": "evidence/c3-snowball-07/coex-romov-6-20261218T234521 (C3_ROM_OVERRIDE_ONLY coex-station round, coverage image; first caller coex_status_get)"
+  },
+  "coex_schm_interval_set": {
+   "was": "blocked-rom-equiv",
+   "now": "whole",
+   "equivalence": "evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md (rom_override.py TRIAGE_04_EQUAL; boot-time allocation failure out of domain, coordinator ruling 2026-12-18)",
+   "reach": "evidence/c3-snowball-07/coex-romov-6-20261218T234521 (C3_ROM_OVERRIDE_ONLY coex-station round, coverage image; first caller coex_schm_interval_set_wrapper)"
+  },
+  "coex_schm_lock": {
+   "was": "blocked-rom-equiv",
+   "now": "whole",
+   "equivalence": "evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md (rom_override.py TRIAGE_04_EQUAL; boot-time allocation failure out of domain, coordinator ruling 2026-12-18)",
+   "reach": "evidence/c3-snowball-07/coex-romov-6-20261218T234521 (C3_ROM_OVERRIDE_ONLY coex-station round, coverage image; first caller coex_schm_register_callback)"
+  },
+  "coex_schm_unlock": {
+   "was": "blocked-rom-equiv",
+   "now": "whole",
+   "equivalence": "evidence/c3-snowball-07/romequiv/PAIRS-coex-6.md (rom_override.py TRIAGE_04_EQUAL; boot-time allocation failure out of domain, coordinator ruling 2026-12-18)",
+   "reach": "evidence/c3-snowball-07/coex-romov-6-20261218T234521 (C3_ROM_OVERRIDE_ONLY coex-station round, coverage image; first caller coex_schm_register_callback)"
+  }
+ }
+}
