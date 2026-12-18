@@ -18,7 +18,7 @@ ESP-IDF reference files and the ROM fields. Whole bodies keep only their caller 
   Their reach needs mesh running, which means a two-node mesh for most of them.
 - 28 bodies have no caller at all (below).
 
-## Proposed: no-c3-caller, 28 bodies (`dispositions.json`, `reloc-search.txt`)
+## no-c3-caller, 28 bodies (approved 2026-12-18) (`dispositions.json`, `reloc-search.txt`)
 
 - `reloc-search.txt` (`evidence/c3-snowball-04/reloc_search.py`): 0 relocations in any section of the
   17 pinned C3 archives name any of the 28 bodies or their own sections. The data-table controls
@@ -27,3 +27,13 @@ ESP-IDF reference files and the ROM fields. Whole bodies keep only their caller 
 - The census finds no ESP-IDF reference in `components/` or `examples/` for any of them, no C3 ROM
   linker-script line and no ROM ELF symbol.
 - 20 are candidate+strong and 8 are candidate+partial.
+
+## Open
+
+- `esp_mesh_remove_nonassociated_children`: its pool, regenerated with the manifest seed, still lacks
+  both outcomes at 0x17c and 0x1a6. regress reports `infrastructure_failure`; this is an open
+  infrastructure item.
+- Strength (coordinator ruling, option b): the class A/B site proofs go to independent review as
+  infeasible_sites entries only. Bodies are promoted one at a time, after their remaining both-ways
+  coverage is checked against their real callers. The 263 "other" one-way sites wait until after
+  that review.
