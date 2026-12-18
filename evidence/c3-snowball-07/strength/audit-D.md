@@ -1,3 +1,7 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
 # Domain audit D: ppAddTimCount, ppCalTxAMPDULength, ppResortTxAMPDU, ppProcessLifeTime, rcReachRetryLimit
 
 Two-way sites only. I worked out case indices from the generators: wave41.py for the first four functions and wave31.py for rcReachRetryLimit. The counts match the edges files (29/20/31/24/23).

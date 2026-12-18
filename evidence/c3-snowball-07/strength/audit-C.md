@@ -1,3 +1,7 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
 # Domain audit C: pm_coex_recalculate_wifi_time_slice, pm_coex_separate_connectionless_window, pm_coex_tbtt_process, pm_tbtt_process
 
 Scope: only sites the edges files show reached both ways. Case indices are from the edges files; I checked them against the generator order (wave31.py:670 and wave42.py:297, 692, 1085). "Proof candidate" means no in-domain input reaches the arm. "New case" means the arm is reachable in domain but no existing in-domain case reaches it.

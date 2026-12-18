@@ -1,3 +1,7 @@
+<!--
+SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+-->
 # Counted-arm domain audit B: ppRxFragmentProc, wDev_IndicateAmpdu, wDev_AppendRxBlocks, esf_buf_alloc_dynamic
 
 Only sites the edges files show reached both ways are listed. Single-arm sites are skipped: esf 0x1d6, AppendRxBlocks 0xc0, RxFragmentProc 0x404, IndicateAmpdu 0x6c.
