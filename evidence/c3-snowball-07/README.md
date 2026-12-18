@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# ESP32-C3 snowball 07: libpp.a, batch 1 and the feature batch
+# ESP32-C3 snowball 07: libpp.a, batch 1, the feature batch, traced rounds and batch 3
 
 `libpp.a` (cc2a0cf5) has 920 bodies. Before this batch 480 were outstanding:
 - 459 `candidate`: 334 linked-reach-unshown, 89 reach-unclear, 31 rom-bound, 3 not-linked,
@@ -162,6 +162,77 @@ is not used. The app-ab bootloader and partition table were flashed, and the rer
   even with maximum modem sleep and ROM override; open.
 - **Pass-through bodies** in these workloads (for example wdev_csi_rx_process) are uninstrumented
   by coverage. A traced round of the same workloads is the next step.
+
+## Traced rounds (17 bodies)
+
+The same pp-features (WPA2) and coex-station workloads ran again with `tools/wrap_trace.py`
+trampolines over libpp's pass-through bodies. Coverage cannot instrument those bodies.
+
+| Round | Wrapped | Seen | Attributable | New libpp `whole` |
+|---|---:|---:|---:|---:|
+| `libpp-feat-trace-wpa2-20261218T113852` | 51 | 15 | 12 | 12 |
+| `libpp-coex-trace-wpa2-20261218T114119` | 48 | 9 | 6 | 5 (+1 shared) |
+
+In both rounds retail and traced passed with identical lists, and the control `phy_11p_set` stayed
+empty.
+
+New `whole` bodies:
+- wdev_csi_rx_process;
+- pm_send_probe_start and pm_send_probe_stop;
+- the beacon-offset check, reset and deinit;
+- ic_beacon_offset_configure;
+- pm_enable_dream_timer;
+- pm_beacon_add_loss_counter, pm_beacon_add_total_counter and pm_beacon_monitor_tbtt_stop;
+- pm_coex_set_reconnect_policy;
+- four ROM-independent coex scheme handlers: pm_coex_schm_process, pm_coex_schm_process_restart,
+  pm_coex_recalculate_wifi_time_slice and pm_coex_separate_connectionless_window;
+- pm_coex_restart_timeout_process.
+
+## Batch 3: dispositions (proposal, `dispositions.json`)
+
+There are 200 proposals: 198 `no-c3-caller` and 2 `gpio-debug-only`. The ledger keeps them as
+`candidate`; the coordinator decides how to record them.
+
+`reloc_graph.py` reads every relocation in all 17 pinned C3 archives and attributes each one to the
+symbol covering its offset. A reference from a shared section (libpp's `.wifi0iram.N`, callback
+tables) therefore names its function or table. Known positives are found:
+- `sms4_encap`, from table `sms4`;
+- `agg_cli_init`, from table `bt_mesh_agg_cli_cb`;
+- `wapi_get_bssid`;
+- `hal_beacon_ie_crc_set`, from `wdev_mac_special_reg_load` through a `.wifi0iram` section;
+- `sc_PackCallback`.
+
+`reloc-graph.json` lists every candidate's referrers. A body is `no-c3-caller` when all of these
+hold:
+- it has no ROM linker-script line and no ROM ELF symbol;
+- no C3 ESP-IDF source references it;
+- no image this lane built links it (the cumulative diagnostic with and without light sleep and
+  ROM override, pp-features, coex-station);
+- every referrer is itself in the set. The set is closed under referrers.
+
+The proposals break down as:
+- **194 have no referrer at all.** Where ESP-IDF names a body only in other chips' ROM linker
+  scripts (ESP32-C2, C5, C6, C61, S31, ...), each entry lists those files.
+- **4 are dead chains.** Each one's only referrer is a referrer-less body in the set:
+  - bb_intr_handl ← ic_bb_check_noise_init
+  - rc_get_G6M_sched ← ic_get_G6M_sched
+  - trc_get_80211_tx_rate_config ← ic_get_80211_tx_rate_config
+  - tsf_hal_set_counter_value ← tsf_hal_set_time
+- **`rotr`:** the only ESP-IDF match is wpa_supplicant's own `static inline rotr` in `aes_i.h`,
+  a different function.
+- **2 are `gpio-debug-only`** (wifi_set_gpio_debug_cb, wifi_gpio_debug_max_event_get). Their only
+  caller is `esp_coex/src/coexist_debug.c` (CONFIG_ESP_COEX_GPIO_DEBUG), whose init returns early on
+  the C3. This is the same ruling as snowball 03.
+
+## What is left (192 candidates besides the 200 proposals)
+
+| Group | Bodies | Next step |
+|---|---:|---|
+| linked, never called by the workloads so far | 104 | lmac error paths, FTM, LR/11b rates, PMF mgmt decryption, TBTT/TSF, ROM-dispatched handlers (open debt above) |
+| ROM-linked (ROM linker script or ROM ELF symbol) | 44 | blocked on the ROM-equivalence ruling unless an override image reaches them |
+| behind public or internal Wi-Fi APIs | 35 | an API-sweep phase: rate configuration, promiscuous filters, sleep parameters, mac sleep, TX-done callback, listen-interval update |
+| mesh | 7 | a mesh workload (needs a second board?) |
+| internal APIs with no ESP-IDF caller | 2 | esp_mesh_set_6m_rate, esp_wifi_enable_easy_fragment: the API sweep |
 
 ## For the coordinator: out-of-fence candidates
 
