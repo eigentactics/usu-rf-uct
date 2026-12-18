@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading proofs/ (2026-12-18)
+Target: libpp.a cc2a0cf5... pm_coex.o pm_coex_recalculate_wifi_time_slice, assert arm 0xae (falls to 0xb0..0xd2: wifi_log + self-loop)
+
+What 0xae tests: a0 returned by g_osi_funcs_p->+472. Offset computed with the
+compiler from wifi_os_adapter.h: +472 = _coex_schm_get_phase_by_idx
+(+400 = _coex_status_get, +440 = _coex_schm_interval_get, +444 = _coex_schm_curr_period_get).
+Called with a0 = 0 -> coex_schm_get_phase_by_idx(0) (libcoexist f0d97c7c coexist_scheme.o).
+It returns NULL in three cases:
+  (a) coex_schm_lock() != 0  (lock fails)
+  (b) coex_schm_env+0 (current scheme table) == NULL
+  (c) idx(0) >= table[0] (phase count == 0)
+otherwise table + 2 + 4*idx.
+
+Guard: 0x28 exits unless coex_status_get(COEX_STATUS_GET_WIFI_BITMAP=1) != 0, i.e.
+any of env +8/+10/+56/+60 non-zero (bitmap_get, no lock) AND ROM coex_core_status_get != 0.
+
+(b) AGREE: never NULL once counters are non-zero.
+  - env+0 is initially NULL (.data zeros, no relocs).
+  - Writers of +0: coex_schm_init 0x64 (coex_schm_all_default) and 103 stores in
+    coex_schm_status_change, each a coex_schm_* table address (checked by
+    tools/check.py stores). The first store (0x18) is unconditional, before any branch.
+  - Counter writers (sh to +6/+8/+10/+56/+60): only status_bit_set (sets) and
+    status_bit_clear (clears). In bit_set every store sets s0=1, and status_change runs
+    before unlock (0x66-0x74).
+  - Nothing else references coex_schm_env/env_ptr in the 17 pinned archives (only
+    coexist_scheme.o and coexist_param.o; check.py refs). ROM rev0/rev3/rev101 touch
+    coex_schm_env_ptr only in coex_schm_lock/unlock (read +16) and
+    coex_schm_interval_set (write +12). The three revisions are semantically identical.
+  - +16 (sem) written only by init, and only when it was NULL. Lock with NULL sem returns 259,
+    so counters can't be set without a semaphore. coex_schm_deinit has no references
+    and only calls timer_done on +32. coex_core_deinit is `li a0,0; ret`.
+(c) AGREE: 106 rodata tables (103 stored + 3 *_wifi_default that are never stored),
+    counts {1:12, 2:58, 3:28, 5:8}, sizes consistent; idx is the constant 0.
+    Caveat: the tables are WEAK symbols, so an app-provided strong definition could change
+    them. That is a link-time choice, not public API, so it is out of domain.
+(a) DISAGREE. The bullet "a portMAX_DELAY take can't fail (INCLUDE_vTaskSuspend=1)"
+    is false in the shipped config: FreeRTOSConfig.h:214 INCLUDE_xTaskAbortDelay 1.
+    coex_schm_lock = ROM 0x400018e8 (esp32c3.rom.ld:944), which calls g_coa_funcs +24 =
+    esp_coex_common_semphr_take_wrapper(sem, 0xffffffff) -> xSemaphoreTake(portMAX_DELAY).
+    If the semaphore is held (by BT status_bit_set/clear, the coex timer callback, or
+    another Wi-Fi path) and a task calls xTaskAbortDelay() on the blocked caller,
+    eTaskGetState returns eBlocked (tasks.c: suspended list + event item in a list).
+    ucDelayAborted then makes xTaskCheckForTimeOut return pdTRUE, and
+    xQueueSemaphoreTake returns errQUEUE_EMPTY (0). The lock returns -1, get_phase_by_idx
+    returns NULL, and 0xae falls into the assert.
+    That needs coex active (BT+Wi-Fi, so status_get != 0), contention on the schm
+    semaphore, and xTaskAbortDelay (public FreeRTOS API, enabled by default) on the task
+    running scan_op_end -> pm_coex_update_wifi_time_slice_state -> recalc.
+    Under the domain's "concurrency" and "public-API use", the arm is reachable.
+
+VERDICT: 0xae REJECTED as "never taken". The table/env-pointer half of the argument is
+sound. The lock half is not.
+Pure-default build note: without BT, CONFIG_ESP_COEX_SW_COEXIST_ENABLE is off, so
+coex_status_get_wrapper returns 0 and the function exits at 0x28. The claim would hold
+in that configuration only. The domain explicitly admits BLE+Wi-Fi coex configurations.
+Controls: all fire (see control/): NULL store in status_change, a count-0 table and a
+foreign writer of coex_schm_env.
