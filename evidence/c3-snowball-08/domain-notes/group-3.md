@@ -105,12 +105,54 @@ The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 
     esp_mesh_set_ap_authmode +0x12 `sw a0,200(a5)`. Open and non-open are both in domain;
   - the rest is LOG.
   - Promotable now.
-- **Parked on a ruling: esp_mesh_set_type 0x9a, esp_mesh_get_subnet_nodes_num 0xd4,
-  esp_mesh_ps_get_duties 0xd0** (NWK-TASK). None of these has an internal caller, so the
+- **esp_mesh_set_type 0x9a, esp_mesh_get_subnet_nodes_num 0xd4, esp_mesh_ps_get_duties 0xd0**
+  (NWK-TASK): **in domain**, by the coordinator's ruling of 2026-12-18. Application callbacks that
+  run on the network task, such as the IE crypto callbacks, may call public mesh APIs. Retail
+  already counts these arms both ways, so the three bodies are promotable once their other arms
+  (below) are noted. Background: None of these has an internal caller, so the
   "on the network task" arm needs application code running on that task. The only such code is an
   application-supplied mesh IE crypto callback (esp_mesh_set_ie_crypto_funcs), and nothing documents
   calling these APIs from it. Their other arms are in domain: 0x10 STARTED or INITED, 0x64 PTR,
   0x76 NWK-INITED, and LOG.
+- Ruling of 2026-12-18 (MBOX-RACE): a mesh mailbox handle that is NULL because of a deinit race is
+  in domain. Concurrency and deinit races are in domain, as in the ESP_ERR_WIFI_NOT_INIT ruling.
+  Queue-full returns from the OS adapter (queue send with timeout 0 != pdPASS) are in domain under
+  the queue-full ruling.
+- **esp_mesh_push_to_ack_state_queue** (mesh_schedule.o):
+  - 0x8 is in review 07;
+  - 0x70 (`lw` mbox .LANCHOR6, NULL?) is MBOX-RACE: esp_mesh_tx_task_init creates the mbox
+    (esp_mesh_create_mbox), mesh_tx_task_deinit +0x16a zeroes it, and the caller is mesh_tx_cb
+    (the TX-done callback);
+  - 0xb4 (`bne ret,1`, osi +108 queue send with timeout 0): queue full is in domain;
+  - the rest is LOG.
+  - Promotable once review 07 is approved.
+- **esp_mesh_push_to_xmit_state_queue** (mesh.o):
+  - 0x8 is in review 07;
+  - 0x72 (mesh_xmit_state_mbox, .LANCHOR33) is MBOX-RACE: esp_mesh_start creates it (+0x19c) and
+    esp_mesh_stop frees and zeroes it (+0x4a4/+0x4ac);
+  - 0xb8: queue full is in domain;
+  - the rest is LOG.
+  - Promotable once review 07 is approved.
+- **esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties** (public):
+  - 0x10 is STARTED;
+  - 0x64 (`bnez a0`, a0 = the application's out-pointer) is PTR;
+  - 0xd4/0xd0 are NWK-TASK (in domain, see above);
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_set_type** (public):
+  - 0x10 is INITED;
+  - 0x76 is NWK-INITED;
+  - 0x9a is NWK-TASK;
+  - the rest is LOG.
+  - Promotable now.
+- **esp_mesh_push_to_rx_queue** (mesh_wifi.o):
+  - 0xa is in review 07;
+  - 0x76 (rx mbox NULL) is MBOX-RACE;
+  - 0xd0: queue full is in domain;
+  - 0xbc (`bltu 63, osi+120(mbox)`, messages waiting > 63): esp_mesh_rx_task_init +0x3a creates
+    this mbox (.LANCHOR0, mesh_wifi.o) with depth 64, so the arm means "the queue is full". That
+    is in domain under the queue-full ruling.
+  - Promotable once review 07 is approved.
 
 ## Open in this group
 

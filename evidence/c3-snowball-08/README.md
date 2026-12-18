@@ -107,3 +107,12 @@ esp_mesh_set_ap_password.
   g_mesh_is_root, g_is_mesh_inited and is_nwk_running.
 - Graded with regress.py at 307bdb27, after narrowing five verify.py exemption entries to the
   sites that are still one-way (all reviewed infeasible); see that commit.
+
+## Promotions: 3 more bodies partial -> strong (2026-12-18)
+
+esp_mesh_get_subnet_nodes_num, esp_mesh_ps_get_duties and esp_mesh_set_type.
+- Their "called on the mesh network task" arm is in domain by the coordinator's ruling of
+  2026-12-18: application callbacks that run on that task may call public APIs.
+- The other arms are in `domain-notes/group-3.md` (STARTED, INITED, NWK-INITED, PTR, LOG).
+- Graded at b16cc931, after narrowing three verify.py exemption entries to the sites that are still
+  one-way (all reviewed infeasible).
