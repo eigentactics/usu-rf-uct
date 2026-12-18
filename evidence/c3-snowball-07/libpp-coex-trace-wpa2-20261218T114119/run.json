@@ -1,0 +1,19 @@
+{
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "retail": "0b129ea4fa0b23989f813ec08d80d20bc3b34e9cfe24c6b65a3c2f9e8b874030",
+  "source": "dcf679d17af5258a5b477f56f7ac8d5f483dcb127436eda0d7e3ca4ab7092f87"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload_flags": [
+  "coex-api",
+  "coex-ble-adv",
+  "coex-scan",
+  "ps-min-modem",
+  "teardown",
+  "wrap-trace"
+ ]
+}
