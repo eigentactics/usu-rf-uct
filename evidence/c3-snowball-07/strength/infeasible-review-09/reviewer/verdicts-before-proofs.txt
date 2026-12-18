@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ../proofs/ (2026-12-18)
+
+LEMMA (g_mesh_is_started is never written; reads 0 in any image built from the pinned v6.1.1 C3 archives + ROM): TRUE
+  qualifications: holds absent memory-safety corruption (stray OOB write into .dram0.data) and absent
+  non-retail code (e.g. project C replacements, debugger). Initialiser is 0x00, section is 1 byte.
+
+Per site (libpp, section-at-zero offsets within each function):
+  pm_allow_tx 0x18        APPROVE  (beqz a1 on g_mesh_is_started byte; fall-through arm 0x1a..0x42 dead)
+  pm_allow_tx 0x22        APPROVE  (only on 0x18 fall-through)
+  pm_allow_tx 0x2c        APPROVE  (only on 0x18 fall-through)
+  pm_allow_tx 0x30        APPROVE  (only on 0x18 fall-through)
+  pm_allow_tx 0x38        APPROVE  (only on 0x18 fall-through)
+    caveat: esp32c3.rom.ld assigns pm_allow_tx = 0x4000181c, so in a stock ESP-IDF link calls resolve to the
+    ROM body and the libpp body is normally not the one that runs; the infeasibility claim is still correct.
+  rcReachRetryLimit 0x9c  APPROVE  (beqz a5 on flag; fall-through arm dead)
+  rcReachRetryLimit 0xa4  APPROVE  (only on 0x9c fall-through)
+  pm_tbtt_process 0x14e   APPROVE  (bnez a0 on return of pm_mesh_set_next_tbtt; that returns s0 = flag byte, or 0;
+                                    flag==0 => returns 0 => taken arm dead. pm_mesh_set_next_tbtt is libpp-only.)
+  lmacSetTxFrame 0xa2     APPROVE  (beqz a5 on flag; fall-through arm dead; ROM lmacSetTxFrame is commented out in ld)
+  lmacSetTxFrame 0xb2     APPROVE  (only on 0xa2 fall-through)

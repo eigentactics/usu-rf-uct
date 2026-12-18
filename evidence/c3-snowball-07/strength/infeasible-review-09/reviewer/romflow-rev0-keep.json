@@ -1,0 +1,238 @@
+{
+ "slot": "0x3fcdf8d8",
+ "summary": {
+  "LOAD_SLOT": 15,
+  "READ_THROUGH": 15,
+  "ESCAPE_ARG": 8
+ },
+ "findings": [
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacAdjustTimestamp",
+   "addr": "0x4003be6c",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacAdjustTimestamp",
+   "addr": "0x4003be70",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003c9e2",
+   "detail": "lw a3,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "lmacSetTxFrame",
+   "addr": "0x4003c9ec",
+   "detail": "lbu a6,0(a3) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_sleep_for",
+   "addr": "0x4003d1b0",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_sleep_for",
+   "addr": "0x4003d1ba",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003d240",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003d24c",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003d28c",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_enable_active_timer",
+   "addr": "0x4003d290",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_dream",
+   "addr": "0x4003d47e",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_dream",
+   "addr": "0x4003d482",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_sleep",
+   "addr": "0x4003d590",
+   "detail": "lw a4,-1832(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_sleep",
+   "addr": "0x4003d5a0",
+   "detail": "lbu a3,0(a4) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_sleep",
+   "addr": "0x4003d65c",
+   "detail": "lw a5,-1832(s1)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_sleep",
+   "addr": "0x4003d660",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_keep_alive",
+   "addr": "0x4003dc76",
+   "detail": "lw a4,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_keep_alive",
+   "addr": "0x4003dc82",
+   "detail": "lbu a4,0(a4) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003e184",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_tx_data_done_process",
+   "addr": "0x4003e188",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "pm_allow_tx",
+   "addr": "0x4003e1ee",
+   "detail": "lw a5,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "pm_allow_tx",
+   "addr": "0x4003e1fa",
+   "detail": "lbu a5,0(a5) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003ef2c",
+   "detail": "lw a4,-1832(a4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppMapTxQueue",
+   "addr": "0x4003ef30",
+   "detail": "lbu a4,0(a4) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003f18e",
+   "detail": "lw a4,-1832(a5)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcessTxQ",
+   "addr": "0x4003f196",
+   "detail": "lbu a4,0(a4) off=0"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040b7c",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040b94",
+   "detail": "call 400526b8 <__ctzsi2> a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040bb6",
+   "detail": "call a4 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040bd2",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040c40",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040c4a",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040c5c",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "ESCAPE_ARG",
+   "func": "ppProcTxDone",
+   "addr": "0x40040ca8",
+   "detail": "call a5 a2=[('FLAG', 0)]"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "ppProcTxDone",
+   "addr": "0x40040ce8",
+   "detail": "lw a2,-1832(a2)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "ppProcTxDone",
+   "addr": "0x40040cec",
+   "detail": "lbu s9,0(a2) off=0"
+  },
+  {
+   "kind": "LOAD_SLOT",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041278",
+   "detail": "lw a4,-1832(a4)"
+  },
+  {
+   "kind": "READ_THROUGH",
+   "func": "rcUpdateTxDone",
+   "addr": "0x40041284",
+   "detail": "lbu a4,0(a4) off=0"
+  }
+ ]
+}

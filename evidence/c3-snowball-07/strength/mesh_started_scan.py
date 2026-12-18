@@ -3,6 +3,11 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """Lemma evidence: g_mesh_is_started is never written in ESP-IDF v6.1.1 for the ESP32-C3.
 
+SUPERSEDED for mask ROM (2026-12-18, infeasible-review-09): the ROM check below follows straight-line
+code from objdump-annotated slot loads only, so it undercounts loads and misses control-flow paths. The
+ROM evidence of record is infeasible-review-09/reviewer/romflow.py. The archive, definition and ESP-IDF
+checks here remain as written.
+
 Four checks, each with a known-positive control, written to a JSON report:
 
 1. Archives: every relocation naming the symbol (or its ROM pointer) in every pinned ESP32-C3 archive,

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+## positive control: pTxRx slot 0x3fcdf968 (rev0), expect STORE_THROUGH e.g. ppDequeueTxDone_Locked 40040b1e
+  DERIVED            78
+  ESCAPE_ARG         32
+  ESCAPE_MEM         6
+  ESCAPE_RET         3
+  INDIRECT_JUMP      2
+  LOAD_SLOT          62
+  READ_THROUGH       78
+  STORE_THROUGH      75
+STORE_THROUGH    ppEnqueueTxDone                          4003bf22 sw a4,840(a5) off=840
+STORE_THROUGH    ppEnqueueTxDone                          4003bf2e sb a4,31(a5) off=31
+STORE_THROUGH    ppRecordBarRRC                           4003cb8e sb a1,40(a0) off=?
+STORE_THROUGH    ppRecycleAmpdu                           4003cbe0 sw zero,4(a5) off=?
+76

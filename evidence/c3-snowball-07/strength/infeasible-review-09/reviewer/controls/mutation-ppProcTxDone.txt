@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+  ESCAPE_ARG         3
+  LOAD_SLOT          15
+  READ_THROUGH       15
+  STORE_THROUGH      2
+STORE_THROUGH    ppProcTxDone                             40040c3e sb zero,0(a2) off=0
+STORE_THROUGH    ppProcTxDone                             40040d04 sb s9,0(a2) off=0
