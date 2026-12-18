@@ -153,6 +153,46 @@ The census lists 135 candidate bodies, which have 182 LOG, 47 MEMCMP, 7 MALLOC, 
     this mbox (.LANCHOR0, mesh_wifi.o) with depth 64, so the arm means "the queue is full". That
     is in domain under the queue-full ruling.
   - Promotable once review 07 is approved.
+- More mechanical tags (the arm tagger, extended 2026-12-18):
+  - INITED / STARTED: loads of g_is_mesh_inited / g_is_mesh_started, through the local anchor
+    resolved by section name;
+  - NWK-INITED / NWK-TASK: returns of esp_mesh_is_nwk_inited / esp_mesh_is_nwk_running;
+  - PUBLIC-ARG: a zero-test of an entry parameter in a function declared in esp_mesh*.h. Applications
+    may pass any value, so both arms are in domain.
+- CONFIGURED: g_mesh_ext_cfg byte 0 (mesh.o .LANCHOR6+0) is the "configured" flag.
+  esp_mesh_set_config +0x4ae stores 1 (`li a5,1; sb a5,0(s3)`), and esp_mesh_init's memset of
+  g_mesh_ext_cfg (+0x11e) clears it. No other store reaches byte 0 (addrscan over every libmesh
+  member: the THROUGH/DIRECT stores at offset 0 are only +0x4ae; the escapes are reads, i.e.
+  memcpy/memcmp sources, or other offsets). APIs called before or after esp_mesh_set_config give
+  both arms.
+- MYSELF-MBOX: mesh_myself_mbox (mesh.o .LANCHOR2) is created by esp_mesh_start (create_mbox +0x16c)
+  and zeroed by esp_mesh_stop (+0x314). A NULL after the STARTED check is MBOX-RACE, in domain.
+- **esp_mesh_set_id** (public): INITED 0x10, PUBLIC-ARG 0x64, MEMCMP 0xce, STARTED 0xd8,
+  NWK-INITED 0xfe, NWK-TASK 0x122, and LOG. Promotable.
+- **esp_mesh_get_subnet_nodes_list** (public): STARTED 0x10, PUBLIC-ARG 0x64/0xba/0xf4, NWK-TASK
+  0x110, and LOG. Promotable.
+- **esp_mesh_recv** (public): INITED 0x12, STARTED 0x6c, 0xb4 MYSELF-MBOX, PUBLIC-ARG 0x108/0x13c,
+  and LOG. Promotable.
+- **esp_mesh_set_parent** (public): INITED 0x14, 0x72 CONFIGURED, PUBLIC-ARG 0xb4, NWK-INITED
+  0x122, NWK-TASK 0x14c, and LOG. Promotable.
+- **esp_mesh_set_ie_crypto_funcs** (public): INITED 0x12, 0x72 CONFIGURED, NWK-INITED 0x92, NWK-TASK
+  0xfa, and LOG.
+  - 0xa0 (`beqz a0`, a0 = mesh_set_io_process() on the application-task path or
+    mesh_set_ie_crypto_funcs() on the network-task path): mesh_set_io_process returns
+    esp_mesh_push_to_nwk_queue's result, which is 0 on success and 0x400c when the queue is full.
+    Both arms are in domain.
+  - Promotable.
+- **esp_mesh_set_ie_crypto_key** (public): INITED 0x14, PUBLIC-ARG 0x6e, NWK-INITED 0x112,
+  NWK-TASK 0x138, and LOG.
+  - 0xd0 (`bltu 56, len-8`) checks the application's key length;
+  - 0xdc is CONFIGURED;
+  - 0x14c is the mesh_set_io_process return, as above.
+  - Promotable.
+- **esp_mesh_switch_channel** (public): NWK-INITED 0xe8, NWK-TASK 0x10c, PUBLIC-ARG 0xd8, and LOG.
+  - 0x8 g_mesh_is_root: writers as for get_parent_bssid;
+  - 0x1c (`bgeu 13, chan-1`) checks the application's channel;
+  - 0x78 (`bgez a2`) is the sign of the application's csa_count.
+  - Promotable.
 
 ## Open in this group
 
