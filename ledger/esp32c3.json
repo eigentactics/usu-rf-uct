@@ -29828,7 +29828,7 @@
       "contract": "RV32IMC ABI preserved for ppProcessLifeTime (libpp.a(pp.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
       "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (board reach was not yet shown before 2026-12-06)) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 6/8 -> 4/8 (today's oracle, raw receipt).",
       "strict_logs": true,
-      "branch_coverage": "4/8",
+      "branch_coverage": "5/8",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/ppProcessLifeTime.json",
