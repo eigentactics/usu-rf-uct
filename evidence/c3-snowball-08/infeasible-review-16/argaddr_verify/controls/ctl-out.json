@@ -1,0 +1,205 @@
+{
+ "meta": {
+  "note": "control run; archive paths omitted"
+ },
+ "results": [
+  {
+   "body": "t_pos",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "CANDIDATE",
+   "calls": [
+    "ctl.o:t_chain+0xa: a0=nonnull-param(ctl.o:t_chain:a0)+4",
+    "ctl.o:c_pos+0xa: a0=&stack+4@4",
+    "ctl.o:c_pos+0x1a: a0=&gsym@12",
+    "ctl.o:c_neg_clobber+0xa: a0=sp@4"
+   ]
+  },
+  {
+   "body": "t_chain",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "CANDIDATE",
+   "calls": [
+    "ctl.o:c_pos+0x24: a0=sp@1e"
+   ]
+  },
+  {
+   "body": "t_pos_j",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "CANDIDATE",
+   "calls": [
+    "ctl.o:c_pos_j+0x2: a0=&stack+8@0"
+   ]
+  },
+  {
+   "body": "t_neg_load",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at c_neg_load+0xc defined by `a0,0(a5) # 0 <c_neg_load>` (not an accepted address form)"
+  },
+  {
+   "body": "t_neg_taken",
+   "site": "0x0",
+   "verdict": "REJECT: C2 not-taken: ctl.a:ctl.o:.text.c_neg_taken R_RISCV_HI20; ctl.a:ctl.o:.text.c_neg_taken R_RISCV_LO12_I"
+  },
+  {
+   "body": "t_neg_redef",
+   "member": "ctl.o",
+   "site": "0x2",
+   "insn": "bnez a0,6",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "verdict": "REJECT: C1 site-param: tested register not solely the entry value of one parameter"
+  },
+  {
+   "body": "t_neg_chain",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at m_neg_chain+0x4 is m_neg_chain's own unproven parameter"
+  },
+  {
+   "body": "t_neg_d3",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: LO12_I gsym at c_neg_d3+0x8 pairs with `a5,0(a5) # 0 <c_neg_d3>` (symbol+addend must match exactly)"
+  },
+  {
+   "body": "t_neg_zero",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at c_neg_zero+0x14 defined by `a0,0` (not an accepted address form)"
+  },
+  {
+   "body": "t_neg_weak",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C5 symbol: wsym is a weak undefined reference in ctl.o (may resolve to 0)"
+  },
+  {
+   "body": "t_neg_clobber",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at c_neg_clobber+0x12 is clobbered by the call at 0xa"
+  },
+  {
+   "body": "t_neg_mixed",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at c_neg_mixed+0x16 defined by `a0,0(a5) # 0 <c_neg_mixed>` (not an accepted address form)"
+  },
+  {
+   "body": "t_neg_alias",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at c_neg_alias+0x14 defined by `a0,0` (not an accepted address form)"
+  },
+  {
+   "body": "t_neg_relmv",
+   "member": "ctl.o",
+   "site": "0x8",
+   "insn": "bnez a0,c",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "verdict": "REJECT: C1 site-param: tested register not solely the entry value of one parameter"
+  },
+  {
+   "body": "t_neg_addend",
+   "member": "ctl.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: LO12_I gsym at c_neg_addend+0x4 pairs with `a5,0x0` (symbol+addend must match exactly)"
+  },
+  {
+   "body": "t_neg_secsym",
+   "site": "0x0",
+   "verdict": "REJECT: C2 not-taken: ctl.a:ctl.o:.data.tbl R_RISCV_32"
+  },
+  {
+   "body": "t_neg_jr",
+   "site": "0x0",
+   "verdict": "REJECT: C1 site-param: body unanalysable (indirect jr with no jump table (not a resolved tail call))"
+  },
+  {
+   "body": "t_neg_mid",
+   "site": "0x0",
+   "verdict": "REJECT: C2 not-taken: ctl.a:ctl.o:.data.midref R_RISCV_32 -> +0x4 (mid-function)"
+  }
+ ],
+ "params": {
+  "ctl.o:t_pos_j:a0": [
+   "ctl.o:c_pos_j+0x2: a0=&stack+8@0"
+  ],
+  "ctl.o:t_chain:a0": [
+   "ctl.o:c_pos+0x24: a0=sp@1e"
+  ],
+  "ctl.o:t_pos:a0": [
+   "ctl.o:t_chain+0xa: a0=nonnull-param(ctl.o:t_chain:a0)+4",
+   "ctl.o:c_pos+0xa: a0=&stack+4@4",
+   "ctl.o:c_pos+0x1a: a0=&gsym@12",
+   "ctl.o:c_neg_clobber+0xa: a0=sp@4"
+  ]
+ },
+ "caller_map": {
+  "ctl.o:t_pos_j": [
+   "ctl.a:ctl.o:c_pos_j+0x2 R_RISCV_JAL"
+  ],
+  "ctl.o:t_chain": [
+   "ctl.a:ctl.o:c_pos+0x20 R_RISCV_CALL_PLT"
+  ],
+  "ctl.o:t_pos": [
+   "ctl.a:ctl.o:c_neg_clobber+0x6 R_RISCV_CALL_PLT",
+   "ctl.a:ctl.o:c_pos+0x16 R_RISCV_CALL_PLT",
+   "ctl.a:ctl.o:c_pos+0x6 R_RISCV_CALL_PLT",
+   "ctl.a:ctl.o:t_chain+0x6 R_RISCV_CALL_PLT"
+  ]
+ }
+}

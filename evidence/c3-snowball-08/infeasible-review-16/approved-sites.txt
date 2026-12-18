@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# infeasible-review-16: approved one-way sites (libmesh.a 5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4eeed367dec1712c70)
+# body site insn never-taken-arm basis
+esp_mesh_send_rtable_request 0x8 bnez a0 NULL(fall-through) chain: caller arg = (redundant_route a0)+10 via own-frame spill 44(sp); redundant_route a0 = sp+432 from its only caller mesh_nwk_task_main+0x22b8
+mesh_malloc_rmv_announcement 0x2a beqz a0 NULL(taken) guard: caller passes bnez-tested a1 or sp+30
+esp_mesh_get_optlen 0x0 bnez a0 NULL(fall-through) guard+14: s3 tested bnez at caller+0xe2 (wrap caveat, see REVIEW.md)
+esp_mesh_create_mbox 0xa bnez a0 NULL(fall-through) 11 calls: local .bss anchors, loop .LANCHOR0+12k k<=13 (c<=156)
+esp_mesh_free_mbox 0x8 bnez a0 NULL(fall-through) 11 calls: local .bss anchors, loops .LANCHOR0+12k k<=13, .LANCHOR4+24k k<=1
+ieee80211_vnd_mesh_quick_get 0xe beqz a0 NULL(taken) guard: only reference is libnet80211 wifi_mesh_ie_get_progress tail call after beqz a0
+mesh_set_ie_crypto_config 0x0 beqz a0 NULL(taken) 2 libnet80211 calls, both sp+12
+mesh_find_root_competitor 0x1a bnez a4 NULL(fall-through) 3 calls: sp+210, sp+210, sp+250
+mesh_select_parent_try_rssi 0x42 beqz a3 NULL(taken) 1 call: sp+24
+mesh_select_set_ignore 0x2e beqz a2 NULL(taken) 1 call: sp+28

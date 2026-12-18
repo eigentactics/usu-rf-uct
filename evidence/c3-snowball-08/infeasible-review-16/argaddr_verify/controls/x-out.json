@@ -1,0 +1,39 @@
+{
+ "meta": {
+  "note": "control run; archive paths omitted"
+ },
+ "results": [
+  {
+   "body": "t_x_dup",
+   "member": "x1.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at cdup+0xa defined by `a0,0` (not an accepted address form)"
+  },
+  {
+   "body": "t_x_undef",
+   "member": "x1.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C5 symbol: nowhere_sym is undefined in x1.o and defined in no pinned archive"
+  },
+  {
+   "body": "t_x_sec",
+   "member": "x1.o",
+   "site": "0x0",
+   "insn": "bnez a0,4",
+   "reg": "a0",
+   "null_arm": "fall-through",
+   "param": "a0",
+   "verdict": "REJECT: C4 arg: a0 at c_x_sec_bad+0xa defined by `a0,0` (not an accepted address form)"
+  }
+ ],
+ "params": {},
+ "caller_map": {}
+}
