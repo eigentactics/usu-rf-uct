@@ -1,0 +1,63 @@
+{
+ "order": [
+  "retail",
+  "ours",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "ours": {
+   "outcome": "passed",
+   "pass": [
+    "APP coex version=2.0.0",
+    "APP extcoex enable wire=3 request=4 priority=5 grant=6 err=0",
+    "APP ble start mode=off",
+    "APP coex preference=0 err=0",
+    "APP coex preference=1 err=0",
+    "APP coex preference=2 err=0",
+    "APP coex api done errors=0",
+    "APP teardown extcoex disable err=0",
+    "APP teardown wifi stop err=0",
+    "APP teardown wifi deinit err=0",
+    "APP teardown done errors=0",
+    "APP teardown settled"
+   ]
+  },
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "APP coex version=2.0.0",
+    "APP extcoex enable wire=3 request=4 priority=5 grant=6 err=0",
+    "APP ble start mode=off",
+    "APP coex preference=0 err=0",
+    "APP coex preference=1 err=0",
+    "APP coex preference=2 err=0",
+    "APP coex api done errors=0",
+    "APP teardown extcoex disable err=0",
+    "APP teardown wifi stop err=0",
+    "APP teardown wifi deinit err=0",
+    "APP teardown done errors=0",
+    "APP teardown settled"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "APP coex version=2.0.0",
+    "APP extcoex enable wire=3 request=4 priority=5 grant=6 err=0",
+    "APP ble start mode=off",
+    "APP coex preference=0 err=0",
+    "APP coex preference=1 err=0",
+    "APP coex preference=2 err=0",
+    "APP coex api done errors=0",
+    "APP teardown extcoex disable err=0",
+    "APP teardown wifi stop err=0",
+    "APP teardown wifi deinit err=0",
+    "APP teardown done errors=0",
+    "APP teardown settled"
+   ]
+  }
+ },
+ "seconds": 122.4
+}

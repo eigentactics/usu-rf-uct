@@ -1,0 +1,24 @@
+{
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "retail": "31396b0e61fc37f6bdd24f7ded858e86b01adefd50bfbef34a815561055ecf78",
+  "romov": "e89914daace389a66febf1ce48c1e05aa94bb28a6a5857f61bb28d2c9e9ce9ff",
+  "source": "cec0de257af8da11efef713df786519ae01efa315db8e88aba4880cc59bfc83f"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-adv=100ms",
+  "ble-tx=0dBm",
+  "coex-api",
+  "coex-station",
+  "coverage=libcoexist",
+  "rom-override-bt",
+  "rom-override-full",
+  "teardown",
+  "wifi-sta",
+  "wifi-tx-max=10dBm"
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 12,
+  "overflow": 0
+ },
+ "reached": 12,
+ "reached_bodies": [
+  {
+   "key": "coex_dbg_output",
+   "member": "coexist_dbg.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_change_phase_impl",
+   "how": "call"
+  },
+  {
+   "key": "coex_schm_change_phase",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_process_restart",
+   "how": "tail via coex_schm_process_restart"
+  },
+  {
+   "key": "coex_schm_curr_phase_get",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_curr_phase_get_wrapper",
+   "how": "jal"
+  },
+  {
+   "key": "coex_schm_interval_get",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_interval_get_wrapper",
+   "how": "jal"
+  },
+  {
+   "key": "coex_schm_process_restart",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_process_restart_wrapper",
+   "how": "jal"
+  },
+  {
+   "key": "coex_schm_timeout_process",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "timer_process_alarm",
+   "how": "jalr (indirect)"
+  },
+  {
+   "key": "coex_update_lpclk_interval",
+   "member": "coexist_api.o",
+   "coverage": "candidate",
+   "caller": "btdm_low_power_mode_init",
+   "how": "jal"
+  },
+  {
+   "key": "coex_version_get",
+   "member": "coexist_api.o",
+   "coverage": "candidate",
+   "caller": "esp_coex_version_get",
+   "how": "jal"
+  },
+  {
+   "key": "coex_preference_set",
+   "member": "coexist_api.o",
+   "coverage": "candidate",
+   "caller": "esp_coex_preference_set",
+   "how": "jal"
+  },
+  {
+   "key": "esp_coex_status_bit_clear",
+   "member": "coexist_api.o",
+   "coverage": "candidate",
+   "caller": "coex_api_task",
+   "how": "jal"
+  },
+  {
+   "key": "esp_coex_status_bit_set",
+   "member": "coexist_api.o",
+   "coverage": "candidate",
+   "caller": "coex_api_task",
+   "how": "jal"
+  },
+  {
+   "key": "coex_schm_get_phase_by_idx",
+   "member": "coexist_scheme.o",
+   "coverage": "candidate",
+   "caller": "coex_schm_get_phase_by_idx_wrapper",
+   "how": "jal"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 15,
+  "linked": 15,
+  "seen": 12,
+  "unattributed": [],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "coex_schm_change_phase",
+    "ra": "0x420c9fd8",
+    "call_in": "coex_schm_process_restart_wrapper",
+    "calls": "__wrap_coex_schm_process_restart",
+    "closure": {
+     "__wrap_coex_schm_process_restart": [
+      {
+       "at": "0x4209f8ce",
+       "to": "coex_schm_process_restart"
+      }
+     ],
+     "coex_schm_process_restart": [
+      {
+       "at": "0x420a717c",
+       "to": "__wrap_coex_schm_change_phase"
+      }
+     ]
+    },
+    "site": {
+     "function": "coex_schm_process_restart",
+     "at": "0x420a717c"
+    },
+    "via": "coex_schm_process_restart"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 14
+ }
+}

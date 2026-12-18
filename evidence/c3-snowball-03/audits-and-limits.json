@@ -1,0 +1,356 @@
+{
+ "images": {
+  "a (coex-a-trace): cs-a/retail": {
+   "bin_sha256": "1867f4573941910e533a3f3238cfe70ad5684f48831d475191eb7b12fbec9262",
+   "elf_sha256": "da76896c014059a79a89c3839fe694339aaed642fdc70a097f1e85885e76783b"
+  },
+  "a (coex-a-trace): cs-a/ours": {
+   "bin_sha256": "bc86ef645e846227b7e826fc3903449ada0ff5f8dabcaff947b20d627a1e6b5c",
+   "elf_sha256": "dbd25fa1fd90915c2e1a264fcb48e859b8f82bde73449a6e7c258d95d4876ec8"
+  },
+  "a (coex-a-trace): cs-a-tr/ours": {
+   "bin_sha256": "125d88773ab46f31fb8b910da3080686dd1f3f4189d5d31d682dc34166faf7c4",
+   "elf_sha256": "9af09f988ac2e4910a42b5dbe2a5bf5372de9bc4f53e82fd654a94e62803c3d7"
+  },
+  "c (coex-c-pm-trace): cs-c/retail": {
+   "bin_sha256": "21270f9c396a6abade196cdda38ae177a801e5a3979188aca9342534d2b3bf04",
+   "elf_sha256": "4ab5f55166e08f57b9406c570348eb66936c44e4be05ca0bed448689608fb033"
+  },
+  "c (coex-c-pm-trace): cs-c/ours": {
+   "bin_sha256": "93b6849b9026d9c69d1d2ef6a2de3250022edefbf81bc46c71ce877d73426057",
+   "elf_sha256": "79bf7e23321147782056a60611d9be422b45806f6c53fe6b3a43ee9245ddbe60"
+  },
+  "c (coex-c-pm-trace): cs-c-tr/ours": {
+   "bin_sha256": "b8b3cf93a4f257dbbce012f3e787a1fb3934c9ed8b7d8b369e6f3be959bba3ea",
+   "elf_sha256": "7c7b0cc78c3ebd7889db0bcb19e7f526ceebd0752ad0f0052b2528ff7cdf3c42"
+  },
+  "e (coex-e-extcoex-trace): cs-e/retail": {
+   "bin_sha256": "33b568f364e11cd9850f4139cb6f6d74ce3c42756520555de954cfd825c3e3d9",
+   "elf_sha256": "0a52b2b6bf61ca2c1fb9a4c05599adc7ea606c0f95d284bed797327b00d0d396"
+  },
+  "e (coex-e-extcoex-trace): cs-e/ours": {
+   "bin_sha256": "b17321472f1b9f90a504e1ba443299b4d75bdcd1d4d6212d20ff25f9ec4835e0",
+   "elf_sha256": "86e956e0a2a587b225343e460f017b0358c8da68fe2e9d8c9ac8fddab83c2081"
+  },
+  "e (coex-e-extcoex-trace): cs-e-tr/ours": {
+   "bin_sha256": "e8ae6fc85b5ca3aae56ae1d9b8e0562c2caaf73f8b75402cf854be1f56175776",
+   "elf_sha256": "5403d131607392e1e3e4efc51ad57f83b964359d6749edbec8fabafb9c67bcb9"
+  },
+  "d (coex-d-romov-cov): cs-d2-plain/ours": {
+   "bin_sha256": "11c47362275002989b09bafe323b099b3537e1c7921f5f8db4ab071d35911f9a",
+   "elf_sha256": "60c192114dca101e10cb3f8a7f3200229a456fb5fc9261f78c4d59251c5e0664"
+  },
+  "d (coex-d-romov-cov): cs-d2-cov/ours": {
+   "bin_sha256": "7752ae21d8f60f470d09b7f2598b694963c25e01db303791b21d4b6416d7baeb",
+   "elf_sha256": "1af99e4ad96653fc936a5e77233793a3ff767f399474dd88d3fecb7575403e08"
+  },
+  "d (coex-d-romov-cov): retail pair": {
+   "bin_sha256": "7c5785a5e422d69e833eb3ea1aaa2383bec504355633fe21adb8804d3497eff0",
+   "note": "the set-a retail build of round A2 (scan step: passive, home channel only); its build directory was later rebuilt for A3, so only the flashed .bin hash (run.json) remains"
+  }
+ },
+ "audits": {
+  "a (coex-a-trace): cs-a/ours": {
+   "link_owners": {
+    "linked_total": 1984,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "43/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1972,
+    "rom": 982,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 75,
+     "whole": 236,
+     "rom": 10
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": {
+    "problems": 0,
+    "object_counts": {
+     "bt_controller_bss/same": 38,
+     "bt_controller_data/same": 12,
+     "general/same": 14,
+     "general/unlinked": 3
+    }
+   }
+  },
+  "a (coex-a-trace): cs-a-tr/ours": {
+   "link_owners": {
+    "linked_total": 1984,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "43/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1972,
+    "rom": 982,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 75,
+     "whole": 236,
+     "rom": 10
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": {
+    "problems": 0,
+    "object_counts": {
+     "bt_controller_bss/same": 38,
+     "bt_controller_data/same": 12,
+     "general/same": 14,
+     "general/unlinked": 3
+    }
+   }
+  },
+  "c (coex-c-pm-trace): cs-c/ours": {
+   "link_owners": {
+    "linked_total": 1967,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "45/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1955,
+    "rom": 982,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 75,
+     "whole": 236,
+     "rom": 10
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": {
+    "problems": 0,
+    "object_counts": {
+     "bt_controller_bss/same": 38,
+     "bt_controller_data/same": 12,
+     "general/same": 14,
+     "general/unlinked": 3
+    }
+   }
+  },
+  "c (coex-c-pm-trace): cs-c-tr/ours": {
+   "link_owners": {
+    "linked_total": 1967,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "45/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1955,
+    "rom": 982,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 75,
+     "whole": 236,
+     "rom": 10
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": {
+    "problems": 0,
+    "object_counts": {
+     "bt_controller_bss/same": 38,
+     "bt_controller_data/same": 12,
+     "general/same": 14,
+     "general/unlinked": 3
+    }
+   }
+  },
+  "e (coex-e-extcoex-trace): cs-e/ours": {
+   "link_owners": {
+    "linked_total": 1455,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "51/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1443,
+    "rom": 172,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 65,
+     "whole": 165
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": "BT off"
+  },
+  "e (coex-e-extcoex-trace): cs-e-tr/ours": {
+   "link_owners": {
+    "linked_total": 1455,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "51/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1443,
+    "rom": 172,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 65,
+     "whole": 165
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": "BT off"
+  },
+  "d (coex-d-romov-cov): cs-d2-plain/ours": {
+   "link_owners": {
+    "linked_total": 1986,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "45/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1974,
+    "rom": 980,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 75,
+     "whole": 236,
+     "rom": 10
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": {
+    "problems": 0,
+    "object_counts": {
+     "bt_controller_bss/same": 38,
+     "bt_controller_data/same": 12,
+     "general/same": 14,
+     "general/unlinked": 3
+    }
+   }
+  },
+  "d (coex-d-romov-cov): cs-d2-cov/ours": {
+   "link_owners": {
+    "linked_total": 1986,
+    "retail_owned": 0,
+    "owner_unknown": 0
+   },
+   "libcoexist_linked": "45/96",
+   "blob-bytes": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "archive-out": {
+    "wifi_code_bytes": 0,
+    "sections": 0
+   },
+   "placement": {
+    "checked": 1974,
+    "rom": 980,
+    "esp_idf_override": 12
+   },
+   "data-verify": {
+    "counts": {
+     "unlinked": 75,
+     "whole": 236,
+     "rom": 10
+    },
+    "retail_data": 0,
+    "uncovered": 0
+   },
+   "bt-regions": {
+    "problems": 0,
+    "object_counts": {
+     "bt_controller_bss/same": 38,
+     "bt_controller_data/same": 12,
+     "general/same": 14,
+     "general/unlinked": 3
+    }
+   }
+  }
+ },
+ "graded_built": "graded-built: PASS 0 finding(s) across 8 build(s)",
+ "limits": [
+  "Builds ran on the build host from a git-archive copy of this branch; bench/app-ab/build.sh as fixed in acb7db57.",
+  "graded_built_audit as fixed in 0b15ba1b (app-ab staged copies). Before the fix the same 8 builds gave 16 findings, all 'MISMATCH free_bss_info / clear_bss_queue: build .../{free,clear}_bss_candidate.c', with the staged copies byte-identical to the ledger sources.",
+  "data_verify and bt_regions for the d builds used the set-a retail build of A3 as --retail; the d builds differ from it only in the app's scan step (home channel only vs channels 1-6), not in any radio archive data.",
+  "Full override (C3_ROM_OVERRIDE=ON + C3_ROM_OVERRIDE_BT=ON) leaves too little heap for this app: round coex-d-romov-full-failed (free heap 18 KB plain, 1.7 KB with coverage; the coverage image failed the load). The receipts use C3_ROM_OVERRIDE_ONLY=coex_hw_timer_set;coex_hw_timer_disable.",
+  "Rounds coexA (20261218T021705, no scan step) and coexA2 (20261218T023712, home-channel scan) passed and are not committed: A3 repeats every observation of both and adds coex_schm_get_phase_by_idx."
+ ]
+}

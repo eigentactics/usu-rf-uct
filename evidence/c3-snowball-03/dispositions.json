@@ -1,0 +1,591 @@
+{
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "archive": "libcoexist.a",
+ "date": "2026-12-17",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "gpio-debug-only": "GPIO-debug build only (CONFIG_ESP_COEX_GPIO_DEBUG); init blocked on the C3 by check_funcs_in_rom",
+  "blocked-rom-equiv": "open debt, not a disposition: blocked, pending the coordinator's ROM-equivalence ruling (rom-equiv-triage-04)"
+ },
+ "sources_searched": {
+  "census": "evidence/c3-snowball-03/census.json (tools/caller_census.py --archive libcoexist.a)",
+  "archives": [
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "components/esp_phy/lib/esp32c3/libbtbb.a",
+   "components/esp_phy/lib/esp32c3/libbttestmode.a",
+   "components/esp_phy/lib/esp32c3/libphy.a",
+   "components/esp_phy/lib/esp32c3/librftest.a",
+   "components/esp_wifi/lib/esp32c3/libcore.a",
+   "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "components/esp_wifi/lib/esp32c3/libpp.a",
+   "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "components/openthread/lib/esp32c3/libopenthread_br.a"
+  ],
+  "idf_trees": [
+   "components",
+   "examples"
+  ],
+  "idf_suffixes": [
+   ".c",
+   ".h",
+   ".cpp",
+   ".cc",
+   ".ld",
+   ".lf"
+  ],
+  "rom_elfs": [
+   "esp32c3_rev0_rom.elf",
+   "esp32c3_rev3_rom.elf",
+   "esp32c3_rev101_rom.elf"
+  ]
+ },
+ "bodies": {
+  "coex_bt_release": {
+   "member": "coexist_api.o",
+   "candidate_class": "rom-bound",
+   "disposition": "no-c3-caller",
+   "gate": "ROM-bound (esp32c3.rom.ld). The C3 links no caller: absent from the C3_ROM_OVERRIDE(_BT) coex-station image, where every overridable caller is C. In the rev0/rev3/rev101 ROM ELFs the only reference is the jump-table thunk __call_coex_bt_release (j coex_bt_release). Checked in all three ROM ELFs: no other instruction references the body or the thunk (objdump-annotated jal/j and auipc+jalr targets), no lui followed within 8 instructions by an addi/jalr with the matching low 12 bits builds either address, and no ROM word holds either address (each occurs once per file, its symbol-table entry). ESP-IDF calls it only from components/bt/controller/esp32/bt.c (ESP32 only). The C3 BLE controller arbitrates through coex_schm_status_bit_* and the scheme callbacks instead.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/bt/controller/esp32/bt.c:1160: return coex_bt_release(event);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:174: int coex_bt_release(uint32_t event);",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:930: coex_bt_release = 0x400018b0;"
+   ],
+   "rom": true
+  },
+  "coex_bt_request": {
+   "member": "coexist_api.o",
+   "candidate_class": "rom-bound",
+   "disposition": "no-c3-caller",
+   "gate": "ROM-bound (esp32c3.rom.ld). The C3 links no caller: absent from the C3_ROM_OVERRIDE(_BT) coex-station image, where every overridable caller is C. In the rev0/rev3/rev101 ROM ELFs the only reference is the jump-table thunk __call_coex_bt_request (j coex_bt_request). Checked in all three ROM ELFs: no other instruction references the body or the thunk (objdump-annotated jal/j and auipc+jalr targets), no lui followed within 8 instructions by an addi/jalr with the matching low 12 bits builds either address, and no ROM word holds either address (each occurs once per file, its symbol-table entry). ESP-IDF calls it only from components/bt/controller/esp32/bt.c (ESP32 only). The C3 BLE controller arbitrates through coex_schm_status_bit_* and the scheme callbacks instead.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/bt/controller/esp32/bt.c:1151: return coex_bt_request(event, latency, duration);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:166: int coex_bt_request(uint32_t event, uint32_t latency, uint32_t duration);",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;"
+   ],
+   "rom": true
+  },
+  "coex_core_deinit": {
+   "member": "coexist_core.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "called only by coex_deinit (census), which has no C3 caller: coex_deinit's only ESP-IDF reference is coex_deinit_wrapper in components/esp_wifi/esp32c3/esp_adapter.c, stored in g_wifi_osi_funcs._coex_deinit (struct wifi_osi_funcs offset 0x184). Paths read: esp_wifi_deinit (components/esp_wifi/src/wifi_init.c: calls no coex_deinit; it calls coex_init only on the init side), esp_bt_controller_deinit (components/bt/controller/esp32c3/bt.c: coex_init/enable/disable only), esp_coex_adapter_register (components/esp_coex/src/coexist.c: registers the adapter table, no deinit). Slot search: every pinned C3 archive was disassembled for a load of offset 388 (0x184); the only hits are stack loads (lw sN,388(sp)) in libmesh.a (2), libsmartconfig.a (1) and libphy.a (7), so no archive loads _coex_deinit from g_osi_funcs_p (base classes checked: every base register other than sp). The reconstructed Wi-Fi sources (targets/esp32c3/baseline/main/rate_helpers) use _coex_enable (wifi_hw_start) and _coex_disable (wifi_hw_stop), never _coex_deinit. Board corroboration: round coexA ran esp_wifi_stop + esp_wifi_deinit after BLE teardown on the traced image; the coex_deinit and coex_core_deinit slots stayed empty.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_deinit"
+   ],
+   "census_roots": [
+    "coex_deinit"
+   ],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_core_pti_get": {
+   "member": "coexist_core.o",
+   "candidate_class": "rom-bound",
+   "disposition": "blocked-rom-equiv",
+   "gate": "tools/rom-override/rom_override.py PENDING_EQUIV (rom-equiv-triage-04: 'slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty'): C3_ROM_OVERRIDE leaves this body on mask ROM, so no override image runs its C. Open coordinator ruling; not a disposition.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_pti_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "census_roots": [
+    "coex_pre_init",
+    "coex_pti_get"
+   ],
+   "idf_refs_c3": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:934: coex_core_pti_get = 0x400018c0;"
+   ],
+   "rom": true
+  },
+  "coex_core_pti_set": {
+   "member": "coexist_core.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "called only by coex_pti_set, which has no C3 caller (above)",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_pti_set"
+   ],
+   "census_roots": [
+    "coex_pti_set"
+   ],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_core_request": {
+   "member": "coexist_core.o",
+   "candidate_class": "rom-bound",
+   "disposition": "blocked-rom-equiv",
+   "gate": "tools/rom-override/rom_override.py PENDING_EQUIV (rom-equiv-triage-04: 'slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty'): C3_ROM_OVERRIDE leaves this body on mask ROM, so no override image runs its C. Open coordinator ruling; not a disposition.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_bt_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_wifi_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:phy_acquire_grant_protect",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "census_roots": [
+    "coex_bt_request",
+    "coex_pre_init",
+    "coex_wifi_request",
+    "phy_acquire_grant_protect"
+   ],
+   "idf_refs_c3": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:936: coex_core_request = 0x400018c8;"
+   ],
+   "rom": true
+  },
+  "coex_core_status_get": {
+   "member": "coexist_core.o",
+   "candidate_class": "rom-bound",
+   "disposition": "blocked-rom-equiv",
+   "gate": "tools/rom-override/rom_override.py PENDING_EQUIV (rom-equiv-triage-04: 'slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty'): C3_ROM_OVERRIDE leaves this body on mask ROM, so no override image runs its C. Open coordinator ruling; not a disposition.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_is_running",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_status_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "census_roots": [
+    "coex_is_running",
+    "coex_pre_init",
+    "coex_status_get"
+   ],
+   "idf_refs_c3": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:937: coex_core_status_get = 0x400018cc;"
+   ],
+   "rom": true
+  },
+  "coex_dbg_set_log_level": {
+   "member": "coexist_dbg.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_deinit": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "coex_deinit's only ESP-IDF reference is coex_deinit_wrapper in components/esp_wifi/esp32c3/esp_adapter.c, stored in g_wifi_osi_funcs._coex_deinit (struct wifi_osi_funcs offset 0x184). Paths read: esp_wifi_deinit (components/esp_wifi/src/wifi_init.c: calls no coex_deinit; it calls coex_init only on the init side), esp_bt_controller_deinit (components/bt/controller/esp32c3/bt.c: coex_init/enable/disable only), esp_coex_adapter_register (components/esp_coex/src/coexist.c: registers the adapter table, no deinit). Slot search: every pinned C3 archive was disassembled for a load of offset 388 (0x184); the only hits are stack loads (lw sN,388(sp)) in libmesh.a (2), libsmartconfig.a (1) and libphy.a (7), so no archive loads _coex_deinit from g_osi_funcs_p (base classes checked: every base register other than sp). The reconstructed Wi-Fi sources (targets/esp32c3/baseline/main/rate_helpers) use _coex_enable (wifi_hw_start) and _coex_disable (wifi_hw_stop), never _coex_deinit. Board corroboration: round coexA ran esp_wifi_stop + esp_wifi_deinit after BLE teardown on the traced image; the coex_deinit and coex_core_deinit slots stayed empty.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:423: coex_deinit();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:449: coex_deinit();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:447: coex_deinit();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:369: coex_deinit();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:386: coex_deinit();",
+    "components/esp_wifi/esp32/esp_adapter.c:432: coex_deinit();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:378: coex_deinit();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:440: coex_deinit();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:447: coex_deinit();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:67: void coex_deinit(void);"
+   ],
+   "rom": false
+  },
+  "coex_gpio_debug_matrix_config": {
+   "member": "coexist_dbg.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "CONFIG_ESP_COEX_GPIO_DEBUG only (components/esp_coex/src/coexist_debug.c, coexist_debug_diagram.c). Its only public entry, esp_coexist_debug_init() (esp_coexist.h), returns ESP_ERR_INVALID_STATE on the C3 before reaching any of these bodies: check_funcs_in_rom() finds ppTask in mask ROM (0x40001720 in both the retail and the reconstructed coex-station image; the header says the listed functions must be out of ROM). esp_coexist_gpio_debug_matrix_config() would reach coex_gpio_debug_matrix_config, but it is declared in no ESP-IDF header, so it is not a public API (coordinator ruling 2026-12-17: then all 6 are dispositions). Its debug IO 0 defaults to GPIO19 (USB D+) on the C3.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:148: esp_err_t coex_gpio_debug_matrix_config(int event);",
+    "components/esp_coex/src/coexist_debug.c:194: esp_err_t ret = coex_gpio_debug_matrix_config(event);"
+   ],
+   "rom": false
+  },
+  "coex_gpio_debug_matrix_init": {
+   "member": "coexist_dbg.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "CONFIG_ESP_COEX_GPIO_DEBUG only (components/esp_coex/src/coexist_debug.c, coexist_debug_diagram.c). Its only public entry, esp_coexist_debug_init() (esp_coexist.h), returns ESP_ERR_INVALID_STATE on the C3 before reaching any of these bodies: check_funcs_in_rom() finds ppTask in mask ROM (0x40001720 in both the retail and the reconstructed coex-station image; the header says the listed functions must be out of ROM). esp_coexist_gpio_debug_matrix_config() would reach coex_gpio_debug_matrix_config, but it is declared in no ESP-IDF header, so it is not a public API (coordinator ruling 2026-12-17: then all 6 are dispositions). Its debug IO 0 defaults to GPIO19 (USB D+) on the C3.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:136: esp_err_t coex_gpio_debug_matrix_init(void);",
+    "components/esp_coex/src/coexist_debug.c:48: __attribute__((weak)) esp_err_t coex_gpio_debug_matrix_init(void)",
+    "components/esp_coex/src/coexist_debug.c:264: ESP_ERROR_CHECK(coex_gpio_debug_matrix_init());"
+   ],
+   "rom": false
+  },
+  "coex_gpio_debug_max_event_get": {
+   "member": "coexist_dbg.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "CONFIG_ESP_COEX_GPIO_DEBUG only (components/esp_coex/src/coexist_debug.c, coexist_debug_diagram.c). Its only public entry, esp_coexist_debug_init() (esp_coexist.h), returns ESP_ERR_INVALID_STATE on the C3 before reaching any of these bodies: check_funcs_in_rom() finds ppTask in mask ROM (0x40001720 in both the retail and the reconstructed coex-station image; the header says the listed functions must be out of ROM). esp_coexist_gpio_debug_matrix_config() would reach coex_gpio_debug_matrix_config, but it is declared in no ESP-IDF header, so it is not a public API (coordinator ruling 2026-12-17: then all 6 are dispositions). Its debug IO 0 defaults to GPIO19 (USB D+) on the C3.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:135: int coex_gpio_debug_max_event_get(void);",
+    "components/esp_coex/src/coexist_debug.c:42: __attribute__((weak)) int coex_gpio_debug_max_event_get(void)",
+    "components/esp_coex/src/coexist_debug.c:206: s_coex_evt_max = coex_gpio_debug_max_event_get();"
+   ],
+   "rom": false
+  },
+  "coex_hw_debug_matrix_config": {
+   "member": "coexist_hw.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "called only by coex_gpio_debug_matrix_config and coex_hw_debug_matrix_init. CONFIG_ESP_COEX_GPIO_DEBUG only (components/esp_coex/src/coexist_debug.c, coexist_debug_diagram.c). Its only public entry, esp_coexist_debug_init() (esp_coexist.h), returns ESP_ERR_INVALID_STATE on the C3 before reaching any of these bodies: check_funcs_in_rom() finds ppTask in mask ROM (0x40001720 in both the retail and the reconstructed coex-station image; the header says the listed functions must be out of ROM). esp_coexist_gpio_debug_matrix_config() would reach coex_gpio_debug_matrix_config, but it is declared in no ESP-IDF header, so it is not a public API (coordinator ruling 2026-12-17: then all 6 are dispositions). Its debug IO 0 defaults to GPIO19 (USB D+) on the C3.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_dbg.o:coex_gpio_debug_matrix_config",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_hw.o:coex_hw_debug_matrix_init"
+   ],
+   "census_roots": [
+    "coex_gpio_debug_matrix_config",
+    "coex_gpio_debug_matrix_init"
+   ],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_hw_debug_matrix_init": {
+   "member": "coexist_hw.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "called only by coex_gpio_debug_matrix_init. CONFIG_ESP_COEX_GPIO_DEBUG only (components/esp_coex/src/coexist_debug.c, coexist_debug_diagram.c). Its only public entry, esp_coexist_debug_init() (esp_coexist.h), returns ESP_ERR_INVALID_STATE on the C3 before reaching any of these bodies: check_funcs_in_rom() finds ppTask in mask ROM (0x40001720 in both the retail and the reconstructed coex-station image; the header says the listed functions must be out of ROM). esp_coexist_gpio_debug_matrix_config() would reach coex_gpio_debug_matrix_config, but it is declared in no ESP-IDF header, so it is not a public API (coordinator ruling 2026-12-17: then all 6 are dispositions). Its debug IO 0 defaults to GPIO19 (USB D+) on the C3.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_dbg.o:coex_gpio_debug_matrix_init"
+   ],
+   "census_roots": [
+    "coex_gpio_debug_matrix_init"
+   ],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_hw_timer_force": {
+   "member": "coexist_hw.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_hw_timer_unforce": {
+   "member": "coexist_hw.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_is_running": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_pti_set": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_register_wifi_channel_change_callback": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "ESP-IDF calls it only from components/bt/controller/esp32/bt.c and components/bt/porting_btdm. components/bt/controller/CMakeLists.txt compiles controller/${TARGET_SRC_NAME}/*.c, which is esp32c3 on the C3 (components/bt/CMakeLists.txt l.7-15), and controller/esp32c3/bt.c does not name the body; porting_btdm is added only with CONFIG_SOC_ESP_NIMBLE_CONTROLLER and CONFIG_BT_DUAL_MODE_ARCH (components/bt/CMakeLists.txt l.37-39), and soc/esp32c3 soc_caps.h defines no SOC_ESP_NIMBLE_CONTROLLER.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:101: return coex_register_wifi_channel_change_callback(callback);",
+    "components/bt/controller/esp32/bt.c:1253: return coex_register_wifi_channel_change_callback(cb);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:209: int coex_register_wifi_channel_change_callback(coex_wifi_channel_change_cb_t callback);"
+   ],
+   "rom": false
+  },
+  "coex_rom_osi_funcs_deinit": {
+   "member": "coexist_param.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_schm_curr_phase_idx_get": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "only a prototype in components/esp_coex/include/private/esp_coexist_internal.h; no definition or call outside libcoexist.a",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:294: int coex_schm_curr_phase_idx_get(void);"
+   ],
+   "rom": false
+  },
+  "coex_schm_curr_phase_idx_set": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "only a prototype in components/esp_coex/include/private/esp_coexist_internal.h; no definition or call outside libcoexist.a",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:287: int coex_schm_curr_phase_idx_set(int idx);"
+   ],
+   "rom": false
+  },
+  "coex_schm_deinit": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_schm_interval_set": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "rom-bound",
+   "disposition": "blocked-rom-equiv",
+   "gate": "tools/rom-override/rom_override.py PENDING_EQUIV (rom-equiv-triage-04: 'slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty'): C3_ROM_OVERRIDE leaves this body on mask ROM, so no override image runs its C. Open coordinator ruling; not a disposition.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:514: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:540: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:460: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:477: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32/esp_adapter.c:519: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:469: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:531: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:258: int coex_schm_interval_set(uint32_t interval);",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:943: coex_schm_interval_set = 0x400018e4;"
+   ],
+   "rom": true
+  },
+  "coex_schm_lock": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "rom-bound",
+   "disposition": "blocked-rom-equiv",
+   "gate": "tools/rom-override/rom_override.py PENDING_EQUIV (rom-equiv-triage-04: 'slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty'): C3_ROM_OVERRIDE leaves this body on mask ROM, so no override image runs its C. Open coordinator ruling; not a disposition.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_register_wifi_channel_change_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_change_phase",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_period_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_flexible_period_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_get_phase_by_idx",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_register_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_clear",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_set"
+   ],
+   "census_roots": [
+    "coex_pre_init",
+    "coex_register_wifi_channel_change_callback",
+    "coex_schm_curr_period_get",
+    "coex_schm_curr_phase_get",
+    "coex_schm_curr_phase_idx_get",
+    "coex_schm_curr_phase_idx_set",
+    "coex_schm_flexible_period_set",
+    "coex_schm_get_phase_by_idx",
+    "coex_schm_interval_get",
+    "coex_schm_interval_set",
+    "coex_schm_process_restart",
+    "coex_schm_register_callback",
+    "coex_schm_status_get",
+    "coex_wifi_channel_get",
+    "coex_wifi_channel_set",
+    "esp_coex_external_set",
+    "esp_coex_external_stop",
+    "esp_coex_status_bit_clear",
+    "esp_coex_status_bit_set"
+   ],
+   "idf_refs_c3": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:944: coex_schm_lock = 0x400018e8;"
+   ],
+   "rom": true
+  },
+  "coex_schm_status_get": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "coex_schm_unlock": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "rom-bound",
+   "disposition": "blocked-rom-equiv",
+   "gate": "tools/rom-override/rom_override.py PENDING_EQUIV (rom-equiv-triage-04: 'slot filled only on coex_core_pre_init success; an early-init allocation failure leaves it empty'): C3_ROM_OVERRIDE leaves this body on mask ROM, so no override image runs its C. Open coordinator ruling; not a disposition.",
+   "census_callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_register_wifi_channel_change_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_change_phase",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_period_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_flexible_period_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_get_phase_by_idx",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_register_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_clear",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_set"
+   ],
+   "census_roots": [
+    "coex_pre_init",
+    "coex_register_wifi_channel_change_callback",
+    "coex_schm_curr_period_get",
+    "coex_schm_curr_phase_get",
+    "coex_schm_curr_phase_idx_get",
+    "coex_schm_curr_phase_idx_set",
+    "coex_schm_flexible_period_set",
+    "coex_schm_get_phase_by_idx",
+    "coex_schm_interval_get",
+    "coex_schm_interval_set",
+    "coex_schm_process_restart",
+    "coex_schm_register_callback",
+    "coex_schm_status_get",
+    "coex_wifi_channel_get",
+    "coex_wifi_channel_set",
+    "esp_coex_external_set",
+    "esp_coex_external_stop",
+    "esp_coex_status_bit_clear",
+    "esp_coex_status_bit_set"
+   ],
+   "idf_refs_c3": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:945: coex_schm_unlock = 0x400018ec;"
+   ],
+   "rom": true
+  },
+  "coex_set_gpio_debug_cb": {
+   "member": "coexist_dbg.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "CONFIG_ESP_COEX_GPIO_DEBUG only (components/esp_coex/src/coexist_debug.c, coexist_debug_diagram.c). Its only public entry, esp_coexist_debug_init() (esp_coexist.h), returns ESP_ERR_INVALID_STATE on the C3 before reaching any of these bodies: check_funcs_in_rom() finds ppTask in mask ROM (0x40001720 in both the retail and the reconstructed coex-station image; the header says the listed functions must be out of ROM). esp_coexist_gpio_debug_matrix_config() would reach coex_gpio_debug_matrix_config, but it is declared in no ESP-IDF header, so it is not a public API (coordinator ruling 2026-12-17: then all 6 are dispositions). Its debug IO 0 defaults to GPIO19 (USB D+) on the C3.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:134: void coex_set_gpio_debug_cb(void (*cb)(int, coex_gpio_debug_sig_t));",
+    "components/esp_coex/src/coexist_debug.c:37: __attribute__((weak)) void coex_set_gpio_debug_cb(void (*cb)(int, coex_gpio_debug_sig_t))",
+    "components/esp_coex/src/coexist_debug.c:231: coex_set_gpio_debug_cb(coex_set_gpio_debug);"
+   ],
+   "rom": false
+  },
+  "coex_version_get_value": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "ESP-IDF calls it only from components/bt/controller/esp32/bt.c and components/bt/porting_btdm. components/bt/controller/CMakeLists.txt compiles controller/${TARGET_SRC_NAME}/*.c, which is esp32c3 on the C3 (components/bt/CMakeLists.txt l.7-15), and controller/esp32c3/bt.c does not name the body; porting_btdm is added only with CONFIG_SOC_ESP_NIMBLE_CONTROLLER and CONFIG_BT_DUAL_MODE_ARCH (components/bt/CMakeLists.txt l.37-39), and soc/esp32c3 soc_caps.h defines no SOC_ESP_NIMBLE_CONTROLLER.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:124: ESP_ERROR_CHECK(coex_version_get_value(&version));",
+    "components/bt/controller/esp32/bt.c:1263: ESP_ERROR_CHECK(coex_version_get_value(&version));",
+    "components/esp_coex/include/private/esp_coexist_internal.h:96: esp_err_t coex_version_get_value(coex_version_t* ptr_version);"
+   ],
+   "rom": false
+  },
+  "coex_wifi_channel_get": {
+   "member": "coexist_scheme.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "ESP-IDF calls it only from components/bt/controller/esp32/bt.c and components/bt/porting_btdm. components/bt/controller/CMakeLists.txt compiles controller/${TARGET_SRC_NAME}/*.c, which is esp32c3 on the C3 (components/bt/CMakeLists.txt l.7-15), and controller/esp32c3/bt.c does not name the body; porting_btdm is added only with CONFIG_SOC_ESP_NIMBLE_CONTROLLER and CONFIG_BT_DUAL_MODE_ARCH (components/bt/CMakeLists.txt l.37-39), and soc/esp32c3 soc_caps.h defines no SOC_ESP_NIMBLE_CONTROLLER.",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:111: return coex_wifi_channel_get(primary, secondary);",
+    "components/bt/controller/esp32/bt.c:1244: return coex_wifi_channel_get(primary, secondary);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:149: int coex_wifi_channel_get(uint8_t *primary, uint8_t *secondary);"
+   ],
+   "rom": false
+  },
+  "esp_coex_adapter_funcs_md5_check": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "only a prototype in components/esp_coex/include/private/esp_coexist_internal.h; no definition or call outside libcoexist.a",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:430: esp_err_t esp_coex_adapter_funcs_md5_check(const char *md5);"
+   ],
+   "rom": false
+  },
+  "esp_coex_external_get_wire_type": {
+   "member": "external_coex.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "esp_coex_external_get_wire_type: no caller in libcoexist.a or ESP-IDF; components/esp_coex/src/coexist.c only sets the wire type (esp_coex_external_set_wire_type). Not linked in the external-coex image (set e).",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "esp_coex_i154_funcs_md5_check": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body; the C3 has no IEEE 802.15.4 radio (no SOC_IEEE802154_SUPPORTED)",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "phy_acquire_grant_protect": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body (data and rodata relocations included)",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  },
+  "phy_release_grant_protect": {
+   "member": "coexist_api.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "nothing in any pinned C3 archive, ESP-IDF v6.1.1 components/ or examples/ source, or C3 ROM names the body (data and rodata relocations included)",
+   "census_callers": [],
+   "census_roots": [],
+   "idf_refs_c3": [],
+   "rom": false
+  }
+ }
+}

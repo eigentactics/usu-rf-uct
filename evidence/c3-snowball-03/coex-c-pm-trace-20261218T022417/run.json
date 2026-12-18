@@ -1,0 +1,25 @@
+{
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "ours": "93b6849b9026d9c69d1d2ef6a2de3250022edefbf81bc46c71ce877d73426057",
+  "retail": "21270f9c396a6abade196cdda38ae177a801e5a3979188aca9342534d2b3bf04",
+  "source": "b8b3cf93a4f257dbbce012f3e787a1fb3934c9ed8b7d8b369e6f3be959bba3ea"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload_flags": [
+  "ble-adv=100ms",
+  "ble-tx=0dBm",
+  "coex-api",
+  "coex-pm",
+  "coex-station",
+  "first-caller",
+  "tail-chains",
+  "teardown",
+  "wifi-sta",
+  "wifi-tx-max=10dBm",
+  "wrap-trace=libcoexist"
+ ]
+}

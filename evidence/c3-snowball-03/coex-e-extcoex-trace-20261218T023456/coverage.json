@@ -1,0 +1,202 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 12,
+  "overflow": 0
+ },
+ "reached": 11,
+ "reached_bodies": [
+  {
+   "key": "esp_coex_external_set",
+   "member": "external_coex.o",
+   "coverage": "candidate",
+   "caller": "esp_enable_extern_coex_gpio_pin",
+   "how": "jal"
+  },
+  {
+   "key": "esp_coex_external_set_wire_type",
+   "member": "external_coex.o",
+   "coverage": "candidate",
+   "caller": "esp_enable_extern_coex_gpio_pin",
+   "how": "jal"
+  },
+  {
+   "key": "hal_coex_set_wait_time",
+   "member": "hal_external_coexist.o",
+   "coverage": "candidate",
+   "caller": "hal_set_extern_pti",
+   "how": "jal"
+  },
+  {
+   "key": "hal_enable_extern_coex",
+   "member": "hal_external_coexist.o",
+   "coverage": "candidate",
+   "caller": "ic_set_extern_coex",
+   "how": "jal"
+  },
+  {
+   "key": "hal_set_extern_coex_gpio",
+   "member": "hal_external_coexist.o",
+   "coverage": "candidate",
+   "caller": "ic_set_extern_coex",
+   "how": "jal"
+  },
+  {
+   "key": "hal_set_extern_pti",
+   "member": "hal_external_coexist.o",
+   "coverage": "candidate",
+   "caller": "ic_set_extern_coex",
+   "how": "jal"
+  },
+  {
+   "key": "ic_set_extern_coex",
+   "member": "external_coex.o",
+   "coverage": "candidate",
+   "caller": "esp_coex_external_set",
+   "how": "tail via esp_coex_external_set"
+  },
+  {
+   "key": "esp_coex_external_stop",
+   "member": "external_coex.o",
+   "coverage": "candidate",
+   "caller": "esp_disable_extern_coex_gpio_pin",
+   "how": "jal"
+  },
+  {
+   "key": "hal_clr_extern_pti",
+   "member": "hal_external_coexist.o",
+   "coverage": "candidate",
+   "caller": "ic_stop_extern_coex",
+   "how": "jal"
+  },
+  {
+   "key": "hal_disable_extern_coex",
+   "member": "hal_external_coexist.o",
+   "coverage": "candidate",
+   "caller": "ic_stop_extern_coex",
+   "how": "tail via esp_coex_external_stop"
+  },
+  {
+   "key": "ic_stop_extern_coex",
+   "member": "external_coex.o",
+   "coverage": "candidate",
+   "caller": "esp_coex_external_stop",
+   "how": "tail via esp_coex_external_stop"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 13,
+  "linked": 13,
+  "seen": 12,
+  "unattributed": [
+   {
+    "symbol": "coex_schm_change_phase",
+    "caller": "coex_schm_process_restart_wrapper",
+    "why": "jal to another target (42088e04 <coex_schm_process_restart>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "coex_schm_change_phase",
+    "ra": "0x420a139e",
+    "call_in": "coex_schm_process_restart_wrapper",
+    "calls": "coex_schm_process_restart",
+    "refused": "coex_schm_process_restart was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "ic_set_extern_coex",
+    "ra": "0x4200e7d4",
+    "call_in": "esp_enable_extern_coex_gpio_pin",
+    "calls": "__wrap_esp_coex_external_set",
+    "closure": {
+     "__wrap_esp_coex_external_set": [
+      {
+       "at": "0x4201090a",
+       "to": "esp_coex_external_set"
+      }
+     ],
+     "esp_coex_external_set": [
+      {
+       "at": "0x420135d2",
+       "to": "__wrap_ic_set_extern_coex"
+      }
+     ]
+    },
+    "site": {
+     "function": "esp_coex_external_set",
+     "at": "0x420135d2"
+    },
+    "via": "esp_coex_external_set"
+   },
+   {
+    "symbol": "hal_disable_extern_coex",
+    "ra": "0x4200e7f2",
+    "call_in": "esp_disable_extern_coex_gpio_pin",
+    "calls": "__wrap_esp_coex_external_stop",
+    "closure": {
+     "__wrap_esp_coex_external_stop": [
+      {
+       "at": "0x4201094a",
+       "to": "esp_coex_external_stop"
+      }
+     ],
+     "esp_coex_external_stop": [
+      {
+       "at": "0x420135de",
+       "to": "__wrap_ic_stop_extern_coex"
+      }
+     ],
+     "__wrap_ic_stop_extern_coex": [
+      {
+       "at": "0x4201363c",
+       "to": "ic_stop_extern_coex"
+      }
+     ],
+     "ic_stop_extern_coex": [
+      {
+       "at": "0x42015b46",
+       "to": "__wrap_hal_disable_extern_coex"
+      }
+     ]
+    },
+    "site": {
+     "function": "ic_stop_extern_coex",
+     "at": "0x42015b46"
+    },
+    "via": "esp_coex_external_stop"
+   },
+   {
+    "symbol": "ic_stop_extern_coex",
+    "ra": "0x4200e7f2",
+    "call_in": "esp_disable_extern_coex_gpio_pin",
+    "calls": "__wrap_esp_coex_external_stop",
+    "closure": {
+     "__wrap_esp_coex_external_stop": [
+      {
+       "at": "0x4201094a",
+       "to": "esp_coex_external_stop"
+      }
+     ],
+     "esp_coex_external_stop": [
+      {
+       "at": "0x420135de",
+       "to": "__wrap_ic_stop_extern_coex"
+      }
+     ]
+    },
+    "site": {
+     "function": "esp_coex_external_stop",
+     "at": "0x420135de"
+    },
+    "via": "esp_coex_external_stop"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 12
+ }
+}

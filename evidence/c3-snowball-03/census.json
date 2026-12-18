@@ -1,0 +1,2845 @@
+{
+ "archive": "libcoexist.a",
+ "archives_searched": [
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+  "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+  "components/esp_coex/lib/esp32c3/libcoexist.a",
+  "components/esp_phy/lib/esp32c3/libbtbb.a",
+  "components/esp_phy/lib/esp32c3/libbttestmode.a",
+  "components/esp_phy/lib/esp32c3/libphy.a",
+  "components/esp_phy/lib/esp32c3/librftest.a",
+  "components/esp_wifi/lib/esp32c3/libcore.a",
+  "components/esp_wifi/lib/esp32c3/libespnow.a",
+  "components/esp_wifi/lib/esp32c3/libmesh.a",
+  "components/esp_wifi/lib/esp32c3/libnet80211.a",
+  "components/esp_wifi/lib/esp32c3/libpp.a",
+  "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+  "components/esp_wifi/lib/esp32c3/libwapi.a",
+  "components/openthread/lib/esp32c3/libopenthread_br.a"
+ ],
+ "bodies": {
+  "coex_bt_release": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/controller/esp32/bt.c:1160: return coex_bt_release(event);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:174: int coex_bt_release(uint32_t event);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:18: coex_bt_release = 0x40000a34;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:22: coex_bt_release = 0x40000acc;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:991: coex_bt_release = 0x4000216c;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:930: coex_bt_release = 0x400018b0;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:22: coex_bt_release = 0x40000b00;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1191: coex_bt_release = 0x40005b74;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:22: coex_bt_release = 0x2f800bf4;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4004543c",
+    "esp32c3_rev101_rom.elf": "40047834",
+    "esp32c3_rev3_rom.elf": "40045c68"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:930: coex_bt_release = 0x400018b0;"
+   ],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_bt_request": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/controller/esp32/bt.c:1151: return coex_bt_request(event, latency, duration);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:166: int coex_bt_request(uint32_t event, uint32_t latency, uint32_t duration);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:19: coex_bt_request = 0x40000a38;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:23: coex_bt_request = 0x40000ad0;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:992: coex_bt_request = 0x40002170;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:23: coex_bt_request = 0x40000b04;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1192: coex_bt_request = 0x40005b80;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:23: coex_bt_request = 0x2f800bf8;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045426",
+    "esp32c3_rev101_rom.elf": "4004781e",
+    "esp32c3_rev3_rom.elf": "40045c52"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;"
+   ],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_core_deinit": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_deinit"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_deinit": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:423: coex_deinit();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:449: coex_deinit();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:447: coex_deinit();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:369: coex_deinit();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:386: coex_deinit();",
+     "components/esp_wifi/esp32/esp_adapter.c:432: coex_deinit();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:378: coex_deinit();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:440: coex_deinit();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:447: coex_deinit();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:67: void coex_deinit(void);"
+    ]
+   },
+   "roots": [
+    "coex_deinit"
+   ]
+  },
+  "coex_core_disable": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_disable",
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_stop_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_disable": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:439: coex_disable();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:465: coex_disable();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:463: coex_disable();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:385: coex_disable();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:402: coex_disable();",
+     "components/esp_wifi/esp32/esp_adapter.c:448: coex_disable();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:394: coex_disable();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:456: coex_disable();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:463: coex_disable();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:233: coex_disable();",
+     "components/bt/controller/esp32c5/bt.c:1232: coex_disable();",
+     "components/bt/controller/esp32c5/bt.c:1256: coex_disable();",
+     "components/bt/controller/esp32c2/bt.c:1128: coex_disable();",
+     "components/bt/controller/esp32c2/bt.c:1158: coex_disable();",
+     "components/bt/controller/esp32h2/bt.c:1292: coex_disable();",
+     "components/bt/controller/esp32h2/bt.c:1316: coex_disable();",
+     "components/bt/controller/esp32c3/bt.c:2154: coex_disable();",
+     "components/bt/controller/esp32c3/bt.c:2176: coex_disable();",
+     "components/bt/controller/esp32/bt.c:1949: coex_disable();",
+     "components/bt/controller/esp32/bt.c:1989: coex_disable();",
+     "components/bt/controller/esp32c6/bt.c:1315: coex_disable();",
+     "components/bt/controller/esp32c6/bt.c:1339: coex_disable();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:81: void coex_disable(void);"
+    ],
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ]
+   },
+   "roots": [
+    "coex_disable",
+    "esp_coex_external_stop"
+   ]
+  },
+  "coex_core_enable": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_enable",
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_set_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_enable": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:430: return coex_enable();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:456: return coex_enable();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:454: return coex_enable();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:376: return coex_enable();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:393: return coex_enable();",
+     "components/esp_wifi/esp32/esp_adapter.c:439: return coex_enable();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:385: return coex_enable();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:447: return coex_enable();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:454: return coex_enable();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:223: return coex_enable();",
+     "components/bt/controller/esp32c5/bt.c:1210: coex_enable();",
+     "components/bt/controller/esp32c2/bt.c:1109: coex_enable();",
+     "components/bt/controller/esp32h2/bt.c:1270: coex_enable();",
+     "components/bt/controller/esp32c3/bt.c:2089: coex_enable();",
+     "components/bt/controller/esp32/bt.c:1934: coex_enable();",
+     "components/bt/controller/esp32c6/bt.c:1293: coex_enable();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:75: esp_err_t coex_enable(void);",
+     "components/esp_coex/src/coexist.c:292: coex_enable();"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ]
+   },
+   "roots": [
+    "coex_enable",
+    "esp_coex_external_set"
+   ]
+  },
+  "coex_core_event_duration_get": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_event_duration_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:21: coex_core_event_duration_get = 0x40000a40;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:25: coex_core_event_duration_get = 0x40000ad8;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:994: /*coex_core_event_duration_get = 0x40002178;*/",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld:133: /* coex_core_event_duration_get = 0x40002178; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:933: /*coex_core_event_duration_get = 0x400018bc;*/",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:25: /*coex_core_event_duration_get = 0x40000b0c;*/",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1194: /*coex_core_event_duration_get = 0x40005b98;*/",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:25: coex_core_event_duration_get = 0x2f800c00;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045576",
+    "esp32c3_rev101_rom.elf": "4004796a",
+    "esp32c3_rev3_rom.elf": "40045da2"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:933: /*coex_core_event_duration_get = 0x400018bc;*/"
+   ],
+   "root_idf_refs": {
+    "coex_event_duration_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:482: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:508: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:506: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:428: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:445: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32/esp_adapter.c:491: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:437: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:499: return coex_event_duration_get(event, duration);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:506: return coex_event_duration_get(event, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:223: int coex_event_duration_get(uint32_t event, uint32_t *duration);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:27: coex_event_duration_get = 0x40000a58;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:31: coex_event_duration_get = 0x40000af0;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1000: coex_event_duration_get = 0x40002190;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:939: coex_event_duration_get = 0x400018d4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:31: coex_event_duration_get = 0x40000b24;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1200: coex_event_duration_get = 0x40005be0;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:31: coex_event_duration_get = 0x2f800c18;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ]
+   },
+   "roots": [
+    "coex_event_duration_get",
+    "coex_pre_init"
+   ]
+  },
+  "coex_core_init": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_init": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:414: return coex_init();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:440: return coex_init();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:438: return coex_init();",
+     "components/esp_wifi/src/wifi_init.c:458: coex_init();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:360: return coex_init();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:377: return coex_init();",
+     "components/esp_wifi/esp32/esp_adapter.c:423: return coex_init();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:369: return coex_init();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:431: return coex_init();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:438: return coex_init();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:207: return coex_init();",
+     "components/bt/controller/esp32c5/bt.c:1053: coex_init();",
+     "components/bt/controller/esp32c2/bt.c:969: coex_init();",
+     "components/bt/controller/esp32h2/bt.c:1112: coex_init();",
+     "components/bt/controller/esp32c3/bt.c:1883: coex_init();",
+     "components/bt/controller/esp32/bt.c:1722: coex_init();",
+     "components/bt/controller/esp32c6/bt.c:1133: coex_init();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:61: esp_err_t coex_init(void);"
+    ]
+   },
+   "roots": [
+    "coex_init"
+   ]
+  },
+  "coex_core_lock": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_disable",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_enable",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_pre_init",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_register_start_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_disable": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:439: coex_disable();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:465: coex_disable();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:463: coex_disable();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:385: coex_disable();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:402: coex_disable();",
+     "components/esp_wifi/esp32/esp_adapter.c:448: coex_disable();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:394: coex_disable();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:456: coex_disable();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:463: coex_disable();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:233: coex_disable();",
+     "components/bt/controller/esp32c5/bt.c:1232: coex_disable();",
+     "components/bt/controller/esp32c5/bt.c:1256: coex_disable();",
+     "components/bt/controller/esp32c2/bt.c:1128: coex_disable();",
+     "components/bt/controller/esp32c2/bt.c:1158: coex_disable();",
+     "components/bt/controller/esp32h2/bt.c:1292: coex_disable();",
+     "components/bt/controller/esp32h2/bt.c:1316: coex_disable();",
+     "components/bt/controller/esp32c3/bt.c:2154: coex_disable();",
+     "components/bt/controller/esp32c3/bt.c:2176: coex_disable();",
+     "components/bt/controller/esp32/bt.c:1949: coex_disable();",
+     "components/bt/controller/esp32/bt.c:1989: coex_disable();",
+     "components/bt/controller/esp32c6/bt.c:1315: coex_disable();",
+     "components/bt/controller/esp32c6/bt.c:1339: coex_disable();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:81: void coex_disable(void);"
+    ],
+    "coex_enable": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:430: return coex_enable();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:456: return coex_enable();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:454: return coex_enable();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:376: return coex_enable();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:393: return coex_enable();",
+     "components/esp_wifi/esp32/esp_adapter.c:439: return coex_enable();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:385: return coex_enable();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:447: return coex_enable();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:454: return coex_enable();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:223: return coex_enable();",
+     "components/bt/controller/esp32c5/bt.c:1210: coex_enable();",
+     "components/bt/controller/esp32c2/bt.c:1109: coex_enable();",
+     "components/bt/controller/esp32h2/bt.c:1270: coex_enable();",
+     "components/bt/controller/esp32c3/bt.c:2089: coex_enable();",
+     "components/bt/controller/esp32/bt.c:1934: coex_enable();",
+     "components/bt/controller/esp32c6/bt.c:1293: coex_enable();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:75: esp_err_t coex_enable(void);",
+     "components/esp_coex/src/coexist.c:292: coex_enable();"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_register_start_cb": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:550: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:576: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:574: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:496: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:513: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32/esp_adapter.c:555: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:505: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:567: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:574: return coex_register_start_cb(cb);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:302: int coex_register_start_cb(int (* cb)(void));"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ]
+   },
+   "roots": [
+    "coex_disable",
+    "coex_enable",
+    "coex_pre_init",
+    "coex_register_start_cb",
+    "esp_coex_external_set",
+    "esp_coex_external_stop"
+   ]
+  },
+  "coex_core_pre_init": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_pre_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ]
+   },
+   "roots": [
+    "coex_pre_init"
+   ]
+  },
+  "coex_core_pti_get": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_pti_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:22: coex_core_pti_get = 0x40000a44;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:26: coex_core_pti_get = 0x40000adc;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:995: coex_core_pti_get = 0x4000217c;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:934: coex_core_pti_get = 0x400018c0;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:26: coex_core_pti_get = 0x40000b10;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1195: coex_core_pti_get = 0x40005ba4;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:26: coex_core_pti_get = 0x2f800c04;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4004545c",
+    "esp32c3_rev101_rom.elf": "40047854",
+    "esp32c3_rev3_rom.elf": "40045c88"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:934: coex_core_pti_get = 0x400018c0;"
+   ],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_pti_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:491: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:517: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:515: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:437: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:454: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:446: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:508: return coex_pti_get(event, pti);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:515: return coex_pti_get(event, pti);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:233: int coex_pti_get(uint32_t event, uint8_t *pti);"
+    ]
+   },
+   "roots": [
+    "coex_pre_init",
+    "coex_pti_get"
+   ]
+  },
+  "coex_core_pti_set": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_pti_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pti_set": []
+   },
+   "roots": [
+    "coex_pti_set"
+   ]
+  },
+  "coex_core_register_start_cb": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_register_start_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_register_start_cb": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:550: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:576: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:574: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:496: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:513: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32/esp_adapter.c:555: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:505: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:567: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:574: return coex_register_start_cb(cb);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:302: int coex_register_start_cb(int (* cb)(void));"
+    ]
+   },
+   "roots": [
+    "coex_register_start_cb"
+   ]
+  },
+  "coex_core_release": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_bt_release",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_wifi_release",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:phy_release_grant_protect",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:23: coex_core_release = 0x40000a48;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:27: coex_core_release = 0x40000ae0;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:996: coex_core_release = 0x40002180;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:935: coex_core_release = 0x400018c4;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:27: coex_core_release = 0x40000b14;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1196: coex_core_release = 0x40005bb0;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:27: coex_core_release = 0x2f800c08;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045514",
+    "esp32c3_rev101_rom.elf": "40047910",
+    "esp32c3_rev3_rom.elf": "40045d40"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:935: coex_core_release = 0x400018c4;"
+   ],
+   "root_idf_refs": {
+    "coex_bt_release": [
+     "components/bt/controller/esp32/bt.c:1160: return coex_bt_release(event);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:174: int coex_bt_release(uint32_t event);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:18: coex_bt_release = 0x40000a34;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:22: coex_bt_release = 0x40000acc;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:991: coex_bt_release = 0x4000216c;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:930: coex_bt_release = 0x400018b0;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:22: coex_bt_release = 0x40000b00;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1191: coex_bt_release = 0x40005b74;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:22: coex_bt_release = 0x2f800bf4;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_wifi_release": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:464: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:490: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:488: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:410: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:427: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32/esp_adapter.c:473: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:419: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:481: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:488: return coex_wifi_release(event);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:131: int coex_wifi_release(uint32_t event);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:35: coex_wifi_release = 0x40000a78;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:39: coex_wifi_release = 0x40000b10;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1008: coex_wifi_release = 0x400021b0;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:947: coex_wifi_release = 0x400018f4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:39: coex_wifi_release = 0x40000b44;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1208: coex_wifi_release = 0x40005c40;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:39: coex_wifi_release = 0x2f800c38;"
+    ],
+    "phy_release_grant_protect": []
+   },
+   "roots": [
+    "coex_bt_release",
+    "coex_pre_init",
+    "coex_wifi_release",
+    "phy_release_grant_protect"
+   ]
+  },
+  "coex_core_request": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_bt_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_wifi_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:phy_acquire_grant_protect",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:24: /* coex_core_request = 0x40000a4c; */",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:28: /* coex_core_request = 0x40000ae4; */",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:997: /* coex_core_request = 0x40002184; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:936: coex_core_request = 0x400018c8;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:28: /* coex_core_request = 0x40000b18; */",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1197: coex_core_request = 0x40005bbc;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:28: /* coex_core_request = 0x2f800c0c; */"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045498",
+    "esp32c3_rev101_rom.elf": "40047894",
+    "esp32c3_rev3_rom.elf": "40045cc4"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:936: coex_core_request = 0x400018c8;"
+   ],
+   "root_idf_refs": {
+    "coex_bt_request": [
+     "components/bt/controller/esp32/bt.c:1151: return coex_bt_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:166: int coex_bt_request(uint32_t event, uint32_t latency, uint32_t duration);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:19: coex_bt_request = 0x40000a38;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:23: coex_bt_request = 0x40000ad0;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:992: coex_bt_request = 0x40002170;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:23: coex_bt_request = 0x40000b04;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1192: coex_bt_request = 0x40005b80;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:23: coex_bt_request = 0x2f800bf8;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_wifi_request": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:455: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:481: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:401: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:418: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32/esp_adapter.c:464: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:410: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:472: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:123: int coex_wifi_request(uint32_t event, uint32_t latency, uint32_t duration);"
+    ],
+    "phy_acquire_grant_protect": []
+   },
+   "roots": [
+    "coex_bt_request",
+    "coex_pre_init",
+    "coex_wifi_request",
+    "phy_acquire_grant_protect"
+   ]
+  },
+  "coex_core_status_get": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_is_running",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_status_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:25: coex_core_status_get = 0x40000a50;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:29: coex_core_status_get = 0x40000ae8;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:998: coex_core_status_get = 0x40002188;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:937: coex_core_status_get = 0x400018cc;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:29: coex_core_status_get = 0x40000b1c;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1198: coex_core_status_get = 0x40005bc8;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:29: coex_core_status_get = 0x2f800c10;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "400455c6",
+    "esp32c3_rev101_rom.elf": "400479ae",
+    "esp32c3_rev3_rom.elf": "40045df2"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:937: coex_core_status_get = 0x400018cc;"
+   ],
+   "root_idf_refs": {
+    "coex_is_running": [],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_status_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:446: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:472: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:470: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:392: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:409: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32/esp_adapter.c:455: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:401: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:463: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:470: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:113: uint32_t coex_status_get(uint8_t bitmap);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:34: /* coex_status_get = 0x40000a74; */",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:12: coex_status_get = 0x40000a74;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:38: /*coex_status_get = 0x40000b0c;*/",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:11: coex_status_get = 0x40000b0c;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1007: /*coex_status_get = 0x400021ac;*/",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:946: /*coex_status_get = 0x400018f0;*/",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:38: /*coex_status_get = 0x40000b40;*/",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1207: /*coex_status_get = 0x40005c34;*/",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:38: //coex_status_get = 0x2f800c34;"
+    ]
+   },
+   "roots": [
+    "coex_is_running",
+    "coex_pre_init",
+    "coex_status_get"
+   ]
+  },
+  "coex_core_timer_idx_get": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_release",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:26: /* coex_core_timer_idx_get = 0x40000a54; */",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:11: /* coex_core_timer_idx_get = 0x40000a54; */",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:30: /* coex_core_timer_idx_get = 0x40000aec; */",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:10: /* coex_core_timer_idx_get = 0x40000aec; */",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:999: /*coex_core_timer_idx_get = 0x4000218c;*/",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld:134: /* coex_core_timer_idx_get = 0x4000218c; */",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:42: /*coex_core_timer_idx_get = 0x400018d0;*/",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:938: /*coex_core_timer_idx_get = 0x400018d0;*/",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:30: /*coex_core_timer_idx_get = 0x40000b20;*/",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1199: /*coex_core_timer_idx_get = 0x40005bd4;*/",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:30: /* coex_core_timer_idx_get = 0x2f800c14; */"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4004547e",
+    "esp32c3_rev101_rom.elf": "40047872",
+    "esp32c3_rev3_rom.elf": "40045caa"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld:42: /*coex_core_timer_idx_get = 0x400018d0;*/",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:938: /*coex_core_timer_idx_get = 0x400018d0;*/"
+   ],
+   "root_idf_refs": {
+    "coex_bt_release": [
+     "components/bt/controller/esp32/bt.c:1160: return coex_bt_release(event);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:174: int coex_bt_release(uint32_t event);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:18: coex_bt_release = 0x40000a34;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:22: coex_bt_release = 0x40000acc;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:991: coex_bt_release = 0x4000216c;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:930: coex_bt_release = 0x400018b0;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:22: coex_bt_release = 0x40000b00;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1191: coex_bt_release = 0x40005b74;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:22: coex_bt_release = 0x2f800bf4;"
+    ],
+    "coex_bt_request": [
+     "components/bt/controller/esp32/bt.c:1151: return coex_bt_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:166: int coex_bt_request(uint32_t event, uint32_t latency, uint32_t duration);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:19: coex_bt_request = 0x40000a38;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:23: coex_bt_request = 0x40000ad0;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:992: coex_bt_request = 0x40002170;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:23: coex_bt_request = 0x40000b04;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1192: coex_bt_request = 0x40005b80;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:23: coex_bt_request = 0x2f800bf8;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_wifi_release": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:464: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:490: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:488: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:410: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:427: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32/esp_adapter.c:473: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:419: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:481: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:488: return coex_wifi_release(event);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:131: int coex_wifi_release(uint32_t event);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:35: coex_wifi_release = 0x40000a78;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:39: coex_wifi_release = 0x40000b10;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1008: coex_wifi_release = 0x400021b0;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:947: coex_wifi_release = 0x400018f4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:39: coex_wifi_release = 0x40000b44;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1208: coex_wifi_release = 0x40005c40;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:39: coex_wifi_release = 0x2f800c38;"
+    ],
+    "coex_wifi_request": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:455: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:481: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:401: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:418: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32/esp_adapter.c:464: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:410: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:472: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:123: int coex_wifi_request(uint32_t event, uint32_t latency, uint32_t duration);"
+    ],
+    "phy_acquire_grant_protect": [],
+    "phy_release_grant_protect": []
+   },
+   "roots": [
+    "coex_bt_release",
+    "coex_bt_request",
+    "coex_pre_init",
+    "coex_wifi_release",
+    "coex_wifi_request",
+    "phy_acquire_grant_protect",
+    "phy_release_grant_protect"
+   ]
+  },
+  "coex_core_unlock.isra.0": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_disable",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_enable",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_pre_init",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_register_start_cb"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_disable": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:439: coex_disable();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:465: coex_disable();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:463: coex_disable();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:385: coex_disable();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:402: coex_disable();",
+     "components/esp_wifi/esp32/esp_adapter.c:448: coex_disable();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:394: coex_disable();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:456: coex_disable();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:463: coex_disable();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:233: coex_disable();",
+     "components/bt/controller/esp32c5/bt.c:1232: coex_disable();",
+     "components/bt/controller/esp32c5/bt.c:1256: coex_disable();",
+     "components/bt/controller/esp32c2/bt.c:1128: coex_disable();",
+     "components/bt/controller/esp32c2/bt.c:1158: coex_disable();",
+     "components/bt/controller/esp32h2/bt.c:1292: coex_disable();",
+     "components/bt/controller/esp32h2/bt.c:1316: coex_disable();",
+     "components/bt/controller/esp32c3/bt.c:2154: coex_disable();",
+     "components/bt/controller/esp32c3/bt.c:2176: coex_disable();",
+     "components/bt/controller/esp32/bt.c:1949: coex_disable();",
+     "components/bt/controller/esp32/bt.c:1989: coex_disable();",
+     "components/bt/controller/esp32c6/bt.c:1315: coex_disable();",
+     "components/bt/controller/esp32c6/bt.c:1339: coex_disable();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:81: void coex_disable(void);"
+    ],
+    "coex_enable": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:430: return coex_enable();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:456: return coex_enable();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:454: return coex_enable();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:376: return coex_enable();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:393: return coex_enable();",
+     "components/esp_wifi/esp32/esp_adapter.c:439: return coex_enable();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:385: return coex_enable();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:447: return coex_enable();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:454: return coex_enable();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:223: return coex_enable();",
+     "components/bt/controller/esp32c5/bt.c:1210: coex_enable();",
+     "components/bt/controller/esp32c2/bt.c:1109: coex_enable();",
+     "components/bt/controller/esp32h2/bt.c:1270: coex_enable();",
+     "components/bt/controller/esp32c3/bt.c:2089: coex_enable();",
+     "components/bt/controller/esp32/bt.c:1934: coex_enable();",
+     "components/bt/controller/esp32c6/bt.c:1293: coex_enable();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:75: esp_err_t coex_enable(void);",
+     "components/esp_coex/src/coexist.c:292: coex_enable();"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_register_start_cb": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:550: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:576: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:574: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:496: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:513: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32/esp_adapter.c:555: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:505: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:567: return coex_register_start_cb(cb);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:574: return coex_register_start_cb(cb);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:302: int coex_register_start_cb(int (* cb)(void));"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ]
+   },
+   "roots": [
+    "coex_disable",
+    "coex_enable",
+    "coex_pre_init",
+    "coex_register_start_cb",
+    "esp_coex_external_set",
+    "esp_coex_external_stop"
+   ]
+  },
+  "coex_dbg_output": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_change_phase"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_schm_process_restart": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:559: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:585: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:505: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:522: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32/esp_adapter.c:564: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:514: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:576: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:309: int coex_schm_process_restart(void);"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "coex_pre_init",
+    "coex_schm_process_restart",
+    "esp_coex_external_set",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_dbg_set_log_level": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_deinit": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:423: coex_deinit();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:449: coex_deinit();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:447: coex_deinit();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:369: coex_deinit();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:386: coex_deinit();",
+    "components/esp_wifi/esp32/esp_adapter.c:432: coex_deinit();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:378: coex_deinit();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:440: coex_deinit();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:447: coex_deinit();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:67: void coex_deinit(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_disable": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:439: coex_disable();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:465: coex_disable();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:463: coex_disable();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:385: coex_disable();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:402: coex_disable();",
+    "components/esp_wifi/esp32/esp_adapter.c:448: coex_disable();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:394: coex_disable();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:456: coex_disable();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:463: coex_disable();",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:233: coex_disable();",
+    "components/bt/controller/esp32c5/bt.c:1232: coex_disable();",
+    "components/bt/controller/esp32c5/bt.c:1256: coex_disable();",
+    "components/bt/controller/esp32c2/bt.c:1128: coex_disable();",
+    "components/bt/controller/esp32c2/bt.c:1158: coex_disable();",
+    "components/bt/controller/esp32h2/bt.c:1292: coex_disable();",
+    "components/bt/controller/esp32h2/bt.c:1316: coex_disable();",
+    "components/bt/controller/esp32c3/bt.c:2154: coex_disable();",
+    "components/bt/controller/esp32c3/bt.c:2176: coex_disable();",
+    "components/bt/controller/esp32/bt.c:1949: coex_disable();",
+    "components/bt/controller/esp32/bt.c:1989: coex_disable();",
+    "components/bt/controller/esp32c6/bt.c:1315: coex_disable();",
+    "components/bt/controller/esp32c6/bt.c:1339: coex_disable();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:81: void coex_disable(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_enable": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:430: return coex_enable();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:456: return coex_enable();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:454: return coex_enable();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:376: return coex_enable();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:393: return coex_enable();",
+    "components/esp_wifi/esp32/esp_adapter.c:439: return coex_enable();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:385: return coex_enable();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:447: return coex_enable();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:454: return coex_enable();",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:223: return coex_enable();",
+    "components/bt/controller/esp32c5/bt.c:1210: coex_enable();",
+    "components/bt/controller/esp32c2/bt.c:1109: coex_enable();",
+    "components/bt/controller/esp32h2/bt.c:1270: coex_enable();",
+    "components/bt/controller/esp32c3/bt.c:2089: coex_enable();",
+    "components/bt/controller/esp32/bt.c:1934: coex_enable();",
+    "components/bt/controller/esp32c6/bt.c:1293: coex_enable();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:75: esp_err_t coex_enable(void);",
+    "components/esp_coex/src/coexist.c:292: coex_enable();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_event_duration_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:482: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:508: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:506: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:428: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:445: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32/esp_adapter.c:491: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:437: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:499: return coex_event_duration_get(event, duration);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:506: return coex_event_duration_get(event, duration);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:223: int coex_event_duration_get(uint32_t event, uint32_t *duration);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:27: coex_event_duration_get = 0x40000a58;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:31: coex_event_duration_get = 0x40000af0;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1000: coex_event_duration_get = 0x40002190;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:939: coex_event_duration_get = 0x400018d4;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:31: coex_event_duration_get = 0x40000b24;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1200: coex_event_duration_get = 0x40005be0;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:31: coex_event_duration_get = 0x2f800c18;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045406",
+    "esp32c3_rev101_rom.elf": "400477fe",
+    "esp32c3_rev3_rom.elf": "40045c32"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:939: coex_event_duration_get = 0x400018d4;"
+   ],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_gpio_debug_matrix_config": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:148: esp_err_t coex_gpio_debug_matrix_config(int event);",
+    "components/esp_coex/src/coexist_debug.c:194: esp_err_t ret = coex_gpio_debug_matrix_config(event);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_gpio_debug_matrix_init": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:136: esp_err_t coex_gpio_debug_matrix_init(void);",
+    "components/esp_coex/src/coexist_debug.c:48: __attribute__((weak)) esp_err_t coex_gpio_debug_matrix_init(void)",
+    "components/esp_coex/src/coexist_debug.c:264: ESP_ERROR_CHECK(coex_gpio_debug_matrix_init());"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_gpio_debug_max_event_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:135: int coex_gpio_debug_max_event_get(void);",
+    "components/esp_coex/src/coexist_debug.c:42: __attribute__((weak)) int coex_gpio_debug_max_event_get(void)",
+    "components/esp_coex/src/coexist_debug.c:206: s_coex_evt_max = coex_gpio_debug_max_event_get();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_hw_debug_matrix_config": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_dbg.o:coex_gpio_debug_matrix_config",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_hw.o:coex_hw_debug_matrix_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_gpio_debug_matrix_config": [
+     "components/esp_coex/include/private/esp_coexist_debug.h:148: esp_err_t coex_gpio_debug_matrix_config(int event);",
+     "components/esp_coex/src/coexist_debug.c:194: esp_err_t ret = coex_gpio_debug_matrix_config(event);"
+    ],
+    "coex_gpio_debug_matrix_init": [
+     "components/esp_coex/include/private/esp_coexist_debug.h:136: esp_err_t coex_gpio_debug_matrix_init(void);",
+     "components/esp_coex/src/coexist_debug.c:48: __attribute__((weak)) esp_err_t coex_gpio_debug_matrix_init(void)",
+     "components/esp_coex/src/coexist_debug.c:264: ESP_ERROR_CHECK(coex_gpio_debug_matrix_init());"
+    ]
+   },
+   "roots": [
+    "coex_gpio_debug_matrix_config",
+    "coex_gpio_debug_matrix_init"
+   ]
+  },
+  "coex_hw_debug_matrix_init": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_dbg.o:coex_gpio_debug_matrix_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_gpio_debug_matrix_init": [
+     "components/esp_coex/include/private/esp_coexist_debug.h:136: esp_err_t coex_gpio_debug_matrix_init(void);",
+     "components/esp_coex/src/coexist_debug.c:48: __attribute__((weak)) esp_err_t coex_gpio_debug_matrix_init(void)",
+     "components/esp_coex/src/coexist_debug.c:264: ESP_ERROR_CHECK(coex_gpio_debug_matrix_init());"
+    ]
+   },
+   "roots": [
+    "coex_gpio_debug_matrix_init"
+   ]
+  },
+  "coex_hw_timer_disable": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_release",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/ble/src/ble.c:113: extern void coex_hw_timer_disable(uint8_t idx);",
+    "components/bt/porting_btdm/controller/ble/src/ble.c:543: coex_hw_timer_disable(0x04);",
+    "components/bt/controller/esp32h2/bt.c:135: extern void coex_hw_timer_disable(uint8_t idx);",
+    "components/bt/controller/esp32h2/bt.c:561: coex_hw_timer_disable(0x04);",
+    "components/bt/controller/esp32c6/bt.c:139: extern void coex_hw_timer_disable(uint8_t idx);",
+    "components/bt/controller/esp32c6/bt.c:563: coex_hw_timer_disable(0x04);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:28: coex_hw_timer_disable = 0x40000a5c;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:32: coex_hw_timer_disable = 0x40000af4;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1001: coex_hw_timer_disable = 0x40002194;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:940: coex_hw_timer_disable = 0x400018d8;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:32: coex_hw_timer_disable = 0x40000b28;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1201: coex_hw_timer_disable = 0x40005bec;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:32: coex_hw_timer_disable = 0x2f800c1c;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045646",
+    "esp32c3_rev101_rom.elf": "40047a32",
+    "esp32c3_rev3_rom.elf": "40045e72"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:940: coex_hw_timer_disable = 0x400018d8;"
+   ],
+   "root_idf_refs": {
+    "coex_bt_release": [
+     "components/bt/controller/esp32/bt.c:1160: return coex_bt_release(event);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:174: int coex_bt_release(uint32_t event);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:18: coex_bt_release = 0x40000a34;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:22: coex_bt_release = 0x40000acc;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:991: coex_bt_release = 0x4000216c;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:930: coex_bt_release = 0x400018b0;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:22: coex_bt_release = 0x40000b00;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1191: coex_bt_release = 0x40005b74;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:22: coex_bt_release = 0x2f800bf4;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_wifi_release": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:464: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:490: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:488: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:410: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:427: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32/esp_adapter.c:473: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:419: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:481: return coex_wifi_release(event);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:488: return coex_wifi_release(event);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:131: int coex_wifi_release(uint32_t event);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:35: coex_wifi_release = 0x40000a78;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:39: coex_wifi_release = 0x40000b10;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1008: coex_wifi_release = 0x400021b0;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:947: coex_wifi_release = 0x400018f4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:39: coex_wifi_release = 0x40000b44;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1208: coex_wifi_release = 0x40005c40;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:39: coex_wifi_release = 0x2f800c38;"
+    ],
+    "phy_release_grant_protect": []
+   },
+   "roots": [
+    "coex_bt_release",
+    "coex_pre_init",
+    "coex_wifi_release",
+    "phy_release_grant_protect"
+   ]
+  },
+  "coex_hw_timer_enable": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/ble/src/ble.c:112: extern void coex_hw_timer_enable(uint8_t idx);",
+    "components/bt/porting_btdm/controller/ble/src/ble.c:537: coex_hw_timer_enable(0x04);",
+    "components/bt/controller/esp32h2/bt.c:134: extern void coex_hw_timer_enable(uint8_t idx);",
+    "components/bt/controller/esp32h2/bt.c:554: coex_hw_timer_enable(0x04);",
+    "components/bt/controller/esp32c6/bt.c:138: extern void coex_hw_timer_enable(uint8_t idx);",
+    "components/bt/controller/esp32c6/bt.c:557: coex_hw_timer_enable(0x04);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:29: coex_hw_timer_enable = 0x40000a60;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:33: coex_hw_timer_enable = 0x40000af8;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1002: coex_hw_timer_enable = 0x40002198;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:941: coex_hw_timer_enable = 0x400018dc;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:33: coex_hw_timer_enable = 0x40000b2c;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1202: coex_hw_timer_enable = 0x40005bf8;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:33: coex_hw_timer_enable = 0x2f800c20;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4004562e",
+    "esp32c3_rev101_rom.elf": "40047a1a",
+    "esp32c3_rev3_rom.elf": "40045e5a"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:941: coex_hw_timer_enable = 0x400018dc;"
+   ],
+   "root_idf_refs": {
+    "coex_bt_request": [
+     "components/bt/controller/esp32/bt.c:1151: return coex_bt_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:166: int coex_bt_request(uint32_t event, uint32_t latency, uint32_t duration);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:19: coex_bt_request = 0x40000a38;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:23: coex_bt_request = 0x40000ad0;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:992: coex_bt_request = 0x40002170;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:23: coex_bt_request = 0x40000b04;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1192: coex_bt_request = 0x40005b80;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:23: coex_bt_request = 0x2f800bf8;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_wifi_request": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:455: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:481: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:401: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:418: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32/esp_adapter.c:464: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:410: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:472: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:123: int coex_wifi_request(uint32_t event, uint32_t latency, uint32_t duration);"
+    ],
+    "phy_acquire_grant_protect": []
+   },
+   "roots": [
+    "coex_bt_request",
+    "coex_pre_init",
+    "coex_wifi_request",
+    "phy_acquire_grant_protect"
+   ]
+  },
+  "coex_hw_timer_force": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_hw_timer_set": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_request",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/ble/src/ble.c:110: extern void coex_hw_timer_set(uint8_t idx, uint8_t src, uint8_t pti, uint32_t latency,",
+    "components/bt/porting_btdm/controller/ble/src/ble.c:536: coex_hw_timer_set(0x04, 0x02, 15, 0, 5000);",
+    "components/bt/controller/esp32h2/bt.c:133: extern void coex_hw_timer_set(uint8_t idx,uint8_t src, uint8_t pti,uint32_t latency, uint32_t perioidc);",
+    "components/bt/controller/esp32h2/bt.c:553: coex_hw_timer_set(0x04, 0x02, 15, 0, 5000);",
+    "components/bt/controller/esp32c6/bt.c:137: extern void coex_hw_timer_set(uint8_t idx,uint8_t src, uint8_t pti,uint32_t latency, uint32_t perioidc);",
+    "components/bt/controller/esp32c6/bt.c:556: coex_hw_timer_set(0x04, 0x02, 15, 0, 5000);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:30: coex_hw_timer_set = 0x40000a64;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:34: coex_hw_timer_set = 0x40000afc;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1003: coex_hw_timer_set = 0x4000219c;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:942: coex_hw_timer_set = 0x400018e0;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:34: coex_hw_timer_set = 0x40000b30;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1203: coex_hw_timer_set = 0x40005c04;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:34: coex_hw_timer_set = 0x2f800c24;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "400455d2",
+    "esp32c3_rev101_rom.elf": "400479ba",
+    "esp32c3_rev3_rom.elf": "40045dfe"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:942: coex_hw_timer_set = 0x400018e0;"
+   ],
+   "root_idf_refs": {
+    "coex_bt_request": [
+     "components/bt/controller/esp32/bt.c:1151: return coex_bt_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:166: int coex_bt_request(uint32_t event, uint32_t latency, uint32_t duration);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:19: coex_bt_request = 0x40000a38;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:23: coex_bt_request = 0x40000ad0;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:992: coex_bt_request = 0x40002170;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:931: coex_bt_request = 0x400018b4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:23: coex_bt_request = 0x40000b04;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1192: coex_bt_request = 0x40005b80;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:23: coex_bt_request = 0x2f800bf8;"
+    ],
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_wifi_request": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:455: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:481: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:401: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:418: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32/esp_adapter.c:464: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:410: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:472: return coex_wifi_request(event, latency, duration);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:123: int coex_wifi_request(uint32_t event, uint32_t latency, uint32_t duration);"
+    ],
+    "phy_acquire_grant_protect": []
+   },
+   "roots": [
+    "coex_bt_request",
+    "coex_pre_init",
+    "coex_wifi_request",
+    "phy_acquire_grant_protect"
+   ]
+  },
+  "coex_hw_timer_unforce": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_init": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:414: return coex_init();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:440: return coex_init();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:438: return coex_init();",
+    "components/esp_wifi/src/wifi_init.c:458: coex_init();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:360: return coex_init();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:377: return coex_init();",
+    "components/esp_wifi/esp32/esp_adapter.c:423: return coex_init();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:369: return coex_init();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:431: return coex_init();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:438: return coex_init();",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:207: return coex_init();",
+    "components/bt/controller/esp32c5/bt.c:1053: coex_init();",
+    "components/bt/controller/esp32c2/bt.c:969: coex_init();",
+    "components/bt/controller/esp32h2/bt.c:1112: coex_init();",
+    "components/bt/controller/esp32c3/bt.c:1883: coex_init();",
+    "components/bt/controller/esp32/bt.c:1722: coex_init();",
+    "components/bt/controller/esp32c6/bt.c:1133: coex_init();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:61: esp_err_t coex_init(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_is_running": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_pre_init": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+    "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_preference_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:105: esp_err_t coex_preference_set(coex_prefer_t prefer);",
+    "components/esp_coex/src/coexist.c:50: return coex_preference_set((coex_prefer_t)prefer);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_pti_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:491: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:517: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:515: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:437: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:454: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:446: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:508: return coex_pti_get(event, pti);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:515: return coex_pti_get(event, pti);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:233: int coex_pti_get(uint32_t event, uint8_t *pti);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_pti_set": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_register_start_cb": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:550: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:576: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:574: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:496: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:513: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32/esp_adapter.c:555: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:505: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:567: return coex_register_start_cb(cb);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:574: return coex_register_start_cb(cb);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:302: int coex_register_start_cb(int (* cb)(void));"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_register_wifi_channel_change_callback": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:101: return coex_register_wifi_channel_change_callback(callback);",
+    "components/bt/controller/esp32/bt.c:1253: return coex_register_wifi_channel_change_callback(cb);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:209: int coex_register_wifi_channel_change_callback(coex_wifi_channel_change_cb_t callback);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_rom_data_init": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ]
+   },
+   "roots": [
+    "coex_pre_init"
+   ]
+  },
+  "coex_rom_osi_funcs_deinit": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_rom_osi_funcs_init": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_pre_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ]
+   },
+   "roots": [
+    "coex_pre_init"
+   ]
+  },
+  "coex_schm_change_phase": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_process_restart",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_timeout_process"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_schm_process_restart": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:559: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:585: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:505: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:522: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32/esp_adapter.c:564: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:514: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:576: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:309: int coex_schm_process_restart(void);"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "coex_pre_init",
+    "coex_schm_process_restart",
+    "esp_coex_external_set",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_schm_curr_period_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:532: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:558: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:556: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:478: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:495: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32/esp_adapter.c:537: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:487: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:549: return coex_schm_curr_period_get();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:556: return coex_schm_curr_period_get();",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:81: return coex_schm_curr_period_get();",
+    "components/bt/controller/esp32c3/bt.c:2428: return coex_schm_curr_period_get();",
+    "components/bt/controller/esp32/bt.c:1226: return coex_schm_curr_period_get();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:272: uint8_t coex_schm_curr_period_get(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_curr_phase_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:541: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:567: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:565: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:487: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:504: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32/esp_adapter.c:546: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:496: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:558: return coex_schm_curr_phase_get();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:565: return coex_schm_curr_phase_get();",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:91: return coex_schm_curr_phase_get();",
+    "components/bt/controller/esp32c3/bt.c:2437: return coex_schm_curr_phase_get();",
+    "components/bt/controller/esp32/bt.c:1235: return coex_schm_curr_phase_get();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:279: void * coex_schm_curr_phase_get(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_curr_phase_idx_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:294: int coex_schm_curr_phase_idx_get(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_curr_phase_idx_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:287: int coex_schm_curr_phase_idx_set(int idx);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_deinit": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_flexible_period_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:586: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:612: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:610: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:532: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:549: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32/esp_adapter.c:591: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:541: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:603: return coex_schm_flexible_period_get();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:610: return coex_schm_flexible_period_get();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:409: uint8_t coex_schm_flexible_period_get(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_flexible_period_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:577: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:603: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:601: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:523: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:540: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32/esp_adapter.c:582: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:532: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:594: return coex_schm_flexible_period_set(period);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:601: return coex_schm_flexible_period_set(period);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:402: int coex_schm_flexible_period_set(uint8_t period);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_get_phase_by_idx": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:595: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:621: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:619: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:541: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:558: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32/esp_adapter.c:600: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:550: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:612: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:619: return coex_schm_get_phase_by_idx(phase_idx);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:419: void * coex_schm_get_phase_by_idx(int phase_idx);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_init": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_core.o:coex_core_pre_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ]
+   },
+   "roots": [
+    "coex_pre_init"
+   ]
+  },
+  "coex_schm_interval_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:523: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:549: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:547: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:469: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:486: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32/esp_adapter.c:528: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:478: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:540: return coex_schm_interval_get();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:547: return coex_schm_interval_get();",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:71: return coex_schm_interval_get();",
+    "components/bt/controller/esp32c3/bt.c:2419: return coex_schm_interval_get();",
+    "components/bt/controller/esp32/bt.c:1217: return coex_schm_interval_get();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:265: uint32_t coex_schm_interval_get(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_interval_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:514: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:540: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:460: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:477: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32/esp_adapter.c:519: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:469: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:531: return coex_schm_interval_set(interval);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:258: int coex_schm_interval_set(uint32_t interval);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:31: coex_schm_interval_set = 0x40000a68;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:35: coex_schm_interval_set = 0x40000b00;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1004: coex_schm_interval_set = 0x400021a0;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:943: coex_schm_interval_set = 0x400018e4;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:35: coex_schm_interval_set = 0x40000b34;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1204: coex_schm_interval_set = 0x40005c10;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:35: coex_schm_interval_set = 0x2f800c28;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "400456c8",
+    "esp32c3_rev101_rom.elf": "40047ab8",
+    "esp32c3_rev3_rom.elf": "40045ef4"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:943: coex_schm_interval_set = 0x400018e4;"
+   ],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_is_loop_allowed": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_change_phase",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_schm_process_restart": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:559: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:585: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:505: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:522: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32/esp_adapter.c:564: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:514: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:576: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:309: int coex_schm_process_restart(void);"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "coex_pre_init",
+    "coex_schm_process_restart",
+    "esp_coex_external_set",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_schm_lock": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_register_wifi_channel_change_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_change_phase",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_period_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_flexible_period_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_get_phase_by_idx",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_register_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_clear",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_set"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:32: coex_schm_lock = 0x40000a6c;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:36: coex_schm_lock = 0x40000b04;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1005: coex_schm_lock = 0x400021a4;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:944: coex_schm_lock = 0x400018e8;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:36: coex_schm_lock = 0x40000b38;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1205: coex_schm_lock = 0x40005c1c;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:36: coex_schm_lock = 0x2f800c2c;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045662",
+    "esp32c3_rev101_rom.elf": "40047a4e",
+    "esp32c3_rev3_rom.elf": "40045e8e"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:944: coex_schm_lock = 0x400018e8;"
+   ],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_register_wifi_channel_change_callback": [
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:101: return coex_register_wifi_channel_change_callback(callback);",
+     "components/bt/controller/esp32/bt.c:1253: return coex_register_wifi_channel_change_callback(cb);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:209: int coex_register_wifi_channel_change_callback(coex_wifi_channel_change_cb_t callback);"
+    ],
+    "coex_schm_curr_period_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:532: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:558: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:556: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:478: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:495: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32/esp_adapter.c:537: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:487: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:549: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:556: return coex_schm_curr_period_get();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:81: return coex_schm_curr_period_get();",
+     "components/bt/controller/esp32c3/bt.c:2428: return coex_schm_curr_period_get();",
+     "components/bt/controller/esp32/bt.c:1226: return coex_schm_curr_period_get();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:272: uint8_t coex_schm_curr_period_get(void);"
+    ],
+    "coex_schm_curr_phase_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:541: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:567: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:565: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:487: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:504: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32/esp_adapter.c:546: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:496: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:558: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:565: return coex_schm_curr_phase_get();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:91: return coex_schm_curr_phase_get();",
+     "components/bt/controller/esp32c3/bt.c:2437: return coex_schm_curr_phase_get();",
+     "components/bt/controller/esp32/bt.c:1235: return coex_schm_curr_phase_get();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:279: void * coex_schm_curr_phase_get(void);"
+    ],
+    "coex_schm_curr_phase_idx_get": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:294: int coex_schm_curr_phase_idx_get(void);"
+    ],
+    "coex_schm_curr_phase_idx_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:287: int coex_schm_curr_phase_idx_set(int idx);"
+    ],
+    "coex_schm_flexible_period_set": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:577: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:603: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:601: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:523: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:540: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32/esp_adapter.c:582: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:532: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:594: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:601: return coex_schm_flexible_period_set(period);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:402: int coex_schm_flexible_period_set(uint8_t period);"
+    ],
+    "coex_schm_get_phase_by_idx": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:595: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:621: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:619: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:541: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:558: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32/esp_adapter.c:600: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:550: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:612: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:619: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:419: void * coex_schm_get_phase_by_idx(int phase_idx);"
+    ],
+    "coex_schm_interval_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:523: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:549: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:547: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:469: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:486: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32/esp_adapter.c:528: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:478: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:540: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:547: return coex_schm_interval_get();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:71: return coex_schm_interval_get();",
+     "components/bt/controller/esp32c3/bt.c:2419: return coex_schm_interval_get();",
+     "components/bt/controller/esp32/bt.c:1217: return coex_schm_interval_get();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:265: uint32_t coex_schm_interval_get(void);"
+    ],
+    "coex_schm_interval_set": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:514: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:540: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:460: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:477: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32/esp_adapter.c:519: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:469: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:531: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:258: int coex_schm_interval_set(uint32_t interval);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:31: coex_schm_interval_set = 0x40000a68;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:35: coex_schm_interval_set = 0x40000b00;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1004: coex_schm_interval_set = 0x400021a0;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:943: coex_schm_interval_set = 0x400018e4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:35: coex_schm_interval_set = 0x40000b34;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1204: coex_schm_interval_set = 0x40005c10;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:35: coex_schm_interval_set = 0x2f800c28;"
+    ],
+    "coex_schm_process_restart": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:559: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:585: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:505: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:522: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32/esp_adapter.c:564: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:514: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:576: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:309: int coex_schm_process_restart(void);"
+    ],
+    "coex_schm_register_callback": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:568: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:594: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:592: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:514: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:531: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32/esp_adapter.c:573: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:523: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:585: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:592: return coex_schm_register_callback(type, cb);",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:61: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+     "components/bt/controller/esp32c3/bt.c:2396: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+     "components/bt/controller/esp32/bt.c:1194: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:318: int coex_schm_register_callback(coex_schm_callback_type_t type, void *callback);"
+    ],
+    "coex_schm_status_get": [],
+    "coex_wifi_channel_get": [
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:111: return coex_wifi_channel_get(primary, secondary);",
+     "components/bt/controller/esp32/bt.c:1244: return coex_wifi_channel_get(primary, secondary);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:149: int coex_wifi_channel_get(uint8_t *primary, uint8_t *secondary);"
+    ],
+    "coex_wifi_channel_set": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:473: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:499: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:497: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:419: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:436: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32/esp_adapter.c:482: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:428: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:490: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:497: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:140: int coex_wifi_channel_set(uint8_t primary, uint8_t secondary);"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ],
+    "esp_coex_status_bit_clear": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:142: esp_err_t esp_coex_status_bit_clear(esp_coex_status_type_t type, uint32_t status);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "coex_pre_init",
+    "coex_register_wifi_channel_change_callback",
+    "coex_schm_curr_period_get",
+    "coex_schm_curr_phase_get",
+    "coex_schm_curr_phase_idx_get",
+    "coex_schm_curr_phase_idx_set",
+    "coex_schm_flexible_period_set",
+    "coex_schm_get_phase_by_idx",
+    "coex_schm_interval_get",
+    "coex_schm_interval_set",
+    "coex_schm_process_restart",
+    "coex_schm_register_callback",
+    "coex_schm_status_get",
+    "coex_wifi_channel_get",
+    "coex_wifi_channel_set",
+    "esp_coex_external_set",
+    "esp_coex_external_stop",
+    "esp_coex_status_bit_clear",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_schm_process_restart": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:559: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32c61/esp_adapter.c:585: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32c5/esp_adapter.c:583: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32c2/esp_adapter.c:505: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32c3/esp_adapter.c:522: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32/esp_adapter.c:564: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32c6/esp_adapter.c:514: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32s3/esp_adapter.c:576: return coex_schm_process_restart();",
+    "components/esp_wifi/esp32s31/esp_adapter.c:583: return coex_schm_process_restart();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:309: int coex_schm_process_restart(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_register_callback": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:568: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:594: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:592: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:514: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:531: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32/esp_adapter.c:573: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:523: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:585: return coex_schm_register_callback(type, cb);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:592: return coex_schm_register_callback(type, cb);",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:61: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+    "components/bt/controller/esp32c3/bt.c:2396: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+    "components/bt/controller/esp32/bt.c:1194: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:318: int coex_schm_register_callback(coex_schm_callback_type_t type, void *callback);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_status_bit_clear": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:esp_coex_status_bit_clear",
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_stop_extern_coex"
+   ],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:500: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:526: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:524: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:446: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:463: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32/esp_adapter.c:505: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:455: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:517: coex_schm_status_bit_clear(type, status);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:524: coex_schm_status_bit_clear(type, status);",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:53: coex_schm_status_bit_clear(type, status);",
+    "components/bt/controller/esp32c5/bt.c:556: coex_schm_status_bit_clear(type, status);",
+    "components/bt/controller/esp32c2/bt.c:623: coex_schm_status_bit_clear(type, status);",
+    "components/bt/controller/esp32h2/bt.c:611: coex_schm_status_bit_clear(type, status);",
+    "components/bt/controller/esp32c3/bt.c:2405: coex_schm_status_bit_clear(type, status);",
+    "components/bt/controller/esp32/bt.c:1203: coex_schm_status_bit_clear(type, status);",
+    "components/bt/controller/esp32c6/bt.c:597: coex_schm_status_bit_clear(type, status);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:242: void coex_schm_status_bit_clear(uint32_t type, uint32_t status);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ],
+    "esp_coex_status_bit_clear": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:142: esp_err_t esp_coex_status_bit_clear(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_stop",
+    "esp_coex_status_bit_clear"
+   ]
+  },
+  "coex_schm_status_bit_set": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:esp_coex_status_bit_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_set_extern_coex"
+   ],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:507: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:533: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:531: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:453: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:470: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32/esp_adapter.c:512: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:462: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:524: coex_schm_status_bit_set(type, status);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:531: coex_schm_status_bit_set(type, status);",
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:44: coex_schm_status_bit_set(type, status);",
+    "components/bt/controller/esp32c5/bt.c:549: coex_schm_status_bit_set(type, status);",
+    "components/bt/controller/esp32c2/bt.c:616: coex_schm_status_bit_set(type, status);",
+    "components/bt/controller/esp32h2/bt.c:604: coex_schm_status_bit_set(type, status);",
+    "components/bt/controller/esp32c3/bt.c:2412: coex_schm_status_bit_set(type, status);",
+    "components/bt/controller/esp32/bt.c:1210: coex_schm_status_bit_set(type, status);",
+    "components/bt/controller/esp32c6/bt.c:590: coex_schm_status_bit_set(type, status);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:250: void coex_schm_status_bit_set(uint32_t type, uint32_t status);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_schm_status_bitmap_get": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_api.o:coex_status_get"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_status_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:446: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:472: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:470: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:392: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:409: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32/esp_adapter.c:455: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:401: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:463: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:470: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:113: uint32_t coex_status_get(uint8_t bitmap);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:34: /* coex_status_get = 0x40000a74; */",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:12: coex_status_get = 0x40000a74;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:38: /*coex_status_get = 0x40000b0c;*/",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:11: coex_status_get = 0x40000b0c;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1007: /*coex_status_get = 0x400021ac;*/",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:946: /*coex_status_get = 0x400018f0;*/",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:38: /*coex_status_get = 0x40000b40;*/",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1207: /*coex_status_get = 0x40005c34;*/",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:38: //coex_status_get = 0x2f800c34;"
+    ]
+   },
+   "roots": [
+    "coex_status_get"
+   ]
+  },
+  "coex_schm_status_change": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_clear",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ],
+    "esp_coex_status_bit_clear": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:142: esp_err_t esp_coex_status_bit_clear(esp_coex_status_type_t type, uint32_t status);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set",
+    "esp_coex_external_stop",
+    "esp_coex_status_bit_clear",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_schm_status_get": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_schm_timeout_process": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_init"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ]
+   },
+   "roots": [
+    "coex_pre_init"
+   ]
+  },
+  "coex_schm_unlock": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_param.o:coex_rom_osi_funcs_init",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_register_wifi_channel_change_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_change_phase",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_period_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_curr_phase_idx_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_flexible_period_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_get_phase_by_idx",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_interval_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_register_callback",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_clear",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_bit_set",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_schm_status_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_get",
+    "esp_coex/lib/esp32c3/libcoexist.a:coexist_scheme.o:coex_wifi_channel_set"
+   ],
+   "idf_refs": [
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:33: coex_schm_unlock = 0x40000a70;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:37: coex_schm_unlock = 0x40000b08;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1006: coex_schm_unlock = 0x400021a8;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:945: coex_schm_unlock = 0x400018ec;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:37: coex_schm_unlock = 0x40000b3c;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1206: coex_schm_unlock = 0x40005c28;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:37: coex_schm_unlock = 0x2f800c30;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045696",
+    "esp32c3_rev101_rom.elf": "40047a84",
+    "esp32c3_rev3_rom.elf": "40045ec2"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:945: coex_schm_unlock = 0x400018ec;"
+   ],
+   "root_idf_refs": {
+    "coex_pre_init": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:53: esp_err_t coex_pre_init(void);",
+     "components/esp_coex/src/coexist.c:307: coex_pre_init();"
+    ],
+    "coex_register_wifi_channel_change_callback": [
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:101: return coex_register_wifi_channel_change_callback(callback);",
+     "components/bt/controller/esp32/bt.c:1253: return coex_register_wifi_channel_change_callback(cb);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:209: int coex_register_wifi_channel_change_callback(coex_wifi_channel_change_cb_t callback);"
+    ],
+    "coex_schm_curr_period_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:532: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:558: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:556: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:478: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:495: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32/esp_adapter.c:537: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:487: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:549: return coex_schm_curr_period_get();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:556: return coex_schm_curr_period_get();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:81: return coex_schm_curr_period_get();",
+     "components/bt/controller/esp32c3/bt.c:2428: return coex_schm_curr_period_get();",
+     "components/bt/controller/esp32/bt.c:1226: return coex_schm_curr_period_get();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:272: uint8_t coex_schm_curr_period_get(void);"
+    ],
+    "coex_schm_curr_phase_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:541: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:567: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:565: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:487: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:504: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32/esp_adapter.c:546: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:496: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:558: return coex_schm_curr_phase_get();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:565: return coex_schm_curr_phase_get();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:91: return coex_schm_curr_phase_get();",
+     "components/bt/controller/esp32c3/bt.c:2437: return coex_schm_curr_phase_get();",
+     "components/bt/controller/esp32/bt.c:1235: return coex_schm_curr_phase_get();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:279: void * coex_schm_curr_phase_get(void);"
+    ],
+    "coex_schm_curr_phase_idx_get": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:294: int coex_schm_curr_phase_idx_get(void);"
+    ],
+    "coex_schm_curr_phase_idx_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:287: int coex_schm_curr_phase_idx_set(int idx);"
+    ],
+    "coex_schm_flexible_period_set": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:577: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:603: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:601: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:523: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:540: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32/esp_adapter.c:582: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:532: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:594: return coex_schm_flexible_period_set(period);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:601: return coex_schm_flexible_period_set(period);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:402: int coex_schm_flexible_period_set(uint8_t period);"
+    ],
+    "coex_schm_get_phase_by_idx": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:595: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:621: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:619: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:541: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:558: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32/esp_adapter.c:600: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:550: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:612: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:619: return coex_schm_get_phase_by_idx(phase_idx);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:419: void * coex_schm_get_phase_by_idx(int phase_idx);"
+    ],
+    "coex_schm_interval_get": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:523: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:549: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:547: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:469: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:486: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32/esp_adapter.c:528: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:478: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:540: return coex_schm_interval_get();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:547: return coex_schm_interval_get();",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:71: return coex_schm_interval_get();",
+     "components/bt/controller/esp32c3/bt.c:2419: return coex_schm_interval_get();",
+     "components/bt/controller/esp32/bt.c:1217: return coex_schm_interval_get();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:265: uint32_t coex_schm_interval_get(void);"
+    ],
+    "coex_schm_interval_set": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:514: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:540: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:460: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:477: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32/esp_adapter.c:519: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:469: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:531: return coex_schm_interval_set(interval);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:538: return coex_schm_interval_set(interval);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:258: int coex_schm_interval_set(uint32_t interval);",
+     "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:31: coex_schm_interval_set = 0x40000a68;",
+     "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:35: coex_schm_interval_set = 0x40000b00;",
+     "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1004: coex_schm_interval_set = 0x400021a0;",
+     "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:943: coex_schm_interval_set = 0x400018e4;",
+     "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:35: coex_schm_interval_set = 0x40000b34;",
+     "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1204: coex_schm_interval_set = 0x40005c10;",
+     "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:35: coex_schm_interval_set = 0x2f800c28;"
+    ],
+    "coex_schm_process_restart": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:559: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c61/esp_adapter.c:585: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c5/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c2/esp_adapter.c:505: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c3/esp_adapter.c:522: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32/esp_adapter.c:564: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32c6/esp_adapter.c:514: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s3/esp_adapter.c:576: return coex_schm_process_restart();",
+     "components/esp_wifi/esp32s31/esp_adapter.c:583: return coex_schm_process_restart();",
+     "components/esp_coex/include/private/esp_coexist_internal.h:309: int coex_schm_process_restart(void);"
+    ],
+    "coex_schm_register_callback": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:568: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:594: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:592: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:514: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:531: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32/esp_adapter.c:573: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:523: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:585: return coex_schm_register_callback(type, cb);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:592: return coex_schm_register_callback(type, cb);",
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:61: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+     "components/bt/controller/esp32c3/bt.c:2396: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+     "components/bt/controller/esp32/bt.c:1194: return coex_schm_register_callback(COEX_SCHM_CALLBACK_TYPE_BT, callback);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:318: int coex_schm_register_callback(coex_schm_callback_type_t type, void *callback);"
+    ],
+    "coex_schm_status_get": [],
+    "coex_wifi_channel_get": [
+     "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:111: return coex_wifi_channel_get(primary, secondary);",
+     "components/bt/controller/esp32/bt.c:1244: return coex_wifi_channel_get(primary, secondary);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:149: int coex_wifi_channel_get(uint8_t *primary, uint8_t *secondary);"
+    ],
+    "coex_wifi_channel_set": [
+     "components/esp_wifi/esp32s2/esp_adapter.c:473: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c61/esp_adapter.c:499: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c5/esp_adapter.c:497: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c2/esp_adapter.c:419: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c3/esp_adapter.c:436: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32/esp_adapter.c:482: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32c6/esp_adapter.c:428: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32s3/esp_adapter.c:490: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_wifi/esp32s31/esp_adapter.c:497: return coex_wifi_channel_set(primary, secondary);",
+     "components/esp_coex/include/private/esp_coexist_internal.h:140: int coex_wifi_channel_set(uint8_t primary, uint8_t secondary);"
+    ],
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ],
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ],
+    "esp_coex_status_bit_clear": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:142: esp_err_t esp_coex_status_bit_clear(esp_coex_status_type_t type, uint32_t status);"
+    ],
+    "esp_coex_status_bit_set": [
+     "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+     "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+    ]
+   },
+   "roots": [
+    "coex_pre_init",
+    "coex_register_wifi_channel_change_callback",
+    "coex_schm_curr_period_get",
+    "coex_schm_curr_phase_get",
+    "coex_schm_curr_phase_idx_get",
+    "coex_schm_curr_phase_idx_set",
+    "coex_schm_flexible_period_set",
+    "coex_schm_get_phase_by_idx",
+    "coex_schm_interval_get",
+    "coex_schm_interval_set",
+    "coex_schm_process_restart",
+    "coex_schm_register_callback",
+    "coex_schm_status_get",
+    "coex_wifi_channel_get",
+    "coex_wifi_channel_set",
+    "esp_coex_external_set",
+    "esp_coex_external_stop",
+    "esp_coex_status_bit_clear",
+    "esp_coex_status_bit_set"
+   ]
+  },
+  "coex_set_gpio_debug_cb": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_debug.h:134: void coex_set_gpio_debug_cb(void (*cb)(int, coex_gpio_debug_sig_t));",
+    "components/esp_coex/src/coexist_debug.c:37: __attribute__((weak)) void coex_set_gpio_debug_cb(void (*cb)(int, coex_gpio_debug_sig_t))",
+    "components/esp_coex/src/coexist_debug.c:231: coex_set_gpio_debug_cb(coex_set_gpio_debug);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_status_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:446: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:472: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:470: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:392: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:409: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32/esp_adapter.c:455: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:401: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:463: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:470: return coex_status_get(COEX_STATUS_GET_WIFI_BITMAP);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:113: uint32_t coex_status_get(uint8_t bitmap);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:34: /* coex_status_get = 0x40000a74; */",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld:12: coex_status_get = 0x40000a74;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:38: /*coex_status_get = 0x40000b0c;*/",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld:11: coex_status_get = 0x40000b0c;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1007: /*coex_status_get = 0x400021ac;*/",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:946: /*coex_status_get = 0x400018f0;*/",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:38: /*coex_status_get = 0x40000b40;*/",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1207: /*coex_status_get = 0x40005c34;*/",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:38: //coex_status_get = 0x2f800c34;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "4004544e",
+    "esp32c3_rev101_rom.elf": "40047846",
+    "esp32c3_rev3_rom.elf": "40045c7a"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:946: /*coex_status_get = 0x400018f0;*/"
+   ],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_update_lpclk_interval": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/controller/esp32c3/bt.c:1777: coex_update_lpclk_interval();",
+    "components/bt/controller/esp32c3/bt.c:2037: coex_update_lpclk_interval();",
+    "components/esp_coex/include/private/esp_coexist_internal.h:214: void coex_update_lpclk_interval(void);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_version_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:88: const char *coex_version_get(void);",
+    "components/esp_coex/src/coexist.c:45: return coex_version_get();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_version_get_value": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:124: ESP_ERROR_CHECK(coex_version_get_value(&version));",
+    "components/bt/controller/esp32/bt.c:1263: ESP_ERROR_CHECK(coex_version_get_value(&version));",
+    "components/esp_coex/include/private/esp_coexist_internal.h:96: esp_err_t coex_version_get_value(coex_version_t* ptr_version);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_wifi_channel_get": {
+   "callers": [],
+   "idf_refs": [
+    "components/bt/porting_btdm/controller/btdm_common/src/btdm_coex.c:111: return coex_wifi_channel_get(primary, secondary);",
+    "components/bt/controller/esp32/bt.c:1244: return coex_wifi_channel_get(primary, secondary);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:149: int coex_wifi_channel_get(uint8_t *primary, uint8_t *secondary);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_wifi_channel_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:473: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:499: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:497: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:419: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:436: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32/esp_adapter.c:482: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:428: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:490: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:497: return coex_wifi_channel_set(primary, secondary);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:140: int coex_wifi_channel_set(uint8_t primary, uint8_t secondary);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_wifi_register_update_lpclk_callback": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/src/wifi_init.c:452: coex_wifi_register_update_lpclk_callback(esp_wifi_update_tsf_tick_interval);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:156: void coex_wifi_register_update_lpclk_callback(coex_set_lpclk_source_callback_t callback);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_wifi_release": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:464: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:490: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:488: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:410: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:427: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32/esp_adapter.c:473: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:419: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:481: return coex_wifi_release(event);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:488: return coex_wifi_release(event);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:131: int coex_wifi_release(uint32_t event);",
+    "components/esp_rom/esp32c61/ld/esp32c61.rom.coexist.ld:35: coex_wifi_release = 0x40000a78;",
+    "components/esp_rom/esp32c5/ld/esp32c5.rom.coexist.ld:39: coex_wifi_release = 0x40000b10;",
+    "components/esp_rom/esp32c2/ld/esp32c2.rom.ld:1008: coex_wifi_release = 0x400021b0;",
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:947: coex_wifi_release = 0x400018f4;",
+    "components/esp_rom/esp32c6/ld/esp32c6.rom.coexist.ld:39: coex_wifi_release = 0x40000b44;",
+    "components/esp_rom/esp32s3/ld/esp32s3.rom.ld:1208: coex_wifi_release = 0x40005c40;",
+    "components/esp_rom/esp32s31/ld/esp32s31.rom.coexist.ld:39: coex_wifi_release = 0x2f800c38;"
+   ],
+   "rom_elf": {
+    "esp32c3_rev0_rom.elf": "40045414",
+    "esp32c3_rev101_rom.elf": "4004780c",
+    "esp32c3_rev3_rom.elf": "40045c40"
+   },
+   "rom_ld": [
+    "components/esp_rom/esp32c3/ld/esp32c3.rom.ld:947: coex_wifi_release = 0x400018f4;"
+   ],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "coex_wifi_request": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_wifi/esp32s2/esp_adapter.c:455: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32c61/esp_adapter.c:481: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32c5/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32c2/esp_adapter.c:401: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32c3/esp_adapter.c:418: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32/esp_adapter.c:464: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32c6/esp_adapter.c:410: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32s3/esp_adapter.c:472: return coex_wifi_request(event, latency, duration);",
+    "components/esp_wifi/esp32s31/esp_adapter.c:479: return coex_wifi_request(event, latency, duration);",
+    "components/esp_coex/include/private/esp_coexist_internal.h:123: int coex_wifi_request(uint32_t event, uint32_t latency, uint32_t duration);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_adapter_funcs_md5_check": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:430: esp_err_t esp_coex_adapter_funcs_md5_check(const char *md5);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_adapter_register": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:326: esp_err_t esp_coex_adapter_register(coex_adapter_funcs_t *funcs);",
+    "components/esp_coex/src/coexist.c:306: esp_coex_adapter_register(&g_coex_adapter_funcs);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_external_get_wire_type": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_external_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+    "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_external_set_wire_type": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:378: void esp_coex_external_set_wire_type(external_coex_wire_t wire_type);",
+    "components/esp_coex/src/coexist.c:172: esp_coex_external_set_wire_type(wire_type);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_external_stop": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+    "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_i154_funcs_md5_check": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_status_bit_clear": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+    "components/esp_coex/include/esp_coexist.h:142: esp_err_t esp_coex_status_bit_clear(esp_coex_status_type_t type, uint32_t status);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "esp_coex_status_bit_set": {
+   "callers": [],
+   "idf_refs": [
+    "components/esp_coex/include/esp_coexist.h:116: * @deprecated Use esp_coex_status_bit_set() and esp_coex_status_bit_clear() instead.",
+    "components/esp_coex/include/esp_coexist.h:134: esp_err_t esp_coex_status_bit_set(esp_coex_status_type_t type, uint32_t status);"
+   ],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "hal_clr_extern_pti": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_stop_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_stop"
+   ]
+  },
+  "hal_coex_set_wait_time": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:hal_external_coexist.o:hal_set_extern_pti"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set"
+   ]
+  },
+  "hal_disable_extern_coex": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_stop_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_stop"
+   ]
+  },
+  "hal_enable_extern_coex": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_set_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set"
+   ]
+  },
+  "hal_set_extern_coex_gpio": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_set_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set"
+   ]
+  },
+  "hal_set_extern_pti": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:ic_set_extern_coex"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set"
+   ]
+  },
+  "ic_set_extern_coex": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:esp_coex_external_set"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_set": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:361: esp_err_t esp_coex_external_set(esp_coex_pti_level_t level1,",
+     "components/esp_coex/src/coexist.c:274: esp_err_t ret = esp_coex_external_set(EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_MID, EXTERN_COEX_PTI_HIGH);"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_set"
+   ]
+  },
+  "ic_stop_extern_coex": {
+   "callers": [
+    "esp_coex/lib/esp32c3/libcoexist.a:external_coex.o:esp_coex_external_stop"
+   ],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {
+    "esp_coex_external_stop": [
+     "components/esp_coex/include/private/esp_coexist_internal.h:370: void esp_coex_external_stop(void);",
+     "components/esp_coex/src/coexist.c:283: esp_coex_external_stop();"
+    ]
+   },
+   "roots": [
+    "esp_coex_external_stop"
+   ]
+  },
+  "phy_acquire_grant_protect": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  },
+  "phy_release_grant_protect": {
+   "callers": [],
+   "idf_refs": [],
+   "rom_elf": {},
+   "rom_ld": [],
+   "root_idf_refs": {},
+   "roots": []
+  }
+ },
+ "idf": "ESP-IDF v6.1.1 as pinned by sdk/esp-idf.lock (sdk/fetch-and-verify.sh)",
+ "idf_suffixes": [
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".ld",
+  ".lf"
+ ],
+ "idf_trees_searched": [
+  "components",
+  "examples"
+ ],
+ "rom_elfs_searched": [
+  "esp32c3_rev0_rom.elf",
+  "esp32c3_rev101_rom.elf",
+  "esp32c3_rev3_rom.elf"
+ ],
+ "rom_ld_searched": [
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_50.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_cca.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_dtm.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_master.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_scan.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_smp.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ble_test.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco3_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.eco7_bt_funcs.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc-suboptimal_for_misaligned_mem.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-nano.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib-time.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld",
+  "components/esp_rom/esp32c3/ld/esp32c3.rom.version.ld"
+ ]
+}
