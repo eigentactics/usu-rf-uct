@@ -1,0 +1,40 @@
+{
+ "order": [
+  "retail",
+  "ours",
+  "source",
+  "traced"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "ours": {
+   "outcome": "passed",
+   "pass": [
+    "mesh-ps duty=0 ps=1 root=1 still_parent=1 children=0",
+    "mesh-stop stop=0 deinit=0"
+   ]
+  },
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "mesh-ps duty=0 ps=1 root=1 still_parent=1 children=0",
+    "mesh-stop stop=0 deinit=0"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "mesh-ps duty=0 ps=1 root=1 still_parent=1 children=0",
+    "mesh-stop stop=0 deinit=0"
+   ]
+  },
+  "traced": {
+   "outcome": "passed",
+   "pass": [
+    "mesh-ps duty=0 ps=1 root=1 still_parent=1 children=0",
+    "mesh-stop stop=0 deinit=0"
+   ]
+  }
+ }
+}

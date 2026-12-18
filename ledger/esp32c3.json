@@ -19325,15 +19325,14 @@
       "section": ".text.esf_buf_setup_for_mesh",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/esf_buf_setup_for_mesh.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave33-board/link-audit.json",
       "contract": "RV32-verified replacement for esf_buf_setup_for_mesh in libpp.a(esf_buf.o) (Wave 33); the paired ESP32-C3 board run of wave33 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esf_buf_setup_for_mesh.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller ieee80211_ioctl_process"
     },
     "esf_buf_setup_static": {
       "archive": "libpp.a",
@@ -20224,11 +20223,12 @@
       "evidence": "evidence/gemini-trial-01-wave34-board/link-audit.json",
       "contract": "RV32-verified replacement for hal_deinit in libpp.a(hal_mac.o) (Wave 34); the paired ESP32-C3 board run of wave34 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "0/1",
-      "evidence_strength": "partial",
+      "branch_coverage": "1/1",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hal_deinit.json",
-      "promoted": "2026-12-06 c3-reach-01: candidate -> whole: coverage observation in c3-reach-01/open-20261206T185723 (2026-12-06), caller ic_clear_interrupt_handler"
+      "promoted": "2026-12-06 c3-reach-01: candidate -> whole: coverage observation in c3-reach-01/open-20261206T185723 (2026-12-06), caller ic_clear_interrupt_handler",
+      "notes": " 2026-12-18 C3 snowball 07: partial -> strong (0/1 -> 1/1: 0x6c MAC-ready poll runs both ways with a read_seq case; every counted arm in domain, evidence/c3-snowball-07/strength/DOMAINS.md)."
     },
     "hal_mac_is_dma_enable": {
       "archive": "libpp.a",
@@ -20356,11 +20356,12 @@
       "evidence": "evidence/gemini-trial-01-wave34-board/link-audit.json",
       "contract": "RV32-verified replacement for hal_init in libpp.a(hal_mac.o) (Wave 34); the paired ESP32-C3 board run of wave34 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "1/2",
-      "evidence_strength": "partial",
+      "branch_coverage": "2/2",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hal_init.json",
-      "promoted": "2026-12-06 c3-reach-01: candidate -> whole: coverage observation in c3-reach-01/open-20261206T185723 (2026-12-06), caller ic_set_interrupt_handler"
+      "promoted": "2026-12-06 c3-reach-01: candidate -> whole: coverage observation in c3-reach-01/open-20261206T185723 (2026-12-06), caller ic_set_interrupt_handler",
+      "notes": " 2026-12-18 C3 snowball 07: partial -> strong (1/2 -> 2/2: 0x2a MAC-ready poll runs both ways with a read_seq case (bit clear on the first poll); every counted arm in domain, evidence/c3-snowball-07/strength/DOMAINS.md)."
     },
     "hal_mac_clr_bssid": {
       "archive": "libpp.a",
@@ -20404,15 +20405,14 @@
       "section": ".text.wDev_Mesh_Disable_Tsf",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wDev_Mesh_Disable_Tsf.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave34-board/link-audit.json",
       "contract": "RV32-verified replacement for wDev_Mesh_Disable_Tsf in libpp.a(hal_mac.o) (Wave 34); the paired ESP32-C3 board run of wave34 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wDev_Mesh_Disable_Tsf.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller ieee80211_mesh_quick_deinit"
     },
     "hal_get_tsf_time": {
       "archive": "libpp.a",
@@ -20438,16 +20438,15 @@
       "section": ".text.hal_mac_tsf_set_time",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/hal_mac_tsf_set_time.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave34-board/link-audit.json",
       "contract": "RV32-verified replacement for hal_mac_tsf_set_time in libpp.a(hal_mac.o) (Wave 34); the paired ESP32-C3 board run of wave34 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/hal_mac_tsf_set_time.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller wDev_Mesh_Set_TBTT"
     },
     "hal_mac_tsf_reset": {
       "archive": "libpp.a",
@@ -20510,11 +20509,12 @@
       "evidence": "evidence/gemini-trial-01-wave34-board/link-audit.json",
       "contract": "RV32-verified replacement for hal_mac_deinit in libpp.a(hal_mac.o) (Wave 34); the paired ESP32-C3 board run of wave34 linked this C (reach not shown).",
       "strict_logs": true,
-      "branch_coverage": "0/1",
-      "evidence_strength": "partial",
+      "branch_coverage": "1/1",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/hal_mac_deinit.json",
-      "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller ic_mac_deinit"
+      "promoted": "2026-12-06 c3-reach-08: candidate -> whole: trace observation in c3-reach-08/trace-wifi-20261207T004428 (2026-12-07), caller ic_mac_deinit",
+      "notes": " 2026-12-18 C3 snowball 07: partial -> strong (0/1 -> 1/1: 0x2e busy poll runs both ways with a read_seq case; every counted arm in domain, evidence/c3-snowball-07/strength/DOMAINS.md)."
     },
     "hal_mac_rx_enable": {
       "archive": "libpp.a",
@@ -24015,15 +24015,14 @@
       "section": ".text.ic_get_promis_filter",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_get_promis_filter.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_get_promis_filter in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_get_promis_filter.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller esp_wifi_get_promiscuous_filter"
     },
     "ic_set_promis_ctrl_filter": {
       "archive": "libpp.a",
@@ -24048,15 +24047,14 @@
       "section": ".text.ic_get_promis_ctrl_filter",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_get_promis_ctrl_filter.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_get_promis_ctrl_filter in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_get_promis_ctrl_filter.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller esp_wifi_get_promiscuous_ctrl_filter"
     },
     "ic_register_promis_rx_cb": {
       "archive": "libpp.a",
@@ -24873,15 +24871,14 @@
       "section": ".text.ic_get_fix_rate",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_get_fix_rate.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_get_fix_rate in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_get_fix_rate.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller esp_wifi_internal_get_fix_rate"
     },
     "ic_create_wifi_task": {
       "archive": "libpp.a",
@@ -25053,15 +25050,14 @@
       "section": ".text.ic_update_modem_sleep_default_params",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_update_modem_sleep_default_params.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_update_modem_sleep_default_params in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_update_modem_sleep_default_params.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller phase_api_sweep"
     },
     "ic_update_light_sleep_default_params": {
       "archive": "libpp.a",
@@ -25070,15 +25066,14 @@
       "section": ".text.ic_update_light_sleep_default_params",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_update_light_sleep_default_params.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_update_light_sleep_default_params in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_update_light_sleep_default_params.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller phase_api_sweep"
     },
     "ic_set_sleep_min_active_time": {
       "archive": "libpp.a",
@@ -25203,16 +25198,15 @@
       "section": ".text.ic_update_listen_interval",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_update_listen_interval.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_update_listen_interval in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_update_listen_interval.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller ieee80211_ioctl_process"
     },
     "ic_rx_disable_bssid_check": {
       "archive": "libpp.a",
@@ -25338,15 +25332,14 @@
       "section": ".text.ic_set_80211_tx_rate",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_set_80211_tx_rate.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_set_80211_tx_rate in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_set_80211_tx_rate.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller esp_wifi_config_80211_tx_rate"
     },
     "ic_set_80211_tx_rate_config": {
       "archive": "libpp.a",
@@ -25355,15 +25348,14 @@
       "section": ".text.ic_set_80211_tx_rate_config",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/ic_set_80211_tx_rate_config.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave37-board/link-audit.json",
       "contract": "RV32-verified replacement for ic_set_80211_tx_rate_config in libpp.a(if_hwctrl.o) (Wave 37); the paired ESP32-C3 board run of wave37 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/ic_set_80211_tx_rate_config.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller esp_wifi_config_80211_tx"
     },
     "ic_get_default_sched": {
       "archive": "libpp.a",
@@ -26082,15 +26074,14 @@
       "section": ".text.rc_get_fix_rate",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/rc_get_fix_rate.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave38-board/link-audit.json",
       "contract": "RV32-verified replacement for rc_get_fix_rate in libpp.a(trc.o) (Wave 38); the paired ESP32-C3 board run of wave38 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/rc_get_fix_rate.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller ic_get_fix_rate"
     },
     "rc_get_mask": {
       "archive": "libpp.a",
@@ -26552,15 +26543,14 @@
       "section": ".text.trc_set_80211_tx_rate",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/trc_set_80211_tx_rate.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave38-board/link-audit.json",
       "contract": "RV32-verified replacement for trc_set_80211_tx_rate in libpp.a(trc.o) (Wave 38); the paired ESP32-C3 board run of wave38 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/trc_set_80211_tx_rate.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller ic_set_80211_tx_rate"
     },
     "trc_set_80211_tx_rate_config": {
       "archive": "libpp.a",
@@ -26569,15 +26559,14 @@
       "section": ".text.trc_set_80211_tx_rate_config",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/trc_set_80211_tx_rate_config.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave38-board/link-audit.json",
       "contract": "RV32-verified replacement for trc_set_80211_tx_rate_config in libpp.a(trc.o) (Wave 38); the paired ESP32-C3 board run of wave38 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/trc_set_80211_tx_rate_config.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: trace observation in c3-snowball-07/libpp-sweep-trace-wpa2-20261218T131452 (2026-12-18), caller ic_set_80211_tx_rate_config"
     },
     "trc_set_per_pkt_rate": {
       "archive": "libpp.a",
@@ -26810,14 +26799,13 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_set_msdu_lifetime.c",
       "evidence": "evidence/gemini-trial-01-wave39-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for esp_wifi_internal_set_msdu_lifetime in libpp.a(lmac.o) (Wave 39); the paired ESP32-C3 board run of wave39 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_wifi_internal_set_msdu_lifetime.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller ieee80211_mesh_quick_init"
     },
     "esp_wifi_internal_set_retry_counter": {
       "archive": "libpp.a",
@@ -26827,14 +26815,13 @@
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_wifi_internal_set_retry_counter.c",
       "evidence": "evidence/gemini-trial-01-wave39-board/link-audit.json",
-      "coverage": "candidate",
+      "coverage": "whole",
       "contract": "RV32-verified replacement for esp_wifi_internal_set_retry_counter in libpp.a(lmac.o) (Wave 39); the paired ESP32-C3 board run of wave39 linked this C (reach not shown).",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/esp_wifi_internal_set_retry_counter.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller ieee80211_mesh_quick_init"
     },
     "esp_wifi_internal_set_rts": {
       "archive": "libpp.a",
@@ -28092,15 +28079,14 @@
       "section": ".text.wDev_Mesh_Enable_Tsf",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wDev_Mesh_Enable_Tsf.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave40-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for wDev_Mesh_Enable_Tsf (libpp.a(wdev.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wDev_Mesh_Enable_Tsf.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller ieee80211_mesh_quick_init"
     },
     "wDev_Mesh_Set_TBTT": {
       "archive": "libpp.a",
@@ -28109,15 +28095,14 @@
       "section": ".text.wDev_Mesh_Set_TBTT",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wDev_Mesh_Set_TBTT.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave40-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for wDev_Mesh_Set_TBTT (libpp.a(wdev.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wDev_Mesh_Set_TBTT.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951 (2026-12-18), caller esp_mesh_sync_interface_tsf"
     },
     "wDev_Get_Next_TBTT": {
       "archive": "libpp.a",
@@ -28281,15 +28266,14 @@
       "section": ".text.wdev_get_promis_filter",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_get_promis_filter.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave40-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for wdev_get_promis_filter (libpp.a(wdev.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wdev_get_promis_filter.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: trace observation in c3-snowball-07/libpp-sweep-trace-wpa2-20261218T131452 (2026-12-18), caller ic_get_promis_filter"
     },
     "wdev_set_promis_ctrl_filter": {
       "archive": "libpp.a",
@@ -28314,15 +28298,14 @@
       "section": ".text.wdev_get_promis_ctrl_filter",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/wdev_get_promis_ctrl_filter.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave40-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for wdev_get_promis_ctrl_filter (libpp.a(wdev.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
       "strict_logs": true,
       "evidence_strength": "strong",
-      "candidate_class": "reach-unclear",
-      "candidate_reason": "no committed board observation shows a caller reaching this C, and the evidence does not establish linkage (failed closed)",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class c): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/wdev_get_promis_ctrl_filter.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: trace observation in c3-snowball-07/libpp-sweep-trace-wpa2-20261218T131452 (2026-12-18), caller ic_get_promis_ctrl_filter"
     },
     "wDev_RxSecError": {
       "archive": "libpp.a",
@@ -31040,7 +31023,7 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_allow_tx (libpp.a(pm.o)); verified by RV32 differential oracle; the paired ESP32-C3 board check ran the mask-ROM copy, not this C.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32, first-try ESP32-C3 board pass, in which this body ran the mask-ROM copy, not this C \u2014 100% of libpp.a retired). Its C ran on silicon, from a real caller, only in a C3_ROM_OVERRIDE image (board_reached).",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32, first-try ESP32-C3 board pass, in which this body ran the mask-ROM copy, not this C \u2014 100% of libpp.a retired). Its C ran on silicon, from a real caller, only in a C3_ROM_OVERRIDE image (board_reached). 2026-12-18 C3 snowball 07: 0x38 (g_mesh_is_root re-read) runs both ways only with a read_seq case that does not count yet: preemption by a writer is in domain, but whether the reader can run below mesh_nwk_task_main's priority is not established (evidence/c3-snowball-07/strength/DOMAINS.md); stays partial.",
       "strict_logs": true,
       "branch_coverage": "5/6",
       "evidence_strength": "partial",
@@ -32249,9 +32232,9 @@
       "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_handle_tbtt_interval (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt.",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-06) \u2014 100% of libpp.a retired) 2026-12-06 c3-reach-08: reached on a board; see reach_receipt. 2026-12-18 reproduction: branch_coverage 7/8 -> 6/8 (today's oracle, raw receipt).",
       "strict_logs": true,
-      "branch_coverage": "7/8",
+      "branch_coverage": "6/8",
       "evidence_strength": "partial",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/pm_handle_tbtt_interval.json",
@@ -33712,17 +33695,16 @@
       "section": ".text.pm_update_light_sleep_default_params",
       "offset": 0,
       "source": "targets/esp32c3/baseline/main/rate_helpers/pm_update_light_sleep_default_params.c",
-      "coverage": "candidate",
+      "coverage": "whole",
       "evidence": "evidence/gemini-trial-01-wave42-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for pm_update_light_sleep_default_params (libpp.a(pm.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (reach not shown) \u2014 100% of libpp.a retired)",
+      "notes": "Wave 42 (libpp.a/pm.o, 165 functions, 163/165 first-pass + 2/165 v2 RV32; the paired ESP32-C3 board run of wave42 linked this C (board reach was not yet shown before 2026-12-18) \u2014 100% of libpp.a retired) 2026-12-18 C3 snowball 07: reached on a board; see reach_receipt.",
       "strict_logs": true,
       "branch_coverage": "1/1",
       "evidence_strength": "strong",
-      "candidate_class": "linked-reach-unshown",
-      "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
-      "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "reach_receipt": "tools/reach-receipts/pm_update_light_sleep_default_params.json",
+      "promoted": "2026-12-18 C3 snowball 07: candidate -> whole: coverage observation in c3-snowball-07/libpp-sweep-cov-wpa2-20261218T125803 (2026-12-18), caller ic_update_light_sleep_default_params"
     },
     "pm_update_modem_sleep_default_params": {
       "archive": "libpp.a",

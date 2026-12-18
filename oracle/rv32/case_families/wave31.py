@@ -1176,6 +1176,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (arena + 0x890, pack("<I", seed)),
                 (w31.RET_MAP["osi_slot_328"], pack("<I", 0x1234)),
             ])
+        # The MAC-ready poll on 0x60033d14 bit 0 (hal_init 0x22..0x2a, hal_deinit 0x64..0x6c): the
+        # body reads the register once for its read-modify-write, then polls; the first poll
+        # finds the bit clear and the second set, so the loop runs once (verify.py read_seq).
+        yield _targets.with_read_seq(case((), [
+            *base,
+            (arena + 0x890, pack("<I", 0x00000001)),
+            (w31.RET_MAP["osi_slot_328"], pack("<I", 0x1234)),
+        ]), {0x60033d14: [0x00000000, 0x00000000, 0x00000001]})
         if name == "hal_init":
             # _coex_pti_get stores a per-id priority (opt-in word), so the two PTI
             # bytes and which setter each reaches are observed; seeds with bit 0
@@ -1197,6 +1205,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     if name == "hal_mac_deinit":
         for seed in (0x00000000, 0x12340000):
             yield case((), [*base, (arena + 0x890, pack("<I", seed))])
+        # The busy poll on 0x60033ca0 & 0x6000 (0x26..0x2e): one read for the read-modify-write,
+        # then busy once and idle (verify.py read_seq).
+        yield _targets.with_read_seq(case((), [*base, (arena + 0x890, pack("<I", 0x00000000))]),
+                                     {0x60033ca0: [0x00000000, 0x00006000, 0x00000000]})
         return
     if name in ("hal_mac_set_addr", "hal_mac_set_bssid"):
         mac = arena + 0x1000

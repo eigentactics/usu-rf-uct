@@ -1,0 +1,22 @@
+{
+ "order": [
+  "retail",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "api-sweep fix=0/0/0 fixed=1 tx=0/0/0 b11=-1/-1 promis=0/0/0/0 set=1/1 restore=0/0 ps=0/0 connected=1"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "api-sweep fix=0/0/0 fixed=1 tx=0/0/0 b11=-1/-1 promis=0/0/0/0 set=1/1 restore=0/0 ps=0/0 connected=1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "hal_mac_tsf_set_time",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "hal_mac.o",
+  "section": ".text.hal_mac_tsf_set_time",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "4b75a1b7b71b6007f94cf9534815ca58ca15da1c7e73002bf7c8d484d627ed94",
+   "caller": "wDev_Mesh_Set_TBTT",
+   "site": null,
+   "workload": "c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/libpp-mesh-cov-wpa2-20261218T125951/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

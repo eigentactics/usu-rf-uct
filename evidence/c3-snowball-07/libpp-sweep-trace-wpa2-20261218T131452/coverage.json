@@ -1,0 +1,191 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 10,
+  "overflow": 0
+ },
+ "reached": 6,
+ "reached_bodies": [
+  {
+   "key": "ic_set_80211_tx_rate_config",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "caller": "esp_wifi_config_80211_tx",
+   "how": "jal"
+  },
+  {
+   "key": "trc_set_80211_tx_rate_config",
+   "member": "trc.o",
+   "coverage": "candidate",
+   "caller": "ic_set_80211_tx_rate_config",
+   "how": "tail via ic_set_80211_tx_rate_config"
+  },
+  {
+   "key": "ic_get_promis_filter",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "caller": "esp_wifi_get_promiscuous_filter",
+   "how": "jal"
+  },
+  {
+   "key": "ic_get_promis_ctrl_filter",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "caller": "esp_wifi_get_promiscuous_ctrl_filter",
+   "how": "jal"
+  },
+  {
+   "key": "wdev_get_promis_filter",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "caller": "ic_get_promis_filter",
+   "how": "tail via ic_get_promis_filter"
+  },
+  {
+   "key": "wdev_get_promis_ctrl_filter",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "caller": "ic_get_promis_ctrl_filter",
+   "how": "tail via ic_get_promis_ctrl_filter"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 42,
+  "linked": 42,
+  "seen": 10,
+  "unattributed": [
+   {
+    "symbol": "pm_beacon_offset_configure",
+    "caller": "esp_wifi_beacon_offset_configure",
+    "why": "jal to another target (4207a974 <ic_beacon_offset_configure>)"
+   },
+   {
+    "symbol": "pm_rx_data_process",
+    "caller": "ppRxProtoProc",
+    "why": "call to pm_on_data_rx"
+   },
+   {
+    "symbol": "pm_sleep",
+    "caller": "pp_timer_sleep_delay",
+    "why": "jal to another target (4202874a <pm_sleep_delay_timeout_process>)"
+   },
+   {
+    "symbol": "pm_update_modem_sleep_default_params",
+    "caller": "phase_api_sweep",
+    "why": "jal to another target (4200e110 <esp_wifi_internal_update_modem_sleep_default_params>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "pm_beacon_offset_configure",
+    "ra": "0x42079006",
+    "call_in": "esp_wifi_beacon_offset_configure",
+    "calls": "ic_beacon_offset_configure",
+    "refused": "ic_beacon_offset_configure was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "pm_rx_data_process",
+    "ra": "0x4038d924",
+    "call_in": "ppRxProtoProc",
+    "calls": "pm_on_data_rx",
+    "refused": "pm_on_data_rx was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "pm_sleep",
+    "ra": "0x42028326",
+    "call_in": "pp_timer_sleep_delay",
+    "calls": "pm_sleep_delay_timeout_process",
+    "refused": "pm_sleep_delay_timeout_process was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "trc_set_80211_tx_rate_config",
+    "ra": "0x4200e860",
+    "call_in": "esp_wifi_config_80211_tx",
+    "calls": "__wrap_ic_set_80211_tx_rate_config",
+    "closure": {
+     "__wrap_ic_set_80211_tx_rate_config": [
+      {
+       "at": "0x4200fec0",
+       "to": "ic_set_80211_tx_rate_config"
+      }
+     ],
+     "ic_set_80211_tx_rate_config": [
+      {
+       "at": "0x420116de",
+       "to": "__wrap_trc_set_80211_tx_rate_config"
+      }
+     ]
+    },
+    "site": {
+     "function": "ic_set_80211_tx_rate_config",
+     "at": "0x420116de"
+    },
+    "via": "ic_set_80211_tx_rate_config"
+   },
+   {
+    "symbol": "wdev_get_promis_filter",
+    "ra": "0x4200e0da",
+    "call_in": "esp_wifi_get_promiscuous_filter",
+    "calls": "__wrap_ic_get_promis_filter",
+    "closure": {
+     "__wrap_ic_get_promis_filter": [
+      {
+       "at": "0x4200fe80",
+       "to": "ic_get_promis_filter"
+      }
+     ],
+     "ic_get_promis_filter": [
+      {
+       "at": "0x42011458",
+       "to": "__wrap_wdev_get_promis_filter"
+      }
+     ]
+    },
+    "site": {
+     "function": "ic_get_promis_filter",
+     "at": "0x42011458"
+    },
+    "via": "ic_get_promis_filter"
+   },
+   {
+    "symbol": "wdev_get_promis_ctrl_filter",
+    "ra": "0x4200e104",
+    "call_in": "esp_wifi_get_promiscuous_ctrl_filter",
+    "calls": "__wrap_ic_get_promis_ctrl_filter",
+    "closure": {
+     "__wrap_ic_get_promis_ctrl_filter": [
+      {
+       "at": "0x4200fea0",
+       "to": "ic_get_promis_ctrl_filter"
+      }
+     ],
+     "ic_get_promis_ctrl_filter": [
+      {
+       "at": "0x4201145c",
+       "to": "__wrap_wdev_get_promis_ctrl_filter"
+      }
+     ]
+    },
+    "site": {
+     "function": "ic_get_promis_ctrl_filter",
+     "at": "0x4201145c"
+    },
+    "via": "ic_get_promis_ctrl_filter"
+   },
+   {
+    "symbol": "pm_update_modem_sleep_default_params",
+    "ra": "0x4200dd12",
+    "call_in": "phase_api_sweep",
+    "calls": "esp_wifi_internal_update_modem_sleep_default_params",
+    "refused": "esp_wifi_internal_update_modem_sleep_default_params was not traced with the same ra in this run"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 0
+ }
+}

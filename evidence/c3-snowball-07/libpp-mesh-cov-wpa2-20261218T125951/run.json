@@ -1,0 +1,28 @@
+{
+ "ap_tx_power_dbm": 0,
+ "ble_peer": null,
+ "channel": 6,
+ "images": {
+  "ours": "6ac68cc6e16af0051d4672cc582a3d3c47f5889fb9fa1bc86614ab6eb5430b36",
+  "retail": "30dde521427d5dea67793136074029c77180a272acad2e46e87f4f1967739ba4",
+  "source": "4b75a1b7b71b6007f94cf9534815ca58ca15da1c7e73002bf7c8d484d627ed94",
+  "traced": "57a0dd9cdf0cb37445336c91c58759043e0f121d99d04d23e597e7eb5d478618"
+ },
+ "schema": "c3-reach-run/1",
+ "security": "wpa2",
+ "softap_client": false,
+ "workload": {
+  "app": "bench/app-ab/apps/pp-mesh-root",
+  "mesh": "one board as a fixed mesh root with no children, router the rig's own AP on channel 6, mesh power save on, then esp_mesh_stop and esp_mesh_deinit; mesh softAP limited to one connection",
+  "phases": [
+   "mesh-ps",
+   "mesh-stop"
+  ],
+  "radio": "country 01 channels 1-6 manual; board TX capped at 10 dBm"
+ },
+ "workload_flags": [
+  "pp-mesh-root",
+  "mesh-root-ps",
+  "mesh-stop"
+ ]
+}

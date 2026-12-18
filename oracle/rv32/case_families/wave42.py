@@ -453,6 +453,17 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 1, 0, 0, 0), (1, 0, 1, 1, 0, 0), (1, 0, 1, 1, 1, 0), (1, 0, 1, 1, 0, 1), (1, 0, 1, 1, 1, 1),
         ):
             yield case((a0,), [*pm_base, (arena + 0x3be4, bytes([mst])), (arena + 0x367c, bytes([mrt])), (arena + 0x3be8, pack("<I", mps)), (g_pm + 1, bytes([g1, g2]))])
+        # g_mesh_is_root re-read at 0x32: 0 at 0x1e, 1 at 0x32 (verify.py read_seq). A writer
+        # preempting the reader is concurrency, in domain (coordinator, 2026-12-18); unresolved is
+        # only whether the reader can run below mesh_nwk_task_main's priority (15) on the
+        # single-core C3, so the case does not count yet (evidence/c3-snowball-07/strength/DOMAINS.md).
+        import domain_label
+        for g2, a0 in ((0, 0), (0, 1)):
+            args, memory = _targets.with_read_seq(
+                case((a0,), [*pm_base, (arena + 0x3be4, bytes([1])), (arena + 0x367c, bytes([0])),
+                             (arena + 0x3be8, pack("<I", 1)), (g_pm + 1, bytes([1, g2]))]),
+                {arena + 0x367c: [0, 1]})
+            yield args, domain_label.label(memory, "unresolved: reader priority vs nwk task not established")
         return
     if name == "pm_beacon_monitor_tbtt_allowed":
         for dis, g360, g468, g14, g470, g471, bof_null, bof_ret in (
