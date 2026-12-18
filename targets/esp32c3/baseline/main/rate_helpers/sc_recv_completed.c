@@ -54,7 +54,7 @@ enum {
     SSID_MISMATCH = 2805,
     AP_SSID = 51,
     SSID_SIZE = 33,
-    NVS_AP_MODE = 1480,
+    NVS_BAND_MODE = 1480, /* wifi_nvs_cfg_init "band_mode" (wifi_band_mode_t; [1, 1] on the C3) */
     DEBUG_FLAG = 24,
     LOG_SLOT = 83,
     TIMESTAMP_SLOT = 85,
@@ -194,7 +194,7 @@ uint32_t sc_recv_completed(uint32_t index)
             uint32_t mode;
 
             cfg = CFG;
-            mode = read_le32(g_wifi_nvs + NVS_AP_MODE);
+            mode = read_le32(g_wifi_nvs + NVS_BAND_MODE); /* 3: WIFI_BAND_MODE_AUTO */
             if (mode == 1 || mode == 2) {
                 if (sc_zero_ssid(cfg + SSID)) {
                     uint8_t *ap = sc_get_apinfo(cfg + BSSID);

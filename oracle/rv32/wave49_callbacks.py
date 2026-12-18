@@ -67,7 +67,18 @@ ARITY = {
     "sc_add_bss": 1,
     "sc_smartconfig_restart": 1,
     "sc_channel_timer_cb": 1,
-    "sc_get_encode_len": 1,
+    # No argument register is read (retail sc_get_encode_len writes a0 before it reads it; the
+    # seven frees load a0 from their global first; calleeargs_live.json lists none for any of
+    # them): a recorded a0/a1 would be dead caller state, which the snowball 06 searches turned
+    # into false divergences (sc_recv_completed, esp_smartconfig_stop_local).
+    "sc_get_encode_len": 0,
+    "KISS_Free_Glob_Trans": 0,
+    "KISS_Free_Glob_Diret": 0,
+    "KISS_Free_guide_glob": 0,
+    "TOUCH_Free_glob": 0,
+    "TOUCH_Free_guide_glob": 0,
+    "TOUCH_v2_free_glob": 0,
+    "sc_free_sniffer_glob": 0,
     "sc_get_apinfo": 1,
     "sc_zero_ssid": 1,
     "osi_slot_72": 0,
