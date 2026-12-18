@@ -58,3 +58,39 @@ ESP-IDF reference files and the ROM fields. Whole bodies keep only their caller 
 - Tool defects the reviewer found (the classifier treats `jr` as an exit, which drops jump-table
   edges; the store scan is single-pass) are recorded in REVIEW.md. The local tools will be fixed,
   or replaced by the reviewer's scripts, before they are reused.
+
+## Class A sites counted both ways: 348 sites reviewed infeasible (infeasible-review-06)
+
+- These are 348 class A sites in 157 bodies (`tools/infeasible_sites.json`, reviewer
+  "infeasible-review-06"). Retail counts each of them both ways, but the NULL arm is reached only by
+  generic cases with g_osi_funcs_p == NULL, which are outside the domain. Without a proof those arms
+  could not count.
+- The author found the sites with review 05's reaching-definitions classifier (rd.py). The reviewer
+  re-derived them independently with a per-site backward slice over all 4269 libmesh zero-tests:
+  exactly the 688 class A sites pass, matching rd.py site for site, and 8 synthetic mutations per
+  site were all rejected.
+- The report is `infeasible-review-06/REVIEW.md`, and the approved list is
+  `infeasible-review-06/approved-sites.txt`.
+- The domain is review 05's amended sentence (above).
+
+## Promotions: 13 bodies partial -> strong (2026-12-18)
+
+The 13 bodies:
+- esp_mesh_channel_enable_jp, esp_mesh_connect, esp_mesh_disconnect, esp_mesh_get_attempts,
+  esp_mesh_get_beacon_interval;
+- esp_mesh_get_config, esp_mesh_get_id, esp_mesh_get_router, esp_mesh_get_switch_parent_paras,
+  esp_mesh_get_tx_pending, esp_mesh_get_group_list;
+- esp_mesh_print_txQ_waiting, esp_mesh_set_ap_connections.
+
+Why they are strong:
+- Every one-way site is in review 05 or review 06.
+- Every arm counted both ways has a domain note under the coordinator's rule
+  (`domain-notes/pilot-5.md`, `domain-notes/group-2.md`):
+  - log level: esp_wifi_internal_set_log_level from CONFIG_LOG_MAXIMUM_LEVEL;
+  - public-API pointer and integer arguments;
+  - g_is_mesh_started (esp_mesh_start/esp_mesh_stop);
+  - esp_wifi_set_country's ESP_ERR_WIFI_NOT_INIT;
+  - the confirmed writers of s_mesh_group_addr, is_mesh_tx_started and g_mesh_ext_cfg+188/+189.
+- Each contract gets the amended domain sentence.
+- Grades are from regress.py at 9c31b820, applied with ledger_sync and grade_reproduce.
+- Coverage is unchanged (candidate or whole as before): reach is a separate receipt.
