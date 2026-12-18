@@ -45584,16 +45584,23 @@
       "section": ".text.esp_mesh_recv",
       "offset": 0,
       "coverage": "whole",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_recv) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_recv) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_recv.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "10/20",
-      "evidence_strength": "partial",
+      "branch_coverage": "15/20",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_recv.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_mesh_recv.json",
-      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller cand3_mesh_expect"
+      "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller cand3_mesh_expect",
+      "infeasible_sites": [
+        "0x12c",
+        "0x160",
+        "0x36",
+        "0x90",
+        "0xd8"
+      ]
     },
     "mesh_encrypt_ie_plain_key": {
       "archive": "libmesh.a",
@@ -45704,17 +45711,21 @@
       "section": ".text.esp_mesh_set_id",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_id) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_id) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_id.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "8/12",
-      "evidence_strength": "partial",
+      "branch_coverage": "10/12",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_id.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x34",
+        "0x88"
+      ]
     },
     "esp_mesh_get_id": {
       "archive": "libmesh.a",
@@ -46198,17 +46209,22 @@
       "section": ".text.esp_mesh_set_parent",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_parent) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_parent) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_parent.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-06 audit: oracle cases never executed 3 of 14 branch sites",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "6/14",
-      "evidence_strength": "partial",
+      "branch_coverage": "11/14",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_parent.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x38",
+        "0x96",
+        "0xd8"
+      ]
     },
     "mesh_waive_root": {
       "archive": "libmesh.a",
@@ -46774,17 +46790,22 @@
       "section": ".text.esp_mesh_set_ie_crypto_funcs",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_ie_crypto_funcs) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_ie_crypto_funcs) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_ie_crypto_funcs.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "7/11",
-      "evidence_strength": "partial",
+      "branch_coverage": "8/11",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_ie_crypto_funcs.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x36",
+        "0xb8",
+        "0xbe"
+      ]
     },
     "mesh_set_ie_crypto_key": {
       "archive": "libmesh.a",
@@ -46812,17 +46833,23 @@
       "section": ".text.esp_mesh_set_ie_crypto_key",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_ie_crypto_key) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_set_ie_crypto_key) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_ie_crypto_key.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-06 audit: oracle cases never executed 10 of 16 branch sites",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "4/16",
-      "evidence_strength": "partial",
+      "branch_coverage": "12/16",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_set_ie_crypto_key.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x160",
+        "0x168",
+        "0x38",
+        "0x92"
+      ]
     },
     "esp_mesh_get_ie_crypto_key": {
       "archive": "libmesh.a",
@@ -47020,17 +47047,22 @@
       "section": ".text.esp_mesh_get_subnet_nodes_list",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_get_subnet_nodes_list) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_get_subnet_nodes_list) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_subnet_nodes_list.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-06 audit: oracle cases never executed 6 of 14 branch sites",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "6/14",
-      "evidence_strength": "partial",
+      "branch_coverage": "11/14",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_get_subnet_nodes_list.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x34",
+        "0x88",
+        "0xde"
+      ]
     },
     "esp_mesh_switch_channel": {
       "archive": "libmesh.a",
@@ -47039,17 +47071,21 @@
       "section": ".text.esp_mesh_switch_channel",
       "offset": 0,
       "coverage": "candidate",
-      "contract": "Wave 50: retired whole mesh.o(esp_mesh_switch_channel) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown).",
+      "contract": "Wave 50: retired whole mesh.o(esp_mesh_switch_channel) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave50 linked this C (reach not shown). Domain (infeasible-review-05/06/07): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_switch_channel.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-06 audit: oracle cases never executed 3 of 12 branch sites",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "6/12",
-      "evidence_strength": "partial",
+      "branch_coverage": "10/12",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_switch_channel.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x44",
+        "0x9e"
+      ]
     },
     "esp_mesh_look_for_network": {
       "archive": "libmesh.a",

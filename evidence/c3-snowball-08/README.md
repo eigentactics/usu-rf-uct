@@ -143,3 +143,13 @@ esp_mesh_push_to_ack_state_queue, esp_mesh_push_to_xmit_state_queue and esp_mesh
   esp_mesh_rx_task_init +0x3a.
 - Graded at 709936e3, after narrowing those 7 bodies' verify.py exemption entries to their remaining
   one-way sites.
+
+## Promotions: 7 public-API bodies partial -> strong (2026-12-18)
+
+esp_mesh_set_id, esp_mesh_get_subnet_nodes_list, esp_mesh_recv, esp_mesh_set_parent,
+esp_mesh_set_ie_crypto_funcs, esp_mesh_set_ie_crypto_key and esp_mesh_switch_channel.
+- Their arms are in `domain-notes/group-3.md`. That covers the mechanical tags INITED, STARTED,
+  NWK-INITED, NWK-TASK and PUBLIC-ARG, plus CONFIGURED: g_mesh_ext_cfg byte 0, set only by
+  esp_mesh_set_config +0x4ae and cleared by esp_mesh_init's memset.
+- Graded at 9131a72c, after narrowing their verify.py exemption entries to the one-way review-05 log
+  guards. The never-executed ratchet is now 1280.
