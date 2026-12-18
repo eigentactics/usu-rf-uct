@@ -1,0 +1,155 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 15,
+  "overflow": 0
+ },
+ "reached": 12,
+ "reached_bodies": [
+  {
+   "key": "pm_beacon_offset_reset",
+   "member": "pm_beacon_offset.o",
+   "coverage": "candidate",
+   "caller": "pm_beacon_offset_init",
+   "how": "call"
+  },
+  {
+   "key": "pm_beacon_offset_check",
+   "member": "pm_beacon_offset.o",
+   "coverage": "candidate",
+   "caller": "pm_on_beacon_rx",
+   "how": "jalr (indirect)"
+  },
+  {
+   "key": "ic_beacon_offset_configure",
+   "member": "if_hwctrl.o",
+   "coverage": "candidate",
+   "caller": "esp_wifi_beacon_offset_configure",
+   "how": "jal"
+  },
+  {
+   "key": "pm_beacon_add_total_counter",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_enable_beacon_monitor_timer",
+   "how": "call"
+  },
+  {
+   "key": "pm_beacon_monitor_tbtt_stop",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_disable_beacon_monitor_timer",
+   "how": "jal"
+  },
+  {
+   "key": "pm_enable_dream_timer",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_process_tim_impl",
+   "how": "call"
+  },
+  {
+   "key": "pm_send_probe_start",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "send_ap_probe",
+   "how": "jal"
+  },
+  {
+   "key": "pm_beacon_offset_deinit",
+   "member": "pm_beacon_offset.o",
+   "coverage": "candidate",
+   "caller": "pm_stop_impl",
+   "how": "jalr (indirect)"
+  },
+  {
+   "key": "pm_send_probe_stop",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "mgd_probe_send_timeout_process",
+   "how": "jal"
+  },
+  {
+   "key": "pm_coex_set_reconnect_policy",
+   "member": "pm_coex.o",
+   "coverage": "candidate",
+   "caller": "cnx_do_handoff",
+   "how": "jal"
+  },
+  {
+   "key": "pm_beacon_add_loss_counter",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_beacon_monitor_timeout_process",
+   "how": "call"
+  },
+  {
+   "key": "wdev_csi_rx_process",
+   "member": "wdev.o",
+   "coverage": "candidate",
+   "caller": "wDev_IndicateFrame",
+   "how": "call"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 51,
+  "linked": 51,
+  "seen": 15,
+  "unattributed": [
+   {
+    "symbol": "pm_beacon_offset_configure",
+    "caller": "esp_wifi_beacon_offset_configure",
+    "why": "jal to another target (4207eb54 <__wrap_ic_beacon_offset_configure>)"
+   },
+   {
+    "symbol": "pm_rx_data_process",
+    "caller": "ppRxProtoProc",
+    "why": "call to pm_on_data_rx"
+   },
+   {
+    "symbol": "pm_sleep",
+    "caller": "pp_timer_sleep_delay",
+    "why": "jal to another target (4202abc2 <pm_sleep_delay_timeout_process>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "pm_beacon_offset_configure",
+    "ra": "0x4207adcc",
+    "call_in": "esp_wifi_beacon_offset_configure",
+    "calls": "__wrap_ic_beacon_offset_configure",
+    "closure": {
+     "__wrap_ic_beacon_offset_configure": [
+      {
+       "at": "0x4207eb70",
+       "to": "ic_beacon_offset_configure"
+      }
+     ],
+     "ic_beacon_offset_configure": []
+    },
+    "refused": "ic_beacon_offset_configure: indirect jump at 0x420823fc (jr a5)"
+   },
+   {
+    "symbol": "pm_rx_data_process",
+    "ra": "0x4038d95e",
+    "call_in": "ppRxProtoProc",
+    "calls": "pm_on_data_rx",
+    "refused": "pm_on_data_rx was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "pm_sleep",
+    "ra": "0x4202a622",
+    "call_in": "pp_timer_sleep_delay",
+    "calls": "pm_sleep_delay_timeout_process",
+    "refused": "pm_sleep_delay_timeout_process was not traced with the same ra in this run"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 0
+ }
+}

@@ -1,0 +1,1884 @@
+{
+ "schema": "c3-snowball-dispositions/1 (proposal; the coordinator decides how the ledger records it)",
+ "archive": "libpp.a",
+ "date": "2026-12-18",
+ "dispositions": {
+  "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
+  "gpio-debug-only": "GPIO-debug build only (CONFIG_ESP_COEX_GPIO_DEBUG); init blocked on the C3"
+ },
+ "sources": {
+  "relocations": "evidence/c3-snowball-07/reloc-graph.json (reloc_graph.py: readelf -rW over all 17 C3 archives, each relocation attributed to the symbol covering it; known positives sms4_encap, agg_cli_init, wapi_get_bssid, hal_beacon_ie_crc_set, sc_PackCallback found)",
+  "census": "evidence/c3-snowball-07/census.json",
+  "rom": "C3 ROM linker scripts and rev0/rev3/rev101 ROM ELFs (caller_census.py)"
+ },
+ "bodies": {
+  "DefFreqCalTimerCB": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "RC_GetAckRate": {
+   "member": "rate_control.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "RC_GetRtsRate": {
+   "member": "rate_control.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "RxNodeNum": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "SigSpaceFree": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "SigSpaceMalloc": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "TxNodeNum": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "bb_intr_handl": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "Dead chain: every referrer is itself a dead libpp body in this file (ic_bb_check_noise_init), and every one of those is itself in this file's no-c3-caller set (shown dead the same way; the set is closed under referrers). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [
+    "libpp.a:if_hwctrl.o:ic_bb_check_noise_init"
+   ],
+   "other_chip_rom_ld": []
+  },
+  "dbg_ebuf_loc_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_his_lmac_eb_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_his_lmac_event_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_his_lmac_int_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_his_lmac_rx_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_his_lmac_tx_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_lmac_get_acs": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_perf_path_set": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_perf_path_show": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "dbg_perf_throughput_cal": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "emul_timeout": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "esp_wifi_internal_get_mib": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "esp_wifi_internal_get_rts": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld"
+   ]
+  },
+  "esp_wifi_internal_set_rts": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld"
+   ]
+  },
+  "esp_wifi_set_11b_tx_plcp": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_crypto_get_using_key_idx": {
+   "member": "hal_crypto.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_disable_tsf_timer": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_disable_tsf_timer_wakeup": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_enable_sta_dump_beacon": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_enable_tsf_timer": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "hal_enable_tsf_timer_wakeup": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_get_sta_next_tbtt": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_mac_clr_bssid": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_mac_interrupt_clr_watchdog": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_mac_is_txq_enabled": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld"
+   ]
+  },
+  "hal_mac_rx_get_end_info": {
+   "member": "hal_mac_rx.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_mac_rx_get_end_state": {
+   "member": "hal_mac_rx.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_mac_tsf_get_time": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_now": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_sniffer_rx_clr_statistics": {
+   "member": "hal_sniffer.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld"
+   ]
+  },
+  "hal_tsf_clear_soc_wakeup_request": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "hal_tsf_timer_get_target": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "hal_tsf_timer_set_target": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "ic_bb_check_noise_init": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ic_get_80211_tx_rate_config": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ic_get_G6M_sched": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ic_get_rssi": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ic_is_pure_sta": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ic_pp_post": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ic_tx_is_idle": {
+   "member": "if_hwctrl.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "lmacProcessLongFrameSuccess": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "lmacProcessShortFrameSuccess": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "lmacProcessTBSuccess": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "lmacProcessTxopSuccess": {
+   "member": "lmac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "mac_rxbuf_disable": {
+   "member": "hal_mac.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_allow_to_enable_bcn_filter": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_beacon_loss_info_clean": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_beacon_loss_info_get": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_clear_wakeup_signal": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.eco3.ld",
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.eco4.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "pm_get_beacon_duration": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_get_idle_wait_time": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_is_hw_beacon_filter_active": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_parse_beacon_trace": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_scan_lock": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_scan_unlock": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pm_try_scan_unlock": {
+   "member": "pm.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppAdd2AMPDUTail": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "ppAddTimCount": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppDiscardMPDU": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppFetchTxQFirstAvail": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppMessageInQ": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppProcessWaitQ": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppRecycleTxBuf": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "ppRollBackTxQ": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pp_can_cut_evt": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pp_can_cut_sevt": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pp_set_cut_evt": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pp_set_cut_rx": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pwr_hal_clear_intr_status": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_clear_mac_modem_beacon_miss_intr_filter": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_info": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_miss_counter": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_sleep_counter": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_clear_mac_modem_state_wakeup_protect_signal": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c5/ld/esp32c5.rom.pp.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld",
+    "esp32c61/ld/esp32c61.rom.pp.ld",
+    "esp32s31/ld/esp32s31.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_intr_raw_signal": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_intr_status": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_mac_modem_rx_beacon_location_state": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_mac_modem_rx_beacon_valid_state": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_get_tbtt_target": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pwr_hal_reset_mac_beacon_memory_tag_start_offset": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pwr_hal_set_beacon_filter_abort_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_abort_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_abort_length": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_broadcast_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_broadcast_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_force_dump_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_force_dump_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_force_dump_limit": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_force_sync_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_force_sync_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_force_sync_limit": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_frame_crc_state": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_unicast_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_beacon_filter_unicast_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_lpclk_cycle_time": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_lpclk_sync_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_lpclk_sync_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_start_offset": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_intr_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_intr_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_timeout": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_early_time": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_disable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_enable": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_interval": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_modem_state_interface": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "pwr_hal_set_modem_state_rxend_exit_code": {
+   "member": "hal_pwr.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "rc_get_G6M_sched": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "Dead chain: every referrer is itself a dead libpp body in this file (ic_get_G6M_sched), and every one of those is itself in this file's no-c3-caller set (shown dead the same way; the set is closed under referrers). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [
+    "libpp.a:if_hwctrl.o:ic_get_G6M_sched"
+   ],
+   "other_chip_rom_ld": []
+  },
+  "rc_get_mask": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "rc_get_sta_trc": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "rc_get_trc_default": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "rc_only_sta_trc": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "rotl": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "trc_NeedRTS": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "trc_get_80211_tx_rate_config": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "Dead chain: every referrer is itself a dead libpp body in this file (ic_get_80211_tx_rate_config), and every one of those is itself in this file's no-c3-caller set (shown dead the same way; the set is closed under referrers). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [
+    "libpp.a:if_hwctrl.o:ic_get_80211_tx_rate_config"
+   ],
+   "other_chip_rom_ld": []
+  },
+  "trc_isAmpduOn": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "trc_onDisconnect": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "trc_onScanDone": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "trc_onScanStart": {
+   "member": "trc.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "tsf_hal_clear_mac_modem_rf_power_state": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_clear_soc_wakeup_request": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_get_mac_modem_rf_power_state": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_get_timer_target": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_is_tsf_enabled": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_map_tbtt_target_to_rx_frame": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_select_rx_start_default_tsf": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "tsf_hal_set_counter_value": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "Dead chain: every referrer is itself a dead libpp body in this file (tsf_hal_set_time), and every one of those is itself in this file's no-c3-caller set (shown dead the same way; the set is closed under referrers). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [
+    "libpp.a:hal_tsf.o:tsf_hal_set_time"
+   ],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_modem_close_rf_delay_cycles": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "tsf_hal_set_modem_wakeup_early_time": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_rx_control_timestamp_use_tsf_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "tsf_hal_set_rx_control_timestamp_use_tsf_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "tsf_hal_set_tbtt_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_early_time": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_interval": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_intr_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_intr_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_modem_wakeup_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_modem_wakeup_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_rf_ctrl_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_rf_ctrl_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_rf_ctrl_wait_cycles": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_soc_wakeup_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_soc_wakeup_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tbtt_start_time": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.eco4.ld",
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_time": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_intr_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_intr_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_modem_wakeup_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_modem_wakeup_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_rf_ctrl_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_rf_ctrl_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_rf_ctrl_wait_cycles": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_soc_wakeup_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_soc_wakeup_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_timer_target": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tsf_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tsf_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c2/ld/esp32c2.rom.ld",
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tsf_time_deviation": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_set_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "tsf_hal_unmap_tbtt_target_to_rx_frame": {
+   "member": "hal_tsf.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. ESP-IDF names it only in other chips' ROM linker scripts (listed). Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": [
+    "esp32c6/ld/esp32c6.rom.pp.ld"
+   ]
+  },
+  "wDev_FetchFirstDesc": {
+   "member": "wdev.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "wDev_is_low_rate_enable": {
+   "member": "wdev.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "wdev_set_promis_misc_buf": {
+   "member": "wdev.o",
+   "candidate_class": "reach-unclear",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation in any section of any pinned ESP32-C3 archive names the body or its section (reloc-graph.json). No C3 ROM linker-script line or ROM ELF symbol; no ESP-IDF C3 source reference. Not linked in any image this lane built (cumulative Wi-Fi diagnostic (extra+candidate+reach workloads), the same with light sleep and with C3_ROM_OVERRIDE, pp-features (CSI, beacon-loss and beacon-offset gates), coex-station (BLE+Wi-Fi), all archive-out builds).",
+   "referrers": [],
+   "other_chip_rom_ld": []
+  },
+  "wifi_set_gpio_debug_cb": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "Its only ESP-IDF caller is components/esp_coex/src/coexist_debug.c, built only with CONFIG_ESP_COEX_GPIO_DEBUG, whose init (esp_coexist_debug_init) returns ESP_ERR_INVALID_STATE on the C3 before reaching it (check_funcs_in_rom finds ppTask in mask ROM); the snowball 03 gpio-debug-only ruling.",
+   "referrers": []
+  },
+  "wifi_gpio_debug_max_event_get": {
+   "member": "pp_debug.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "gpio-debug-only",
+   "gate": "Its only ESP-IDF caller is components/esp_coex/src/coexist_debug.c, built only with CONFIG_ESP_COEX_GPIO_DEBUG, whose init (esp_coexist_debug_init) returns ESP_ERR_INVALID_STATE on the C3 before reaching it (check_funcs_in_rom finds ppTask in mask ROM); the snowball 03 gpio-debug-only ruling.",
+   "referrers": []
+  },
+  "rotr": {
+   "member": "pp.o",
+   "candidate_class": "linked-reach-unshown",
+   "disposition": "no-c3-caller",
+   "gate": "No relocation names it in any C3 archive (reloc-graph.json); the only ESP-IDF match is components/wpa_supplicant/src/crypto/aes_i.h, which defines its own static inline rotr, a different function, so nothing calls this body. Not linked in any image this lane built.",
+   "referrers": []
+  }
+ }
+}

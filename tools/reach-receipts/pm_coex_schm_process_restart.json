@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "pm_coex_schm_process_restart",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "section": ".text.pm_coex_schm_process_restart",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "dcf679d17af5258a5b477f56f7ac8d5f483dcb127436eda0d7e3ca4ab7092f87",
+   "caller": "pm_on_coex_start",
+   "site": null,
+   "workload": "c3-snowball-07/libpp-coex-trace-wpa2-20261218T114119",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-07/libpp-coex-trace-wpa2-20261218T114119/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

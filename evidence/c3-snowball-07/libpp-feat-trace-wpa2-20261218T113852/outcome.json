@@ -1,0 +1,28 @@
+{
+ "order": [
+  "retail",
+  "source"
+ ],
+ "pass_markers_match": true,
+ "rig_error": null,
+ "scenarios": {
+  "retail": {
+   "outcome": "passed",
+   "pass": [
+    "ps-max set=0 ps=2 connected=1",
+    "beacon-miss lost=1 reason=200 reconnected=1",
+    "csi config=0 cb=0 on=0 off=0 own_frames_nonzero=1",
+    "connectionless channel=0 wake=0 init=0 peer=0 sent_ok=20 deinit=0"
+   ]
+  },
+  "source": {
+   "outcome": "passed",
+   "pass": [
+    "ps-max set=0 ps=2 connected=1",
+    "beacon-miss lost=1 reason=200 reconnected=1",
+    "csi config=0 cb=0 on=0 off=0 own_frames_nonzero=1",
+    "connectionless channel=0 wake=0 init=0 peer=0 sent_ok=20 deinit=0"
+   ]
+  }
+ }
+}

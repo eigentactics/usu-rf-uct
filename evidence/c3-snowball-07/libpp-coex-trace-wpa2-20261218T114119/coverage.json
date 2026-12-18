@@ -1,0 +1,104 @@
+{
+ "schema": "c3-wrap-trace-coverage/1",
+ "probe": {
+  "functions": 9,
+  "overflow": 0
+ },
+ "reached": 6,
+ "reached_bodies": [
+  {
+   "key": "pm_coex_restart_timeout_process",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pp_timer_coex_restart",
+   "how": "jal"
+  },
+  {
+   "key": "pm_coex_schm_process",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "wifi_on_coex_schm_phase_process",
+   "how": "jal"
+  },
+  {
+   "key": "pm_coex_schm_process_restart",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_on_coex_start",
+   "how": "jal"
+  },
+  {
+   "key": "pm_coex_separate_connectionless_window",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_coex_schm_process",
+   "how": "jal"
+  },
+  {
+   "key": "pm_coex_recalculate_wifi_time_slice",
+   "member": "pm_coex.o",
+   "coverage": "candidate",
+   "caller": "pm_coex_update_wifi_time_slice_state",
+   "how": "jal"
+  },
+  {
+   "key": "pm_beacon_monitor_tbtt_stop",
+   "member": "pm.o",
+   "coverage": "candidate",
+   "caller": "pm_on_beacon_rx",
+   "how": "jal"
+  }
+ ],
+ "wrap_trace": {
+  "wrapped": 48,
+  "linked": 48,
+  "seen": 9,
+  "unattributed": [
+   {
+    "symbol": "pm_coex_go_to_sleep",
+    "caller": "pp_timer_coex_slice",
+    "why": "jal to another target (4202bb3a <pm_coex_slice_timeout_process>)"
+   },
+   {
+    "symbol": "pm_rx_data_process",
+    "caller": "ppRxProtoProc",
+    "why": "call to pm_on_data_rx"
+   },
+   {
+    "symbol": "pm_sleep",
+    "caller": "pp_timer_sleep_delay",
+    "why": "jal to another target (4202bcba <pm_sleep_delay_timeout_process>)"
+   }
+  ],
+  "unknown_addresses": [],
+  "controls": {
+   "phy_11p_set": "empty"
+  },
+  "tail_chains": [
+   {
+    "symbol": "pm_coex_go_to_sleep",
+    "ra": "0x4202ba6a",
+    "call_in": "pp_timer_coex_slice",
+    "calls": "pm_coex_slice_timeout_process",
+    "refused": "pm_coex_slice_timeout_process was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "pm_rx_data_process",
+    "ra": "0x403903f0",
+    "call_in": "ppRxProtoProc",
+    "calls": "pm_on_data_rx",
+    "refused": "pm_on_data_rx was not traced with the same ra in this run"
+   },
+   {
+    "symbol": "pm_sleep",
+    "ra": "0x4202ba5a",
+    "call_in": "pp_timer_sleep_delay",
+    "calls": "pm_sleep_delay_timeout_process",
+    "refused": "pm_sleep_delay_timeout_process was not traced with the same ra in this run"
+   }
+  ],
+  "retail_reads_t0_on_entry": [],
+  "retail_reads_temporaries_on_entry": {},
+  "t0_scanned": 0
+ }
+}
