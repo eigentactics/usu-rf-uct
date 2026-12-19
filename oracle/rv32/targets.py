@@ -457,6 +457,52 @@ def w49_alloc_fail_cases(name, base, arena):
     yield args, CaseMemory(bytes(mem))
 
 
+def w49_ht40_ctrl_cases(name, base):
+    """sc_recv_callback_ht40_ctrl in state 5 (C3 snowball 07; coordinator RSSI ruling 2026-12-19:
+    any int8 RSSI is in domain, since the C3 TRM bounds wifi_pkt_rx_ctrl_t's rssi nowhere).
+    In state 5, ht40_scanning_sync_frame returns -1 at once (it reads ht40_state first), so every
+    packet goes to .L94. That tests ht40_rssi_high <= rssi <= ht40_rssi_low (0x1b0, 0x1bc); the
+    fall-through then tests the log byte SnifGlob+24 (0x1ca). The bounds come only from
+    - ht40_init (0, 0), kept when the matching packet's ht40_lock_channel fails (it returns 0 on
+      a first sighting), so 0x1da skips the writes while sc_ht40_get_qos_auth_group_info still
+      sets state 5: route (a), with a packet RSSI of 0;
+    - a locked scan at RSSI x: high = x+15 if negative else -1, low = x-15 (>= -128). For x >= 14
+      that is [-1, x-15]: route (b), with x = 20 (bounds -1/5) and a packet RSSI of 2.
+    SnifGlob+24 is the start config's enable_log byte (esp_smartconfig_start_local 0x166), so 0
+    and 1 are both in domain; base case 24 with 0 takes 0x382's taken arm.
+    Built from base cases 18 (state 5, bounds -35/-65 from a scan at -50) and 24 (reaches 0x382);
+    the assertions stop a changed base list from silently building other cases."""
+    import wave49_callbacks as w49
+    if name != "sc_recv_callback_ht40_ctrl" or len(base) < 25:
+        return
+    L = w49.LAYOUT
+
+    def put(mem, sym, val, n, add=0):
+        o = L[sym][1] + add
+        mem[o:o + n] = (val & ((1 << 8 * n) - 1)).to_bytes(n, "little")
+
+    def get(mem, sym, n, add=0):
+        o = L[sym][1] + add
+        return int.from_bytes(bytes(mem[o:o + n]), "little", signed=True)
+
+    for k in (18, 24):
+        m = base[k][1]
+        assert get(m, "ht40_state", 1) == 5 and (get(m, "ht40_rssi_high", 2), get(m, "ht40_rssi_low", 2)) == (-35, -65), k
+    args24, mem24 = base[24]
+    mem = bytearray(mem24)
+    put(mem, "SnifGlob", 0, 1, 24)
+    yield args24, CaseMemory(bytes(mem))
+    args18, mem18 = base[18]
+    for hi, lo, rssi, log in ((0, 0, 0, 1), (0, 0, 0, 0), (-1, 5, 2, 1)):
+        mem = bytearray(mem18)
+        put(mem, "ht40_rssi_high", hi, 2)
+        put(mem, "ht40_rssi_low", lo, 2)
+        put(mem, "SnifGlob", log, 1, 24)
+        args = list(args18)
+        args[1] = rssi & 0xFFFFFFFF
+        yield tuple(args), CaseMemory(bytes(mem))
+
+
 def _family_cases(fam, *args):
     import importlib
     return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
@@ -719,6 +765,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             yield from map(stub, w49_pre_init_cases(name, base))
             yield from map(stub, w49_alloc_fail_cases(name, base, arena))
             yield from map(stub, w49_mode_cases(name, base, arena))
+            yield from map(stub, w49_ht40_ctrl_cases(name, base))
             yield from map(stub, sc_chain_cases(name, base, arena))
             yield from stub.twins   # in-domain twins of the out-of-table cases above
         else:

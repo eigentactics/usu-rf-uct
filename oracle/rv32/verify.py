@@ -6465,7 +6465,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   `lhu 10(packet) & 15` (wifi_pkt_rx_ctrl_t's primary channel, 1..14) at record + 21, which
         #   sc_recv_callback_broadcast+0x3e passes as a4. Channel 0 is outside the domain.
         "sc_is_sync_frame": {0x10e, 0x116, 0x15e, 0x164, 0x1b4, 0x25e, 0x264, 0x292, 0x2f0, 0x2f8},  # libsmartconfig: proven infeasible: 8 class A/B log guards (review 26), 0x1b4/0x292 RX channel 0 (review 27)
-        "sc_recv_callback_ht40_ctrl": {0x72, 0x78, 0xfe, 0x104, 0x1bc, 0x1ca, 0x1d6, 0x1de, 0x22c, 0x234, 0x294, 0x29c, 0x330, 0x338, 0x382, 0x38e, 0x394, 0x412, 0x418, 0x568, 0x56e},  # libsmartconfig: 3 never executed; 18 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_recv_callback_ht40_ctrl": {0x72, 0x78, 0xfe, 0x104, 0x1d6, 0x1de, 0x22c, 0x234, 0x294, 0x29c, 0x330, 0x338, 0x38e, 0x394, 0x412, 0x418, 0x568, 0x56e},  # libsmartconfig: 18 one-way, not reached by fixture cases (no case_search.py config)
         "mt_deinit": {0x64, 0x6a, 0xf4, 0xfa, 0x142, 0x148, 0x188, 0x18e, 0x1be, 0x1c4},  # libespnow: registered log adapter (reviewed; tools/infeasible_sites.json); the four invariant hangs are HANG_TARGETS cases
         "mt_set_peer_rate_config": {0x86, 0x8c, 0xc8, 0xce, 0x14a, 0x152, 0x1a6, 0x1ae, 0x1ee, 0x1f6, 0x23c, 0x244, 0x282, 0x28a},  # libespnow: 14 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_copy_peer": {0x84, 0x8a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
