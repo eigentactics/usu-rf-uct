@@ -26,8 +26,16 @@ only by libsmartconfig members (`riscv32-esp-elf-nm` over the 17 pinned archives
 The writer scan uses review 29's `nvsscan.py` with its object range set to +20..+23 (one environment
 variable added), over every libsmartconfig member. `SnifGlob` is aliased as the tracked object, plus
 `.LANCHOR1` in `sc_sniffer.o`. Callees that receive the pointer were scanned with it seeded
-(`--entry`): `TOUCH_Deal_with`, `KISS_Deal_with`, `sc_pack_handle` and `TOUCH_Find_sync_ht20`.
-`memcmp` and `__lshrdi3` only read. The scan reports no bulk write over the word.
+(`--entry`), each in the member that defines it: `TOUCH_Deal_with` and `TOUCH_Find_sync_ht20`
+(`sc_esptouch.o`), `KISS_Deal_with` (`sc_airkiss.o`) and `sc_pack_handle` (`sc_esptouch_v2.o`;
+`sc_sniffer.o` only references it). `sc_pack_handle` and `KISS_Deal_with` overwrite a4 before any
+use. `TOUCH_Deal_with` passes it only to `memcmp` (read-only) and to `TOUCH_Find_sync_ht20`, where it
+dies at the `memcmp` call. `memcmp` and `__lshrdi3` only read. The scan reports no bulk write over
+the word.
+
+One stack spill: `sc_recv_callback_broadcast` stores `&SnifGlob` to `52(sp)` at 0x326. Its only
+reload is at 0x3f8, used only for `lbu 24(a5)` before a5 is overwritten, so the spill adds no
+writer.
 
 Every store that overlaps +20..+23, with the value stored (review 05's `rd.py` reaching definitions):
 
@@ -41,7 +49,17 @@ Every store that overlaps +20..+23, with the value stored (review 05's `rd.py` r
 | `TOUCH_Find_sync_ht20_end.constprop.0` 0xb2 | `sw zero,20(s2)` | 0 |
 | `TOUCH_Find_sync_ht40` 0x208 | `sw zero,20(s2)` | 0 |
 
+Width and atomicity: `SnifGlob` is 8-aligned, so +20 is word-aligned. Every writer is a single
+aligned 32-bit `sw`; there are no byte, halfword or bulk writes to +20..+23. The read (0xec below) is
+a single aligned `lw`. RV32 performs each as one single-copy-atomic access, so no interleaving
+produces a torn or mixed value. No writer stores a computed value, so allocation failure and callee
+returns don't matter.
+
 So the word is in {0, 1, 3} at every point, whatever the order or interleaving of these writers.
+
+Assumption, outside the claim: no out-of-bounds write from another object lands in `SnifGlob`. That
+depends on the whole firmware's memory safety and link layout; the claim covers every defined write
+to `SnifGlob`.
 
 ## 2. The sites
 
@@ -62,6 +80,9 @@ word, and it is the only definition of a5 reaching 0x286.
     # review 29's nvsscan.py with `LO, HI = 1480, 1484` replaced by 20, 24:
     for o in *.o; do python3 nvsscan-20.py --alias SnifGlob=s_wifi_nvs \
         $( [ $o = sc_sniffer.o ] && echo --alias .LANCHOR1=s_wifi_nvs ) ${o%.o}.dis --all; done | grep -P '\tHIT\t|\tBULK'
-    for f in TOUCH_Deal_with:sc_esptouch KISS_Deal_with:sc_airkiss sc_pack_handle:sc_sniffer TOUCH_Find_sync_ht20:sc_esptouch; do
+    # seeded callees, each in its defining member. Expected: the unseeded loop gives exactly the 7
+    # writers; seeded, the only HIT is TOUCH_Find_sync_ht20 0x666 (its own `sw zero`, already listed),
+    # plus ARG lines for TOUCH_Deal_with (0xcb0, 0xcc2) and TOUCH_Find_sync_ht20 (0x48, memcmp).
+    for f in TOUCH_Deal_with:sc_esptouch KISS_Deal_with:sc_airkiss sc_pack_handle:sc_esptouch_v2 TOUCH_Find_sync_ht20:sc_esptouch; do
       python3 nvsscan-20.py --alias SnifGlob=s_wifi_nvs --entry ${f%%:*}=a4:0 ${f##*:}.dis --all; done
     python3 <repo>/tools/pinned_cfg.py sc_sniffer.o esp_smartconfig_stop_local 286:taken

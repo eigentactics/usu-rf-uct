@@ -249,8 +249,16 @@ def _relabel(gen, fn):
 
 def _pm_handle_tbtt_interval_domain(item):
     """Label a searched pm_handle_tbtt_interval case beyond-domain when g_pm+11 (the stored DTIM
-    period, wave42's g_pm = arena + 0x2000) is 0: pm_attach and pm_stop store 1 and
-    pm_parse_beacon stores the beacon's DTIM period with 0 replaced by 1 (C3 snowball 07)."""
+    period, wave42's g_pm = arena + 0x2000) is 0 (C3 snowball 07; re-checked in the 2026-12-19
+    anchor audit, evidence/c3-snowball-07/anchor-audit/README.md). The writers (pm.o, all through
+    .LANCHOR0) are pm_attach 0x56, pm_start 0x120 and pm_stop 0x106, which store 1, and
+    pm_parse_beacon:
+    - 0x12a stores the TIM DTIM period with 0 replaced by 1 (0x184..0x18c). Its other value, 0
+      (0xa8), comes only with no TIM (*out == 0 at 0xa6), and then 0x114 returns first.
+    - 0x1a2 is skipped when *out == 0 (0x1a0), and 0x1a6..0x1ae rewrite a 0 as 1.
+    *out is pm_on_beacon_rx's stack slot sp+20 (zeroed at 0x2a, address passed only at 0xa4), the
+    only reachable caller. The ROM pm_on_beacon_rx that loads pp_wdev_funcs+660 is reached only
+    through __call_pm_on_beacon_rx, which no ROM code or C3 ld script references."""
     import domain_label
     args, memory = item
     if bytes(memory)[0x2000 + 11] == 0 and not domain_label.reason_of(memory):

@@ -2,7 +2,28 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# `g_offchan_packet_lifetime` is always 0: `ppProcessLifeTime` 0x84 not-taken infeasible
+# WITHDRAWN: `g_offchan_packet_lifetime` is always 0 (`ppProcessLifeTime` 0x84 not-taken infeasible)
+
+**Withdrawn 2026-12-19. The claim is false.** The "Relocations" and "Stores" evidence below
+searched for relocations naming the symbol. Inside its defining member, `wl_offchan.o`, the object
+is addressed through the section anchor `.LANCHOR18` (section `.bss.g_offchan_packet_lifetime`),
+and those references don't name it. Lane 1 found it; `../../anchor-audit/anchordiff.py` reproduces
+it. The writers are:
+
+| Writer (libnet80211 `wl_offchan.o`) | Store | Value |
+|---|---|---|
+| `offchan_action_tx_req` 0x22e | `sw s8,0(s9)` (s9 = `.LANCHOR18`, 0x212/0x216) | the requested off-channel lifetime |
+| `offchan_action_tx_req` 0x2ec | `sw zero,0(s9)` | 0 |
+| `offchan_txop_end` 0x10a | `sw zero,0(a5)` (`.LANCHOR18`) | 0 |
+
+So the word is non-zero during an off-channel action TX, and 0x84's not-taken arm is reachable.
+The `tools/infeasible_sites.json` entry for `ppProcessLifeTime` 0x84 is removed in lane 1's libpp
+batch, together with a case for that arm. The original text is kept below unchanged, as the record
+of what was claimed.
+
+---
+
+# (original) `g_offchan_packet_lifetime` is always 0: `ppProcessLifeTime` 0x84 not-taken infeasible
 
 For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. No lemma, priority
 or sdkconfig dependency.

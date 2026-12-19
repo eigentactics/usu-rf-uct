@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ~/scratch/infeasible-review-32/proofs/
+Archive: libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf
+Member: sc_sniffer.o, section .text.esp_smartconfig_stop_local
+
+Site 1: esp_smartconfig_stop_local+0x286 `bne a5,a3(=2),35a` -- fall-through (0x28a) infeasible
+  VERDICT: AGREE (infeasible)
+Site 2: esp_smartconfig_stop_local+0x31a `beqz a0,338` -- never executes
+  VERDICT: AGREE (infeasible; reachable only via 0x286 fall-through, straight-line 0x28a..0x31a)
+
+Basis (independent):
+- SnifGlob: GLOBAL OBJECT, 32 bytes, sole symbol in .bss.SnifGlob (sc_sniffer.o sec 65) besides
+  .LANCHOR1 (offset 0). No other .LANCHOR* in any member resolves to it (other members' .LANCHOR1
+  are their own locals). Only HI20/LO12_I relocs reference it (36+49 by symbol in 5 members,
+  7+10 via .LANCHOR1 in sc_sniffer.o); no LO12_S, no R_RISCV_32/data pointer, no PCREL.
+- No other ESP-IDF archive (any chip lib dir) or ROM ld script names SnifGlob; no .lf mapping of
+  libsmartconfig, so .bss zero-init -> initial value 0.
+- Register dataflow over all 24 referencing functions (tools/flow.py, TOP-aware join, every LO12
+  site resolved): exactly 7 stores overlap +20..+23, all aligned `sw`:
+    sc_airkiss.o KISS_Find_channel_direct 0x310 value 1
+    sc_airkiss.o KISS_Find_channel_end    0x14e value 1
+    sc_broadcast.o sc_recv_callback_broadcast 0x0b6 value 3
+    sc_ht40.o sc_recv_callback_ht40_ctrl  0x0ee value 3
+    sc_esptouch.o TOUCH_Find_sync_ht20    0x666 value 0 (zero reg)
+    sc_esptouch.o TOUCH_Find_sync_ht20_end.constprop.0 0x0b2 value 0
+    sc_esptouch.o TOUCH_Find_sync_ht40    0x208 value 0
+  No sb/sh into the window anywhere; no memset/memcpy over it.
+- Escapes checked by hand: broadcast 0x326 spills &SnifGlob to 52(sp), single reload at 0x3f8 used
+  only for `lbu 24(a5)`; memcmp/__lshrdi3 calls with stale ptr in a5 (not an arg); sc_PackCallback
+  tail-calls with stale a4=&SnifGlob into sc_pack_handle/TOUCH_Deal_with/KISS_Deal_with: seeded
+  analysis shows no store via a4 (TOUCH_Deal_with forwards it to TOUCH_Find_sync_ht20, where it dies
+  at the memcmp call clobber, and to memcmp which uses a0-a2 only).
+- stop_local CFG: s0=&SnifGlob at 0xec (lui 0x4 + addi 0xa0, callee-saved across calls); single
+  `lw a5,20(s0)`; 0xee bnez(!=0) -> 0x1c6 bne 1 -> .L52 0x284 is the only edge into 0x284;
+  nothing branches into 0x28a..0x358 except the internal 0x31a->0x338. a5 is not reloaded.
+- Concurrency: every writer is a single aligned 32-bit sw of a constant; stop_local does one
+  aligned lw; no torn or transient values possible. Value set {0,1,3}.
+- Controls: patched copy (broadcast 0xb4 c.li a3,3 -> 2) flagged as value={2}; synthetic object
+  flags pass-pointer-to-helper (ESCAPE-CALL + seeded WINDOW value={2}), direct LO12_S byte store at
+  +21 (WINDOW, width-aware), memset tail (ESCAPE), stack spill (ESCAPE-STORE).
+
+Caveat (scope, not a disagreement): argument assumes no wild/out-of-bounds write from elsewhere
+lands in SnifGlob. A frame-driven OOB into an adjacent static would be a separate memory-safety bug;
+checked libsmartconfig's static-indexed stores (see REVIEW.md).

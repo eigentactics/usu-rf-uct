@@ -1,0 +1,192 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+## sc_airkiss.o KISS_Deal_with_ht20 (698 insns)
+  0x0364 load          lbu  off=24 a3,24(a4)
+  0x03b2 load          lbu  off=24 a4,24(s2)
+  0x0592 load          lbu  off=24 a4,24(a5)
+  0x067c load          lbu  off=24 a4,24(s5)
+  0x06c0 load          lbu  off=24 a4,24(s5)
+  0x070c load          lbu  off=24 a4,24(s5)
+  0x07ae load          lbu  off=24 a5,24(s5)
+  0x07b8 load          lbu  off=24 a5,24(s5)
+## sc_airkiss.o KISS_Find_channel_direct (412 insns)
+  0x01f2 load          lbu  off=25 a5,25(a5)
+  0x01fe STORE         sb   off=25 a5,25(s3) value={?}
+  0x0206 load          lbu  off=1 a5,1(s3)
+  0x0212 load          lbu  off=2 a5,2(s3)
+  0x0222 load          lbu  off=24 a4,24(s3)
+  0x0310 STORE         sw   off=20 s6,20(s3) value={1}  <== WINDOW
+  0x0314 STORE         sb   off=25 s6,25(s3) value={1}
+  0x03e6 load          lbu  off=24 s5,24(s3)
+  0x04a0 load          lbu  off=24 a5,24(s3)
+## sc_airkiss.o KISS_Find_channel_end (292 insns)
+  0x0036 load          lbu  off=24 a4,24(a5)
+  0x00f0 load          lbu  off=25 a5,25(s2)
+  0x00f8 STORE         sb   off=25 a5,25(s2) value={?}
+  0x00fc load          lbu  off=24 a5,24(s2)
+  0x014e STORE         sw   off=20 s0,20(s2) value={1}  <== WINDOW
+  0x0152 STORE         sb   off=25 s0,25(s2) value={1}
+  0x01dc load          lbu  off=24 a4,24(s2)
+  0x02d4 load          lbu  off=24 a4,24(s2)
+## sc_airkiss.o KISS_Find_channel_trans (325 insns)
+  0x0030 load          lbu  off=1 s6,1(a5)
+  0x01a8 load          lbu  off=24 a4,24(s4)
+  0x022a load          lbu  off=26 a5,26(s4)
+  0x0234 load          lbu  off=25 a5,25(s4)
+  0x0258 load          lbu  off=24 a5,24(s4)
+  0x0306 load          lbu  off=24 a4,24(s4)
+## sc_airkiss.o KISS_Get_sequ_data (365 insns)
+  0x0178 load          lbu  off=24 a4,24(a4)
+  0x0296 load          lbu  off=24 a5,24(s3)
+  0x0338 load          lbu  off=24 a5,24(s3)
+  0x0428 load          lbu  off=24 a4,24(s3)
+  0x0446 load          lbu  off=24 a4,24(s3)
+## sc_broadcast.o sc_recv_callback_broadcast (571 insns)
+  0x00b6 STORE         sw   off=20 a3,20(a5) value={3}  <== WINDOW
+  0x00b8 STORE         sb   off=25 a4,25(a5) value={1}
+  0x0326 ESCAPE-STORE  sw   off=None a5,52(sp)  <-- check
+  0x05e8 load          lbu  off=24 a4,24(a5)
+## sc_esptouch.o TOUCH_Deal_with (2035 insns)
+  0x01d6 load          lbu  off=24 a3,24(a5)
+  0x0460 load          lbu  off=24 a4,24(s2)
+  0x0570 load          lbu  off=24 a5,24(s2)
+  0x05bc load          lbu  off=24 a5,24(s2)
+  0x065e load          lbu  off=24 a4,24(s2)
+  0x077a load          lbu  off=24 a5,24(s2)
+  0x0e1c load          lbu  off=24 a3,24(a5)
+  0x1088 load          lbu  off=24 a5,24(s3)
+  0x1198 load          lbu  off=24 a4,24(s3)
+  0x130a load          lbu  off=24 a5,24(s3)
+  0x14b6 load          lbu  off=24 a5,24(s3)
+## sc_esptouch.o TOUCH_Find_sync_ht20 (777 insns)
+  0x0040 load          lbu  off=1 s4,1(a5)
+  0x0048 ESCAPE-CALL   jalr off=None callee=memcmp args=['a5'] {'a5': [('ptr', 0)]}  <-- check
+  0x01be load          lbu  off=24 a4,24(s3)
+  0x0302 load          lbu  off=24 a4,24(s3)
+  0x036c load          lbu  off=26 a4,26(s3)
+  0x038a load          lbu  off=24 a4,24(s3)
+  0x065e STORE         sb   off=25 a5,25(s3) value={1}
+  0x0666 STORE         sw   off=20 zero,20(s3) value={0}  <== WINDOW
+  0x0734 load          lbu  off=24 a4,24(s3)
+  0x084e load          lbu  off=24 a4,24(s3)
+  0x08fe load          lbu  off=24 a4,24(s3)
+## sc_esptouch.o TOUCH_Find_sync_ht20_end.constprop.0 (336 insns)
+  0x003e load          lbu  off=24 a3,24(a4)
+  0x00aa STORE         sb   off=25 a5,25(s2) value={1}
+  0x00b2 STORE         sw   off=20 zero,20(s2) value={0}  <== WINDOW
+  0x022c load          lbu  off=24 a4,24(s2)
+  0x02ec load          lbu  off=24 a4,24(s2)
+  0x0392 load          lbu  off=24 a4,24(s2)
+## sc_esptouch.o TOUCH_Find_sync_ht40 (390 insns)
+  0x0022 load          lbu  off=1 s3,1(a5)
+  0x0200 STORE         sb   off=25 a5,25(s2) value={1}
+  0x0208 STORE         sw   off=20 zero,20(s2) value={0}  <== WINDOW
+  0x02fa load          lbu  off=24 a4,24(s2)
+## sc_esptouch_v2.o sc_get_ssid_passwd (1311 insns)
+  0x00de load          lbu  off=24 a4,24(s2)
+  0x029e load          lbu  off=24 a4,24(s2)
+  0x036c load          lbu  off=24 a2,24(s2)
+  0x0392 load          lbu  off=24 a4,24(s2)
+  0x0518 load          lbu  off=24 a3,24(s2)
+  0x067c load          lbu  off=24 a4,24(s2)
+  0x06fe load          lbu  off=24 a4,24(s2)
+  0x07da load          lbu  off=24 a4,24(s2)
+  0x0860 load          lbu  off=24 a4,24(s2)
+  0x0926 load          lbu  off=24 a4,24(s2)
+  0x0a4c load          lbu  off=24 a4,24(s2)
+  0x0b3a load          lbu  off=24 a5,24(s2)
+  0x0c28 load          lbu  off=24 a4,24(s2)
+  0x0cd6 load          lbu  off=24 a4,24(s2)
+  0x0d92 load          lbu  off=24 a4,24(s2)
+  0x0e82 load          lbu  off=24 a4,24(s2)
+## sc_esptouch_v2.o sc_get_status (11 insns)
+  0x0008 load          lbu  off=17 a3,17(a5)
+  0x0014 load          lbu  off=18 a5,18(a5)
+## sc_esptouch_v2.o sc_pack_handle (24 insns)
+  0x0004 load          lbu  off=16 a4,16(a5)
+## sc_esptouch_v2.o sc_recv_completed (1002 insns)
+  0x00be load          lbu  off=24 a4,24(a5)
+  0x01a6 load          lbu  off=24 a4,24(s3)
+  0x02cc load          lbu  off=24 a4,24(s3)
+  0x03f4 load          lbu  off=24 a5,24(s3)
+  0x04c2 load          lbu  off=24 a4,24(s3)
+  0x0544 load          lbu  off=24 a4,24(a5)
+  0x06f0 load          lbu  off=24 a4,24(a4)
+  0x07fa load          lbu  off=24 a4,24(a5)
+  0x08cc load          lbu  off=24 a4,24(s1)
+  0x0948 load          lbu  off=24 a4,24(s1)
+  0x0a54 load          lbu  off=24 a3,24(a4)
+  0x0b54 load          lbu  off=24 a3,24(s4)
+  0x0bd6 load          lbu  off=24 a4,24(s4)
+## sc_ht40.o ht40_scanning_sync_frame (234 insns)
+  0x00c2 load          lbu  off=1 a5,1(s9)
+  0x00da load          lbu  off=1 s1,1(s9)
+  0x0220 load          lbu  off=24 a4,24(a5)
+## sc_ht40.o sc_ht40_get_qos_auth_group_info (181 insns)
+  0x00a6 load          lbu  off=24 a4,24(a5)
+  0x018c load          lbu  off=24 a4,24(s5)
+## sc_ht40.o sc_recv_callback_ht40_ctrl (475 insns)
+  0x0046 load          lbu  off=24 a4,24(a4)
+  0x00ee STORE         sw   off=20 a4,20(a5) value={3}  <== WINDOW
+  0x00f6 STORE         sb   off=25 a4,25(a5) value={1}
+  0x01c4 load          lbu  off=24 a4,24(a5)
+  0x021a load          lbu  off=24 a4,24(a5)
+  0x0282 load          lbu  off=24 a4,24(a5)
+  0x0318 load          lbu  off=24 a4,24(a4)
+  0x0554 load          lbu  off=24 a3,24(a4)
+## sc_sniffer.o esp_smartconfig_start_local (212 insns)
+  0x0166 STORE         sb   off=24 a4,24(a5) value={?}
+  0x01ac STORE         sh   off=16 zero,16(s1) value={0}
+  0x01b2 STORE         sb   off=18 zero,18(s1) value={0}
+  0x01b6 STORE         sb   off=25 zero,25(s1) value={0}
+  0x0230 STORE         sb   off=17 a5,17(s1) value={1}
+## sc_sniffer.o esp_smartconfig_stop_local (304 insns)
+  0x000c load          lhu  off=16 a4,16(a5)
+  0x005e load          lbu  off=16 a4,16(a5)
+  0x00ec load          lw   off=20 a5,20(s0)  (window load)
+  0x00f2 STORE         sh   off=16 a5,16(s0) value={1}
+  0x00fa STORE         sb   off=18 zero,18(s0) value={0}
+  0x01ca STORE         sh   off=16 a5,16(s0) value={?}
+  0x01d2 STORE         sb   off=18 zero,18(s0) value={0}
+  0x0292 STORE         sh   off=16 a4,16(s0) value={1}
+  0x029a STORE         sb   off=18 zero,18(s0) value={0}
+  0x0368 STORE         sh   off=16 a4,16(s0) value={1}
+  0x0370 STORE         sb   off=18 zero,18(s0) value={0}
+## sc_sniffer.o sc_add_bss (101 insns)
+  0x00fe load          lw   off=8 a3,8(a5)
+  0x0108 load          lw   off=12 a4,12(a5)
+  0x010a STORE         sw   off=8 a3,8(a5) value={?}
+  0x010e STORE         sw   off=12 a4,12(a5) value={?}
+## sc_sniffer.o sc_listen_next_channel (77 insns)
+  0x0018 load          lbu  off=0 s1,0(a5)
+  0x001e load          lw   off=8 s4,8(a5)
+  0x0022 load          lw   off=12 s5,12(a5)
+  0x0044 ESCAPE-CALL   jalr off=None callee=__lshrdi3 args=['a5'] {'a5': [('ptr', 0), ('top', None)]}  <-- check
+  0x0044 ESCAPE-CALL   jalr off=None callee=__lshrdi3 args=['a5'] {'a5': [('ptr', 0)]}  <-- check
+  0x005a STORE         sb   off=0 a5,0(s2) value={?}
+  0x005e STORE         sb   off=1 s1,1(s2) value={?}
+## sc_sniffer.o sc_PackCallback (72 insns)
+  0x0008 load          lbu  off=16 a5,16(a4)
+  0x0024 ESCAPE-TAILJR jr   off=None ['a4']  <-- check
+  0x0028 load          lbu  off=25 a7,25(a4)
+  0x00aa load          lw   off=20 a5,20(a4)  (window load)
+  0x00b2 ESCAPE-TAILJR jr   off=None ['a4']  <-- check
+  0x00be ESCAPE-TAILJR jr   off=None ['a4']  <-- check
+## sc_sniffer.o sc_wifi_scan_done (395 insns)
+  0x003a STORE         sw   off=12 a4,12(s1) value={0}
+  0x0040 STORE         sw   off=8 a3,8(s1) value={0}
+  0x0042 STORE         sh   off=0 a4,0(s1) value={257}
+  0x0046 load          lbu  off=16 a3,16(s1)
+  0x02c0 load          lw   off=8 a5,8(s1)
+  0x02c8 STORE         sw   off=8 a5,8(s1) value={?}
+  0x02ca STORE         sw   off=12 zero,12(s1) value={0}
+  0x032c load          lbu  off=1 a0,1(s1)
+  0x0330 STORE         sb   off=26 a2,26(s1) value={?}
+## sc_sniffer.o smartconfig_get_status (66 insns)
+  0x0008 load          lw   off=20 a0,20(a5)  (window load)
+  0x000c load          lbu  off=17 a4,17(a5)
+  0x0012 load          lbu  off=18 a3,18(a5)
+  0x001c load          lbu  off=25 a5,25(a5)
+  0x0052 load          lbu  off=17 a4,17(a5)
+  0x0058 load          lbu  off=18 a4,18(a5)
+  0x0060 load          lbu  off=25 a5,25(a5)

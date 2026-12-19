@@ -2502,6 +2502,7 @@
 {"file":"sc_cases/TOUCH_Find_sync_ht40.json","function":"TOUCH_Find_sync_ht40","generator":"sc_cases.py","seed":7,"args":["--iterations","66120","--seconds","7200","--require-iteration-bound"]},
 {"file":"sc_cases/ht40_scanning_sync_frame.json","function":"ht40_scanning_sync_frame","generator":"sc_cases.py","seed":7,"args":["--iterations","44","--seconds","7200","--require-iteration-bound"]},
 {"file":"sc_cases/sc_get_ssid_passwd.json","function":"sc_get_ssid_passwd","generator":"sc_cases.py","seed":7,"args":["--iterations","2190","--seconds","7200","--require-iteration-bound"]},
+{"file":"sc_cases/sc_ieee80211_data_extract.json","function":"sc_ieee80211_data_extract","generator":"sc_cases.py","seed":7,"args":["--iterations","51635","--seconds","7200","--require-iteration-bound"]},
 {"file":"sc_cases/sc_is_sync_frame.json","function":"sc_is_sync_frame","generator":"sc_cases.py","seed":1,"args":["--iterations","12","--seconds","7200","--require-iteration-bound"]},
 {"file":"sc_cases/sc_recv_completed.json","function":"sc_recv_completed","generator":"sc_cases.py","seed":7,"args":["--iterations","15406","--seconds","7200","--require-iteration-bound"]}
 ],
