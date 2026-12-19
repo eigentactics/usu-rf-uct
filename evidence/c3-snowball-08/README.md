@@ -945,3 +945,20 @@ commit):**
 **Dispositions to rule on:**
 - ppAddTimCount and wDev_IndicateAmpdu have no caller. The latter's active binding is a ROM `ret`.
 - ppResortTxAMPDU runs its ROM copy, so it belongs to the ROM-bound group (c).
+
+## libpp dispositions: two no-c3-caller bodies; ppResortTxAMPDU to the ROM-bound group (2026-12-19)
+
+These follow the coordinator's ruling of 2026-12-19 and are recorded in `libpp/dispositions.json`.
+- **`ppAddTimCount`:** no reference outside its own body in the 11 pinned archives, no ROM symbol, no
+  `pp_wdev_funcs` slot.
+- **`wDev_IndicateAmpdu`:** `rom.ld` binds it to the ROM stub (0x400017c4). The stub jumps to a bare
+  `ret` in rev3 and rev101, and nothing calls it in any revision. The libpp body has no reference
+  (as in snowball 07's `wdevslots/NO-CALLER.md`).
+- **`ppResortTxAMPDU`:** runs its ROM copy in both images, so it is handled with the ROM-bound
+  bodies.
+
+`libpp/refscan.py` is the anchor- and addend-aware reference scan. It counts relocations naming the
+symbol, its section symbol or a `.LANCHORn` alias, with addends that land inside the function, and
+data relocations too. Its controls (`ppTxPkt`, five callers plus `wdev_funcs_init`; the anchor
+writes to `g_mesh_is_started` and `g_offchan_packet_lifetime`) are all found. Output:
+`libpp/refscan.json`.

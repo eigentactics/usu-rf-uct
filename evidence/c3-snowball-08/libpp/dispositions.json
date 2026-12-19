@@ -1,0 +1,21 @@
+{
+ "schema": "c3-dispositions/1",
+ "archive": "libpp.a",
+ "date": "2026-12-19",
+ "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c).",
+ "dispositions": {
+  "ppAddTimCount": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No caller and no address taken anywhere a C3 image could reach it. refscan.py (anchor- and addend-aware: the symbol, its section symbol and .LANCHORn aliases, data relocations included; controls ppTxPkt, g_mesh_is_started and g_offchan_packet_lifetime are found) finds 0 references outside its own body in the 11 pinned C3 archives (refscan.json). It is not in esp32c3.rom.ld or any ROM revision's symbol table (rev0/rev3/rev101), and not in pp_wdev_funcs (review-23 slotmap). --gc-sections drops it. Snowball 07 audit-D reached the same verdict (symbol scan only); this scan adds the anchor check."
+  },
+  "wDev_IndicateAmpdu": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "rom.ld binds the name to the ROM jump stub __call_wDev_IndicateAmpdu (0x400017c4, active), so a normal link never uses the libpp body. In rev3 and rev101 the stub jumps to a bare `ret`; rev0 has a full ROM body. Nothing calls the stub in any ROM revision (no jal/j to 0x400017c4, only its own label). refscan.py finds 0 references to the libpp body outside its own section in the 11 pinned archives, and it has no pp_wdev_funcs slot. Snowball 07 recorded it rom-bound with no caller: evidence/c3-snowball-07/strength/wdevslots/NO-CALLER.md (table row wDev_IndicateAmpdu)."
+  }
+ },
+ "group_c": {
+  "ppResortTxAMPDU": "rom-bound: rom.ld binds it to the ROM copy (0x400016fc), and tools/rom-override keeps the ROM copy (PENDING, triage-02 hazard 5), so it runs from ROM in both images (wdevslots/NO-CALLER.md). Handled with the ROM-bound bodies (group c), not as a branch-gap body."
+ }
+}
