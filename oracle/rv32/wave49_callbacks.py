@@ -189,11 +189,30 @@ TARGET_CALL_BYTES = {
 #    only caller): pure over g_config_data's table and its arguments. It fills the caller's group
 #    buffer that the CRC checks at +0x7ba, +0x966 and +0xe60 read; a stub that writes nothing leaves
 #    that buffer zero, whose CRC-8 is 0, so those checks could never fail.
+#  sc_recv_completed -> sc_decode_data.part.0 (sc_esptouch_v2.o): the same decoder fills the header
+#    buffer (sp+40..45) the CRC check at +0x14c / +0x758 and the field writes at +0x262 / +0x862
+#    read. The buffer starts as a 7-byte zero .rodata copy (+0x2a) that only the decoder ORs into,
+#    so with a stub every header is zero, its CRC-8 is 0 and the band field is 0.
+#  sc_recv_completed -> sc_cmp_bssid_crc (sc_ieee80211.o, KEEP_REAL_MEMBERS): its result is a
+#    function of the scan list (pAPListHead), g_config_data's table, lock_type, g_change_ap and the
+#    CRC argument; real, the node it returns is the one retail returns for that state (coordinator
+#    2026-12-19). Its own stub callees (esp_wifi_set_channel, chm_get_band_from_chan, esp_crc8) are
+#    checked against STUB_RETURNS as the target's (targets._w49_stub_domain).
 KEEP_REAL = {
     "sc_get_ssid_passwd": frozenset({"sc_decode_data", "sc_decode_data.part.0"}),
+    "sc_recv_completed": frozenset({"sc_decode_data.part.0", "sc_cmp_bssid_crc"}),
 }
 KEEP_REAL_SECTIONS = {
     "sc_get_ssid_passwd": (".text.sc_decode_data", ".text.sc_decode_data.part.0", ".bss.g_config_data"),
+    "sc_recv_completed": (".text.sc_decode_data.part.0", ".bss.g_config_data"),
+}
+# Real callees local to the member (a compiler clone) that the candidate names: global in w49real.o.
+KEEP_REAL_GLOBALIZE = {
+    "sc_recv_completed": ("sc_decode_data.part.0",),
+}
+# Real callees from another member (target -> {member: sections}); linked into both images.
+KEEP_REAL_MEMBERS = {
+    "sc_recv_completed": {"sc_ieee80211.o": (".text.sc_cmp_bssid_crc", ".rodata.sc_cmp_bssid_crc.str1.4")},
 }
 
 

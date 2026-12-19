@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer 38 verdicts, written BEFORE reading PROOF-KISS_Deal_with_ht20-lock-flag.md
+Archive: libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf, member sc_airkiss.o
+Site: KISS_Deal_with_ht20 .text+0x79a  `bne a5,s7,7b8` (a5 = lbu 24(g) from 0x662, s7 = 1 from 0x5dc)
+Claimed: never taken.
+
+VERDICT: APPROVE (infeasible: branch never taken in domain).
+
+Key point (answers "which object"): 0x79a is reachable only through 0x666 `bnez a5,79a`
+(the only edge into .L462), with a5 = byte g+24 loaded at 0x662 and not redefined.  So 0x79a
+executes only when g[24] != 0 and the branch is taken only when g[24] not in {0,1}.  The proof
+therefore needs a value-domain invariant, not an object-identity argument:
+  - pAkDiret object: +24 is 0 (calloc) or 0 (Find_channel_direct 0x184).  It never reaches 0x79a.
+  - pAkTrans object: +24 is 0 (calloc) or 1 (Find_channel_end 0xb8).  If it reaches 0x79a, it is 1.
+Either object is fine; no path needs to establish which one g is.
+
+Supporting findings
+ g choice: KISS_Deal_with: rssi>=-84 && type==2; memcmp(frame+52, AK_Group_bssid,6)==0 ? *pAkTrans : *pAkDiret,
+   loaded fresh each call and tail-passed in a1 (only caller of the local KISS_Deal_with_ht20).
+ Paths: ht20 state g[0]==2 (.L435 0x454) -> checks -> loop .L457 over pAPListHead; per AP with
+   strlen(ssid)==len and crc match -> (copy ssid into g+35) -> .L461 0x662 -> 0x666 -> 0x79a.
+ Writers of +24 (anchor-aware; .LANCHOR0=pAKGuideGlob, .LANCHOR1=pAkTrans, .LANCHOR2=pAkDiret,
+   .LANCHOR3=AK_Group_bssid, .LANCHOR4=KissRes_ht20_timer resolved from readelf section indices):
+   only Find_channel_end 0xb8 (sb 1 -> pAkTrans obj) and Find_channel_direct 0x184 (sb 0 -> pAkDiret obj).
+   Find_channel_trans 0x19c/0x2fa (sb chan) write pAKGuideGlob (34-byte object), not g.
+   No sw at 21..24 or sh at 23..24 into g; sh 22(pAkDiret) covers 22..23 only.
+ Bulk/computed writes into g: memcpy g+5/6, g+11/6, g+35/strlen, memset g+35, g+70/8, g+188/10,
+   g+200/10, memmove g+188<-190, g+200<-202, memcpy g+91+g[78] (ht20 0xc4), sb g+90+4i..93+4i
+   (Get_sequ_data, i=(g[190]&127) bounded by 0x110 to <=25 and by the 16-bit bit test to <=15).
+   All start at >= +35 and run upward; none can reach +24.  pAKGuideGlob table stores
+   (+2*cnt, +8+2*cnt) have cnt in {0,1} (reset on every non-fault path) so they stay in-object.
+ Free/realloc: only Free_Glob_Trans/Diret (via esp_smartconfig_stop_local) free them and null the
+   global; re-alloc only in Init_Glob_* (calloc, +24=0).  A new pAkTrans object gets +24=1 before
+   its state leaves 0 (Find_channel_end writes +24 at 0xb8 before state=1 at 0xee); state 2 is
+   reachable only from state 1.  Free + re-calloc between write and 0x79a only yields 0 or 1.
+ Allocation failure: Init_Glob_* calloc NULL -> async sc_smartconfig_restart -> store to NULL+24
+   (0xb8 / 0x184) faults: FAULT_TARGET outcome, no live object written.
+ Concurrency: all mutators (start/stop/restart/channel timer) run via esp_wifi_ipc_internal ->
+   ieee80211_ioctl -> wifi task; sc_PackCallback is the promiscuous rx cb called from ppTask
+   (ppTask -> ppProcessRxPktHdr -> pTxRx+944).  Same task; no free can interleave with an
+   in-flight ht20 call.  ht20 itself never calls into code that frees g.
+ Other members/archives: only sc_sniffer.o references pAkTrans/pAkDiret (smartconfig_get_status, reads only).
+
+Controls
+ C1 planted anchor-only store (control/planted.S): copy of KISS_Free_guide_glob + lui/addi .LANCHOR1,
+   lw s1, mv a3, addi a3,8, sb zero,16(a3).  objscan.py flags it as STORE pAkTrans [24,24];
+   a name-only relocation grep for pAkTrans finds nothing.
+ C2 positive: the same scan on retail finds exactly Find_channel_end 0xb8 (pAkTrans) and
+   Find_channel_direct 0x184 (pAkDiret) as +24 writers into those objects, plus the trans writes to pAKGuideGlob.

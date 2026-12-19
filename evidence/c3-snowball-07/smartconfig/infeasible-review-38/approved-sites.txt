@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Reviewer 38 (independent). Format: archive-sha256-prefix member function offset verdict
+ed4b637c sc_airkiss.o KISS_Deal_with_ht20 0x79a bne-never-taken APPROVED (with required proof amendments: concurrency section; in-object bound for g-relative bulk/computed writes; see REVIEW.md)

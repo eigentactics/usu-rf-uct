@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """oracle/rv32/sc_pipeline.py prune: the stored cases are found before the in-domain twins
-targets._w49_stub_domain appends after all of a body's cases, and a labelled stored case is credited
-with its twin's edges (C3 snowball 07). Hermetic: prune and its two helpers are taken from the
+targets._w49_stub_domain appends after all of a body's cases, a labelled stored case is credited
+with its twin's edges, and a builder base (header_base) is kept (C3 snowball 07). Hermetic: prune and its two helpers are taken from the
 source by name, so no emulator or archive is needed."""
 import ast
 import json
@@ -69,6 +69,13 @@ class Prune(unittest.TestCase):
                  case([7], {"0x50": ["0x54"]})]
         kept, _ = self.run_prune(cases, [stored([9], "a"), stored([7], "b")])
         self.assertEqual(kept, ["a", "b"])
+
+    def test_builder_bases_are_kept(self):
+        # "b" adds no edge of its own (cases derived from it come earlier), but it is a builder base
+        cases = [case([1], {"0x10": ["0x12"]}), case([9], {"0x10": ["0x12"]}), case([7], {"0x10": ["0x12"]})]
+        base = dict(stored([7], "b"), header_base=True)
+        kept, _ = self.run_prune(cases, [stored([9], "a"), base])
+        self.assertEqual(kept, ["b"])
 
     def test_mismatch_fails_closed(self):
         cases = [case([1]), case([5]), case([6])]

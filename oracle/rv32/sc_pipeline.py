@@ -615,23 +615,30 @@ def choose_step(rng, entry, templates, ctx=None):
         # is (KISS_Find_channel: addr1 -> KISS_Find_channel_trans, addr3 -> KISS_Find_channel_direct).
         bssid = ctx.setdefault("bssid", bytes([0x02, 0xc3, 0x5c, 0, 0, rng.randint(1, 250)]))
         phone = ctx.setdefault("phone", bytes([0x02, 0xc3, 0x5c, 0, 1, rng.randint(1, 250)]))
+        # ctx["open"] (search guidance, per chain): the relay AP is an open network, so its frames
+        # carry no Protected bit, CCMP header or MIC.
+        prot = 0 if ctx.get("open") else 0x40
         if ctx.setdefault("tods", rng.random() < 0.35):
-            addrs = bytes([0x88, 0x41, 0, 0]) + bssid + phone + b"\xff" * 6
+            addrs = bytes([0x88, 0x01 | prot, 0, 0]) + bssid + phone + b"\xff" * 6
         else:
-            addrs = bytes([0x88, 0x42, 0, 0]) + b"\xff" * 6 + bssid + phone
+            addrs = bytes([0x88, 0x02 | prot, 0, 0]) + b"\xff" * 6 + bssid + phone
         hdr = (addrs + ((ctx.setdefault("sn", rng.randrange(4096)) << 4) & 0xffff).to_bytes(2, "little") + bytes(2))
         ctx["sn"] = (ctx["sn"] + 1) & 0xfff
-        # CCMP header: PN0 PN1, reserved 0, key id octet with ExtIV (0x20), PN2..PN5.
-        pn = ctx.setdefault("pn", rng.randrange(1 << 20)) + 1
-        ctx["pn"] = pn
-        hdr += bytes([pn & 0xff, (pn >> 8) & 0xff, 0, 0x20 | (rng.choice((0, 1, 2)) << 6),
-                      (pn >> 16) & 0xff, (pn >> 24) & 0xff, 0, 0])
+        if prot:
+            # CCMP header: PN0 PN1, reserved 0, key id octet with ExtIV (0x20), PN2..PN5.
+            pn = ctx.setdefault("pn", rng.randrange(1 << 20)) + 1
+            ctx["pn"] = pn
+            hdr += bytes([pn & 0xff, (pn >> 8) & 0xff, 0, 0x20 | (rng.choice((0, 1, 2)) << 6),
+                          (pn >> 16) & 0xff, (pn >> 24) & 0xff, 0, 0])
         frame[48:48 + len(hdr)] = hdr
         # rx_ctrl primary channel (half-word +10, low 4 bits): the chain's channel.
         ch = ctx.setdefault("channel", rng.randint(1, 13))
         hw = int.from_bytes(frame[10:12], "little")
         frame[10:12] = ((hw & ~0xf) | ch).to_bytes(2, "little")
-        sig_len = len(hdr) - 8 + length + 52 + 4   # 802.11 header + (CCMP 8 + LLC/IP/UDP 36 + MIC 8) + payload + FCS
+        if prot:
+            sig_len = len(hdr) - 8 + length + 52 + 4   # 802.11 header + (CCMP 8 + LLC/IP/UDP 36 + MIC 8) + payload + FCS
+        else:
+            sig_len = len(hdr) + length + 36 + 4       # 802.11 header + LLC/IP/UDP 36 + payload + FCS
         word = int.from_bytes(frame[44:48], "little")
         frame[44:48] = ((word & ~0xfff) | (sig_len & 0xfff)).to_bytes(4, "little")
         writes.append((FRAME, bytes(frame)))
@@ -653,9 +660,11 @@ def choose_step(rng, entry, templates, ctx=None):
             ctx["aps"] = aps
             # The relay AP is the bench AP: WPA2-PSK (authmode 3), CCMP pairwise and group (4),
             # matching the CCMP framing of the relay frames; the other APs are free.
+            # An open relay AP (ctx["open"]): authmode 0, no cipher.
+            relay = (0, 0) if ctx.get("open") else (3, 4)
             ctx["ap_meta"] = [(relay_ssid(rng, ctx) if i == 0 else bytes(rng.choice(b"abcdefgh0123") for _ in range(rng.randint(1, 32))),
-                               3 if i == 0 else rng.choice((0, 2, 3, 4, 5)),
-                               4 if i == 0 else rng.choice((0, 1, 2, 3, 4))) for i in range(len(aps))]
+                               relay[0] if i == 0 else rng.choice((0, 2, 3, 4, 5)),
+                               relay[1] if i == 0 else rng.choice((0, 1, 2, 3, 4))) for i in range(len(aps))]
             # Sometimes a second AP carries the relay SSID under another BSSID (an extended network),
             # ahead of or behind the relay AP in the list: AirKiss's SSID walk then meets an SSID
             # match whose BSSID is not the one it locked on. Search guidance; scan data stay free.
@@ -1299,8 +1308,9 @@ def prune(path, edges_path):
     twin_of = dict(zip(own, range(len(per_case) - len(own), len(per_case))))
     covered = set().union(*(edges(c) for c in per_case[:first] + per_case[end:len(per_case) - len(own)]))
     mine = [(i, edges(per_case[twin_of.get(first + i, first + i)])) for i in range(len(stored))]
-    # A fault-outcome case (fault_at; FAULT_TARGETS) is kept for its fault, which is not an edge.
-    keep = [i for i, _ in mine if "fault_at" in stored[i]]
+    # A fault-outcome case (fault_at; FAULT_TARGETS) is kept for its fault, which is not an edge; a
+    # builder base (header_base; targets.w49_recv_header_cases) for the cases derived from it.
+    keep = [i for i, _ in mine if "fault_at" in stored[i] or stored[i].get("header_base")]
     mine = [m for m in mine if m[0] not in keep]
     while True:
         best = max(mine, key=lambda m: len(m[1] - covered), default=None)
@@ -1372,12 +1382,16 @@ CMP_PROVENANCE = {
 }
 
 
-def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3):
+def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3, recv=False):
     """sc_cmp_bssid_crc cases (coordinator approval 2026-12-19): v2 chains whose relay AP and
     frames use the all-zero BSSID (a peer may beacon as 00:00:00:00:00:00), captured at
     sc_recv_completed's entry while the record's BSSID (cfg+0xaee) is still zero, so a decoded
     header takes the !had_bssid call. The argument is free: the CRC-8 of each scanned BSSID (the
-    matching branches) and one value no scanned BSSID has."""
+    matching branches) and one value no scanned BSSID has.
+    recv: sc_recv_completed's own cases from the same chains (C3 snowball 07, coordinator
+    2026-12-19): every other chain uses a non-zero relay BSSID instead, and each capture where the
+    header is still to be decoded (cfg+0xa38 = 0, the +0x44 test) is one record, the body's real
+    argument."""
     rng = random.Random(seed)
     templates = frame_templates()
     cd_off = W.LAYOUT["g_config_data"][1]
@@ -1385,6 +1399,10 @@ def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3):
     out, seen = [], set()
     for it in range(iters):
         ctx = {"bssid": bytes(6), "clean": True}
+        if recv and it % 2:
+            ctx["bssid"] = bytes([0x02, 0xc3, 0x5c, 0, 0, rng.randint(1, 250)])
+        if recv:
+            ctx["open"] = it % 4 < 2
         st = choose_step(rng, "esp_smartconfig_set_type_local", templates, ctx)
         chain = [(st[0], (3,), st[2], st[3])]
         ctx["sc_type"] = 3
@@ -1414,7 +1432,19 @@ def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3):
                     continue
                 occ += 1
                 cfg = int.from_bytes(snap[cd_off:cd_off + 4], "little")
-                if not (ARENA <= cfg < ARENA + ARENA_BYTES) or snap[cfg - ARENA + 0xaee:cfg - ARENA + 0xaf4] != bytes(6):
+                if not (ARENA <= cfg < ARENA + ARENA_BYTES):
+                    continue
+                if recv:
+                    h = hashlib.sha256(snap).hexdigest()
+                    if snap[cfg - ARENA + 0xa38] == 0 and h not in seen:
+                        seen.add(h)
+                        out.append({"target": "sc_recv_completed", "chain": [step_json(x) for x in chain[:k + 1]],
+                                    "step": k, "occurrence": occ, "regs": [hex(r) for r in regs],
+                                    "arena_sha256": h,
+                                    "budget": {"seed": seed, "iteration": it, "iters": iters, "max_len": max_len, "step": k}})
+                        n += 1
+                    continue
+                if snap[cfg - ARENA + 0xaee:cfg - ARENA + 0xaf4] != bytes(6):
                     continue
                 h = hashlib.sha256(snap).hexdigest()
                 if h in seen:
@@ -1442,7 +1472,7 @@ def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=("search", "selftest", "verify", "convert", "prune", "vendor-check",
-                                        "cmpcases"))
+                                        "cmpcases", "recvcases", "mark-header-bases"))
     ap.add_argument("--targets", help="search: JSON {body: {site_hex: [outcome_hex, ...]}}: one-way sites and the outcomes already covered")
     ap.add_argument("--iters", type=int, default=50)
     ap.add_argument("--seed", type=int, default=1)
@@ -1468,6 +1498,21 @@ def main(argv=None):
         if hits:
             raise SystemExit(1)
         return
+    if a.command == "mark-header-bases":
+        # Marks the stored sc_recv_completed cases targets.w49_recv_header_bases selects (run before
+        # prune, which keeps them).
+        if not a.chains:
+            ap.error("mark-header-bases needs --chains (the stored file)")
+        data = json.loads(a.chains.read_text())
+        base = list(T.cases(data["body"], ARENA, V.NVS, V.IC, V.case, base_only=True))
+        picks = set(T.w49_recv_header_bases(data["body"], base, ARENA))
+        for i, c in enumerate(data["cases"]):
+            c.pop("header_base", None)
+            if i in picks:
+                c["header_base"] = True
+        write_stored(a.chains, data, load_chains(data))
+        print(f"mark-header-bases: {len(picks)} of {len(data['cases'])} stored cases")
+        return
     if a.command == "prune":
         if not a.chains:
             ap.error("prune needs --chains (the stored file oracle/rv32/sc_chains/BODY.json)")
@@ -1477,7 +1522,7 @@ def main(argv=None):
         return
     if a.command == "search" and not (a.targets and a.out):
         ap.error("search needs --targets and --out")
-    if a.command == "cmpcases" and not a.out:
+    if a.command in ("cmpcases", "recvcases") and not a.out:
         ap.error("cmpcases needs --out")
     if a.command in ("verify", "convert") and not a.chains:
         ap.error(f"{a.command} needs --chains")
@@ -1486,7 +1531,7 @@ def main(argv=None):
         spec = json.loads(Path(a.targets).read_text())
         sites = {t: {int(s, 16): {int(o, 16) for o in outs} for s, outs in d.items()} for t, d in spec.items()}
     with tempfile.TemporaryDirectory() as work:
-        targets = sorted(sites) or (["sc_recv_completed"] if a.command == "cmpcases" else ["sc_wifi_scan_done"])
+        targets = sorted(sites) or (["sc_recv_completed"] if a.command in ("cmpcases", "recvcases") else ["sc_wifi_scan_done"])
         if a.command in ("verify", "convert"):
             data = json.loads(a.chains.read_text())
             records = expand_records(data)
@@ -1498,8 +1543,8 @@ def main(argv=None):
         if a.command == "selftest":
             selftest(pipe, a.seed)
             return
-        if a.command == "cmpcases":
-            records = cmp_bssid_records(pipe, a.iters, a.seed, a.max_len)
+        if a.command in ("cmpcases", "recvcases"):
+            records = cmp_bssid_records(pipe, a.iters, a.seed, a.max_len, recv=a.command == "recvcases")
             a.out.write_text(json.dumps({"kept": records}, indent=1))
             print(f"cmpcases: {len(records)} records from {len({r['arena_sha256'] for r in records})} captures")
             return

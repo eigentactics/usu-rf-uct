@@ -3488,6 +3488,7 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
             real_obj = directory / "w49real.o"
             real_obj.write_bytes(obj_path.read_bytes())
             subprocess.run([tool("objcopy"), *(f"--only-section={s}" for s in wave49_callbacks.KEEP_REAL_SECTIONS[name]),
+                            *(f"--globalize-symbol={s}" for s in wave49_callbacks.KEEP_REAL_GLOBALIZE.get(name, ())),
                             real_obj], check=True)
             candidate_only.append("w49real.o")
         image = bytearray(obj_path.read_bytes())
@@ -3520,6 +3521,23 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
         subprocess.run([tool("gcc"), "-march=rv32imc", "-mabi=ilp32", "-c", "w49callbacks.S", "-o", "w49callbacks.o"],
                        cwd=directory, check=True)
         support.insert(0, "w49callbacks.o")
+        # Real callees defined in another member of the archive (KEEP_REAL_MEMBERS): neither image
+        # has them otherwise, so both link the same retail sections from that member.
+        for k, (other, secs) in enumerate(sorted(wave49_callbacks.KEEP_REAL_MEMBERS.get(name, {}).items())):
+            other_obj = directory / f"w49real{k + 1}.o"
+            other_obj.write_bytes(subprocess.check_output(["ar", "p", arch_path, other]))
+            # Every other allocated section goes (--only-section would also drop the undefined
+            # symbols the kept relocations name); only the kept functions stay defined.
+            with other_obj.open("rb") as stream:
+                drop = [sec.name for sec in shared.ELFFile(stream).iter_sections()
+                        if sec["sh_flags"] & 2 and sec.name not in secs]
+            subprocess.run([tool("objcopy"), *(f"--remove-section={s}" for s in drop), other_obj], check=True)
+            support.insert(1, other_obj.name)
+            # First in .text in both images, with its strings, so the body and its strings sit at
+            # one address and its PC-relative references encode the same bytes in each.
+            assert sections[0].startswith(".text ") and "{ *(.text " in sections[0], sections[0]
+            sections[0] = sections[0].replace(
+                "{ *(.text ", f"{{ {other_obj.name}(.text .text.*) {other_obj.name}(.rodata .rodata.*) *(.text ", 1)
         libgcc = subprocess.check_output([tool("gcc"), "-march=rv32imc", "-mabi=ilp32", "-print-libgcc-file-name"], text=True).strip()
         support.append(libgcc)
         sections.append(f".wave49_callbacks {wave49_callbacks.CALLBACK_BASE:#x} : {{ KEEP(*(.wave49_callbacks)) }}")
@@ -6384,7 +6402,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
         # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
-        "sc_recv_completed": {0xd4, 0xda, 0x14c, 0x158, 0x15e, 0x1a2, 0x1ac, 0x1b4, 0x1bc, 0x2ba, 0x2dc, 0x2e8, 0x2ee, 0x330, 0x33c, 0x344, 0x350, 0x356, 0x404, 0x40c, 0x460, 0x472, 0x47c, 0x488, 0x490, 0x4c8, 0x4d4, 0x4da, 0x54a, 0x59c, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x758, 0x764, 0x76a, 0x7ae, 0x810, 0x816, 0x8ba, 0x8dc, 0x8e8, 0x8ee, 0x930, 0x93c, 0x944, 0x956, 0x95c, 0x9a6, 0x9b8, 0x9c2, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 32 never executed; 30 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_recv_completed": {0x92, 0xd4, 0xda, 0x158, 0x15e, 0x1b4, 0x1bc, 0x2e8, 0x2ee, 0x350, 0x356, 0x3da, 0x3f8, 0x404, 0x40c, 0x472, 0x488, 0x490, 0x4d4, 0x4da, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x764, 0x76a, 0x810, 0x816, 0x8e8, 0x8ee, 0x956, 0x95c, 0x9b8, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 43 one-way: 40 approved (infeasible_sites.json); 0x472, 0x9b8 pending review (PROOF-sc_recv_completed-header-paths.md); 0x92 held (see coordinator)
         # libsmartconfig: 0x69a not counted. Review 33 approved PROOF-broadcast-slot-flag.md only
         # conditionally: the NULL-g_config_data path (re-entrant log hook) faults first, and no fixture
         # models the hook.
@@ -6405,7 +6423,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x14c: i == pos + 9 needs end = pos + span >= pos + 9, but span (s3) <= 8, so 0x148 exits first.
         # 0x1be: .L86 runs only after best_count != 0 (.L93 caps path), so best_pos (s0) != -1.
         "sc_try_to_sync_pos": {0x10c, 0x120, 0x14c, 0x1be},  # libsmartconfig: 4 one-way, not reached by fixture cases (no case_search.py config)
-        "KISS_Deal_with_ht20": {0xf4, 0xfa, 0x15c, 0x162, 0x1d8, 0x1de, 0x37a, 0x380, 0x3c4, 0x3ca, 0x5a8, 0x5ae, 0x68e, 0x694, 0x6d2, 0x6d8, 0x71e, 0x724, 0x758, 0x75e, 0x79a, 0x7c4, 0x7ca},  # libsmartconfig: 23 one-way: 22 log guards (infeasible_sites.json); 0x79a pending review (PROOF-KISS_Deal_with_ht20-lock-flag.md)
+        "KISS_Deal_with_ht20": {0xf4, 0xfa, 0x15c, 0x162, 0x1d8, 0x1de, 0x37a, 0x380, 0x3c4, 0x3ca, 0x5a8, 0x5ae, 0x68e, 0x694, 0x6d2, 0x6d8, 0x71e, 0x724, 0x758, 0x75e, 0x79a, 0x7c4, 0x7ca},  # libsmartconfig: 23 one-way: 22 log guards and 0x79a (review 38), all in infeasible_sites.json
         "sc_add_bss": {0x2c},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Find_channel_direct": {0x152, 0x158, 0x234, 0x23c, 0x318, 0x31e, 0x34a, 0x350, 0x39a, 0x3a0, 0x3f4, 0x3fa, 0x400, 0x406, 0x474, 0x4a4, 0x4ae},  # libsmartconfig: 17 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Find_channel_trans": {0x156},  # libsmartconfig: proven infeasible, review 28 (guide count is 1 after its increment)

@@ -13229,6 +13229,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x79a",
+        "argument": "bne a5,s7 (s7 = 1) after 0x666 bnez on the same byte g+24: never taken. g is *pAkTrans or *pAkDiret (KISS_Deal_with, the only caller); their +24 writers are the calloc in KISS_Init_Glob_Trans/Diret (0), KISS_Find_channel_end 0xb8 (1, pAkTrans) and KISS_Find_channel_direct 0x184 (0, pAkDiret) (anchor-aware, every address register followed); every bulk or computed write into these objects is bounded above +24 and inside the object; frees and reallocation are serialised with the body on the Wi-Fi task. So g+24 is 0 or 1 and 0x79a runs only holding 1.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-KISS_Deal_with_ht20-lock-flag.md; evidence/c3-snowball-07/smartconfig/infeasible-review-38/REVIEW.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-38",
+        "reviewed": "2026-12-19",
+        "review_notes": "Independent reviewer re-derived the +24 writer set with its own anchor-aware flow scanner (objscan.py; control C1, a planted .LANCHOR1 store a name-only scan misses, is caught); approved with two required amendments (concurrency; upper bounds on bulk and computed writes), applied in revision 2."
       }
     ],
     "KISS_Find_channel_end": [
