@@ -90,6 +90,10 @@ JTAG_PLAIN_RUNS = {
         "jtag7": ("56ef80b3197f2995aa637655d83d8f525c39d7af871569a836086c68f0596c1d",
                   "c3-snowball-08/libpp/jtag7-20261219T104525", "pass"),
     },
+    "evidence/c3-snowball-08/libpp/oc-jtag-20261219T141517/reached.json": {
+        "oc": ("8fd7680dfdde92737dab1c8814048a1b784c32706895d603ad4a60e3c8736973",
+               "c3-snowball-08/libpp/oc-jtag-20261219T141517", "pass"),
+    },
     "evidence/c3-snowball-08/libpp/tw1-20261219T121447/reached.json": {
         "tw1": ("fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
                 "c3-snowball-08/libpp/tw1-20261219T121447", "pass"),
@@ -130,6 +134,11 @@ OVERRIDE_RUNS = {
     "evidence/c3-snowball-08/libphy/a3-jtag-20261219T054435/reached.json": {
         "phyA_jtag": ("5c587f156ab85ba0bf5abbf316ccd6f83c075537db68e2805956672d39a8aa0b",
                       "c3-snowball-08/libphy/a3-jtag-20261219T054435", "pass"),
+    },
+    # libpp group A2: C3_ROM_OVERRIDE_ONLY the 13 class-A power-save bodies, C3_COVERAGE (romov_reach.py).
+    "evidence/c3-snowball-08/libpp/ps-a2-20261219T140518/reached.json": {
+        "a2": ("8412b9502d0c587e418a9f117857aa19ffd6eb77f6087b859b68e60455c7d6a4",
+               "c3-snowball-08/libpp/ps-a2-20261219T140518", "pass"),
     },
     "evidence/romov-cov-01/reached.json": {
         "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
