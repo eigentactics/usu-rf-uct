@@ -579,7 +579,7 @@ Each case is a state a concurrent esp_now_* writer can leave. Retail and the C m
 log call and the hang. The C previously ended the invariant path in `__builtin_trap()`; it now
 spins as retail does.
 
-Graded at fafc0aeb: 3/17 -> 7/17, partial -> strong. The ten one-way sites left are the reviewed
+Graded first at fafc0aeb (before the rebase onto 72d92a4e); the receipt is re-recorded at 682b0500, where the oracle files equal the handover's: 3/17 -> 7/17, partial -> strong. The ten one-way sites left are the reviewed
 log guards, and the exemption entry is narrowed to them.
 
 mt_add_peer is listed in `HANG_TARGETS` too. wave48 has four cases on the insert path:
@@ -587,6 +587,6 @@ mt_add_peer is listed in `HANG_TARGETS` too. wave48 has four cases on the insert
 - empty list with peer count 1 / encrypted count 1 (lost decrements): 0x346 / 0x386;
 - head set with tail 0 (mt_del_peer of the only peer clears tail before head): 0x3f0.
 
-Graded at 086184b5: 16/48 -> 20/48, partial -> strong. The 8 never-executed log guards in those
+Graded at 682b0500: 16/48 -> 20/48, partial -> strong. The 8 never-executed log guards in those
 paths now run, so the never-executed ratchet drops 1240 -> 1232. The 28 one-way sites left are
 reviewed log guards. **libespnow is complete: 51/51 whole and strong.**
