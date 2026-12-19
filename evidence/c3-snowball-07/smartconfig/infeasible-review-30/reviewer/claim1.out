@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+REAL (B prime: word in {0,1}) entries into [0x3ac,0x3b2): [('0x228', '0x3ac')]
+  word=0 trace=((552, True), (942, True)) end=0x262
+  word=1 trace=((552, False),) end=0x22c
+  => 0x3ae fallthrough reachable: False
+CONTROL-a premise dropped entries into [0x3ac,0x3b2): [('0x228', '0x3ac')]
+  word=0 trace=((552, True), (942, True)) end=0x262
+  word=1 trace=((552, False),) end=0x22c
+  word=2 trace=((552, False),) end=0x22c
+  word=3 trace=((552, True), (942, False)) end=0x3b2
+  word=4 trace=((552, True), (942, True)) end=0x262
+  word=4294967295 trace=((552, True), (942, True)) end=0x262
+  => 0x3ae fallthrough reachable: True
+CONTROL-b mutated 0x3ac li a4,0 entries into [0x3ac,0x3b2): [('0x228', '0x3ac')]
+  word=0 trace=((552, True), (942, False)) end=0x3b2
+  word=1 trace=((552, False),) end=0x22c
+  => 0x3ae fallthrough reachable: True
