@@ -724,7 +724,9 @@ checkouts on the pool host, and the receipts named no pool. The calibration foll
 - Two fresh runs of each pinned pool are byte-identical, and the grading host produces the same
   sha256.
 - Regraded with the pinned pools, both equal the ledger: 23/23, and 6/8 (the new case's outcome at
-  0x24 is not credited). **No lowerings, no raises.** Both receipts are re-recorded at the pinning
+  0x24 is not credited: that case sets the stored DTIM period, g_pm+11, to 0, which no writer stores after
+  pm_attach, so domain_label.py marks it beyond-domain and the grade rolls back its outcomes).
+  **No lowerings, no raises.** Both receipts are re-recorded at the pinning
   commit.
 
 Tier 2 adds `pm_handle_tbtt_interval` as a `case_search.py` sample (`oracle/case-pool-pins.json`).
