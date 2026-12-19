@@ -1,0 +1,33 @@
+{
+ "ant_rx_cfg": [
+  "ant_btrx_cfg"
+ ],
+ "get_phy_version_str": [
+  "phy_get_rf_cal_version"
+ ],
+ "phy_dig_reg_backup": [
+  "rom_phy_dig_reg_backup"
+ ],
+ "phy_version_print": [
+  "phy_get_rf_cal_version"
+ ],
+ "phy_wait_freq_hw_hop_done": [
+  "wait_freq_set_busy"
+ ],
+ "ram1_phy_wakeup_init": [
+  "wait_freq_set_busy"
+ ],
+ "register_chipv7_phy": [
+  "phy_get_rf_cal_version",
+  "rf_cal_data_backup"
+ ],
+ "rom2_wait_hw_freq_busy_new": [
+  "wait_freq_set_busy"
+ ],
+ "set_chan_freq_sw_start": [
+  "wait_freq_set_busy"
+ ],
+ "tsens_temp_read1": [
+  "tsens_dac_to_index"
+ ]
+}
