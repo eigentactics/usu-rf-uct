@@ -6168,7 +6168,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   positive. 0x4a dropped once r3coex cases reached it.
         "rfrx_sat_check": {0x2a6},  # libphy: 1 one-way, argued infeasible (pending review)
         "ram2_rfpll_cap_correct": set(),
-        "bias_dreg_i2c_set": {0x52, 0xa8, 0xc2, 0x1e2, 0x3b2, 0x40a, 0x40e},  # libphy: 1 never executed; (x) 6 in another function of the same section
+        "bias_dreg_i2c_set": {0x52, 0xa8, 0xc2, 0x1e2, 0x3b2, 0x40a, 0x40e},  # libphy: (x) 7 in another function of the same section (all at or beyond body_size; evidence/c3-snowball-08/libphy/stale-exemption-sites.txt)
         "btbb_wifi_bb_cfg2": {0xb6, 0x308, 0x420, 0x450, 0x466, 0x5fe},  # libphy: (x) 6 in another function of the same section
         "phy_close_rf": {0x4a},  # libphy: (x) 1 in another function of the same section
         "phy_i2c_enter_critical": {0xd6, 0x2a6, 0x2fe, 0x302},  # libphy: (x) 4 in another function of the same section
@@ -6195,7 +6195,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "rom1_get_i2c_hostid": {0x62, 0x7c, 0x19c, 0x36c, 0x3c4, 0x3c8},  # libphy: (x) 6 in another function of the same section
         "rom1_phy_i2c_init1": {0x206, 0x20a},  # libphy: (x) 2 in another function of the same section
         "rom1_tx_paon_set": {0x10a, 0x35c, 0x474, 0x4a4, 0x4ba, 0x652},  # libphy: (x) 6 in another function of the same section
-        "rom_agc_reg_init": {0x16e, 0x286, 0x2b6, 0x2cc, 0x464},  # libphy: 1 never executed; (x) 4 in another function of the same section
+        "rom_agc_reg_init": {0x16e, 0x286, 0x2b6, 0x2cc, 0x464},  # libphy: (x) 5 in another function of the same section (all at or beyond body_size; evidence/c3-snowball-08/libphy/stale-exemption-sites.txt)
         "rom_bb_reg_init": {0xce, 0x1e6, 0x216, 0x22c, 0x3c4},  # libphy: (x) 5 in another function of the same section
         "rom_bt_filter_reg": {0x4c, 0x7c, 0x92, 0x22a},  # libphy: (x) 4 in another function of the same section
         "rom_bt_tx_dig_gain": {0xd6, 0x106, 0x11c, 0x2b4},  # libphy: (x) 4 in another function of the same section
@@ -6209,7 +6209,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "rom_wifi_agc_sat_gain": {0x58, 0x88, 0x9e, 0x236},  # libphy: (x) 4 in another function of the same section
         "rom_write_txrate_power_offset": {0xac, 0x1c4, 0x1f4, 0x20a, 0x3a2},  # libphy: (x) 5 in another function of the same section
         "rx_11b_opt": {0x25c, 0x374, 0x3a4, 0x3ba, 0x552},  # libphy: (x) 5 in another function of the same section
-        "rx_agc_reg_opt": {0xa4, 0x2f6, 0x40e, 0x43e, 0x454, 0x5ec},  # libphy: 1 never executed; (x) 5 in another function of the same section
+        "rx_agc_reg_opt": {0xa4, 0x2f6, 0x40e, 0x43e, 0x454, 0x5ec},  # libphy: (x) 6 in another function of the same section (all at or beyond body_size; evidence/c3-snowball-08/libphy/stale-exemption-sites.txt)
         "set_rx_sense": {0x1cc, 0x206},  # libphy: 2 one-way, reviewed infeasible (infeasible-review-04, tools/infeasible_sites.json; evidence/c3-snowball-05)
         "ieee80211_beacon_alloc": {0x22, 0x2a, 0x1c4},  # libnet80211: (a) assert/hang exit 0x22, 0x2a, 0x1c4
         "ht_recv_action_ba_delba": {0xa},  # libnet80211: (a) assert/hang exit 0xa

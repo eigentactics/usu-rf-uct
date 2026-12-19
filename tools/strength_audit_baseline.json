@@ -1,6 +1,6 @@
 {
  "_doc": "tools/strength_audit.py ratchets (2026-12-06 audit): never_executed_sites, unreproduced_entries and rust_unreproduced_entries may only go down (lower them when they drop); raw_receipts may only go up (raise it when it rises).",
- "never_executed_sites": 1232,
+ "never_executed_sites": 1229,
  "unreproduced_entries": 302,
  "raw_receipts": 6830,
  "history": [
@@ -41,6 +41,11 @@
    "date": "2026-12-18",
    "never_executed_sites": 1232,
    "why": "snowball 08: libespnow mt_add_peer's 8 never-executed log guards now run (hang-outcome cases); exemption entry narrowed"
+  },
+  {
+   "date": "2026-12-18",
+   "never_executed_sites": 1229,
+   "why": "libphy: bias_dreg_i2c_set, rom_agc_reg_init and rx_agc_reg_opt exemption entries were mislabelled '1 never executed'; every listed site is outside the body (evidence/c3-snowball-08/libphy/stale-exemption-sites.txt), so they are '(x)'-only"
   }
  ],
  "rust_unreproduced_entries": 0

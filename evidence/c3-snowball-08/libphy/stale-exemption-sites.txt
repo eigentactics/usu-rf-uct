@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+bias_dreg_i2c_set: phy_i2c.o section .iram1 at 0x3c; body_size 70 (0x46) from the oracle receipt; 24 instructions; conditional branches at body offsets ['0x0']
+  exemption site 0x52: outside the body (>= body_size)
+  exemption site 0xa8: outside the body (>= body_size)
+  exemption site 0xc2: outside the body (>= body_size)
+  exemption site 0x1e2: outside the body (>= body_size)
+  exemption site 0x3b2: outside the body (>= body_size)
+  exemption site 0x40a: outside the body (>= body_size)
+  exemption site 0x40e: outside the body (>= body_size)
+rom_agc_reg_init: phy_reg.o section .iram1 at 0x22c; body_size 160 (0xa0) from the oracle receipt; 54 instructions; conditional branches at body offsets []
+  exemption site 0x16e: outside the body (>= body_size)
+  exemption site 0x286: outside the body (>= body_size)
+  exemption site 0x2b6: outside the body (>= body_size)
+  exemption site 0x2cc: outside the body (>= body_size)
+  exemption site 0x464: outside the body (>= body_size)
+rx_agc_reg_opt: phy_reg.o section .iram1 at 0xa4; body_size 154 (0x9a) from the oracle receipt; 52 instructions; conditional branches at body offsets []
+  exemption site 0xa4: outside the body (>= body_size)
+  exemption site 0x2f6: outside the body (>= body_size)
+  exemption site 0x40e: outside the body (>= body_size)
+  exemption site 0x43e: outside the body (>= body_size)
+  exemption site 0x454: outside the body (>= body_size)
+  exemption site 0x5ec: outside the body (>= body_size)
+Oracle receipts (graded from the current tree): bias_dreg_i2c_set keys 0x0 (both ways) plus its 7 exemption keys; rom_agc_reg_init keys -0xe4 plus its 5; rx_agc_reg_opt its 6. Every key other than 0x0 is >= body_size or negative: branches of other functions in the same .iram1 section, which regress.py does not count toward the body.
