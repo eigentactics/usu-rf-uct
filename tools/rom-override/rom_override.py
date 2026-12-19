@@ -97,6 +97,8 @@ REACHED = {
     "evidence/c3-snowball-07/reached-romov-libpp-feat.json": "wifi",  # snowball 07 feature batch: pp-features SAE round
     "evidence/romov-coex-02/reached-p6-coex-rom.json": "wifi",  # Wi-Fi + BLE scan, p6
     "evidence/romov-coex-02/reached-p6-coex-c.json": "wifi",  # same, C table image
+    "evidence/c3-snowball-03/coex-d-romov-cov-20261218T023952/reached.json": "wifi",  # snowball 03 round D2: coex-station, C3_ROM_OVERRIDE_ONLY hw_timer_set/disable, coverage
+    "evidence/c3-snowball-07/coex-romov-6-20261218T234521/reached.json": "wifi",  # snowball 07: coex-station, C3_ROM_OVERRIDE_ONLY the six coex pairs + hw_timer_set/disable, coverage
 }
 # These bodies did execute in the named historical captures, but only because an older override
 # image still selected a C copy that has since been proved non-retail. Preserve that history in the
