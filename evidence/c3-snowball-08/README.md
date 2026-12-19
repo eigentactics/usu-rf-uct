@@ -609,3 +609,35 @@ reviewed log guards. **libespnow is complete: 51/51 whole and strong.**
     records as ("fault", "load", 0x4).
 - libwapi is complete. Every entry is strong, except the two no-caller bodies (terminal) and
   wapi_validate_pdu (rig-gap).
+
+## Case-pool reproducibility, stage S1: the completed archives (2026-12-18)
+
+Coordinator-approved plan:
+- Each searched pool gets an iteration budget, never a time limit, with its manifest seed and
+  PYTHONHASHSEED=0.
+- The budget is the first iteration at which the seeded search matches the coverage the ledger
+  records; past a 2 h calibration ceiling it would be pinned where it got, and the gap reported.
+- Calibration ran in parallel on a 24-core host. Per pool: `pools-s1/calibration.json`, with the pinned
+  iterations, the stop reason and the calibration wall time.
+
+Scope:
+- The completed archives' searched pools are libcoexist's 19 (case_search.py) and libsmartconfig's
+  sc_is_sync_frame (sc_cases.py).
+- libespnow's 23 were already pinned. Re-run twice on the calibration host, they are byte-identical to each
+  other and to the pools the current grades used on another host.
+- libwapi, libbtbb and libcore have no searched pool: family cases only.
+
+Results:
+- Every libcoexist pool reaches full coverage ("complete") within 3,970 iterations (at most 1.2 s).
+- sc_is_sync_frame reaches its 14 graded sites at iteration 12.
+- Two fresh runs of every pinned pool are byte-identical.
+- Regraded at d8b95972, the 20 bodies' coverage and strength equal the ledger: **no lowerings, no
+  raises**. Their receipts are re-recorded with the now-reproducible pool digests.
+
+Before this stage the pools behind coex_rom_osi_funcs_init's and sc_is_sync_frame's grades existed
+only as host-local copies, and none of the copies found matched the receipts' digests. Without a
+pool, both bodies fail their grade.
+
+Tier 2 now runs `tools/check-case-pools.sh`. It regenerates one pinned sample per searched generator
+(oracle/case-pool-pins.json) twice and compares sha256. Stages S2-S4 (libpp; libmesh; the Bluetooth
+archives) add their generators' samples.
