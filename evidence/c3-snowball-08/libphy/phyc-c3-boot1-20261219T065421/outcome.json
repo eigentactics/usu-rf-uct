@@ -1,0 +1,27 @@
+{
+ "order": [
+  "source"
+ ],
+ "rig_error": null,
+ "scenarios": {
+  "source": {
+   "outcome": "passed",
+   "markers": [
+    "rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)",
+    "CPU PASS crc32=cbf43926",
+    "RAM PASS bytes=131072 patterns=5 blocks=4",
+    "FLASH READ PASS matches=32/32 bytes_per_read=4096 image_magic=0xe9 read_status=ESP_OK",
+    "PHYCAL nvs_init=ESP_OK",
+    "PHYCAL erase=skipped (already erased on an earlier boot)",
+    "phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20",
+    "phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)",
+    "GETTER PILOT PASS",
+    "FREE BSS PASS",
+    "CLEAR BSS PASS",
+    "COVER done functions=364 overflow=0",
+    "WIFI FAIL passive_ap_count=5 status=ESP_FAIL"
+   ],
+   "baseline": "C3-only marker baseline (coordinator ruling 2026-12-18): with no AP the Wi-Fi step's AP check ends 'WIFI FAIL passive_ap_count=...' by design; every other step passed and the coverage probe printed 'COVER done'. Every scan result was on channel 1 (raw scan lines were not kept)."
+  }
+ }
+}

@@ -42,6 +42,8 @@ option(C3_CANDIDATE2_WORKLOADS "With C3_CANDIDATE_WORKLOADS: A-MPDU traffic both
 option(C3_CANDIDATE3_WORKLOADS "With C3_CANDIDATE_WORKLOADS: peer-board ESP-NOW and FTM, and the wpa2-hostapd profile's CSA, WPS and PEAP steps (fixtures/candidates-03)" OFF)
 set(C3_WRAP_TRACE_DIR "" CACHE PATH "tools/wrap_trace.py output: register-neutral entry trampolines (C3 reach trace route); empty = off")
 set(C3_STATE_DUMP_DIR "" CACHE PATH "tools/mesh_state_dump/gen.py output: libmesh entry-state dump wrappers (c3-snowball-08 option ii); empty = off")
+option(C3_PHY_CAL "Initialise NVS before Wi-Fi so ESP-IDF can store and reload PHY calibration data (needs CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE; check-wifi-workloads.sh sets it; evidence/c3-snowball-08/libphy)" OFF)
+option(C3_PHY_CAL_ERASE "With C3_PHY_CAL: call esp_phy_erase_cal_data_in_nvs() once, on the first boot (a marker in our own NVS namespace)" OFF)
 option(C3_LIGHT_SLEEP "With C3_REACH_WORKLOADS: only the Wi-Fi light-sleep phase (needs CONFIG_PM_ENABLE; check-wifi-workloads.sh sets it)" OFF)
 option(C3_ESPNOW_SWEEP "With C3_REACH_WORKLOADS: only the ESP-NOW API sweep (evidence/c3-reach-07)" OFF)
 option(C3_PS_BCAST_PROBE "With C3_REACH_WORKLOADS: only the modem-sleep broadcast probe (six rounds, evidence/c3-reach-05)" OFF)

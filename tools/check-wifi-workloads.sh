@@ -82,6 +82,19 @@ ps_bcast=${C3_PS_BCAST_PROBE:-OFF}
 espnow_sweep=${C3_ESPNOW_SWEEP:-OFF}
 # C3_LIGHT_SLEEP=ON (with C3_REACH_WORKLOADS=ON): the reach phase runs only the light-sleep phase; both
 # images get CONFIG_PM_ENABLE and tickless idle (set before the first build of a fresh build directory).
+# C3_PHY_CAL=ON (opt-in, evidence/c3-snowball-08/libphy): CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y with
+# CONFIG_ESP_PHY_CALIBRATION_MODE=0 (ESP-IDF's defaults; sdkconfig.defaults turns storage off), and the
+# diagnostic initialises NVS first. C3_PHY_CAL_ERASE=ON: erase the stored calibration once, on the first
+# boot, through esp_phy_erase_cal_data_in_nvs(). C3_PHY_INIT_PARTITION=ON: CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION=y
+# (ESP-IDF builds phy_init_data.bin into flash_args at the phy_init partition). All before the first build
+# of a fresh C3_CHECK_OUT, like C3_FTM.
+phy_cal=${C3_PHY_CAL:-OFF}
+phy_cal_erase=${C3_PHY_CAL_ERASE:-OFF}
+phy_init_partition=${C3_PHY_INIT_PARTITION:-OFF}
+for value in "$phy_cal" "$phy_cal_erase" "$phy_init_partition"; do
+    [[ $value == ON || $value == OFF ]] || { echo "C3_PHY_CAL, C3_PHY_CAL_ERASE and C3_PHY_INIT_PARTITION must be ON or OFF" >&2; exit 2; }
+done
+[[ $phy_cal_erase == OFF || $phy_cal == ON ]] || { echo "C3_PHY_CAL_ERASE needs C3_PHY_CAL=ON" >&2; exit 2; }
 light_sleep=${C3_LIGHT_SLEEP:-OFF}
 # C3_UART_CONSOLE=ON (opt-in): UART0 is the primary console and USB-Serial-JTAG the secondary, in both
 # images, so a USB-UART adapter on GPIO21/20 sees the console through light sleep. With
@@ -185,6 +198,8 @@ set_kconfig() {
     [[ $ftm == ON ]] && lines+=(CONFIG_ESP_WIFI_FTM_ENABLE=y CONFIG_ESP_WIFI_FTM_INITIATOR_SUPPORT=y
                                 CONFIG_ESP_WIFI_FTM_RESPONDER_SUPPORT=y)
     [[ $light_sleep == ON ]] && lines+=(CONFIG_PM_ENABLE=y CONFIG_FREERTOS_USE_TICKLESS_IDLE=y)
+    [[ ${phy_cal:-OFF} == ON ]] && lines+=(CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y CONFIG_ESP_PHY_CALIBRATION_MODE=0)
+    [[ ${phy_init_partition:-OFF} == ON ]] && lines+=(CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION=y)
     [[ $uart_console == ON ]] && lines+=(CONFIG_ESP_CONSOLE_UART_DEFAULT=y CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=n
                                          CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y CONFIG_ESP_CONSOLE_SECONDARY_NONE=n)
     [[ ${#lines[@]} == 0 ]] && return 0
@@ -198,7 +213,7 @@ set_kconfig() {
 }
 common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$C3_AP_BSSID"
         -D "C3_PROBE_SSID=$probe_ssid" -D "C3_AP_PSK=$C3_AP_PSK" -D "C3_PROBE_PSK=$C3_PROBE_PSK"
-        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
+        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
 registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
 mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")
@@ -232,6 +247,15 @@ for role in retail removed; do
         grep -qx CONFIG_ESP_CONSOLE_UART_DEFAULT=y "$build_dir/sdkconfig" &&
             grep -qx CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y "$build_dir/sdkconfig" ||
             { echo "$build_dir/sdkconfig does not make UART0 the console (use a fresh C3_CHECK_OUT)" >&2; exit 1; }
+    fi
+    if [[ $phy_cal == ON ]]; then
+        grep -qx CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y "$build_dir/sdkconfig" &&
+            grep -qx CONFIG_ESP_PHY_CALIBRATION_MODE=0 "$build_dir/sdkconfig" ||
+            { echo "$build_dir/sdkconfig does not store PHY calibration data in mode 0 (use a fresh C3_CHECK_OUT)" >&2; exit 1; }
+    fi
+    if [[ $phy_init_partition == ON ]]; then
+        grep -qx CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION=y "$build_dir/sdkconfig" ||
+            { echo "$build_dir/sdkconfig does not read PHY init data from the partition (use a fresh C3_CHECK_OUT)" >&2; exit 1; }
     fi
     if [[ $light_sleep == ON ]]; then
         grep -qx CONFIG_PM_ENABLE=y "$build_dir/sdkconfig" && grep -qx CONFIG_FREERTOS_USE_TICKLESS_IDLE=y "$build_dir/sdkconfig" ||
