@@ -1,0 +1,39 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "d2",
+ "image": {
+  "bin_sha256": "853f455dd9648c940442f187937c0cce24a1e43703d4e9d9b594a570ae8ee293",
+  "elf_sha256": "afb17b6c2a957a4400bd78e15d3d9cedf029f71cd67ed3dbacd3f6841170aaa0"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channels 1/6, HT20, C3 TX cap 10 dBm; ESP-NOW only to the rig AP's address, 5 frames, on channel 6; no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "reconnect": {
+  "source": {
+   "reconnects": 2,
+   "retries": 1
+  },
+  "retail": {
+   "reconnects": 2,
+   "retries": 1
+  }
+ },
+ "retry_flag": null,
+ "override": {
+  "only": [
+   "lmacDiscardAgedMSDU",
+   "lmacReachLongLimit",
+   "lmacReachShortLimit",
+   "lmacRequestTxopQueue",
+   "lmacReleaseTxopQueue",
+   "ppRecycleAmpdu",
+   "rcClearCurStat",
+   "trc_SetTxAmpduState",
+   "ic_reset_rx_ba"
+  ],
+  "tables": "c",
+  "note": "four of the nine are reached only through pp_wdev_funcs; tables c points only the selected slots at the C. rssi_margin and ppResortTxAMPDU are ROM_ONLY and stay ROM. The override image's linked-C coverage is not shipped and gives no receipt."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "853f455dd9648c940442f187937c0cce24a1e43703d4e9d9b594a570ae8ee293",
+  "retail": "be0ee10c9eca1e9f81cfac5d0b1617fb4aa02d6cc15913e7fa9fdd81bd5f92b7"
+ },
+ "elf_sha256": "afb17b6c2a957a4400bd78e15d3d9cedf029f71cd67ed3dbacd3f6841170aaa0",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card, NetworkManager)",
+  "channel=1 (6 in the home-channel steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_TXOP_WORKLOADS (as d1)",
+  "C3_ROM_OVERRIDE, C3_ROM_OVERRIDE_ONLY = the 9 group-D ROM-bound bodies",
+  "C3_ROM_OVERRIDE_TABLES=c (the 9 selected pp_wdev_funcs slots point at the C; every other slot stays ROM)"
+ ]
+}
