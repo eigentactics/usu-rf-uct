@@ -641,3 +641,21 @@ pool, both bodies fail their grade.
 Tier 2 now runs `tools/check-case-pools.sh`. It regenerates one pinned sample per searched generator
 (oracle/case-pool-pins.json) twice and compares sha256. Stages S2-S4 (libpp; libmesh; the Bluetooth
 archives) add their generators' samples.
+
+## libphy (D): three whole bodies back to strong (2026-12-18)
+
+bias_dreg_i2c_set, rom_agc_reg_init and rx_agc_reg_opt live inside shared `.iram1` sections. Each
+exemption entry was labelled "1 never executed; (x) N in another function of the same section".
+
+A section-aware check (`libphy/stale-exemption-sites.txt`) found every listed site (7, 5 and 6) at or
+beyond the body's `body_size` from the oracle receipt. Those sites are branches of other functions in
+the section, which regress.py does not count toward the body:
+- bias_dreg_i2c_set's only conditional branch (body 0x0) runs both ways;
+- the other two bodies have no conditional branch.
+
+A first check had conflated sections, whose addresses each restart at 0, and briefly seemed to place
+an in-body branch at 0x52. The recorded check is the per-section one.
+
+The entries stay, because the oracle skips those out-of-body sites through them; they are relabelled
+"(x)"-only. The never-executed ratchet drops 1232 -> 1229. Regraded at 0793d266, all three are set
+strong by ledger_sync.
