@@ -1,0 +1,21 @@
+{
+ "schema": "c3-jtag-reach-round/1",
+ "method": "JTAG hardware breakpoints on plain linked C bodies (jtag_breakpoints.py --attach, jtag_reach.py --plain), same run as coverage.json",
+ "image": {
+  "bin_sha256": "fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
+  "elf_sha256": "e64482a91dbad5851f70b40b5dae960b46694fc93d2e5899435eb224aae06982"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor), channels 1/6, HT20, C3 TX cap 10 dBm, no stored captures; factory image checked before and restored after (read-back hash equal)",
+ "breakpoints": {
+  "lmacProcessTxseckiderr": "lmacProcessTxseckiderr",
+  "pm_connectionless_wake_window_timeout_process": "pm_connectionless_wake_window_timeout_process",
+  "pm_enable_send_wake_null_on_channel": "pm_enable_send_wake_null_on_channel"
+ },
+ "outcome": {
+  "source": "passed",
+  "retail": "failed"
+ },
+ "result": "pass (source image)",
+ "reached": "pm_connectionless_wake_window_timeout_process from pp_timer_connectionless_wake_window; 2 not hit",
+ "earlier_attempts": "two earlier tries of this image failed (a reconnect flake; then the dropped Wi-Fi deinit/reinit step) and give no receipts"
+}
