@@ -1,0 +1,152 @@
+{
+ "esp_wifi_auth_done_internal": [
+  "0x1"
+ ],
+ "esp_wifi_deauthenticate_internal": [
+  "0x0",
+  "ENTRY"
+ ],
+ "esp_wifi_sta_is_running_internal": [
+  "0x0",
+  "0x1"
+ ],
+ "hexstr2bin": [
+  "EXTERNAL:hexstr2bin"
+ ],
+ "ic_register_tx_cb": [
+  "0x1",
+  "and@0x1e[and a0,a5,a7]"
+ ],
+ "ieee80211_output": [
+  "0x0",
+  "0x101",
+  "0x102",
+  "0x300f",
+  "lw@0xba[lw a0,12(sp)]"
+ ],
+ "ieee80211_register_wapi_cb": [
+  "0x1"
+ ],
+ "ieee80211_unregister_wapi_cb": [
+  "0x0"
+ ],
+ "key_derivation_hmac_sha256": [
+  "ENTRY",
+  "EXTERNAL:memcpy",
+  "INDIRECT@0x9a"
+ ],
+ "ppInstallKey": [
+  "0x0",
+  "0x101",
+  "ENTRY"
+ ],
+ "sms4_crypt": [
+  "and@0x348[and a0,a0,a2]"
+ ],
+ "sms4_key_expansion": [
+  "xor@0x222[xor a0,a0,t6]"
+ ],
+ "wapi_check_addid": [
+  "0xffffffff",
+  "EXTERNAL:memcmp"
+ ],
+ "wapi_check_mic": [
+  "0xfffffffe",
+  "0xffffffff",
+  "EXTERNAL:memcmp"
+ ],
+ "wapi_check_uskid.constprop.0.isra.0": [
+  "0xffffffff",
+  "andi@0x2[andi a0,a0,-2]"
+ ],
+ "wapi_mk_mic.constprop.0.isra.0": [
+  "EXTERNAL:memcpy",
+  "EXTERNAL:memset"
+ ],
+ "wapi_process_packet_type": [
+  "0x0",
+  "0xfffffffc",
+  "0xfffffffd",
+  "0xfffffffe",
+  "0xffffffff",
+  "EXTERNAL:memcmp",
+  "INDIRECT@0x2ba"
+ ],
+ "wapi_put_be32": [
+  "ENTRY"
+ ],
+ "wapi_selector_to_bitfield": [
+  "0x1",
+  "slli@0x38[slli a0,a0,0xa]"
+ ],
+ "wapi_sm_asue_challenge": [
+  "ENTRY",
+  "INDIRECT@0x10",
+  "INDIRECT@0xb8"
+ ],
+ "wapi_sm_check_header": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wapi_sm_deinit": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wapi_sm_init": [
+  "0x0",
+  "0xfffffffd",
+  "0xfffffffe",
+  "0xffffffff"
+ ],
+ "wapi_sm_parse_wapi_ie": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wapi_sm_set_ap_wapi_ie": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wapi_sm_set_assoc_wapi_ie_default": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wapi_sm_set_header": [
+  "addi@0x4a[addi a0,a0,12]"
+ ],
+ "wapi_sm_set_own_addr": [
+  "EXTERNAL:memcpy"
+ ],
+ "wapi_sm_set_param": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wapi_sm_wpi_crypt.part.0": [
+  "0x0"
+ ],
+ "wapi_sm_wpi_encrypt": [
+  "0x0",
+  "0x1"
+ ],
+ "wapi_supplicant_key_neg_complete": [
+  "0x1"
+ ],
+ "wapi_unicast_1_3": [
+  "0xfffffffc",
+  "0xfffffffd",
+  "0xfffffffe",
+  "0xffffffff",
+  "INDIRECT@0x2ba"
+ ],
+ "wapi_validate_pdu": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "wifi_get_macaddr": [
+  "0x0",
+  "0x1"
+ ],
+ "wifi_log": [
+  "ENTRY",
+  "INDIRECT@0xb8"
+ ]
+}

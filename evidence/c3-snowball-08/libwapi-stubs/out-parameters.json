@@ -1,0 +1,157 @@
+{
+ "about": "libwapi stub audit step 4: direct calls to stubbed callees with pointer out-parameters (retail relocations); whether the wave47 stub writes them; the callee's category",
+ "calls": [
+  {
+   "body": "wapi_derive_base_key",
+   "callee": "hexstr2bin",
+   "out_parameter": "buf (a1, a2 bytes)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_derive_base_key",
+   "callee": "key_derivation_hmac_sha256",
+   "out_parameter": "out (a4, a5 bytes)",
+   "default_stub": "none",
+   "opt_in_model": "detail mode: deterministic bytes",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_parse_wapi_ie",
+   "callee": "wapi_sm_parse_wapi_ie",
+   "out_parameter": "data struct (a2)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_process_packet_type",
+   "callee": "key_derivation_hmac_sha256",
+   "out_parameter": "out (a4, a5 bytes)",
+   "default_stub": "none",
+   "opt_in_model": "detail mode: deterministic bytes",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_process_packet_type",
+   "callee": "wapi_mk_mic.constprop.0.isra.0",
+   "out_parameter": "mic[20] (a3)",
+   "default_stub": "none",
+   "opt_in_model": "args mode: real HMAC; detail mode: deterministic bytes",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_process_packet_type",
+   "callee": "wapi_sm_set_header",
+   "out_parameter": "header (a0)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_process_packet_type",
+   "callee": "wapi_sm_wpi_encrypt",
+   "out_parameter": "output buffer",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_init",
+   "callee": "wifi_get_macaddr",
+   "out_parameter": "mac[6] (a1)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "free (a unicast MAC)"
+  },
+  {
+   "body": "wapi_sm_set_assoc_wapi_ie_default",
+   "callee": "wapi_put_be32",
+   "out_parameter": "*cursor (a0): 4 bytes at *a0 and *a0 += 4",
+   "default_stub": "none",
+   "opt_in_model": "be32 flag: retail effect",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_wpi_calc_mic",
+   "callee": "sms4_crypt",
+   "out_parameter": "output[16] (a1)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_wpi_calc_mic",
+   "callee": "sms4_key_expansion",
+   "out_parameter": "round_keys[32] (a1)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_wpi_crypt.part.0",
+   "callee": "sms4_crypt",
+   "out_parameter": "output[16] (a1)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_wpi_crypt.part.0",
+   "callee": "sms4_key_expansion",
+   "out_parameter": "round_keys[32] (a1)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_wpi_decrypt",
+   "callee": "wapi_sm_wpi_crypt.part.0",
+   "out_parameter": "output buffer",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_sm_wpi_encrypt",
+   "callee": "wapi_sm_wpi_crypt.part.0",
+   "out_parameter": "output buffer",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_unicast_1_3",
+   "callee": "key_derivation_hmac_sha256",
+   "out_parameter": "out (a4, a5 bytes)",
+   "default_stub": "none",
+   "opt_in_model": "detail mode: deterministic bytes",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_unicast_1_3",
+   "callee": "wapi_mk_mic.constprop.0.isra.0",
+   "out_parameter": "mic[20] (a3)",
+   "default_stub": "none",
+   "opt_in_model": "args mode: real HMAC; detail mode: deterministic bytes",
+   "category": "deterministic"
+  },
+  {
+   "body": "wapi_unicast_1_3",
+   "callee": "wapi_sm_asue_challenge",
+   "out_parameter": "out (a0, a1 bytes)",
+   "default_stub": "none",
+   "opt_in_model": "detail mode: deterministic bytes",
+   "category": "free (random bytes of the given length)"
+  },
+  {
+   "body": "wapi_unicast_1_3",
+   "callee": "wapi_sm_set_header",
+   "out_parameter": "header (a0)",
+   "default_stub": "none",
+   "opt_in_model": "-",
+   "category": "deterministic"
+  }
+ ]
+}

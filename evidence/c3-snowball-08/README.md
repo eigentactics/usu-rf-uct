@@ -730,3 +730,34 @@ checkouts on the pool host, and the receipts named no pool. The calibration foll
   commit.
 
 Tier 2 adds `pm_handle_tbtt_interval` as a `case_search.py` sample (`oracle/case-pool-pins.json`).
+
+## libwapi stub audit (pilot): stub results and out-parameters (2026-12-19)
+
+The pilot of the cross-wave stub audit (coordinator plan, 2026-12-19). Does wave47 give its callee
+stubs only results the real callees can return, and does it model their writes through
+out-parameters? Evidence is in `libwapi-stubs/`.
+
+- **Step 1, return sets:** `tools/stub_retsets.py` derives the 36 direct callees' return sets
+  (`retsets.json`).
+- **Step 2, case values:** every generic wave47 case writes one value from {0, 1, 2, -1} into every
+  stub's result slot.
+- **Step 3, dependence:**
+  - `w47dyn.py` regrades each body with `--case-edges` and records, per retail case, every stub the
+    body called and the result it got.
+  - In 13 of the 42 bodies, in-domain cases consumed a result the callee cannot return. Examples:
+    1 or 2 from callees that return {0, -1}, or anything but 1 from `esp_wifi_auth_done_internal`.
+  - **No credited branch arm depends only on such cases** (`dependence-returns.json`), so nothing
+    is lowered.
+  - Values outside sets that carry markers are left to argue, not counted.
+- **Labels:** `wave47_callbacks.STUB_RETURNS` tables the 15 exact sets, and
+  `targets._w47_stub_domain` (as wave49's) labels such cases beyond domain, naming callee and value,
+  each with an in-domain twin. Regraded at 6ee009fd, all 42 bodies equal the ledger, and their
+  receipts are re-recorded.
+- **Step 4, out-parameters:** 19 direct calls reach callees with pointer out-parameters
+  (`out-parameters.json`). No stub writes them by default; 7 have opt-in models. Each callee is
+  classed deterministic (output fixed by its inputs) or free. The dependence test, which regrades
+  with fills 0x00, 0xff and random, is the next step.
+
+To regenerate, put `retsets.json` (as `w47-retsets.json`) and `w47dyn.py`'s per-body
+`*.calls.json`, `*.edges.json` and `*.receipt.json` under `libwapi-stubs/work/`, then run
+`analyse47.py`. `extract47.py` gives step 2's per-slot values.
