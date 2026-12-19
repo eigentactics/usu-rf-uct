@@ -777,3 +777,15 @@ out-parameters? Evidence is in `libwapi-stubs/`.
 To regenerate, put `retsets.json` (as `w47-retsets.json`) and `w47dyn.py`'s per-body
 `*.calls.json`, `*.edges.json` and `*.receipt.json` under `libwapi-stubs/work/`, then run
 `analyse47.py`. `extract47.py` gives step 2's per-slot values.
+
+## libbtbb stub audit (wave46): no change (2026-12-19)
+
+The libwapi pilot's method, applied to libbtbb's 35 bodies (`libbtbb-stubs/audit.json`):
+- **Direct stub calls:** 20 of the 21 direct stubbed callees are void. The one that returns a value,
+  `set_chan_freq_sw_start`, is tail-called by `bt_set_chn`, so no libbtbb body branches on a direct
+  stub's result.
+- **Table slots:** in the instrumented grades, the only table-slot call is `g_phyFuns[10]` from
+  `bt_bb_get_tx_pwr_table`. Its result is only stored; the body's one branch is the loop bound.
+- **Out-parameters:** wave46 stubs write no memory. The one pointer-taking callee is a tail call.
+- **No credited arm depends on a stub result or an out-parameter: no labels, no lowerings, no
+  change.**

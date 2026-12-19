@@ -1,0 +1,66 @@
+{
+ "bt_agc_gain_max": [
+  "andi@0x42[andi a0,a0,127]"
+ ],
+ "bt_bb_corr_set": [
+  "ENTRY"
+ ],
+ "bt_bb_detect_set": [
+  "0x3000000"
+ ],
+ "bt_bb_dpo_set": [
+  "ENTRY"
+ ],
+ "bt_bb_filter_sel": [
+  "ENTRY"
+ ],
+ "bt_bb_gain_set": [
+  "andi@0x42[andi a0,a0,127]"
+ ],
+ "bt_bb_get_tx_pwr_table": [
+  "lui@0x14[lui a0,0x0]"
+ ],
+ "bt_bb_restart_set": [
+  "0xffe07fff"
+ ],
+ "bt_bb_rx_inter_opt": [
+  "ENTRY"
+ ],
+ "bt_bb_set_rx_sense": [
+  "0xe01fffff",
+  "ENTRY"
+ ],
+ "bt_bb_target_set": [
+  "or@0x170[or a0,a0,a3]"
+ ],
+ "bt_bb_v2_recorrect": [
+  "ENTRY"
+ ],
+ "bt_bb_v2_rx_rssi_thresh": [
+  "0xe01fffff"
+ ],
+ "bt_bb_v2_rx_set": [
+  "ENTRY"
+ ],
+ "bt_bb_v2_tx_set": [
+  "or@0x48[or a0,a0,a4]"
+ ],
+ "bt_bb_v2_version": [
+  "EXTERNAL:phy_printf"
+ ],
+ "bt_rx_gain_comp": [
+  "andi@0x2a[andi a0,a0,127]"
+ ],
+ "force_coex_timer11_bt_pti_v2": [
+  "or@0x18[or a0,a0,a5]"
+ ],
+ "force_coex_timer11_bt_v2": [
+  "ENTRY"
+ ],
+ "phy_printf": [
+  "EXTERNAL:phy_printf"
+ ],
+ "set_chan_freq_sw_start": [
+  "srli@0x42[srli a0,a0,0x10]"
+ ]
+}

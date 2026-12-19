@@ -1,0 +1,89 @@
+{
+ "about": "libbtbb (wave46) stub audit: stub results and out-parameters (evidence/c3-snowball-08/README.md)",
+ "bodies": 35,
+ "cases_graded": 420,
+ "direct_stub_calls": {
+  "bt_bb_gain_set": [
+   "bt_agc_gain_max"
+  ],
+  "bt_bb_set_max_gain": [
+   "bt_agc_gain_max"
+  ],
+  "bt_bb_set_rx_sense": [
+   "bt_bb_v2_rx_rssi_thresh"
+  ],
+  "bt_bb_tx_pwr_table_get": [
+   "bt_bb_get_tx_pwr_table"
+  ],
+  "bt_bb_v2_init_cmplx": [
+   "bt_bb_filter_sel",
+   "bt_bb_v2_rx_set",
+   "bt_bb_v2_tx_set",
+   "bt_bb_v2_version"
+  ],
+  "bt_bb_v2_rx_set": [
+   "bt_bb_corr_set",
+   "bt_bb_detect_set",
+   "bt_bb_dpo_set",
+   "bt_bb_gain_set",
+   "bt_bb_restart_set",
+   "bt_bb_rx_inter_opt",
+   "bt_bb_target_set",
+   "bt_bb_v2_recorrect",
+   "bt_bb_v2_rx_rssi_thresh",
+   "bt_rx_gain_comp"
+  ],
+  "bt_bb_v2_version": [
+   "phy_printf"
+  ],
+  "bt_get_channel_pwr_set": [
+   "force_coex_timer11_bt_pti_v2",
+   "force_coex_timer11_bt_v2"
+  ],
+  "bt_get_channel_pwr_unset": [
+   "force_coex_timer11_bt_pti_v2"
+  ],
+  "bt_set_chn": [
+   "set_chan_freq_sw_start"
+  ],
+  "coex_pti_print": [
+   "phy_printf"
+  ],
+  "ieee802154_set_rx_sense": [
+   "bt_bb_set_rx_sense"
+  ]
+ },
+ "direct_callees_result_use": {
+  "void (reconstructed C prototype)": [
+   "bt_agc_gain_max",
+   "bt_bb_corr_set",
+   "bt_bb_detect_set",
+   "bt_bb_dpo_set",
+   "bt_bb_filter_sel",
+   "bt_bb_gain_set",
+   "bt_bb_get_tx_pwr_table",
+   "bt_bb_restart_set",
+   "bt_bb_rx_inter_opt",
+   "bt_bb_set_rx_sense",
+   "bt_bb_target_set",
+   "bt_bb_v2_recorrect",
+   "bt_bb_v2_rx_rssi_thresh",
+   "bt_bb_v2_rx_set",
+   "bt_bb_v2_tx_set",
+   "bt_bb_v2_version",
+   "bt_rx_gain_comp",
+   "force_coex_timer11_bt_pti_v2",
+   "force_coex_timer11_bt_v2",
+   "phy_printf"
+  ],
+  "returns a value, never branched on": {
+   "set_chan_freq_sw_start": "tail-called by bt_set_chn (jr t1): the result goes back to bt_set_chn's caller"
+  }
+ },
+ "table_slot_calls_observed": {
+  "bt_bb_get_tx_pwr_table -> phyfun_slot_40": "12 cases; the result is stored into btbb_power_arr, and the body's only branch (0x3c, the power loop bound) does not depend on it"
+ },
+ "out_parameters": "no wave46 stub writes memory; the one pointer-taking callee (bt_bb_get_tx_pwr_table, from bt_bb_tx_pwr_table_get) is a tail call with no code after it",
+ "result": "no credited branch arm depends on a stub result or an out-parameter: no labels, no lowerings, no change",
+ "method": "retail relocations (direct calls), tools/stub_retsets.py (retsets.json), and a per-body grade with --case-edges recording every stub call and its result (the libwapi pilot's instrumentation, parameterised by callbacks module)"
+}
