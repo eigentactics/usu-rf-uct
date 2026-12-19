@@ -6409,7 +6409,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md). 0x102, 0x108: class A/B log
         # guards, review 26 (reviewer/omitted-by-proof.txt).
         "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 7 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
-        "sc_wifi_scan_done": {0x5e, 0x64, 0x1cc, 0x1d2, 0x244, 0x268, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 2 never executed; 11 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_wifi_scan_done": {0x5e, 0x64, 0x1cc, 0x1d2, 0x244, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
         # KISS_Find_channel_end (sc_airkiss.o): the 14 remaining edges are the seven log guards'
         #   `lw aX,0(g_osi_funcs_p)` / `beqz` (0x54, 0x10c, 0x15e, 0x190, 0x1ea, 0x2e2, 0x318) and
         #   `lw sN,332(aX)` / `beqz` (0x5a, 0x114, 0x164, 0x196, 0x1f0, 0x2e8, 0x31e). esp_wifi_init installs
