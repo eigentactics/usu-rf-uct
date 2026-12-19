@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """Compare the retail and removed SCANPROF scan profiles of one paired board round.
 
-Retail is the reference: only BSSIDs the rig controls are compared (the primary AP and,
+Retail is the reference: only BSSIDs the rig controls are compared (the firmware prints other BSSes
+without identity, as "other" records with their index, channel and RSSI) (the primary AP and,
 when the round ran it, the OWE-transition pair), because the real RF environment adds
 and drops other APs between scans. Per profile and controlled BSSID both images must
 agree on presence, SSID bytes, channel, authmode and ciphers. The eviction profile
@@ -22,6 +23,8 @@ import sys
 BEGIN = re.compile(r"SCANPROF begin profile=(\w+) type=(\w+) show_hidden=(\d) cap=(\d+) ssid_hex=([0-9a-f]*)")
 AP = re.compile(r"SCANPROF ap profile=(\w+) index=(\d+) bssid=([0-9a-f]{12}) ssid_hex=([0-9a-f]*) channel=(\d+) "
                 r"rssi=(-?\d+) authmode=(\d+) pairwise=(\d+) group=(\d+)")
+# A BSS that is not the rig's own: the firmware prints no identity, only its place, channel and RSSI.
+OTHER = re.compile(r"SCANPROF ap profile=(\w+) index=(\d+) other channel=(\d+) rssi=(-?\d+)")
 END = re.compile(r"SCANPROF end profile=(\w+) count=(\d+) records=(\d+) status=(\w+)")
 STATION = re.compile(r"SCANPROF station owe_enabled=(\d)(?: ssid_hex=([0-9a-f]*) status=(\w+))?")
 RETRY = re.compile(r"SCANPROF retry profile=(\w+) attempt=(\d+) previous_count=0")
@@ -52,6 +55,10 @@ def parse(path):
             current["aps"].append(dict(index=int(match[2]), bssid=mac(match[3]), ssid_hex=match[4],
                                        channel=int(match[5]), rssi=int(match[6]), authmode=int(match[7]),
                                        pairwise=int(match[8]), group=int(match[9])))
+        elif match := OTHER.fullmatch(line):
+            if current is None or match[1] not in profiles or profiles[match[1]] is not current:
+                raise ValueError(f"{path}: record outside its profile: {line}")
+            current["aps"].append(dict(index=int(match[2]), bssid=None, channel=int(match[3]), rssi=int(match[4])))
         elif match := END.fullmatch(line):
             if current is None or profiles.get(match[1]) is not current:
                 raise ValueError(f"{path}: unmatched end: {line}")

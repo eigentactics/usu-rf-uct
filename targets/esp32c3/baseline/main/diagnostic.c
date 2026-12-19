@@ -242,8 +242,50 @@ static void print_hex(const uint8_t *bytes, size_t length)
     }
 }
 
+/* Other BSSes' identities never leave the board: BEACON, STOCK and SCANPROF records print the
+ * BSSID, SSID and frame bytes only for the rig's own BSSes (C3_AP_BSSID, or one of the SSIDs this
+ * image was built for). Every other BSS is reported by channel (and, for scan profiles, by index and
+ * RSSI, which the eviction comparison ranks) without identity. */
+static const uint8_t own_bssid[6] = {C3_AP_BSSID_BYTES};
+static const char *const own_ssids[] = {
+    C3_AP_SSID, C3_PROBE_SSID,
+#ifdef C3_SCAN_PROFILES
+    C3_OWE_OPEN_SSID, C3_OWE_SSID,
+#endif
+};
+
+static bool own_bss(const uint8_t *bssid, const uint8_t *ssid, size_t ssid_len)
+{
+    if (memcmp(bssid, own_bssid, sizeof(own_bssid)) == 0) {
+        return true;
+    }
+    for (size_t i = 0; i < sizeof(own_ssids) / sizeof(own_ssids[0]); ++i) {
+        size_t len = strlen(own_ssids[i]);
+        if (len && len == ssid_len && memcmp(ssid, own_ssids[i], len) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* Count of other BSSes per channel (1..14; 0 for anything else), printed as one line per channel. */
+static void print_other_counts(const char *tag, const uint16_t counts[15])
+{
+    for (unsigned channel = 0; channel < 15; ++channel) {
+        if (counts[channel]) {
+            printf("%s other count=%u channel=%u\n", tag, counts[channel], channel);
+        }
+    }
+}
+
+static uint8_t channel_slot(unsigned channel)
+{
+    return channel >= 1 && channel <= 14 ? channel : 0;
+}
+
 static esp_err_t capture_beacons(void)
 {
+    uint16_t others[15] = {0};
     static beacon_t sample;
     const wifi_promiscuous_filter_t filter = { .filter_mask = WIFI_PROMIS_FILTER_MASK_MGMT };
     ESP_RETURN_ON_ERROR(esp_wifi_set_channel(C3_SCAN_CHANNEL, WIFI_SECOND_CHAN_NONE), "capture", "channel");
@@ -255,11 +297,23 @@ static esp_err_t capture_beacons(void)
     ESP_RETURN_ON_ERROR(esp_wifi_set_promiscuous(false), "capture", "disable");
 
     while (xQueueReceive(beacons, &sample, 0) == pdTRUE) {
+        // Management header (24) and fixed beacon fields (12), then the SSID element (id 0).
+        const uint8_t *ssid = NULL;
+        size_t ssid_len = 0;
+        if (sample.length >= 38 && sample.bytes[36] == 0 && 38u + sample.bytes[37] <= sample.length) {
+            ssid = sample.bytes + 38;
+            ssid_len = sample.bytes[37];
+        }
+        if (!own_bss(sample.bytes + 16, ssid, ssid_len)) {
+            others[channel_slot(sample.channel)]++;
+            continue;
+        }
         printf("BEACON channel=%u rssi=%d timestamp_us=%" PRIu32 " sig_len=%u frame_hex=",
                sample.channel, sample.rssi, sample.timestamp, sample.length);
         print_hex(sample.bytes, sample.length);
         putchar('\n');
     }
+    print_other_counts("BEACON", others);
     return ESP_OK;
 }
 
@@ -292,10 +346,13 @@ static esp_err_t print_stock_scan(uint16_t *found)
 #ifdef C3_COMPARE_AP_RECORD
     scan_record_reset();
 #endif
+    uint16_t others[15] = {0};
     for (uint16_t i = 0; err == ESP_OK && i < *found; ++i) {
         wifi_ap_record_t ap;
         err = esp_wifi_scan_get_ap_record(&ap);
-        if (err == ESP_OK) {
+        if (err == ESP_OK && !own_bss(ap.bssid, ap.ssid, strnlen((const char *)ap.ssid, sizeof(ap.ssid)))) {
+            others[channel_slot(ap.primary)]++;
+        } else if (err == ESP_OK) {
             fputs("STOCK bssid=", stdout);
             print_hex(ap.bssid, sizeof(ap.bssid));
             fputs(" ssid_hex=", stdout);
@@ -304,6 +361,7 @@ static esp_err_t print_stock_scan(uint16_t *found)
                    ap.primary, ap.rssi, ap.authmode, ap.pairwise_cipher, ap.group_cipher);
         }
     }
+    print_other_counts("STOCK", others);
 #ifdef C3_COMPARE_AP_RECORD
     if (err == ESP_OK && !scan_record_report()) {
         err = ESP_FAIL;
@@ -368,7 +426,10 @@ static esp_err_t scan_profile_retrying(const char *name, wifi_scan_config_t conf
     for (uint16_t i = 0; err == ESP_OK && i < count; ++i) {
         wifi_ap_record_t ap;
         err = esp_wifi_scan_get_ap_record(&ap);
-        if (err == ESP_OK) {
+        if (err == ESP_OK && !own_bss(ap.bssid, ap.ssid, strnlen((const char *)ap.ssid, sizeof(ap.ssid)))) {
+            printf("SCANPROF ap profile=%s index=%u other channel=%u rssi=%d\n", name, i, ap.primary, ap.rssi);
+            records++;
+        } else if (err == ESP_OK) {
             printf("SCANPROF ap profile=%s index=%u bssid=", name, i);
             print_hex(ap.bssid, sizeof(ap.bssid));
             fputs(" ssid_hex=", stdout);
