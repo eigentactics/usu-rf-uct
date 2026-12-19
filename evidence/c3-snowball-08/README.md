@@ -1046,5 +1046,11 @@ and others.
 **Correction to the round's classification:** `offchan_in_progress@lmac.o` was first counted as
 dead, because its ledger key carries a member suffix. It is linked under the shared name
 `offchan_in_progress`, and coverage credits the one hit to both it and libnet80211's whole
-`offchan_in_progress`. Which source the image holds needs its DWARF, so it is recorded as ambiguous
-and not promoted.
+`offchan_in_progress`. A rebuild of R1's source image (dummy PSK; deleted afterwards) settles it: the
+global `offchan_in_progress` comes from `offchan_in_progress.c` (wl_offchan.o's C), so the hit was
+libnet80211's.
+- lmac.o's copy is a local symbol in retail, linked here as `lmac_offchan_in_progress`.
+- Its only caller is `lmacTxFrame`, on frames with TX_DISCARD set. So it is not a no-caller body, and
+  it stays candidate.
+- `coverage_report.py` matches keys by name with the member suffix stripped, so it never looked up
+  the renamed symbol. The next round needs that mapping, or a JTAG breakpoint.

@@ -689,13 +689,14 @@
   ]
  },
  "method": "linked = symbol present in the source ELF (C3_LINK_GROUP pulls a replacement only when referenced); references = libpp/refscan.py over the 11 pinned archives (anchor- and addend-aware); ROM = esp32c3 rom*.ld and the rev0/rev3/rev101 ROM ELF symbol tables; ESP-IDF = grep -w over components/**/*.{c,h,S,ld,lf}, other chips' ROM ld excluded.",
- "correction": "first version listed offchan_in_progress@lmac.o under dead (its key carries a member suffix); it is linked under the shared name and its reach is ambiguous (see 'ambiguous').",
- "ambiguous": [
+ "correction": "first version listed offchan_in_progress@lmac.o under dead (key with a member suffix); it is linked as lmac_offchan_in_progress, has one real caller, and this round's hit was wl_offchan.o's copy (see 'resolved').",
+ "ambiguous": [],
+ "resolved": [
   {
    "key": "offchan_in_progress@lmac.o",
-   "member": "lmac.o",
-   "caller": "ieee80211_tx_mgt_cb",
-   "why": "coverage_report credits both offchan_in_progress (wl_offchan.o, whole; rate_helpers/offchan_in_progress.c) and offchan_in_progress@lmac.o (lmac.o; rate_helpers/lmac_offchan_in_progress.c) for the one entered function of that name; the image holds one definition, and which source supplied it needs the image's DWARF (the build outputs held the session PSK and were deleted). Not promoted; a rebuild of R1's source image settles it."
+   "result": "hit belongs to libnet80211 wl_offchan.o's offchan_in_progress (whole), not to lmac.o's copy",
+   "evidence": "R1's source image rebuilt with a dummy PSK (identical configuration otherwise; the linked definition does not depend on the PSK), then deleted: the global offchan_in_progress at 0x4201a7d2 is .text.offchan_in_progress from libmain(offchan_in_progress.c.obj) (map file; addr2line gives rate_helpers/offchan_in_progress.c:9). lmac.o's copy is a LOCAL symbol in retail lmac.o; its C is linked separately as lmac_offchan_in_progress (lmac_offchan_in_progress.c.obj, 0x42086fd4). coverage_report.py matches keys by name with the @member suffix stripped, so the single hit was credited to both keys.",
+   "lmac_copy": "not no-caller: retail lmac.o's only reference is a call from lmacTxFrame (.wifi0iram.23), made when the frame's TX_DISCARD flag is set (lmacTxFrame.c line 73-74); the candidate workloads' off-channel vendor action frame carries that flag. Whether it ran in these images cannot be read: coverage_report does not look up the renamed symbol and the serial logs were deleted with the PSK-bearing outputs. Stays candidate; a later round with the renamed symbol mapped (or a JTAG breakpoint) shows it."
   }
  ]
 }
