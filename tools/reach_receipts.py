@@ -15,7 +15,10 @@ makes that rule mechanical (ledger-reach-01, 2026-12-05):
                          leaf-campaign/audit.py to a linked call site of the entry's own source
                          object (any link-audit.json with observed_caller);
               override   C3_COVERAGE reach in a ROM-override image (rom_override.REACHED files),
-                         for the runs whose image SHA-256 the fixture records (OVERRIDE_RUNS).
+                         for the runs whose image SHA-256 the fixture records (OVERRIDE_RUNS);
+              jtag       the same, from a tools/rom-override/jtag_reach.py report (method
+                         "jtag-hardware-breakpoints": naked bodies COVER cannot see); only runs
+                         the report marks armed count.
             A bare caller address counts only inside the C3 mask ROM (0x40000000-0x4005ffff).
   classify  sort every "whole" entry: (a) reach shown (at least one observation above);
             (b) the evidence says reach was not shown (linked only, ROM-bound, stub, not linked);
@@ -39,7 +42,7 @@ BSSIDs, MACs, host names, IPs and local paths. check() scans for them:
 
   {"schema": "c3-reach-receipt/1", "ledger_key": KEY,
    "body": {"archive": NAME, "archive_sha256": HEX64, "member": M, "section": S, "offset": N},
-   "observations": [{"method": "coverage|trace|override|behavioural",
+   "observations": [{"method": "coverage|trace|override|jtag|behavioural",
                      "image_sha256": HEX64,        # the flashed application image (.bin)
                      "caller": NAME | "0x4..." ,   # ROM addresses only as bare hex
                      "site": "0x..." | null,       # call site, when the method records one
@@ -85,6 +88,12 @@ OVERRIDE_RUNS = {
     "evidence/rom-override-01/reached.json": {
         "r1": ("821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d", "rom-override-01/coverage-2/01.1", "pass"),
         "r2": ("821bc25b7f266bbed36f4502bdac56ea9cf204bcf50f22132af424085f39dd9d", "rom-override-01/coverage-2/02.1", "pass"),
+    },
+    # libphy A3: JTAG hardware breakpoints on the four naked ROM-bound bodies (jtag_reach.py report;
+    # image is the A3 coverage round's, evidence/c3-snowball-08/libphy/a3-cov-20261219T032531).
+    "evidence/c3-snowball-08/libphy/a3-jtag-20261219T054435/reached.json": {
+        "phyA_jtag": ("5c587f156ab85ba0bf5abbf316ccd6f83c075537db68e2805956672d39a8aa0b",
+                      "c3-snowball-08/libphy/a3-jtag-20261219T054435", "pass"),
     },
     "evidence/romov-cov-01/reached.json": {
         "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
@@ -132,6 +141,7 @@ OVERRIDE_RUNS = {
     },
 }
 # Fail-then-pass on hardware: only a call of this C can change the outcome (rom-override-02, Bug #57).
+JTAG_METHOD = "jtag-hardware-breakpoints"
 BEHAVIOURAL = {
     "evidence/rom-override-02/bt-reached.json": (
         "88af45293513310fd1f1a4d6fd8d26b017b53580c12b82780af23b1adc59535c", "rom-override-02/ble-board/run-10", "pass"),
@@ -143,7 +153,7 @@ NOT_LINKED = re.compile(r"ran an image that does not link this body")
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-METHODS = ("coverage", "trace", "override", "behavioural")
+METHODS = ("coverage", "trace", "override", "jtag", "behavioural")
 OBS_KEYS = {"method", "image_sha256", "caller", "site", "workload", "result", "date", "evidence"}
 # Optional observation key: a trace observation attributed by wrap_trace_report.py --tail-chains
 # (coordinator ruling 2026-12-17, evidence/c3-snowball-01) says so, so such receipts can be found.
@@ -245,6 +255,16 @@ def ambiguous_keys(entries, root=ROOT):
     return out
 
 
+def override_runs(report, runs):
+    """(method, the OVERRIDE_RUNS runs that count) for one rom_override.REACHED report. A
+    jtag_reach.py report gives "jtag" observations, and a run counts only if the report marks it
+    armed (its gdb log printed "C3JTAG armed": every breakpoint was set before the board ran)."""
+    if report.get("method") != JTAG_METHOD:
+        return "override", runs
+    marked = report.get("runs") or {}
+    return "jtag", {label: run for label, run in runs.items() if (marked.get(label) or {}).get("armed") is True}
+
+
 def collect(entries, root=ROOT, dates=None):
     """{ledger key: [observation]} from every committed board observation (see module doc)."""
     fixtures = Path(root) / "evidence"
@@ -332,7 +352,9 @@ def collect(entries, root=ROOT, dates=None):
                     add(key, observation("behavioural", image, row["caller"], None, workload, result,
                                          dates.get(path), path))
             continue
-        runs = OVERRIDE_RUNS[path]
+        # A REACHED file without OVERRIDE_RUNS (snowball-03 D2, snowball-07 coex-6) is board_reached
+        # evidence for rom_override.py only: it names no run image, so it gives no receipt.
+        method, runs = override_runs(report, OVERRIDE_RUNS.get(path, {}))
         for symbol, row in report.get("reached", report).items():
             key = keys.get((symbol, family))
             if not key or (symbol, family) in rom_override.HISTORICAL_REACHED:
@@ -342,7 +364,7 @@ def collect(entries, root=ROOT, dates=None):
                     continue
                 image, workload, result = runs[label[len("caller_"):]]
                 if valid_caller(caller):
-                    add(key, observation("override", image, caller, None, workload, result, dates.get(path), path))
+                    add(key, observation(method, image, caller, None, workload, result, dates.get(path), path))
     return found
 
 
