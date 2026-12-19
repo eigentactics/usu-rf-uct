@@ -195,7 +195,18 @@ class Machine:
         # (rv32-capacity wave41: ppTask's pp_default_event_handler, opt-in).
         self.entry_regs = tuple(regs)
         # Opt-in per-target bound (rv32 verify.py INSTRUCTION_BOUNDS); 500000 everywhere else.
-        cpu.emu_start(self.entry, STOP, count=getattr(self, "instruction_bound", 500000))
+        try:
+            cpu.emu_start(self.entry, STOP, count=getattr(self, "instruction_bound", 500000))
+        except uc.UcError:
+            # Opt-in fault outcome (rv32 verify.py FAULT_TARGETS): a hook recorded a load/store
+            # access fault in the NULL region. The run ends there: return value 0, a
+            # ("fault", kind, data address) marker appended to the call trace, and no
+            # preserved-register check. Without a recorded fault the error propagates as before.
+            fault = getattr(self, "fault_at", None)
+            if fault is None:
+                raise
+            return (0, bytes(cpu.mem_read(ARENA, ARENA_BYTES)),
+                    tuple(self.band_calls) + (("fault", fault[0], fault[1]),))
         # Opt-in hang outcome (rv32 verify.py HANG_TARGETS): a hook stopped the run at a self-jump
         # (an assert's `j .`). The run ends there: return value 0, a ("hang",) marker appended to
         # the call trace, and no preserved-register check (the frame never unwinds). Unset
