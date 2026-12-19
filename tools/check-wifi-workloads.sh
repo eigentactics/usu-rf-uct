@@ -78,6 +78,9 @@ reach=${C3_REACH_WORKLOADS:-OFF}
 # C3_PS_BCAST_PROBE=ON (with C3_REACH_WORKLOADS=ON): the reach phase runs only the modem-sleep
 # broadcast probe (tools/leaf-campaign/reach_workloads.c).
 ps_bcast=${C3_PS_BCAST_PROBE:-OFF}
+# C3_REACH_HOME_CHANNELS=ON (with C3_REACH_WORKLOADS=ON): the channel phase stays on channel 6 and
+# C3_SCAN_CHANNEL (bench radio rule).
+home_channels=${C3_REACH_HOME_CHANNELS:-OFF}
 # C3_ESPNOW_SWEEP=ON (with C3_REACH_WORKLOADS=ON): the reach phase runs only the ESP-NOW API sweep.
 espnow_sweep=${C3_ESPNOW_SWEEP:-OFF}
 # C3_LIGHT_SLEEP=ON (with C3_REACH_WORKLOADS=ON): the reach phase runs only the light-sleep phase; both
@@ -153,6 +156,7 @@ boardq_submit_args() {
     if [[ $candidates3 == ON ]]; then workload+=+cand3; fi
     if [[ $reach == ON ]]; then workload+=+reach; fi
     if [[ $ps_bcast == ON ]]; then workload+=+psbcast; fi
+    if [[ $home_channels == ON ]]; then workload+=+homech; fi
     if [[ $espnow_sweep == ON ]]; then workload+=+nowsweep; fi
     if [[ $light_sleep == ON ]]; then workload+=+lightsleep; fi
     if [[ -n $peer_sta || -n $peer_ap ]]; then workload+=+peer; fi
@@ -213,7 +217,7 @@ set_kconfig() {
 }
 common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$C3_AP_BSSID"
         -D "C3_PROBE_SSID=$probe_ssid" -D "C3_AP_PSK=$C3_AP_PSK" -D "C3_PROBE_PSK=$C3_PROBE_PSK"
-        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D "C3_OWE_BSSID=$C3_OWE_BSSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
+        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_REACH_HOME_CHANNELS=$home_channels" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D "C3_OWE_BSSID=$C3_OWE_BSSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
 registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
 mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")

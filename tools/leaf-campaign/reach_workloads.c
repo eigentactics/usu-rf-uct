@@ -212,7 +212,12 @@ static esp_err_t reach_channels(void)
     ESP_RETURN_ON_ERROR(reach_require_sta("before channels"), "reach", "mode");
     /* Passive, per-channel scans while associated: off-channel receive and return home. */
     unsigned seen = 0;
+#if defined(C3_REACH_HOME_CHANNELS)
+    /* Bench radio rule: only channel 6 besides the home channel. */
+    for (uint8_t ch = 6; ch <= 6; ch++) {
+#else
     for (uint8_t ch = 2; ch <= 6; ch++) {
+#endif
         wifi_scan_config_t scan = {.channel = ch, .scan_type = WIFI_SCAN_TYPE_PASSIVE,
                                    .scan_time.passive = 120};
         char what[32];
@@ -230,7 +235,11 @@ static esp_err_t reach_channels(void)
     REACH_CHECK(esp_wifi_disconnect(), "disconnect for channels");
     bool down = reach_wait(&reach_disconnected, 50);
     printf("CAND reach disconnected=%d\n", down);
+#if defined(C3_REACH_HOME_CHANNELS)
+    static const uint8_t channels[] = {6, C3_SCAN_CHANNEL};
+#else
     static const uint8_t channels[] = {2, 3, 4, 5, 6, C3_SCAN_CHANNEL};
+#endif
     for (unsigned i = 0; i < sizeof channels; i++) {
         char what[32];
         snprintf(what, sizeof what, "set channel %u", channels[i]);
