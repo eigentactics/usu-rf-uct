@@ -550,6 +550,60 @@ def w49_received_table_cases(name, base, arena):
         yield args, CaseMemory(bytes(mem))
 
 
+_W49_COUNTS = frozenset({0, 1, 3, 6, 12, 25, 50, 101})   # 101 and its in-place halvings
+
+
+def w49_received_header_cases(name, base, arena):
+    """sc_get_ssid_passwd over a received table whose header is band word 1 or 2 (C3 snowball 07).
+    Each received-table case (w49_received_table_cases) gives four cases. The header fields are
+    the ones sc_recv_completed writes together from the five received header bytes b40..b44
+    (0x262..0x2d6; again at 0x862..0x8d6): table+0xa3f/0xa40 = b40 & 0x7f / b40 >> 7,
+    +0xa3b/0xa3c = b41 & 0x7f / b41 >> 7, +0xa41/0xa42 = b42 & 0x7f / b42 >> 7, +0xa3a = b44,
+    +0xaf4 = (b44 >> 1) & 3; for band word 1 or 2, +0xa38 = 0xa3f + 0xa3b + 0xa41 (+16 for 2)
+    and +0xa3d = (0xa3b + 0xa41 + 16) & 0xf0. The case keeps the base's b40..b42 fields (masked
+    to their ranges) and b44's other bits and recomputes the rest for the band word. In the
+    argument's 312 entries each data word is set to 0x40 | (base word & 0x3f), a received length
+    sc_data_frame accepts (sc_pkg_save stores it: sc_recv_callback_broadcast 0x35e/0x4e0,
+    sc_recv_callback_ht40_ctrl 0x496); sc_decode_data reads only bits 0..5. Each count outside
+    101 and its halvings is set to 1.
+      1. band word 1, every group received;
+      2. band word 2, every group received;
+      3. band word 2, group n = (0xa3d + 4) // 5 + 2 (the first group the band-2 loop decodes,
+         sc_get_ssid_passwd 0x202/0x8c6) not received: its eight counts are 0 (a halving of 1);
+      4. band word 2, group n received with a wrong value: bit 0 of its first data word flipped.
+    Seeds g_config_data's table directly (header fields, data words and counts)."""
+    if name != "sc_get_ssid_passwd":
+        return
+    for args, memory in w49_received_table_cases(name, base, arena):
+        a0 = args[0] & 0xffffffff
+        for band, change in ((1, None), (2, None), (2, "lost"), (2, "wrong")):
+            mem = bytearray(memory)
+            tab = int.from_bytes(mem[8400:8404], "little") - arena
+            f = lambda o: mem[tab + o]  # noqa: E731
+            for o in (0xa3b, 0xa3f, 0xa41):
+                mem[tab + o] &= 0x7f
+            for o in (0xa3c, 0xa40, 0xa42):
+                mem[tab + o] &= 1
+            mem[tab + 0xa3a] = (f(0xa3a) & 0xf9) | band << 1
+            mem[tab + 0xaf4] = band
+            mem[tab + 0xa38] = (f(0xa3f) + f(0xa3b) + f(0xa41) + (16 if band == 2 else 0)) & 0xff
+            mem[tab + 0xa3d] = (f(0xa3b) + f(0xa41) + 16) & 0xf0
+            first = tab + 40 + 1248 * a0
+            for e in range(first, first + 1248, 4):
+                mem[e:e + 2] = (0x40 | mem[e] & 0x3f).to_bytes(2, "little")
+                if mem[e + 2] not in _W49_COUNTS:
+                    mem[e + 2] = 1
+            n = (f(0xa3d) + 4) // 5 + 2
+            group = [first + 4 * k for k in range(8 * n - 7, 8 * n + 1)]
+            assert group[-1] < first + 1248
+            if change == "lost":
+                for e in group:
+                    mem[e + 2] = 0
+            elif change == "wrong":
+                mem[group[0]] ^= 1
+            yield args, CaseMemory(bytes(mem))
+
+
 def _family_cases(fam, *args):
     import importlib
     return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
@@ -814,6 +868,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             yield from map(stub, w49_mode_cases(name, base, arena))
             yield from map(stub, w49_ht40_ctrl_cases(name, base))
             yield from map(stub, w49_received_table_cases(name, base, arena))
+            yield from map(stub, w49_received_header_cases(name, base, arena))
             yield from map(stub, sc_chain_cases(name, base, arena))
             yield from stub.twins   # in-domain twins of the out-of-table cases above
         else:
