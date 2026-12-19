@@ -461,7 +461,7 @@ static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
 /* Coordinator-approved image 1 (libpp reach, 2026-12-19): public APIs only. The promiscuous and CSI
  * callbacks only count; no frame contents, addresses or neighbour identities are printed. Radio:
  * channels 1 and 6 only (the SoftAP starts on 6 and follows the station to 1), ESP-NOW only to the
- * rig AP's own address on the home channel. */
+ * rig AP's own address on the home channel. Ends with the station reconnected in STA mode. */
 static volatile unsigned tw_pkts[4], tw_ampdu, tw_csi;
 static void tw_promisc_cb(void *buf, wifi_promiscuous_pkt_type_t type)
 {
@@ -560,17 +560,9 @@ static esp_err_t reach_targeted(const wifi_config_t *station, const uint8_t ap[6
     if (!reach_wait(&reach_connected, 1)) {
         ESP_RETURN_ON_ERROR(reach_reconnect("tw reconnect sta"), "reach", "sta reconnect");
     }
-    /* I: stop, deinit and re-initialise Wi-Fi, then reconnect (the phases after this one need it). */
-    REACH_CHECK(esp_wifi_disconnect(), "tw disconnect before deinit");
-    REACH_CHECK(esp_wifi_stop(), "tw stop");
-    REACH_CHECK(esp_wifi_deinit(), "tw deinit");
-    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
-    REACH_CHECK(esp_wifi_init(&init), "tw reinit");
-    REACH_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "tw reinit sta");
-    REACH_CHECK(esp_wifi_set_config(WIFI_IF_STA, (wifi_config_t *)station), "tw reinit config");
-    REACH_CHECK(esp_wifi_start(), "tw restart");
-    REACH_CHECK(esp_wifi_set_max_tx_power(40), "tw txpower cap after reinit");
-    return reach_reconnect("tw reconnect after reinit");
+    /* The Wi-Fi deinit/reinit step was dropped from image 1 (2026-12-19): the diagnostic's own init (nvs_enable 0,
+     * getter-pilot hooks) cannot be recreated here, and a failed reinit fails every later phase. */
+    return ESP_OK;
 }
 #endif
 
