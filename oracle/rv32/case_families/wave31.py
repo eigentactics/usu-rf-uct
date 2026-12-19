@@ -926,6 +926,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             # length 1600 less the header room), allocated and failing.
             (9, 0x00002000, 0, 0, 36, 1564, 0, alloc_buf),
             (9, 0x00002000, 3, 0, 36, 1564, 0, 0),
+            # wDev_IndicateFrame's type-7 copy of a frame spanning 3 RX descriptors:
+            # esf_buf_alloc(NULL, 7, ndesc * pTxRx[952]) with pTxRx[952] = 1600 (pp_attach), so
+            # len 4800 > 0xffb and 0x124 falls through to 0x128 (no guard word).
+            (7, 0, 0, 32, 0, 4800, 0, alloc_buf),
         ):
             d = pack("<IIBBHHHHI", 0, word1, btype, 0, 0, pad, cur, lim, 0)[:20]
             yield case((desc, length, src), [
