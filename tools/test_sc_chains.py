@@ -5,9 +5,11 @@ leave every other target unchanged (coordinator, 2026-12-18).
 
 - Hermetic: verify.build's retail_object / keep_real / extra_roots default to off, and only
   sc_pipeline.py passes them.
-- With uv and ESP-IDF (IDF_PATH): the pipeline selftest replays a real chain and rejects a
-  mutated state word, a chain step whose image stubs an archive body, a frame before sniffing
-  starts and an event for an unarmed timer.
+- With uv, ESP-IDF (IDF_PATH) and the generated oracle tables: the pipeline selftest replays a
+  real chain and rejects a mutated state word, a chain step whose image stubs an archive body, a
+  frame before sniffing starts and an event for an unarmed timer. A clean clone has no generated
+  tables: there tier 2's tools/check-case-pools.sh generates them, runs the same selftest and
+  replays every stored chain (oracle/rv32/sc_chains/*.json), so the replay is a fresh-clone gate.
 - Tier 3: receipts verify.py writes now are byte-identical (apart from the oracle_files hashes) to
   those of the oracle as it was just before the opt-ins, for wave49 and other families. Skips when
   other oracle files changed since."""
@@ -46,7 +48,10 @@ class BuildOptInsAreInert(unittest.TestCase):
         self.assertEqual(users, {"oracle/rv32/sc_pipeline.py"})
 
 
-@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH"), "needs uv and ESP-IDF v6.1.1 (IDF_PATH)")
+@unittest.skipUnless(shutil.which("uv") and os.environ.get("IDF_PATH")
+                     and (ROOT / "oracle/rv32/calleeargs_live.json").is_file(),
+                     "needs uv, ESP-IDF v6.1.1 (IDF_PATH) and the generated oracle tables; in a clean clone "
+                     "tier 2's tools/check-case-pools.sh runs this selftest and replays oracle/rv32/sc_chains")
 class ChainsReplayFailClosed(unittest.TestCase):
     def test_selftest(self):
         proc = subprocess.run(["uv", "run", "-q", "--script", str(PIPELINE), "selftest"], cwd=ROOT,

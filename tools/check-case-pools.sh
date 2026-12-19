@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-# Tier 2: generated case pools are reproducible. For each sample in oracle/case-pool-pins.json, run
+# Tier 2: generated case pools are reproducible, and stored libsmartconfig chains replay. For each sample in oracle/case-pool-pins.json, run
 # its generator with the seed and args case-manifest.json pins (an iteration budget, never a time
 # limit), twice, in fresh processes with PYTHONHASHSEED=0, into temporary directories, and require
 # both pools to equal the pinned sha256. Needs uv and ESP-IDF (the generators build retail and C).
@@ -31,6 +31,16 @@ need oracle/rv32/calleeargs_links.json oracle/rv32/table_links.py
 need tools/rom-survey/rom_tables.json tools/rom-survey/generate_rom_tables.py
 need tools/rom-survey/rom_functions.json tools/rom-survey/generate_rom_functions.py
 need tools/rom-survey/rom_exec.json tools/rom-survey/classify_rom_exec.py
+# libsmartconfig chains (oracle/rv32/sc_pipeline.py): the fail-closed selftest, then every stored
+# chain must replay to its stored capture (arena hash and argument registers). Runs here because
+# it needs the tables generated above, which a clean clone lacks.
+echo "check-case-pools: sc_pipeline selftest"
+uv run --quiet --script oracle/rv32/sc_pipeline.py selftest
+for chains in oracle/rv32/sc_chains/*.json; do
+    [[ -e $chains ]] || continue
+    echo "check-case-pools: replaying $chains"
+    uv run --quiet --script oracle/rv32/sc_pipeline.py verify --chains "$chains"
+done
 python3 - "$tmp" <<'PY'
 import hashlib, json, subprocess, sys
 from pathlib import Path
