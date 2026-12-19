@@ -18,7 +18,8 @@ makes that rule mechanical (ledger-reach-01, 2026-12-05):
                          for the runs whose image SHA-256 the fixture records (OVERRIDE_RUNS);
               jtag       the same, from a tools/rom-override/jtag_reach.py report (method
                          "jtag-hardware-breakpoints": naked bodies COVER cannot see); only runs
-                         the report marks armed count.
+                         the report marks armed count. Also JTAG_PLAIN_RUNS: jtag_reach.py --plain
+                         reports for plain linked C bodies COVER cannot instrument (normal image).
             A bare caller address counts only inside the C3 mask ROM (0x40000000-0x4005ffff).
   classify  sort every "whole" entry: (a) reach shown (at least one observation above);
             (b) the evidence says reach was not shown (linked only, ROM-bound, stub, not linked);
@@ -79,6 +80,16 @@ CLASSES = {
     "stub-bound": "b",                # the name is bound to 0: neither C nor ROM runs
     "not-linked-reach-unshown": "b",  # the cited board image did not link this C
     "reach-unclear": "c",             # linkage unknown or unrecorded, and no board observation
+}
+
+# JTAG reach of plain linked C bodies (jtag_reach.py --plain): flash bodies C3_COVERAGE cannot
+# instrument, breakpointed at their own entry in a normal (not ROM-override) image. Same shape as
+# OVERRIDE_RUNS; they give "jtag" observations, counted only for runs the report marks armed.
+JTAG_PLAIN_RUNS = {
+    "evidence/c3-snowball-08/libpp/jtag7-20261219T104525/reached.json": {
+        "jtag7": ("56ef80b3197f2995aa637655d83d8f525c39d7af871569a836086c68f0596c1d",
+                  "c3-snowball-08/libpp/jtag7-20261219T104525", "pass"),
+    },
 }
 
 # ROM-override reach files (rom_override.REACHED) and, per run label (the "caller_LABEL" key),
@@ -366,6 +377,24 @@ def collect(entries, root=ROOT, dates=None):
                 image, workload, result = runs[label[len("caller_"):]]
                 if valid_caller(caller):
                     add(key, observation(method, image, caller, None, workload, result, dates.get(path), path))
+    # jtag: plain linked bodies breakpointed at their own entry (JTAG_PLAIN_RUNS)
+    for path, registered in JTAG_PLAIN_RUNS.items():
+        if not (Path(root) / path).is_file():
+            continue
+        report = json.loads((Path(root) / path).read_text())
+        if report.get("method") != JTAG_METHOD or report.get("listing") != "plain":
+            continue
+        _, runs = override_runs(report, registered)
+        for symbol, row in report.get("reached", {}).items():
+            key = keys.get((symbol, "wifi"))
+            if not key:
+                continue
+            for label, caller in row.items():
+                if not label.startswith("caller_") or label[len("caller_"):] not in runs:
+                    continue
+                image, workload, result = runs[label[len("caller_"):]]
+                if valid_caller(caller):
+                    add(key, observation("jtag", image, caller, None, workload, result, dates.get(path), path))
     return found
 
 
