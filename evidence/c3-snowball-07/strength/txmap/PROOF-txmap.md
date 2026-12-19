@@ -4,6 +4,16 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Package 4: `ppMapTxQueue` returns only 0 or 1 to `ppTxPkt` (libpp `pp.o`)
 
+> **Lemma M withdrawn (2026-12-19, libpp gap audit, `evidence/c3-snowball-08/README.md`).**
+> `g_mesh_is_started` is written: `ieee80211_mesh_quick.o` (libnet80211) stores it through its
+> section anchor `.LANCHOR4` (`.dram1.2`). `ieee80211_mesh_quick_init` +0x164 stores 1, and
+> `ieee80211_mesh_quick_deinit` +0x80 stores 0; both are reached in domain from `esp_mesh_start`.
+> The scans behind the lemma resolved symbols only. Every statement below that `g_mesh_is_started`
+> is 0, never written, or excluded by lemma M is void. The infeasible sites resting on it are
+> withdrawn from `tools/infeasible_sites.json`.
+> ppTxPkt 0x16c and 0x1b0 are re-argued without the lemma in
+> `evidence/c3-snowball-08/libpp-gaps/PROOF-ppTxPkt.md` (M': the mesh callback stores only 0 or 1).
+
 Approved by independent review 12 (`../infeasible-review-12/REVIEW.md`); this version folds in its
 notes. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. It depends on lemma M
 (`g_mesh_is_started` is always 0; `../LEMMA-g_mesh_is_started.md`, review 09). The listing of the three

@@ -4,6 +4,14 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # C3 snowball 07, batch 4: counted-arm domain audit of the remaining partial libpp bodies
 
+> **Lemma M withdrawn (2026-12-19, libpp gap audit, `evidence/c3-snowball-08/README.md`).**
+> `g_mesh_is_started` is written: `ieee80211_mesh_quick.o` (libnet80211) stores it through its
+> section anchor `.LANCHOR4` (`.dram1.2`). `ieee80211_mesh_quick_init` +0x164 stores 1, and
+> `ieee80211_mesh_quick_deinit` +0x80 stores 0; both are reached in domain from `esp_mesh_start`.
+> The scans behind the lemma resolved symbols only. Every statement below that `g_mesh_is_started`
+> is 0, never written, or excluded by lemma M is void. The infeasible sites resting on it are
+> withdrawn from `tools/infeasible_sites.json`.
+
 The audit covers the 21 libpp bodies that were still `partial`, under the 2026-12-18 domain
 rulings: callee returns the real callee can produce, globals some in-domain writer stores,
 arguments from real callers including ROM patch-table callers, and received bytes.

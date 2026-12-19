@@ -877,3 +877,69 @@ reads a disassembly that is not tracked. Regenerate it with
     real outputs (0x32 in 26 cases, 0x36 in 14).
 - **Regrade:** all 293 bodies equal the ledger, with the labels and the model. The 293 receipts are
   re-recorded at the oracle commit. **No lowerings, no change.**
+
+## libpp gaps, batch 1: cases, proofs for review, and two withdrawn premises (2026-12-19)
+
+The open sites of libpp's 16 partial bodies were checked against the private libpp leads first. Arms
+that only a lead's trigger can reach are held (no tracked case; verify.py marks them "held
+(private); see coordinator"):
+- rcReachRetryLimit 0xa and 0x44;
+- hal_crypto_set_key_entry 0x3a;
+- ppRxFragmentProc 0x404.
+
+**Two premises turned out false.** Both came from symbol-only writer scans. Variables reached through
+a section anchor (`.LANCHORn`) were missed. Every writer claim here is now anchor- and addend-aware.
+- **`g_mesh_is_started` is written.** `ieee80211_mesh_quick.o` stores it through `.LANCHOR4`:
+  `ieee80211_mesh_quick_init` +0x164 stores 1 and `_deinit` +0x80 stores 0, reached from
+  `esp_mesh_start`. Review 09's lemma M is withdrawn.
+  - 12 infeasible sites are withdrawn: pm_allow_tx 0x18 0x22 0x2c 0x30 0x38; rcReachRetryLimit
+    0x9c 0xa4; pm_tbtt_process 0x14e; lmacSetTxFrame 0xa2 0xb2; ppTxPkt 0x16c 0x1b0.
+  - Mesh cases replace them where the arm is reachable.
+  - ppTxPkt 0x16c/0x1b0 are argued again without the lemma (M' below).
+  - `PROOF-started`'s lemma-M step (pm_coex_tbtt_process 0x7c, 0xf8, 0x11e) is marked for
+    re-argument.
+- **`g_offchan_packet_lifetime` is written.** `wl_offchan.o` `offchan_action_tx_req` stores the public
+  request's `wait_time_ms` through the section anchor (+0x22e).
+  - The ppProcessLifeTime 0x84 infeasible site (PROOF-offlife) is withdrawn, and the arm is cased.
+
+The lemma file, `strength/AUDIT.md`, audit-B/C/D, `PROOF-txmap` and `PROOF-started` carry a dated
+withdrawal note.
+
+**New in-domain cases:**
+- **lmacSetTxFrame (wave39):** trc NULL (0x148). Mesh on with mesh_quick_init's `lmacConfMib`+8
+  (768/1280): 0xa2 and 0xb2.
+- **esf_buf_alloc_dynamic (wave31):** a type-7 RX copy of a 3-descriptor frame, len 4800 (0x124).
+- **ppProcessLifeTime (wave41):** an off-channel action frame with lifetime 200 (0x84).
+- **pm_allow_tx and pm_tbtt_process (wave42):** mesh on. pm_allow_tx 0x18, 0x22, 0x2c and 0x30; mesh
+  twins with +468 clear for pm_tbtt_process 0x14e.
+
+**Proofs for review (`libpp-gaps/`):**
+- **`PROOF-lmacSetTxFrame.md`:** 6 sites. a1 provenance through the review-23 slot map (+232; the
+  ROM reader also passes 0). `lmacConfMib`+46: its only writer has no header, so it is not public
+  API (ruling 2026-12-17). 0x130: the local bit-22 re-test.
+- **`PROOF-ppTxPkt.md`:** 0x130 (every flash caller and both ROM +172 readers pass kick 1). 0x16c and
+  0x1b0 (M'): `ppMapTxQueue` returns 0/1 on every path. Its mesh callback,
+  `esp_mesh_quick_funcs`+0x80 = `esp_mesh_pm_tx_data_process`, stores only 0 or 1.
+- **`PROOF-ppCalTxAMPDULength.md`:** 0x46. Every caller, flash and the ROM +196 reader, tests the
+  frame's trc first.
+- **`PROOF-ppRxFragmentProc-0x66.md`:** every caller passes a dequeued frame it has already tested
+  non-NULL.
+- **`PROOF-hal_crypto_set_key_entry-0x5a.md`:** the copy buffer comes from `_wifi_malloc` → malloc
+  → TLSF, which aligns every allocation to 4 bytes.
+
+**Ledger (ledger_sync over the 852 bodies of wave31/39/41/42; receipts re-recorded at the oracle
+commit):**
+- **Lowered:** pm_allow_tx, strong → partial. 0x38 needs `g_mesh_is_root` to change between two
+  reads, which the coordinator has not ruled on.
+- **Raised branch coverage:** esf_buf_alloc_dynamic 7→8/11; lmacSetTxFrame 18→21/27; pm_allow_tx
+  1→5/6; pm_tbtt_process 12→13/18 (still strong); ppProcessLifeTime 5→6/8.
+
+**Left open:**
+- the review-25 provenance of ppEnqueueTxDone 0x0;
+- ppTxPkt's TID/AC sites;
+- esf_buf_alloc_dynamic 0x1d6 (the used-counter invariant);
+- the TX word0 writer scan for ppProcessLifeTime's two hang arms.
+
+**Dispositions to rule on:**
+- ppAddTimCount and wDev_IndicateAmpdu have no caller. The latter's active binding is a ROM `ret`.
+- ppResortTxAMPDU runs its ROM copy, so it belongs to the ROM-bound group (c).
