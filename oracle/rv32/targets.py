@@ -420,8 +420,24 @@ def w49_alloc_fail_cases(name, base, arena):
     - TOUCH_Init_guide_glob: pETGuideGlob and pCHListHead NULL; the first allocation (92 bytes)
       succeeds and the second (16) fails (wave49_callbacks.ALLOC_FAIL_* mask 0b10): stores 12(NULL)
       at +0x5e. Both globals are set and cleared only together (TOUCH_Init/Free_guide_glob), so
-      both NULL is the only real entry state."""
+      both NULL is the only real entry state.
+    - sc_wifi_scan_done (no fault; ordinary allocation failure): searched case 0 with the run's
+      second allocation failing (mask 0b10) reaches 0x268's NULL arm. That is the second
+      _wifi_calloc(92, 1) on the .L180 path (0x264): the body logs and returns (.L182) without
+      using the NULL. Which allocation is the n-th depends on the static state the earlier cases
+      leave (the body's own .bss flags), so the bit was found by replaying the verifier's case
+      list in order up to this case and trying each bit. Re-derive it if the cases before it
+      change."""
     import wave49_callbacks as w49
+    if name == "sc_wifi_scan_done" and base:
+        searched = list(searched_cases("sc_cases", name, base))
+        if searched:
+            args, memory = searched[0]
+            mem = bytearray(memory)
+            o = w49.ALLOC_FAIL_OFF
+            mem[o:o + 8] = w49.ALLOC_FAIL_MAGIC + (0b10).to_bytes(4, "little")
+            yield args, CaseMemory(bytes(mem))
+        return
     if name not in ("sc_init_sniffer_glob", "TOUCH_Init_guide_glob") or not base:
         return
     args, memory = base[0]

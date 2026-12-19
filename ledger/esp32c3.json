@@ -45227,7 +45227,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_wifi_scan_done.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 7 of 37 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "24/37",
+      "branch_coverage": "25/37",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_wifi_scan_done.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
