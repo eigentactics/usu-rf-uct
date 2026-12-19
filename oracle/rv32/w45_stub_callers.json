@@ -1,0 +1,141 @@
+{
+ "coex_bt_release": [
+  "coex_core_release"
+ ],
+ "coex_bt_request": [
+  "coex_core_request"
+ ],
+ "coex_core_disable": [
+  "coex_core_lock"
+ ],
+ "coex_core_enable": [
+  "coex_core_lock"
+ ],
+ "coex_core_lock": [
+  "coa_slot_16",
+  "coa_slot_24"
+ ],
+ "coex_core_pre_init": [
+  "coex_core_lock",
+  "coex_rom_osi_funcs_init",
+  "coex_schm_init"
+ ],
+ "coex_core_register_start_cb": [
+  "coex_core_lock"
+ ],
+ "coex_core_unlock.isra.0": [
+  "coa_slot_20",
+  "coa_slot_28"
+ ],
+ "coex_deinit": [
+  "coex_core_deinit"
+ ],
+ "coex_disable": [
+  "coex_core_disable"
+ ],
+ "coex_enable": [
+  "coex_core_enable"
+ ],
+ "coex_event_duration_get": [
+  "coex_core_event_duration_get"
+ ],
+ "coex_gpio_debug_matrix_init": [
+  "coex_hw_debug_matrix_init"
+ ],
+ "coex_init": [
+  "coex_core_init"
+ ],
+ "coex_pre_init": [
+  "coex_core_pre_init"
+ ],
+ "coex_pti_get": [
+  "coex_core_pti_get"
+ ],
+ "coex_pti_set": [
+  "coex_core_pti_set"
+ ],
+ "coex_register_wifi_channel_change_callback": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_change_phase": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_curr_period_get": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_curr_phase_get": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_curr_phase_idx_get": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_curr_phase_idx_set": [
+  "coex_schm_lock",
+  "coex_schm_unlock"
+ ],
+ "coex_schm_flexible_period_set": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_get_phase_by_idx": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_interval_get": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_interval_set": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_lock": [
+  "coa_slot_24"
+ ],
+ "coex_schm_process_restart": [
+  "coex_schm_change_phase"
+ ],
+ "coex_schm_register_callback": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_status_bit_clear": [
+  "coex_schm_lock",
+  "coex_schm_unlock"
+ ],
+ "coex_schm_status_bit_set": [
+  "coex_schm_change_phase",
+  "coex_schm_lock",
+  "coex_schm_unlock"
+ ],
+ "coex_schm_status_get": [
+  "coex_schm_lock"
+ ],
+ "coex_schm_timeout_process": [
+  "coex_schm_change_phase"
+ ],
+ "coex_schm_unlock": [
+  "coa_slot_28"
+ ],
+ "coex_wifi_channel_get": [
+  "coex_schm_lock",
+  "coex_schm_unlock"
+ ],
+ "coex_wifi_channel_set": [
+  "coex_schm_lock",
+  "coex_schm_unlock"
+ ],
+ "coex_wifi_release": [
+  "coex_core_release"
+ ],
+ "coex_wifi_request": [
+  "coex_core_request"
+ ],
+ "esp_coex_external_set": [
+  "ic_set_extern_coex"
+ ],
+ "ic_stop_extern_coex": [
+  "coex_core_disable"
+ ],
+ "phy_acquire_grant_protect": [
+  "coex_core_request"
+ ],
+ "phy_release_grant_protect": [
+  "coex_core_release"
+ ]
+}

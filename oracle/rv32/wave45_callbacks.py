@@ -262,3 +262,37 @@ def _out_write(cpu, arena, callback):
             if value in OUT_VALUES:
                 cpu.mem_write(cpu.reg_read(reg), struct.pack("<I", value))
             return
+
+# Results the real callees return (libcoexist stub audit, evidence/c3-snowball-08/libcoexist-stubs):
+# STUB_RETURNS from tools/stub_retsets.py over the pinned retail archives (exact sets of callees whose
+# result some caller reads); ADAPTER_RETURNS from ESP-IDF's esp_coex_adapter.c, whose semaphore
+# wrappers return xSemaphoreTake/Give[FromISR] (pdTRUE or pdFALSE). targets._w45_stub_domain labels
+# a case beyond domain when its body gets a result outside these sets (from the slot, or from its
+# SEQ sequence), or an OUTP woken = pdTRUE with a semaphore result other than pdTRUE (FreeRTOS sets
+# *pxHigherPriorityTaskWoken only when the operation succeeds and unblocks a task).
+STUB_RETURNS = {
+    "coex_core_deinit": frozenset({0x0}),
+    "coex_core_disable": frozenset({0x0, 0x103, 0xffffffff}),
+    "coex_core_enable": frozenset({0x0, 0x103, 0xffffffff}),
+    "coex_core_event_duration_get": frozenset({0x0, 0xffffffff}),
+    "coex_core_init": frozenset({0x0}),
+    "coex_core_lock": frozenset({0x0, 0x103, 0xffffffff}),
+    "coex_core_pre_init": frozenset({0x0, 0x101, 0xffffffff}),
+    "coex_core_pti_get": frozenset({0x0, 0x102}),
+    "coex_core_pti_set": frozenset({0x0, 0x102}),
+    "coex_core_release": frozenset({0x0, 0x102}),
+    "coex_core_request": frozenset({0x0, 0x102}),
+    "coex_hw_debug_matrix_init": frozenset({0x0}),
+    "coex_rom_osi_funcs_init": frozenset({0x0, 0x101}),
+    "coex_schm_change_phase": frozenset({0x0, 0x103, 0xffffffff}),
+    "coex_schm_init": frozenset({0x0, 0x101}),
+    "coex_schm_lock": frozenset({0x0, 0x103, 0xffffffff}),
+    "coex_schm_unlock": frozenset({0x0, 0x103, 0xffffffff}),
+    "ic_set_extern_coex": frozenset({0x0}),
+}
+ADAPTER_RETURNS = {
+    "coa_slot_16": frozenset({0, 1}),
+    "coa_slot_20": frozenset({0, 1}),
+    "coa_slot_24": frozenset({0, 1}),
+    "coa_slot_28": frozenset({0, 1}),
+}

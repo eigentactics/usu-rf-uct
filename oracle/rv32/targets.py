@@ -444,9 +444,11 @@ FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name: its family's cases, then any standing fuzzer-found cases
     (oracle/rv32/fuzz_cases/<name>.json), each a sparse byte diff on one of those cases."""
-    if TARGETS[name][3] in ("wave47", "wave48") and not (base_only or mesh_base_only):
-        # libwapi/libespnow stub audits: label out-of-table stub results, then their in-domain twins.
-        stub = (_w47_stub_domain if TARGETS[name][3] == "wave47" else _w48_stub_domain)(name, arena)
+    if TARGETS[name][3] in ("wave45", "wave47", "wave48") and not (base_only or mesh_base_only):
+        # libcoexist/libwapi/libespnow stub audits: label out-of-table stub results, then their
+        # in-domain twins.
+        stub = {"wave45": _w45_stub_domain, "wave47": _w47_stub_domain,
+                "wave48": _w48_stub_domain}[TARGETS[name][3]](name, arena)
         yield from map(stub, _cases_with_fuzz(name, arena, nvs, ic, case, mesh_base_only, base_only))
         yield from stub.twins
         return
@@ -525,6 +527,72 @@ def _w48_stub_domain(name, arena):
         twins.append((args, twin))
         cb, _, v = bad[0]
         return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+    label.twins = twins
+    return label
+
+
+def _w45_stub_domain(name, arena):
+    """As _w48_stub_domain, for wave45 (libcoexist). A result outside wave45_callbacks.STUB_RETURNS
+    (retail) or ADAPTER_RETURNS (ESP-IDF's semaphore wrappers) labels the case beyond domain, naming
+    callee and value; a callee the case sequences (SEQ mode) is checked on every sequenced value
+    instead of its slot. OUTP mode: woken = pdTRUE from _semphr_take/give_from_isr with a result other
+    than pdTRUE is labelled too (FreeRTOS sets *pxHigherPriorityTaskWoken only on success). Each
+    labelled case gets an in-domain twin with real results (as _w48_stub_domain; OUTP: result pdTRUE)."""
+    import json
+    import struct
+    from pathlib import Path
+    import domain_label
+    import wave45_callbacks as w45
+    tables = {**w45.STUB_RETURNS, **w45.ADAPTER_RETURNS}
+    called = json.loads((Path(__file__).resolve().parent / "w45_stub_callers.json").read_text()).get(name, [])
+    checks = [cb for cb in called if cb in tables]
+    seq_base = w45.SEQ_OFFSET
+    twins = []
+
+    def real_for(cb, v):
+        real = tables[cb]
+        nonzero = [r for r in real if r]
+        return min(nonzero) if v and nonzero else min(real)
+
+    def label(item):
+        args, memory = item
+        if not checks or domain_label.reason_of(memory):
+            return item
+        mem = bytearray(memory)
+        word = lambda off: struct.unpack_from("<I", mem, off)[0]
+        sequenced = {}
+        if word(seq_base) == w45.SEQ_MAGIC:
+            for slot in range(w45.SEQ_SLOTS):
+                entry = seq_base + 4 + slot * w45.SEQ_ENTRY
+                index, count = word(entry), word(entry + 8)
+                if index < len(w45.CALLBACKS) and count:
+                    sequenced[w45.CALLBACKS[index]] = [entry + 12 + 4 * i for i in range(min(count, w45.SEQ_VALUES))]
+        bad = []
+        for cb in checks:
+            offs = sequenced.get(cb) or [w45.RET_MAP[cb] - arena]
+            bad += [(cb, off, word(off)) for off in offs if word(off) not in tables[cb]]
+        outp = []
+        if word(w45.OUT_OFFSET) == w45.OUT_MAGIC:
+            for slot in range(w45.OUT_SLOTS):
+                index, woken = struct.unpack_from("<II", mem, w45.OUT_OFFSET + 4 + slot * 8)
+                cb = w45.CALLBACKS[index] if index < len(w45.CALLBACKS) else None
+                if cb in w45.OUT_PARAM and cb in checks and woken == 1:
+                    offs = sequenced.get(cb) or [w45.RET_MAP[cb] - arena]
+                    outp += [(cb, off, word(off)) for off in offs if word(off) != 1]
+        if not bad and not outp:
+            return item
+        for cb, off, v in bad:
+            mem[off:off + 4] = real_for(cb, v).to_bytes(4, "little")
+        for cb, off, _ in outp:
+            mem[off:off + 4] = (1).to_bytes(4, "little")
+        twin = CaseMemory(bytes(mem))
+        twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
+        twins.append((args, twin))
+        if bad:
+            cb, _, v = bad[0]
+            return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+        cb, _, v = outp[0]
+        return args, domain_label.label(memory, f"{cb} woken=pdTRUE with result {v:#x}: FreeRTOS sets woken only on success")
     label.twins = twins
     return label
 
