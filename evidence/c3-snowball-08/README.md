@@ -1101,9 +1101,9 @@ uninstrumented (startup-hang exclusions).
     registry: `pm_sleep` (from `pp_timer_sleep_delay`) and `pm_rx_data_process` (from
     `ppRxProtoProc`).
   - **Not hit (3):** `lmacProcessTxseckiderr` (a key-id error path), and the connectionless
-    wake-window and send-wake-null-on-channel bodies. The workload's `esp_restart` step reset the
-    chip mid-run, and hardware breakpoints do not survive a reset, so they were watched only up to
-    it.
+    wake-window and send-wake-null-on-channel bodies. A host-side USB core reset (gdb reset cause 21)
+    ended the armed window during the source run, so they were watched only up to it. That
+    correction is in `round.json`.
 
 Evidence: `libpp/jtag7-20261219T104525/` (`reached.json`, `round.json`, and the redacted
 `outcome.json`). README: libpp 551 whole / 369 candidate; total 2,650 / 5,671.

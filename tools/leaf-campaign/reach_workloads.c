@@ -454,6 +454,126 @@ static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
 }
 #endif
 
+#ifdef C3_TARGETED_WORKLOADS
+#ifndef C3_ESPNOW_SWEEP
+#include "esp_now.h"
+#endif
+/* Coordinator-approved image 1 (libpp reach, 2026-12-19): public APIs only. The promiscuous and CSI
+ * callbacks only count; no frame contents, addresses or neighbour identities are printed. Radio:
+ * channels 1 and 6 only (the SoftAP starts on 6 and follows the station to 1), ESP-NOW only to the
+ * rig AP's own address on the home channel. */
+static volatile unsigned tw_pkts[4], tw_ampdu, tw_csi;
+static void tw_promisc_cb(void *buf, wifi_promiscuous_pkt_type_t type)
+{
+    const wifi_promiscuous_pkt_t *pkt = buf;
+    if ((unsigned)type < 4) tw_pkts[type]++;
+    if (pkt && pkt->rx_ctrl.aggregation) tw_ampdu++;
+}
+static void tw_csi_cb(void *ctx, wifi_csi_info_t *info)
+{
+    (void)ctx; (void)info;
+    tw_csi++;
+}
+static void tw_now_sent(const esp_now_send_info_t *info, esp_now_send_status_t status) { (void)info; (void)status; }
+
+static esp_err_t reach_targeted(const wifi_config_t *station, const uint8_t ap[6], const uint8_t mac[6])
+{
+    /* G1: promiscuous RX of every type while the link carries traffic (AMPDU frames counted). */
+    memset((void *)tw_pkts, 0, sizeof tw_pkts); tw_ampdu = 0;
+    wifi_promiscuous_filter_t all = {.filter_mask = WIFI_PROMIS_FILTER_MASK_ALL};
+    REACH_CHECK(esp_wifi_set_promiscuous_rx_cb(tw_promisc_cb), "tw promisc cb");
+    REACH_CHECK(esp_wifi_set_promiscuous_filter(&all), "tw promisc filter all");
+    REACH_CHECK(esp_wifi_set_promiscuous(true), "tw promisc on");
+    unsigned up = reach_uplink(ap, mac, 200, 1500, 600);
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    REACH_CHECK(esp_wifi_set_promiscuous(false), "tw promisc off");
+    printf("CANDINFO reach tw promisc mgmt=%u ctrl=%u data=%u misc=%u ampdu=%u uplink=%u\n",
+           tw_pkts[0], tw_pkts[1], tw_pkts[2], tw_pkts[3], tw_ampdu, up);
+    /* G2: control frames through the public control filter. */
+    memset((void *)tw_pkts, 0, sizeof tw_pkts);
+    wifi_promiscuous_filter_t ctrl = {.filter_mask = WIFI_PROMIS_FILTER_MASK_CTRL};
+    wifi_promiscuous_filter_t ctrl_all = {.filter_mask = WIFI_PROMIS_CTRL_FILTER_MASK_ALL};
+    REACH_CHECK(esp_wifi_set_promiscuous_filter(&ctrl), "tw promisc filter ctrl");
+    REACH_CHECK(esp_wifi_set_promiscuous_ctrl_filter(&ctrl_all), "tw promisc ctrl filter");
+    REACH_CHECK(esp_wifi_set_promiscuous(true), "tw promisc ctrl on");
+    up = reach_uplink(ap, mac, 100, 1000, 600);
+    vTaskDelay(pdMS_TO_TICKS(1500));
+    REACH_CHECK(esp_wifi_set_promiscuous(false), "tw promisc ctrl off");
+    printf("CANDINFO reach tw ctrl frames=%u uplink=%u\n", tw_pkts[1], up);
+#ifdef CONFIG_ESP_WIFI_CSI_ENABLED
+    /* G3: CSI (count only). */
+    tw_csi = 0;
+    wifi_csi_config_t csi = {.lltf_en = true, .htltf_en = true, .stbc_htltf2_en = true, .ltf_merge_en = true,
+                             .channel_filter_en = true, .manu_scale = false, .shift = 0, .dump_ack_en = true};
+    REACH_CHECK(esp_wifi_set_csi_rx_cb(tw_csi_cb, NULL), "tw csi cb");
+    REACH_CHECK(esp_wifi_set_csi_config(&csi), "tw csi config");
+    REACH_CHECK(esp_wifi_set_csi(true), "tw csi on");
+    up = reach_uplink(ap, mac, 100, 1500, 600);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    REACH_CHECK(esp_wifi_set_csi(false), "tw csi off");
+    printf("CANDINFO reach tw csi=%u uplink=%u\n", tw_csi, up);
+#endif
+    /* B: ESP-NOW connectionless wake window under modem sleep, to the rig AP's address only. */
+    REACH_CHECK(esp_now_init(), "tw now init");
+    REACH_CHECK(esp_now_register_send_cb(tw_now_sent), "tw now send cb");
+    REACH_CHECK(esp_wifi_connectionless_module_set_wake_interval(100), "tw wake interval");
+    REACH_CHECK(esp_now_set_wake_window(50), "tw wake window");
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_MIN_MODEM), "tw ps min");
+    esp_now_peer_info_t peer = {.channel = 0, .ifidx = WIFI_IF_STA, .encrypt = false};
+    memcpy(peer.peer_addr, ap, 6);
+    REACH_CHECK(esp_now_add_peer(&peer), "tw now add peer");
+    static const uint8_t body[8] = "c3-tw-1";
+    for (int i = 0; i < 5; i++) {
+        REACH_SOFT(esp_now_send(ap, body, sizeof body), "tw now send");
+        vTaskDelay(pdMS_TO_TICKS(300));
+    }
+    vTaskDelay(pdMS_TO_TICKS(1500));
+    REACH_CHECK(esp_now_del_peer(ap), "tw now del peer");
+    REACH_CHECK(esp_now_deinit(), "tw now deinit");
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "tw ps none");
+    /* H: SoftAP on channel 6, then the station joins the rig AP on the home channel; the SoftAP
+     * follows it there (channel switch announcement). Only channels 6 and C3_SCAN_CHANNEL. */
+    REACH_CHECK(esp_wifi_disconnect(), "tw disconnect");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA), "tw apsta");
+    wifi_config_t softap = {0};
+    memcpy(softap.ap.ssid, C3_PROBE_SSID, sizeof C3_PROBE_SSID - 1);
+    softap.ap.ssid_len = sizeof C3_PROBE_SSID - 1;
+    softap.ap.channel = C3_SCAN_CHANNEL == 6 ? 1 : 6;
+    softap.ap.max_connection = 1;
+    if (sizeof C3_PROBE_PSK > 8) {
+        memcpy(softap.ap.password, C3_PROBE_PSK, sizeof C3_PROBE_PSK);
+        softap.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    } else {
+        softap.ap.authmode = WIFI_AUTH_OPEN;
+    }
+    REACH_CHECK(esp_wifi_set_config(WIFI_IF_AP, &softap), "tw softap config");
+    REACH_CHECK(esp_wifi_set_max_tx_power(40), "tw txpower cap apsta");
+    vTaskDelay(pdMS_TO_TICKS(800));
+    ESP_RETURN_ON_ERROR(reach_reconnect("tw reconnect apsta"), "reach", "apsta reconnect");
+    vTaskDelay(pdMS_TO_TICKS(1500));
+    uint8_t primary; wifi_second_chan_t second;
+    REACH_SOFT(esp_wifi_get_channel(&primary, &second), "tw channel");
+    printf("CAND reach tw apsta channel=%u\n", primary);
+    REACH_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "tw back to sta");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    if (!reach_wait(&reach_connected, 1)) {
+        ESP_RETURN_ON_ERROR(reach_reconnect("tw reconnect sta"), "reach", "sta reconnect");
+    }
+    /* I: stop, deinit and re-initialise Wi-Fi, then reconnect (the phases after this one need it). */
+    REACH_CHECK(esp_wifi_disconnect(), "tw disconnect before deinit");
+    REACH_CHECK(esp_wifi_stop(), "tw stop");
+    REACH_CHECK(esp_wifi_deinit(), "tw deinit");
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    REACH_CHECK(esp_wifi_init(&init), "tw reinit");
+    REACH_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "tw reinit sta");
+    REACH_CHECK(esp_wifi_set_config(WIFI_IF_STA, (wifi_config_t *)station), "tw reinit config");
+    REACH_CHECK(esp_wifi_start(), "tw restart");
+    REACH_CHECK(esp_wifi_set_max_tx_power(40), "tw txpower cap after reinit");
+    return reach_reconnect("tw reconnect after reinit");
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -482,6 +602,11 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
     if (err == ESP_OK) {
         err = reach_restart();
     }
+#ifdef C3_TARGETED_WORKLOADS
+    if (err == ESP_OK) {
+        err = reach_targeted(station, ap, mac);
+    }
+#endif
 #endif
     esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_CONNECTED, reach_on_event);
     esp_event_handler_unregister(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, reach_on_event);
