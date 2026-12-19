@@ -6,7 +6,7 @@
 The snowball 07 proofs' "only definition" and "only predecessor / entered only from" claims come
 from this tool:
 
-    python3 cfgq.py MEMBER.o FUNC [OFF:REG ...] [--preds OFF ...]
+    python3 cfgq.py MEMBER.o FUNC [OFF:REG ...] [--preds OFF ...] [--avoid OFF DST ...]
 
 - `OFF:REG` prints every definition of REG that reaches the instruction at OFF (before it runs),
   from review 05's rd.py `analyse()`:
@@ -20,6 +20,9 @@ from this tool:
   An instruction that ends the function (`ret`, a tail call) is no predecessor. Any indirect jump
   (`jr`/`jalr` through a register, not a call) in the function is reported as `INDIRECT@addr`,
   conservatively, for every OFF, since its targets are unknown.
+- `--avoid OFF DST ...` reports whether each DST is reachable from the function's entry without
+  passing OFF (so `False` means OFF dominates DST). An indirect jump on the way is reported, since its
+  targets are unknown and the answer is then not a proof.
 
 rd.py comes from RD (a file path); the default is the tracked review-05 copy. Needs
 riscv32-esp-elf-objdump and readelf on PATH. tools/test_cfgq.py checks a known fall-through
@@ -74,12 +77,51 @@ def preds(rd, member, func, target):
     return out
 
 
+def _cfg(rd, member, func):
+    ins, _labels = rd.disasm(member, func)
+    addrs = list(ins)
+    for a in addrs:
+        rd.semantics(ins[a], ins)
+    succ = {}
+    for k, a in enumerate(addrs):
+        i = ins[a]
+        nxt = addrs[k + 1] if k + 1 < len(addrs) else None
+        if i["exit"]:
+            succ[a] = []
+        elif i["indirect"]:
+            succ[a] = None
+        elif i["succ_kind"] == "jump":
+            succ[a] = [i["target"]]
+        elif i["succ_kind"] == "cbr":
+            succ[a] = [t for t in (i["target"], nxt) if t is not None]
+        else:
+            succ[a] = [nxt] if nxt is not None else []
+    return addrs, succ
+
+
+def reachable_avoiding(rd, member, func, avoid, dst):
+    """(reachable, indirect_seen): is dst reachable from entry without passing avoid?"""
+    addrs, succ = _cfg(rd, member, func)
+    seen, stack, indirect = set(), [addrs[0]], False
+    while stack:
+        a = stack.pop()
+        if a in seen or a == avoid:
+            continue
+        seen.add(a)
+        if succ[a] is None:
+            indirect = True
+            continue
+        stack += succ[a]
+    return dst in seen, indirect
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("member")
     ap.add_argument("func")
     ap.add_argument("queries", nargs="*", metavar="OFF:REG")
     ap.add_argument("--preds", nargs="*", default=[], metavar="OFF")
+    ap.add_argument("--avoid", nargs="+", default=[], metavar="OFF")
     a = ap.parse_args(argv)
     rd = load_rd()
     for q in a.queries:
@@ -87,6 +129,11 @@ def main(argv=None):
         print(f"{int(off, 16):#x} {reg}: {reaching(rd, a.member, a.func, int(off, 16), reg)}")
     for off in a.preds:
         print(f"preds of {int(off, 16):#x}: {preds(rd, a.member, a.func, int(off, 16))}")
+    if a.avoid:
+        avoid = int(a.avoid[0], 16)
+        for dst in a.avoid[1:]:
+            r, ind = reachable_avoiding(rd, a.member, a.func, avoid, int(dst, 16))
+            print(f"{int(dst, 16):#x} reachable from entry avoiding {avoid:#x}: {r} | indirect jump seen: {ind}")
 
 
 if __name__ == "__main__":

@@ -68,6 +68,14 @@ class CfgQuery(unittest.TestCase):
     def test_indirect_jump_is_reported(self):
         self.assertIn("INDIRECT@0x0", Q.preds(self.rd, self.obj, "g", 0x4))
 
+    def test_avoid_dominator(self):
+        # every path to 0xc passes 0x0; 0x8 does not dominate 0xc (0x4 branches round it)
+        self.assertEqual(Q.reachable_avoiding(self.rd, self.obj, "f", 0x0, 0xc), (False, False))
+        self.assertEqual(Q.reachable_avoiding(self.rd, self.obj, "f", 0x8, 0xc), (True, False))
+
+    def test_avoid_reports_indirect(self):
+        self.assertEqual(Q.reachable_avoiding(self.rd, self.obj, "g", 0x8, 0x4), (False, True))
+
     def test_reaching_definitions(self):
         defs = Q.reaching(self.rd, self.obj, "f", 0xc, "a0")
         self.assertEqual(sorted(d[1] for d in defs), ["0x0", "0x8"])
