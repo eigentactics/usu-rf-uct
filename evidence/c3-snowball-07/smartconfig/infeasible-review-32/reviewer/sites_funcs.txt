@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+      6 sc_airkiss.o [.text.KISS_Deal_with_ht20]: SnifGlob
+      3 sc_airkiss.o [.text.KISS_Find_channel_direct]: SnifGlob
+      3 sc_airkiss.o [.text.KISS_Find_channel_end]: SnifGlob
+      3 sc_airkiss.o [.text.KISS_Find_channel_trans]: SnifGlob
+      8 sc_airkiss.o [.text.KISS_Get_sequ_data]: SnifGlob
+      4 sc_broadcast.o [.text.sc_recv_callback_broadcast]: SnifGlob
+      2 sc_broadcast.o [.text.sc_recv_callback_broadcast]: SnifGlob+0x00000018
+      6 sc_esptouch.o [.text.TOUCH_Deal_with]: SnifGlob
+      3 sc_esptouch.o [.text.TOUCH_Find_sync_ht20_end.constprop.0]: SnifGlob
+      3 sc_esptouch.o [.text.TOUCH_Find_sync_ht20]: SnifGlob
+      3 sc_esptouch.o [.text.TOUCH_Find_sync_ht40]: SnifGlob
+      2 sc_esptouch_v2.o [.text.sc_get_ssid_passwd]: SnifGlob
+      2 sc_esptouch_v2.o [.text.sc_get_status]: SnifGlob
+      2 sc_esptouch_v2.o [.text.sc_pack_handle]: SnifGlob+0x00000010
+      8 sc_esptouch_v2.o [.text.sc_recv_completed]: SnifGlob
+      6 sc_esptouch_v2.o [.text.sc_recv_completed]: SnifGlob+0x00000018
+      2 sc_ht40.o [.text.ht40_scanning_sync_frame]: SnifGlob
+      2 sc_ht40.o [.text.ht40_scanning_sync_frame]: SnifGlob+0x00000018
+      3 sc_ht40.o [.text.sc_ht40_get_qos_auth_group_info]: SnifGlob
+      2 sc_ht40.o [.text.sc_recv_callback_ht40_ctrl]: SnifGlob
+     12 sc_ht40.o [.text.sc_recv_callback_ht40_ctrl]: SnifGlob+0x00000018
+      3 sc_sniffer.o [.text.esp_smartconfig_start_local]: .LANCHOR1
+      3 sc_sniffer.o [.text.esp_smartconfig_stop_local]: .LANCHOR1
+      2 sc_sniffer.o [.text.sc_add_bss]: .LANCHOR1
+      3 sc_sniffer.o [.text.sc_listen_next_channel]: .LANCHOR1
+      2 sc_sniffer.o [.text.sc_PackCallback]: .LANCHOR1
+      2 sc_sniffer.o [.text.sc_wifi_scan_done]: .LANCHOR1
+      2 sc_sniffer.o [.text.smartconfig_get_status]: .LANCHOR1

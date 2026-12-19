@@ -24,7 +24,9 @@ from this tool:
   passing OFF (so `False` means OFF dominates DST). An indirect jump on the way is reported, since its
   targets are unknown and the answer is then not a proof.
 
-rd.py comes from RD (a file path); the default is the tracked review-05 copy. Needs
+rd.py comes from RD (a file path). The default is the tracked review-05 copy,
+evidence/c3-snowball-07/smartconfig/logguards/tools/review-05/rd.py in this repository. A review
+bundle that ships cfgq.py must ship that file too, or set RD to it. Needs
 riscv32-esp-elf-objdump and readelf on PATH. tools/test_cfgq.py checks a known fall-through
 predecessor and an indirect jump.
 """
@@ -38,7 +40,12 @@ RD_DEFAULT = HERE.parents[1] / "logguards/tools/review-05/rd.py"
 
 
 def load_rd():
-    spec = importlib.util.spec_from_file_location("rd", os.environ.get("RD", str(RD_DEFAULT)))
+    path = os.environ.get("RD", str(RD_DEFAULT))
+    if not os.path.isfile(path):
+        raise SystemExit(f"cfgq.py: rd.py not found at {path}; it is tracked at "
+                         "evidence/c3-snowball-07/smartconfig/logguards/tools/review-05/rd.py "
+                         "(set RD to its path)")
+    spec = importlib.util.spec_from_file_location("rd", path)
     rd = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rd)
     return rd

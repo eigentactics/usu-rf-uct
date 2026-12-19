@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf
+# member sc_sniffer.o, section .text.esp_smartconfig_stop_local (offsets from function start)
+# basis: SnifGlob+20 (aligned 32-bit word) only ever holds 0, 1 or 3 -- independently confirmed
+esp_smartconfig_stop_local	0x286	fall-through (0x28a) infeasible; branch to 0x35a always taken
+esp_smartconfig_stop_local	0x31a	never executes (both outcomes); reachable only via 0x286 fall-through

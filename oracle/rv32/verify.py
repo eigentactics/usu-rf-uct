@@ -6372,6 +6372,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
         # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
         "sc_recv_completed": {0xd4, 0xda, 0x14c, 0x158, 0x15e, 0x1a2, 0x1ac, 0x1b4, 0x1bc, 0x2ba, 0x2dc, 0x2e8, 0x2ee, 0x330, 0x33c, 0x344, 0x350, 0x356, 0x404, 0x40c, 0x460, 0x472, 0x47c, 0x488, 0x490, 0x4c8, 0x4d4, 0x4da, 0x54a, 0x59c, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x758, 0x764, 0x76a, 0x7ae, 0x810, 0x816, 0x8ba, 0x8dc, 0x8e8, 0x8ee, 0x930, 0x93c, 0x944, 0x956, 0x95c, 0x9a6, 0x9b8, 0x9c2, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 32 never executed; 30 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x69a not counted. Review 33 approved PROOF-broadcast-slot-flag.md only
+        # conditionally: the NULL-g_config_data path (re-entrant log hook) faults first, and no fixture
+        # models the hook.
         "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
         # g_osi_funcs_p == NULL tests (0x56, 0xb6, 0x242, 0x288, 0x2fa, 0x340, 0x3a0) and
@@ -6380,7 +6383,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # log slot before smartconfig can start, and this body dereferences the table
         # unconditionally for its timer calls (0x16a), so NULL is outside the domain.
         "TOUCH_Find_sync_ht20_end.constprop.0": {0x56, 0x5c, 0xb6, 0xbc, 0x242, 0x248, 0x288, 0x28e, 0x2fa, 0x300, 0x340, 0x346, 0x3a0, 0x3a6},  # libsmartconfig: 14 one-way, not reached by fixture cases (no case_search.py config)
-        # sc_try_to_sync_pos (sc_broadcast.o), infeasible edges:
+        # sc_try_to_sync_pos: 0x10c and 0x14c proven infeasible, review 33
+        # (PROOF-sc_try_to_sync_pos-bounds.md); 0x120 and 0x1be proposed infeasible, pending review
+        # (PROOF-sc_try_to_sync_pos-paths.md). The notes below are from the initial import:
         # 0x10c: taken needs best_count (ra) > 8, but a candidate counts at most its 8 pending records.
         # 0x120: .L87 is reached only through .L81 from .L93, which runs for hint != -1 only via
         #        0x202 with s4 (relaxed) == 0 (relaxed with a hint goes to .L101), so s4 == 0 here.
@@ -6422,7 +6427,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "TOUCH_Find_sync_ht20": {0x1a2, 0x1d0, 0x1d6, 0x218, 0x310, 0x316, 0x396, 0x39c, 0x57c, 0x66a, 0x670, 0x6a8, 0x6ae, 0x742, 0x748, 0x798, 0x79e, 0x800, 0x806, 0x85c, 0x862, 0x8ac, 0x8b2, 0x90c, 0x912},  # libsmartconfig: 25 one-way, not reached by fixture cases (no case_search.py config)
         "TOUCH_Find_sync_ht40": {0x20c, 0x224, 0x22a, 0x308, 0x30e, 0x346, 0x34c, 0x388, 0x38e, 0x46e},  # libsmartconfig: 10 one-way, not reached by fixture cases (no case_search.py config)
         "esp_smartconfig_start_local": {0x1e, 0x24, 0x78, 0x7e, 0xb4, 0xba, 0xf6, 0xfc, 0x172, 0x178, 0x1c8, 0x1ce},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
-        "sc_ieee80211_data_extract": {0xb6, 0xea, 0xf2, 0x100, 0x106, 0x11a, 0x128, 0x12c, 0x138, 0x13e},  # libsmartconfig: 8 never executed; 2 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_ieee80211_data_extract": {0x138, 0x13e},  # libsmartconfig: 2 one-way, not reached by fixture cases (no case_search.py config)
         "sc_init_sniffer_glob": {0x34, 0x3e, 0x44},  # libsmartconfig: proven infeasible, review 27 (0x34 NULL re-check after a faulting store, FAULT_TARGETS case 12; 0x3e/0x44 only inside it)
         # KISS_Get_sequ_data: the six one-way edges are the g_osi_funcs_p == NULL and log-slot
         #   (+332) == NULL tests guarding its three log calls: `lw a5,0(a5)` (R_RISCV_LO12_I
@@ -6440,8 +6445,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "KISS_Init_Glob_Trans": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "TOUCH_Init_guide_glob": {0x64},  # libsmartconfig: proven infeasible, review 27 (NULL re-check after a faulting store, FAULT_TARGETS case 12)
         "TOUCH_v2_init_glob": {0x30},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
-        # libsmartconfig: 0x286 (never falls through) and 0x31a (not reached) proposed infeasible,
-        # PROOF-snifglob-state.md (SnifGlob+20 is never 2), pending review.
+        # libsmartconfig: 0x286 (never falls through) and 0x31a (not reached) proven infeasible,
+        # review 32 (SnifGlob+20 is in {0, 1, 3}, never 2; PROOF-snifglob-state.md).
         "esp_smartconfig_stop_local": {0x22, 0x28, 0x70, 0x76, 0x286, 0x31a},  # libsmartconfig: 1 never executed; 5 one-way, not reached by fixture cases (no case_search.py config)
         # ht40_scanning_sync_frame: 0xa2 (`bnez a4`, a4 = matched flag, `li a4,0` at 0x72, set only at 0x1ae
         #   after a match) needs two (index, qos) pairs with the same length in one call. The loop at .L20 (0x1ba)

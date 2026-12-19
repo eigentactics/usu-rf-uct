@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # sc_try_to_sync_pos 0x10c and 0x14c: loop-bounded counters
 
-Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3 `libsmartconfig.a`
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Approved by review 33
+(`../infeasible-review-33/`), with the overflow wording corrected below. Archive: the pinned C3 `libsmartconfig.a`
 (`sdk/c3-radio-archives.sha256`), member `sc_broadcast.o`. Offsets are from `sc_try_to_sync_pos`.
 
 ## Claim
@@ -46,8 +47,12 @@ The reaching definitions below are from review 05's `rd.py`.
   - a2 increases by 1 per pass (0x190), from s2 + 1.
   - 0x148 `blt s3,a2,1c2` leaves the loop as soon as a2 > s3.
   - So at 0x14c, a2 ≤ s3 ≤ s2 + 8 < s2 + 9 = t4, and `beq a2,t4` is never taken.
-  - The values involved are small: s2 is −1 (only on paths that avoid .L77, 0x1ae), a non-negative
-    position (0xe2..0xee), or a group start s0 ≥ 0 (0x1bc). So `s2 + 9` cannot overflow.
+  - Overflow (corrected after review 33). For arbitrary arguments, `s2 + 9` and `s3₀ + s2` can
+    wrap: an argument a4 = INT_MAX or INT_MIN+1 gives s2 = a4 − 8 near INT_MAX. The conclusion
+    holds either way. If s3 wraps negative, 0x148 exits at once. Otherwise t4 is negative while a2
+    stays positive and unwrapped (a2 < a0 ≤ 311, `sc_get_data_len`), so 0x150 exits first.
+  - With the real callers the question never arises: `sc_recv_callback_broadcast` passes a4 = −1
+    (0x2f4) or `sc_get_group_index`'s u8 (0x5c2), so s2 ≤ 247.
 
 ## Not claimed
 

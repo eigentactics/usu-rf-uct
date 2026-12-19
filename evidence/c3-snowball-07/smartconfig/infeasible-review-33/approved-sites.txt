@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Review 33 (independent reviewer). Archive libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf
+# member	function	offset	instruction	outcome-unreachable	note
+sc_broadcast.o	sc_try_to_sync_pos	0x10c	blt a4(=8),ra	taken	agree with author
+sc_broadcast.o	sc_try_to_sync_pos	0x14c	beq a2,t4(=s2+9)	taken	agree; author's "s2+9 cannot overflow" is false for arbitrary args but the conclusion holds (wrap argument in REVIEW.md)
+sc_broadcast.o	sc_recv_callback_broadcast	0x69a	bnez a3,4e8	taken	CONDITIONAL: valid only while the NULL-g_config_data case (hook stop-only, or a hook restart that does not re-allocate: alloc failure, non-v2 type, early start failure) stays outside the proof basis per the brief; osi+368 is _wifi_calloc, not _calloc_internal

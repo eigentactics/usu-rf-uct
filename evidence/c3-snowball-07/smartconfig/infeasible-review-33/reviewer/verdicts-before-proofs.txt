@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading ~/scratch/infeasible-review-33/proofs/
+Archive: ~/esp/esp-idf/components/esp_wifi/lib/esp32c3/libsmartconfig.a
+sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf (ESP-IDF v6.1.1)
+Members extracted to reviewer/ex/; disassembly with objdump -dr --no-show-raw-insn.
+
+A  sc_broadcast.o sc_try_to_sync_pos +0x10c  blt a4(=8),ra   never taken   AGREE
+   ra defs between the sc_get_data_len call (0x1e) and the memset call (0x1e0):
+   0x62 li ra,0 (each .L66 pass) and 0xba mv ra,a2 (only when a2>ra). a2 is
+   reset to 0 at 0x8a and incremented at most once per inner iteration (0xa0
+   or 0xd8); the inner loop runs t5=1..8 (exit at t5==s7==9, 0xaa) or leaves
+   early via 0xd0. So 0<=a2<=8 and 0<=ra<=8; no overflow possible. 0x10a is
+   reached only through 0x19e->0x1a0->0xfa->0xfc with ra unchanged.
+
+B  sc_broadcast.o sc_try_to_sync_pos +0x14c  beq a2,t4(=s2+9)  never taken   AGREE
+   .L77 (0x124) is the only setup; the loop back-edge 0x196 goes to 0x148.
+   s3 at setup in {8 (0x42), t5-1 (0xb2), 8 (0x1b8)}; t5-1 in [0,7] via the
+   0xd0 early exit and 8 via the 0xaa fall-through. So s3' = s3+s2 <= s2+8.
+   The body runs only with a2 <= s3' (0x148) and a2 < a0 <= INT_MAX (0x150),
+   so a2+1 never wraps; to reach a2 == s2+9 the 0x148 test sees s3' < a2 first.
+   If s2+9 or s3+s2 wraps (s2 = arg-8 can wrap for arg near INT_MIN, or be
+   near INT_MAX) then either s3' is negative (exit at first 0x148) or t4 is
+   negative while a2 stays positive and non-wrapping: still never equal.
+
+C  sc_broadcast.o sc_recv_callback_broadcast +0x69a taken arm  never reached
+   AGREE, CONDITIONAL on the NULL-base case being outside the proof basis
+   (caller instruction: stop-only is "not a proof basis either way").
+   - slot at 0x696 = s5 (pass index); 0x688 requires frame[20] (re-read via s3)
+     == s0 == zext(s5). X = frame[20] read at 0x26. s3 is never written or
+     passed to a callee (only loads through s3 in the whole function), and the
+     frame is sc_recv_callback's local (sp+8), so frame[20] == X. Slot == X.
+   - 0x3ca (.L152) has the single predecessor 0x344 (beqz on flag of base+20X+8).
+     Every block from 0x3ca to 0x696 is entered only from inside the region;
+     0x6a4's back edge goes to 0x332 where the flag is now 1 -> exits via 0x3a0.
+   - Stores in region (offsets from g_config_data base B, pass p in {0,1},
+     s11 in [1,263]): 0x3f4 +20X+7; 0x3fa +20X+10..11; 0x478 +20X+3;
+     0x4be/0x656/0x67e +1248p+4*s11+42; 0x4d4 +20p+6; 0x6c2 +20p+7;
+     sc_pkg_save (0x4e0) sh at +1248p+4*s11+40..41;
+     sc_try_to_replace_same_pos sh at +1248p+4*s11+40..41; sc_pkg_cmp,
+     sc_get_data_score, sc_get_data_len/sc_get_encode_len: no stores to B
+     (data_len: none at all). Stack stores irrelevant. None hits +8 or +28.
+     (0x6a0 itself is after the test.)
+   - 0x428 = osi->_log_timestamp (esp_log_timestamp, no hook). 0x45c =
+     osi->_log_write (esp_log_write_wrapper -> esp_log_writev -> app vprintf
+     hook). Hook stop+start from the Wi-Fi task: ieee80211_ioctl sees
+     current_task_is_wifi_task and calls ieee80211_ioctl_process inline;
+     esp_smartconfig_stop_local -> TOUCH_v2_free_glob frees and stores 0 to
+     g_config_data; esp_smartconfig_start_local -> TOUCH_v2_init_glob
+     allocates via osi+368 = _wifi_calloc (calloc) -> zeroed. NOTE author says
+     _calloc_internal (osi+352); the slot is actually _wifi_calloc (offsetof
+     computed from the v6.1.1 header). Both zero; no effect on the verdict.
+     Region re-reads the base at 0x46e, 0x488, 0x4aa (per pass) after the hook;
+     no base-derived register survives the hook (a6 reloaded at 0x4aa).
+   - GAP: stop+start does NOT always re-allocate. TOUCH_v2_init_glob is only
+     called for the ESPTOUCH_V2 type branch of start_local; start can fail
+     earlier (mode, disconnect, promiscuous errors); calloc can fail
+     (allocation failure is in domain). Each leaves g_config_data == NULL,
+     i.e. the stop-only case. With a non-faulting NULL model the 0x696 load
+     reads absolute 8/28 and the arm is reachable (my emulator shows it).
+     On hardware that is a NULL load/store fault ("fault first"). Per the
+     brief this case is not a proof basis either way; the author's bullet
+     should be restated as "stop+start that succeeds re-allocates zeroed;
+     every other hook outcome leaves NULL".
+   - Concurrency: RX path is ppTask -> ppProcessRxPktHdr -> pTxRx[944]
+     (registered by ppRegisterPromisRxCallback via esp_wifi_set_promiscuous_rx_cb
+     with sc_PackCallback) -> sc_pack_handle -> sc_sniffer_cb -> sc_recv_callback
+     -> sc_recv_callback_broadcast. esp_smartconfig_stop/start ->
+     esp_smartconfig_internal_* -> esp_wifi_ipc_internal(a1=1) ->
+     ieee80211_ioctl: from a non-Wi-Fi task pp_post(6) + wait on semaphore;
+     ieee80211_ioctl_process then runs on ppTask (s_wifi_task_hdl =
+     ic_get_pp_hdl()). Timer callbacks (sc_channel_timer_cb, restart_delay_cb,
+     sc_smartconfig_restart) also go through esp_wifi_ipc_internal. The only
+     public non-ipc toucher found, esp_smartconfig_get_rvd_data, only reads B.
+     Agree no concurrent writer of +8/+28.

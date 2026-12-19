@@ -8,6 +8,15 @@ Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3
 (`sdk/c3-radio-archives.sha256`), member `sc_broadcast.o` unless named. Offsets are from
 `sc_recv_callback_broadcast` unless named.
 
+**Status: for review, conditional.** Review 33 (`../infeasible-review-33/`) approved the argument only
+on condition that the NULL-`g_config_data` case stays outside the proof basis. The case arises when
+an application log hook (0x428/0x45c) stops smartconfig and the buffer is not reallocated: the hook
+doesn't restart it, or the restart fails early, the allocation fails, or the type isn't v2. Then the
+reload at 0x4aa gives NULL and the function faults at 0x4b6, before 0x69a. Under the review-27
+standard, a faults-first basis needs a fault-outcome case for that faulting path, and no fixture
+models the log hook. So 0x69a stays one-way and is not counted. It is listed with the re-entrant
+log-hook sites, and this proof applies once such a fixture exists.
+
 ## Claim
 
 | Site | Instruction | Outcome claimed unreachable |
@@ -84,9 +93,13 @@ by 1248 per loop pass (0x4ea).
   stop/start inside it runs inline (review 28: in domain).
   - `TOUCH_v2_free_glob` frees the buffer and stores NULL to `g_config_data` (0x82).
   - `TOUCH_v2_init_glob` allocates a new buffer only when the pointer is NULL (0x7a). It uses osi
-    slot 368, `_calloc_internal(0xb08, 1)` (`oracle/rv32/wave40_callbacks.py`).
-  - The region reloads the pointer at 0x4aa, so the flag read comes from a zeroed buffer and is 0.
-  - A hook that stops without restarting: held (private); see coordinator.
+    slot 368, `_wifi_calloc(0xb08, 1)`, which zeroes the buffer. (Slot 352 is `_calloc_internal`;
+    review 33 corrected the slot name.)
+  - The region reloads the pointer at 0x4aa, so if the restart reallocates, the flag read comes from a
+    zeroed buffer and is 0.
+  - The proof does not cover a restart that leaves the pointer NULL (a hook that only stops, or a
+    restart that fails early, fails to allocate, or is not v2). That path faults at 0x4b6, before
+    0x69a. See "Status" above.
 
 ## 5. Conclusion
 
@@ -111,5 +124,5 @@ At 0x696 the byte read is entry X's flag. It was 0 at 0x340 and nothing writes i
     # expected (+7..+9 lines): the +8 writers 0x30a, 0x39c, 0x6a0, sc_try_to_replace_same_pos 0x68 and
     # sc_try_to_sync_pos 0x1d0 (sb zero) with its 36-byte memset 0x1e4; +7 stores 0x3f4, 0x6c2 (in §3),
     # 0x5e0 and sc_is_sync_frame 0xd6. sc_try_to_sync_pos, 0x5e0 and sc_is_sync_frame are not on the
-    # region's paths: sc_try_to_sync_pos is called at 0x2f4 (before .L168) and 0x5c2 (after the loop
-    # exits at 0x4f2); no path from 0x3ca to 0x696 passes either.
+    # region's paths: sc_try_to_sync_pos is called at 0x2f4 (before .L168) and 0x5c2 (on the
+    # group-frame branch 0x294 -> .L147 -> .L159); no path from 0x3ca to 0x696 passes either.
