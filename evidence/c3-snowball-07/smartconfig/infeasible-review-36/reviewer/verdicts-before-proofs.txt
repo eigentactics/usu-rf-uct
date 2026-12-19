@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdicts written BEFORE reading proofs/ (2026-12-19).
+Archive: libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf (all 17 pinned archives verified against analysis/c3-radio-archives.sha256).
+
+SITE A  sc_ht40.o ht40_scanning_sync_frame +0xa2 (bnez a4,.L12)   VERDICT: AGREE (infeasible)
+  - Tables: sc_fixed_offset = sc_esptouch_v2.o .rodata.sc_fixed_offset (flags A, no W), bytes 24 24 2c 2c 38 38 34 34 38 34;
+    sc_sync_frame = sc_broadcast.o .rodata.sc_sync_frame (flags A), first halfword 0x0418.
+  - Anchor-aware writer scan: every relocation in all 8 libsmartconfig members against sc_fixed_offset, sc_sync_frame,
+    their section symbols, and .LANCHOR0 of sc_broadcast.o (which is .rodata.sc_sync_frame): only loads
+    (sc_is_sync_frame, ht40_scanning_sync_frame, sc_ht40_get_qos_auth_group_info). No relocation against either symbol in
+    any other pinned archive (17-archive grep). No data relocation stores the address anywhere. No linker fragment moves them.
+  - Loop: s7 in {1,0} x s2 in {3,2,1,0}; value = lbu fixed[2*s2] + lhu sync[0] + 2*s7, compared to a2 at 0x1cc.
+    Values {1102,1106,1094,1086,1100,1104,1092,1084}: 8 distinct. Guard window (164,1102].
+  - Found flag a4: li a4,0 at 0x72, set only by li a4,1 at 0x1ae (reached after every match, via either arm of 0xa2);
+    no other write to a4 between 0x72 and the first arrival at 0xa2. fixed[] reloaded each iteration but has no writer.
+  - Exhaustive simulation over len in the guard window: max 1 match per call -> 0xa2 never taken.
+  - Control: 3 mutants (exact dup; cross-s7 dup fixed[2]=fixed[0]+2; fixed[6]=fixed[4]) each flagged REACHABLE.
+
+SITE B1 sc_sniffer.o sc_wifi_scan_done +0x244 (beqz a5,.L184)      VERDICT: AGREE (infeasible), with corrections to the argument
+SITE B2 sc_sniffer.o sc_wifi_scan_done +0x2ae (beqz a5,.L179)      VERDICT: AGREE (infeasible), with corrections to the argument
+  §1 (CFG): AGREE. .L177 (0x196) is reached only from 0x13a (bnez head->next). Between 0x13a and the reload at 0x238
+     only: two byte stores to .LANCHOR7/.LANCHOR8 (sScanTime/sScanTimeMax), _wifi_calloc(1,92) (OSI +368), memcpy into the
+     fresh node. Calloc failure exits via .L182 (tail sc_smartconfig_restart) before any insert. Second insert follows
+     first; at 0x2a6 head->next == node1 (nonzero) by the store at 0x240, so 0x2ae needs a writer between 0x240 and 0x2a6.
+  §2 (writers of head+88): DISAGREE AS WORDED, non-fatal. pAPListHead = .LANCHOR3 (.bss.pAPListHead), tail = .LANCHOR6.
+     Other stores to a list node's +88 exist: sc_init_sniffer_glob+0x2e (new head ->next = 0) and sc_add_bss+0xea
+     (tail->next = node, which writes head+88 when tail == head, i.e. first add after init). sc_free_sniffer_glob frees
+     every node, head included. None is called from inside the window; they matter only if they could run concurrently,
+     which is §3.
+  §3 (task context): AGREE WITH THE CONCLUSION under the stated domain (public APIs), DISAGREE WITH THE EVIDENCE.
+     - All smartconfig stop/free: sc_free_sniffer_glob <- esp_smartconfig_stop_local only, which is addr-taken only by
+       esp_smartconfig_internal_stop -> esp_wifi_ipc_internal -> ieee80211_ioctl: posts to ppTask (pp_post 6) unless
+       current_task_is_wifi_task, in which case it runs synchronously on ppTask.
+     - sc_wifi_scan_done is invoked only as the g_scan->60 callback from scan_done (direct, or via
+       scan_done_restore_mac_wrapper). scan_done is reached from scan_next_channel/scan_op_end/scan_start AND indirectly from
+       chm_cancel_op (lock cb g_chm+28 set by chm_acquire_lock in scan_start), chm_end_op (op cb), and
+       pm_offchan_execute_ready_cb (g_offchan_ready_cb = scan_start_handler / scan_enter_oper_channel_handler / offchan
+       handlers). Reverse closure with those edges: 226 functions; all 87 roots classified (ipc handlers via
+       ieee80211_ioctl/esp_wifi_ipc_internal; g_timer_info/g_pp_timer_info tables dispatched by
+       ieee80211_timer_do_process / pp_timer_do_process on ppTask after OSI timer cb -> ieee80211_timer_process -> pp_post;
+       tx-done cbs via ppProcTxCallback (ppTask; MAC ISR wDev_ProcessFiq only posts, ROM and lib versions);
+       rx cbs; mesh quick funcs invoked from ppTask code or ioctl; ROM pp_wdev_funcs/net80211_funcs slot users are ROM
+       copies of ppTask functions; 3 unreferenced dead roots).
+     - The one exception: cnx_obss_scan_timeout is registered by cnx_start_obss_scan directly with OSI _timer_setfn
+       (-> ets_timer_setfn -> esp_timer, ESP_TIMER_TASK dispatch), so it runs on the esp_timer task, NOT ppTask, and calls
+       cnx_obss_scan -> scan_cancel -> chm_cancel_op -> (lock cb) scan_done -> sc_wifi_scan_done with no ipc.
+       It is gated by g_ic+572 bit0 (g_ic is .bss), whose only writer is wifi_ioctl_ht2040_set, reachable only through
+       esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX) (esp_private/wifi.h; no IDF caller sets it). With public
+       APIs only, the timer is never armed. backwalk.py itself prints this root; a "ppTask-only" premise must rule it out
+       explicitly. If esp_private APIs are counted in domain, §3's premise is FALSE.
+     - IDF C entry into the closure: only wpa_deauthenticate -> esp_wifi_deauthenticate_internal (direct, no ipc), whose
+       callers (wpa_supplicant_process_1_of_4/3_of_4/1_of_2 via wpa_sm_rx_eapol, eapol_txcb) run on ppTask; EAP task only
+       runs EAP-method code; pmksa free cb has deauth compiled out under ESP_SUPPLICANT.
+  Tool caveat: backwalk.py drops address-taken uses of any function that also has a direct caller, ignores data
+     relocations, and models none of the indirect edges above; a ppTask-only conclusion from it alone would be unsound.
+  Control: planted esp_wifi_planted_set_ps_now -> pm_offchan_execute_ready_cb (assembled object added as an extra archive)
+     shows up as a new unclassifiable ROOT in the closure (no ipc/timer/table registration) -> flagged.

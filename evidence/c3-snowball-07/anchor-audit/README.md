@@ -43,7 +43,7 @@ tools. It needs no retail archive.
 On the retail archives the positive control is `g_offchan_packet_lifetime`: `anchordiff.py` reports
 exactly the three `wl_offchan.o` stores above as hidden.
 
-    A=$(awk -v r="$IDF_PATH" '{print r"/"$2}' sdk/c3-radio-archives.sha256 | grep -v log_compressed)
+    A=$(awk -v r="$IDF_PATH" '{print r"/"$2}' sdk/c3-radio-archives.sha256)
     python3 evidence/c3-snowball-07/anchor-audit/anchordiff.py g_offchan_packet_lifetime \
         --nvsscan evidence/c3-snowball-07/smartconfig/infeasible-review-29/reviewer/tools/nvsscan.py --archives $A
 

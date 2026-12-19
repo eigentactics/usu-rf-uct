@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+0 ampdu_dispatch
+4 cnx_node_search
+8 ampdu_dispatch_as_many_as_possible
+12 ampdu_dispatch_movement
+16 ampdu_dispatch_all
+20 ampdu_dispatch_upto
+24 ieee80211_ampdu_start_age_timer
+28 ic_reset_rx_ba
+32 ieee80211_set_tx_pti
+36 esp_wifi_get_mode
+40 wifi_ant_update_empty_func
+44 wifi_rf_phy_enable
+48 wifi_rf_phy_disable
+52 wifi_log
+56 ieee80211_pwrsave
+60 ieee80211_gettid
+64 wifi_get_macaddr
+68 ieee80211_crypto_encap
+72 ieee80211_align_eb
+76 ieee80211_ampdu_request
+80 sta_recv_ctl
+84 ieee80211_set_tx_desc
+88 sta_input
+92 ieee80211_ampdu_reorder
+96 ieee80211_crypto_decap
+100 ieee80211_decap
+104 sta_rx_eapol
+108 ieee80211_decap_amsdu
+112 ic_ebuf_recycle_rx
+116 sta_bip_check
+120 sta_recv_mgmt
+124 sta_recv_ctl

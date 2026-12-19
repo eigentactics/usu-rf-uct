@@ -71,7 +71,7 @@ def main():
                 continue
             for d in defs:
                 arch = next(x for x in a.archives if os.path.basename(x) == d["archive"])
-                wd = os.path.join(tmp, d["archive"])
+                wd = os.path.join(tmp, f"{len(os.listdir(tmp)):02d}-{d['archive']}")
                 os.makedirs(wd, exist_ok=True)
                 subprocess.run(["riscv32-esp-elf-ar", "x", os.path.abspath(arch), d["member"]], cwd=wd, check=True)
                 dis = os.path.join(wd, d["member"] + ".dis")

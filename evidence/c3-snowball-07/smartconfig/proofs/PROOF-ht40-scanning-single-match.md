@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 
 Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3 `libsmartconfig.a`
 (`sdk/c3-radio-archives.sha256`), member `sc_ht40.o`. Offsets are from `ht40_scanning_sync_frame`.
-For review.
+Approved by review 36 (`../infeasible-review-36/`).
 
 ## Claim
 
@@ -67,4 +67,4 @@ concurrency premise: everything the argument uses is registers, the function's o
     riscv32-esp-elf-objdump -s -j .rodata.sc_fixed_offset sc_esptouch_v2.o
     python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/cfgq.py sc_ht40.o ht40_scanning_sync_frame \
         a2:a4 1cc:s8 1c0:a3 1c8:a3 ba:s7 1ba:s0 1ba:s2 --preds 94 19e 1b0 1ba 80
-    python3 <repo>/evidence/c3-snowball-07/anchor-audit/anchorrefs.py sc_fixed_offset sc_sync_frame --archives <the 16 pinned archives>
+    python3 <repo>/evidence/c3-snowball-07/anchor-audit/anchorrefs.py sc_fixed_offset sc_sync_frame --archives <the 17 pinned archives>

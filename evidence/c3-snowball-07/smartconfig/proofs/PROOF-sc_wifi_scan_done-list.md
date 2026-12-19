@@ -8,8 +8,9 @@ Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3
 (`sdk/c3-radio-archives.sha256`), member `sc_sniffer.o`. Offsets are from `sc_wifi_scan_done`
 unless named.
 
-**Status: for review.** The task premise (§3) was settled on 2026-12-19, after an earlier draft
-left the deferred off-channel path open.
+**Status:** approved by review 36 (`../infeasible-review-36/`), with §2 and §3 amended as the review
+required: two more writers of head+88, and the esp_timer OBSS-scan root stated as the domain
+boundary.
 
 ## Claim
 
@@ -49,7 +50,13 @@ default sdkconfig (§3). No restriction on scan results, arguments or callee ret
 `sc_sniffer.o`. Review 29's `nvsscan.py`, with `LO, HI = 88, 92`, follows the head pointer
 (`--alias pAPListHead=g_wifi_nvs`, plus `.LANCHOR3` in `sc_sniffer.o`) over every libsmartconfig
 member:
-- **Stores to head+88.** Only this function's two inserts, 0x240 and 0x2aa.
+- **Stores to head+88.** This function's two inserts (0x240, 0x2aa), plus two found by review 36:
+  - `sc_init_sniffer_glob` +0x2e, `newhead->next = 0`. It runs only at start, before the scan
+    callback can be registered.
+  - `sc_add_bss` +0xea, `tail->next = node`, when `pAPListTral == head`, as it is right after init
+    (`sc_init_sniffer_glob` +0x90). `sc_add_bss` runs only in this function's scan-list loop, before
+    0x138 (below).
+  Neither runs in the window from 0x13a to the inserts.
 - **Escapes of the head pointer.**
   - `sc_init_sniffer_glob` 0x90 and this function's 0xe8 store it into `pAPListTral`, the tail
     through which `sc_add_bss` links nodes.
@@ -62,47 +69,42 @@ member:
   `memcpy`s into the fresh nodes (0x230, 0x29a), and the log calls on the NULL paths, which return.
   None reaches a writer of the list.
 
-## 3. Serialisation
+## 3. Serialisation (in domain)
 
-`sc_wifi_scan_done` runs only on the Wi-Fi task (ppTask).
-- It is the callback `sc_system_init_done` passes to `esp_wifi_promiscuous_scan_start`. That sends
-  it through `ieee80211_ioctl`, and `scan_start` +0xdc stores it in `g_scan`+60. `scan_done` +0x14
-  loads it, and +0x1c8 calls it.
-- `scan_done` is reached only from `scan_start`, `scan_next_channel` and `scan_op_end`, and through
-  `chm_acquire_lock`.
-- libnet80211 timer callbacks only `pp_post` through `ieee80211_timer_process`. Their handlers run in
-  `ieee80211_timer_do_process`, which is called only from `ppTask` through `g_timer_func`.
-- **Closed: the channel-manager path.** `chm_acquire_lock` stores the callback at `g_chm`+28
-  (+0x42), and `chm_cancel_op` tail-calls it (+0x4e). Its other two `jalr`, at +0x2c and +0x3e, are
-  osi+228 timer disarms. Walking back from `chm_cancel_op`, `chm_acquire_lock` and
-  `chm_end_op_timeout_process`, every root is a registration: all 34 `esp_wifi_*`, mesh and
-  ESP-NOW registrars pass their handler through `ieee80211_ioctl` or `esp_wifi_ipc_internal`, and
-  timer handlers go through `pp_post` to `ppTask`.
-- **The deferred off-channel callback.**
-  - `scan_pm_offchan` runs its handler inline (+0x18) or defers it through libpp
-    `pm_offchan_ready_or_defer` (+0x26). The deferred handler (`scan_start_handler` or
-    `scan_enter_oper_channel_handler`) can reach `scan_done` synchronously at the end of a scan, on
-    whatever task calls `pm_offchan_execute_ready_cb`.
-  - That function's callers are libnet80211 `scan_done`, `roc_op_end` and `offchan_txop_end`, and
-    libpp `pm_tx_null_data_done_process` +0xa2.
-  - `tools/backwalk.py` (direct calls, back from `pm_offchan_execute_ready_cb` over every pinned
-    archive) ends at one of these roots:
-    - an IPC/ioctl handler that its `esp_wifi_*`, mesh or ESP-NOW registrar passes to
-      `ieee80211_ioctl`/`esp_wifi_ipc_internal`;
-    - a TX, RX or timer callback registered with libpp/libnet80211;
-    - a timer-table entry dispatched by `ieee80211_timer_do_process` or `pp_timer_do_process`, which
-      only `ppTask` calls;
-    - `ppTask` itself;
-    - one of the four mesh pm entries in `esp_mesh_quick_funcs`. That table is published through
-      `g_esp_mesh_quick_funcs_ptr` to the pm code, whose own callers the same walk roots on `ppTask`.
-  - **The TX path does not run on application tasks.** `esp_wifi_internal_tx` → `ieee80211_output_do`
-    → `ieee80211_post_hmac_tx` → `pp_post`, and `esp_wifi_80211_tx` posts the same way.
-    `ieee80211_output_process` is libpp's registered TX callback, so `ppTxPkt` runs on `ppTask`.
-  - **`pm_on_tsf_timer` and `pm_on_tbtt`** (wdev slots 740 and 560) are called directly by libpp
-    `ppTask` (+0x1f6, +0x1ea). In the rev0, rev3 and rev101 ROMs, `pp_wdev_funcs` slot 560/740 loads
-    are only in `ppTask`; the other loads at those displacements are BLE, crypto and PLL code on other
-    bases. `g_pp_timer_info` is read only by `pp_timer_do_process`, called from `ppTask` (+0xba).
-  - So under the pinned default sdkconfig, `sc_wifi_scan_done` runs only on the Wi-Fi task.
+`sc_wifi_scan_done` runs only on the Wi-Fi task (ppTask) **in domain**. The one exception, found by
+review 36, is out of domain and stated at the end of this section.
+- **How it is reached.** It is the callback `sc_system_init_done` passes to
+  `esp_wifi_promiscuous_scan_start`. That function sends it through `ieee80211_ioctl`, and
+  `scan_start` +0xdc stores it in `g_scan`+60. `scan_done` +0x14 loads it and calls it at +0x1c8.
+- **Callers of `scan_done`.** `scan_start`, `scan_next_channel`, `scan_op_end` (through `chm_end_op`),
+  and the lock callback that `chm_cancel_op` tail-calls.
+- **Closing the paths.** `tools/backwalk.py` walks direct calls back from `scan_done` and from
+  `pm_offchan_execute_ready_cb` over every pinned archive. Each root was then classified by hand.
+  The tool alone is not evidence; see its docstring.
+  - IPC/ioctl handlers that an `esp_wifi_*`, mesh or ESP-NOW registrar passes to
+    `ieee80211_ioctl`/`esp_wifi_ipc_internal`.
+  - TX, RX and tx-done callbacks registered with libpp/libnet80211, which run on ppTask.
+  - Timer-table entries dispatched by `ieee80211_timer_do_process` or `pp_timer_do_process`. Only
+    ppTask calls these, through `g_timer_func` and libpp `ppTask` +0xba respectively.
+  - `ppTask` itself, and the mesh pm table that the pm code reaches through
+    `g_esp_mesh_quick_funcs_ptr`.
+- **The deferred off-channel callback** (`pm_offchan_ready_or_defer`, `pm_offchan_execute_ready_cb`)
+  can end a scan synchronously, but its callers are among the roots above.
+- **The TX path.** `esp_wifi_internal_tx` → `ieee80211_output_do` → `ieee80211_post_hmac_tx` →
+  `pp_post` (`esp_wifi_80211_tx` likewise), and `ieee80211_output_process` is libpp's registered TX
+  callback.
+- **`pm_on_tsf_timer` and `pm_on_tbtt`** are called directly by `ppTask`. In the rev0, rev3 and rev101
+  ROMs, `pp_wdev_funcs` slots 560 and 740 are loaded only in `ppTask`.
+- **Domain boundary (review 36).** One root is not a ppTask registration: `cnx_obss_scan_timeout`.
+  - `cnx_start_obss_scan` registers it directly with `_timer_setfn`, which becomes an esp_timer with
+    task dispatch, so it runs on the esp_timer task.
+  - With no IPC it reaches `cnx_obss_scan` → `scan_cancel` → `chm_cancel_op` → `scan_done` →
+    `sc_wifi_scan_done`.
+  - It is gated by `g_ic`+572 bit 0. That bit's only writer is `wifi_ioctl_ht2040_set`, reachable only
+    through `esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX)`, which is declared in
+    `esp_private/wifi.h`.
+  - Private (`esp_private`) headers are not public API, so this path is outside the domain
+    (coordinator ruling, 2026-12-19). The claim holds in domain.
 
 The list's only freer, `sc_free_sniffer_glob`, runs only from `esp_smartconfig_stop_local`, an
 `esp_wifi_ipc_internal` handler, also on the Wi-Fi task (PROOF-glob-null-rechecks). So no free or
@@ -115,4 +117,4 @@ other writer interleaves with §1's path.
     riscv32-esp-elf-objdump -dr --disassemble=sc_wifi_scan_done sc_sniffer.o
     python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/cfgq.py sc_sniffer.o sc_wifi_scan_done \
         238:s3 2a2:s3 238:s0 --preds 196 1c6 2a2 290 268 --avoid 13a 238 2a2
-    python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/backwalk.py <the 16 pinned archives> pm_offchan_execute_ready_cb
+    python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/backwalk.py <the 17 pinned archives> pm_offchan_execute_ready_cb

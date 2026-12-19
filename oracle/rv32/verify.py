@@ -6409,6 +6409,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md). 0x102, 0x108: class A/B log
         # guards, review 26 (reviewer/omitted-by-proof.txt).
         "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 7 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x244 and 0x2ae proven infeasible, review 36 (PROOF-sc_wifi_scan_done-list.md;
+        # in domain: the esp_timer OBSS-scan path needs the private HT2040-coex ioctl).
         "sc_wifi_scan_done": {0x5e, 0x64, 0x1cc, 0x1d2, 0x244, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
         # KISS_Find_channel_end (sc_airkiss.o): the 14 remaining edges are the seven log guards'
         #   `lw aX,0(g_osi_funcs_p)` / `beqz` (0x54, 0x10c, 0x15e, 0x190, 0x1ea, 0x2e2, 0x318) and
@@ -6448,6 +6450,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x286 (never falls through) and 0x31a (not reached) proven infeasible,
         # review 32 (SnifGlob+20 is in {0, 1, 3}, never 2; PROOF-snifglob-state.md).
         "esp_smartconfig_stop_local": {0x22, 0x28, 0x70, 0x76, 0x286, 0x31a},  # libsmartconfig: 1 never executed; 5 one-way, not reached by fixture cases (no case_search.py config)
+        # ht40_scanning_sync_frame: 0xa2 proven infeasible, review 36 (PROOF-ht40-scanning-single-match.md).
         # ht40_scanning_sync_frame: 0xa2 (`bnez a4`, a4 = matched flag, `li a4,0` at 0x72, set only at 0x1ae
         #   after a match) needs two (index, qos) pairs with the same length in one call. The loop at .L20 (0x1ba)
         #   compares len with sc_fixed_offset[2*i] + sc_sync_frame[0] + 2*qos, i = 3..0, qos = 1 then 0 (0x74, 0x1d6).

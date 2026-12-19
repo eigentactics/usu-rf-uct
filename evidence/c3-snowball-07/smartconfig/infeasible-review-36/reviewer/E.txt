@@ -1,0 +1,3 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+scan_done>sc_wifi_scan_done,scan_done>scan_done_restore_mac_wrapper,scan_done_restore_mac_wrapper>sc_wifi_scan_done,chm_cancel_op>scan_done,chm_end_op>scan_op_end,pm_offchan_execute_ready_cb>scan_start_handler,pm_offchan_execute_ready_cb>scan_enter_oper_channel_handler,pm_offchan_execute_ready_cb>offchan_action_tx_sess_handler,pm_offchan_execute_ready_cb>roc_sess_handler

@@ -16005,6 +16005,26 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x244",
+        "argument": "Never taken. Both inserts (0x23c..0x240, 0x2a6..0x2aa) go after the head node of pAPListHead (.LANCHOR3). Every path to them passes 0x13a (head->next != 0; cfgq --avoid), and between 0x13a and the inserts the only stores are two flag bytes and the fresh nodes, and the only calls are _wifi_calloc and memcpy into fresh nodes. So the new node's next is the old head->next (0x244), or the first new node (0x2ae), never NULL. The other writers of head+88 (sc_init_sniffer_glob +0x2e at start; sc_add_bss +0xea before 0x138) cannot run in that window. Premise, in domain: sc_wifi_scan_done runs only on the Wi-Fi task. The esp_timer OBSS-scan root cnx_obss_scan_timeout is gated by the private esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX) and is out of domain.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_wifi_scan_done-list.md; evidence/c3-snowball-07/smartconfig/infeasible-review-36/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-36",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved with amendments, both folded in: the two other head+88 writers are listed in §2, and the esp_timer OBSS-scan path is stated as the domain boundary in §3. Coordinator ruling: esp_private headers are not public API."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x2ae",
+        "argument": "Never taken. Both inserts (0x23c..0x240, 0x2a6..0x2aa) go after the head node of pAPListHead (.LANCHOR3). Every path to them passes 0x13a (head->next != 0; cfgq --avoid), and between 0x13a and the inserts the only stores are two flag bytes and the fresh nodes, and the only calls are _wifi_calloc and memcpy into fresh nodes. So the new node's next is the old head->next (0x244), or the first new node (0x2ae), never NULL. The other writers of head+88 (sc_init_sniffer_glob +0x2e at start; sc_add_bss +0xea before 0x138) cannot run in that window. Premise, in domain: sc_wifi_scan_done runs only on the Wi-Fi task. The esp_timer OBSS-scan root cnx_obss_scan_timeout is gated by the private esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX) and is out of domain.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_wifi_scan_done-list.md; evidence/c3-snowball-07/smartconfig/infeasible-review-36/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-36",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved with amendments, both folded in: the two other head+88 writers are listed in §2, and the esp_timer OBSS-scan path is stated as the domain boundary in §3. Coordinator ruling: esp_private headers are not public API."
       }
     ],
     "TOUCH_Init_guide_glob": [
@@ -16549,6 +16569,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 285, class B; reviewer/verdicts-before-proofs.txt line 285: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xa2",
+        "argument": "Never taken (bnez a4, a4 = already matched in this call; 0x72 sets 0, 0x1ae sets 1 after every match). The match test is off[2*s2] + sync + 2*s7 == len over s7 in {1, 0} and s2 = 3..0. sc_fixed_offset and sc_sync_frame are .rodata with no store anywhere (anchor-aware scan), sync is loaded once (16(sp), stored only at 0x62) and len is s8 (0x38 only). The eight values off[2*s2] + 2*s7 (54 58 46 38 / 52 56 44 36) are distinct, so at most one pair matches a length.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-ht40-scanning-single-match.md; evidence/c3-snowball-07/smartconfig/infeasible-review-36/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-36",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved, no premise; a 7.47M-iteration seed-7 search never reached it."
       }
     ],
     "sc_ht40_get_qos_auth_group_info": [

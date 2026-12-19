@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Reviewer-approved infeasible sites (independent review 36, 2026-12-19). libsmartconfig.a sha256 ed4b637c...9caf
+sc_ht40.o	.text.ht40_scanning_sync_frame	+0xa2	bnez a4,.L12 taken	APPROVED (no premise)
+sc_sniffer.o	.text.sc_wifi_scan_done	+0x244	beqz a5,.L184 taken	APPROVED-WITH-AMENDMENTS (domain = public APIs; proof §2 and §3 text must be corrected, see REVIEW.md)
+sc_sniffer.o	.text.sc_wifi_scan_done	+0x2ae	beqz a5,.L179 taken	APPROVED-WITH-AMENDMENTS (same as +0x244)

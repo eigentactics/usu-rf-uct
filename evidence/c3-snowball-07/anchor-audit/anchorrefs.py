@@ -111,8 +111,9 @@ def scan(archives, names):
     res = {n: {"definitions": [], "aliases": [], "refs": []} for n in names}
     with tempfile.TemporaryDirectory() as tmp:
         members = []
-        for a in archives:
-            d = os.path.join(tmp, os.path.basename(a))
+        for k, a in enumerate(archives):
+            # numbered: two pinned archives share a basename (libble_mesh.a and log_compressed/)
+            d = os.path.join(tmp, f"{k:02d}-{os.path.basename(a)}")
             os.makedirs(d)
             subprocess.run(["riscv32-esp-elf-ar", "x", os.path.abspath(a)], cwd=d, check=True)
             for m in sorted(os.listdir(d)):
