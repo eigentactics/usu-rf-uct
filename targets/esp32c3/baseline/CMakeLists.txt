@@ -47,7 +47,7 @@ option(C3_PHY_CAL_ERASE "With C3_PHY_CAL: call esp_phy_erase_cal_data_in_nvs() o
 option(C3_LIGHT_SLEEP "With C3_REACH_WORKLOADS: only the Wi-Fi light-sleep phase (needs CONFIG_PM_ENABLE; check-wifi-workloads.sh sets it)" OFF)
 option(C3_ESPNOW_SWEEP "With C3_REACH_WORKLOADS: only the ESP-NOW API sweep (evidence/c3-reach-07)" OFF)
 option(C3_PS_BCAST_PROBE "With C3_REACH_WORKLOADS: only the modem-sleep broadcast probe (six rounds, evidence/c3-reach-05)" OFF)
-option(C3_REACH_HOME_CHANNELS "With C3_REACH_WORKLOADS: the channel phase scans and hops only between channel 6 and C3_SCAN_CHANNEL (bench radio rule: channels 1 and 6 only)" OFF)
+option(C3_REACH_HOME_CHANNELS "Bench radio rule (channels 1 and 6 only): the reach channel phase scans and hops only between channel 6 and C3_SCAN_CHANNEL, and the SoftAP beacon phase switches between channels 1 and 6 instead of to C3_SCAN_CHANNEL + 1" OFF)
 option(C3_REACH_WORKLOADS "With C3_CANDIDATE_WORKLOADS: long power save with host traffic, TX power steps, fixed rates, receive-only channel changes and a Wi-Fi restart (evidence/c3-reach-02)" OFF)
 # The candidates-03 peer board (fixtures/candidates-03/peer); empty when no peer is running.
 set(C3_PEER_STA_MAC "" CACHE STRING "Station MAC of the ESP-NOW peer board")
