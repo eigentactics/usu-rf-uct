@@ -41,6 +41,10 @@ for chains in oracle/rv32/sc_chains/*.json; do
     echo "check-case-pools: replaying $chains"
     uv run --quiet --script oracle/rv32/sc_pipeline.py verify --chains "$chains"
 done
+# ... and none of them carries retail bytes: no non-trivial 16-byte window of a stored byte run
+# occurs in the pinned C3 archives (tools/privacy_allow.txt admits their hex on this check).
+echo "check-case-pools: sc_chains vendor-bytes check"
+uv run --quiet --script oracle/rv32/sc_pipeline.py vendor-check
 python3 - "$tmp" <<'PY'
 import hashlib, json, subprocess, sys
 from pathlib import Path

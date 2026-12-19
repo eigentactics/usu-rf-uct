@@ -53,6 +53,22 @@ stored arena hash and argument registers to equal the capture. Anything else fai
     uv run --script oracle/rv32/sc_pipeline.py search --targets T.json --iters N --seed S --max-len L --out OUT.json
     uv run --script oracle/rv32/sc_pipeline.py verify --chains OUT.json
     uv run --script oracle/rv32/sc_pipeline.py selftest
+
+Stored cases (coordinator approval 2026-12-18). `convert --chains OUT.json` replays each kept
+capture and writes oracle/rv32/sc_chains/<body>.json: the arena as a diff against the body's
+base case (with the capture's sha256), a0..a7, the archive callees' returns in that invocation
+(the case's stub results; first value, differing ones listed in multi_valued), the search budget,
+and the chain (chains_z: zlib + base64, frame writes as diffs, stub results as deltas). Rejected:
+arguments into the stack, pointers into the fixture allocator window. targets.sc_chain_cases
+loads them. `prune --chains FILE` grades the body now and keeps only the stored cases that reach an
+edge no other case reaches. Sites closed are what the grader measures; pipeline counts are
+diagnostics. Tier 2 (tools/check-case-pools.sh) runs the selftest, replays every stored file
+(`verify`) and runs `vendor-check`: no non-trivial 16-byte window of a stored byte run may
+occur in the pinned C3 archives.
+
+    uv run --script oracle/rv32/sc_pipeline.py convert --chains OUT.json
+    uv run --script oracle/rv32/sc_pipeline.py prune --chains oracle/rv32/sc_chains/BODY.json
+    uv run --script oracle/rv32/sc_pipeline.py vendor-check
 """
 import argparse
 import hashlib
@@ -111,9 +127,9 @@ ENTRY_IMAGES = set()  # names with a pipeline image (Pipeline fills it)
 HEAP_LO, HEAP_HI = 0x3100, 0x3f00
 # Further arena regions no pipeline image section or wave49 fixture word uses (RET_MAP ends at
 # 0xd94; the NVS object is 0x1600..0x1a00; LAYOUT starts at 0x2000).
-# The wave49 fixture allocator window (0x100..0x580; its allocator is replaced here) and
-# bufs[3..5] (0x2c80..0x3100; the pipeline uses bufs[0..2]) join them.
-HEAP_REGIONS = ((0x0100, 0x0580), (0x0e00, 0x1600), (0x1a00, 0x2000), (0x2c80, HEAP_HI))
+# bufs[3..5] (0x2c80..0x3100; the pipeline uses bufs[0..2]) join them. The wave49 fixture's own
+# allocator window (0x100..0x580) stays free: a converted case runs under that allocator.
+HEAP_REGIONS = ((0x0e00, 0x1600), (0x1a00, 0x2000), (0x2c80, HEAP_HI))
 _HEAP = {}  # id(machine) -> cursor offset for the running step
 _IPC = {}   # id(machine) -> [(fn address, arg)] posted by the running step (esp_wifi_ipc_internal)
 _NAMES = {}  # id(machine) -> {address: function name} of the running image
@@ -299,16 +315,35 @@ class Image:
         for t, (lo, size) in self.ranges.items():
             self.m.cpu.hook_add(uc.UC_HOOK_CODE, self._entry_hook(t), begin=lo, end=lo)
             self.m.cpu.hook_add(uc.UC_HOOK_CODE, self._trace_hook(t, lo), begin=lo, end=lo + size - 1)
+        self.returns, self._cur, self._pending = {}, {}, {}
+        if self.ranges:
+            for name, (lo, _) in funcs.items():
+                self.m.cpu.hook_add(uc.UC_HOOK_CODE, self._callee_hook(name), begin=lo, end=lo)
 
     def _entry_hook(self, t):
         def hook(cpu, address, size, _):
             regs = [cpu.reg_read(rv.UC_RISCV_REG_A0 + i) for i in range(8)]
+            self._cur[t] = len(self.captures)
+            self.returns[len(self.captures)] = []
             self.captures.append((t, bytes(cpu.mem_read(ARENA, ARENA_BYTES)), regs,
                                   None, len(self.edges)))
         return hook
 
+    def _callee_hook(self, name):
+        """At an archive function's entry: if it was called from a target body (ra inside it),
+        expect its return there (callee returns per capture, for the case's stub results)."""
+        def hook(cpu, address, size, _):
+            ra = cpu.reg_read(rv.UC_RISCV_REG_RA)
+            for t, (lo, n) in self.ranges.items():
+                if lo <= ra < lo + n and t in self._cur and t != name:
+                    self._pending[ra] = (self._cur[t], name)
+        return hook
+
     def _trace_hook(self, t, lo):
         def hook(cpu, address, size, _):
+            if address in self._pending:
+                idx, callee = self._pending.pop(address)
+                self.returns[idx].append((callee, cpu.reg_read(rv.UC_RISCV_REG_A0)))
             prev = self._prev
             if prev is not None and prev[0] == t:
                 self.edges.append((t, prev[1] - lo, address - lo))
@@ -318,6 +353,7 @@ class Image:
     def run(self, args, memory, heap, gap_us=0):
         """Run one step; returns ((ret, arena, calls), heap cursor, [posted IPC entry names + args])."""
         self.captures, self.edges, self._prev = [], [], None
+        self.returns, self._cur, self._pending = {}, {}, {}
         _HEAP[id(self.m)] = heap.copy()
         _HEAP[id(self.m)].now += gap_us
         _IPC[id(self.m)] = []
@@ -373,6 +409,72 @@ def pristine(image_dirs):
     return bytes(mem)
 
 
+# AES-128-CBC/PKCS5 for the simulated phone's ESPTouch v2 crypt (sc_sender.aes_cbc_pkcs5 uses the
+# `cryptography` package, which the oracle does not depend on). Checked against FIPS-197 C.1.
+def _xt(a):
+    return ((a << 1) ^ 0x1b) & 0xff if a & 0x80 else a << 1
+
+
+def _sbox():
+    inv = [0] * 256
+    for a in range(1, 256):
+        for b in range(1, 256):
+            x, y, p = a, b, 0
+            while y:
+                if y & 1:
+                    p ^= x
+                x, y = _xt(x), y >> 1
+            if p == 1:
+                inv[a] = b
+                break
+    box = []
+    for a in range(256):
+        b, s = inv[a], inv[a]
+        for _ in range(4):
+            b = ((b << 1) | (b >> 7)) & 0xff
+            s ^= b
+        box.append(s ^ 0x63)
+    return box
+
+
+SBOX = _sbox()
+
+
+def aes128_encrypt_block(key, block):
+    w = [list(key[i:i + 4]) for i in range(0, 16, 4)]
+    rcon = 1
+    for i in range(4, 44):
+        t = list(w[i - 1])
+        if i % 4 == 0:
+            t = [SBOX[b] for b in t[1:] + t[:1]]
+            t[0] ^= rcon
+            rcon = _xt(rcon)
+        w.append([x ^ y for x, y in zip(w[i - 4], t)])
+    s = [b ^ k for b, k in zip(block, sum(w[0:4], []))]
+    for r in range(1, 11):
+        s = [SBOX[b] for b in s]
+        s = [s[(i + 4 * (i % 4)) % 16] for i in range(16)]          # ShiftRows (column-major)
+        if r != 10:
+            m = []
+            for c in range(4):
+                a = s[4 * c:4 * c + 4]
+                t = a[0] ^ a[1] ^ a[2] ^ a[3]
+                m += [a[i] ^ t ^ _xt(a[i] ^ a[(i + 1) % 4]) for i in range(4)]
+            s = m
+        s = [b ^ k for b, k in zip(s, sum(w[4 * r:4 * r + 4], []))]
+    return bytes(s)
+
+
+def aes_cbc_pkcs5(key, data, iv=bytes(16)):
+    n = 16 - len(data) % 16
+    data = data + bytes([n]) * n
+    out, prev = b"", iv
+    for i in range(0, len(data), 16):
+        prev = aes128_encrypt_block(key, bytes(a ^ b for a, b in zip(data[i:i + 16], prev)))
+        out += prev
+    return out
+
+
 def relay_ssid(rng, ctx):
     return ctx.setdefault("ssid", bytes(rng.choice(b"abcdefghijklmnop0123456789") for _ in range(rng.randint(1, 12))))
 
@@ -383,6 +485,7 @@ def sender_lengths(rng, ctx=None):
     spec_ = importlib.util.spec_from_file_location("sc_sender", HERE.parents[1] / "bench/app-ab/sc_sender.py")
     S = importlib.util.module_from_spec(spec_)
     spec_.loader.exec_module(S)
+    S.aes_cbc_pkcs5 = aes_cbc_pkcs5   # pure-Python AES (above) in place of the cryptography package
     # The phone sends the credentials of the AP it is on: the relay AP the device scanned (the
     # chain's BSSID and that AP's SSID), so the device's BSSID-CRC and SSID matching can succeed.
     ctx = {} if ctx is None else ctx
@@ -395,7 +498,7 @@ def sender_lengths(rng, ctx=None):
     if kind == "v1":
         sched = S.v1_schedule(ssid, pwd, bssid, bytes([10, 42, 0, 2]))
     elif kind == "v2":
-        sched = S.v2_schedule(ssid, pwd, bssid)
+        sched = S.v2_schedule(ssid, pwd, bssid, aes_key=ctx.get("v2_key") if ctx.get("v2_crypt") else None)
     else:
         sched = S.airkiss_schedule(ssid, pwd, rng.getrandbits(8))
     out = []
@@ -429,8 +532,15 @@ def choose_step(rng, entry, templates, ctx=None):
         ctx.pop("seq", None)   # the phone switches protocol with the device's type
         ctx.pop("pass", None)
     elif entry == "esp_smartconfig_start_local":
-        cfg = bytes([rng.choice((0, 1)), rng.choice((0, 1))]) + bytes(2) + (ARENA + CONFIG + 8).to_bytes(4, "little")
-        writes.append((CONFIG, cfg + bytes(rng.getrandbits(8) for _ in range(16))))
+        crypt = rng.choice((0, 1))
+        key = bytes(rng.getrandbits(8) for _ in range(16))
+        cfg = bytes([rng.choice((0, 1)), crypt]) + bytes(2) + (ARENA + CONFIG + 8).to_bytes(4, "little")
+        writes.append((CONFIG, cfg + key))
+        # The phone app is given the same ESPTouch v2 key as the device (search guidance).
+        if (crypt, key) != (ctx.get("v2_crypt"), ctx.get("v2_key")):
+            ctx["v2_crypt"], ctx["v2_key"] = crypt, key
+            ctx.pop("pass", None)
+            ctx.pop("seq", None)
         args = (ARENA + CONFIG,)
     elif entry == "sc_PackCallback":
         # Frame bytes are free input. Search guidance only (it never constrains the domain): one
@@ -666,7 +776,7 @@ ERRORS, LENGTHS = {}, {}
 FAULTS = []  # chains that ended in a body fault (search output only; local triage)
 
 
-def search(pipe, targets, sites, iters, seed, max_len=24):
+def search(pipe, targets, sites, iters, seed, max_len=24, checkpoint=None):
     """Random chains: each new chain starts at the root, sets a type and starts SmartConfig, then
     applies random steps (frames weighted heaviest). Keeps a capture of target T when T produced
     an outcome at one of `sites[T]` (offset -> set of outcomes already covered) that is new."""
@@ -674,6 +784,8 @@ def search(pipe, targets, sites, iters, seed, max_len=24):
     templates = frame_templates()
     kept, covered = [], {t: {s: set(o) for s, o in sites.get(t, {}).items()} for t in targets}
     for it in range(iters):
+        if checkpoint and it and it % 50 == 0:
+            checkpoint(kept, covered, it)
         ctx = {}
         chain = [choose_step(rng, "esp_smartconfig_set_type_local", templates, ctx),
                  choose_step(rng, "esp_smartconfig_start_local", templates, ctx)]
@@ -724,12 +836,14 @@ def search(pipe, targets, sites, iters, seed, max_len=24):
                     new_by_t.setdefault(t, set()).add((off, nxt))
             if new_by_t:
                 occ = {}
-                for t, snap, regs, b0, edge_i in img.captures:
+                for ci, (t, snap, regs, b0, edge_i) in enumerate(img.captures):
                     occ[t] = occ.get(t, -1) + 1
                     if t in new_by_t:
                         kept.append({"target": t, "chain": [step_json(s) for s in chain[:k + 1]], "step": k,
                                      "occurrence": occ[t], "regs": [hex(r) for r in regs],
                                      "arena_sha256": hashlib.sha256(snap).hexdigest(),
+                                     # what each archive callee returned to T in this invocation
+                                     "callee_returns": [[c, hex(v)] for c, v in img.returns.get(ci, [])],
                                      "new": sorted((hex(a), hex(b)) for a, b in new_by_t[t]),
                                      # Budget: iteration `iteration` of a search of `iters` chains
                                      # (random.Random(seed), chains of at most max_len steps).
@@ -841,36 +955,335 @@ def selftest(pipe, seed=1):
     expect_fail("frame before sniffing", lambda: pipe.replay_strict(chain[:1] + [frame]))   # (d)
     timer = ("sc_channel_timer_cb", (0,), [], {"gap_us": 1000}, "timer:0x4020ac")
     expect_fail("unarmed timer", lambda: pipe.replay_strict(chain[:2] + [timer]))   # (e)
-    pipe.verify(record)                                   # restored: verifies again
+    snap, regs = pipe.verify(record)                      # restored: verifies again
+    if window_pointers(snap, regs[:2]):
+        failures.append("real capture flagged by the allocator-window check")
+    planted = bytearray(snap)
+    planted[0x2a00:0x2a04] = (ARENA + FIXTURE_ALLOC[0] + 0x40).to_bytes(4, "little")   # (f)
+    if window_pointers(bytes(planted), regs[:2]):
+        print("selftest: pointer into the allocator window: rejected")
+    else:
+        failures.append("pointer into the allocator window")
     if failures:
+        raise SystemExit(f"selftest: accepted what it must reject: {failures}")
+    if aes128_encrypt_block(bytes(range(16)), bytes.fromhex("00112233445566778899aabbccddeeff")).hex() \
+            != "69c4e0d86a7b0430d8cdb78070b4c55a":
+        failures.append("AES-128 FIPS-197 C.1 vector")
         raise SystemExit(f"selftest: accepted what it must reject: {failures}")
     print("selftest: ok")
 
 
+def pack_chain(chain):
+    """Stored form of a chain (list of step_json): a frame write is stored as the bytes that differ
+    from the chain's previous frame write ("frame_diff"); everything else as step_json has it."""
+    out, prev, last = [], bytes(0x180), {}
+    for st in chain:
+        st = dict(st)
+        # stub results: only those that differ from the previous step's (restored on unpack)
+        res = st.get("results", {})
+        st["results"] = {k: v for k, v in res.items() if last.get(k) != v}
+        gone = sorted(k for k in last if k not in res)
+        if gone:
+            st["results_gone"] = gone
+        last = dict(res)
+        writes = []
+        for off, data in st.get("writes", []):
+            d = bytes.fromhex(data)
+            if int(off, 16) == FRAME and len(d) == len(prev):
+                runs, o = [], 0
+                while o < len(d):
+                    if d[o] != prev[o]:
+                        e = o
+                        while e < len(d) and d[e] != prev[e]:
+                            e += 1
+                        runs.append([o, d[o:e].hex()])
+                        o = e
+                    else:
+                        o += 1
+                st["frame_diff"] = runs
+                prev = d
+            else:
+                writes.append([off, data])
+        st["writes"] = writes
+        out.append(st)
+    return out
+
+
+def unpack_chain(packed):
+    out, prev, last = [], bytearray(0x180), {}
+    for st in packed:
+        st = dict(st)
+        res = dict(last)
+        for k in st.pop("results_gone", []):
+            res.pop(k, None)
+        res.update(st.get("results", {}))
+        st["results"] = res
+        last = dict(res)
+        if "frame_diff" in st:
+            for o, data in st.pop("frame_diff"):
+                d = bytes.fromhex(data)
+                prev[o:o + len(d)] = d
+            st["writes"] = [[hex(FRAME), bytes(prev).hex()]] + st["writes"]
+        out.append(st)
+    return out
+
+
+def load_chains(data):
+    """The stored chains table: "chains_z" (zlib + base64 of the packed table) or plain "chains"."""
+    if "chains_z" in data:
+        import base64
+        import zlib
+        return json.loads(zlib.decompress(base64.b64decode(data["chains_z"])))
+    return data.get("chains", {})
+
+
+def write_stored(path, data, chains):
+    import base64
+    import zlib
+    data = {k: v for k, v in data.items() if k not in ("chains", "chains_z")}
+    data["chains_z"] = base64.b64encode(zlib.compress(json.dumps(chains, separators=(",", ":")).encode(), 9)).decode()
+    path.write_text(json.dumps(data, indent=1) + "\n")
+
+
+def expand_records(data):
+    """Records of a search output ("kept") or a stored sc_chains file ("cases" + "chains")."""
+    if not isinstance(data, dict):
+        return data
+    if "kept" in data:
+        return data["kept"]
+    chains = {k: unpack_chain(v) for k, v in load_chains(data).items()}
+    out = []
+    for c in data.get("cases", []):
+        r = dict(c)
+        if "chain_id" in r:
+            r["chain"] = chains[r["chain_id"]][:r["step"] + 1]
+        out.append(r)
+    return out
+
+
+FIXTURE_ALLOC = (0x100, 0x580)   # wave49 fixture allocator window (wave49_callbacks ALLOC_BASE/END)
+STACK = (0x700000, 0x900000)     # the oracle's stack region (as wave49_callbacks' "SP" mapping)
+
+
+def window_pointers(snap, regs):
+    """Aligned arena words and argument registers that point into the fixture allocator window:
+    the grading fixture's allocator writes there, so a stored case must not hold such a pointer."""
+    lo, hi = ARENA + FIXTURE_ALLOC[0], ARENA + FIXTURE_ALLOC[1]
+    hits = [f"arena+{o:#x}" for o in range(0, len(snap) - 3, 4)
+            if lo <= int.from_bytes(snap[o:o + 4], "little") < hi]
+    return hits + [f"a{i}" for i, r in enumerate(regs) if lo <= r < hi]
+
+
+def convert(pipe, records, out_dir):
+    """Stored cases (oracle/rv32/sc_chains/<body>.json) from kept captures. Each capture is first
+    replayed strictly (Pipeline.verify). Its arena is stored as a diff against the body's own
+    wave49 base case, with the capture's sha256; the archive callees' returns inside that
+    invocation become the case's stub results (first value; a callee that returned differing
+    values is listed in multi_valued, and the grader decides what the case reaches). Rejected:
+    an argument into the stack, any pointer into the fixture allocator window."""
+    by_body, rejected = {}, []
+    for r in records:
+        t = r["target"]
+        snap, regs = pipe.verify(r)
+        args0, base_mem = next(iter(T.cases(t, ARENA, V.NVS, V.IC, V.case, base_only=True)))
+        arity = len(args0)
+        why = [f"a{i} -> stack" for i, v in enumerate(regs[:arity]) if STACK[0] <= v < STACK[1]]
+        why += window_pointers(snap, regs[:arity])[:4]
+        if why:
+            rejected.append((t, r["step"], why))
+            continue
+        base_mem = bytes(base_mem)
+        diff, o = [], 0
+        while o < len(snap):
+            if snap[o] != base_mem[o]:
+                e = o
+                while e < len(snap) and (snap[e] != base_mem[e] or (e + 8 < len(snap) and snap[e:e + 8] != base_mem[e:e + 8])):
+                    e += 1
+                diff.append([hex(o), snap[o:e].hex()])
+                o = e
+            else:
+                o += 1
+        rets, multi = {}, []
+        for callee, value in r.get("callee_returns", []):
+            if callee not in W.RET_MAP:
+                continue
+            if callee in rets and rets[callee] != value and callee not in multi:
+                multi.append(callee)
+            rets.setdefault(callee, value)
+        case = {"target": t, "chain_full": r["chain"], "step": r["step"], "occurrence": r["occurrence"],
+                "regs": r["regs"], "arity": arity, "arena_sha256": r["arena_sha256"], "arena_diff": diff,
+                "ret_map": rets, "multi_valued": multi, "budget": r.get("budget"),
+                "pipeline_new_outcomes": r.get("new", [])}
+        by_body.setdefault(t, []).append(case)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for t, cases in sorted(by_body.items()):
+        path = out_dir / f"{t}.json"
+        prior = json.loads(path.read_text()) if path.is_file() else {}
+        old = prior.get("cases", [])
+        chains = load_chains(prior)
+        for c in cases:
+            # One stored chain per search iteration: a case's chain is a prefix of it.
+            full = c.pop("chain_full")
+            b = c.get("budget") or {}
+            cid = f"seed{b.get('seed')}-it{b.get('iteration')}"
+            have = unpack_chain(chains[cid]) if cid in chains else []
+            if len(full) > len(have):
+                if have and full[:len(have)] != have:
+                    raise SystemExit(f"convert: {t}: chains of {cid} disagree")
+                chains[cid] = pack_chain(full)
+            elif full != have[:len(full)]:
+                raise SystemExit(f"convert: {t}: chains of {cid} disagree")
+            c["chain_id"] = cid
+        seen = {(c["arena_sha256"], tuple(c["regs"][:c["arity"]]), json.dumps(c["ret_map"], sort_keys=True)) for c in old}
+        for c in cases:
+            key = (c["arena_sha256"], tuple(c["regs"][:c["arity"]]), json.dumps(c["ret_map"], sort_keys=True))
+            if key not in seen:
+                seen.add(key)
+                old.append(c)
+        write_stored(path, {"body": t, "generator": "oracle/rv32/sc_pipeline.py convert",
+                            "note": "pipeline_new_outcomes are search diagnostics, not coverage; "
+                                    "the grader measures what these cases reach; chains_z is the "
+                                    "chains table (zlib, base64) that tier 2 replays",
+                            "cases": old}, chains)
+        print(f"convert: {t}: {len(old)} stored cases")
+    for t, step, why in rejected:
+        print(f"convert: rejected {t} step {step}: {why}")
+    return by_body, rejected
+
+
+def fresh_case_edges(body, work):
+    """verify.py --case-edges for `body` on the tree as it is now (its ledger source), so prune
+    always measures the stored cases it is about to rewrite."""
+    ledger = json.loads((HERE.parents[1] / "ledger/esp32c3.json").read_text())["entries"]
+    source = next(e["source"] for k, e in ledger.items() if k.split("@")[0] == body and e.get("source"))
+    edges = Path(work) / f"{body}.edges.json"
+    # as tools/regress.py grades it: verify.py under uv with its own pinned dependencies
+    proc = subprocess.run(["uv", "run", "-q", "--script", str(HERE / "verify.py"), body, str(HERE.parents[1] / source),
+                           "--receipt", str(Path(work) / f"{body}.receipt.json"), "--case-edges", str(edges)],
+                          cwd=HERE.parents[1], capture_output=True, text=True)
+    if proc.returncode or not edges.is_file():
+        raise SystemExit(f"prune: grading {body} failed: {proc.stderr[-1500:]}")
+    return edges
+
+
+def prune(path, edges_path):
+    """Keep only the stored cases the grader shows are needed: a case stays if it reaches an
+    in-domain (site, outcome) edge that no other case of the body (the generic and searched
+    cases, then the stored cases already kept, richest first) reaches. `edges_path` is
+    verify.py --case-edges output for this body (tools/regress.py --case-edges); the stored cases
+    are the body's last cases (targets.sc_chain_cases runs last), and their arguments must match."""
+    data = json.loads(path.read_text())
+    stored = data["cases"]
+    per_case = json.loads(Path(edges_path).read_text())["cases"]
+    first = len(per_case) - len(stored)
+    edges = lambda c: {(s, o) for s, outs in c["edges"].items() for o in outs} if c.get("beyond_domain") is None else set()
+    covered = set().union(*(edges(c) for c in per_case[:first]))
+    mine = []
+    for i, sc in enumerate(stored):
+        rec = per_case[first + i]
+        if [a & 0xffffffff for a in rec["args"]] != [int(r, 16) for r in sc["regs"][:sc["arity"]]]:
+            raise SystemExit(f"prune: {path.name}: case {first + i} does not match stored case {i}")
+        mine.append((i, edges(rec)))
+    keep = []
+    while True:
+        best = max(mine, key=lambda m: len(m[1] - covered), default=None)
+        if best is None or not best[1] - covered:
+            break
+        keep.append(best[0])
+        covered |= best[1]
+        mine.remove(best)
+    kept = [stored[i] for i in sorted(keep)]
+    ids = {c["chain_id"] for c in kept}
+    data["cases"] = kept
+    write_stored(path, data, {k: v for k, v in load_chains(data).items() if k in ids})
+    print(f"prune: {path.name}: kept {len(kept)} of {len(stored)} stored cases, {len(ids)} chains")
+
+
+def stored_byte_runs(data):
+    """Every byte run a stored sc_chains file carries: arena diffs, and every write and frame diff
+    of its chains."""
+    for c in data.get("cases", []):
+        for off, h in c["arena_diff"]:
+            yield f"case step {c['step']} arena {off}", bytes.fromhex(h)
+    for cid, chain in load_chains(data).items():
+        for i, st in enumerate(chain):
+            for off, h in st.get("writes", []):
+                yield f"chain {cid} step {i} write {off}", bytes.fromhex(h)
+            for off, h in st.get("frame_diff", []):
+                yield f"chain {cid} step {i} frame +{off}", bytes.fromhex(h)
+
+
+def trivial_window(w):
+    """Windows that occur in any binary and carry nothing of an archive: fewer than 4 non-zero
+    bytes; only 0x00 and 0xff (the broadcast address, masks); or only small counters (<= 0x0f)."""
+    nz = [b for b in w if b]
+    return len(nz) < 4 or set(nz) == {0xff} or max(nz) <= 0x0f
+
+
+def vendor_windows(paths, archives, window=16):
+    """16-byte windows of stored bytes that occur in the pinned archives (trivial windows
+    excluded, trivial_window). Returns [(file, where, offset, hex)]."""
+    blob = b"".join(Path(a).read_bytes() for a in archives)
+    hits = []
+    for path in paths:
+        data = json.loads(Path(path).read_text())
+        for where, run in stored_byte_runs(data):
+            for o in range(0, len(run) - window + 1):
+                w = run[o:o + window]
+                if not trivial_window(w) and w in blob:
+                    hits.append((Path(path).name, where, o, w.hex()))
+    return hits
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("search", "selftest", "verify"))
+    ap.add_argument("command", choices=("search", "selftest", "verify", "convert", "prune", "vendor-check"))
     ap.add_argument("--targets", help="search: JSON {body: {site_hex: [outcome_hex, ...]}}: one-way sites and the outcomes already covered")
     ap.add_argument("--iters", type=int, default=50)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--max-len", type=int, default=24)
     ap.add_argument("--out", type=Path, help="search: where to write the kept captures")
-    ap.add_argument("--chains", type=Path, help="verify: a search output or list of stored captures")
+    ap.add_argument("--chains", type=Path, help="verify / convert: a search output or a stored sc_chains file")
+    ap.add_argument("--cases-dir", type=Path, default=HERE / "sc_chains", help="convert: where stored cases go")
     a = ap.parse_args(argv)
+    if a.command == "vendor-check":
+        # No stored file may carry retail bytes: no 16-byte window of any stored byte run may occur
+        # in the pinned C3 Wi-Fi, PHY or BT archives (IDF_PATH).
+        import glob
+        import os
+        idf = Path(os.environ["IDF_PATH"])
+        archives = sorted(glob.glob(str(idf / "components/esp_wifi/lib/esp32c3/*.a"))
+                          + glob.glob(str(idf / "components/esp_phy/lib/esp32c3/*.a"))
+                          + glob.glob(str(idf / "components/bt/controller/lib_esp32c3_family/esp32c3/*.a")))
+        paths = [a.chains] if a.chains else sorted((HERE / "sc_chains").glob("*.json"))
+        hits = vendor_windows(paths, archives)
+        print(f"vendor-check: {len(paths)} stored files, {len(archives)} archives, {len(hits)} matching windows")
+        for h in hits[:20]:
+            print("vendor-check: MATCH", *h)
+        if hits:
+            raise SystemExit(1)
+        return
+    if a.command == "prune":
+        if not a.chains:
+            ap.error("prune needs --chains (the stored file oracle/rv32/sc_chains/BODY.json)")
+        with tempfile.TemporaryDirectory() as work:
+            # Grades the body now, with the stored file as it stands, then prunes on that result.
+            prune(a.chains, fresh_case_edges(json.loads(a.chains.read_text())["body"], work))
+        return
     if a.command == "search" and not (a.targets and a.out):
         ap.error("search needs --targets and --out")
-    if a.command == "verify" and not a.chains:
-        ap.error("verify needs --chains")
+    if a.command in ("verify", "convert") and not a.chains:
+        ap.error(f"{a.command} needs --chains")
     sites = {}
     if a.targets:
         spec = json.loads(Path(a.targets).read_text())
         sites = {t: {int(s, 16): {int(o, 16) for o in outs} for s, outs in d.items()} for t, d in spec.items()}
     with tempfile.TemporaryDirectory() as work:
         targets = sorted(sites) or ["sc_wifi_scan_done"]
-        if a.command == "verify":
+        if a.command in ("verify", "convert"):
             data = json.loads(a.chains.read_text())
-            records = data["kept"] if isinstance(data, dict) else data
-            targets = sorted({r["target"] for r in records})
+            records = expand_records(data)
+            targets = sorted({r["target"] for r in records}) or ["sc_wifi_scan_done"]
         pipe = Pipeline(Path(work), targets)
         stubbed = {e: img.stubbed_sc for e, img in pipe.images.items() if img.stubbed_sc}
         if stubbed:
@@ -878,22 +1291,33 @@ def main(argv=None):
         if a.command == "selftest":
             selftest(pipe, a.seed)
             return
+        if a.command == "convert":
+            convert(pipe, records, a.cases_dir)
+            return
         if a.command == "verify":
             bad = []
             for i, r in enumerate(records):
                 try:
-                    pipe.verify(r)
+                    snap, regs = pipe.verify(r)
+                    if "arity" in r:   # a stored case: no pointer into the fixture allocator window
+                        hits = window_pointers(snap, regs[:r["arity"]])
+                        if hits:
+                            raise ChainError(f"pointer into the fixture allocator window: {hits[:4]}")
                 except (ChainError, ValueError, uc.UcError) as exc:
                     bad.append((i, r["target"], str(exc)[:120]))
             print(f"verify: {len(records) - len(bad)}/{len(records)} captures replay")
             if bad:
                 raise SystemExit(f"verify: failing captures: {bad[:10]}")
             return
-        kept, covered = search(pipe, sorted(sites), sites, a.iters, a.seed, a.max_len)
-    before = {t: sum(len(o) for o in d.values()) for t, d in sites.items()}
+        before = {t: sum(len(o) for o in d.values()) for t, d in sites.items()}
+
+        def write(kept, covered, done):
+            after = {t: sum(len(o) for o in d.values()) for t, d in covered.items()}
+            a.out.write_text(json.dumps({"kept": kept, "gained": {t: after[t] - before[t] for t in after},
+                                         "faults": FAULTS, "iterations_done": done}, indent=1))
+        kept, covered = search(pipe, sorted(sites), sites, a.iters, a.seed, a.max_len, checkpoint=write)
+        write(kept, covered, a.iters)
     after = {t: sum(len(o) for o in d.values()) for t, d in covered.items()}
-    a.out.write_text(json.dumps({"kept": kept, "gained": {t: after[t] - before[t] for t in after},
-                                 "faults": FAULTS}, indent=1))
     print("step errors", sorted(ERRORS.items(), key=lambda x: -x[1])[:8])
     print("steps reached", dict(sorted(LENGTHS.items())))
     print("kept", len(kept), "gained outcomes", {t: after[t] - before[t] for t in after if after[t] != before[t]})

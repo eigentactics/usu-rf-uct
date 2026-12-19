@@ -292,6 +292,37 @@ def w49_pre_init_cases(name, base):
     yield args, CaseMemory(bytes(mem))
 
 
+SC_CHAINS = "sc_chains"  # stored libsmartconfig chain cases (sc_pipeline.py convert)
+
+
+def sc_chain_cases(name, base, arena):
+    """libsmartconfig cases captured on real chains of retail transitions (sc_pipeline.py;
+    coordinator approval 2026-12-18): the body's entry state (arena + argument registers) at one
+    invocation inside a stored chain, with the archive callees' stub results set to what the real
+    callees returned there. The arena is the body's base case plus a stored diff; it must hash to
+    the capture's sha256 or loading fails. Tier 2 (tools/check-case-pools.sh) replays every chain.
+    Not passed through _w49_domain: the OS adapter and log slot are the chain's real ones."""
+    import hashlib
+    import json
+    from pathlib import Path
+    import wave49_callbacks as w49
+    path = Path(__file__).resolve().parent / SC_CHAINS / f"{name}.json"
+    if not base or not path.is_file():
+        return
+    base_args, base_mem = base[0]
+    for c in json.loads(path.read_text())["cases"]:
+        mem = bytearray(bytes(base_mem))
+        for off, data in c["arena_diff"]:
+            o, d = int(off, 16), bytes.fromhex(data)
+            mem[o:o + len(d)] = d
+        if hashlib.sha256(mem).hexdigest() != c["arena_sha256"]:
+            raise ValueError(f"{path}: case at chain step {c['step']}: arena does not match its capture")
+        for callee, value in c["ret_map"].items():
+            o = w49.RET_MAP[callee] - arena
+            mem[o:o + 4] = (int(value, 16) & 0xffffffff).to_bytes(4, "little")
+        yield tuple(int(r, 16) for r in c["regs"][:c["arity"]]), CaseMemory(bytes(mem))
+
+
 def _family_cases(fam, *args):
     import importlib
     return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
@@ -355,6 +386,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         if family == "wave49":
             yield from map(_w49_domain, sc_extra_cases(name, base))
             yield from w49_pre_init_cases(name, base)
+            yield from sc_chain_cases(name, base, arena)
         else:
             yield from mesh_extra_cases(name, base)
             # Topology, root and PS state in domain for the bodies that read it (mesh_state_cases.py).
