@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# review 30 approved sites (archive libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf)
+# member  section  offset  outcome-unreachable  basis
+sc_esptouch_v2.o  .text.sc_recv_completed  0x3ae  fallthrough  premise B' (g_wifi_nvs+1480 in {0,1})
+sc_esptouch.o     .text.TOUCH_Deal_with    0x135e fallthrough  premise A (chm_get_band_from_chan == 1)
+sc_esptouch.o     .text.TOUCH_Deal_with    0x3a0  taken        dataflow (s6 in 1..32; strlen==s6 then same byte reloaded)
+sc_esptouch.o     .text.TOUCH_Deal_with    0x4d6  taken        dataflow (same)
+sc_esptouch.o     .text.TOUCH_Deal_with    0xe10  taken        dataflow (0xdbc bound; sb/lbu round trip; esp_crc8 ROM leaf)

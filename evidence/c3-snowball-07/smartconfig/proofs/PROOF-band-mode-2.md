@@ -50,14 +50,11 @@ is the approvable form: this is that claim. The sites behind the fall-through (0
 - Pinning 0x135e removes no other site's outcome: `tools/pinned_cfg.py` reports only 0x135e itself.
   Nothing here relies on what `s8` never being incremented implies downstream.
 
-## Not claimed: the other one-way sites of TOUCH_Deal_with
+## The other one-way sites of TOUCH_Deal_with
 
-These are not offered for review: they are reachable in domain and need cases.
-- 0x3a0 and 0x4d6 test `ap->ssid[0] == 0` after `strlen(ap->ssid) == s6`. `s6` is the decoded SSID
-  length, `(total − 9) − password length`, and `ap` walks the scan list. Their taken arms need the
-  phone to send a zero-length SSID while the scan list holds a hidden network.
-- 0xe10 `bltu 104, b` tests a decoded byte (sp+41) right after its CRC check. Its taken arm needs a
-  peer frame with b > 104 and a matching CRC.
+0x3a0, 0x4d6 and 0xe10 were first classified here as case-reachable. They are not: each re-tests a
+bound an earlier branch enforces. They are proven in `PROOF-TOUCH_Deal_with-bounds.md` (review 30).
+0x1388 is held (private); see coordinator.
 
 ## Regenerating
 

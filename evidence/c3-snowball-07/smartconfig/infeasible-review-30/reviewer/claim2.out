@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+REAL (premise A: band == 1) entries into (0x1350,0x1362): [('0x1350', '0x1352', 'fallthrough')]
+  => 0x135e fallthrough reachable: False
+CONTROL-a premise dropped entries into (0x1350,0x1362): [('0x1350', '0x1352', 'fallthrough')]
+  => 0x135e fallthrough reachable: True
+CONTROL-b mutated 0x135c li a5,1 entries into (0x1350,0x1362): [('0x1350', '0x1352', 'fallthrough')]
+  => 0x135e fallthrough reachable: True
+CONTROL-c entry finder: 0x1378 retargeted to 0x135c (skips call) entries into (0x1350,0x1362): [('0x1378', '0x135c'), ('0x1350', '0x1352', 'fallthrough')]
+  => 0x135e fallthrough reachable: False

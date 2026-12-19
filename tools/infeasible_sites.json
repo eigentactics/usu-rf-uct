@@ -13732,6 +13732,16 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x3a0",
+        "argument": "Never taken. The code from 0x33a is entered only from 0x2c0 (pwd < total - 9); with 0x29e/0x2ae/0x2ba the SSID length s6 = zext((total - 9) - pwd) is 1..32, the only definition reaching 0x398. strlen(ap->ssid) == s6 >= 1, so ap->ssid[0] != 0; the bytes cannot change between the strlen and the reload (scan-list nodes are written only in sc_add_bss before linking, freed only by stop_local via IPC, and TOUCH_Deal_with runs only from sc_PackCallback, all on the Wi-Fi task).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-TOUCH_Deal_with-bounds.md; evidence/c3-snowball-07/smartconfig/infeasible-review-30/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-30",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved independently (5 of 5); every control mutant caught (reviewer/claim*.out). Proof text corrected for the review: the bounds proof states the Wi-Fi-task serialisation for 0x3a0/0x4d6, notes the 0xe10 result holds for any a5, and says 0x33a is entered only from 0x2c0."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x470",
         "argument": "Class A logging guard (bnez a5,62e <.L350>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (fallthrough) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -13769,6 +13779,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x4d6",
+        "argument": "Never taken. Same test as 0x3a0 on the next scan-list node (strlen at 0x4c4, reload at 0x4d2) with the same s6 >= 1, under the same Wi-Fi-task serialisation.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-TOUCH_Deal_with-bounds.md; evidence/c3-snowball-07/smartconfig/infeasible-review-30/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-30",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved independently (5 of 5); every control mutant caught (reviewer/claim*.out). Proof text corrected for the review: the bounds proof states the Wi-Fi-task serialisation for 0x3a0/0x4d6, notes the 0xe10 result holds for any a5, and says 0x33a is entered only from 0x2c0."
       },
       {
         "archive": "libsmartconfig.a",
@@ -13972,6 +13992,16 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0xe10",
+        "argument": "Never taken. 0xdbc rejects (a5 - 256) & 0xffff > 104 for any a5, so a5 is in [256, 360]; 0xdda stores its low byte (0..104) at sp+41; the path to the 0xe08 reload is straight-line, and its only call, esp_crc8(sp+40, 2) (ROM), only reads; so bltu 104,b is never taken.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-TOUCH_Deal_with-bounds.md; evidence/c3-snowball-07/smartconfig/infeasible-review-30/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-30",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved independently (5 of 5); every control mutant caught (reviewer/claim*.out). Proof text corrected for the review: the bounds proof states the Wi-Fi-task serialisation for 0x3a0/0x4d6, notes the 0xe10 result holds for any a5, and says 0x33a is entered only from 0x2c0."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0xe38",
         "argument": "Class A logging guard (beqz a5,e6c <.L417>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -14149,6 +14179,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x135e",
+        "argument": "Never falls through. a0 is only the result of the call at 0x1354 to chm_get_band_from_chan, which is `li a0,1; ret` (review 29, A); a5 = 2 (0x135c); so bne is always taken.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode-2.md; evidence/c3-snowball-07/smartconfig/infeasible-review-30/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-30",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved independently (5 of 5); every control mutant caught (reviewer/claim*.out). Proof text corrected for the review: the bounds proof states the Wi-Fi-task serialisation for 0x3a0/0x4d6, notes the 0xe10 result holds for any a5, and says 0x33a is entered only from 0x2c0."
       },
       {
         "archive": "libsmartconfig.a",
@@ -15593,6 +15633,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x3ae",
+        "argument": "Never falls through. 0x3ac's only CFG predecessor is 0x228's taken arm (s6 = 1 from 0x21e; a4 = w - 1 from 0x224), taken only for band-mode word w = 0 given w in {0, 1} (review 29, B'); the only reaching definition of a5 at 0x3ae is the 0x220 word load, so bne 0,3 is always taken.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode-2.md; evidence/c3-snowball-07/smartconfig/infeasible-review-30/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-30",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved independently (5 of 5); every control mutant caught (reviewer/claim*.out). Proof text corrected for the review: the bounds proof states the Wi-Fi-task serialisation for 0x3a0/0x4d6, notes the 0xe10 result holds for any a5, and says 0x33a is entered only from 0x2c0."
       },
       {
         "archive": "libsmartconfig.a",

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+REAL (all 16-bit a5) entries into [0xd9c,0xe14): [('0xd90', '0xd9c')]
+  e10 reached 210 times; taken 0; sp+41 range at e08: 0..104
+  => 0xe10 taken reachable: False
+REAL (random 32-bit a5) entries into [0xd9c,0xe14): [('0xd90', '0xd9c')]
+  e10 reached 6090 times; taken 0; sp+41 range at e08: 0..104
+  => 0xe10 taken reachable: False
+CONTROL-a 0xdbc bound check dropped entries into [0xd9c,0xe14): [('0xd90', '0xd9c')]
+  e10 reached 66048 times; taken 38958; sp+41 range at e08: 0..255
+  => 0xe10 taken reachable: True
+CONTROL-b esp_crc8 stub stores 0xff to p[1] (sp+41) entries into [0xd9c,0xe14): [('0xd90', '0xd9c')]
+  e10 reached 210 times; taken 210; sp+41 range at e08: 255..255
+  => 0xe10 taken reachable: True
+CONTROL-c 0xdb8 bound constant 104 -> 200 entries into [0xd9c,0xe14): [('0xd90', '0xd9c')]
+  e10 reached 402 times; taken 192; sp+41 range at e08: 0..200
+  => 0xe10 taken reachable: True

@@ -25,7 +25,8 @@ on the instruction semantics below and on `strlen`.
 
 ## 0x3a0 and 0x4d6: the SSID length is at least 1 in the completion block
 
-- The completion block .L320 (0x33a) has a single entry, 0x2c0 `blt a4,a5,33a`, taken:
+- The code from .L320 (0x33a) is entered only from 0x2c0 `blt a4,a5,33a`, taken. 0x3f4 is a further
+  branch target, but only from inside that code. In that branch:
   - a5 is `total − 9` (0x2be `addi a5,a5,-9`, with the total byte loaded at 0x28e);
   - a4 is the password-length byte (0x2a6 `lbu a4,119(s0)`).
 
@@ -43,10 +44,20 @@ on the instruction semantics below and on `strlen`.
   is then non-zero, and 0x3a0 `beqz` (a5 = `lbu 51(s3)`, 0x39c) is never taken.
 - 0x4ce/0x4d6 repeat the same test on the next loop's node (s0, `strlen` at 0x4c4, `lbu a4,51(s0)` at
   0x4d2) with the same `s6`, so 0x4d6 is never taken either.
+- **The SSID bytes cannot change between the `strlen` and the reload.** Everything that touches a
+  scan-list node runs on the Wi-Fi task:
+  - node contents are written only in `sc_add_bss`, from the scan-done callback, before the node is
+    linked;
+  - the list is freed only by `esp_smartconfig_stop_local`, which runs through the IPC queue;
+  - `TOUCH_Deal_with` runs only from `sc_PackCallback`, the promiscuous RX callback.
+
+  These are serialised on that task, so nothing writes `ap->ssid` between 0x390 and 0x39c, or between
+  0x4c4 and 0x4d2. Between each pair the only call is `strlen`, which only reads.
 
 ## 0xe10: the datum index was bounded at 0xdbc
 
-- At 0xd8c, `a5 = lhu 36(s1)`. It is the only definition of a5 reaching 0xda4 and 0xdda.
+- At 0xd8c, `a5 = lhu 36(s1)`. It is the only definition of a5 reaching 0xda4 and 0xdda. (The
+  argument does not need a5's source: it holds for any 32-bit a5, as review 30 checked.)
 - 0xda4..0xdbc computes `a4 = (a5 − 256) & 0xffff` and rejects (to .L296) when `a4 > 104`. Past
   0xdbc, a5 is in [256, 360].
 - The CFG predecessors of .L416 (0xdd6) are 0xdc6 and 0xdd2, both after 0xdbc. 0xdc0's only
