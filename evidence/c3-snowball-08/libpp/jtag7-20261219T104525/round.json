@@ -1,0 +1,28 @@
+{
+ "schema": "c3-jtag-reach-round/1",
+ "method": "JTAG hardware breakpoints on plain linked C bodies (tools/rom-override/jtag_breakpoints.py --attach, jtag_reach.py --plain)",
+ "image": {
+  "bin_sha256": "56ef80b3197f2995aa637655d83d8f525c39d7af871569a836086c68f0596c1d",
+  "elf_sha256": "93c067fa01e9f95a5817df246196f1a3f35b801d18b636dece172a4ab099b0c1"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card, channel 1, HT20, TX power at the card's floor, reported 3 dBm); C3 Wi-Fi TX cap 10 dBm; C3_REACH_HOME_CHANNELS (channels 1 and 6 only); no stored captures; flash restored to the factory image afterwards (read-back hash equal)",
+ "workload": "the reach round's R1 chain (C3_EXTRA/CANDIDATE/REACH_WORKLOADS, C3_COVERAGE=libpp.a) run by tools/capture-passive-pair.py with --source-first; openocd and gdb attached (no reset) once the source image's serial log started, detached before the retail image was flashed",
+ "breakpoints": {
+  "lmacProcessTxseckiderr": "lmacProcessTxseckiderr",
+  "pm_connectionless_wake_window_timeout_process": "pm_connectionless_wake_window_timeout_process",
+  "pm_enable_send_wake_null_on_channel": "pm_enable_send_wake_null_on_channel",
+  "pm_rx_data_process": "pm_rx_data_process",
+  "pm_sleep": "pm_sleep"
+ },
+ "not_breakpointed": {
+  "ic_ebuf_recycle_tx": "ROM-bound in a normal image (A symbol at the rom.ld stub 0x40001848): group (c)",
+  "lmacRxDone": "ROM-bound in a normal image (A symbol at the rom.ld stub 0x40001624): group (c)"
+ },
+ "caveat": "the workload's restart step (esp_restart) reset the chip during the source run; hardware breakpoints do not survive a reset, so the three bodies not hit were watched only up to it",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "result": "pass",
+ "reached": "reached.json (jtag_reach.py --plain): 2 of 5 -- pm_sleep from pp_timer_sleep_delay, pm_rx_data_process from ppRxProtoProc"
+}

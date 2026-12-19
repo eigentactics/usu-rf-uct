@@ -98,5 +98,37 @@ class Script(unittest.TestCase):
             bps.script(TABLE, [("rom_z", "rom_z_impl")])
 
 
+class Plain(unittest.TestCase):
+    """--plain: an ordinary linked body breakpointed at its own entry (SYMBOL=SYMBOL)."""
+    TABLE = [(0x42000000, 0x40, "caller_fn"), (0x42001000, 0x40, "pm_sleep")]
+
+    def test_single_hit_counts_with_caller(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "gdb.log"
+            log.write_text("C3JTAG target sym=pm_sleep impl=pm_sleep\nC3JTAG armed\n"
+                           "C3HIT sym=pm_sleep pc=0x42001000 ra=0x42000012\n")
+            found, detail = reach.reached_in_run(self.TABLE, log, {"pm_sleep": "pm_sleep"})
+        self.assertEqual(found, {"pm_sleep": "caller_fn"})
+
+    def test_wrong_pc_not_counted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "gdb.log"
+            log.write_text("C3JTAG target sym=pm_sleep impl=pm_sleep\nC3JTAG armed\n"
+                           "C3HIT sym=pm_sleep pc=0x42001004 ra=0x42000012\n")
+            found, _ = reach.reached_in_run(self.TABLE, log, {"pm_sleep": "pm_sleep"})
+        self.assertEqual(found, {})
+
+    def test_attach_halts_without_reset(self):
+        text = bps.script(self.TABLE, [("pm_sleep", "pm_sleep")], attach=True)
+        self.assertIn("monitor halt", text)
+        self.assertNotIn("monitor reset halt", text)
+        self.assertIn("monitor reset halt", bps.script(self.TABLE, [("pm_sleep", "pm_sleep")]))
+
+    def test_script_sets_one_breakpoint_for_a_plain_pair(self):
+        text = bps.script(self.TABLE, [("pm_sleep", "pm_sleep")])
+        self.assertEqual(text.count("thbreak *0x42001000"), 1)
+        self.assertIn("C3JTAG target sym=pm_sleep impl=pm_sleep", text)
+
+
 if __name__ == "__main__":
     unittest.main()

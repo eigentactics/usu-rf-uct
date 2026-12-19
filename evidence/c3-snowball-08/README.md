@@ -1085,3 +1085,25 @@ were stripped. The audit:
   `ambiguous`. That includes the ble_mesh normal and log-compressed twins.
 - `tools/test_coverage_report.py` covers the duplicate-name controls. The pre-fix lookup fails 4 of
   its 5 tests.
+
+## libpp JTAG reach of linked, uninstrumented bodies (2026-12-19): 2 promoted
+
+The reach round's measurement check found 7 linked libpp candidates that `C3_COVERAGE` leaves
+uninstrumented (startup-hang exclusions).
+- **Not breakpointed (2):** `ic_ebuf_recycle_tx` and `lmacRxDone`. A normal image binds them to ROM
+  (`A` symbols at their rom.ld stubs), so they belong to group (c).
+- **Breakpointed (5):** at their own entry, during the round's R1 workload. Conditions were as
+  approved: our throwaway AP on the bench card at its floor, channel 1, C3 ≤10 dBm, no stored
+  captures, factory image restored with an equal read-back hash.
+  - The tools: `jtag_breakpoints.py --attach`, which halts the running source image without a reset,
+    and `jtag_reach.py --plain`.
+  - **Promoted candidate → whole** by `reach_receipts.py promote` through the new `JTAG_PLAIN_RUNS`
+    registry: `pm_sleep` (from `pp_timer_sleep_delay`) and `pm_rx_data_process` (from
+    `ppRxProtoProc`).
+  - **Not hit (3):** `lmacProcessTxseckiderr` (a key-id error path), and the connectionless
+    wake-window and send-wake-null-on-channel bodies. The workload's `esp_restart` step reset the
+    chip mid-run, and hardware breakpoints do not survive a reset, so they were watched only up to
+    it.
+
+Evidence: `libpp/jtag7-20261219T104525/` (`reached.json`, `round.json`, and the redacted
+`outcome.json`). README: libpp 551 whole / 369 candidate; total 2,650 / 5,671.

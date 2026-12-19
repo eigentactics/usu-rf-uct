@@ -24,6 +24,11 @@ The caller is the function containing ra - 2 (romov_reach.py's method; a tail ju
 body reports the trampoline's caller too). The output has romov_reach.py's shape:
 {symbol: {caller_NAME: caller}} under "reached", plus "unreached" and per-run details.
 Targets are the armed pairs whose symbol is in bodies.json (Wi-Fi) or, with --bt, bodies-bt.json.
+
+With --plain the targets are instead the armed pairs SYMBOL=SYMBOL: an ordinary linked C body that
+C3_COVERAGE cannot instrument (left out of the coverage sources because instrumenting it hangs
+startup). Its one breakpoint is at its own entry, so the single hit counts as both, and the caller
+is the function containing ra - 2.
 """
 import argparse
 import bisect
@@ -91,16 +96,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--run", action="append", required=True, help="NAME=ELF:GDBLOG")
     p.add_argument("--bt", action="store_true")
+    p.add_argument("--plain", action="store_true", help="targets are armed SYMBOL=SYMBOL pairs (plain linked bodies)")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    listing = "bodies-bt.json" if a.bt else "bodies.json"
-    bodies = sorted(b["symbol"] for b in json.loads((HERE / listing).read_text())["bodies"])
+    listing = "plain" if a.plain else "bodies-bt.json" if a.bt else "bodies.json"
+    bodies = None if a.plain else sorted(b["symbol"] for b in json.loads((HERE / listing).read_text())["bodies"])
     reached, runs, targets = {}, {}, set()
     for spec in a.run:
         name, paths = spec.split("=", 1)
         elf, log = paths.split(":", 1)
         _, _, armed_pairs = hits(log)
-        pairs = {s: i for s, i in armed_pairs.items() if s in bodies}
+        pairs = ({s: i for s, i in armed_pairs.items() if s == i} if a.plain
+                 else {s: i for s, i in armed_pairs.items() if s in bodies})
         targets |= set(pairs)
         found, detail = reached_in_run(symbols(elf), log, pairs)
         runs[name] = dict(elf=elf, log=log, reached=len(found), **detail)
