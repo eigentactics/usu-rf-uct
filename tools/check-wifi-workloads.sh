@@ -133,7 +133,7 @@ archive_out=$(python3 -B tools/archive-out/archives.py out-list)
 # SCANPROF scan profiles (verify-scan-profiles.py) run in every board image. The OWE-transition
 # SSIDs come from the rig (boardq rig "owe"); without them the OWE comparisons are skipped.
 scan_profiles=${C3_SCAN_PROFILES:-ON}
-export C3_OWE_OPEN_SSID=${C3_OWE_OPEN_SSID:-} C3_OWE_SSID=${C3_OWE_SSID:-}
+export C3_OWE_OPEN_SSID=${C3_OWE_OPEN_SSID:-} C3_OWE_SSID=${C3_OWE_SSID:-} C3_OWE_BSSID=${C3_OWE_BSSID:-}
 # Optional max Wi-Fi TX power in dBm (10-20) for both images, from the rig's "max_tx_power_dbm".
 # Empty keeps the IDF default of 20 dBm.
 tx_power=${C3_MAX_TX_POWER_DBM:-}
@@ -213,7 +213,7 @@ set_kconfig() {
 }
 common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$C3_AP_BSSID"
         -D "C3_PROBE_SSID=$probe_ssid" -D "C3_AP_PSK=$C3_AP_PSK" -D "C3_PROBE_PSK=$C3_PROBE_PSK"
-        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
+        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D "C3_OWE_BSSID=$C3_OWE_BSSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
 registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
 mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")

@@ -54,6 +54,18 @@ class VerifyScanProfilesTest(unittest.TestCase):
         self.assertEqual(result["verdict"], "pass", result)
         self.assertEqual(result["owe"]["status"], "compared")
 
+    def test_hidden_owe_bss_missing_from_both_images_fails(self):
+        # A profile that must return the hidden OWE BSS, reported by neither image: not a silent pass.
+        without = [ap for ap in VISIBLE if ap[0] != HIDDEN]
+        result = self.compare(log({"passive_hidden": without}), log({"passive_hidden": without}))
+        self.assertEqual(result["verdict"], "fail")
+        self.assertIn("passive_hidden: owe_hidden 02:43:33:45:58:12 reported by neither image", result["differences"])
+
+    def test_hidden_owe_bss_absent_where_not_expected_is_fine(self):
+        without = [ap for ap in VISIBLE if ap[0] != HIDDEN]
+        result = self.compare(log({"passive_visible": without}), log({"passive_visible": without}))
+        self.assertEqual(result["verdict"], "pass", result)
+
     def test_redacted_other_records_parse_count_and_rank(self):
         # Firmware since the on-board redaction: a BSS that is not the rig's prints no identity.
         redacted = [ap if ap[0] != OTHER else (None, None, -80, None) for ap in VISIBLE]

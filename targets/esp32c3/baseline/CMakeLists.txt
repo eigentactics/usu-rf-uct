@@ -84,6 +84,10 @@ option(C3_SCAN_PROFILES "After the passive scan, print SCANPROF active/specific/
 # The rig's optional OWE-transition pair (boardq rig "owe"); empty when the rig has none.
 set(C3_OWE_OPEN_SSID "" CACHE STRING "SSID of the rig's open OWE-transition BSS")
 set(C3_OWE_SSID "" CACHE STRING "SSID of the rig's hidden OWE BSS")
+set(C3_OWE_BSSID "" CACHE STRING "BSSID of the rig's hidden OWE BSS (its beacons carry no SSID, so the diagnostic needs it to keep the BSS's identity as its own); empty: no OWE pair")
+if(NOT "${C3_OWE_BSSID}" STREQUAL "" AND NOT "${C3_OWE_BSSID}" MATCHES "^[0-9a-fA-F][26aAeE]:[0-9a-fA-F][0-9a-fA-F]:[0-9a-fA-F][0-9a-fA-F]:[0-9a-fA-F][0-9a-fA-F]:[0-9a-fA-F][0-9a-fA-F]:[0-9a-fA-F][0-9a-fA-F]$")
+    message(FATAL_ERROR "C3_OWE_BSSID must be a locally administered unicast MAC such as 02:43:33:50:52:42")
+endif()
 foreach(psk IN ITEMS "${C3_AP_PSK}" "${C3_PROBE_PSK}")
     string(LENGTH "${psk}" psk_length)
     if(psk_length GREATER 0 AND (psk_length LESS 8 OR psk_length GREATER 63 OR NOT psk MATCHES "^[0-9A-Za-z]+$"))

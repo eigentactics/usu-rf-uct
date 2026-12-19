@@ -33,6 +33,10 @@ FIELDS = ("ssid_hex", "channel", "authmode", "pairwise", "group")
 # RSSI differences below this between the last survivor and the first evicted BSS make the
 # eviction outcome depend on per-beacon RSSI noise rather than on the implementation.
 RANK_MARGIN_DB = 4
+# Profiles whose scan must return the rig's hidden OWE BSS (show_hidden without a cap, or the directed
+# scan for its SSID). When the round compares the OWE pair, such a profile without it in either image
+# fails: a BSS neither image reports would otherwise compare nothing.
+EXPECT_HIDDEN = ("passive_hidden_plain", "active_wildcard", "passive_hidden", "active_specific_owe")
 REQUIRED = ("passive_hidden_plain", "active_wildcard", "active_specific_ap", "passive_visible",
             "passive_hidden", "eviction")
 
@@ -115,6 +119,8 @@ def check(retail_log, source_log, run):
                 record = next((ap for ap in images[image][0][name]["aps"] if ap["bssid"] == role), None)
                 seen[image] = record and {key: record[key] for key in FIELDS + ("rssi", "index")}
             rows[label] = seen
+            if label == "owe_hidden" and name in EXPECT_HIDDEN and seen["retail"] is None and seen["removed"] is None:
+                result["differences"].append(f"{name}: owe_hidden {role} reported by neither image")
             if (seen["retail"] is None) != (seen["removed"] is None):
                 result["differences"].append(
                     f"{name}: {label} {role} present only in {'retail' if seen['retail'] else 'removed'} "

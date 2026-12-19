@@ -259,6 +259,13 @@ static bool own_bss(const uint8_t *bssid, const uint8_t *ssid, size_t ssid_len)
     if (memcmp(bssid, own_bssid, sizeof(own_bssid)) == 0) {
         return true;
     }
+#ifdef C3_OWE_BSSID_BYTES
+    /* The rig's hidden OWE BSS: its beacons and scan records carry no SSID to match. */
+    static const uint8_t own_owe_bssid[6] = {C3_OWE_BSSID_BYTES};
+    if (memcmp(bssid, own_owe_bssid, sizeof(own_owe_bssid)) == 0) {
+        return true;
+    }
+#endif
     for (size_t i = 0; i < sizeof(own_ssids) / sizeof(own_ssids[0]); ++i) {
         size_t len = strlen(own_ssids[i]);
         if (len && len == ssid_len && memcmp(ssid, own_ssids[i], len) == 0) {

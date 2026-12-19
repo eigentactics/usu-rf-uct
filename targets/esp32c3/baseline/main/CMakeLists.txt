@@ -142,6 +142,10 @@ endif()
 if(C3_SCAN_PROFILES)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_SCAN_PROFILES
         "C3_OWE_OPEN_SSID=\"${C3_OWE_OPEN_SSID}\"" "C3_OWE_SSID=\"${C3_OWE_SSID}\"")
+    if(NOT "${C3_OWE_BSSID}" STREQUAL "")
+        string(REPLACE ":" ",0x" c3_owe_bssid_bytes "0x${C3_OWE_BSSID}")
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_OWE_BSSID_BYTES=${c3_owe_bssid_bytes}")
+    endif()
 endif()
 
 if(C3_API_LINK_SMOKE)
