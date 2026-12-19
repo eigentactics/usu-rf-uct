@@ -896,8 +896,9 @@ a section anchor (`.LANCHORn`) were missed. Every writer claim here is now ancho
     0x9c 0xa4; pm_tbtt_process 0x14e; lmacSetTxFrame 0xa2 0xb2; ppTxPkt 0x16c 0x1b0.
   - Mesh cases replace them where the arm is reachable.
   - ppTxPkt 0x16c/0x1b0 are argued again without the lemma (M' below).
-  - `PROOF-started`'s lemma-M step (pm_coex_tbtt_process 0x7c, 0xf8, 0x11e) is marked for
-    re-argument.
+  - `PROOF-started`'s lemma-M step is marked for re-argument. Its sites, pm_coex_tbtt_process
+    0x7c, 0xf8 and 0x11e (review 11), are also withdrawn: no case reaches them, so they stay one-way
+    until a lemma-free argument is reviewed.
 - **`g_offchan_packet_lifetime` is written.** `wl_offchan.o` `offchan_action_tx_req` stores the public
   request's `wait_time_ms` through the section anchor (+0x22e).
   - The ppProcessLifeTime 0x84 infeasible site (PROOF-offlife) is withdrawn, and the arm is cased.
@@ -931,6 +932,7 @@ withdrawal note.
 commit):**
 - **Lowered:** pm_allow_tx, strong → partial. 0x38 needs `g_mesh_is_root` to change between two
   reads, which the coordinator has not ruled on.
+- **Lowered:** pm_coex_tbtt_process, strong → partial (13/16), from the three withdrawn sites.
 - **Raised branch coverage:** esf_buf_alloc_dynamic 7→8/11; lmacSetTxFrame 18→21/27; pm_allow_tx
   1→5/6; pm_tbtt_process 12→13/18 (still strong); ppProcessLifeTime 5→6/8.
 
