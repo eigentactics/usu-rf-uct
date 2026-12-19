@@ -4,6 +4,14 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Counted-arm domain audit B: ppRxFragmentProc, wDev_IndicateAmpdu, wDev_AppendRxBlocks, esf_buf_alloc_dynamic
 
+> **Lemma M withdrawn (2026-12-19, libpp gap audit, `evidence/c3-snowball-08/README.md`).**
+> `g_mesh_is_started` is written: `ieee80211_mesh_quick.o` (libnet80211) stores it through its
+> section anchor `.LANCHOR4` (`.dram1.2`). `ieee80211_mesh_quick_init` +0x164 stores 1, and
+> `ieee80211_mesh_quick_deinit` +0x80 stores 0; both are reached in domain from `esp_mesh_start`.
+> The scans behind the lemma resolved symbols only. Every statement below that `g_mesh_is_started`
+> is 0, never written, or excluded by lemma M is void. The infeasible sites resting on it are
+> withdrawn from `tools/infeasible_sites.json`.
+
 Only sites the edges files show reached both ways are listed. Single-arm sites are skipped: esf 0x1d6, AppendRxBlocks 0xc0, RxFragmentProc 0x404, IndicateAmpdu 0x6c.
 Coordinator fact (g_mesh_is_started is always 0): none of these four bodies reads it, and no verdict below depends on it. The mesh-only writer of esf lims 2/3/4 (esf_buf_setup_for_mesh, which sets 64/128/64) was not used anywhere below.
 

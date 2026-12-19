@@ -298,9 +298,10 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # Domain (C3 snowball 07): g_pm+468 (tbtt quick wake) is written only by pm_attach (0) and
         # pm_tbtt_quick_wake_configure, reached only from esp_wifi_tbtt_quick_wake_configure, which has
         # no caller and is declared in no ESP-IDF header (coordinator ruling: not public API); no ROM
-        # revision stores at that offset through g_pm_ptr (romflow.py). pm_mesh_set_next_tbtt returns
-        # g_mesh_is_started, 0 under lemma M. Cases with either set are labelled; each row with
-        # +468 set also runs as an in-domain twin with +468 and the mesh return 0.
+        # revision stores at that offset through g_pm_ptr (romflow.py). Cases with it set are labelled;
+        # each such row also runs as an in-domain twin with +468 clear. pm_mesh_set_next_tbtt returns
+        # g_mesh_is_started, which is 0 or 1 in domain (ieee80211_mesh_quick_init stores 1 through its
+        # section anchor; review 09's lemma M is withdrawn), so a mesh return of 1 is in domain.
         import domain_label
         rows = (
             (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0),
@@ -316,6 +317,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0),
         )
         twins = tuple(r[:7] + (0,) + r[8:14] + (0,) for r in rows if r[7] or r[14])
+        # Mesh twins: rows with a mesh return of 1 and +468 clear, so 0x14e's taken arm is in domain.
+        twins += tuple(r[:7] + (0,) + r[8:] for r in rows if r[14] == 1)
         for a0, chk, g14, g15, g16, g1, g360, g468, g400, g541, o400, en_r, allow, per, mesh_r in rows + twins:
             item = case((a0,), [
                 *pm_base, (g_pm + 14, bytes([g14, g15, g16])), (g_pm + 1, bytes([g1])),
@@ -330,7 +333,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w42.RET_MAP["pm_mesh_set_next_tbtt"], pack("<I", mesh_r)),
             ])
             why = [w for w, bad in (("g_pm+468 set: only the uncalled esp_wifi_tbtt_quick_wake_configure writes it", g468),
-                                    ("pm_mesh_set_next_tbtt nonzero: returns g_mesh_is_started (lemma M)", mesh_r)) if bad]
+                                    ("pm_mesh_set_next_tbtt result not 0/1: it returns g_mesh_is_started", mesh_r not in (0, 1))) if bad]
             yield (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         # A stale last_tbtt_time (+0x60) in both words: the TBTT stamp
         # stores the MAC clock in the low word and clears the high word.
@@ -466,8 +469,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (1, 0, 1, 0, 0, 0), (1, 0, 1, 1, 0, 0), (1, 0, 1, 1, 1, 0), (1, 0, 1, 1, 0, 1), (1, 0, 1, 1, 1, 1),
         ):
             item = case((a0,), [*pm_base, (arena + 0x3be4, bytes([mst])), (arena + 0x367c, bytes([mrt])), (arena + 0x3be8, pack("<I", mps)), (g_pm + 1, bytes([g1, g2]))])
-            # g_mesh_is_started (arena + 0x3be4) is never written (lemma M, infeasible-review-09).
-            yield item if not mst else (item[0], domain_label.label(item[1], "g_mesh_is_started set: never written (lemma M)"))
+            # g_mesh_is_started set is in domain: ieee80211_mesh_quick_init stores 1 through its section
+            # anchor (libpp gap audit, snowball 08; review 09's lemma M is withdrawn).
+            yield item
         # g_mesh_is_root re-read at 0x32: 0 at 0x1e, 1 at 0x32 (verify.py read_seq). A writer
         # preempting the reader is concurrency, in domain (coordinator, 2026-12-18); unresolved is
         # only whether the reader can run below mesh_nwk_task_main's priority (15) on the

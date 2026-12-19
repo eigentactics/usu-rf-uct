@@ -4,6 +4,17 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Domain audit D: ppAddTimCount, ppCalTxAMPDULength, ppResortTxAMPDU, ppProcessLifeTime, rcReachRetryLimit
 
+> **Lemma M withdrawn (2026-12-19, libpp gap audit, `evidence/c3-snowball-08/README.md`).**
+> `g_mesh_is_started` is written: `ieee80211_mesh_quick.o` (libnet80211) stores it through its
+> section anchor `.LANCHOR4` (`.dram1.2`). `ieee80211_mesh_quick_init` +0x164 stores 1, and
+> `ieee80211_mesh_quick_deinit` +0x80 stores 0; both are reached in domain from `esp_mesh_start`.
+> The scans behind the lemma resolved symbols only. Every statement below that `g_mesh_is_started`
+> is 0, never written, or excluded by lemma M is void. The infeasible sites resting on it are
+> withdrawn from `tools/infeasible_sites.json`.
+> Also withdrawn here: "g_offchan_packet_lifetime … no store anywhere". `wl_offchan.o`
+> `offchan_action_tx_req` stores the request's `wait_time_ms` into it through its section anchor
+> (+0x22e), and `offchan_txop_end` zeroes it. ppProcessLifeTime 0x84 is now cased.
+
 Two-way sites only. I worked out case indices from the generators: wave41.py for the first four functions and wave31.py for rcReachRetryLimit. The counts match the edges files (29/20/31/24/23).
 Link evidence: retail map a retail link map of the C3 diagnostic (default config). Its "Discarded input sections" run from line 1374 to line 22810.
 ROM-table slots are offsets into pp_wdev_funcs, taken from the stores in flash wdev_funcs_init: ppCalTxAMPDULength +196, ppResortTxAMPDU +200, ppProcessLifeTime +780. I scanned ROM rev0/3/101 for loads of each slot followed by a jalr.

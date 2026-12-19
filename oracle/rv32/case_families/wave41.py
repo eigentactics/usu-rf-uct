@@ -434,7 +434,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # Domain (C3 snowball 07; checked in libpp/libnet80211): every caller (ic_tx_pkt and
         # ieee80211_output_process / _raw_process / _pending_eb / pm_tx_null_process) passes a1 = 1;
         # TX buffers carry esf type 1, 3, 4 or 9 (ic_ebuf_alloc's callers), never 0; ppMapTxQueue
-        # returns 0 or 1 here, 2 only through pm_tx_data_process's mesh branch, dead under lemma M;
+        # returns 0 or 1 here, also on pm_tx_data_process's mesh branch (esp_mesh_pm_tx_data_process
+        # stores only 0/1; snowball 08 PROOF-ppTxPkt M');
         # TID and AC must be one of retail's own pairs (any other reaches the 0x8c hang), and TID >= 8
         # is labelled too. Cases outside that are labelled beyond-domain (labels only under-count).
         import domain_label
@@ -443,7 +444,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         def dom(item, f4, map_r, a1, e26):
             tid, ac = f4 & 15, (f4 >> 4) & 15
             why = [w for w, bad in (("a1 != 1: every caller passes 1", a1 != 1),
-                                    ("ppMapTxQueue result >= 2: mesh branch only (lemma M)", map_r not in (0, 1)),
+                                    ("ppMapTxQueue result >= 2: every return is 0/1, mesh callback included", map_r not in (0, 1)),
                                     ("TID/AC not a pair retail accepts below TID 8", PAIRS.get(tid) != ac),
                                     ("esf type not a TX buffer type (1/3/4/9)", e26 not in (1, 3, 4, 9))) if bad]
             return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
@@ -1082,13 +1083,15 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # ieee80211_send_probereq passes 0x30 (bit 5 on PROBE REQUESTS, fc 0x40); TX_DISCARD (0x10000) only offchan_txop_start, on the vendor
         # action frame (fc 0xd0, not prefixed); PREFIXED (0x40000) only ieee80211_encap_esfbuf, on
         # data frames; AMPDU (0x400000) only ppRecycleAmpdu/ppResortTxAMPDU (on a bit-5 frame: not
-        # established). g_offchan_packet_lifetime is never stored anywhere, so it is always 0.
+        # established). g_offchan_packet_lifetime is NOT always 0 (libpp gap audit, snowball 08,
+        # correcting audit-D): wl_offchan.o offchan_action_tx_req stores the request's wait_time_ms
+        # (wifi_action_tx_req_t +24, public esp_wifi_action_tx_req, "must be greater than 0") into it
+        # through the .bss section anchor (+0x22e), so any non-zero value is in domain.
         import domain_label
 
         def lifetime_why(f0, fc, off_life):
             data = (fc & 0x0c) == 0x08
             return [w for w, bad in (
-                ("g_offchan_packet_lifetime is never written (always 0)", off_life != 0),
                 ("bit 5 is set only on data frames and probe requests",
                  bool(f0 & 0x20) and not data and fc != 0x40),
                 ("TX_DISCARD is set only on the unprefixed off-channel action frame (fc 0xd0)",
@@ -1148,6 +1151,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0x00040020, 0x00, 0x00, 0x08, 0x10, 0),
             (0x00040020, 0x00, 0x00, 0x08, 0x00, 0),
             (0x00010000, 0xd0, 0x00, 0x00, 0x00, 0),
+            # The same off-channel action frame after esp_wifi_action_tx_req stored wait_time_ms 200
+            # in g_offchan_packet_lifetime: 0x84 falls through to 0x86 (lifetime 200 << 10).
+            (0x00010000, 0xd0, 0x00, 0x00, 0x00, 200),
             # A probe request as ieee80211_send_probereq builds it: set_tx_desc ORs a3 = 0x30
             # into word0 (bit 5 and bit 4), fc 0x40.
             (0x00000030, 0x40, 0x00, 0x00, 0x00, 0),

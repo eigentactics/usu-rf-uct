@@ -4,6 +4,14 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Domain audit C: pm_coex_recalculate_wifi_time_slice, pm_coex_separate_connectionless_window, pm_coex_tbtt_process, pm_tbtt_process
 
+> **Lemma M withdrawn (2026-12-19, libpp gap audit, `evidence/c3-snowball-08/README.md`).**
+> `g_mesh_is_started` is written: `ieee80211_mesh_quick.o` (libnet80211) stores it through its
+> section anchor `.LANCHOR4` (`.dram1.2`). `ieee80211_mesh_quick_init` +0x164 stores 1, and
+> `ieee80211_mesh_quick_deinit` +0x80 stores 0; both are reached in domain from `esp_mesh_start`.
+> The scans behind the lemma resolved symbols only. Every statement below that `g_mesh_is_started`
+> is 0, never written, or excluded by lemma M is void. The infeasible sites resting on it are
+> withdrawn from `tools/infeasible_sites.json`.
+
 Scope: only sites the edges files show reached both ways. Case indices are from the edges files; I checked them against the generator order (wave31.py:670 and wave42.py:297, 692, 1085). "Proof candidate" means no in-domain input reaches the arm. "New case" means the arm is reachable in domain but no existing in-domain case reaches it.
 
 Facts used throughout (from retail disassembly unless stated otherwise):
