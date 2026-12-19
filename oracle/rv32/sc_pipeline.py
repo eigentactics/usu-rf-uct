@@ -565,7 +565,11 @@ def choose_step(rng, entry, templates, ctx=None):
     elif entry == "esp_smartconfig_start_local":
         crypt = rng.choice((0, 1))
         key = bytes(rng.getrandbits(8) for _ in range(16))
-        cfg = bytes([rng.choice((0, 1)), crypt]) + bytes(2) + (ARENA + CONFIG + 8).to_bytes(4, "little")
+        # smartconfig_start_config_t {enable_log, esp_touch_v2_enable_crypt, esp_touch_v2_key}. Search
+        # guidance: sometimes crypt enabled with no key. That is in domain (the header states only the
+        # key's length); retail tests for it (esp_smartconfig_start_local 0x25a).
+        nokey = crypt == 1 and ctx.setdefault("v2_nokey", rng.random() < 0.1)
+        cfg = bytes([rng.choice((0, 1)), crypt]) + bytes(2) + (0 if nokey else ARENA + CONFIG + 8).to_bytes(4, "little")
         writes.append((CONFIG, cfg + key))
         # The phone app is given the same ESPTouch v2 key as the device (search guidance).
         if (crypt, key) != (ctx.get("v2_crypt"), ctx.get("v2_key")):
