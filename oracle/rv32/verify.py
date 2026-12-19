@@ -6370,7 +6370,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "KISS_Deal_with_ht20": {0x6c, 0xf4, 0xfa, 0x15c, 0x162, 0x1d8, 0x1de, 0x26e, 0x286, 0x2d2, 0x2da, 0x2e6, 0x2f2, 0x2f6, 0x37a, 0x380, 0x3c4, 0x3ca, 0x47c, 0x484, 0x49c, 0x4f2, 0x4fe, 0x50a, 0x516, 0x59c, 0x5a8, 0x5ae, 0x5fc, 0x614, 0x630, 0x678, 0x682, 0x68e, 0x694, 0x6c6, 0x6d2, 0x6d8, 0x712, 0x71e, 0x724, 0x758, 0x75e, 0x7ac, 0x7b2, 0x7bc, 0x7c4, 0x7ca},  # libsmartconfig: 2 never executed; 46 one-way, not reached by fixture cases (no case_search.py config)
         "sc_add_bss": {0x2c},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Find_channel_direct": {0x148, 0x152, 0x158, 0x234, 0x23c, 0x318, 0x31e, 0x34a, 0x350, 0x39a, 0x3a0, 0x3f4, 0x3fa, 0x400, 0x406, 0x474, 0x4a4, 0x4ae},  # libsmartconfig: 2 never executed; 16 one-way, not reached by fixture cases (no case_search.py config)
-        "KISS_Find_channel_trans": {0x156},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
+        "KISS_Find_channel_trans": {0x156},  # libsmartconfig: proven infeasible, review 28 (guide count is 1 after its increment)
         # sc_cmp_bssid_crc (sc_ieee80211.o): 0x102/0x108 are `beqz` on the g_osi_funcs_p load
         #   (0xfe, R_RISCV_LO12_I g_osi_funcs_p) and on its log slot (`lw s1,332(a5)` at 0x104);
         #   esp_wifi_init installs both before smartconfig starts. The rest are the g_change_ap
