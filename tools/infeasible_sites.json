@@ -15189,6 +15189,26 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-27",
+        "reviewed": "2026-12-18",
+        "site": "0x292",
+        "argument": "beqz s1 is taken only when sc_is_sync_frame's a4 (RX channel) is 0. a4 is sc_recv_callback's info+21 = rx_ctrl half-word +10 & 15, which wDev_ProcessRxSucData writes from wDevCtrl.channel; its only writer, wDev_SetCurChannel, is reached only through chm_set_current_channel, which rejects channels outside 1..14 (JP 14 included).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_is_sync_frame-channel.md; evidence/c3-snowball-07/smartconfig/infeasible-review-27/REVIEW.md",
+        "review_notes": "Approved independently: no ROM function that loads wDevCtrl_ptr stores at +41..45 (rev3, rev101); the AMPDU sniffer path (wDev_SnifferRxAmpdu) is dead in the default build (wDev_IndicateAmpdu ROM-bound to a ret stub, no archive caller, no ROM reader of its slot)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-27",
+        "reviewed": "2026-12-18",
+        "site": "0x1b4",
+        "argument": "Falls through only when the channel byte cfg+0xa36 is 0 at .L15; the .L14 and .L13 paths store a value equal to the matched AP's channel (checked non-zero), so only the 0x292-taken path (a4 == 0) reaches it without a store.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_is_sync_frame-channel.md; evidence/c3-snowball-07/smartconfig/infeasible-review-27/REVIEW.md",
+        "review_notes": "Same basis as 0x292; sc_set_dst_chan is a bare ret and the 6-byte memcpy into cfg+0xa30 stops before 0xa36."
       }
     ],
     "sc_recv_callback_broadcast": [
@@ -15623,6 +15643,50 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      }
+    ],
+    "TOUCH_Init_guide_glob": [
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-27",
+        "reviewed": "2026-12-18",
+        "site": "0x64",
+        "argument": "beqz on the pCHListHead re-load after storing a _wifi_calloc result and storing through it (sw zero,12(a0) at +0x5e): a NULL result faults first (graded FAULT_TARGETS case 12), and every writer of pCHListHead runs on the Wi-Fi task with no yield between store and re-load.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-glob-null-rechecks.md; evidence/c3-snowball-07/smartconfig/infeasible-review-27/REVIEW.md",
+        "review_notes": "Approved conditional on the FAULT_TARGETS case (9bdb4263); reviewer control: a C copy guarding the faulting store is rejected on case 12."
+      }
+    ],
+    "sc_init_sniffer_glob": [
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-27",
+        "reviewed": "2026-12-18",
+        "site": "0x34",
+        "argument": "bnez on the pAPListHead re-load after storing a _wifi_calloc result and storing through it (sw zero,88(a0) at +0x2e): a NULL result faults first (graded FAULT_TARGETS case 12), and every writer of pAPListHead runs on the Wi-Fi task with no yield between store and re-load.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-glob-null-rechecks.md; evidence/c3-snowball-07/smartconfig/infeasible-review-27/REVIEW.md",
+        "review_notes": "Approved conditional on the FAULT_TARGETS case (9bdb4263); reviewer control: a C copy guarding the faulting store is rejected on case 12."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-27",
+        "reviewed": "2026-12-18",
+        "site": "0x3e",
+        "argument": "Executed only on the 0x34 fall-through (head NULL), which is infeasible; also a class A logging guard (g_osi_funcs_p load).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-glob-null-rechecks.md; evidence/c3-snowball-07/smartconfig/infeasible-review-27/REVIEW.md",
+        "review_notes": "Dominated by 0x34's fall-through."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-27",
+        "reviewed": "2026-12-18",
+        "site": "0x44",
+        "argument": "Executed only on the 0x34 fall-through (head NULL), which is infeasible; also a class B logging guard (+332 _log_write slot).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-glob-null-rechecks.md; evidence/c3-snowball-07/smartconfig/infeasible-review-27/REVIEW.md",
+        "review_notes": "Dominated by 0x34's fall-through."
       }
     ]
   }

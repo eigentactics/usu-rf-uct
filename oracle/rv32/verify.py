@@ -6395,21 +6395,12 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   each (`lw rN,332(table)` then `beqz rN` at 0x1d6, 0x316, 0x39c, 0x670, 0x6ae, 0x748, 0x79e,
         #   0x806, 0x862, 0x8b2, 0x912). esp_wifi_init installs the table with a non-NULL log slot
         #   before smartconfig starts, and the body calls through it unconditionally (0x228 calloc,
-        #   0x590.. timers). Guide counts: pETGuideGlob is TOUCH_Init_guide_glob's calloc(92, 1);
-        #   only this body writes the halfwords at +0 and +8. 0x1a2 (`bne a4,a5` after `lh a4,8(s8)`,
-        #   count != 1) and 0x218 (`blez` on the reloaded +8 count) need +8 nonzero on entry: each
-        #   increment to 1 (0x18a) is followed by `sh zero,8(a4)` at 0x2f6 unless calloc fails, and
-        #   that path tail-calls sc_smartconfig_restart (0x24e), whose _local stops smartconfig
-        #   (esp_smartconfig_stop_local -> TOUCH_Free_guide_glob) and restarts it with a fresh calloc;
-        #   the deferring get_delay_restart_flag() != 0 branch needs set_delay_restart_flag, which
-        #   nothing in the pinned archives or ESP-IDF v6.1.1 components calls. 0x57c (`blez` on the
-        #   +0 count after `sh a5,0(s9)` at 0x566) needs +0 negative on entry; its only increment
-        #   (0x560) always reaches `sh zero,0(a3)` at 0x720.
+        #   0x590.. timers). 0x1a2, 0x218 and 0x57c: held (private); see coordinator.
         "TOUCH_Find_sync_ht20": {0x1a2, 0x1d0, 0x1d6, 0x218, 0x310, 0x316, 0x396, 0x39c, 0x57c, 0x66a, 0x670, 0x6a8, 0x6ae, 0x742, 0x748, 0x798, 0x79e, 0x800, 0x806, 0x85c, 0x862, 0x8ac, 0x8b2, 0x90c, 0x912},  # libsmartconfig: 25 one-way, not reached by fixture cases (no case_search.py config)
         "TOUCH_Find_sync_ht40": {0x124, 0x1c6, 0x20c, 0x224, 0x22a, 0x308, 0x30e, 0x346, 0x34c, 0x388, 0x38e, 0x46e},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
         "esp_smartconfig_start_local": {0x1e, 0x24, 0x78, 0x7e, 0xaa, 0xb4, 0xba, 0xee, 0xf6, 0xfc, 0x128, 0x172, 0x178, 0x1c2, 0x1c8, 0x1ce, 0x20c, 0x210, 0x214, 0x222, 0x254, 0x25a},  # libsmartconfig: 9 never executed; 13 one-way, not reached by fixture cases (no case_search.py config)
         "sc_ieee80211_data_extract": {0xb6, 0xea, 0xf2, 0x100, 0x106, 0x11a, 0x128, 0x12c, 0x138, 0x13e},  # libsmartconfig: 8 never executed; 2 one-way, not reached by fixture cases (no case_search.py config)
-        "sc_init_sniffer_glob": {0x34, 0x3e, 0x44},  # libsmartconfig: 2 never executed; 1 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_init_sniffer_glob": {0x34, 0x3e, 0x44},  # libsmartconfig: proven infeasible, review 27 (0x34 NULL re-check after a faulting store, FAULT_TARGETS case 12; 0x3e/0x44 only inside it)
         # KISS_Get_sequ_data: the six one-way edges are the g_osi_funcs_p == NULL and log-slot
         #   (+332) == NULL tests guarding its three log calls: `lw a5,0(a5)` (R_RISCV_LO12_I
         #   g_osi_funcs_p) then `beqz a5` at 0x194 / 0x348 / 0x45c, `lw s2|s0,332(a5)` then
@@ -6420,7 +6411,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "TOUCH_Deal_with": {0x1ca, 0x1f2, 0x1f8, 0x2ae, 0x2ce, 0x2d4, 0x3a0, 0x43e, 0x470, 0x47c, 0x484, 0x48c, 0x4d6, 0x556, 0x57c, 0x582, 0x594, 0x5ca, 0x632, 0x6ea, 0x86c, 0x872, 0x8a0, 0x8a6, 0x8da, 0x8e0, 0x936, 0x93c, 0x9cc, 0xa56, 0xa5c, 0xb62, 0xb68, 0xbaa, 0xbb0, 0xbe6, 0xc34, 0xe10, 0xe38, 0xe3e, 0xf3c, 0xf42, 0xfe2, 0xff8, 0x1094, 0x109a, 0x10f2, 0x10f6, 0x1104, 0x1116, 0x1126, 0x11a6, 0x11ac, 0x11e0, 0x11e6, 0x1316, 0x131c, 0x135e, 0x1388, 0x13b6, 0x13bc, 0x13ca, 0x13de, 0x13ee, 0x15a4, 0x15aa, 0x15d6, 0x15dc, 0x160e, 0x1614, 0x1668, 0x166e, 0x16fa, 0x177e, 0x1784, 0x188e, 0x1894, 0x18d6, 0x18dc, 0x1912, 0x1960},  # libsmartconfig: 7 never executed; 74 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Diret": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Trans": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "TOUCH_Init_guide_glob": {0x64},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
+        "TOUCH_Init_guide_glob": {0x64},  # libsmartconfig: proven infeasible, review 27 (NULL re-check after a faulting store, FAULT_TARGETS case 12)
         "TOUCH_v2_init_glob": {0x30},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "esp_smartconfig_stop_local": {0x18, 0x22, 0x28, 0x64, 0x70, 0x76, 0xee, 0x184, 0x1c6, 0x23c, 0x286, 0x31a, 0x35c, 0x3f0},  # libsmartconfig: 8 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
         # ht40_scanning_sync_frame: 0xa2 (`bnez a4`, a4 = matched flag, `li a4,0` at 0x72, set only at 0x1ae
@@ -6439,7 +6430,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   only through 0x292) need a4 == 0. a4 is the RX channel: sc_recv_callback+0x1e stores
         #   `lhu 10(packet) & 15` (wifi_pkt_rx_ctrl_t's primary channel, 1..14) at record + 21, which
         #   sc_recv_callback_broadcast+0x3e passes as a4. Channel 0 is outside the domain.
-        "sc_is_sync_frame": {0x10e, 0x116, 0x15e, 0x164, 0x1b4, 0x25e, 0x264, 0x292, 0x2f0, 0x2f8},  # libsmartconfig: 10 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_is_sync_frame": {0x10e, 0x116, 0x15e, 0x164, 0x1b4, 0x25e, 0x264, 0x292, 0x2f0, 0x2f8},  # libsmartconfig: proven infeasible: 8 class A/B log guards (review 26), 0x1b4/0x292 RX channel 0 (review 27)
         "sc_recv_callback_ht40_ctrl": {0x72, 0x78, 0xfe, 0x104, 0x1bc, 0x1ca, 0x1d6, 0x1de, 0x22c, 0x234, 0x294, 0x29c, 0x330, 0x338, 0x382, 0x38e, 0x394, 0x412, 0x418, 0x568, 0x56e},  # libsmartconfig: 3 never executed; 18 one-way, not reached by fixture cases (no case_search.py config)
         "mt_deinit": {0x64, 0x6a, 0xf4, 0xfa, 0x142, 0x148, 0x188, 0x18e, 0x1be, 0x1c4},  # libespnow: registered log adapter (reviewed; tools/infeasible_sites.json); the four invariant hangs are HANG_TARGETS cases
         "mt_set_peer_rate_config": {0x86, 0x8c, 0xc8, 0xce, 0x14a, 0x152, 0x1a6, 0x1ae, 0x1ee, 0x1f6, 0x23c, 0x244, 0x282, 0x28a},  # libespnow: 14 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)

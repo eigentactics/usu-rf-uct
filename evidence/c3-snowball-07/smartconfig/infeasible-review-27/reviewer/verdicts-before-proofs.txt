@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Independent verdicts written BEFORE reading ~/scratch/infeasible-review-27/proofs/  (2026-12-18)
+Inputs: libsmartconfig.a ed4b637c..., libnet80211.a ce1d11b7..., libpp.a cc2a0cf5..., ROM ELFs
+esp-rom-elfs/20260528/esp32c3_rev3_rom.elf and esp32c3_rev101_rom.elf (default sdkconfig:
+ESP32C3_REV_MIN_3, so rom.ld + rom.eco3.ld are linked, rom.eco7.ld is not).
+
+=== Claim A: sc_is_sync_frame 0x292 (taken) and 0x1b4 (fall-through) ===
+VERDICT: AGREE (infeasible), but the claim's stated basis is INCOMPLETE.
+
+Data flow of a4:
+  ROM ppProcessRxPktHdr (bound, rom.ld:744) -> pTxRx->+944 = sc_PackCallback (registered only in
+  sc_wifi_scan_done) -> sc_pack_handle -> sc_sniffer_cb -> sc_recv_callback:
+     lhu a5,10(pkt); andi a5,a5,15; sb a5,29(sp)   (info+21 = rx_ctrl.channel, 4 bits)
+  sc_ieee80211_data_extract stores info+0,2,4,8,12,16,20,22 only (never +21).
+  sc_recv_callback_broadcast: lbu 21(info) -> a4 of sc_is_sync_frame (only call site).
+rx_ctrl byte 10 is written by libpp wDev_ProcessRxSucData+0x34:
+     sb ((wDevCtrl[45]<<4) | (wDevCtrl[44]&15)), 10(buf)
+  before both wDev_SnifferRxData calls (+0xe8, +0x11a); SnifferRxData memcpy's the first 44 bytes
+  of the same buffer into the promiscuous packet and is the only pp_post(13,...) producer besides
+  wDev_SnifferRxAmpdu. The AMPDU path is dead in the default build: wDev_IndicateAmpdu is ROM-bound
+  (rom.ld:799) to a `ret` stub in rev3 and rev101 ROMs, has no callers in any pinned archive, and
+  pp_wdev_funcs[484] (SnifferRxAmpdu) is read by no ROM Wi-Fi code. ROM wDev_ProcessRxSucData is
+  not bound (commented) and has no direct ROM callers; ROM wdevProcessRxSucDataAll calls table[500]
+  = libpp wDev_ProcessRxSucData.
+Writers of wDevCtrl+44 (=.LANCHOR2+44 in wdev.o, 'channel'):
+  only wDev_SetCurChannel <- ic_set_current_channel <- chm_set_current_channel, which rejects
+  (ch-1) > 13, i.e. stores 1..14 only (JP ch14 -> nibble 14, still non-zero). No other store at
+  wDevCtrl+41..45 in libpp/libnet80211 (only libpp references wDevCtrl among all 17 pinned
+  archives); address escape only to ROM wDevCtrl_ptr (wdev_data_init); all ROM rev3/rev101 functions
+  that load wDevCtrl_ptr have no store at offsets 41..45 into it (the sw 44(s1) in ROM
+  wDev_ProcessRxSucData is into the rx buffer, and that function is unreachable anyway).
+GAP in the claim: wDevCtrl is .data and its initial byte 44 is 0x00. "Only ever set within 1..14"
+  does not by itself exclude channel 0; one must also show no sniffer frame reaches sc_PackCallback
+  before the first chm_set_current_channel. I close it as follows: sc_PackCallback is registered
+  only in sc_wifi_scan_done, i.e. after esp_wifi_start (wifi_hw_start -> chm_init ->
+  chm_set_current_channel with 1 / regdomain min chan in STA/APSTA mode, NVS-validated AP channel
+  in AP mode) AND after a completed smartconfig scan, which hops channels through chm. After the
+  first successful set the byte never returns to 0 (no zeroing writer; .data is not re-initialised
+  by deinit). Residual, not fully proven: exotic NVS tampering (band_mode=5G on C3 + AP mode) could
+  make chm_init's set fail, but the scan still sets a channel before the callback is registered.
+0x1b4 additionally: cfg+0xa36 is stored non-zero on the 0x19c and 0x25a paths (ap+84 checked
+  non-zero, same task, sc_set_dst_chan is a bare `ret`); only the 0x292-taken path (a4==0) leaves
+  it unchanged. So both arms need a4 == 0. Serialisation: RX callback (pp_post 13) and all
+  IPC handlers run on the single Wi-Fi task (ieee80211_ioctl: current_task_is_wifi_task else
+  pp_post(6)).
+
+=== Claim B: TOUCH_Init_guide_glob 0x64; sc_init_sniffer_glob 0x34, 0x3e, 0x44 ===
+Heads: pCHListHead (= sc_esptouch .LANCHOR2), pAPListHead (= sc_sniffer .LANCHOR3).
+Writers (store scan over all libsmartconfig members, no other archive references either symbol):
+  pCHListHead: TOUCH_Init_guide_glob+0x5c (calloc result), TOUCH_Free_guide_glob+0x4c (zero)
+  pAPListHead: sc_init_sniffer_glob+0x2c (calloc result), sc_free_sniffer_glob+0x2e (zero)
+Contexts: each writer is reached only from esp_smartconfig_start_local / stop_local, whose
+  addresses are taken only in esp_smartconfig_internal_start/stop and passed to
+  esp_wifi_ipc_internal -> Wi-Fi task. Public esp_smartconfig_start/stop (smartconfig.c) go through
+  internal_*; timer callbacks (sc_smartconfig_restart, sc_channel_timer_cb) are IPC trampolines;
+  sc_smartconfig_restart_local calls internal_stop/start from the Wi-Fi task (inline execution).
+  No esp_smartconfig_* public API touches the heads directly. => (ii) concurrent clear: EXCLUDED, agree.
+(i) NULL calloc: allocation failure is in domain and the real calloc returns NULL. Then
+  TOUCH_Init_guide_glob stores NULL to the head and executes sw zero,12(a0) -> store access fault
+  at 0x0000000c; sc_init_sniffer_glob executes sw zero,88(a0) -> fault at 0x58. The NULL arm (and,
+  for sc_init_sniffer_glob, both arms of 0x3e and 0x44, which lie inside it) is reached only after
+  that faulting store.
+VERDICT: CONDITIONAL. Per the domain rules, "faults first" alone is not a basis. I approve these
+  four sites only if the proof relies on an in-domain FAULT_TARGETS test in which retail and C fault
+  identically on the calloc-NULL path (store to 0xc / 0x58 respectively). Without that test: reject.
+
+=== Controls (reviewer/controls/) ===
+A: planted bad_set_chan_raw (sb a0,44(wDevCtrl), no guard) and chm_set_current_channel_noguard
+   (calls ic_set_current_channel unguarded) -> storescan flags the raw store; changuard reports both
+   as ROOT/UNGUARDED-PATH while the real chain stays GUARDED 1..14.
+B: planted sc_bad_timer_cb (sw zero -> pAPListHead) registered via osi timer setfn, and
+   esp_smartconfig_get_type_bad (sw zero -> pCHListHead through a held address) -> storescan flags
+   both stores; ctxcheck flags both (ADDRESS-TAKEN outside IPC dispatcher / ROOT entry) while the
+   four real writers stay IPC-ONLY.

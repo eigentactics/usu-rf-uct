@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Independent reviewer approvals (review 27, 2026-12-18). Archive libsmartconfig.a sha256 ed4b637c...
+# body | member | site | arm(s) judged unreachable in domain | basis
+sc_is_sync_frame      | sc_broadcast.o | 0x292 | taken (s1 == 0)                    | PROOF-sc_is_sync_frame-channel.md; rx channel nibble is 1..14 (see REVIEW.md A)
+sc_is_sync_frame      | sc_broadcast.o | 0x1b4 | fall-through (cfg+0xa36 == 0)      | same; needs s1 == 0 via the 0x292-taken path
+TOUCH_Init_guide_glob | sc_esptouch.o  | 0x64  | taken (pCHListHead NULL)           | PROOF-glob-null-rechecks.md AS AMENDED at c3-coex 9bdb4263 (FAULT_TARGETS case 12, replayed)
+sc_init_sniffer_glob  | sc_sniffer.o   | 0x34  | fall-through (pAPListHead NULL)    | same, FAULT_TARGETS case 12 (replayed)
+sc_init_sniffer_glob  | sc_sniffer.o   | 0x3e  | both (only inside 0x34 NULL arm)   | dominated by 0x34 fall-through; NULL arm also class A logging guard
+sc_init_sniffer_glob  | sc_sniffer.o   | 0x44  | both (only inside 0x34 NULL arm)   | dominated by 0x34 fall-through; NULL arm also class B logging guard
