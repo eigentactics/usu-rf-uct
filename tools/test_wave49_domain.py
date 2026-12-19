@@ -85,7 +85,8 @@ UV = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with",
 
 # Stub-result labels (targets._w49_stub_domain): "<callee> result 0x<v> is not one the callee returns".
 STUB_LABEL = re.compile(r"(\w+) result (0x[0-9a-f]+) is not one the callee returns")
-BAND_LABEL = re.compile(r"g_wifi_nvs band mode (0x[0-9a-f]+): 1 on the C3 \(PROOF-band-mode\.md\)")
+BAND_LABEL = re.compile(r"g_wifi_nvs band mode (0x[0-9a-f]+): (?:the word is in \{0, 1\} on the C3 "
+                        r"\(PROOF-band-mode\.md\)|held \(private\); see coordinator)")
 # Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
 ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
@@ -119,7 +120,8 @@ class Wave49Domain(unittest.TestCase):
             with self.subTest(case=(n, i)):
                 b = BAND_LABEL.fullmatch(why)
                 if b is not None:
-                    # targets._w49_stub_domain: band mode is 1 on the C3, for the bodies that read it
+                    # targets._w49_stub_domain: the band word is in {0, 1} on the C3 (0 held), for the
+                    # bodies that read it; only a word other than 1 is labelled
                     self.assertIn(n, ("TOUCH_Deal_with", "sc_recv_completed"))
                     self.assertNotEqual(int(b.group(1), 16), 1)
                     stub_reasons.add(why)

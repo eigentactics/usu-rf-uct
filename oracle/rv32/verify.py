@@ -185,6 +185,14 @@ FAULT_TARGETS = frozenset({
     # Cases: stored sc_chains captures with fault_at (sc_pipeline.py; strict replay requires the fault).
     "KISS_Find_channel_end",
     "KISS_Find_channel_trans",
+    # KISS_Find_channel_direct +0x184 (sb zero,24(s0)) stores through pAkDiret after
+    # KISS_Init_Glob_Diret's calloc failed; reached with the phone's ToDS uplink frames (addr3 the
+    # AirKiss group address). sc_channel_timer_cb_local +0x74 (lbu 25 of pETGuideGlob) and +0xf6
+    # (lbu 28 of pAKGuideGlob) load through a guide block left NULL by a failed guide calloc whose
+    # restart only re-armed the delay timer. Coordinator approval 2026-12-19. Cases: stored
+    # sc_chains captures with fault_at.
+    "KISS_Find_channel_direct",
+    "sc_channel_timer_cb_local",
 })
 FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
@@ -6360,6 +6368,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
         "ppRxFragmentProc": {0x404},  # libpp: 1 one-way, not reached by case_search.py search
         "sc_get_ssid_passwd": {0xf6, 0xfc, 0x224, 0x22a, 0x2b0, 0x2b6, 0x3a4, 0x3aa, 0x3f4, 0x3fa, 0x484, 0x530, 0x536, 0x68a, 0x692, 0x7ba, 0x7e8, 0x7f0, 0x85c, 0x866, 0x874, 0x87c, 0x922, 0x966, 0x974, 0x97a, 0xa5a, 0xa62, 0xb4a, 0xb50, 0xba6, 0xbac, 0xc0e, 0xc3a, 0xc40, 0xce8, 0xcf0, 0xd2a, 0xd32, 0xe60, 0xe94, 0xe9c, 0xf56, 0xf64, 0xf6a},  # libsmartconfig: 6 never executed; 39 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
+        # in {0, 1}, never 3; PROOF-band-mode.md). 0x228 and 0x3ae: held (private); see coordinator
+        # (0x3ae "never falls through" re-proposed in proof revision 2).
         "sc_recv_completed": {0xd4, 0xda, 0x14c, 0x158, 0x15e, 0x1a2, 0x1ac, 0x1b4, 0x1bc, 0x2ba, 0x2dc, 0x2e8, 0x2ee, 0x330, 0x33c, 0x344, 0x350, 0x356, 0x404, 0x40c, 0x460, 0x472, 0x47c, 0x488, 0x490, 0x4c8, 0x4d4, 0x4da, 0x54a, 0x59c, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x758, 0x764, 0x76a, 0x7ae, 0x810, 0x816, 0x8ba, 0x8dc, 0x8e8, 0x8ee, 0x930, 0x93c, 0x944, 0x956, 0x95c, 0x9a6, 0x9b8, 0x9c2, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 32 never executed; 30 one-way, not reached by fixture cases (no case_search.py config)
         "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
@@ -6378,7 +6389,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "sc_try_to_sync_pos": {0x10c, 0x120, 0x14c, 0x1be},  # libsmartconfig: 4 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Deal_with_ht20": {0xf4, 0xfa, 0x15c, 0x162, 0x1d8, 0x1de, 0x37a, 0x380, 0x3c4, 0x3ca, 0x54e, 0x568, 0x57e, 0x59c, 0x5a8, 0x5ae, 0x5ea, 0x630, 0x666, 0x678, 0x682, 0x68e, 0x694, 0x6c6, 0x6d2, 0x6d8, 0x708, 0x712, 0x71e, 0x724, 0x758, 0x75e, 0x79a, 0x7ac, 0x7b2, 0x7bc, 0x7c4, 0x7ca, 0x802},  # libsmartconfig: 15 never executed; 24 one-way, not reached by fixture cases (no case_search.py config)
         "sc_add_bss": {0x2c},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
-        "KISS_Find_channel_direct": {0x148, 0x152, 0x158, 0x234, 0x23c, 0x318, 0x31e, 0x34a, 0x350, 0x39a, 0x3a0, 0x3f4, 0x3fa, 0x400, 0x406, 0x474, 0x4a4, 0x4ae},  # libsmartconfig: 2 never executed; 16 one-way, not reached by fixture cases (no case_search.py config)
+        "KISS_Find_channel_direct": {0x152, 0x158, 0x234, 0x23c, 0x318, 0x31e, 0x34a, 0x350, 0x39a, 0x3a0, 0x3f4, 0x3fa, 0x400, 0x406, 0x474, 0x4a4, 0x4ae},  # libsmartconfig: 17 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Find_channel_trans": {0x156},  # libsmartconfig: proven infeasible, review 28 (guide count is 1 after its increment)
         # sc_cmp_bssid_crc (sc_ieee80211.o): 0x102/0x108 are `beqz` on the g_osi_funcs_p load
         #   (0xfe, R_RISCV_LO12_I g_osi_funcs_p) and on its log slot (`lw s1,332(a5)` at 0x104);
@@ -6389,6 +6400,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   The band-2 loop (0x1a4, 0x1b4, 0x1d0) is never entered. 0x1ec (`bne a0,a5`, a5 = 2)
         #   is always taken in-domain, so 0x1f2 and the band-1 loop (0x1fe, 0x20e, 0x222) are
         #   never reached in-domain.
+        # libsmartconfig: 0x16c, 0x194, 0x198, 0x1ec and 0x1a4..0x222 proven infeasible, review 29
+        # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md).
         "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 7 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
         "sc_wifi_scan_done": {0x5e, 0x64, 0xa8, 0x1cc, 0x1d2, 0x244, 0x268, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 2 never executed; 12 one-way, not reached by fixture cases (no case_search.py config)
         # KISS_Find_channel_end (sc_airkiss.o): the 14 remaining edges are the seven log guards'
@@ -6417,6 +6430,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   slot is _log_write = esp_log_write_wrapper (C3 esp_adapter.c), before smartconfig
         #   starts; the same adapter contract argued for ht40_scanning_sync_frame above.
         "KISS_Get_sequ_data": {0x194, 0x19a, 0x348, 0x350, 0x45c, 0x462},  # libsmartconfig: 6 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x10e0 and the region behind its fall-through (0x10f2..0x1126, 0x13b6..0x13ee)
+        # proven infeasible, review 29 (band-mode word never 3; PROOF-band-mode.md). 0x1388: held
+        # (private); see coordinator.
         "TOUCH_Deal_with": {0x1f2, 0x1f8, 0x2ce, 0x2d4, 0x3a0, 0x470, 0x47c, 0x484, 0x48c, 0x4d6, 0x57c, 0x582, 0x594, 0x5ca, 0x632, 0x6ea, 0x86c, 0x872, 0x8a0, 0x8a6, 0x8da, 0x8e0, 0x936, 0x93c, 0xa56, 0xa5c, 0xb62, 0xb68, 0xbaa, 0xbb0, 0xe10, 0xe38, 0xe3e, 0xf3c, 0xf42, 0x1094, 0x109a, 0x10f2, 0x10f6, 0x1104, 0x1116, 0x1126, 0x11a6, 0x11ac, 0x11e0, 0x11e6, 0x1316, 0x131c, 0x135e, 0x13b6, 0x13bc, 0x13ca, 0x13de, 0x13ee, 0x15a4, 0x15aa, 0x15d6, 0x15dc, 0x160e, 0x1614, 0x1668, 0x166e, 0x177e, 0x1784, 0x188e, 0x1894, 0x18d6, 0x18dc},  # libsmartconfig: 10 never executed; 58 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Diret": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Trans": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)

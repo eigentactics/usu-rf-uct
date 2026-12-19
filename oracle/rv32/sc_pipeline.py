@@ -122,7 +122,7 @@ HEAP_LO, HEAP_HI = 0x3100, 0x3f00
 # bufs[3..5] (0x2c80..0x3100; the pipeline uses bufs[0..2]) join them. The wave49 fixture's own
 # allocator window (0x100..0x580) stays free: a converted case runs under that allocator.
 # g_wifi_nvs->band_mode lies past the fixture's NVS object, at 0x1600 + 1480 = 0x1bc8: the heap skips
-# that word (BAND_OFF), which pristine() sets to 1 (case_families/wave49.py gives the C3 argument).
+# that word (BAND_OFF), which pristine() sets to 1 (case_families/wave49.py; PROOF-band-mode.md).
 BAND_OFF = 0x1600 + 1480  # 0x1bc8; the heap regions stay 16-aligned around it
 HEAP_REGIONS = ((0x0e00, 0x1600), (0x1a00, BAND_OFF & ~0xf), (0x1bd0, 0x2000), (0x2c80, HEAP_HI))
 _HEAP = {}  # id(machine) -> cursor offset for the running step
@@ -382,6 +382,12 @@ class Image:
         _NAMES[id(self.m)] = self.addr_name
         try:
             result = self.m.run(tuple(args), memory, 0)
+            if getattr(self.m, "fault_at", None):
+                # An entry in verify.FAULT_TARGETS records a NULL-region access as a fault outcome
+                # and returns. In a chain it is still the step's (and the chain's) last event: raise
+                # as an unmapped access does, with the PC at the faulting instruction.
+                self.m.cpu.reg_write(rv.UC_RISCV_REG_PC, self.m.fault_at[2])
+                raise uc.UcError(uc.UC_ERR_READ_UNMAPPED if self.m.fault_at[0] == "load" else uc.UC_ERR_WRITE_UNMAPPED)
             posted = [(self.addr_name.get(fn, hex(fn)), arg) for fn, arg in _IPC[id(self.m)]]
             return result, _HEAP[id(self.m)], posted
         finally:
@@ -426,7 +432,7 @@ def pristine(image_dirs):
     for cb, slot in W.RET_MAP.items():
         o = slot - ARENA
         mem[o:o + 4] = (1 if cb in ALLOC_SLOTS else 0).to_bytes(4, "little")
-    mem[BAND_OFF:BAND_OFF + 4] = (1).to_bytes(4, "little")   # band mode: 1 on the C3
+    mem[BAND_OFF:BAND_OFF + 4] = (1).to_bytes(4, "little")   # band mode: 1 (in {0, 1} on the C3; 0 held)
     for b in range(0x2800, 0x2800 + 6 * 0x180):
         mem[b] = 0
     return bytes(mem)
@@ -587,9 +593,16 @@ def choose_step(rng, entry, templates, ctx=None):
         # The FromDS relay frame snowball 06's sender injects (bench/app-ab/sc_sender.py
         # InjectTransport): QoS data, protected, addr1 broadcast, addr2 the AP, addr3 the phone,
         # carrying a CCMP UDP broadcast of `length` payload bytes. sig_len = header + body + FCS.
-        hdr = (bytes([0x88, 0x42, 0, 0]) + b"\xff" * 6 + ctx.setdefault("bssid", bytes([0x02, 0xc3, 0x5c, 0, 0, rng.randint(1, 250)]))
-               + ctx.setdefault("phone", bytes([0x02, 0xc3, 0x5c, 0, 1, rng.randint(1, 250)]))
-               + ((ctx.setdefault("sn", rng.randrange(4096)) << 4) & 0xffff).to_bytes(2, "little") + bytes(2))
+        # Or (per chain, search guidance) the phone's own ToDS uplink of the same broadcast: addr1 the
+        # AP, addr2 the phone, addr3 broadcast. AirKiss tells them apart by where the group address
+        # is (KISS_Find_channel: addr1 -> KISS_Find_channel_trans, addr3 -> KISS_Find_channel_direct).
+        bssid = ctx.setdefault("bssid", bytes([0x02, 0xc3, 0x5c, 0, 0, rng.randint(1, 250)]))
+        phone = ctx.setdefault("phone", bytes([0x02, 0xc3, 0x5c, 0, 1, rng.randint(1, 250)]))
+        if ctx.setdefault("tods", rng.random() < 0.35):
+            addrs = bytes([0x88, 0x41, 0, 0]) + bssid + phone + b"\xff" * 6
+        else:
+            addrs = bytes([0x88, 0x42, 0, 0]) + b"\xff" * 6 + bssid + phone
+        hdr = (addrs + ((ctx.setdefault("sn", rng.randrange(4096)) << 4) & 0xffff).to_bytes(2, "little") + bytes(2))
         ctx["sn"] = (ctx["sn"] + 1) & 0xfff
         # CCMP header: PN0 PN1, reserved 0, key id octet with ExtIV (0x20), PN2..PN5.
         pn = ctx.setdefault("pn", rng.randrange(1 << 20)) + 1

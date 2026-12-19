@@ -8,7 +8,8 @@ comes from the Unicorn hook type (read / write), never from the instruction. Fet
 admitted. Any other unmapped access still raises.
 
 - Hermetic: only the approved bodies opt in (APPROVED: wapi_sm_rx_pkt in wave47; sc_init_sniffer_glob,
-  TOUCH_Init_guide_glob, KISS_Find_channel_end and KISS_Find_channel_trans in wave49); fault_check, on a real Unicorn RV32 CPU, records
+  TOUCH_Init_guide_glob, KISS_Find_channel_end, _trans and _direct and sc_channel_timer_cb_local in
+  wave49); fault_check, on a real Unicorn RV32 CPU, records
   load and store faults in the NULL region with their data address, records nothing for an unmapped
   access above it (which still raises), and never fires for a low page a fixture maps; no fetch hook
   is registered; the shared run loop returns the marker only when fault_at is set.
@@ -34,7 +35,8 @@ FAULT_FAMILIES = {"wave47", "wave49"}
 # Opted-in bodies, each by a coordinator ruling: wapi_sm_rx_pkt (2026-12-18); sc_init_sniffer_glob and
 # TOUCH_Init_guide_glob (libsmartconfig allocation failure, 2026-12-18; review 27 cases).
 APPROVED = {"wapi_sm_rx_pkt", "sc_init_sniffer_glob", "TOUCH_Init_guide_glob",
-            "KISS_Find_channel_end", "KISS_Find_channel_trans"}
+            "KISS_Find_channel_end", "KISS_Find_channel_trans", "KISS_Find_channel_direct",
+            "sc_channel_timer_cb_local"}
 
 
 def fault_targets():

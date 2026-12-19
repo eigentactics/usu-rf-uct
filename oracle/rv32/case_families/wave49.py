@@ -351,11 +351,9 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
     )
     if name in ("TOUCH_Deal_with", "sc_recv_completed"):
         # g_wifi_nvs->band_mode (+1480), the only g_wifi_nvs word these bodies branch on (TOUCH_Deal_with
-        # 0x10da/0x1382, sc_recv_completed 0x220), is 1 on the C3 on every path: NVS key 62 is
-        # registered with min = max = default = 1 (wifi_nvs_cfg_init) and wifi_nvs_load stores the
-        # default for any other stored value (0x10c `blt`, 0x114 `bltu` -> 0x23a); the only other
-        # writer, wifi_set_band_mode_process, is reached only from esp_wifi_set_band_mode, which
-        # rejects modes 2 and 3 on the C3 (0x4e `andi a5,s0,2` -> 0x102). Written last, over any fill.
+        # 0x10da/0x1382, sc_recv_completed 0x220), is in {0, 1} on the C3 (PROOF-band-mode.md, review
+        # 29; see coordinator for the 0 path). The fixture uses 1; the arms the 0 value reaches are
+        # held (private). Written last, over any fill.
         _case = case
 
         def case(args, writes=()):

@@ -61,9 +61,11 @@ object.
   table is labelled beyond domain. The label names the callee and the value. Such a case still runs
   and is compared, but its outcomes do not count.
 - **Band-mode label.** For `TOUCH_Deal_with` and `sc_recv_completed`, a case whose band word (read
-  through its own `g_wifi_nvs` pointer) is not 1 is beyond domain. Searched-pool diffs and one hand
-  case had overwritten the fixture's 1, with 3 or 0xffffff97: 7 cases, found by the spot check. The
-  pools stay byte-identical; only their grading changes.
+  through its own `g_wifi_nvs` pointer) is not 1 is labelled. A word outside {0, 1} is beyond
+  domain. A word of 0 is in domain but reaches held arms, so it is labelled "held (private); see
+  coordinator", and no tracked case counts toward those arms. Searched-pool diffs and one hand case
+  had overwritten the fixture's 1, with 3 or 0xffffff97: 7 cases, found by the spot check; none has 0.
+  The pools stay byte-identical; only their grading changes.
 - **In-domain twins.** Each labelled case also yields an in-domain twin: every out-of-table result is
   replaced by the callee's first non-zero real result. Twins run after all the body's other cases.
   Without them, 29 sites that only impossible results reached would become never executed in
@@ -78,9 +80,10 @@ object.
   after all the body's generic, extra, searched and stored cases. They are not in any searched pool
   or `sc_chains` file, and a reviewer regenerating pools will not find them there.
 - **Band mode.** `g_wifi_nvs->+1480` is set to 1 for `TOUCH_Deal_with` and `sc_recv_completed`,
-  the only libsmartconfig bodies that read a `g_wifi_nvs` field (6 references, all to +1480). The
-  argument is `proofs/PROOF-band-mode.md` (§2: NVS key 62, min = max = default = 1, the
-  `wifi_nvs_load` clamp at 0x10c/0x114).
+  the only libsmartconfig bodies that read a `g_wifi_nvs` field (6 references, all to +1480).
+  Review 29 (`infeasible-review-29/`) found the word is in {0, 1} on the C3, not "exactly 1" as
+  proof revision 1 had it (see coordinator for the 0 path). 1 is an in-domain value, so the fixture
+  is right; the arms only 0 reaches (`sc_recv_completed` 0x228, `TOUCH_Deal_with` 0x1388) are held.
   - For the cross-wave audit: the fixture's NVS object (arena+0x1600) is 0x400 bytes, while the real
     struct is 0x5cc. So the band word, at arena+0x1bc8, lies outside the fixture's object, in memory
     other fixtures use. `sc_get_ssid_passwd`'s config buffer covers it, which is why the word is
