@@ -837,10 +837,17 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                         (bufs[1], bytes((fill * 3 + i) & 0xff for i in range(16))),
                         (bufs[2], bytes((fill + 7 * i) & 0xff for i in range(16)))])
     if name == "wapi_supplicant_key_neg_complete":
-        # wapi_txcb calls it after a negotiation whose association IE was accepted, which needs
-        # pairwise = group = 1024 (wapi_sm_set_assoc_wapi_ie_default).
-        yield case((sm_obj, bufs[1]), [*base_writes, (sm_obj + 372, pack("<II", 1024, 1024)),
-                                       (bufs[1], bytes.fromhex("02534e423034"))])
+        # wapi_txcb calls it unconditionally (+0xa8) at the end of the WAI exchange. The pairwise /
+        # group words (+372/+376) come only from the AP's WAPI IE (wapi_parse_wapi_ie ->
+        # wapi_sm_set_param; wapi_selector_to_bitfield: 00-14-72-00 -> 1, 00-14-72-01 -> 1024).
+        # Nothing on the path rejects a non-1024 value: libnet80211's ieee80211_parse_wapi accepts
+        # on the AKM alone, and when wapi_sm_set_assoc_wapi_ie_default declines to build the
+        # station's IE, ieee80211_assoc_req_construct still sends the association request. The
+        # peer (AP and AE) can then complete the exchange, so every value pair is in domain
+        # (coordinator ruling 2026-12-18).
+        for pairwise, group in ((1024, 1024), (1, 1), (1, 1024), (1024, 1)):
+            yield case((sm_obj, bufs[1]), [*base_writes, (sm_obj + 372, pack("<II", pairwise, group)),
+                                           (bufs[1], bytes.fromhex("02534e423034"))])
     # --- end C3 snowball 04 ---
 
     for args, overrides in extra:
