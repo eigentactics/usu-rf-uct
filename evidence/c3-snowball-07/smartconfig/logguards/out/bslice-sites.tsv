@@ -1,0 +1,250 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+KISS_Deal_with_ht20	0xf4	beqz a5,124 <.L481>	APPROVE	a5	taken->0x124	True	0xf0 lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0xec lui s1 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0xfa	beqz s4,124 <.L481>	REJECT	s4	taken->0x124	True	0xf6 REJECT def of s4: lw s4,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x15c	beqz a5,18c <.L484>	APPROVE	a5	taken->0x18c	True	0x158 lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0xec lui s1 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x162	beqz s3,18c <.L484>	REJECT	s3	taken->0x18c	True	0x15e REJECT def of s3: lw s3,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x1d8	beqz a5,204 <.L486>	APPROVE	a5	taken->0x204	True	0x1d4 lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0xec lui s1 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x1de	beqz s0,204 <.L486>	REJECT	s0	taken->0x204	True	0x1da REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x37a	beqz a5,3ac <.L446>	APPROVE	a5	taken->0x3ac	True	0x376 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x372 lui a5 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x380	beqz s4,3ac <.L446>	REJECT	s4	taken->0x3ac	True	0x37c REJECT def of s4: lw s4,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x3c4	beqz a5,3f4 <.L449>	APPROVE	a5	taken->0x3f4	True	0x3c0 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x3bc lui a5 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x3ca	beqz s1,3f4 <.L449>	REJECT	s1	taken->0x3f4	True	0x3c6 REJECT def of s1: lw s1,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x5a8	beqz a5,5d8 <.L456>	APPROVE	a5	taken->0x5d8	True	0x5a4 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x5a0 lui a5 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x5ae	beqz s6,5d8 <.L456>	REJECT	s6	taken->0x5d8	True	0x5aa REJECT def of s6: lw s6,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x68e	beqz a5,6ba <.L464>	APPROVE	a5	taken->0x6ba	True	0x68a lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x686 lui a5 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x694	beqz s1,6ba <.L464>	REJECT	s1	taken->0x6ba	True	0x690 REJECT def of s1: lw s1,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x6d2	beqz a5,702 <.L468>	APPROVE	a5	taken->0x702	True	0x6ce lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x6ca lui a5 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x6d8	beqz s1,702 <.L468>	REJECT	s1	taken->0x702	True	0x6d4 REJECT def of s1: lw s1,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x71e	beqz a5,754 <.L478>	APPROVE	a5	taken->0x754	True	0x71a lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0x716 lui s1 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x724	beqz s2,754 <.L478>	REJECT	s2	taken->0x754	True	0x720 REJECT def of s2: lw s2,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x758	beqz a5,788 <.L477>	APPROVE	a5	taken->0x788	True	0x754 lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0x716 lui s1 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x75e	beqz s1,788 <.L477>	REJECT	s1	taken->0x788	True	0x75a REJECT def of s1: lw s1,332(a5) relocs=[]
+KISS_Deal_with_ht20	0x7c4	beqz a5,7ec <.L466>	APPROVE	a5	taken->0x7ec	True	0x7c0 lw a5,0(s9) LO12_I g_osi_funcs_p; base: 0x5de lui s9 HI20 g_osi_funcs_p
+KISS_Deal_with_ht20	0x7ca	beqz s11,7ec <.L466>	REJECT	s11	taken->0x7ec	True	0x7c6 REJECT def of s11: lw s11,332(a5) relocs=[]
+KISS_Find_channel_end	0x54	beqz a4,a2 <.L241>	APPROVE	a4	taken->0xa2	True	0x50 lw a4,0(a5) LO12_I g_osi_funcs_p; base: 0x4c lui a5 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x5a	beqz s0,a2 <.L241>	REJECT	s0	taken->0xa2	True	0x56 REJECT def of s0: lw s0,332(a4) relocs=[]
+KISS_Find_channel_end	0x10c	beqz a5,378 <.L240>	APPROVE	a5	taken->0x378	True	0x108 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x104 lui a5 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x114	beqz s0,378 <.L240>	REJECT	s0	taken->0x378	True	0x110 REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Find_channel_end	0x15e	beqz a5,18c <.L245>	APPROVE	a5	taken->0x18c	True	0x15a lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x156 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x164	beqz s3,18c <.L245>	REJECT	s3	taken->0x18c	True	0x160 REJECT def of s3: lw s3,332(a5) relocs=[]
+KISS_Find_channel_end	0x190	beqz a5,1dc <.L246>	APPROVE	a5	taken->0x1dc	True	0x18c lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x156 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x196	beqz s3,1dc <.L246>	REJECT	s3	taken->0x1dc	True	0x192 REJECT def of s3: lw s3,332(a5) relocs=[]
+KISS_Find_channel_end	0x1ea	beqz a5,21c <.L247>	APPROVE	a5	taken->0x21c	True	0x1e6 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x156 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x1f0	beqz s3,21c <.L247>	REJECT	s3	taken->0x21c	True	0x1ec REJECT def of s3: lw s3,332(a5) relocs=[]
+KISS_Find_channel_end	0x2e2	beqz a5,314 <.L253>	APPROVE	a5	taken->0x314	True	0x2de lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x156 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x2e8	beqz s2,314 <.L253>	REJECT	s2	taken->0x314	True	0x2e4 REJECT def of s2: lw s2,332(a5) relocs=[]
+KISS_Find_channel_end	0x318	beqz a5,34a <.L254>	APPROVE	a5	taken->0x34a	True	0x314 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x156 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_end	0x31e	beqz s2,34a <.L254>	REJECT	s2	taken->0x34a	True	0x31a REJECT def of s2: lw s2,332(a5) relocs=[]
+KISS_Find_channel_trans	0x1ba	beqz a5,20e <.L317>	APPROVE	a5	taken->0x20e	True	0x1b6 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x1b2 lui a5 HI20 g_osi_funcs_p
+KISS_Find_channel_trans	0x1c0	beqz s0,20e <.L317>	REJECT	s0	taken->0x20e	True	0x1bc REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Find_channel_trans	0x268	beqz a5,294 <.L312>	APPROVE	a5	taken->0x294	True	0x264 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x260 lui a5 HI20 g_osi_funcs_p
+KISS_Find_channel_trans	0x26e	beqz s0,294 <.L312>	REJECT	s0	taken->0x294	True	0x26a REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Find_channel_trans	0x318	beqz a5,368 <.L320>	APPROVE	a5	taken->0x368	True	0x314 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x310 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_trans	0x31e	beqz s3,368 <.L320>	REJECT	s3	taken->0x368	True	0x31a REJECT def of s3: lw s3,332(a5) relocs=[]
+KISS_Find_channel_trans	0x36c	beqz a5,20e <.L317>	APPROVE	a5	taken->0x20e	True	0x368 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x310 lui s0 HI20 g_osi_funcs_p
+KISS_Find_channel_trans	0x374	beqz s0,20e <.L317>	REJECT	s0	taken->0x20e	True	0x370 REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Get_sequ_data	0x194	beqz a5,1c4 <.L10>	APPROVE	a5	taken->0x1c4	True	0x190 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x18c lui a5 HI20 g_osi_funcs_p
+KISS_Get_sequ_data	0x19a	beqz s2,1c4 <.L10>	REJECT	s2	taken->0x1c4	True	0x196 REJECT def of s2: lw s2,332(a5) relocs=[]
+KISS_Get_sequ_data	0x348	beqz a5,d0 <.L1>	APPROVE	a5	taken->0xd0	True	0x344 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x340 lui a5 HI20 g_osi_funcs_p
+KISS_Get_sequ_data	0x350	beqz s0,d0 <.L1>	REJECT	s0	taken->0xd0	True	0x34c REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Get_sequ_data	0x45c	beqz a5,48c <.L22>	APPROVE	a5	taken->0x48c	True	0x458 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x454 lui a5 HI20 g_osi_funcs_p
+KISS_Get_sequ_data	0x462	beqz s2,48c <.L22>	REJECT	s2	taken->0x48c	True	0x45e REJECT def of s2: lw s2,332(a5) relocs=[]
+KISS_Init_Glob_Trans	0x3a	beqz a5,66 <.L200>	APPROVE	a5	taken->0x66	True	0x36 lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0x12 lui s1 HI20 g_osi_funcs_p
+KISS_Init_Glob_Trans	0x40	beqz s0,66 <.L200>	REJECT	s0	taken->0x66	True	0x3c REJECT def of s0: lw s0,332(a5) relocs=[]
+KISS_Init_Glob_Trans	0x7c	beqz a5,ac <.L194>	APPROVE	a5	taken->0xac	True	0x1a lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0x12 lui s1 HI20 g_osi_funcs_p
+KISS_Init_Glob_Trans	0x82	beqz s2,ac <.L194>	REJECT	s2	taken->0xac	True	0x7e REJECT def of s2: lw s2,332(a5) relocs=[]
+KISS_Init_guide_glob	0x48	beqz a5,76 <.L178>	APPROVE	a5	taken->0x76	True	0x18 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xe lui a5 HI20 g_osi_funcs_p
+KISS_Init_guide_glob	0x4e	beqz s1,76 <.L178>	REJECT	s1	taken->0x76	True	0x4a REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x1f2	beqz a5,226 <.L310>	APPROVE	a5	taken->0x226	True	0x1ea lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x1e4 lui a5 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x1f8	beqz s0,226 <.L310>	REJECT	s0	taken->0x226	True	0x1f4 REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Deal_with	0x2ce	beqz a5,226 <.L310>	APPROVE	a5	taken->0x226	True	0x1ea lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x1e4 lui a5 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x2d4	beqz s0,226 <.L310>	REJECT	s0	taken->0x226	True	0x2d0 REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Deal_with	0x470	bnez a5,62e <.L350>	APPROVE	a5	fallthrough->0x474	True	0x46c lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x468 lui a5 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x47c	bnez a5,6e6 <.L351>	APPROVE	a5	fallthrough->0x480	True	0x478 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x474 lui s0 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x484	beqz a5,668 <.L313>	APPROVE	a5	taken->0x668	True	0x480 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x474 lui s0 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x48c	beqz s0,668 <.L313>	REJECT	s0	taken->0x668	True	0x488 REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Deal_with	0x57c	bnez a5,590 <.L335>	APPROVE	a5	fallthrough->0x57e	True	0x578 lw a5,0(s9) LO12_I g_osi_funcs_p; base: 0x3ea lui s9 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x582	bnez a5,5c6 <.L336>	APPROVE	a5	fallthrough->0x584	True	0x57e lw a5,0(s9) LO12_I g_osi_funcs_p; base: 0x3ea lui s9 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x594	beqz s8,57e <.L338>	REJECT	s8	taken->0x57e	True	0x590 REJECT def of s8: lw s8,332(a5) relocs=[]
+TOUCH_Deal_with	0x5ca	beqz s8,584 <.L334>	REJECT	s8	taken->0x584	True	0x5c6 REJECT def of s8: lw s8,332(a5) relocs=[]
+TOUCH_Deal_with	0x632	beqz s0,474 <.L353>	REJECT	s0	taken->0x474	True	0x62e REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Deal_with	0x6ea	beqz s3,480 <.L352>	REJECT	s3	taken->0x480	True	0x6e6 REJECT def of s3: lw s3,332(a5) relocs=[]
+TOUCH_Deal_with	0x86c	beqz a5,89c <.L398>	APPROVE	a5	taken->0x89c	True	0x868 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x864 lui s0 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x872	beqz s3,89c <.L398>	REJECT	s3	taken->0x89c	True	0x86e REJECT def of s3: lw s3,332(a5) relocs=[]
+TOUCH_Deal_with	0x8a0	beqz a5,8d0 <.L399>	APPROVE	a5	taken->0x8d0	True	0x89c lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x864 lui s0 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x8a6	beqz s3,8d0 <.L399>	REJECT	s3	taken->0x8d0	True	0x8a2 REJECT def of s3: lw s3,332(a5) relocs=[]
+TOUCH_Deal_with	0x8da	beqz a5,926 <.L400>	APPROVE	a5	taken->0x926	True	0x8d6 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x864 lui s0 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x8e0	beqz s3,926 <.L400>	REJECT	s3	taken->0x926	True	0x8dc REJECT def of s3: lw s3,332(a5) relocs=[]
+TOUCH_Deal_with	0x936	beqz a5,964 <.L401>	APPROVE	a5	taken->0x964	True	0x932 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x864 lui s0 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x93c	beqz s3,964 <.L401>	REJECT	s3	taken->0x964	True	0x938 REJECT def of s3: lw s3,332(a5) relocs=[]
+TOUCH_Deal_with	0xa56	beqz a5,a82 <.L373>	APPROVE	a5	taken->0xa82	True	0xa52 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xa4e lui a5 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0xa5c	beqz s0,a82 <.L373>	REJECT	s0	taken->0xa82	True	0xa58 REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Deal_with	0xb62	beqz a4,ba2 <.L384>	APPROVE	a4	taken->0xba2	True	0x79c lw a4,0(s3) LO12_I g_osi_funcs_p; base: 0x788 lui s3 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0xb68	beqz s8,ba2 <.L384>	REJECT	s8	taken->0xba2	True	0xb64 REJECT def of s8: lw s8,332(a4) relocs=[]
+TOUCH_Deal_with	0xbaa	beqz a4,ba2 <.L384>	APPROVE	a4	taken->0xba2	True	0x79c lw a4,0(s3) LO12_I g_osi_funcs_p; base: 0x788 lui s3 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0xbb0	beqz s8,ba2 <.L384>	REJECT	s8	taken->0xba2	True	0xbac REJECT def of s8: lw s8,332(a4) relocs=[]
+TOUCH_Deal_with	0xe38	beqz a5,e6c <.L417>	APPROVE	a5	taken->0xe6c	True	0xe30 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0xe3e	beqz s1,e6c <.L417>	REJECT	s1	taken->0xe6c	True	0xe3a REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0xf3c	beqz a5,e6c <.L417>	APPROVE	a5	taken->0xe6c	True	0xe30 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0xf42	beqz s1,e6c <.L417>	REJECT	s1	taken->0xe6c	True	0xf3e REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x1094	beqz a5,10c8 <.L435>	APPROVE	a5	taken->0x10c8	True	0x1090 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x109a	beqz s1,10c8 <.L435>	REJECT	s1	taken->0x10c8	True	0x1096 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x11a6	beqz a5,11dc <.L457>	APPROVE	a5	taken->0x11dc	True	0x11a2 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x11ac	beqz s1,11dc <.L457>	REJECT	s1	taken->0x11dc	True	0x11a8 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x11e0	beqz a5,1212 <.L420>	APPROVE	a5	taken->0x1212	True	0x11dc lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x11e6	beqz s1,1212 <.L420>	REJECT	s1	taken->0x1212	True	0x11e2 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x1316	beqz a5,134a <.L439>	APPROVE	a5	taken->0x134a	True	0x1312 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x131c	beqz s1,134a <.L439>	REJECT	s1	taken->0x134a	True	0x1318 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x15a4	beqz a5,15d2 <.L502>	APPROVE	a5	taken->0x15d2	True	0x15a0 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x15aa	beqz s1,15d2 <.L502>	REJECT	s1	taken->0x15d2	True	0x15a6 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x15d6	beqz a5,1604 <.L503>	APPROVE	a5	taken->0x1604	True	0x15d2 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x15dc	beqz s1,1604 <.L503>	REJECT	s1	taken->0x1604	True	0x15d8 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x160e	beqz a5,1658 <.L504>	APPROVE	a5	taken->0x1658	True	0x160a lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x1614	beqz s1,1658 <.L504>	REJECT	s1	taken->0x1658	True	0x1610 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x1668	beqz a5,1694 <.L505>	APPROVE	a5	taken->0x1694	True	0x1664 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x166e	beqz s1,1694 <.L505>	REJECT	s1	taken->0x1694	True	0x166a REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x177e	beqz a5,17aa <.L477>	APPROVE	a5	taken->0x17aa	True	0x177a lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x1784	beqz s1,17aa <.L477>	REJECT	s1	taken->0x17aa	True	0x1780 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Deal_with	0x188e	beqz a4,18ce <.L488>	APPROVE	a4	taken->0x18ce	True	0x14d8 lw a4,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x1894	beqz s7,18ce <.L488>	REJECT	s7	taken->0x18ce	True	0x1890 REJECT def of s7: lw s7,332(a4) relocs=[]
+TOUCH_Deal_with	0x18d6	beqz a4,18ce <.L488>	APPROVE	a4	taken->0x18ce	True	0x14d8 lw a4,0(s2) LO12_I g_osi_funcs_p; base: 0xe26 lui s2 HI20 g_osi_funcs_p
+TOUCH_Deal_with	0x18dc	beqz s7,18ce <.L488>	REJECT	s7	taken->0x18ce	True	0x18d8 REJECT def of s7: lw s7,332(a4) relocs=[]
+TOUCH_Find_sync_ht20	0x1d0	beqz a5,210 <.L107>	APPROVE	a5	taken->0x210	True	0x1cc lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x1c8 lui a5 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x1d6	beqz s2,210 <.L107>	REJECT	s2	taken->0x210	True	0x1d2 REJECT def of s2: lw s2,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x310	beqz a5,360 <.L111>	APPROVE	a5	taken->0x360	True	0x30c lw a5,0(s7) LO12_I g_osi_funcs_p; base: 0x21c lui s7 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x316	beqz s0,360 <.L111>	REJECT	s0	taken->0x360	True	0x312 REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x396	beqz a5,3c2 <.L114>	APPROVE	a5	taken->0x3c2	True	0x392 lw a5,0(s7) LO12_I g_osi_funcs_p; base: 0x21c lui s7 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x39c	beqz s0,3c2 <.L114>	REJECT	s0	taken->0x3c2	True	0x398 REJECT def of s0: lw s0,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x66a	beqz a5,698 <.L128>	APPROVE	a5	taken->0x698	True	0x662 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x670	beqz s4,698 <.L128>	REJECT	s4	taken->0x698	True	0x66c REJECT def of s4: lw s4,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x6a8	beqz a5,6d6 <.L129>	APPROVE	a5	taken->0x6d6	True	0x6a4 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x6ae	beqz s4,6d6 <.L129>	REJECT	s4	taken->0x6d6	True	0x6aa REJECT def of s4: lw s4,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x742	beqz a5,778 <.L131>	APPROVE	a5	taken->0x778	True	0x73e lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x748	beqz s8,778 <.L131>	REJECT	s8	taken->0x778	True	0x744 REJECT def of s8: lw s8,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x798	beqz a5,7e6 <.L133>	APPROVE	a5	taken->0x7e6	True	0x794 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x79e	beqz s1,7e6 <.L133>	REJECT	s1	taken->0x7e6	True	0x79a REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x800	beqz a5,84e <.L135>	APPROVE	a5	taken->0x84e	True	0x7fc lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x806	beqz s1,84e <.L135>	REJECT	s1	taken->0x84e	True	0x802 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x85c	beqz a5,890 <.L136>	APPROVE	a5	taken->0x890	True	0x858 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x862	beqz s1,890 <.L136>	REJECT	s1	taken->0x890	True	0x85e REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Find_sync_ht20	0x8ac	beqz a4,8e4 <.L138>	APPROVE	a4	taken->0x8e4	True	0x894 lw a4,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x8b2	beqz s1,8e4 <.L138>	REJECT	s1	taken->0x8e4	True	0x8ae REJECT def of s1: lw s1,332(a4) relocs=[]
+TOUCH_Find_sync_ht20	0x90c	beqz a5,938 <.L140>	APPROVE	a5	taken->0x938	True	0x908 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x580 lui s2 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20	0x912	beqz s1,938 <.L140>	REJECT	s1	taken->0x938	True	0x90e REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0x56	beqz a4,a8 <.L31>	APPROVE	a4	taken->0xa8	True	0x50 lw a4,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0x5c	beqz s1,a8 <.L31>	REJECT	s1	taken->0xa8	True	0x58 REJECT def of s1: lw s1,332(a4) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0xb6	beqz a5,e2 <.L32>	APPROVE	a5	taken->0xe2	True	0xae lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0xbc	beqz s1,e2 <.L32>	REJECT	s1	taken->0xe2	True	0xb8 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0x242	beqz a5,274 <.L37>	APPROVE	a5	taken->0x274	True	0x23e lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0x248	beqz s6,274 <.L37>	REJECT	s6	taken->0x274	True	0x244 REJECT def of s6: lw s6,332(a5) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0x288	beqz a5,2d6 <.L38>	APPROVE	a5	taken->0x2d6	True	0x284 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0x28e	beqz s6,2d6 <.L38>	REJECT	s6	taken->0x2d6	True	0x28a REJECT def of s6: lw s6,332(a5) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0x2fa	beqz a5,32e <.L39>	APPROVE	a5	taken->0x32e	True	0x2f6 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0x300	beqz s6,32e <.L39>	REJECT	s6	taken->0x32e	True	0x2fc REJECT def of s6: lw s6,332(a5) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0x340	beqz a5,378 <.L42>	APPROVE	a5	taken->0x378	True	0x330 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0x346	beqz s6,378 <.L42>	REJECT	s6	taken->0x378	True	0x342 REJECT def of s6: lw s6,332(a5) relocs=[]
+TOUCH_Find_sync_ht20_end.constprop.0	0x3a0	beqz a5,3cc <.L41>	APPROVE	a5	taken->0x3cc	True	0x39c lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x48 lui s0 HI20 g_osi_funcs_p
+TOUCH_Find_sync_ht20_end.constprop.0	0x3a6	beqz s1,3cc <.L41>	REJECT	s1	taken->0x3cc	True	0x3a2 REJECT def of s1: lw s1,332(a5) relocs=[]
+TOUCH_v2_init_glob	0x30	beqz a5,5c <.L330>	APPROVE	a5	taken->0x5c	True	0xca lw a5,0(s1) LO12_I g_osi_funcs_p; base: 0xa2 lui s1 HI20 g_osi_funcs_p | 0x2c lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x14 lui s0 HI20 g_osi_funcs_p
+TOUCH_v2_init_glob	0x36	beqz s0,5c <.L330>	REJECT	s0	taken->0x5c	True	0x32 REJECT def of s0: lw s0,332(a5) relocs=[]
+esp_smartconfig_get_rvd_data	0x28	beqz a5,56 <.L372>	APPROVE	a5	taken->0x56	True	0x22 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x1e lui a5 HI20 g_osi_funcs_p
+esp_smartconfig_get_rvd_data	0x2e	beqz s1,56 <.L372>	REJECT	s1	taken->0x56	True	0x2a REJECT def of s1: lw s1,332(a5) relocs=[]
+esp_smartconfig_get_rvd_data	0x8c	beqz a5,c8 <.L375>	APPROVE	a5	taken->0xc8	True	0x88 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x84 lui a5 HI20 g_osi_funcs_p
+esp_smartconfig_get_rvd_data	0x92	beqz s4,c8 <.L375>	REJECT	s4	taken->0xc8	True	0x8e REJECT def of s4: lw s4,332(a5) relocs=[]
+esp_smartconfig_start_local	0x1e	beqz a5,4e <.L303>	APPROVE	a5	taken->0x4e	True	0x16 lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x10 lui s3 HI20 g_osi_funcs_p
+esp_smartconfig_start_local	0x24	beqz s1,4e <.L303>	REJECT	s1	taken->0x4e	True	0x20 REJECT def of s1: lw s1,332(a5) relocs=[]
+esp_smartconfig_start_local	0x78	beqz a5,4e <.L303>	APPROVE	a5	taken->0x4e	True	0x72 lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x10 lui s3 HI20 g_osi_funcs_p
+esp_smartconfig_start_local	0x7e	beqz s1,4e <.L303>	REJECT	s1	taken->0x4e	True	0x7a REJECT def of s1: lw s1,332(a5) relocs=[]
+esp_smartconfig_start_local	0x172	beqz a5,1ac <.L310>	APPROVE	a5	taken->0x1ac	True	0x16a lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x10 lui s3 HI20 g_osi_funcs_p
+esp_smartconfig_start_local	0x178	beqz s5,1ac <.L310>	REJECT	s5	taken->0x1ac	True	0x174 REJECT def of s5: lw s5,332(a5) relocs=[]
+sc_add_bss	0x2c	beqz a5,64 <.L128>	APPROVE	a5	taken->0x64	True	0x28 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x8 lui s2 HI20 g_osi_funcs_p
+sc_add_bss	0x32	beqz s1,64 <.L128>	REJECT	s1	taken->0x64	True	0x2e REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_ciper_type_transfer	0x22	beqz a5,64 <.L637>	APPROVE	a5	taken->0x64	True	0x1a lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x16 lui a5 HI20 g_osi_funcs_p
+sc_ciper_type_transfer	0x30	beqz s0,5a <.L633>	REJECT	s0	taken->0x5a	True	0x28 REJECT def of s0: lw s0,332(a5) relocs=[]
+sc_dec_to_bin	0x20	beqz a5,5c <.L59>	APPROVE	a5	taken->0x5c	True	0x1c lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x18 lui a5 HI20 g_osi_funcs_p
+sc_dec_to_bin	0x26	beqz s1,5c <.L59>	REJECT	s1	taken->0x5c	True	0x22 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xf6	beqz a5,12c <.L368>	APPROVE	a5	taken->0x12c	True	0xf2 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xee lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xfc	beqz s3,12c <.L368>	REJECT	s3	taken->0x12c	True	0xf8 REJECT def of s3: lw s3,332(a5) relocs=[]
+sc_get_ssid_passwd	0x224	beqz a5,250 <.L361>	APPROVE	a5	taken->0x250	True	0x220 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x21c lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x22a	beqz s1,250 <.L361>	REJECT	s1	taken->0x250	True	0x226 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0x2b0	beqz a5,2e0 <.L426>	APPROVE	a5	taken->0x2e0	True	0x2ac lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x2a8 lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x2b6	beqz s3,2e0 <.L426>	REJECT	s3	taken->0x2e0	True	0x2b2 REJECT def of s3: lw s3,332(a5) relocs=[]
+sc_get_ssid_passwd	0x3a4	beqz a5,3e0 <.L444>	APPROVE	a5	taken->0x3e0	True	0x3a0 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x39c lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x3aa	beqz s1,3e0 <.L444>	REJECT	s1	taken->0x3e0	True	0x3a6 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0x3f4	beqz a5,420 <.L446>	APPROVE	a5	taken->0x420	True	0x3f0 lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x3ea lui s3 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x3fa	beqz s1,420 <.L446>	REJECT	s1	taken->0x420	True	0x3f6 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0x530	beqz a5,572 <.L457>	APPROVE	a5	taken->0x572	True	0x52c lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x3ea lui s3 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x536	beqz s1,572 <.L457>	REJECT	s1	taken->0x572	True	0x532 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0x68a	beqz a5,6ba <.L374>	APPROVE	a5	taken->0x6ba	True	0x686 lw a5,0(s11) LO12_I g_osi_funcs_p; base: 0x14a lui s11 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x692	beqz a6,6ba <.L374>	REJECT	a6	taken->0x6ba	True	0x68c REJECT def of a6: lw a6,332(a5) relocs=[]
+sc_get_ssid_passwd	0x7e8	beqz a5,83e <.L387>	APPROVE	a5	taken->0x83e	True	0x7e4 lw a5,0(s11) LO12_I g_osi_funcs_p; base: 0x14a lui s11 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x7f0	beqz t1,83e <.L387>	REJECT	t1	taken->0x83e	True	0x7ea REJECT def of t1: lw t1,332(a5) relocs=[]
+sc_get_ssid_passwd	0x874	beqz a5,6d8 <.L624>	APPROVE	a5	taken->0x6d8	True	0x86e lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x86a lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0x87c	beqz s0,6d8 <.L624>	REJECT	s0	taken->0x6d8	True	0x878 REJECT def of s0: lw s0,332(a5) relocs=[]
+sc_get_ssid_passwd	0xa5a	beqz a5,aac <.L400>	APPROVE	a5	taken->0xaac	True	0xa56 lw a5,0(s10) LO12_I g_osi_funcs_p; base: 0x8d2 lui s10 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xa62	beqz t1,aac <.L400>	REJECT	t1	taken->0xaac	True	0xa5c REJECT def of t1: lw t1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xb4a	beqz a5,b76 <.L410>	APPROVE	a5	taken->0xb76	True	0xb46 lw a5,0(s5) LO12_I g_osi_funcs_p; base: 0xb42 lui s5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xb50	beqz s1,b76 <.L410>	REJECT	s1	taken->0xb76	True	0xb4c REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xba6	beqz a5,bd2 <.L413>	APPROVE	a5	taken->0xbd2	True	0xba2 lw a5,0(s5) LO12_I g_osi_funcs_p; base: 0xb42 lui s5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xbac	beqz s1,bd2 <.L413>	REJECT	s1	taken->0xbd2	True	0xba8 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xc3a	beqz a5,c66 <.L418>	APPROVE	a5	taken->0xc66	True	0xc36 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xc32 lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xc40	beqz s1,c66 <.L418>	REJECT	s1	taken->0xc66	True	0xc3c REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xce8	beqz a5,ade <.L403>	APPROVE	a5	taken->0xade	True	0xce4 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xce0 lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xcf0	beqz s1,ade <.L403>	REJECT	s1	taken->0xade	True	0xcec REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xd2a	beqz a5,6d8 <.L624>	APPROVE	a5	taken->0x6d8	True	0xd26 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xd22 lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xd32	beqz s0,6d8 <.L624>	REJECT	s0	taken->0x6d8	True	0xd2e REJECT def of s0: lw s0,332(a5) relocs=[]
+sc_get_ssid_passwd	0xe94	beqz a5,ee6 <.L438>	APPROVE	a5	taken->0xee6	True	0xe90 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xe8c lui a5 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xe9c	beqz t1,ee6 <.L438>	REJECT	t1	taken->0xee6	True	0xe96 REJECT def of t1: lw t1,332(a5) relocs=[]
+sc_get_ssid_passwd	0xf64	beqz a5,f90 <.L459>	APPROVE	a5	taken->0xf90	True	0xf60 lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x3ea lui s3 HI20 g_osi_funcs_p
+sc_get_ssid_passwd	0xf6a	beqz s1,f90 <.L459>	REJECT	s1	taken->0xf90	True	0xf66 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_is_sync_frame	0x10e	beqz a5,28e <.L11>	APPROVE	a5	taken->0x28e	True	0x10a lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x106 lui a5 HI20 g_osi_funcs_p
+sc_is_sync_frame	0x116	beqz s3,28e <.L11>	REJECT	s3	taken->0x28e	True	0x112 REJECT def of s3: lw s3,332(a5) relocs=[]
+sc_is_sync_frame	0x15e	beqz a5,190 <.L14>	APPROVE	a5	taken->0x190	True	0x156 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x152 lui a5 HI20 g_osi_funcs_p
+sc_is_sync_frame	0x164	beqz s0,190 <.L14>	REJECT	s0	taken->0x190	True	0x160 REJECT def of s0: lw s0,332(a5) relocs=[]
+sc_is_sync_frame	0x25e	beqz a5,29c <.L16>	APPROVE	a5	taken->0x29c	True	0x156 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x152 lui a5 HI20 g_osi_funcs_p
+sc_is_sync_frame	0x264	beqz s0,29c <.L16>	REJECT	s0	taken->0x29c	True	0x260 REJECT def of s0: lw s0,332(a5) relocs=[]
+sc_is_sync_frame	0x2f0	beqz a4,1d8 <.L1>	APPROVE	a4	taken->0x1d8	True	0x2ea lw a4,0(a5) LO12_I g_osi_funcs_p; base: 0x2e6 lui a5 HI20 g_osi_funcs_p
+sc_is_sync_frame	0x2f8	beqz s0,1d8 <.L1>	REJECT	s0	taken->0x1d8	True	0x2f4 REJECT def of s0: lw s0,332(a4) relocs=[]
+sc_recv_callback_broadcast	0xc0	beqz a5,ee <.L138>	APPROVE	a5	taken->0xee	True	0xbc lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x9c lui s3 HI20 g_osi_funcs_p
+sc_recv_callback_broadcast	0xc6	beqz s5,ee <.L138>	REJECT	s5	taken->0xee	True	0xc2 REJECT def of s5: lw s5,332(a5) relocs=[]
+sc_recv_callback_broadcast	0x16c	beqz a5,1ac <.L173>	APPROVE	a5	taken->0x1ac	True	0x168 lw a5,0(s3) LO12_I g_osi_funcs_p; base: 0x9c lui s3 HI20 g_osi_funcs_p
+sc_recv_callback_broadcast	0x172	beqz s3,1ac <.L173>	REJECT	s3	taken->0x1ac	True	0x16e REJECT def of s3: lw s3,332(a5) relocs=[]
+sc_recv_callback_broadcast	0x410	beqz a5,45e <.L155>	APPROVE	a5	taken->0x45e	True	0x40c lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x408 lui a5 HI20 g_osi_funcs_p
+sc_recv_callback_broadcast	0x416	beqz s5,45e <.L155>	REJECT	s5	taken->0x45e	True	0x412 REJECT def of s5: lw s5,332(a5) relocs=[]
+sc_recv_callback_broadcast	0x5fa	beqz a5,636 <.L181>	APPROVE	a5	taken->0x636	True	0x5f6 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x5f2 lui a5 HI20 g_osi_funcs_p
+sc_recv_callback_broadcast	0x600	beqz s5,636 <.L181>	REJECT	s5	taken->0x636	True	0x5fc REJECT def of s5: lw s5,332(a5) relocs=[]
+sc_recv_completed	0xd4	beqz a5,124 <.L109>	APPROVE	a5	taken->0x124	True	0xd0 lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xcc lui a5 HI20 g_osi_funcs_p
+sc_recv_completed	0xda	beqz s4,124 <.L109>	REJECT	s4	taken->0x124	True	0xd6 REJECT def of s4: lw s4,332(a5) relocs=[]
+sc_recv_completed	0x158	beqz a5,18c <.L111>	APPROVE	a5	taken->0x18c	True	0x154 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x150 lui s2 HI20 g_osi_funcs_p
+sc_recv_completed	0x15e	beqz s4,18c <.L111>	REJECT	s4	taken->0x18c	True	0x15a REJECT def of s4: lw s4,332(a5) relocs=[]
+sc_recv_completed	0x1b4	beqz a5,5c <.L318>	APPROVE	a5	taken->0x5c	True	0x1b0 lw a5,0(s2) LO12_I g_osi_funcs_p; base: 0x150 lui s2 HI20 g_osi_funcs_p
+sc_recv_completed	0x1bc	beqz s0,5c <.L318>	REJECT	s0	taken->0x5c	True	0x1b8 REJECT def of s0: lw s0,332(a5) relocs=[]
+sc_recv_completed	0x350	beqz a5,390 <.L125>	APPROVE	a5	taken->0x390	True	0x34c lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x348 lui a5 HI20 g_osi_funcs_p
+sc_recv_completed	0x356	beqz s2,390 <.L125>	REJECT	s2	taken->0x390	True	0x352 REJECT def of s2: lw s2,332(a5) relocs=[]
+sc_recv_completed	0x662	beqz a5,6a0 <.L149>	APPROVE	a5	taken->0x6a0	True	0x65e lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x65a lui a5 HI20 g_osi_funcs_p
+sc_recv_completed	0x668	beqz s3,6a0 <.L149>	REJECT	s3	taken->0x6a0	True	0x664 REJECT def of s3: lw s3,332(a5) relocs=[]
+sc_recv_completed	0x704	beqz a4,5e <.L101>	APPROVE	a4	taken->0x5e	True	0x6fe lw a4,0(a4) LO12_I g_osi_funcs_p; base: 0x6fa lui a4 HI20 g_osi_funcs_p
+sc_recv_completed	0x70c	beqz s1,5e <.L101>	REJECT	s1	taken->0x5e	True	0x708 REJECT def of s1: lw s1,332(a4) relocs=[]
+sc_recv_completed	0x810	beqz a5,862 <.L134>	APPROVE	a5	taken->0x862	True	0x80c lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x808 lui a5 HI20 g_osi_funcs_p
+sc_recv_completed	0x816	beqz s6,862 <.L134>	REJECT	s6	taken->0x862	True	0x812 REJECT def of s6: lw s6,332(a5) relocs=[]
+sc_recv_completed	0x956	beqz a4,986 <.L135>	APPROVE	a4	taken->0x986	True	0x952 lw a4,0(a5) LO12_I g_osi_funcs_p; base: 0x94e lui a5 HI20 g_osi_funcs_p
+sc_recv_completed	0x95c	beqz s2,986 <.L135>	REJECT	s2	taken->0x986	True	0x958 REJECT def of s2: lw s2,332(a4) relocs=[]
+sc_recv_completed	0xa76	beqz a4,aa8 <.L157>	APPROVE	a4	taken->0xaa8	True	0xa70 lw a4,0(a4) LO12_I g_osi_funcs_p; base: 0xa6c lui a4 HI20 g_osi_funcs_p
+sc_recv_completed	0xa7c	beqz s5,aa8 <.L157>	REJECT	s5	taken->0xaa8	True	0xa78 REJECT def of s5: lw s5,332(a4) relocs=[]
+sc_recv_completed	0xb6e	beqz a4,ba0 <.L163>	APPROVE	a4	taken->0xba0	True	0xb68 lw a4,0(a4) LO12_I g_osi_funcs_p; base: 0xb64 lui a4 HI20 g_osi_funcs_p
+sc_recv_completed	0xb74	beqz s4,ba0 <.L163>	REJECT	s4	taken->0xba0	True	0xb70 REJECT def of s4: lw s4,332(a4) relocs=[]
+sc_recv_completed	0xbee	beqz a5,b54 <.L162>	APPROVE	a5	taken->0xb54	True	0xbea lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0xbe6 lui a5 HI20 g_osi_funcs_p
+sc_recv_completed	0xbf4	beqz s7,b54 <.L162>	REJECT	s7	taken->0xb54	True	0xbf0 REJECT def of s7: lw s7,332(a5) relocs=[]
+sc_set_key	0x1e	beqz a4,4e <.L4>	APPROVE	a4	taken->0x4e	True	0x16 lw a4,0(a4) LO12_I g_osi_funcs_p; base: 0x12 lui a4 HI20 g_osi_funcs_p
+sc_set_key	0x24	beqz s0,4e <.L4>	REJECT	s0	taken->0x4e	True	0x20 REJECT def of s0: lw s0,332(a4) relocs=[]
+sc_smartconfig_restart_local	0x7c	beqz a5,a8 <.L266>	APPROVE	a5	taken->0xa8	True	0x78 lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x10 lui s0 HI20 g_osi_funcs_p
+sc_smartconfig_restart_local	0x82	beqz s1,a8 <.L266>	REJECT	s1	taken->0xa8	True	0x7e REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_sniffer_cb	0x6e	beqz a5,9a <.L650>	APPROVE	a5	taken->0x9a	True	0x6a lw a5,0(a5) LO12_I g_osi_funcs_p; base: 0x66 lui a5 HI20 g_osi_funcs_p
+sc_sniffer_cb	0x74	beqz s1,9a <.L650>	REJECT	s1	taken->0x9a	True	0x70 REJECT def of s1: lw s1,332(a5) relocs=[]
+sc_system_init_done	0x72	beqz a4,a0 <.L142>	APPROVE	a4	taken->0xa0	True	0x6e lw a4,0(a4) LO12_I g_osi_funcs_p; base: 0x6a lui a4 HI20 g_osi_funcs_p
+sc_system_init_done	0x78	beqz s1,a0 <.L142>	REJECT	s1	taken->0xa0	True	0x74 REJECT def of s1: lw s1,332(a4) relocs=[]
+sc_wifi_scan_done	0x5e	beqz a4,8e <.L195>	APPROVE	a4	taken->0x8e	True	0x58 lw a4,0(s1) LO12_I g_osi_funcs_p; base: 0x54 lui s1 HI20 g_osi_funcs_p
+sc_wifi_scan_done	0x64	beqz s2,8e <.L195>	REJECT	s2	taken->0x8e	True	0x60 REJECT def of s2: lw s2,332(a4) relocs=[]
+sc_wifi_scan_done	0x462	beqz a5,490 <.L194>	APPROVE	a5	taken->0x490	True	0x45e lw a5,0(s0) LO12_I g_osi_funcs_p; base: 0x40e lui s0 HI20 g_osi_funcs_p
+sc_wifi_scan_done	0x468	beqz s2,490 <.L194>	REJECT	s2	taken->0x490	True	0x464 REJECT def of s2: lw s2,332(a5) relocs=[]
