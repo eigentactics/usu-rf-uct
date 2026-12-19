@@ -6345,7 +6345,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x598: infeasible: same, nvs+914 == nvs+1236 on the only path into .L415
         # 0x79e: infeasible: 0x278 already rejected authmode > 9, and cfg+100 is rewritten only to 3 (0x24a)
         "wifi_softap_set_config": {0x586, 0x598, 0x79e},  # libnet80211: 3 one-way, not reached by fixture cases (no case_search.py config)
-        "hal_crypto_set_key_entry": {0x3a},  # libpp: 1 one-way, not reached by case_search.py search
+        "hal_crypto_set_key_entry": {0x3a},  # libpp: 0x3a -> 0x72 held (private); see coordinator
         "esf_buf_alloc_dynamic": {0x1d6},  # libpp: 1 one-way, not reached by case_search.py search
         # 0xf6: infeasible: re-read of .LANCHOR7+97, which 0x3c found non-zero on the only path to .L810
         # 0xfc: infeasible: re-read of g_ic+116, which 0x4c found zero on the same path
@@ -6354,7 +6354,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # 0x26e: infeasible: .L820 lies inside the loop after 0x104/0x10c; the SSID length re-read is non-zero
         # 0x274: infeasible: same re-read, at most 32
         "wifi_connect_process": {0xf6, 0xfc, 0x104, 0x124, 0x26e, 0x274},  # libnet80211: 6 one-way, not reached by fixture cases (no case_search.py config)
-        "rcReachRetryLimit": {0xa, 0x44},  # libpp: 2 one-way, not reached by case_search.py search
+        "rcReachRetryLimit": {0xa, 0x44},  # libpp: 0xa, 0x44 held (private); see coordinator
         "lmacSetTxFrame": {0x130},  # libpp: 1 one-way, not reached by case_search.py search
         "wDev_IndicateAmpdu": {0x6c},  # libpp: 1 one-way, not reached by case_search.py search
         "ppEnqueueTxDone": {0x0},  # libpp: (a) assert/hang exit 0x0
@@ -6366,7 +6366,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppProcTxSecFrame": {0xac},  # libpp: (a) assert/hang exit 0xac
         "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
-        "ppRxFragmentProc": {0x404},  # libpp: 1 one-way, not reached by case_search.py search
+        "ppRxFragmentProc": {0x404},  # libpp: 0x404 held (private); see coordinator
         "sc_get_ssid_passwd": {0xf6, 0xfc, 0x224, 0x22a, 0x2b0, 0x2b6, 0x3a4, 0x3aa, 0x3f4, 0x3fa, 0x484, 0x530, 0x536, 0x68a, 0x692, 0x7ba, 0x7e8, 0x7f0, 0x85c, 0x866, 0x874, 0x87c, 0x922, 0x966, 0x974, 0x97a, 0xa5a, 0xa62, 0xb4a, 0xb50, 0xba6, 0xbac, 0xc0e, 0xc3a, 0xc40, 0xce8, 0xcf0, 0xd2a, 0xd32, 0xe60, 0xe94, 0xe9c, 0xf56, 0xf64, 0xf6a},  # libsmartconfig: 6 never executed; 39 one-way, not reached by fixture cases (no case_search.py config)
         # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
