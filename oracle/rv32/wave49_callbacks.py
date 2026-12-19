@@ -130,20 +130,18 @@ TARGET_ARITY = {
     "TOUCH_Deal_with": {"osi_slot_180": 5},
 }
 
-# Opt-in per-target return models (target name -> {callee: model}): only the listed
-# target gets a computed return value instead of the constant RET_MAP slot.
-#  sc_cmp_bssid_crc -> esp_crc8: the C3 ROM efuse CRC-8 (esp_rom efuse.h,
-#    CRC-8/MAXIM: reflected poly 0x8c, init 0) over a1 bytes at a0, so each scan
-#    node's bssid gets its own crc and the count/match loops see distinct APs.
-#  TOUCH_Deal_with -> esp_crc8, and only in cases that store CRC8_MODEL in esp_crc8's
-#    RET_MAP slot (every other TOUCH_Deal_with case keeps its constant): the C3 ROM
-#    esp_crc8 (esp32c3.rom.ld: esp_crc8 = 0x40000640; rev3 ROM ELF 0x4004a3ee:
-#    `li a5,0`, per byte `xor a5,a5,a4`, eight times `srli a5,a5,1` with
-#    `xori a5,a5,-116` when the low bit was set), i.e. CRC-8/MAXIM, reflected poly
-#    0x8c, init 0, over a1 bytes at a0. The ESP-Touch phone apps compute the same CRC
-#    over each data byte and its index, the SSID and the BSSID, so whole frame
-#    sequences can be decoded.
-CRC8_MODEL = 0x38435243  # "CRC8"
+# Per-target return models (target name -> {callee: model}): only the listed target gets a
+# computed return value instead of the constant RET_MAP slot. None remain: esp_crc8 is modelled for
+# every wave49 target (observe, crc8_rom), retiring the sc_cmp_bssid_crc entry and TOUCH_Deal_with's
+# CRC8_MODEL opt-in (C3 snowball 07, 2026-12-18). A CRC8_MODEL word left in a case's esp_crc8 slot is
+# ignored.
+# esp_crc8 is the C3 ROM's (esp32c3.rom.ld: esp_crc8 = 0x40000640; rev3 ROM ELF 0x4004a3ee:
+# `li a5,0`, per byte `xor a5,a5,a4`, eight times `srli a5,a5,1` with `xori a5,a5,-116` when the
+# low bit was set), i.e. CRC-8/MAXIM, reflected poly 0x8c, init 0, over a1 bytes at a0. The ROM
+# loops over all of a1 (`add a1,a1,a0`, then `bne a0,a1`), so the length is not truncated to a byte
+# (tools/test_wave49_crc8.py). The ESP-Touch phone apps compute the same CRC over each data byte and
+# its index, the SSID and the BSSID, so whole frame sequences decode.
+CRC8_MODEL = 0x38435243  # "CRC8" (retired opt-in marker; existing cases still carry it)
 
 
 def _crc8_maxim(data):
@@ -155,19 +153,11 @@ def _crc8_maxim(data):
     return crc
 
 
-def _touch_crc8(cpu, a0, a1):
-    slot = _u32(cpu, RET_MAP["esp_crc8"])
-    if slot != CRC8_MODEL:
-        return slot
+def crc8_rom(cpu, a0, a1):
     return _crc8_maxim(bytes(cpu.mem_read(a0, a1))) if a1 else 0
 
 
-TARGET_RETURN_MODEL = {
-    # The ROM loops over all of a1 (`add a1,a1,a0` at 0x4004a3ee, then `bne a0,a1`), so the
-    # length is not truncated to a byte (tools/test_wave49_crc8.py).
-    "sc_cmp_bssid_crc": {"esp_crc8": lambda cpu, a0, a1: _crc8_maxim(bytes(cpu.mem_read(a0, a1))) if a1 else 0},
-    "TOUCH_Deal_with": {"esp_crc8": _touch_crc8},
-}
+TARGET_RETURN_MODEL = {}
 
 # Opt-in per-target buffer recording (target name -> {callee: (pointer register,
 # length register, cap)}): the call record also carries the bytes the callee is given.
@@ -216,6 +206,38 @@ ALLOC_BASE, ALLOC_END = 0x100, 0x580
 # resource exhaustion included). Read once per run (verify.Machine.run), so code under test cannot
 # change it. No case without the magic is affected (none of the 2243 wave49 cases holds it).
 ALLOC_FAIL_OFF, ALLOC_FAIL_MAGIC = 0x2368, b"W49F"
+
+
+# Stub results the real callees can return to libsmartconfig, from retail (tools/stub_retsets.py:
+# reaching definitions of a0 at every exit over the pinned archives, following calls, tail calls
+# and ieee80211_ioctl handler sets; our graded C agrees). 0x102 a callee returns only for a NULL
+# pointer argument is excluded where libsmartconfig always passes a stack address. A case whose
+# body calls one of these with a result outside its set is beyond domain (targets._w49_stub_domain).
+_IOCTL = (0, 0xffffffff, 0x101, 0x102, 0x3001, 0x3012, 0x3014)
+STUB_RETURNS = {
+    "esp_wifi_scan_stop": _IOCTL + (0x3002, 0x3006),
+    "esp_wifi_clear_ap_list": _IOCTL + (0x3002, 0x3005),
+    "esp_wifi_disconnect": _IOCTL + (0x3002,),
+    "esp_wifi_set_promiscuous": (0, 0x3001),
+    "esp_wifi_set_promiscuous_filter": (0, 0x3001),
+    "esp_wifi_set_promiscuous_rx_cb": (0, 0x3001),
+    "esp_wifi_promiscuous_scan_start": _IOCTL + (0x3006,),
+    "esp_wifi_set_channel": _IOCTL + (0x3002,),
+    "esp_wifi_ipc_internal": (0, 0x101, 0x102, 0x3001, 0x3012, 0x3014, 0xffffffff),
+    "esp_wifi_get_mode": (0, 0x3001),
+}
+# Modelled for every wave49 target (C3 snowball 07, coordinator approval 2026-12-18):
+# esp_crc8 is the ROM CRC-8/MAXIM of its input; chm_get_band_from_chan returns 1 (the C3's is pure
+# and ignores its argument); esp_wifi_get_mode stores the Wi-Fi mode at *a0 when it returns 0 —
+# STA, or the case's opt-in mode (MODE_OFF/MODE_MAGIC, read once per run).
+WIFI_MODES = (0, 1, 2, 3)  # wifi_mode_t NULL, STA, AP, APSTA
+MODE_OFF, MODE_MAGIC = 0x2370, b"W49M"
+
+
+def mode_snapshot(memory):
+    if bytes(memory[MODE_OFF:MODE_OFF + 4]) != MODE_MAGIC:
+        return 1
+    return int.from_bytes(memory[MODE_OFF + 4:MODE_OFF + 8], "little")
 
 
 def alloc_fail_snapshot(memory):
@@ -341,6 +363,18 @@ def observe(machine, callback, arena, cpu, rv_mod):
             machine._w49_bump = bump + step
             cpu.mem_write(addr, b"\x00" * step)
             cpu.reg_write(rv.UC_RISCV_REG_A0, addr)
+        return
+    if callback == "esp_crc8":
+        cpu.reg_write(rv.UC_RISCV_REG_A0, crc8_rom(cpu, a0, a1))
+        return
+    if callback == "chm_get_band_from_chan":
+        cpu.reg_write(rv.UC_RISCV_REG_A0, 1)
+        return
+    if callback == "esp_wifi_get_mode":
+        ret = _u32(cpu, RET_MAP[callback])
+        if ret == 0:
+            cpu.mem_write(a0, getattr(machine, "_w49_mode", 1).to_bytes(4, "little"))
+        cpu.reg_write(rv.UC_RISCV_REG_A0, ret)
         return
     model = TARGET_RETURN_MODEL.get(getattr(machine, "name", None), {}).get(callback)
     if model is not None:

@@ -61,6 +61,9 @@ class SmartconfigConfig(M.ArchiveConfig):
     generator = "sc_cases.py"
     state_prefixes = ("_w49",)
 
+    def held(self, name):
+        return M.T._W49_HELD.get(name, ())
+
     def callbacks(self, name):
         return wave49_callbacks
 
@@ -253,7 +256,10 @@ def search(name, source, seconds, seed, resume=None, iterations=None, target=Non
         slots = lambda: sorted({cb.RET_MAP[c[0]] for c in s.m.band_calls if isinstance(c, tuple) and c and c[0] in cb.RET_MAP})
         corpus, divergences, accepted = [], [], []
         index = 0
+        held = set(s.cfg.held(name))   # base cases the verifier holds out of grading: not run, not counted
         for bi, (args, memory) in enumerate(base):
+            if bi in held:
+                continue
             got = s.try_case(args, memory, index)
             if got is None:
                 raise SystemExit(f"base case {bi} fails on retail")

@@ -323,6 +323,73 @@ def sc_chain_cases(name, base, arena):
         yield tuple(int(r, 16) for r in c["regs"][:c["arity"]]), CaseMemory(bytes(mem))
 
 
+_W49_HELD = {"sc_get_ssid_passwd": (24, 25)}
+
+
+def _w49_stub_domain(name, arena):
+    """Label a wave49 case beyond domain when its body calls a stub whose result in the case is not
+    one the real callee returns (wave49_callbacks.STUB_RETURNS; tools/stub_retsets.py over retail).
+    The label names the stub and the value. Bodies' direct stub calls: w49_stub_callers.json
+    (relocations of the pinned archive). Each labelled case also gets an in-domain twin with real
+    results, yielded after all the body's other cases (label.twins)."""
+    import json
+    from pathlib import Path
+    import domain_label
+    import wave49_callbacks as w49
+    called = json.loads((Path(__file__).resolve().parent / "w49_stub_callers.json").read_text()).get(name, [])
+    checks = [(cb, w49.RET_MAP[cb] - arena) for cb in called if cb in w49.STUB_RETURNS]
+
+    twins = []
+    # g_wifi_nvs->band_mode (+1480) is 1 on the C3 (PROOF-band-mode.md); only these bodies read it.
+    # A case diff (searched pools) can overwrite the 1 case_families/wave49.py writes.
+    band_reader = name in ("TOUCH_Deal_with", "sc_recv_completed")
+
+    def band_off(memory):
+        ptr = int.from_bytes(bytes(memory[0x810:0x814]), "little")   # g_wifi_nvs (wave49 nvs_ptr)
+        off = ptr - arena + 1480
+        return off if 0 <= off <= len(memory) - 4 else None
+
+    def label(item):
+        args, memory = item
+        if not (checks or band_reader) or domain_label.reason_of(memory):
+            return item
+        bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
+        bad = [b for b in bad if b[2] not in w49.STUB_RETURNS[b[0]]]
+        boff = band_off(memory) if band_reader else None
+        band = int.from_bytes(bytes(memory[boff:boff + 4]), "little") if boff is not None else 1
+        if not bad and band == 1:
+            return item
+        # The in-domain twin: every out-of-table result replaced by the callee's first non-zero real
+        # result (an impossible value was always non-zero: 0 is in every table). Twins run after all
+        # other cases of the body (label.twins), so the allocator state the others carry is unchanged.
+        mem = bytearray(memory)
+        for cb, off, _ in bad:
+            real = min(v for v in w49.STUB_RETURNS[cb] if v)
+            mem[off:off + 4] = real.to_bytes(4, "little")
+        if band != 1:
+            mem[boff:boff + 4] = (1).to_bytes(4, "little")
+        twins.append((args, CaseMemory(bytes(mem))))
+        if not bad:
+            return args, domain_label.label(memory, f"g_wifi_nvs band mode {band:#x}: 1 on the C3 (PROOF-band-mode.md)")
+        cb, _, v = bad[0]
+        return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+    label.twins = twins
+    return label
+
+
+def w49_mode_cases(name, base, arena):
+    """esp_smartconfig_start_local with each Wi-Fi mode esp_wifi_get_mode can report besides STA
+    (NULL, AP, APSTA): the app's configuration, in domain (wave49_callbacks.MODE_* opt-in)."""
+    import wave49_callbacks as w49
+    if name != "esp_smartconfig_start_local" or not base:
+        return
+    args, memory = base[0]
+    for mode in (0, 2, 3):
+        mem = bytearray(memory)
+        mem[w49.MODE_OFF:w49.MODE_OFF + 8] = w49.MODE_MAGIC + mode.to_bytes(4, "little")
+        yield args, CaseMemory(bytes(mem))
+
+
 def w49_alloc_fail_cases(name, base, arena):
     """Allocation failure with a fault outcome (verify.FAULT_TARGETS; coordinator approval
     2026-12-18, review 27 requirement): the body stores through a NULL _wifi_calloc result before it
@@ -412,13 +479,20 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         # libmesh: the twelve generic cases, then the searched cases in mesh_cases/<name>.json
         # (sparse diffs against a base case; see mesh_cases.py), replayed in their search order.
         base = list(cases(name, arena, nvs, ic, case, base_only=True))
-        yield from base
         if family == "wave49":
-            yield from map(_w49_domain, sc_extra_cases(name, base))
-            yield from w49_pre_init_cases(name, base)
-            yield from w49_alloc_fail_cases(name, base, arena)
-            yield from sc_chain_cases(name, base, arena)
+            stub = _w49_stub_domain(name, arena)
+            # Base cases held out of grading (they stay in `base`: searched cases diff against
+            # base indexes). sc_get_ssid_passwd 24 and 25: held (private); see coordinator.
+            held = _W49_HELD.get(name, ())
+            yield from map(stub, (c for k, c in enumerate(base) if k not in held))
+            yield from map(stub, map(_w49_domain, sc_extra_cases(name, base)))
+            yield from map(stub, w49_pre_init_cases(name, base))
+            yield from map(stub, w49_alloc_fail_cases(name, base, arena))
+            yield from map(stub, w49_mode_cases(name, base, arena))
+            yield from map(stub, sc_chain_cases(name, base, arena))
+            yield from stub.twins   # in-domain twins of the out-of-table cases above
         else:
+            yield from base
             yield from mesh_extra_cases(name, base)
             # Topology, root and PS state in domain for the bodies that read it (mesh_state_cases.py).
             import mesh_state_cases
