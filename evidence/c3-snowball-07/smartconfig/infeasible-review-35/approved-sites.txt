@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# review 35, libsmartconfig.a (sha256 ed4b637c1cbe...), sc_broadcast.o, sc_try_to_sync_pos
+sc_try_to_sync_pos 0x120 fall-through (beqz s4 not taken; s4 != 0) never taken
+sc_try_to_sync_pos 0x1be fall-through (bne s0,a4=-1 not taken; s0 == -1) never taken

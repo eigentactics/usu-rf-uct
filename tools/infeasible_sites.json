@@ -16837,6 +16837,68 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 317, class B; reviewer/verdicts-before-proofs.txt line 317: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x286",
+        "argument": "Never falls through. a5 = lw 20(&SnifGlob) at 0xec is its only reaching definition; 0xee/0x1c6 reach .L52 (0x284, only predecessor 0x1c6) only when the word is not 0 or 1. SnifGlob+20 is written by exactly seven aligned sw stores (values 0, 1, 3; KISS_Find_channel_direct/_end 1, sc_recv_callback_broadcast and sc_recv_callback_ht40_ctrl 3, TOUCH_Find_sync_ht20/_end and TOUCH_Find_sync_ht40 0), and the read is one aligned lw, so the word is 3 here, never 2, and 0x286 bne a5,2 is always taken.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-snifglob-state.md; evidence/c3-snowball-07/smartconfig/infeasible-review-32/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-32",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved independently (both sites, none rejected); the reviewer's flow.py found exactly the same 7 writers with anchors resolved, and every planted control writer was caught. Text fixes folded in: seeded-callee recipe on the defining member, the 52(sp) spill, width/atomicity. Assumption outside the claim: no out-of-bounds write from another object."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x31a",
+        "argument": "Never executes (both outcomes). It lies only behind 0x286's fall-through (0x28a..), which is infeasible: SnifGlob+20 is in {0, 1, 3}, never 2 (see 0x286). pinned_cfg.py with 0x286 pinned taken reports 0x31a not reached.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-snifglob-state.md; evidence/c3-snowball-07/smartconfig/infeasible-review-32/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-32",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved with 0x286 (review 32)."
+      }
+    ],
+    "sc_try_to_sync_pos": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x10c",
+        "argument": "Never taken (blt 8,ra). ra's only definitions are 0x62 (0) and 0xba (mv ra,a2, a running maximum); per group a2 starts at 0 (0x8a) and rises at most once per inner-loop iteration (0xa0 or 0xd8, mutually exclusive), and the inner loop .L72 runs t5 = 1..8 (exit at 0xaa when t5 == 9, s7 = 9). So a2 <= 8 and ra <= 8.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_try_to_sync_pos-bounds.md; evidence/c3-snowball-07/smartconfig/infeasible-review-33/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-33",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved; 15,000 emulator trials including INT_MAX/INT_MIN arguments never took it, and the mutant li s7,10 was caught."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x14c",
+        "argument": "Never taken (beq a2,t4 with t4 = s2+9). Every entry to .L77 sets a2 = s2+1, t4 = s2+9, s3 = s3_0+s2 with s3_0 in {8, t5-1 <= 8}; .L88 increments a2 and 0x148 exits once a2 > s3, so a2 <= s2+8 < t4 at 0x14c. If s2+9 or s3 wraps (arguments near INT_MAX), either s3 is negative and 0x148 exits at once or t4 is negative while a2 stays small (< a0 <= 311) and 0x150 exits; the real callers give s2 <= 247.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_try_to_sync_pos-bounds.md; evidence/c3-snowball-07/smartconfig/infeasible-review-33/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-33",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved; the author's 'cannot overflow' sentence was false for arbitrary arguments and is replaced by the reviewer's wrap argument. Mutants mv s3,t5 and li s3,9 were caught."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x120",
+        "argument": "Fall-through never runs (beqz s4 not taken). .L87 is entered only from 0x1b2; .L81 only through .L93 (cfgq --avoid). .L93's entry from 0x19a has s2 == -1, so 0x1ae diverts to .L86 (s4 may be 1 there; s2 rules it out). Its entry from 0x202 (beqz s4) has s4 == 0, and s4's only writers (0x50, 0x6c) are not on the way to 0x120.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_try_to_sync_pos-paths.md; evidence/c3-snowball-07/smartconfig/infeasible-review-35/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-35",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved; the reviewer re-ran cfgq with the bundled rd.py (matching the hand CFG) and an abstract interpreter; 4 mutants flagged and the neutral one clean. Text points folded in: the 0x19a entry is ruled out by s2, not s4."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1be",
+        "argument": "Fall-through never runs (s0 == -1). s0's writers are 0x44 (-1), 0xb8 (mv s0,t3), 0x78/0x13c (-1) and 0x186 (0); only 0x44 and 0xb8 reach 0x1be. .L86 runs only after .L93, whose entries follow bnez ra (0x68, 0xf2); ra is reset per pass (0x62) and set only at 0xba together with 0xb8, so ra != 0 means s0 = t3 from this pass. t3 is a multiple of 8 (0 at 0x60, +8 at 0xbc), so s0 != -1 even if it wrapped.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_try_to_sync_pos-paths.md; evidence/c3-snowball-07/smartconfig/infeasible-review-35/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-35",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved with 0x120. Text points folded in: all five s0 writers listed with which reach; the multiple-of-8 form needs no input bound."
       }
     ]
   }

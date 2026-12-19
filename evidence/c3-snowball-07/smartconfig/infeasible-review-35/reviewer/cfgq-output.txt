@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+0x120 s4: [('DEF', '0x50', 's4,0'), ('DEF', '0x6c', 's4,1')]
+0x1be s0: [('DEF', '0x44', 's0,-1'), ('DEF', '0xb8', 's0,t3')]
+0x1ae s2: [('DEF', '0x12', 's2,a4'), ('DEF', '0xe2', 's2,s2,-8'), ('DEF', '0xee', 's2,a4,0x3')]
+0x202 s4: [('DEF', '0x50', 's4,0'), ('DEF', '0x6c', 's4,1')]
+0x1b2 s0: [('DEF', '0x44', 's0,-1'), ('DEF', '0xb8', 's0,t3')]
+preds of 0x120: ['0x11c']
+preds of 0x11a: ['0x1b2']
+preds of 0x1ac: ['0x102', '0x108', '0x112', '0x118', '0x1a6', '0x1aa']
+preds of 0x19e: ['0x19a', '0x202']
+preds of 0x1ba: ['0x120', '0x1ae', '0x1b8']
+preds of 0x202: ['0xf2']
+preds of 0x1be: ['0x1bc']
+0x1be reachable from entry avoiding 0xba: True | indirect jump seen: False
+0x120 reachable from entry avoiding 0xba: True | indirect jump seen: False
+0x68 ra: [('DEF', '0x62', 'ra,0'), ('DEF', '0xba', 'ra,a2')]
+0x19e ra: [('DEF', '0x62', 'ra,0'), ('DEF', '0xba', 'ra,a2')]
+preds of 0xfa: ['0x1a0']
+preds of 0x124: ['0xf8', '0x11c', '0x120', '0x1be']
+0x11a reachable from entry avoiding 0x19e: False | indirect jump seen: False
+0x1ac reachable from entry avoiding 0x19e: False | indirect jump seen: False

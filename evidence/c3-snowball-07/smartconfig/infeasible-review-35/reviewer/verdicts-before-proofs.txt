@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Review 35, reviewer verdicts written BEFORE reading proofs/ (only cfgq.py/rd.py were run).
+Member: sc_broadcast.o extracted by me from libsmartconfig.a sha256 ed4b637c1cbe...; section .text.sc_try_to_sync_pos (520 bytes).
+Disassembly: reviewer/dis.txt. CFG checked against .rela.text.sc_try_to_sync_pos (all 43 branch/jump relocs resolve to the
+.Lnn symbols' values shown); no other section relocates into this section except 2 R_RISCV_CALLs at +0 from
+sc_recv_callback_broadcast; no indirect jumps; calls only at 0x1a (sc_get_data_len, before any tracked def) and 0x1e0 (memset, after exit block .L84).
+
+SITE 0x120 fall-through (beqz s4 not taken, s4 != 0): APPROVE (infeasible).
+  preds(0x120) = {0x11c ft}; preds(.L87 0x11a) = {0x1b2 taken}; 0x1b2 <- 0x1ae ft (s2 != -1) <- .L81 0x1ac;
+  preds(.L81) = {0x102,0x108,0x112,0x118,0x1a6,0x1aa ft} all inside .L93/.L79/.L82 whose only entries are
+  .L93 (0x19e); preds(.L93) = {0x19a ft, 0x202 taken}.
+  Entry via 0x19a ft: s2 == -1 (a4=-1 at 0x198); s2 not written on 0x19e..0x1ae, so 0x1ae is taken -> .L86; never reaches 0x1b2.
+  Entry via 0x202 taken: s4 == 0; s4 not written on any path 0x202 -> 0x19e -> ... -> 0x1ac -> 0x1b2 -> 0x11a -> 0x120.
+  NOTE on the claim's wording: "s4 defined only at 0x50/0x6c, neither between 0x202 and 0x120" omits the 0x19a entry
+  into .L93, where s4 CAN be 1 (0x6c then .L95 loop, second pass ra!=0). That entry is killed by s2 == -1 at 0x1ae,
+  not by s4. Conclusion holds; the stated argument is incomplete unless the proof covers the 0x19a entry.
+
+SITE 0x1be fall-through (bne s0,-1 not taken, s0 == -1): APPROVE (infeasible).
+  preds(.L86 0x1ba) = {0x120 taken, 0x1ae taken, 0x1b8 ft}; all three lie only on paths through .L93 (as above).
+  .L93 entries: 0x68 bnez ra taken -> 0x198 -> 0x19a ft, and 0xf2 bnez ra taken -> 0x202. Both require ra != 0.
+  ra := 0 at 0x62 each .L66 pass; only other in-loop write is 0xba (same basic block as 0xb8 mv s0,t3); jalr at 0x1e
+  is before 0x62. So ra != 0 => 0xb8 ran in this pass => s0 = t3.
+  s0 writes: 0x44 (-1), 0x78 (-1, .L115 -> j .L84 exit), 0xb8 (t3), 0x13c (-1), 0x186 (0); the last two are in the
+  .L77/.L88 loop whose only exits are to .L84; 0x78 also only exits. None of these lie between 0xb8 and 0x1be on .L93 paths.
+  t3 = 0 + 8k, so s0 is a multiple of 8 and never -1, even with 32-bit wrap; no argument-domain assumption needed
+  (a0 in [1,311] and any a4 including -1 are covered). Interrupts/concurrency do not change callee-saved registers.
+  NOTE on the claim: its list of s0 defs omits 0x78, 0x13c and 0x186; they do not reach 0x1be, so the conclusion stands.
+  0xba does not syntactically dominate 0x1be (cfgq --avoid: reachable avoiding 0xba); the argument is path-sensitive
+  (ra != 0 guard), which is what the claim says.
+
+Independent check: reviewer/tools/absint.py (finite product abstraction over s0,s2,s4,ra with edge refinement)
+reports both fall-throughs never taken on the retail disassembly.
+Controls (reviewer/controls/results.txt): M1 s4 write at 0x1aa -> 0x120 ft REACHABLE; M2 0x74 retargeted to .L81 ->
+0x120 ft REACHABLE; M3 0x68 inverted (beqz ra) -> 0x1be ft REACHABLE; M4 li s0,-1 at 0x1a4 -> 0x1be ft REACHABLE;
+M5 neutral (li a5,11) -> both still never. M6 (s4 write at 0x1a4, only on ra==1 path) is flagged REACHABLE by the tool
+but is actually infeasible by hand (0x11c beq ra,1 is taken on that path): the abstraction over-approximates (sound, imprecise).
