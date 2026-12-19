@@ -1,0 +1,336 @@
+{
+ "body": "txtone_linear_pwr",
+ "branch": "0x30 (bnez on get_sar_sig_ref's *sig)",
+ "note": "Before sar_sig_ref_model: what the stub left in the two int16 outputs (uninitialised stack, filled with the case index byte) at the first call, and whether the real callee can produce that pair for the call's code argument. After the model, both arms come from real outputs.",
+ "counts": {
+  "0x32 realisable=True": 1,
+  "0x36 realisable=False": 26,
+  "0x36 realisable=True": 13
+ },
+ "after_model": {
+  "0x32": 26,
+  "0x36": 14
+ },
+ "cases": [
+  {
+   "case": 0,
+   "code": 0,
+   "ref_left": 0,
+   "sig_left": 0,
+   "realisable": true,
+   "arm": "0x32"
+  },
+  {
+   "case": 1,
+   "code": 1,
+   "ref_left": 257,
+   "sig_left": 257,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 2,
+   "code": 2,
+   "ref_left": 514,
+   "sig_left": 514,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 3,
+   "code": 0,
+   "ref_left": 771,
+   "sig_left": 771,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 4,
+   "code": 1,
+   "ref_left": 1028,
+   "sig_left": 1028,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 5,
+   "code": 4294967295,
+   "ref_left": 1285,
+   "sig_left": 1285,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 6,
+   "code": 10,
+   "ref_left": 1542,
+   "sig_left": 1542,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 7,
+   "code": 0,
+   "ref_left": 1799,
+   "sig_left": 1799,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 8,
+   "code": 1,
+   "ref_left": 2056,
+   "sig_left": 2056,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 9,
+   "code": 0,
+   "ref_left": 2313,
+   "sig_left": 2313,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 10,
+   "code": 3,
+   "ref_left": 2570,
+   "sig_left": 2570,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 11,
+   "code": 5,
+   "ref_left": 2827,
+   "sig_left": 2827,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 12,
+   "code": 4294967294,
+   "ref_left": 3084,
+   "sig_left": 3084,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 13,
+   "code": 4294967040,
+   "ref_left": 3341,
+   "sig_left": 3341,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 14,
+   "code": 4294967153,
+   "ref_left": 3598,
+   "sig_left": 3598,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 15,
+   "code": 1137,
+   "ref_left": 3855,
+   "sig_left": 3855,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 16,
+   "code": 3753,
+   "ref_left": 4112,
+   "sig_left": 4112,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 17,
+   "code": 4294966909,
+   "ref_left": 4369,
+   "sig_left": 4369,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 18,
+   "code": 4294967017,
+   "ref_left": 4626,
+   "sig_left": 4626,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 19,
+   "code": 509,
+   "ref_left": 4883,
+   "sig_left": 4883,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 20,
+   "code": 4294966561,
+   "ref_left": 5140,
+   "sig_left": 5140,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 21,
+   "code": 662,
+   "ref_left": 5397,
+   "sig_left": 5397,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 22,
+   "code": 4294967078,
+   "ref_left": 5654,
+   "sig_left": 5654,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 23,
+   "code": 605,
+   "ref_left": 5911,
+   "sig_left": 5911,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 24,
+   "code": 4294966955,
+   "ref_left": 6168,
+   "sig_left": 6168,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 25,
+   "code": 125,
+   "ref_left": 6425,
+   "sig_left": 6425,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 26,
+   "code": 4294967209,
+   "ref_left": 6682,
+   "sig_left": 6682,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 27,
+   "code": 525,
+   "ref_left": 6939,
+   "sig_left": 6939,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 28,
+   "code": 4294967081,
+   "ref_left": 7196,
+   "sig_left": 7196,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 29,
+   "code": 621,
+   "ref_left": 7453,
+   "sig_left": 7453,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 30,
+   "code": 4294967153,
+   "ref_left": 7710,
+   "sig_left": 7710,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 31,
+   "code": 509,
+   "ref_left": 7967,
+   "sig_left": 7967,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 32,
+   "code": 4294966954,
+   "ref_left": 8224,
+   "sig_left": 8224,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 33,
+   "code": 381,
+   "ref_left": 8481,
+   "sig_left": 8481,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 34,
+   "code": 169,
+   "ref_left": 8738,
+   "sig_left": 8738,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 35,
+   "code": 237,
+   "ref_left": 8995,
+   "sig_left": 8995,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 36,
+   "code": 4294966970,
+   "ref_left": 9252,
+   "sig_left": 9252,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 37,
+   "code": 701,
+   "ref_left": 9509,
+   "sig_left": 9509,
+   "realisable": false,
+   "arm": "0x36"
+  },
+  {
+   "case": 38,
+   "code": 4294966889,
+   "ref_left": 9766,
+   "sig_left": 9766,
+   "realisable": true,
+   "arm": "0x36"
+  },
+  {
+   "case": 39,
+   "code": 637,
+   "ref_left": 10023,
+   "sig_left": 10023,
+   "realisable": false,
+   "arm": "0x36"
+  }
+ ]
+}

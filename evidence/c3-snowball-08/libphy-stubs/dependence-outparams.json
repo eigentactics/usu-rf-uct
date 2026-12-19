@@ -1,0 +1,409 @@
+{
+ "get_fm_sar_dout": {
+  "out_param_calls": {
+   "get_sar_sig_ref": 80
+  },
+  "dependent_arms": []
+ },
+ "get_rf_freq_init": {
+  "out_param_calls": {
+   "rfpll_set_freq": 1700
+  },
+  "dependent_arms": []
+ },
+ "phy_cal_print": {
+  "out_param_calls": {
+   "get_iq_value": 240
+  },
+  "dependent_arms": []
+ },
+ "phy_dig_reg_backup": {
+  "out_param_calls": {
+   "rom_phy_dig_reg_backup": 80
+  },
+  "dependent_arms": []
+ },
+ "phy_freq_mem_backup": {
+  "out_param_calls": {
+   "rom_phy_freq_mem_backup": 40
+  },
+  "dependent_arms": []
+ },
+ "phy_rfcal_data_check": {
+  "out_param_calls": {
+   "phy_set_mac_data": 40
+  },
+  "dependent_arms": []
+ },
+ "phy_rfcal_data_check_value": {
+  "out_param_calls": {
+   "get_iq_value": 448
+  },
+  "dependent_arms": []
+ },
+ "pocket_sar_power": {
+  "out_param_calls": {
+   "get_sar_sig_ref": 80
+  },
+  "dependent_arms": []
+ },
+ "rom1_bt_get_tx_gain_new": {
+  "out_param_calls": {
+   "rom2_get_tx_gain_value1": 2064
+  },
+  "dependent_arms": [
+   {
+    "site": "0xc2",
+    "arm": "0xc6",
+    "baseline_cases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     40,
+     41,
+     42
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xc2",
+    "arm": "0xc8",
+    "baseline_cases": [
+     0,
+     40,
+     41,
+     42
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     40,
+     41,
+     42
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xd2",
+    "arm": "0xd6",
+    "baseline_cases": [
+     40,
+     41,
+     42
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     40,
+     41,
+     42
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xd2",
+    "arm": "0xda",
+    "baseline_cases": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     40,
+     41,
+     42
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   }
+  ]
+ },
+ "rom1_wifi_get_tx_gain": {
+  "out_param_calls": {
+   "rom2_get_tx_gain_value1": 1722
+  },
+  "dependent_arms": [
+   {
+    "site": "0xb8",
+    "arm": "0xbc",
+    "baseline_cases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [],
+    "verdict": "argue or lose"
+   },
+   {
+    "site": "0xb8",
+    "arm": "0xbe",
+    "baseline_cases": [
+     0,
+     40
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [],
+    "verdict": "argue or lose"
+   },
+   {
+    "site": "0xc4",
+    "arm": "0xc8",
+    "baseline_cases": [
+     40
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [],
+    "verdict": "argue or lose"
+   },
+   {
+    "site": "0xc4",
+    "arm": "0xcc",
+    "baseline_cases": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [],
+    "verdict": "argue or lose"
+   }
+  ]
+ },
+ "set_chan_freq_sw_start": {
+  "out_param_calls": {
+   "correct_rfpll_offset": 73
+  },
+  "dependent_arms": []
+ },
+ "set_rfpll_freq": {
+  "out_param_calls": {
+   "rfpll_set_freq": 40
+  },
+  "dependent_arms": []
+ },
+ "txtone_linear_pwr": {
+  "out_param_calls": {
+   "get_sar_sig_ref": 160
+  },
+  "dependent_arms": [
+   {
+    "site": "0x30",
+    "arm": "0x32",
+    "baseline_cases": [
+     0
+    ],
+    "lost_under_fill": [
+     "ff",
+     "rand"
+    ],
+    "baseline_cases_with_model_buffer": [],
+    "verdict": "argue or lose"
+   },
+   {
+    "site": "0x30",
+    "arm": "0x36",
+    "baseline_cases": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "lost_under_fill": [
+     "00"
+    ],
+    "baseline_cases_with_model_buffer": [],
+    "verdict": "argue or lose"
+   }
+  ]
+ }
+}

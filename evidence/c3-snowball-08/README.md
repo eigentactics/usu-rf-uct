@@ -846,3 +846,34 @@ The method of the earlier stub audits, applied to libcoexist's 96 bodies (`libco
   callees with pointer out-parameters. The fill test (0x00, 0xff, random) changes no credited arm of
   their callers (`dependence-outparams.json`).
 - **Regrade:** all 96 bodies equal the ledger. **No labels lose credit, no lowerings, no change.**
+
+## libphy stub audit (wave43/wave44): no change, one stand-in replaced by a model (2026-12-19)
+
+The same method, applied to libphy's 293 bodies (`libphy-stubs/`). The per-call-site check (`a0use.py`)
+reads a disassembly that is not tracked. Regenerate it with
+`riscv32-esp-elf-objdump -dr --no-show-raw-insn` on the pinned `esp_phy/lib/esp32c3/libphy.a`.
+- **Result use:** 129 of 409 direct call pairs ignore the callee's result. `stub_retsets.py` gives
+  exact sets for 6 stubbed callees whose result some caller reads (`retsets.json`). The rest are
+  open (a load, entry or indirect marker). `start_tx_tone_step` is left out: its constant result is a
+  register mask, and no caller reads it.
+- **Impossible results:** 10 bodies consumed out-of-set results (`dependence-returns.json`), most of
+  them `phy_get_rf_cal_version` (always 0x4d3) and `wait_freq_set_busy`. The credited arms of all 10
+  are still reached by in-set cases. `register_chipv7_phy` was the widest: 51 of its 89 cases, and
+  18 arms flagged before the in-set twins were counted.
+- **Labels and twins:** `phy_stub_returns.STUB_RETURNS`, with callers from the retail relocations
+  (`phy_stub_callers.json`). `targets._phy_stub_domain` labels the out-of-set cases beyond domain and
+  adds in-domain twins. It leaves out bodies whose stubs are sequence models.
+- **Out-parameters:** 8 stubbed callees store through an argument (`outparam-spec.json`, read from
+  the retail stores). Their 13 callers were graded with every buffer filled with 0x00, 0xff and random
+  bytes (`stuboutfill.py`). Credit changed in one place only (`dependence-outparams.json`):
+  `txtone_linear_pwr`'s branch at 0x30, which tests `get_sar_sig_ref`'s second output.
+  - The stub wrote neither output, so the branch read uninitialised stack. The harness fills the
+    stack with the case index, so that value depended on the case number.
+  - The retail callee always writes both outputs: `*sig = u - t`, or 0 when `u < t`, from
+    `phy_param` halfwords 218 and 220. 26 of the 40 cases left a pair the callee cannot produce
+    (`sar-sig-ref-before-model.json`, from `sarref.py`).
+  - **Fix:** `wave43_callbacks.sar_sig_ref_model` computes both outputs as retail does, from two
+    halfwords the case picks through the void stub's unused result word. Both arms now come from
+    real outputs (0x32 in 26 cases, 0x36 in 14).
+- **Regrade:** all 293 bodies equal the ledger, with the labels and the model. The 293 receipts are
+  re-recorded at the oracle commit. **No lowerings, no change.**

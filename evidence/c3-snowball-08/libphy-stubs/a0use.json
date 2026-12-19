@@ -1,0 +1,733 @@
+{
+ "rom2_wait_hw_freq_busy_new": {
+  "wait_freq_set_busy": "used",
+  "ets_delay_us": "used"
+ },
+ "rom1_txpwr_cal_track": {
+  "rom2_temp_to_power1": "used",
+  "rom_phy_bbpll_cal": "used",
+  "rom1_bt_set_tx_gain": "used",
+  "phy_printf": "unused",
+  "ram1_wifi_set_tx_gain": "used"
+ },
+ "rom_bt_track_tx_power": {
+  "rom1_txpwr_cal_track": "used"
+ },
+ "rom_wifi_track_tx_power": {
+  "rom1_txpwr_cal_track": "used"
+ },
+ "phy_param_track": {
+  "phy_enter_critical": "used",
+  "rom1_tsens_temp_read": "unused",
+  "rom_wifi_track_tx_power": "unused",
+  "rom_bt_track_tx_power": "unused",
+  "phy_exit_critical": "used"
+ },
+ "rom2_ulp_code_track": {
+  "rom2_ulp_ext_code_set": "used",
+  "phy_printf": "used"
+ },
+ "ram2_rfpll_cap_track": {
+  "rom2_wait_hw_freq_busy_new": "unused",
+  "ram2_rfpll_cap_correct": "used",
+  "phy_printf": "used",
+  "rom2_ulp_code_track": "used"
+ },
+ "txpwr_offset": {
+  "phy_get_vdd33": "used"
+ },
+ "pocket_sar_power": {
+  "get_sar_sig_ref": "unused"
+ },
+ "rfcal_track": {
+  "force_txrx_off": "used",
+  "txdc_cal_init": "unused",
+  "ram1_wifi_set_tx_gain": "unused",
+  "rx_table_track": "used",
+  "phy_printf": "unused"
+ },
+ "phy_param_track_tot": {
+  "ram2_rfpll_cap_track": "used",
+  "rom_bt_track_tx_power": "used",
+  "rom_wifi_track_tx_power": "used",
+  "rfcal_track": "used",
+  "rom1_tsens_temp_read": "unused"
+ },
+ "ram1_bt_track_pll_cap": {
+  "phy_param_track_tot": "used"
+ },
+ "bt_track_pll_cap": {
+  "ram1_bt_track_pll_cap": "used"
+ },
+ "ram_tx_pwctrl_background": {
+  "phy_param_track_tot": "used"
+ },
+ "phy_wakeup_init": {
+  "ram1_phy_wakeup_init": "used",
+  "get_rf_freq_init": "unused"
+ },
+ "phy_close_rf": {
+  "rom1_tsens_temp_read": "used",
+  "ram1_phy_close_rf": "used"
+ },
+ "phy_xpd_tsens": {
+  "phy_set_tsens_power": "used"
+ },
+ "RFChannelSel": {
+  "chip_v7_set_chan": "used"
+ },
+ "phy_change_channel": {
+  "set_chanfreq": "unused"
+ },
+ "phy_rx_rifs_en": {
+  "wifi_rifs_mode_en": "used"
+ },
+ "tx_pwctrl_background": {
+  "ram_tx_pwctrl_background": "used"
+ },
+ "ant_tx_cfg": {
+  "ant_wifitx_cfg": "unused",
+  "ant_bttx_cfg": "used"
+ },
+ "ant_rx_cfg": {
+  "ant_wifirx_cfg": "unused",
+  "ant_btrx_cfg": "used"
+ },
+ "phy_get_rssi": {
+  "phy_get_noise_floor": "used"
+ },
+ "phy_wait_freq_hw_hop_done": {
+  "wait_freq_set_busy": "used"
+ },
+ "rom_phy_reg_init": {
+  "rom_wifi_agc_sat_gain": "used",
+  "rom_phy_ant_init": "used",
+  "rom_bt_filter_reg": "used"
+ },
+ "ram1_phy_wakeup_init": {
+  "rom_phy_bbpll_cal": "used",
+  "bias_dreg_i2c_set": "used",
+  "phy_freq_module_resetn": "used",
+  "rom2_tsens_read_init1": "unused",
+  "ram1_fe_i2c_reg_renew": "used",
+  "rom1_wifi_tx_dig_gain": "unused",
+  "rom_bt_tx_dig_gain": "used",
+  "rom1_phy_i2c_init1": "unused",
+  "rom_phy_reg_init": "unused",
+  "rx_11b_opt": "unused",
+  "rom_set_chan_reg": "used",
+  "wait_freq_set_busy": "used",
+  "phy_i2c_bbtop_wakeup": "used",
+  "phy_wifi_enable_set": "unused"
+ },
+ "ram1_phy_close_rf": {
+  "bias_dreg_i2c_set": "unused",
+  "rom_phy_bbpll_cal": "used"
+ },
+ "phy_get_romfunc_addr": {
+  "phy_get_romfuncs": "used",
+  "chip726_phyrom_version_num": "used",
+  "rom_phy_param_addr": "used"
+ },
+ "rf_init": {
+  "rom_phy_bbpll_cal": "unused",
+  "bias_reg_set": "used",
+  "i2c_bbpll_set": "used",
+  "phy_freq_module_resetn": "used",
+  "rom2_tsens_read_init1": "used",
+  "ram1_fe_i2c_reg_renew": "used",
+  "phy_get_i2c_data": "used",
+  "rom1_phy_i2c_init1": "used",
+  "rc_cal": "used",
+  "phy_i2c_init2": "unused",
+  "set_chan_freq_hw_init": "used"
+ },
+ "rf_cal_data_recovery": {
+  "memcpy": "used"
+ },
+ "phy_rfcal_data_check_value": {
+  "rf_cal_data_recovery": "used",
+  "get_iq_value": "unused"
+ },
+ "rf_cal_data_backup": {
+  "phy_rfcal_data_sub": "unused"
+ },
+ "phy_rfcal_data_check": {
+  "phy_set_mac_data": "unused"
+ },
+ "bb_init": {
+  "phy_set_pwdet_power": "used",
+  "rf_cal_level_check": "used",
+  "txcal_gain_check": "used",
+  "set_pbus_mem": "used",
+  "txdc_cal_init": "used",
+  "pwdet_code_cal": "used",
+  "tx_cap_init": "used",
+  "freq_i2c_data_write": "unused",
+  "txpwr_offset": "unused",
+  "tx_pwctrl_init": "used",
+  "txiq_cal_init": "used",
+  "bt_tx_gain_init": "used",
+  "rom1_tsens_temp_read": "used",
+  "phy_rx_table_init": "unused",
+  "rfrx_sat_rst": "used",
+  "phy_check_rx_sat": "unused",
+  "set_rx_gain_table": "unused",
+  "rom_phy_reg_init": "unused",
+  "rx_11b_opt": "used",
+  "chip_v7_set_chan": "unused",
+  "phy_wifi_enable_set": "used"
+ },
+ "register_chipv7_phy": {
+  "memset": "used",
+  "phy_get_romfunc_addr": "used",
+  "rom1_i2c_master_reset": "used",
+  "register_chipv7_phy_init_param": "used",
+  "phy_get_rf_cal_version": "used",
+  "phy_rfcal_data_check": "used",
+  "rf_cal_data_recovery": "used",
+  "phy_rfcal_data_check_value": "used",
+  "rf_init": "used",
+  "bb_init": "used",
+  "get_temp_init": "used",
+  "rf_cal_data_backup": "used",
+  "chip_v7_set_chan_offset": "unused",
+  "rom_phy_bbpll_cal": "unused"
+ },
+ "wait_freq_set_busy": {
+  "phy_freq_module_resetn": "unused",
+  "phy_printf": "unused"
+ },
+ "ram1_phy_dis_hw_set_freq": {
+  "ets_delay_us": "used"
+ },
+ "write_freq_mem_all": {
+  "wr_rf_freq_mem": "used"
+ },
+ "get_rf_freq_cap": {
+  "set_rfpll_freq": "unused"
+ },
+ "get_rf_freq_init": {
+  "rom2_write_pll_cap": "unused",
+  "set_rfpll_freq": "used",
+  "rom2_read_pll_cap": "used",
+  "rfpll_set_freq": "unused",
+  "wr_rf_freq_mem": "used"
+ },
+ "freq_i2c_data_write": {
+  "freq_get_i2c_data": "unused",
+  "freq_i2c_write_set": "used"
+ },
+ "set_chan_freq_hw_init": {
+  "get_bias_ref_code": "used",
+  "get_rf_freq_init": "used",
+  "freq_i2c_data_write": "used"
+ },
+ "set_chan_freq_sw_start": {
+  "correct_rfpll_offset": "used",
+  "wait_freq_set_busy": "used",
+  "ets_delay_us": "used",
+  "rom2_read_pll_cap": "used"
+ },
+ "ram_pbus_force_mode": {
+  "ets_delay_us": "used"
+ },
+ "txcal_work_mode": {
+  "stop_tx_tone": "unused"
+ },
+ "set_pbus_mem": {
+  "memcpy": "used",
+  "save_pbus_reg": "used"
+ },
+ "phy_freq_mem_backup": {
+  "rom_phy_freq_mem_backup": "used"
+ },
+ "phy_dig_reg_backup": {
+  "rom_phy_dig_reg_backup": "used"
+ },
+ "phy_set_most_tpw": {
+  "ram1_wifi_set_tx_gain": "used"
+ },
+ "phy_chan_pwr_backoff": {
+  "ram1_wifi_set_tx_gain": "used"
+ },
+ "phy_get_most_tpw": {
+  "rom1_get_chan_target_power": "used"
+ },
+ "esp_tx_state_out": {
+  "tx_state_set": "used"
+ },
+ "phy_get_adc_rand": {
+  "set_adc_rand": "used"
+ },
+ "set_rx_sense": {
+  "read_hw_noisefloor": "used"
+ },
+ "phy_set_rate": {
+  "rom1_wifi_tx_dig_gain": "used"
+ },
+ "phy_set_rate_xiaomi": {
+  "rom1_wifi_tx_dig_gain": "used"
+ },
+ "phy_dig_ldo_cal": {
+  "ets_delay_us": "unused",
+  "phy_printf": "used"
+ },
+ "phy_txtone_start": {
+  "set_rf_freq_offset": "unused",
+  "target_power_backoff": "unused",
+  "start_tx_tone_step": "used"
+ },
+ "phy_txtone_stop": {
+  "target_power_backoff": "unused",
+  "start_tx_tone_step": "unused",
+  "chip_v7_set_chan": "used"
+ },
+ "wait_rfpll_cal_end": {
+  "ets_delay_us": "unused",
+  "phy_printf": "used"
+ },
+ "ram2_rfpll_cap_correct": {
+  "rom2_read_pll_cap": "used",
+  "rom2_write_pll_cap": "used",
+  "ets_delay_us": "unused",
+  "phy_printf": "unused",
+  "rom2_pll_cap_mem_update": "used"
+ },
+ "rfpll_cap_init_cal": {
+  "rom2_read_pll_cap": "used",
+  "rom2_write_pll_cap": "unused",
+  "ets_delay_us": "used"
+ },
+ "set_rfpll_freq": {
+  "rfpll_set_freq": "unused",
+  "write_rfpll_sdm": "used",
+  "restart_cal": "used",
+  "wait_rfpll_cal_end": "unused",
+  "ets_delay_us": "used",
+  "rfpll_cap_init_cal": "used"
+ },
+ "set_rf_freq_offset": {
+  "set_rfpll_freq": "used"
+ },
+ "set_channel_rfpll_freq": {
+  "set_rf_freq_offset": "unused",
+  "set_chan_freq_sw_start": "used"
+ },
+ "phy_set_freq": {
+  "set_rfpll_freq": "used"
+ },
+ "chip_v7_set_chan_misc": {
+  "wr_rx_gain_mem": "unused",
+  "rom_set_chan_reg": "unused",
+  "ram1_wifi_set_tx_gain": "used"
+ },
+ "chip_v7_set_chan": {
+  "force_txrx_off": "used",
+  "set_channel_rfpll_freq": "unused",
+  "chip_v7_set_chan_misc": "used",
+  "get_txcap_data": "used",
+  "chan14_mic_cfg": "unused",
+  "phy_11p_set": "unused"
+ },
+ "chip_v7_set_chan_offset": {
+  "phy_freq_correct": "used",
+  "set_channel_rfpll_freq": "used"
+ },
+ "chip_v7_set_chan_ana": {
+  "set_channel_rfpll_freq": "used"
+ },
+ "set_chanfreq": {
+  "chip_v7_set_chan": "unused"
+ },
+ "rom2_tsens_read_init1": {
+  "phy_set_tsens_power": "used"
+ },
+ "tsens_temp_read1": {
+  "tsens_dac_to_index": "used",
+  "tsens_dac_cal1": "unused"
+ },
+ "phy_get_tsens_value": {
+  "tsens_temp_read1": "used"
+ },
+ "rom1_tsens_temp_read": {
+  "phy_get_tsens_value": "used"
+ },
+ "get_temp_init": {
+  "rom1_tsens_temp_read": "used"
+ },
+ "rom1_i2c_master_reset": {
+  "phy_i2c_enter_critical": "used",
+  "phy_i2c_exit_critical": "used"
+ },
+ "chan14_mic_cfg": {
+  "phy_set_most_tpw": "used"
+ },
+ "chan14_mic_enable": {
+  "chan14_mic_cfg": "used"
+ },
+ "set_adc_rand": {
+  "pbus_rx_dco_cal": "used"
+ },
+ "get_rc_dout": {
+  "ets_delay_us": "unused"
+ },
+ "rc_cal": {
+  "get_rc_dout": "used",
+  "__floatsidf": "used",
+  "__divdf3": "used",
+  "__subdf3": "used",
+  "__fixdfsi": "used"
+ },
+ "phy_get_sig_phase": {
+  "__floatsisf": "used",
+  "__divsf3": "used",
+  "__extendsfdf2": "used",
+  "atan": "used",
+  "__truncdfsf2": "used",
+  "__adddf3": "used"
+ },
+ "phy_delay_cal_phase": {
+  "start_tx_tone_step": "unused",
+  "ets_delay_us": "unused",
+  "phy_get_sig_phase": "used",
+  "__mulsf3": "used",
+  "__fixsfsi": "used",
+  "phy_printf": "unused"
+ },
+ "phy_ftm_delay_cal": {
+  "pbus_rx_dco_cal": "unused",
+  "start_tx_tone_step": "unused",
+  "phy_printf": "used",
+  "phy_delay_cal_phase": "used",
+  "__ltsf2": "used",
+  "__addsf3": "used",
+  "__subsf3": "used",
+  "__divsf3": "used",
+  "__mulsf3": "used",
+  "__fixsfsi": "used",
+  "stop_tx_tone": "used"
+ },
+ "rfrx_sat_cal_init": {
+  "pbus_rx_dco_cal": "unused",
+  "start_tx_tone_step": "unused"
+ },
+ "pwdet_tone_start": {
+  "ets_delay_us": "used"
+ },
+ "get_tone_sar_dout": {
+  "pwdet_tone_start": "unused"
+ },
+ "get_fm_sar_dout": {
+  "get_tone_sar_dout": "used",
+  "get_sar_sig_ref": "unused"
+ },
+ "txtone_linear_pwr": {
+  "get_tone_sar_dout": "used",
+  "get_sar_sig_ref": "used"
+ },
+ "get_power_db": {
+  "get_fm_sar_dout": "unused"
+ },
+ "meas_tone_pwr_db": {
+  "start_tx_tone_step": "unused",
+  "get_power_db": "used",
+  "stop_tx_tone": "unused"
+ },
+ "ram_pkdet_vol_start": {
+  "ets_delay_us": "used"
+ },
+ "gen_rx_gain_table": {
+  "phy_printf": "used"
+ },
+ "wr_rx_gain_mem": {
+  "memcpy": "used"
+ },
+ "set_rx_gain_param": {
+  "set_rx_gain_cal_dc": "used",
+  "set_rx_gain_cal_iq": "used"
+ },
+ "set_rx_gain_table": {
+  "memcpy": "used",
+  "gen_rx_gain_table": "used",
+  "set_rf_freq_offset": "unused",
+  "set_rx_gain_param": "used",
+  "wr_rx_gain_mem": "used"
+ },
+ "rx_blocking_set": {
+  "set_rx_gain_table": "used"
+ },
+ "phy_rx_table_init": {
+  "rom_phy_reg_init": "used"
+ },
+ "rx_table_track": {
+  "force_txrx_off": "used",
+  "set_rx_gain_table": "used",
+  "chip_v7_set_chan": "unused"
+ },
+ "get_phy_version_str": {
+  "phy_get_rf_cal_version": "used",
+  "sprintf": "unused"
+ },
+ "phy_version_print": {
+  "phy_get_rf_cal_version": "used",
+  "phy_printf": "used"
+ },
+ "phy_reg_check": {
+  "phy_printf": "used",
+  "coex_pti_print": "used"
+ },
+ "phy_i2c_check": {
+  "phy_printf": "used"
+ },
+ "phy_tx_gain_print": {
+  "phy_printf": "used"
+ },
+ "phy_get_vdd33": {
+  "get_bias_ref_code": "used"
+ },
+ "phy_cal_print": {
+  "phy_version_print": "used",
+  "rom1_tsens_temp_read": "unused",
+  "phy_printf": "used",
+  "read_hw_noisefloor": "used",
+  "get_iq_value": "unused",
+  "ram1_wifi_set_tx_gain": "unused",
+  "phy_tx_gain_print": "used"
+ },
+ "pbus_print": {
+  "phy_printf": "used"
+ },
+ "mac_debug": {
+  "phy_printf": "used"
+ },
+ "pll_cap_print": {
+  "phy_printf": "used"
+ },
+ "rom1_bt_get_tx_gain_new": {
+  "rom2_get_tx_gain_value1": "used",
+  "phy_printf": "used"
+ },
+ "rom1_wifi_get_tx_gain": {
+  "rom2_get_tx_gain_value1": "used",
+  "phy_printf": "used"
+ },
+ "ram1_wifi_set_tx_gain": {
+  "rom1_get_chan_target_power": "unused",
+  "rom1_wifi_get_tx_gain": "unused",
+  "rom_set_tx_gain_mem": "unused",
+  "rom1_wifi_tx_dig_gain": "used"
+ },
+ "rom1_bt_set_tx_gain": {
+  "rom1_bt_get_tx_gain_new": "unused",
+  "rom_set_tx_gain_mem": "unused",
+  "rom_bt_tx_dig_gain": "used"
+ },
+ "target_power_backoff": {
+  "ram1_wifi_set_tx_gain": "unused",
+  "rom1_bt_set_tx_gain": "used"
+ },
+ "bt_tx_gain_init": {
+  "bt_txdc_cal": "used",
+  "bt_txiq_cal": "used",
+  "bt_tx_pwctrl_init": "unused",
+  "rom1_bt_set_tx_gain": "unused",
+  "bt_txpwr_freq": "used"
+ },
+ "txcal_gain_check": {
+  "memcpy": "unused",
+  "memset": "unused"
+ },
+ "rx_11b_opt": {
+  "btbb_wifi_bb_cfg2": "used",
+  "rx_agc_reg_opt": "used"
+ },
+ "start_tx_tone": {
+  "start_tx_tone_step": "used"
+ },
+ "force_txrx_off": {
+  "ets_delay_us": "used"
+ },
+ "phy_force_rx_gain_trig": {
+  "ets_delay_us": "used"
+ },
+ "ram_iq_est_enable": {
+  "ets_delay_us": "used",
+  "phy_force_rx_gain_trig": "unused"
+ },
+ "rxiq_get_mis": {
+  "__divdi3": "used",
+  "phy_printf": "used"
+ },
+ "rxiq_cover_mg_mp": {
+  "rxiq_set_reg": "used",
+  "rxiq_get_mis": "unused"
+ },
+ "rfcal_rxiq": {
+  "start_tx_tone_step": "unused",
+  "rxiq_cover_mg_mp": "unused",
+  "stop_tx_tone": "used"
+ },
+ "get_rfcal_rxiq_data": {
+  "rfcal_rxiq": "used",
+  "phy_printf": "used"
+ },
+ "pbus_rx_dco_cal": {
+  "ets_delay_us": "unused",
+  "phy_printf": "used"
+ },
+ "pbus_rx_dco_cal_1step_new": {
+  "ets_delay_us": "unused",
+  "rxdc_est_min_new": "used"
+ },
+ "set_rx_gain_cal_iq": {
+  "txiq_set_reg": "unused",
+  "pbus_rx_dco_cal": "unused",
+  "start_tx_tone_step": "unused",
+  "phy_printf": "used",
+  "stop_tx_tone": "used",
+  "get_rfcal_rxiq_data": "used"
+ },
+ "set_rx_gain_cal_dc": {
+  "chip_v7_set_chan_ana": "used",
+  "rx_chan_dc_sort": "unused",
+  "pbus_rx_dco_cal_1step_new": "used"
+ },
+ "rfrx_sat_rst": {
+  "rfrx_sat_rst.part.1": "used"
+ },
+ "rfrx_sat_check": {
+  "chip_v7_set_chan": "unused",
+  "rfrx_sat_rst": "unused",
+  "pbus_rx_dco_cal": "unused",
+  "start_tx_tone_step": "used",
+  "phy_printf": "used",
+  "ets_delay_us": "used",
+  "get_rfrx_sat": "used",
+  "rfrx_sat_rst.part.1": "unused"
+ },
+ "rom_noise_check_loop": {
+  "phy_printf": "used"
+ },
+ "phy_check_rx_sat": {
+  "phy_force_rx_gain_trig": "unused",
+  "ets_delay_us": "used"
+ },
+ "phy_rx_gain_check": {
+  "pbus_rx_dco_cal": "unused",
+  "start_tx_tone_step": "unused",
+  "ets_delay_us": "unused",
+  "phy_printf": "unused",
+  "stop_tx_tone": "used"
+ },
+ "bias_dreg_i2c_set": {
+  "bias_dreg_i2c_set.part.0": "used"
+ },
+ "rom1_chip_i2c_readReg": {
+  "phy_i2c_enter_critical": "unused",
+  "phy_i2c_exit_critical": "unused"
+ },
+ "rom1_chip_i2c_writeReg": {
+  "phy_i2c_enter_critical": "unused",
+  "phy_i2c_exit_critical": "unused"
+ },
+ "rom1_phy_i2c_init1": {
+  "phy_i2c_enter_critical": "unused",
+  "rom_i2c_sar2_init_code": "used",
+  "phy_i2c_exit_critical": "used"
+ },
+ "phy_i2c_bbtop_wakeup": {
+  "phy_i2c_init2": "used"
+ },
+ "bias_reg_set": {
+  "bias_dreg_i2c_set.part.0": "used",
+  "bias_dreg_i2c_set": "used"
+ },
+ "txdc_cal_v70": {
+  "ets_delay_us": "used"
+ },
+ "bt_txdc_cal": {
+  "txdc_cal_v70": "used"
+ },
+ "txdc_cal_init": {
+  "txdc_cal_v70": "used"
+ },
+ "txiq_get_mis_pwr": {
+  "ets_delay_us": "used",
+  "txtone_linear_pwr": "used"
+ },
+ "txiq_cover": {
+  "txiq_set_reg": "used",
+  "txiq_get_mis_pwr": "used"
+ },
+ "get_power_atten": {
+  "start_tx_tone_step": "unused",
+  "get_power_db": "used",
+  "phy_printf": "used"
+ },
+ "rfcal_txiq": {
+  "txcal_debuge_mode": "unused",
+  "txdc_cal_v70": "unused",
+  "get_power_atten": "used",
+  "txiq_cover": "used",
+  "txcal_work_mode": "used"
+ },
+ "bt_txiq_cal": {
+  "rfcal_txiq": "unused"
+ },
+ "txiq_cal_init": {
+  "rfcal_txiq": "used"
+ },
+ "pwdet_ref_code": {
+  "start_tx_tone_step": "unused",
+  "get_tone_sar_dout": "used"
+ },
+ "pwdet_code_cal": {
+  "txcal_debuge_mode": "unused",
+  "pwdet_ref_code": "used",
+  "txcal_work_mode": "used"
+ },
+ "rfcal_txcap": {
+  "start_tx_tone_step": "used",
+  "get_tone_sar_dout": "used",
+  "phy_printf": "used",
+  "stop_tx_tone": "used"
+ },
+ "tx_cap_init": {
+  "txcal_debuge_mode": "unused",
+  "set_channel_rfpll_freq": "unused",
+  "get_power_atten": "used",
+  "rfcal_txcap": "used",
+  "txcal_work_mode": "used"
+ },
+ "rfcal_pwrctrl": {
+  "stop_tx_tone": "used",
+  "start_tx_tone_step": "unused",
+  "get_power_db": "used",
+  "get_tone_sar_dout": "used",
+  "phy_printf": "used"
+ },
+ "tx_pwctrl_init_cal": {
+  "set_channel_rfpll_freq": "used",
+  "rfcal_pwrctrl": "used"
+ },
+ "tx_ict_stg0_cal": {
+  "set_channel_rfpll_freq": "unused",
+  "rfcal_pwrctrl": "used"
+ },
+ "tx_pwctrl_init": {
+  "txcal_debuge_mode": "unused",
+  "set_channel_rfpll_freq": "unused",
+  "pwdet_ref_code": "unused",
+  "tx_pwctrl_init_cal": "used",
+  "txcal_work_mode": "used"
+ },
+ "bt_tx_pwctrl_init": {
+  "txcal_debuge_mode": "unused",
+  "tx_pwctrl_init_cal": "unused",
+  "txcal_work_mode": "used"
+ },
+ "bt_txpwr_freq": {
+  "bt_chan_pwr_interp": "used"
+ }
+}
