@@ -4,7 +4,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # g_change_ap is 0 on the C3: sc_get_ssid_passwd, sc_cmp_bssid_crc
 
-Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. For review. Archives: the pinned C3
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Approved in independent review 37
+(`../infeasible-review-37/`), all 21 sites; revision 2 applies its text corrections. Archives: the pinned C3
 archives (`sdk/c3-radio-archives.sha256`). Offsets are from the named function.
 
 ## Claim
@@ -18,7 +19,7 @@ that test it always take its zero arm, and the sites behind the non-zero arm are
 | `sc_get_ssid_passwd` (`sc_esptouch_v2.o`) | 0x474 | 0x484, 0x4a2, 0x4bc, 0xf3a, 0xf56 |
 | `sc_cmp_bssid_crc` (`sc_ieee80211.o`) | 0x28 | 0x15c, 0x16c, 0x178, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222 |
 
-Ten of the `sc_cmp_bssid_crc` sites (0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe,
+Eleven of the `sc_cmp_bssid_crc` sites (0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe,
 0x20e, 0x222, by direction) are already approved one-way or unreached on other grounds
 (`PROOF-band-mode.md`, review 29). This proof adds a second, independent reason for them, and new
 claims for 0x28, 0x15c and 0x178.
@@ -37,13 +38,17 @@ resolves references by name and, in the defining member, through every local ali
 
 No other archive member, ROM linker script, ESP-IDF source or header names it.
 
-Stores through the address in `sc_get_ssid_passwd`'s s6: the only store through s6 anywhere in the
-body is 0x4ca `sb zero,0(s6)`, which stores 0. s6 is otherwise read only as a load base or passed as
-an argument (0xd72, the mode argument of `sc_decode_data`, which only tests it for zero; 0xf16, the
-first argument of `sc_printf`, which reads its arguments). Neither callee stores through it.
+The address `sc_get_ssid_passwd` leaves in s6 at 0x470, followed by reaching definitions (review
+37's `followuse.py`): its only use is 0x4ca `sb zero,0(s6)`, which stores 0. (Revision 1 said the
+address also reached the calls at 0xd72 and 0xf16. It does not: s6 there comes from 0x26c/0x298 and
+from 0x366, `%hi(.LC35)`, respectively.)
 
 So the writers are the zero initialiser of `.bss`, `sc_get_ssid_passwd` 0x4ca (0), and
-`sc_recv_completed` 0x3ce.
+`sc_recv_completed` 0x3ce, the single non-zero writer. The object is in `sc_esptouch_v2.o`.
+
+Review 37 also showed (its control M4) that a name-and-anchor scan alone misses a store through an
+address register, so every `addr` line of the scan was followed to its uses; none is a store base
+other than 0x4ca.
 
 ## 2. sc_recv_completed 0x3ce never runs
 
@@ -81,6 +86,10 @@ cases reached no longer count.
 - The pinned default sdkconfig and the pinned archives, as in `PROOF-band-mode.md` §4. A dual-band
   target that accepts WIFI_BAND_MODE_AUTO is outside this claim.
 - The Wi-Fi-task premise is not used.
+- `wifi_init_process` and the other Wi-Fi handlers reached through `ieee80211_ioctl` hand their
+  result back to the caller (the synchronous path waits and returns the handler's result). Review 37
+  read `ieee80211_ioctl` but not the Wi-Fi task loop that writes the result back; working retail
+  firmware depends on it. This proof uses it only through review 29's premise (B).
 - The writer set is the anchor-aware relocation scan of §1 (the standard set after the anchor audit).
   A write that reaches the byte only by running past the end of another object is not a writer of
   it here; that would be a defect of its own, outside this claim.
@@ -96,4 +105,8 @@ No disassembly is tracked. With ESP-IDF's toolchain on PATH and `IDF_PATH` set:
     riscv32-esp-elf-objdump -dr --disassemble=sc_cmp_bssid_crc sc_ieee80211.o
 
 The reference scan: `evidence/c3-snowball-07/anchor-audit/README.md`. The pinned-branch sites:
-§3 (`RD_TOOLS` as in `tools/pinned_cfg.py`).
+§3 (`tools/pinned_cfg.py`, tracked; `RD_TOOLS` =
+`evidence/c3-snowball-07/smartconfig/logguards/tools/review-05`). The address-register follow and the
+mutant controls: `../infeasible-review-37/reviewer/` (`followuse.py`, `controls/`). Review 29's
+writer scan: `../infeasible-review-29/reviewer/tools/nvsscan.py`. The CFG equivalent the reviewer
+used: `tools/cfgq.py` here (`--preds`, `--avoid`).

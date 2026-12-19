@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+0x28 a5: [('DEF', '0x16', 'a5,0(a5) # 0 <sc_cmp_bssid_crc>')]
+preds of 0x150: ['0x178']
+preds of 0x178: ['0x30', '0x176']
+preds of 0x2a: ['0x28']
+0x150 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x15c reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x16c reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x176 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x178 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x194 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x198 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1a4 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1b4 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1bc reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1c4 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1d0 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1d6 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1ec reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1f2 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x1fe reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x20e reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x216 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x222 reachable from entry avoiding 0x2a: False | indirect jump seen: False
+0x226 reachable from entry avoiding 0x2a: False | indirect jump seen: False
