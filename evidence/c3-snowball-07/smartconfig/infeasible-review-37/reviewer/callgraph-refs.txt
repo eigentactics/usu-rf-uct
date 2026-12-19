@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+libsmartconfig.a sc_broadcast.o: [.text.sc_recv_callback_broadcast]: R_RISCV_CALL sc_get_ssid_passwd
+libsmartconfig.a sc_broadcast.o: [.text.sc_recv_callback_broadcast]: R_RISCV_CALL sc_recv_completed
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_pack_handle]: R_RISCV_CALL sc_sniffer_cb
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_recv_callback]: R_RISCV_CALL sc_recv_callback_broadcast
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_recv_completed]: R_RISCV_CALL sc_cmp_bssid_crc
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_sniffer_cb]: R_RISCV_CALL sc_recv_callback
+libsmartconfig.a sc_ht40.o: [.text.sc_recv_callback_ht40_ctrl]: R_RISCV_CALL sc_get_ssid_passwd
+libsmartconfig.a sc_ht40.o: [.text.sc_recv_callback_ht40_ctrl]: R_RISCV_CALL sc_recv_completed
+libsmartconfig.a sc_sniffer.o: [.text.esp_smartconfig_internal_start]: R_RISCV_HI20 esp_smartconfig_start_local
+libsmartconfig.a sc_sniffer.o: [.text.esp_smartconfig_internal_start]: R_RISCV_LO12_I esp_smartconfig_start_local
+libsmartconfig.a sc_sniffer.o: [.text.esp_smartconfig_start_local]: R_RISCV_CALL sc_system_init_done
+libsmartconfig.a sc_sniffer.o: [.text.sc_PackCallback]: R_RISCV_CALL sc_pack_handle
+libsmartconfig.a sc_sniffer.o: [.text.sc_system_init_done]: R_RISCV_HI20 sc_wifi_scan_done
+libsmartconfig.a sc_sniffer.o: [.text.sc_system_init_done]: R_RISCV_LO12_I sc_wifi_scan_done
+libsmartconfig.a sc_sniffer.o: [.text.sc_wifi_scan_done]: R_RISCV_CALL sc_system_init_done
+libsmartconfig.a sc_sniffer.o: [.text.sc_wifi_scan_done]: R_RISCV_HI20 sc_PackCallback
+libsmartconfig.a sc_sniffer.o: [.text.sc_wifi_scan_done]: R_RISCV_LO12_I sc_PackCallback

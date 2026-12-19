@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Review 37 approved sites (libsmartconfig.a ed4b637c...; offsets from function start)
+# body | site | outcome approved as infeasible | basis
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0x474 | fall-through (beqz a5 not taken) | PROOF-g_change_ap
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0x484 | reached at all | PROOF-g_change_ap
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0x4a2 | reached at all | PROOF-g_change_ap
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0x4bc | reached at all | PROOF-g_change_ap
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0xf3a | reached at all | PROOF-g_change_ap
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0xf56 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x28 | fall-through (beqz a5 not taken) | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x15c | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x16c | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x178 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x194 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x198 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x1a4 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x1b4 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x1d0 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x1ec | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x1f2 | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x1fe | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x20e | reached at all | PROOF-g_change_ap
+sc_cmp_bssid_crc (sc_ieee80211.o) | 0x222 | reached at all | PROOF-g_change_ap
+sc_get_ssid_passwd (sc_esptouch_v2.o) | 0xc0e | taken (aes_128_decrypt slot NULL) | PROOF-sc_get_ssid_passwd-crypto-slot

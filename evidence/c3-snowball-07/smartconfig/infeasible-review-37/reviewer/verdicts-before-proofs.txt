@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer 37: per-site verdicts written BEFORE reading PROOF-g_change_ap.md / PROOF-sc_get_ssid_passwd-crypto-slot.md
+Archive: libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf (all 17 pinned archives hash-checked)
+
+Claim A (g_change_ap never nonzero; premise: g_wifi_nvs+1480 in {0,1}, review 29)
+ Facts:
+  - g_change_ap: GLOBAL OBJECT size 1 in sc_esptouch_v2.o section .bss.g_change_ap (NOBITS -> 0 at boot);
+    aliases .LANCHOR3 and the section symbol. NOTE: the brief's "sc_sniffer.o .LANCHOR3" is a mislabel
+    (sc_sniffer.o's .LANCHOR3 is pAPListHead's section); the object is in sc_esptouch_v2.o.
+  - Every reference in the 17 pinned archives (anchorrefs + independent raw objdump -r scan, 7 relocs):
+      sc_recv_completed 0x3c8/0x3ce  (store, value s6 = li 1 at 0x21e)      NONZERO WRITER
+      sc_get_ssid_passwd 0x468/0x46c/0x470 (load at 0x46c; s6 = &flag reaches only sb zero,0(s6) at 0x4ca)  ZERO WRITER
+      sc_cmp_bssid_crc 0x12/0x16 (by name; load only)
+    No data-section relocations (no pointer escape); no ESP-IDF source reference. followuse.py: no other use.
+    So "single writer" is literally false (0x4ca clears it) but the only NONZERO writer is 0x3ce.
+  - Writer condition: 0x21a a5=g_wifi_nvs, 0x220 a5=[+1480]; 0x228 bltu 1,(w-1) -> .L115 (w not in {1,2});
+    0x3ae bne w,3 -> skip. 0x3ce reachable only via 0x3b2 (cfgq --avoid: False). So store needs w == 3.
+    With premise w in {0,1}: never executes. Flag is 0 forever.
+ Sites:
+  sc_get_ssid_passwd 0x474 (beqz a5 -> 0x4ce) : APPROVE  always taken; a5 = lbu flag at 0x46c only def.
+  sc_get_ssid_passwd 0x484                    : APPROVE  only reachable via 0x476 (fall-through of 0x474).
+  sc_get_ssid_passwd 0x4a2                    : APPROVE  same.
+  sc_get_ssid_passwd 0x4bc                    : APPROVE  same.
+  sc_get_ssid_passwd 0xf3a                    : APPROVE  .L452 entered only from 0x484.
+  sc_get_ssid_passwd 0xf56                    : APPROVE  same.
+  sc_cmp_bssid_crc 0x28 (beqz a5 -> 0x4a)     : APPROVE  always taken; a5 = lbu g_change_ap at 0x16.
+  sc_cmp_bssid_crc 0x15c..0x222 (block 0x150..0x226: branches 0x15c 0x16c 0x178 0x194 0x198 0x1a4 0x1b4
+     0x1d0 0x1ec 0x1f2 0x1fe 0x20e 0x222)     : APPROVE  only entry is 0x30 j .L10 after 0x2a; dominated by 0x2a.
+  Residual assumptions: premise of review 29; no out-of-bounds write into .bss.g_change_ap from a
+  neighbouring object (standard memory-safety assumption; not separately established here).
+
+Claim B (sc_get_ssid_passwd 0xc0e NULL arm never taken)
+  - wpa_crypto_funcs: GLOBAL OBJECT 52 bytes, libnet80211.a ieee80211_crypto.o .bss.wpa_crypto_funcs
+    (aliases .LANCHOR2, section symbol). 34 relocations in 17 functions across libnet80211/libespnow/
+    libmesh/libwapi/libsmartconfig, all lui/addi address pairs. Followed each (followuse.py): every use is
+    a load base, or the register is live-but-unused at a call to memcpy/memcmp/strnlen/sc_cmp_bssid_crc/
+    esp_mesh_set_ie_crypto_key_internal (<=3 args; a5 not an argument). The one write is the memcpy in
+    wpa_crypto_funcs_init. ieee80211_crypto.o's own .LANCHOR2 is never used by stores.
+  - Provenance (provenance.py): memcpy(&wpa_crypto_funcs, a0_in, 52) <- wifi_crypto_init a0+4 <-
+    wifi_init_process msg->+12 <- esp_wifi_init_internal msg+12 = its config arg <- esp_wifi_init(config).
+    offsetof(wifi_init_config_t, wpa_crypto_funcs) = 4, sizeof = 52, aes_128_decrypt at +20. Under the
+    pinned ruling the source is g_wifi_default_wpa_crypto_funcs, whose .aes_128_decrypt =
+    aes_128_cbc_decrypt unconditionally (crypto_ops.c:42; strong definition; the weak zero definition in
+    esp_wifi/remote is only compiled when CONFIG_ESP_WIFI_ENABLED is off, not on a C3 default build).
+  - No clearing writer: deinit does not touch wpa_crypto_funcs, so once written the slot stays non-NULL
+    across deinit/init cycles; re-init copies the same pinned table.
+  - Ordering: sc_get_ssid_passwd callers: sc_recv_callback_broadcast <- sc_recv_callback <- sc_sniffer_cb
+    <- sc_pack_handle <- sc_PackCallback (address taken only in sc_wifi_scan_done) <- sc_system_init_done
+    <- esp_smartconfig_start_local (address taken only in esp_smartconfig_internal_start ->
+    esp_wifi_ipc_internal). sc_recv_callback_ht40_ctrl (other caller) is unreferenced. No section-symbol,
+    .L-label or data relocations escape these functions. esp_wifi_ipc_internal returns 0x3001 NOT_INIT
+    unless s_wifi_init_state == 3; state 3 is written only by esp_wifi_init_internal after the
+    wifi_init_process ioctl returned 0 (which passes wifi_crypto_init) and by deinit failure restore
+    (only reachable from state 3). Initial state = 1 (.data).
+  Site:
+  sc_get_ssid_passwd 0xc0e (beqz a4 NULL arm -> 0xc28) : APPROVE  never taken.
+  Residual: assumes ieee80211_ioctl's synchronous path returns the handler's result (wait with
+  portMAX_DELAY, then result from msg+12); not traced into the wifi task loop. Not needed if one
+  instead argues: sc path needs state 3, and state 3 needs wifi_init_process to have returned 0.

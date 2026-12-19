@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+libsmartconfig.a sc_ieee80211.o: [.text.sc_cmp_bssid_crc]: 00000012 R_RISCV_HI20 g_change_ap
+libsmartconfig.a sc_ieee80211.o: [.text.sc_cmp_bssid_crc]: 00000016 R_RISCV_LO12_I g_change_ap
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_recv_completed]: 000003c8 R_RISCV_HI20 .LANCHOR3
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_recv_completed]: 000003ce R_RISCV_LO12_S .LANCHOR3
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_get_ssid_passwd]: 00000468 R_RISCV_HI20 .LANCHOR3
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_get_ssid_passwd]: 0000046c R_RISCV_LO12_I .LANCHOR3
+libsmartconfig.a sc_esptouch_v2.o: [.text.sc_get_ssid_passwd]: 00000470 R_RISCV_LO12_I .LANCHOR3

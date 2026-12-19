@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+0x474 a5: [('DEF', '0x46c', 'a5,0(s6) # 0 <sc_get_ssid_passwd>')]
+0x4ca s6: [('DEF', '0x470', 's6,s6')]
+0x46c s6: [('DEF', '0x468', 's6,0x0')]
+preds of 0x476: ['0x474']
+preds of 0x482: ['0x480', '0xf5c']
+preds of 0x488: ['0x484', '0xf56']
+preds of 0x4ca: ['0x4a2', '0x4bc', '0x4c6']
+preds of 0x4ce: ['0x474', '0x4ca']
+preds of 0xf28: ['0x484']
+preds of 0xf5a: ['0xf3a', '0xf56']
+0x484 reachable from entry avoiding 0x476: False | indirect jump seen: False
+0x4a2 reachable from entry avoiding 0x476: False | indirect jump seen: False
+0x4bc reachable from entry avoiding 0x476: False | indirect jump seen: False
+0x4ca reachable from entry avoiding 0x476: False | indirect jump seen: False
+0xf3a reachable from entry avoiding 0x476: False | indirect jump seen: False
+0xf56 reachable from entry avoiding 0x476: False | indirect jump seen: False
+0xf28 reachable from entry avoiding 0x476: False | indirect jump seen: False
+0xf5a reachable from entry avoiding 0x476: False | indirect jump seen: False

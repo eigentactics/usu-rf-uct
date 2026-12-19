@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+0x3ae a5: [('DEF', '0x220', 'a5,1480(a5)')]
+0x3ce s6: [('DEF', '0x21e', 's6,1')]
+0x220 a5: [('DEF', '0x21a', 'a5,0(a5) # 0 <sc_recv_completed>')]
+preds of 0x3ac: ['0x228']
+preds of 0x3b2: ['0x3ae']
+preds of 0x3ce: ['0x3cc']
+0x3ce reachable from entry avoiding 0x3b2: False | indirect jump seen: False

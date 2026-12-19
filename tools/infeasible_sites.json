@@ -14992,6 +14992,46 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x474",
+        "argument": "Never falls through (beqz a5,.L448; a5 = lbu g_change_ap at 0x46c, its only definition). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x484",
+        "argument": "Unreached: reachable only through 0x474's fall-through (cfgq --avoid 0x476). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x4a2",
+        "argument": "Unreached: reachable only through 0x474's fall-through (cfgq --avoid 0x476). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x4bc",
+        "argument": "Unreached: reachable only through 0x474's fall-through (cfgq --avoid 0x476). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x530",
         "argument": "Class A logging guard (beqz a5,572 <.L457>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -15152,6 +15192,16 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0xc0e",
+        "argument": "Never taken (beqz on wpa_crypto_funcs+20, aes_128_decrypt). The table's only writer is wpa_crypto_funcs_init's memcpy(&wpa_crypto_funcs, config+4, 52), from wifi_crypto_init in wifi_init_process (0xd4) during esp_wifi_init; under the pinned ruling the source is g_wifi_default_wpa_crypto_funcs, whose aes_128_decrypt is set unconditionally (crypto_ops.c). Nothing clears it; sc_get_ssid_passwd runs only after init (sc_PackCallback via sc_wifi_scan_done and esp_wifi_promiscuous_scan_start, gated by wifi_init_completed; sc_recv_callback_ht40_ctrl is unreferenced). Assumes ieee80211_ioctl returns the handler's result.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-sc_get_ssid_passwd-crypto-slot.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0xc3a",
         "argument": "Class A logging guard (beqz a5,c66 <.L418>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -15229,6 +15279,26 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xf3a",
+        "argument": "Unreached: reachable only through 0x474's fall-through (cfgq --avoid 0x476). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xf56",
+        "argument": "Unreached: reachable only through 0x474's fall-through (cfgq --avoid 0x476). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16104,6 +16174,16 @@
     "sc_cmp_bssid_crc": [
       {
         "archive": "libsmartconfig.a",
+        "site": "0x28",
+        "argument": "Never falls through (beqz a5,.L11; a5 = lbu g_change_ap at 0x16, its only definition). g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x102",
         "argument": "Class A logging guard (beqz a5,138 <.L20>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); sc_cmp_bssid_crc runs only from sc_recv_completed while smartconfig runs, after that return. Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
@@ -16124,13 +16204,33 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x15c",
+        "argument": "Unreached: block 0x150..0x226 is entered only by 0x30 (j .L10) after 0x28's fall-through. g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x16c",
         "argument": "chm_get_band_from_chan is `li a0,1; ret` (libnet80211 wl_chm.o), the only definition in the 19 C3 archives and not ROM-bound, so every band compare sees 1. Entry sets s5 = 2 and s3 = 0 (0x2a..0x30); the s5 = 4 block (0x6a..0x14e) never enters the node loop. 0x16c (band != 2) is always taken, so s3 stays 0; 0x194 (band != 1) is never taken; 0x198 (s3 != band) is always taken; 0x1ec (band != 2) is always taken. So 0x16c is never falls through.",
         "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-band-mode.md; evidence/c3-snowball-07/smartconfig/infeasible-review-29/REVIEW.md",
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x178",
+        "argument": "Unreached: block 0x150..0x226 is entered only by 0x30 (j .L10) after 0x28's fall-through. g_change_ap (sc_esptouch_v2.o .bss, aliases .LANCHOR3 and the section symbol) is 0 in domain: its single non-zero writer, sc_recv_completed 0x3ce (li s6,1 at 0x21e), lies in straight-line code reached only when 0x3ae falls through, i.e. band-mode word w = 3, and w is in {0, 1} on the C3 (review 29 premise B; 0x3ae review 30); its other writer, sc_get_ssid_passwd 0x4ca, stores 0. Anchor-aware scan of the 17 archives with every address register followed (review 37 followuse.py).",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-g_change_ap.md; evidence/c3-snowball-07/smartconfig/infeasible-review-37/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-37",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved (21 of 21; none rejected)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16140,7 +16240,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16150,7 +16250,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16160,7 +16260,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16170,7 +16270,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16180,7 +16280,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16190,7 +16290,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16200,7 +16300,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16210,7 +16310,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16220,7 +16320,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       },
       {
         "archive": "libsmartconfig.a",
@@ -16230,7 +16330,7 @@
         "author": "claude/c3-coex",
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
-        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+        "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py. Also unreached on an independent basis: PROOF-g_change_ap.md, approved in infeasible-review-37 (2026-12-19)."
       }
     ],
     "KISS_Init_Glob_Diret": [

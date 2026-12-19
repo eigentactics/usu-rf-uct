@@ -5,8 +5,8 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # sc_get_ssid_passwd 0xc0e: the crypto table's aes_128_decrypt is never NULL in domain
 
 Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archives: the pinned C3 `libsmartconfig.a`
-and `libnet80211.a` (`sdk/c3-radio-archives.sha256`). Offsets are from the named function. For
-review.
+and `libnet80211.a` (`sdk/c3-radio-archives.sha256`). Offsets are from the named function.
+Approved in independent review 37 (`../infeasible-review-37/`); revision 2 adds its assumptions.
 
 ## Claim
 
@@ -57,6 +57,20 @@ before `esp_wifi_init` has run `wifi_init_process` and copied the table. `esp_wi
 write `wpa_crypto_funcs` (§2 lists every write), and a later `esp_wifi_init` copies the same pinned
 table again.
 
+## Assumptions
+
+- `ieee80211_ioctl`'s synchronous path returns the handler's result: `wifi_init_process` returns 0
+  only after its `wifi_crypto_init` call at 0xd4, and `esp_wifi_init_internal` marks init complete
+  only when the ioctl returns 0. Review 37 read `ieee80211_ioctl` (it waits with timeout -1 and
+  returns the message's result word) but not the Wi-Fi task loop that writes the result back;
+  working retail firmware depends on it.
+- The writer set is the anchor-aware relocation scan of §2, with every address register followed to
+  its uses (review 37's `followuse.py`; its control M4 shows the scan alone misses a store through
+  an address register). A write that reaches `wpa_crypto_funcs` only by running past the end of
+  another object is not a writer here; that would be a defect of its own, outside this claim.
+- The pinned default sdkconfig; `osi_funcs` and `wpa_crypto_funcs` pinned to ESP-IDF's defaults
+  (coordinator ruling).
+
 ## Conclusion
 
 In domain, `wpa_crypto_funcs.aes_128_decrypt` is non-NULL whenever `sc_get_ssid_passwd` runs, so
@@ -73,3 +87,7 @@ In domain, `wpa_crypto_funcs.aes_128_decrypt` is non-NULL whenever `sc_get_ssid_
     python3 <repo>/evidence/c3-snowball-07/anchor-audit/anchorrefs.py wpa_crypto_funcs --archives <the 17 pinned archives>
     python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/cfgq.py ieee80211_ioctl.o wifi_init_process d4:a0
     python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/backwalk.py <the 17 pinned archives> sc_get_ssid_passwd
+
+The tools are tracked: `proofs/tools/cfgq.py`, `proofs/tools/backwalk.py` (its docstring states its
+limits), `anchor-audit/anchorrefs.py`; review 37's `followuse.py` and `provenance.py` are in
+`../infeasible-review-37/reviewer/`.
