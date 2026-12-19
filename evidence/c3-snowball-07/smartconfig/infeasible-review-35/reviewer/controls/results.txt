@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+== controls/M1-s4write-at-1aa.txt: >  1aa:	li	s4,1
+0x120 ft: REACHABLE
+0x1be ft: never taken (in this abstraction)
+== controls/M2-branch-74-into-L81.txt: >   74:	bne	s2,a4,1ac <.L81>
+0x120 ft: REACHABLE
+0x1be ft: never taken (in this abstraction)
+== controls/M3-invert-68.txt: >   68:	beqz	ra,198 <.L74>
+0x120 ft: never taken (in this abstraction)
+0x1be ft: REACHABLE
+== controls/M4-s0m1-at-1a4.txt: >  1a4:	li	s0,-1
+0x120 ft: never taken (in this abstraction)
+0x1be ft: REACHABLE
+== controls/M5-neutral.txt: >  1aa:	li	a5,11
+0x120 ft: never taken (in this abstraction)
+0x1be ft: never taken (in this abstraction)
+== controls/M6-s4write-at-1a4-only-ra1-path.txt: >  1a4:	li	s4,1
+0x120 ft: REACHABLE
+0x1be ft: never taken (in this abstraction)

@@ -2504,7 +2504,8 @@
 {"file":"sc_cases/sc_get_ssid_passwd.json","function":"sc_get_ssid_passwd","generator":"sc_cases.py","seed":7,"args":["--iterations","2190","--seconds","7200","--require-iteration-bound"]},
 {"file":"sc_cases/sc_ieee80211_data_extract.json","function":"sc_ieee80211_data_extract","generator":"sc_cases.py","seed":7,"args":["--iterations","51635","--seconds","7200","--require-iteration-bound"]},
 {"file":"sc_cases/sc_is_sync_frame.json","function":"sc_is_sync_frame","generator":"sc_cases.py","seed":1,"args":["--iterations","12","--seconds","7200","--require-iteration-bound"]},
-{"file":"sc_cases/sc_recv_completed.json","function":"sc_recv_completed","generator":"sc_cases.py","seed":7,"args":["--iterations","15406","--seconds","7200","--require-iteration-bound"]}
+{"file":"sc_cases/sc_recv_completed.json","function":"sc_recv_completed","generator":"sc_cases.py","seed":7,"args":["--iterations","15406","--seconds","7200","--require-iteration-bound"]},
+{"file":"sc_cases/sc_wifi_scan_done.json","function":"sc_wifi_scan_done","generator":"sc_cases.py","seed":7,"args":["--iterations","346522","--seconds","9000","--require-iteration-bound"]}
 ],
 "xtensa": [
 {"file":"coex_schm_status_change.json","function":"coex_schm_status_change","generator":"hand"},

@@ -43814,11 +43814,17 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "30/34",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_try_to_sync_pos.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_try_to_sync_pos.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_recv_callback_broadcast",
+      "infeasible_sites": [
+        "0x10c",
+        "0x120",
+        "0x14c",
+        "0x1be"
+      ]
     },
     "sc_try_to_replace_same_pos": {
       "archive": "libsmartconfig.a",
@@ -45134,11 +45140,19 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "10/16",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_stop_local.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_smartconfig_stop_local.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process",
+      "infeasible_sites": [
+        "0x22",
+        "0x28",
+        "0x286",
+        "0x31a",
+        "0x70",
+        "0x76"
+      ]
     },
     "sc_listen_next_channel": {
       "archive": "libsmartconfig.a",
@@ -45213,7 +45227,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_wifi_scan_done.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 7 of 37 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "23/37",
+      "branch_coverage": "24/37",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_wifi_scan_done.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
