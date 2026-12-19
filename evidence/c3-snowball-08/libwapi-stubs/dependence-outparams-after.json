@@ -1,0 +1,174 @@
+{
+ "wapi_unicast_1_3": {
+  "out_param_calls": {
+   "key_derivation_hmac_sha256": 18,
+   "wapi_sm_asue_challenge": 9,
+   "wapi_sm_set_header": 9,
+   "wapi_mk_mic.constprop.0.isra.0": 9
+  },
+  "dependent_arms": [
+   {
+    "site": "0x132",
+    "arm": "0x134",
+    "baseline_cases": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     21,
+     22,
+     26,
+     27,
+     28,
+     30,
+     31
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0x136",
+    "arm": "0x160",
+    "baseline_cases": [
+     19,
+     21,
+     30,
+     31
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     21,
+     30,
+     31
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0x2be",
+    "arm": "0xec",
+    "baseline_cases": [
+     19,
+     21,
+     22,
+     26,
+     27,
+     28,
+     30
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     21,
+     22,
+     26,
+     27,
+     28,
+     30
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xd6",
+    "arm": "0x112",
+    "baseline_cases": [
+     15,
+     23,
+     24,
+     25
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     23,
+     24
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xd6",
+    "arm": "0xd8",
+    "baseline_cases": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     21,
+     22,
+     26,
+     27,
+     28,
+     30,
+     31,
+     32,
+     33
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xea",
+    "arm": "0x120",
+    "baseline_cases": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     21,
+     22,
+     26,
+     27,
+     28,
+     30,
+     31,
+     33
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   },
+   {
+    "site": "0xea",
+    "arm": "0xec",
+    "baseline_cases": [
+     16,
+     32
+    ],
+    "lost_under_fill": [],
+    "baseline_cases_with_model_buffer": [
+     32
+    ],
+    "verdict": "credit stands (a modelled buffer reaches it)"
+   }
+  ]
+ }
+}
