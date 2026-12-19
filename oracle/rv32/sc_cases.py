@@ -232,7 +232,7 @@ def equalize(rng, args, memory, memcmps, guard):
     return tuple(args), bytes(mem)
 
 
-def search(name, source, seconds, seed, resume=None):
+def search(name, source, seconds, seed, resume=None, iterations=None, target=None):
     import random
     import tempfile
     import time
@@ -287,8 +287,21 @@ def search(name, source, seconds, seed, resume=None):
         guard = protected(name)
         t0 = time.monotonic()
         it = 0
-        while time.monotonic() - t0 < seconds:
+        # Why the search ended: iterations (the budget), complete, target (calibration only) or time.
+        # An --iterations budget makes the pool independent of host speed (oracle/case-manifest.json).
+        stop = "time"
+        while True:
             if all(len(e) == 2 for e in s.m.edges.values()):
+                stop = "complete"
+                break
+            if target is not None and target <= {pc - s.m.entry for pc, e in s.m.edges.items() if len(e) == 2}:
+                stop = "target"
+                break
+            if iterations is not None and it >= iterations:
+                stop = "iterations"
+                break
+            if time.monotonic() - t0 >= seconds:
+                stop = "time"
                 break
             it += 1
             one_sided = [pc for pc, e in s.m.edges.items() if len(e) == 1]
@@ -324,7 +337,7 @@ def search(name, source, seconds, seed, resume=None):
         unreached = sorted(hex(pc - s.m.entry) for pc, e in s.m.edges.items() if len(e) != 2)
         return dict(function=name, total=total, both_before=start_both, both_after=both,
                     cases=accepted, unreached=unreached, divergences=divergences,
-                    iterations=it, seconds=round(time.monotonic() - t0, 1))
+                    iterations=it, seconds=round(time.monotonic() - t0, 1), stop=stop)
 
 
 def main():
@@ -333,23 +346,38 @@ def main():
     p.add_argument("--source")
     p.add_argument("--seconds", type=float, default=300)
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--iterations", type=int, help="iteration budget: the pool then does not depend on host speed")
+    p.add_argument("--require-iteration-bound", action="store_true",
+                   help="fail (exit 2, write no pool) if the --seconds cap ends the search first")
+    p.add_argument("--until-covered", help="calibration only: stop once these offsets (comma-separated hex) "
+                                           "are reached both ways, and report the iteration count")
+    p.add_argument("--summary", type=Path, help="write the run summary (JSON) here")
+    p.add_argument("--out", type=Path, default=OUT, help="pool directory (default: sc_cases/ beside this script)")
     p.add_argument("--resume", action="store_true", help="replay sc_cases/<name>.json first and append to it")
     p.add_argument("--divergences", type=Path)
     p.add_argument("--replay", action="store_true", help="only re-run the stored cases and report divergences")
     p.add_argument("--write", action="store_true")
     a = p.parse_args()
-    r = search(a.name, a.source, 0 if a.replay else a.seconds, a.seed, (OUT / f"{a.name}.json") if (a.resume or a.replay) else None)
+    target = {int(x, 16) for x in a.until_covered.split(",") if x} if a.until_covered else None
+    r = search(a.name, a.source, 0 if a.replay else a.seconds, a.seed, (OUT / f"{a.name}.json") if (a.resume or a.replay) else None,
+               0 if a.replay else a.iterations, target)
     summary = {k: v for k, v in r.items() if k != "cases"}
     summary["new_cases"] = len(r["cases"])
     summary["divergences"] = len(r["divergences"])
     print(json.dumps(summary))
+    if a.summary:
+        a.summary.write_text(json.dumps(summary) + "\n")
+    if a.require_iteration_bound and r.get("stop") == "time":
+        print(f"{a.name}: the {a.seconds:g} s cap ended the search after {r['iterations']} iterations; "
+              "no pool written (--require-iteration-bound)", file=sys.stderr)
+        raise SystemExit(2)
     if r["divergences"]:
         print(json.dumps(r["divergences"][:3], default=str)[:3000], file=sys.stderr)
     if a.divergences:
         a.divergences.write_text(json.dumps(r["divergences"], default=str) + "\n")
     if a.write and r["cases"]:
-        OUT.mkdir(exist_ok=True)
-        (OUT / f"{a.name}.json").write_text(json.dumps(
+        a.out.mkdir(exist_ok=True)
+        (a.out / f"{a.name}.json").write_text(json.dumps(
             dict(function=a.name, seed=a.seed, generator="sc_cases.py", cases=r["cases"]), separators=(",", ":")) + "\n")
 
 

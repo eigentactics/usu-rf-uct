@@ -48,6 +48,7 @@ tier2() {
     step 2 "C3 diagnostic build + audits"; tools/check-wifi-workloads.sh
     step 2 "C3 rebinds: RV32 objects unchanged by each rebound edit"; $PY -B tools/c3_published_rebinds.py verify-objects
     step 2 "S3 port-glue signatures from the pinned archives"; tools/check-s3-glue.sh
+    step 2 "case pools reproducible: pinned samples regenerate byte-identical"; tools/check-case-pools.sh
     step 2 "unit tests with the SDK";      $PY -B -m unittest discover -s tools
 }
 

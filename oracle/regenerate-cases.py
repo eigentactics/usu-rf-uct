@@ -26,6 +26,7 @@ import collections
 import functools
 import json
 import shlex
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -104,7 +105,9 @@ def rv32_commands(entries):
             for n in names:
                 src = ledger_source(n)
                 if src:
-                    yield [*py, str(RV / gen), n, "--source", src, "--seed", str(seed), "--write"]
+                    # sc_cases.py takes a pinned budget from the manifest too ("--iterations N
+                    # --require-iteration-bound"): the pool then does not depend on host speed.
+                    yield [*py, str(RV / gen), n, "--source", src, "--seed", str(seed), "--write", *extra.get(n, [])]
                 else:
                     yield ["#", f"{n}: no ledger source; {gen} needs one"]
         elif gen == "ble_mesh_search.py":
@@ -163,7 +166,9 @@ def main():
             print(" ".join(cmd))
             continue
         print(f"(cd {cwd.relative_to(REPO)} && {shlex.join(cmd)})")
-        if not a.dry_run and subprocess.run(cmd, cwd=cwd).returncode:
+        # A fixed hash seed: set / dict-of-str iteration order must not steer a search
+        # (pools are compared by sha256 across hosts, tools/check-case-pools.sh).
+        if not a.dry_run and subprocess.run(cmd, cwd=cwd, env={**os.environ, "PYTHONHASHSEED": "0"}).returncode:
             failed += 1
     print(f"{len(plan)} step(s), {failed} failed" + (" (dry run)" if a.dry_run else ""))
     return 1 if failed else 0

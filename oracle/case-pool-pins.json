@@ -1,0 +1,9 @@
+{
+ "about": "Tier-2 reproducibility samples (tools/check-case-pools.sh): one small pinned pool per searched generator, regenerated twice in a clean tree with PYTHONHASHSEED=0 and compared with this sha256. Each pool's budget is its case-manifest.json args (an iteration budget with --require-iteration-bound), so the pool does not depend on host speed. Each later pool-reproducibility stage adds its generator's sample.",
+ "samples": [
+  {"generator": "case_search.py", "function": "coex_core_enable", "file": "coex_cases/coex_core_enable.json",
+   "sha256": "3a8f7ac4bcbce60b8604541716d65fc4e11c4ea58aa037d0f124e0ed48eaf130"},
+  {"generator": "sc_cases.py", "function": "sc_is_sync_frame", "file": "sc_cases/sc_is_sync_frame.json",
+   "sha256": "98cb09cd80922db8a0e4f0331cf8cb29f8dfd53ffac4f5efbfc0942ff26ce896"}
+ ]
+}

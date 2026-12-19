@@ -1,0 +1,208 @@
+{
+ "about": "Stage S1 pool calibration (evidence/c3-snowball-08/README.md).",
+ "stage": "S1 (completed archives: libcoexist, libsmartconfig's searched pool)",
+ "host": "the pool-calibration host (24 cores), PYTHONHASHSEED=0",
+ "rule": "coordinator-approved plan 2026-12-18: per pool, the first iteration of the manifest-seeded search that matches the current coverage becomes the pinned budget (--iters/--iterations N --require-iteration-bound); a 2 h per-pool wall-clock ceiling for calibration only",
+ "pools": {
+  "coex_core_disable": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 18,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_core_enable": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 8,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_core_pre_init": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 117,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_core_pti_get": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 9,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_core_pti_set": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 1,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 0
+  },
+  "coex_core_release": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 182,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.1,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_core_request": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 642,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.3,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_rom_data_init": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 5,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_rom_osi_funcs_deinit": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 5,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_rom_osi_funcs_init": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 459,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.1,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 2
+  },
+  "coex_schm_curr_phase_get": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 7,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_schm_curr_phase_idx_set": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 2169,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.7,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 3
+  },
+  "coex_schm_status_bit_clear": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 764,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.2,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 7
+  },
+  "coex_schm_status_get": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 773,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.2,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_version_get_value": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 8,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 1
+  },
+  "coex_wifi_channel_get": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 25,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 2
+  },
+  "esp_coex_adapter_register": {
+   "generator": "case_search.py",
+   "seed": 5,
+   "pinned_iterations": 46,
+   "calibration_stop": "complete",
+   "calibration_seconds": 0.0,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 4
+  },
+  "esp_coex_status_bit_clear": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 3970,
+   "calibration_stop": "complete",
+   "calibration_seconds": 1.2,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 4
+  },
+  "esp_coex_status_bit_set": {
+   "generator": "case_search.py",
+   "seed": 3,
+   "pinned_iterations": 3970,
+   "calibration_stop": "complete",
+   "calibration_seconds": 1.2,
+   "calibration_target": "full coverage (the search's 'complete' stop)",
+   "pinned_run_stop": "complete",
+   "pinned_run_new_cases": 4
+  },
+  "sc_is_sync_frame": {
+   "generator": "sc_cases.py",
+   "seed": 1,
+   "pinned_iterations": 12,
+   "calibration_stop": "target",
+   "calibration_seconds": 0.0,
+   "calibration_target": "the ledger's branch coverage (14 grade sites)",
+   "pinned_run_stop": "iterations",
+   "pinned_run_new_cases": 1
+  }
+ }
+}
