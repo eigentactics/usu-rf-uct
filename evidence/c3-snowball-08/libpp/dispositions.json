@@ -2,7 +2,7 @@
  "schema": "c3-dispositions/1",
  "archive": "libpp.a",
  "date": "2026-12-19",
- "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c).",
+ "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840).",
  "dispositions": {
   "ppAddTimCount": {
    "member": "pp.o (libpp.a)",
@@ -13,6 +13,966 @@
    "member": "wdev.o (libpp.a)",
    "now": "no-c3-caller",
    "reason_and_attempts": "rom.ld binds the name to the ROM jump stub __call_wDev_IndicateAmpdu (0x400017c4, active), so a normal link never uses the libpp body. In rev3 and rev101 the stub jumps to a bare `ret`; rev0 has a full ROM body. Nothing calls the stub in any ROM revision (no jal/j to 0x400017c4, only its own label). refscan.py finds 0 references to the libpp body outside its own section in the 11 pinned archives, and it has no pp_wdev_funcs slot. Snowball 07 recorded it rom-bound with no caller: evidence/c3-snowball-07/strength/wdevslots/NO-CALLER.md (table row wDev_IndicateAmpdu)."
+  },
+  "DefFreqCalTimerCB": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "RC_GetAckRate": {
+   "member": "rate_control.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "RC_GetRtsRate": {
+   "member": "rate_control.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "RxNodeNum": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "SigSpaceFree": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "SigSpaceMalloc": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "TxNodeNum": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_ebuf_loc_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_his_lmac_eb_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_his_lmac_event_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_his_lmac_int_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_his_lmac_rx_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_his_lmac_tx_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_lmac_get_acs": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_perf_path_set": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_perf_path_show": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "dbg_perf_throughput_cal": {
+   "member": "pp_debug.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "emul_timeout": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "esp_wifi_internal_get_mib": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "esp_wifi_internal_get_rts": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "esp_wifi_internal_set_rts": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "esp_wifi_set_11b_tx_plcp": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_crypto_get_using_key_idx": {
+   "member": "hal_crypto.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_disable_tsf_timer": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_disable_tsf_timer_wakeup": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_enable_sta_dump_beacon": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_enable_tsf_timer": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_enable_tsf_timer_wakeup": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_get_sta_next_tbtt": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_mac_clr_bssid": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_mac_interrupt_clr_watchdog": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_mac_is_txq_enabled": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_mac_rx_get_end_info": {
+   "member": "hal_mac_rx.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_mac_rx_get_end_state": {
+   "member": "hal_mac_rx.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_mac_tsf_get_time": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_now": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_sniffer_rx_clr_statistics": {
+   "member": "hal_sniffer.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_tsf_clear_soc_wakeup_request": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_tsf_timer_get_target": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "hal_tsf_timer_set_target": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_bb_check_noise_init": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_get_80211_tx_rate_config": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_get_G6M_sched": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_get_rssi": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_is_pure_sta": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_pp_post": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ic_tx_is_idle": {
+   "member": "if_hwctrl.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "lmacProcessLongFrameSuccess": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "lmacProcessShortFrameSuccess": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "lmacProcessTBSuccess": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "lmacProcessTxopSuccess": {
+   "member": "lmac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "mac_rxbuf_disable": {
+   "member": "hal_mac.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_allow_to_enable_bcn_filter": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_beacon_loss_info_clean": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_beacon_loss_info_get": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_clear_wakeup_signal": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_get_beacon_duration": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_get_idle_wait_time": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_is_hw_beacon_filter_active": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_parse_beacon_trace": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_scan_lock": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_scan_unlock": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pm_try_scan_unlock": {
+   "member": "pm.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppAdd2AMPDUTail": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppDiscardMPDU": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppFetchTxQFirstAvail": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppMessageInQ": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppProcessWaitQ": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppRecycleTxBuf": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "ppRollBackTxQ": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pp_can_cut_evt": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pp_can_cut_sevt": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pp_set_cut_evt": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pp_set_cut_rx": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_clear_intr_status": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_clear_mac_modem_beacon_miss_intr_filter": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_info": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_miss_counter": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_clear_mac_modem_rx_beacon_sleep_counter": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_clear_mac_modem_state_wakeup_protect_signal": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_intr_raw_signal": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_intr_status": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_mac_modem_rx_beacon_location_state": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_mac_modem_rx_beacon_valid_state": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_get_tbtt_target": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_reset_mac_beacon_memory_tag_start_offset": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_abort_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_abort_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_abort_length": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_broadcast_wakeup_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_broadcast_wakeup_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_force_dump_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_force_dump_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_force_dump_limit": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_force_sync_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_force_sync_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_force_sync_limit": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_frame_crc_state": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_unicast_wakeup_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_beacon_filter_unicast_wakeup_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_lpclk_cycle_time": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_lpclk_sync_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_lpclk_sync_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_beacon_memory_tag_start_offset": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_intr_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_intr_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_beacon_miss_timeout": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_early_time": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_state_wakeup_protect_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_disable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_enable": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_mac_modem_tbtt_auto_period_interval": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_modem_state_interface": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "pwr_hal_set_modem_state_rxend_exit_code": {
+   "member": "hal_pwr.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "rc_get_mask": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "rc_get_sta_trc": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "rc_get_trc_default": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "rc_only_sta_trc": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "rotl": {
+   "member": "pp.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "trc_NeedRTS": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "trc_isAmpduOn": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "trc_onDisconnect": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "trc_onScanDone": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "trc_onScanStart": {
+   "member": "trc.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_clear_mac_modem_rf_power_state": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_clear_soc_wakeup_request": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_get_mac_modem_rf_power_state": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_get_timer_target": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_is_tsf_enabled": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_map_tbtt_target_to_rx_frame": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_select_rx_start_default_tsf": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_modem_close_rf_delay_cycles": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_modem_wakeup_early_time": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_control_timestamp_use_tsf_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_rx_control_timestamp_use_tsf_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_early_time": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_interval": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_intr_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_intr_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_modem_wakeup_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_modem_wakeup_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_rf_ctrl_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_rf_ctrl_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_rf_ctrl_wait_cycles": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_soc_wakeup_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_soc_wakeup_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tbtt_start_time": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_time": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_intr_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_intr_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_modem_wakeup_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_modem_wakeup_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_rf_ctrl_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_rf_ctrl_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_rf_ctrl_wait_cycles": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_soc_wakeup_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_soc_wakeup_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_timer_target": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tsf_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tsf_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tsf_time_deviation": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tsf_time_deviation_sync_disable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_set_tsf_time_deviation_sync_enable": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "tsf_hal_unmap_tbtt_target_to_rx_frame": {
+   "member": "hal_tsf.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "wDev_FetchFirstDesc": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "wDev_is_low_rate_enable": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "wdev_set_promis_misc_buf": {
+   "member": "wdev.o (libpp.a)",
+   "now": "no-c3-caller",
+   "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
   }
  },
  "group_c": {

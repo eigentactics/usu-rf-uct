@@ -3,7 +3,8 @@
  "candidates": 371,
  "linked_in_source_image": {
   "R1": 119,
-  "R5": 118
+  "R5": 118,
+  "note": "symbol match on the key's name; offchan_in_progress@lmac.o (key with a member suffix) is linked and was reached"
  },
  "reached_by_any_image": [],
  "linked_not_entered": [
@@ -181,7 +182,6 @@
    "lmacProcessTBSuccess",
    "lmacProcessTxopSuccess",
    "mac_rxbuf_disable",
-   "offchan_in_progress@lmac.o",
    "pm_allow_to_enable_bcn_filter",
    "pm_beacon_loss_info_clean",
    "pm_beacon_loss_info_get",
@@ -688,5 +688,14 @@
    ]
   ]
  },
- "method": "linked = symbol present in the source ELF (C3_LINK_GROUP pulls a replacement only when referenced); references = libpp/refscan.py over the 11 pinned archives (anchor- and addend-aware); ROM = esp32c3 rom*.ld and the rev0/rev3/rev101 ROM ELF symbol tables; ESP-IDF = grep -w over components/**/*.{c,h,S,ld,lf}, other chips' ROM ld excluded."
+ "method": "linked = symbol present in the source ELF (C3_LINK_GROUP pulls a replacement only when referenced); references = libpp/refscan.py over the 11 pinned archives (anchor- and addend-aware); ROM = esp32c3 rom*.ld and the rev0/rev3/rev101 ROM ELF symbol tables; ESP-IDF = grep -w over components/**/*.{c,h,S,ld,lf}, other chips' ROM ld excluded.",
+ "correction": "first version listed offchan_in_progress@lmac.o under dead (its key carries a member suffix); it is linked under the shared name and its reach is ambiguous (see 'ambiguous').",
+ "ambiguous": [
+  {
+   "key": "offchan_in_progress@lmac.o",
+   "member": "lmac.o",
+   "caller": "ieee80211_tx_mgt_cb",
+   "why": "coverage_report credits both offchan_in_progress (wl_offchan.o, whole; rate_helpers/offchan_in_progress.c) and offchan_in_progress@lmac.o (lmac.o; rate_helpers/lmac_offchan_in_progress.c) for the one entered function of that name; the image holds one definition, and which source supplied it needs the image's DWARF (the build outputs held the session PSK and were deleted). Not promoted; a rebuild of R1's source image settles it."
+  }
+ ]
 }

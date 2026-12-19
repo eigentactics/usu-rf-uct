@@ -1028,3 +1028,23 @@ why:
     `esp_wifi_statis_dump`, `esp_wifi_config_11b_rate`, `pm_beacon_offset_funcs_init`, and the
     CONFIG_PM-gated `wifi_pm_sleep_lock_*` slots in `esp_adapter.c`. These need the API or
     configuration that pulls them in.
+
+## libpp: 193 no-c3-caller dispositions (2026-12-19)
+
+The 193 libpp candidates in `reach-20261219T0840/classification.json` (`unlinked_no_reference.dead`)
+are recorded in `libpp/dispositions.json` as no-c3-caller. Every one has:
+- **No archive reference:** no relocation outside its own body in the 11 pinned archives.
+  `libpp/refscan-dead.json`; control `ppTxPkt`, 7 references found.
+- **No ROM entry:** no esp32c3 ROM linker entry and no ROM symbol in rev0/rev3/rev101.
+- **No ESP-IDF mention:** no ESP-IDF source or header mention. `libpp/romidf_check.py` →
+  `romidf-dead.json`; controls `ppRecycleRxPkt` (active in rom.ld) and `esp_wifi_statis_dump`
+  (`esp_wifi.h`) found.
+
+By member: hal_tsf 58, hal_pwr 55, pp 19, pm 11, lmac 10, pp_debug 9, trc 9, hal_mac 7, if_hwctrl 7,
+and others.
+
+**Correction to the round's classification:** `offchan_in_progress@lmac.o` was first counted as
+dead, because its ledger key carries a member suffix. It is linked under the shared name
+`offchan_in_progress`, and coverage credits the one hit to both it and libnet80211's whole
+`offchan_in_progress`. Which source the image holds needs its DWARF, so it is recorded as ambiguous
+and not promoted.
