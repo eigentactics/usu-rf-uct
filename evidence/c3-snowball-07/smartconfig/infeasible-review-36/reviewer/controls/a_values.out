@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+retail: values=[1102, 1106, 1094, 1086, 1100, 1104, 1092, 1084] distinct=True window=(164,1102] max_matches=1 at len=1084 -> 0xa2 never taken
+mutant1 fixed[2]=fixed[0] (exact dup): values=[1102, 1106, 1086, 1086, 1100, 1104, 1084, 1084] distinct=False window=(164,1102] max_matches=2 at len=1084 -> 0xa2 REACHABLE
+mutant2 fixed[2]=fixed[0]+2 (cross-s7 dup): values=[1102, 1106, 1088, 1086, 1100, 1104, 1086, 1084] distinct=False window=(164,1102] max_matches=2 at len=1086 -> 0xa2 REACHABLE
+mutant3 fixed[6]=fixed[4]: values=[1106, 1106, 1094, 1086, 1104, 1104, 1092, 1084] distinct=False window=(164,1106] max_matches=2 at len=1104 -> 0xa2 REACHABLE

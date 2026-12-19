@@ -6409,6 +6409,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md). 0x102, 0x108: class A/B log
         # guards, review 26 (reviewer/omitted-by-proof.txt).
         "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 7 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x244 and 0x2ae proven infeasible, review 36 (PROOF-sc_wifi_scan_done-list.md;
+        # in domain: the esp_timer OBSS-scan path needs the private HT2040-coex ioctl).
         "sc_wifi_scan_done": {0x5e, 0x64, 0x1cc, 0x1d2, 0x244, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
         # KISS_Find_channel_end (sc_airkiss.o): the 14 remaining edges are the seven log guards'
         #   `lw aX,0(g_osi_funcs_p)` / `beqz` (0x54, 0x10c, 0x15e, 0x190, 0x1ea, 0x2e2, 0x318) and
@@ -6448,6 +6450,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x286 (never falls through) and 0x31a (not reached) proven infeasible,
         # review 32 (SnifGlob+20 is in {0, 1, 3}, never 2; PROOF-snifglob-state.md).
         "esp_smartconfig_stop_local": {0x22, 0x28, 0x70, 0x76, 0x286, 0x31a},  # libsmartconfig: 1 never executed; 5 one-way, not reached by fixture cases (no case_search.py config)
+        # ht40_scanning_sync_frame: 0xa2 proven infeasible, review 36 (PROOF-ht40-scanning-single-match.md).
         # ht40_scanning_sync_frame: 0xa2 (`bnez a4`, a4 = matched flag, `li a4,0` at 0x72, set only at 0x1ae
         #   after a match) needs two (index, qos) pairs with the same length in one call. The loop at .L20 (0x1ba)
         #   compares len with sc_fixed_offset[2*i] + sc_sync_frame[0] + 2*qos, i = 3..0, qos = 1 then 0 (0x74, 0x1d6).
@@ -6465,7 +6468,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   `lhu 10(packet) & 15` (wifi_pkt_rx_ctrl_t's primary channel, 1..14) at record + 21, which
         #   sc_recv_callback_broadcast+0x3e passes as a4. Channel 0 is outside the domain.
         "sc_is_sync_frame": {0x10e, 0x116, 0x15e, 0x164, 0x1b4, 0x25e, 0x264, 0x292, 0x2f0, 0x2f8},  # libsmartconfig: proven infeasible: 8 class A/B log guards (review 26), 0x1b4/0x292 RX channel 0 (review 27)
-        "sc_recv_callback_ht40_ctrl": {0x72, 0x78, 0xfe, 0x104, 0x1bc, 0x1ca, 0x1d6, 0x1de, 0x22c, 0x234, 0x294, 0x29c, 0x330, 0x338, 0x382, 0x38e, 0x394, 0x412, 0x418, 0x568, 0x56e},  # libsmartconfig: 3 never executed; 18 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_recv_callback_ht40_ctrl": {0x72, 0x78, 0xfe, 0x104, 0x1d6, 0x1de, 0x22c, 0x234, 0x294, 0x29c, 0x330, 0x338, 0x38e, 0x394, 0x412, 0x418, 0x568, 0x56e},  # libsmartconfig: 18 one-way, not reached by fixture cases (no case_search.py config)
         "mt_deinit": {0x64, 0x6a, 0xf4, 0xfa, 0x142, 0x148, 0x188, 0x18e, 0x1be, 0x1c4},  # libespnow: registered log adapter (reviewed; tools/infeasible_sites.json); the four invariant hangs are HANG_TARGETS cases
         "mt_set_peer_rate_config": {0x86, 0x8c, 0xc8, 0xce, 0x14a, 0x152, 0x1a6, 0x1ae, 0x1ee, 0x1f6, 0x23c, 0x244, 0x282, 0x28a},  # libespnow: 14 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_copy_peer": {0x84, 0x8a},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)

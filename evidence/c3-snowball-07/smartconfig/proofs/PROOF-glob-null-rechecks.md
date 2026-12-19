@@ -96,6 +96,17 @@ review 26's class A (`beqz` on a `g_osi_funcs_p` load, 0x3a/0x3e) and class B (`
 slot, 0x40/0x44). Their NULL arms are infeasible in the domain on that ground too. Their non-NULL
 arms are the ones this proof excludes.
 
+## Domain boundary for the Wi-Fi-task premise (review 36)
+
+This proof's serialisation premise, that smartconfig's callbacks and handlers run only on the
+Wi-Fi task (ppTask), holds in domain. One path runs smartconfig scan code on another task. The
+OBSS-scan timer `cnx_obss_scan_timeout` is an esp_timer callback, and it reaches
+`scan_cancel` → `chm_cancel_op` → `scan_done` → `sc_wifi_scan_done` on the esp_timer task. It is
+gated by `g_ic`+572 bit 0, which only `esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX)` sets,
+and that is declared in `esp_private/wifi.h`. Private headers are not public API, so the path is out of
+domain (coordinator ruling, 2026-12-19), and this proof's verdict stands. See
+`PROOF-sc_wifi_scan_done-list.md` §3.
+
 ## Regenerate
 
 ```sh

@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Reviewer-rejected sites (independent review 36, 2026-12-19)
+# No site is rejected outright. Rejected ARGUMENTS (must be fixed before the B sites count as strong evidence):
+sc_sniffer.o	sc_wifi_scan_done	§2 claim "only stores to head+88 are 0x240/0x2aa"	REJECTED: sc_add_bss+0xea (tail->next, tail==head after sc_init_sniffer_glob+0x90) and sc_init_sniffer_glob+0x2e also store to head+88
+sc_sniffer.o	sc_wifi_scan_done	§3 claim "libnet80211 timer callbacks only pp_post" / backwalk roots all ppTask	REJECTED: cnx_obss_scan_timeout is an OSI timer_setfn callback (esp_timer task) reaching scan_cancel->chm_cancel_op->scan_done->sc_wifi_scan_done without ipc; excluded only because its arming needs esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX) (esp_private)

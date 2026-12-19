@@ -72,6 +72,13 @@ word, and it is the only definition of a5 reaching 0x286.
 - `tools/pinned_cfg.py` with 0x286 pinned taken reports only 0x286 itself, and 0x31a, which lies
   behind that fall-through, as not reached.
 
+## Domain boundary for the Wi-Fi-task premise (review 36)
+
+This proof does not use the Wi-Fi-task premise: its argument holds under any interleaving of the
+writers (single aligned word accesses). For the record, that premise holds in domain. Its one
+exception, the esp_timer OBSS-scan path gated by the private HT2040-coex ioctl
+(`esp_private/wifi.h`), is out of domain. See `PROOF-sc_wifi_scan_done-list.md` §3.
+
 ## Regenerating
 
     d=$(mktemp -d) && cd "$d"

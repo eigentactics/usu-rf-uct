@@ -9,7 +9,17 @@ Prints every root reached (a function with no direct callers) and how each root 
 the functions that take its address, or NONE. NONE roots are referenced only from data, such as a
 timer table. Direct calls are R_RISCV_CALL/CALL_PLT/JAL relocations. Each root's registration
 context (an IPC handler, a registered callback, a ppTask dispatch table) is then checked by hand.
-Needs riscv32-esp-elf-objdump on PATH."""
+Needs riscv32-esp-elf-objdump on PATH.
+
+Limits (review 36). The tool is not sound on its own:
+- it follows only direct calls. A function that has a direct caller is never treated as a root, so
+  its own address-taken uses are missed (for example scan_done, which is also the channel manager's
+  lock callback);
+- it ignores data relocations;
+- it models no callback edges.
+Its output is evidence only together with a hand classification of every root, and of every
+address-taken use of the functions on the chains. Review 36 found the esp_timer root
+cnx_obss_scan_timeout in this output, which the author had misfiled."""
 import subprocess, sys, re, os, tempfile, collections
 archives, target = sys.argv[1:-1], sys.argv[-1]
 calls = collections.defaultdict(set)   # callee -> {caller}
