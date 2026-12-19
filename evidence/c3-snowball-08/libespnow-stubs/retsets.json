@@ -1,0 +1,251 @@
+{
+ "chm_get_band_from_chan": [
+  "0x1"
+ ],
+ "chm_get_current_channel": [
+  "addi@0x8[addi a0,a0,82]"
+ ],
+ "esp_wifi_internal_configure_wake_window": [
+  "0x0",
+  "0x101",
+  "0x102",
+  "0x3001",
+  "0x3012",
+  "0x3014",
+  "0xffffffff",
+  "INDIRECT@0xa6",
+  "lw@0x1be[lw s1,12(s0)]"
+ ],
+ "esp_wifi_internal_offchan_cancel": [
+  "0x0",
+  "0x101",
+  "0x102",
+  "0x3001",
+  "0x3012",
+  "0x3014",
+  "0xffffffff",
+  "INDIRECT@0xa6",
+  "lw@0x1be[lw s1,12(s0)]"
+ ],
+ "esp_wifi_ipc_internal": [
+  "0x0",
+  "0x101",
+  "0x102",
+  "0x3001",
+  "0x3012",
+  "0x3014",
+  "0xffffffff",
+  "INDIRECT@0xa6",
+  "lw@0x1be[lw s1,12(s0)]"
+ ],
+ "esp_wifi_sta_pmf_enabled": [
+  "lhu@0x4[lhu a0,516(a5) # 204 <.L543+0x14>]"
+ ],
+ "ic_del_key": [
+  "add@0x7e[add a0,a0,a5]"
+ ],
+ "ic_set_key": [
+  "ENTRY"
+ ],
+ "ieee80211_espnow_get_init_flag": [
+  "lbu@0x4[lbu a0,464(a5) # 1d0 <.L529+0xe>]"
+ ],
+ "ieee80211_espnow_set_init_flag": [
+  "ENTRY"
+ ],
+ "ieee80211_get_tx_info_from_eb": [
+  "ENTRY"
+ ],
+ "ieee80211_ioctl": [
+  "0x0",
+  "0x101",
+  "0x102",
+  "0x3001",
+  "0x3012",
+  "0x3014",
+  "0xffffffff",
+  "INDIRECT@0xa6",
+  "lw@0x1be[lw s1,12(s0)]"
+ ],
+ "ieee80211_mt_key_clear_mask": [
+  "slli@0x8[slli a0,a0,0x2]"
+ ],
+ "ieee80211_mt_key_is_mask": [
+  "0x0",
+  "0x1"
+ ],
+ "ieee80211_mt_key_is_mask_zero": [
+  "0x0",
+  "0x1"
+ ],
+ "ieee80211_mt_key_set_mask": [
+  "slli@0x8[slli a0,a0,0x2]"
+ ],
+ "ieee80211_regdomain_check_channel": [
+  "andi@0x20[andi a0,a0,1]"
+ ],
+ "ieee80211_send_action_vendor_spec": [
+  "0x0",
+  "0x101",
+  "0x3002",
+  "0x3004",
+  "0x3012"
+ ],
+ "mt_add_peer": [
+  "0x0",
+  "0x3066",
+  "0x3067",
+  "0x3068",
+  "0x306b"
+ ],
+ "mt_clear_lmk": [
+  "slli@0x8[slli a0,a0,0x2]"
+ ],
+ "mt_copy_peer": [
+  "EXTERNAL:memcpy",
+  "EXTERNAL:memset",
+  "INDIRECT@0x78"
+ ],
+ "mt_deinit": [
+  "0x0"
+ ],
+ "mt_del_peer": [
+  "0x3066",
+  "0x3069",
+  "EXTERNAL:memcmp"
+ ],
+ "mt_fetch_peer": [
+  "0x0",
+  "0x3066",
+  "0x3069"
+ ],
+ "mt_get_key_idx.constprop.0": [
+  "0x18",
+  "0xffff",
+  "addi@0x38[addi s0,s0,-1]"
+ ],
+ "mt_get_peer": [
+  "0x3066",
+  "0x3069",
+  "EXTERNAL:memcmp"
+ ],
+ "mt_get_peer_info": [
+  "0x0",
+  "lw@0x46[lw s0,28(a5)]",
+  "lw@0x6a[lw s0,0(s0)]",
+  "lw@0xe[lw s0,0(a5) # 0 <mt_get_peer_info>]"
+ ],
+ "mt_get_peer_num": [
+  "0x0",
+  "0x3066"
+ ],
+ "mt_get_user_oui": [
+  "0x0",
+  "0x3066"
+ ],
+ "mt_get_version": [
+  "0x0",
+  "0x3066"
+ ],
+ "mt_init": [
+  "0x0",
+  "0x306a"
+ ],
+ "mt_is_peer_exist": [
+  "0x0",
+  "0x1"
+ ],
+ "mt_mod_peer": [
+  "0x0",
+  "0x3066",
+  "0x3067",
+  "0x3068",
+  "0x3069",
+  "EXTERNAL:memcmp"
+ ],
+ "mt_register_recv_cb": [
+  "0x0",
+  "0x306a"
+ ],
+ "mt_register_send_cb": [
+  "0x0",
+  "0x306a"
+ ],
+ "mt_send": [
+  "0x0",
+  "0x101",
+  "0x3002",
+  "0x3004",
+  "0x3012",
+  "0x3066",
+  "0x3067",
+  "0x3069",
+  "0x306a",
+  "0x306c",
+  "0x306d"
+ ],
+ "mt_set_lmk": [
+  "0x0",
+  "0x3068"
+ ],
+ "mt_set_peer_rate_config": [
+  "0x3066",
+  "0x3067",
+  "0x306a",
+  "EXTERNAL:memcmp"
+ ],
+ "mt_set_pmk": [
+  "0x0",
+  "0x3066"
+ ],
+ "mt_set_user_oui": [
+  "0x0"
+ ],
+ "mt_set_wake_window": [
+  "0x0"
+ ],
+ "mt_unregister_recv_cb": [
+  "ENTRY"
+ ],
+ "mt_unregister_send_cb": [
+  "ENTRY"
+ ],
+ "pp_register_tx_cb": [
+  "0x1",
+  "and@0x1e[and a0,a5,a7]"
+ ],
+ "pp_unregister_tx_cb": [
+  "0x0",
+  "0x1"
+ ],
+ "register_ieee80211_action_vendor_get_key_cb": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "register_ieee80211_action_vendor_spec_cb": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "unregister_ieee80211_action_vendor_get_key_cb": [
+  "ENTRY"
+ ],
+ "unregister_ieee80211_action_vendor_spec_cb": [
+  "ENTRY"
+ ],
+ "wifi_ap_pmf_enabled": [
+  "0x0",
+  "lbu@0x3e[lbu a0,763(a3)]"
+ ],
+ "wifi_init_completed": [
+  "0x0",
+  "0x1"
+ ],
+ "wifi_log": [
+  "ENTRY",
+  "INDIRECT@0xb8"
+ ],
+ "wifi_sta_restore_default_mac": [
+  "0x0",
+  "0x3005"
+ ]
+}

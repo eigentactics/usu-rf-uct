@@ -1,0 +1,1398 @@
+{
+ "void_callees": [
+  "ieee80211_espnow_set_init_flag",
+  "ieee80211_get_tx_info_from_eb",
+  "ieee80211_mt_key_clear_mask",
+  "ieee80211_mt_key_set_mask",
+  "mt_clear_lmk",
+  "mt_copy_peer",
+  "mt_mod_peer",
+  "mt_unregister_recv_cb",
+  "mt_unregister_send_cb",
+  "unregister_ieee80211_action_vendor_get_key_cb",
+  "unregister_ieee80211_action_vendor_spec_cb",
+  "wifi_log"
+ ],
+ "bodies": {
+  "esp_now_add_peer": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_add_peer=0x1": 3,
+    "mt_add_peer=0xffffffff": 1,
+    "mt_add_peer=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x8a",
+     "arm": "0xca",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_add_peer=0x1",
+      "mt_add_peer=0x2",
+      "mt_add_peer=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_deinit": {
+   "cases": 14,
+   "impossible_cases": 6,
+   "impossible_values": {
+    "mt_deinit=0x1": 4,
+    "mt_deinit=0xffffffff": 1,
+    "mt_deinit=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x28",
+     "arm": "0x6e",
+     "cases": [
+      12
+     ],
+     "values": [
+      "mt_deinit=0x1"
+     ]
+    },
+    {
+     "site": "0xc6",
+     "arm": "0xd0",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      12
+     ],
+     "values": [
+      "mt_deinit=0x1",
+      "mt_deinit=0x2",
+      "mt_deinit=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 7,
+    "osi_slot_332 (no set)": 7,
+    "osi_slot_84 (no set)": 13,
+    "ieee80211_espnow_get_init_flag=0x1": 4,
+    "osi_slot_88 (no set)": 13,
+    "ieee80211_espnow_get_init_flag=0x0": 6,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1,
+    "ieee80211_espnow_get_init_flag=0x239dc599": 1
+   }
+  },
+  "esp_now_del_peer": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "mt_del_peer=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "mt_del_peer=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1,
+    "mt_del_peer=0x2": 1
+   }
+  },
+  "esp_now_fetch_peer": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_fetch_peer=0x1": 3,
+    "mt_fetch_peer=0xffffffff": 1,
+    "mt_fetch_peer=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x90",
+     "arm": "0xd0",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_fetch_peer=0x1",
+      "mt_fetch_peer=0x2",
+      "mt_fetch_peer=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_get_peer": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "mt_get_peer=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "mt_get_peer=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1,
+    "mt_get_peer=0x2": 1
+   }
+  },
+  "esp_now_get_peer_num": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_get_peer_num=0x1": 3,
+    "mt_get_peer_num=0xffffffff": 1,
+    "mt_get_peer_num=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x8a",
+     "arm": "0xca",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_get_peer_num=0x1",
+      "mt_get_peer_num=0x2",
+      "mt_get_peer_num=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_get_user_oui": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_get_user_oui=0x1": 3,
+    "mt_get_user_oui=0xffffffff": 1,
+    "mt_get_user_oui=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1,
+    "osi_slot_84 (no set)": 12,
+    "osi_slot_88 (no set)": 12
+   }
+  },
+  "esp_now_get_version": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_get_version=0x1": 3,
+    "mt_get_version=0xffffffff": 1,
+    "mt_get_version=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1,
+    "osi_slot_84 (no set)": 12,
+    "osi_slot_88 (no set)": 12
+   }
+  },
+  "esp_now_init": {
+   "cases": 17,
+   "impossible_cases": 2,
+   "impossible_values": {
+    "mt_init=0x3": 2
+   },
+   "losing_arms": [
+    {
+     "site": "0x2a",
+     "arm": "0x72",
+     "cases": [
+      16
+     ],
+     "values": [
+      "mt_init=0x3"
+     ]
+    },
+    {
+     "site": "0x160",
+     "arm": "0x148",
+     "cases": [
+      14,
+      16
+     ],
+     "values": [
+      "mt_init=0x3"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 17,
+    "osi_slot_332 (no set)": 17,
+    "osi_slot_84 (no set)": 16,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 16,
+    "ieee80211_espnow_get_init_flag=0x0": 11,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1,
+    "esp_wifi_ipc_internal=0x7": 1
+   }
+  },
+  "esp_now_is_peer_exist": {
+   "cases": 13,
+   "impossible_cases": 2,
+   "impossible_values": {
+    "mt_is_peer_exist=0xffffffff": 1,
+    "mt_is_peer_exist=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_mod_peer": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_register_recv_cb": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_register_recv_cb=0x1": 3,
+    "mt_register_recv_cb=0xffffffff": 1,
+    "mt_register_recv_cb=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x8a",
+     "arm": "0xca",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_register_recv_cb=0x1",
+      "mt_register_recv_cb=0x2",
+      "mt_register_recv_cb=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_register_send_cb": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_register_send_cb=0x1": 3,
+    "mt_register_send_cb=0xffffffff": 1,
+    "mt_register_send_cb=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x8a",
+     "arm": "0xca",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_register_send_cb=0x1",
+      "mt_register_send_cb=0x2",
+      "mt_register_send_cb=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_remain_on_channel": {
+   "cases": 17,
+   "impossible_cases": 2,
+   "impossible_values": {
+    "wifi_init_completed=0xffffffff": 1,
+    "wifi_init_completed=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_372 (no set)": 9,
+    "ieee80211_ioctl=0x1": 3,
+    "ieee80211_ioctl=0x2": 1,
+    "ieee80211_ioctl=0x99": 3
+   }
+  },
+  "esp_now_send": {
+   "cases": 18,
+   "impossible_cases": 8,
+   "impossible_values": {
+    "mt_send=0x1": 3,
+    "mt_send=0xffffffff": 1,
+    "mt_send=0x2": 2,
+    "mt_send=0x5": 1,
+    "mt_fetch_peer=0x1": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x3a",
+     "arm": "0x88",
+     "cases": [
+      17
+     ],
+     "values": [
+      "mt_send=0x2"
+     ]
+    },
+    {
+     "site": "0x16a",
+     "arm": "0x16c",
+     "cases": [
+      12
+     ],
+     "values": [
+      "mt_send=0x5"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 17,
+    "ieee80211_espnow_get_init_flag=0x1": 8,
+    "osi_slot_88 (no set)": 17,
+    "ieee80211_espnow_get_init_flag=0x0": 6,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1,
+    "osi_slot_360 (no set)": 4,
+    "osi_slot_176 (no set)": 3,
+    "ieee80211_espnow_get_init_flag=0x402400": 1
+   }
+  },
+  "esp_now_set_peer_rate_config": {
+   "cases": 67,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 42,
+    "osi_slot_332 (no set)": 42,
+    "osi_slot_84 (no set)": 66,
+    "ieee80211_espnow_get_init_flag=0x1": 58,
+    "osi_slot_88 (no set)": 66,
+    "ieee80211_espnow_get_init_flag=0x0": 6,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1,
+    "osi_slot_360 (no set)": 30,
+    "mt_get_peer=0x0": 19,
+    "mt_set_peer_rate_config=0x55": 15,
+    "osi_slot_176 (no set)": 29,
+    "mt_get_peer=0x1": 10
+   }
+  },
+  "esp_now_set_pmk": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_set_pmk=0x1": 3,
+    "mt_set_pmk=0xffffffff": 1,
+    "mt_set_pmk=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x8a",
+     "arm": "0xca",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_set_pmk=0x1",
+      "mt_set_pmk=0x2",
+      "mt_set_pmk=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_set_user_oui": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_set_user_oui=0x1": 3,
+    "mt_set_user_oui=0xffffffff": 1,
+    "mt_set_user_oui=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1,
+    "osi_slot_84 (no set)": 12,
+    "osi_slot_88 (no set)": 12
+   }
+  },
+  "esp_now_set_wake_window": {
+   "cases": 13,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "mt_set_wake_window=0x1": 3,
+    "mt_set_wake_window=0xffffffff": 1,
+    "mt_set_wake_window=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x8a",
+     "arm": "0xca",
+     "cases": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "values": [
+      "mt_set_wake_window=0x1",
+      "mt_set_wake_window=0x2",
+      "mt_set_wake_window=0xffffffff"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 3,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 7,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_switch_channel_tx": {
+   "cases": 24,
+   "impossible_cases": 2,
+   "impossible_values": {
+    "wifi_init_completed=0xffffffff": 1,
+    "wifi_init_completed=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_84 (no set)": 8,
+    "mt_get_peer_info=0x402700": 7,
+    "osi_slot_88 (no set)": 8,
+    "osi_slot_372 (no set)": 13,
+    "ieee80211_ioctl=0x99": 5,
+    "osi_slot_176 (no set)": 6,
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "esp_now_unregister_recv_cb": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 7,
+    "osi_slot_332 (no set)": 7,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 4,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 6,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "esp_now_unregister_send_cb": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_76 (no set)": 2,
+    "osi_slot_340 (no set)": 7,
+    "osi_slot_332 (no set)": 7,
+    "osi_slot_84 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x1": 4,
+    "osi_slot_88 (no set)": 12,
+    "ieee80211_espnow_get_init_flag=0x0": 6,
+    "ieee80211_espnow_get_init_flag=0xffffffff": 1,
+    "ieee80211_espnow_get_init_flag=0x2": 1
+   }
+  },
+  "mt_add_peer": {
+   "cases": 33,
+   "impossible_cases": 1,
+   "impossible_values": {
+    "mt_set_lmk=0x1": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x2be",
+     "arm": "0x2c0",
+     "cases": [
+      20
+     ],
+     "values": [
+      "mt_set_lmk=0x1"
+     ]
+    },
+    {
+     "site": "0x2c4",
+     "arm": "0x2c6",
+     "cases": [
+      20
+     ],
+     "values": [
+      "mt_set_lmk=0x1"
+     ]
+    },
+    {
+     "site": "0x2ca",
+     "arm": "0x2ce",
+     "cases": [
+      20
+     ],
+     "values": [
+      "mt_set_lmk=0x1"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_340 (no set)": 27,
+    "osi_slot_332 (no set)": 27,
+    "ieee80211_regdomain_check_channel=0x1": 18,
+    "ieee80211_regdomain_check_channel=0x0": 7,
+    "ieee80211_regdomain_check_channel=0xffffffff": 1,
+    "ieee80211_regdomain_check_channel=0x2": 1,
+    "osi_slot_360 (no set)": 20,
+    "osi_slot_176 (no set)": 5
+   }
+  },
+  "mt_clear_lmk": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "ic_del_key=0x0": 7,
+    "ic_del_key=0x1": 3,
+    "ic_del_key=0xffffffff": 1,
+    "ic_del_key=0x2": 1
+   }
+  },
+  "mt_copy_peer": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "mt_fp_20 (no set)": 14,
+    "osi_slot_340 (no set)": 6,
+    "osi_slot_332 (no set)": 6
+   }
+  },
+  "mt_deinit": {
+   "cases": 19,
+   "impossible_cases": 2,
+   "impossible_values": {
+    "pp_unregister_tx_cb=0xffffffff": 1,
+    "pp_unregister_tx_cb=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 19,
+    "osi_slot_332 (no set)": 19,
+    "esp_wifi_internal_offchan_cancel=0x1": 10,
+    "esp_wifi_internal_configure_wake_window=0x1": 10,
+    "esp_wifi_internal_offchan_cancel=0x2": 1,
+    "esp_wifi_internal_configure_wake_window=0x2": 1,
+    "osi_slot_176 (no set)": 8
+   }
+  },
+  "mt_del_peer": {
+   "cases": 26,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1,
+    "osi_slot_176 (no set)": 29
+   }
+  },
+  "mt_fetch_peer": {
+   "cases": 20,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_get_key_idx.constprop.0": {
+   "cases": 16,
+   "impossible_cases": 2,
+   "impossible_values": {
+    "ieee80211_mt_key_is_mask=0xffffffff": 25,
+    "ieee80211_mt_key_is_mask=0x2": 25
+   },
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 6,
+    "osi_slot_332 (no set)": 6
+   }
+  },
+  "mt_get_lmk": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_get_peer": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 2,
+    "osi_slot_332 (no set)": 2
+   }
+  },
+  "mt_get_peer_info": {
+   "cases": 15,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_get_peer_num": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_get_user_oui": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_get_version": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_init": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "pp_register_tx_cb=0x0": 7,
+    "osi_slot_340 (no set)": 12,
+    "osi_slot_332 (no set)": 12,
+    "pp_register_tx_cb=0xffffffff": 1,
+    "pp_register_tx_cb=0x2": 1
+   }
+  },
+  "mt_is_peer_exist": {
+   "cases": 15,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_mod_peer": {
+   "cases": 24,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 4,
+    "osi_slot_332 (no set)": 4,
+    "mt_get_key_idx.constprop.0=0x2": 1,
+    "osi_slot_176 (no set)": 2,
+    "osi_slot_360 (no set)": 2
+   }
+  },
+  "mt_recv_cb": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "mt_fp_0 (no set)": 6
+   }
+  },
+  "mt_register_recv_cb": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 3,
+    "osi_slot_332 (no set)": 3
+   }
+  },
+  "mt_register_send_cb": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 3,
+    "osi_slot_332 (no set)": 3
+   }
+  },
+  "mt_send": {
+   "cases": 30,
+   "impossible_cases": 6,
+   "impossible_values": {
+    "ieee80211_send_action_vendor_spec=0xffffffff": 1,
+    "ieee80211_send_action_vendor_spec=0x3005": 1,
+    "ieee80211_send_action_vendor_spec=0x100": 1,
+    "ieee80211_send_action_vendor_spec=0x102": 1,
+    "ieee80211_send_action_vendor_spec=0xfffffffe": 1,
+    "ieee80211_send_action_vendor_spec=0x5": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x10e",
+     "arm": "0x112",
+     "cases": [
+      23
+     ],
+     "values": [
+      "ieee80211_send_action_vendor_spec=0xffffffff"
+     ]
+    },
+    {
+     "site": "0x120",
+     "arm": "0x5c",
+     "cases": [
+      25,
+      27
+     ],
+     "values": [
+      "ieee80211_send_action_vendor_spec=0x102",
+      "ieee80211_send_action_vendor_spec=0x3005"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_340 (no set)": 8,
+    "osi_slot_332 (no set)": 8
+   }
+  },
+  "mt_send_cb": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "mt_fp_4 (no set)": 8,
+    "osi_slot_340 (no set)": 2,
+    "osi_slot_332 (no set)": 2
+   }
+  },
+  "mt_set_lmk": {
+   "cases": 24,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "mt_get_key_idx.constprop.0=0x0": 4,
+    "mt_fp_16 (no set)": 21,
+    "ic_set_key=0x0": 7,
+    "osi_slot_340 (no set)": 6,
+    "osi_slot_332 (no set)": 6,
+    "ic_set_key=0x1": 14,
+    "ic_set_key=0xffffffff": 1,
+    "ic_set_key=0x2": 1,
+    "mt_get_key_idx.constprop.0=0x3": 2,
+    "esp_wifi_sta_pmf_enabled=0x0": 5,
+    "esp_wifi_sta_pmf_enabled=0x1": 1,
+    "mt_get_key_idx.constprop.0=0x4": 2,
+    "wifi_ap_pmf_enabled=0x1": 2,
+    "mt_get_key_idx.constprop.0=0x5": 2,
+    "mt_get_key_idx.constprop.0=0xfffe": 1,
+    "mt_get_key_idx.constprop.0=0x2": 2
+   }
+  },
+  "mt_set_peer_rate_config": {
+   "cases": 73,
+   "impossible_cases": 36,
+   "impossible_values": {
+    "chm_get_band_from_chan=0x0": 34,
+    "chm_get_band_from_chan=0xffffffff": 1,
+    "chm_get_band_from_chan=0x2": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x74",
+     "arm": "0x78",
+     "cases": [
+      45
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0xc0",
+     "arm": "0x106",
+     "cases": [
+      45,
+      46
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x116",
+     "arm": "0x11a",
+     "cases": [
+      24,
+      42,
+      43,
+      56,
+      57
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x11c",
+     "arm": "0x120",
+     "cases": [
+      42,
+      43,
+      56
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x11c",
+     "arm": "0x82",
+     "cases": [
+      24,
+      57
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x134",
+     "arm": "0x184",
+     "cases": [
+      39,
+      40,
+      56
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x184",
+     "arm": "0x188",
+     "cases": [
+      40
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x184",
+     "arm": "0x18e",
+     "cases": [
+      39,
+      56
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1ce",
+     "arm": "0x1d2",
+     "cases": [
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1d6",
+     "arm": "0x1d8",
+     "cases": [
+      30,
+      31,
+      32,
+      59,
+      60,
+      61,
+      62
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1d6",
+     "arm": "0x214",
+     "cases": [
+      34,
+      35,
+      36,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1e0",
+     "arm": "0x1e4",
+     "cases": [
+      31,
+      32,
+      59,
+      61,
+      62
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1e0",
+     "arm": "0x1ea",
+     "cases": [
+      30,
+      60
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1e6",
+     "arm": "0x1ea",
+     "cases": [
+      31
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1e6",
+     "arm": "0x214",
+     "cases": [
+      32,
+      59,
+      61,
+      62
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1ee",
+     "arm": "0x1f2",
+     "cases": [
+      30,
+      31,
+      60
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x1f6",
+     "arm": "0x1fa",
+     "cases": [
+      30,
+      31,
+      60
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x218",
+     "arm": "0x21a",
+     "cases": [
+      34,
+      35,
+      36,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x218",
+     "arm": "0x262",
+     "cases": [
+      32,
+      59,
+      61,
+      62
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x222",
+     "arm": "0x226",
+     "cases": [
+      34,
+      35,
+      36,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x222",
+     "arm": "0x238",
+     "cases": [
+      69
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x22c",
+     "arm": "0x230",
+     "cases": [
+      35,
+      36,
+      63,
+      64,
+      65,
+      66,
+      68
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x22c",
+     "arm": "0x238",
+     "cases": [
+      34,
+      67
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x234",
+     "arm": "0x238",
+     "cases": [
+      35
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x234",
+     "arm": "0x262",
+     "cases": [
+      36,
+      63,
+      64,
+      65,
+      66,
+      68
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x23c",
+     "arm": "0x240",
+     "cases": [
+      34,
+      35,
+      67,
+      69
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    },
+    {
+     "site": "0x244",
+     "arm": "0x248",
+     "cases": [
+      34,
+      35,
+      67,
+      69
+     ],
+     "values": [
+      "chm_get_band_from_chan=0x0"
+     ]
+    }
+   ],
+   "argue": {
+    "osi_slot_360 (no set)": 42,
+    "osi_slot_176 (no set)": 9,
+    "osi_slot_340 (no set)": 32,
+    "osi_slot_332 (no set)": 32,
+    "chm_get_current_channel=0x402010": 2
+   }
+  },
+  "mt_set_pmk": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "osi_slot_340 (no set)": 1,
+    "osi_slot_332 (no set)": 1
+   }
+  },
+  "mt_set_user_oui": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "mt_set_wake_window": {
+   "cases": 13,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "esp_wifi_internal_configure_wake_window=0x1": 6,
+    "esp_wifi_internal_configure_wake_window=0x2": 2
+   }
+  },
+  "mt_unregister_recv_cb": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "mt_unregister_send_cb": {
+   "cases": 12,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "wifi_sta_restore_default_mac_wrapper": {
+   "cases": 12,
+   "impossible_cases": 5,
+   "impossible_values": {
+    "wifi_sta_restore_default_mac=0x1": 3,
+    "wifi_sta_restore_default_mac=0xffffffff": 1,
+    "wifi_sta_restore_default_mac=0x2": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  }
+ }
+}
