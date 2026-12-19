@@ -87,6 +87,8 @@ UV = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with",
 STUB_LABEL = re.compile(r"(\w+) result (0x[0-9a-f]+) is not one the callee returns")
 BAND_LABEL = re.compile(r"g_wifi_nvs band mode (0x[0-9a-f]+): (?:the word is in \{0, 1\} on the C3 "
                         r"\(PROOF-band-mode\.md\)|held \(private\); see coordinator)")
+FLAG_LABEL = ("band-mode flag (g_change_ap) set only for band AUTO; out of domain on C3, review 29 "
+              "(PROOF-g_change_ap.md)")
 # Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
 ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
@@ -124,6 +126,12 @@ class Wave49Domain(unittest.TestCase):
                     # bodies that read it; only a word other than 1 is labelled
                     self.assertIn(n, ("TOUCH_Deal_with", "sc_recv_completed"))
                     self.assertNotEqual(int(b.group(1), 16), 1)
+                    stub_reasons.add(why)
+                    continue
+                if why == FLAG_LABEL:
+                    # targets._w49_stub_domain: g_change_ap is 0 in domain (PROOF-g_change_ap.md); only
+                    # the bodies that read it label a set byte (coordinator, 2026-12-19)
+                    self.assertIn(n, ("sc_get_ssid_passwd", "sc_cmp_bssid_crc"))
                     stub_reasons.add(why)
                     continue
                 m = STUB_LABEL.fullmatch(why)
