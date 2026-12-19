@@ -115,6 +115,26 @@ static unsigned reach_uplink(const uint8_t ap[6], const uint8_t mac[6], unsigned
     return sent;
 }
 
+/* A reconnect that tolerates one rejected attempt: right after esp_wifi_stop/start, or a beacon pause,
+ * the rig AP can still hold the old association and refuse the first authentication (auth -> init),
+ * and the station does not retry by itself. Up to three attempts; the attempt count depends on the
+ * radio, so it is CANDINFO, and the CAND line carries only the outcome. */
+static esp_err_t reach_reconnect_retry(const char *what)
+{
+    bool ok = false;
+    unsigned attempt = 0;
+    while (!ok && attempt < 3) {
+        attempt++;
+        reach_connected = false;
+        esp_err_t err = esp_wifi_connect();
+        printf("CANDINFO reach %s attempt=%u err=0x%x\n", what, attempt, (unsigned)err);
+        ok = reach_wait(&reach_connected, 60);
+    }
+    printf("CAND reach %s connected=%d\n", what, ok);
+    ESP_RETURN_ON_FALSE(ok, ESP_FAIL, "reach", "%s: no reconnect", what);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    return ESP_OK;
+}
 static esp_err_t reach_reconnect(const char *what)
 {
     reach_connected = false;
@@ -261,7 +281,7 @@ static esp_err_t reach_restart(void)
     REACH_CHECK(esp_wifi_start(), "wifi start");
     vTaskDelay(pdMS_TO_TICKS(500));
     REACH_CHECK(esp_wifi_set_max_tx_power(40), "txpower cap after restart");
-    return reach_reconnect("reconnect after restart");
+    return reach_reconnect_retry("reconnect after restart");
 }
 
 #ifdef C3_PS_BCAST_PROBE
@@ -464,7 +484,7 @@ static esp_err_t reach_ps_join(const wifi_config_t *config, const char *what)
     REACH_CHECK(esp_wifi_disconnect(), "ps disconnect");
     vTaskDelay(pdMS_TO_TICKS(500));
     REACH_CHECK(esp_wifi_set_config(WIFI_IF_STA, (wifi_config_t *)config), "ps sta config");
-    return reach_reconnect(what);
+    return reach_reconnect_retry(what);
 }
 
 static esp_err_t reach_ps_workloads(const wifi_config_t *station, const uint8_t ap[6], const uint8_t mac[6])
@@ -483,7 +503,7 @@ static esp_err_t reach_ps_workloads(const wifi_config_t *station, const uint8_t 
     bool associated = esp_wifi_sta_get_ap_info(&info) == ESP_OK;
     printf("CANDINFO reach ps beacon pause associated=%d disconnected=%d\n", associated, reach_disconnected);
     if (!associated) {
-        ESP_RETURN_ON_ERROR(reach_reconnect("ps reconnect after pause"), "reach", "reconnect after pause");
+        ESP_RETURN_ON_ERROR(reach_reconnect_retry("ps reconnect after pause"), "reach", "reconnect after pause");
     }
     esp_pm_config_t pm = {.max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true};
     printf("SLEEPWINDOW ms=%d\n", 12000 + 300);
