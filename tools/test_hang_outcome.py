@@ -32,7 +32,9 @@ RV = ROOT / "oracle/rv32"
 CHANGED = {"oracle/rv32/verify.py", "tools/leaf-campaign/verify.py", "oracle/rv32/case_families/wave31.py",
            # mt_deinit (libespnow, wave48), coordinator ruling 2026-12-18
            "oracle/rv32/case_families/wave48.py", "targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c",
-           "tools/test_hang_outcome.py"}
+           "tools/test_hang_outcome.py",
+           # FAULT_TARGETS (wapi_sm_rx_pkt, wave47), coordinator ruling 2026-12-18
+           "oracle/rv32/case_families/wave47.py", "tools/test_fault_outcome.py"}
 # Families whose bodies may be listed in HANG_TARGETS: libpp's, plus wave48 for mt_deinit and
 # mt_add_peer (libespnow).
 HANG_FAMILIES = set(base_test.LIBPP_FAMILIES) | {"wave48"}

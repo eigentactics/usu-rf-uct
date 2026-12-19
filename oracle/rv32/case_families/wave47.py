@@ -604,6 +604,14 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (sm_obj + 380, pack("<I", km)),
                 (bufs[1], _rx_pkt(plen, seq)),
                 ret("wapi_process_packet_type", ppt)])
+        # FAULT_TARGETS case (coordinator ruling 2026-12-18): wapi_sm_deinit clears gWapiSm before
+        # unregistering the rx callback, so a WAI frame in between arrives with gWapiSm NULL. Both
+        # images log "disabled", then load 4(NULL): ("fault", "load", 0x4).
+        yield case((bufs[0], bufs[1], 64), [
+            *base_writes,
+            (gwapi_ptr, pack("<I", 0)),
+            (bufs[1], _rx_pkt(64, 0x0102)),
+            ret("wapi_process_packet_type", 0)])
     # --- end wapi_sm_rx_pkt ---
 
     # --- wapi_validate_pdu: own block (lane D wapi-round) ---

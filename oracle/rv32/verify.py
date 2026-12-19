@@ -159,6 +159,20 @@ HANG_TARGETS = frozenset({
     # writers can leave each mismatch (coordinator ruling 2026-12-18): log, then `j .`.
     "mt_add_peer",
 })
+# Opt-in fault outcome (coordinator ruling 2026-12-18), per body: a load or store whose data address
+# is in the NULL region (below FAULT_REGION; nothing is mapped below 0x3c000000 on the ESP32-C3, so
+# such an access raises a load/store access fault on silicon) ends the run with a
+# ("fault", "load"|"store", data address) marker (tools/leaf-campaign/verify.py). The access kind
+# comes from the Unicorn hook type, never from the instruction. Retail and the candidate must fault
+# with the same kind at the same data address, after the same calls. Instruction-fetch faults are not
+# admitted. Any other unmapped access still raises (a fixture gap). tools/test_fault_outcome.py.
+FAULT_TARGETS = frozenset({
+    # gWapiSm is cleared (wapi_sm_deinit +0x64) before the WAI rx callback is unregistered (+0x6c);
+    # a frame on the Wi-Fi task in between takes the NULL arm (0x12), logs, then loads 4(NULL) at
+    # +0x2c. In domain (coordinator ruling 2026-12-18).
+    "wapi_sm_rx_pkt",
+})
+FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
 # poll loop whose budget runs out in a case needs the whole budget emulated.
 INSTRUCTION_BOUNDS = {
@@ -801,6 +815,11 @@ class Machine(shared.Machine):
         self.hang_at = None
         if name in HANG_TARGETS:
             self.cpu.hook_add(shared.uc.UC_HOOK_CODE, self.hang_check, begin=1, end=0)
+        self.fault_at = None
+        if name in FAULT_TARGETS:
+            self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ_UNMAPPED | shared.uc.UC_HOOK_MEM_WRITE_UNMAPPED
+                              | shared.uc.UC_HOOK_MEM_READ_PROT | shared.uc.UC_HOOK_MEM_WRITE_PROT,
+                              self.fault_check)
         if name in READ_SEQ_TARGETS:
             # After every family read model, before record_mmio_load: the sequence wins.
             self.cpu.hook_add(shared.uc.UC_HOOK_MEM_READ, self.read_seq_read, begin=1, end=0)
@@ -1081,6 +1100,18 @@ class Machine(shared.Machine):
         if cnt >= 2:
             val = 0xffffffff if cnt == 2 else (0 if cnt == 3 else (((cnt - 3) & 0xff) * 0x01010101))
             cpu.mem_write(address, val.to_bytes(4, "little"))
+
+    def fault_check(self, cpu, access, address, size, value, user_data):
+        """FAULT_TARGETS only: a data access below FAULT_REGION that Unicorn cannot satisfy is a
+        modelled load/store access fault. Records (kind, data address, pc) and stops the run; the
+        kind comes from the hook's access type. Returning False makes emu_start raise, and the
+        shared runner turns that into the fault marker only when fault_at is set."""
+        uc_ = shared.uc
+        kinds = {uc_.UC_MEM_READ_UNMAPPED: "load", uc_.UC_MEM_READ_PROT: "load",
+                 uc_.UC_MEM_WRITE_UNMAPPED: "store", uc_.UC_MEM_WRITE_PROT: "store"}
+        if access in kinds and 0 <= address < FAULT_REGION:
+            self.fault_at = (kinds[access], address, cpu.reg_read(shared.rv.UC_RISCV_REG_PC))
+        return False
 
     def hang_check(self, cpu, address, size, user_data):
         """HANG_TARGETS only: stop at a self-jump (c.j 0 = 0xa001, jal x0,0 = 0x0000006f)."""
@@ -1406,6 +1437,7 @@ class Machine(shared.Machine):
         if self.name in READ_SEQ_TARGETS:
             self.read_seq, self._read_seq_n = getattr(args[1], "read_seq", None), {}
         self.hang_at = None  # per run: set only by hang_check (HANG_TARGETS bodies)
+        self.fault_at = None  # per run: set only by fault_check (FAULT_TARGETS bodies)
         if TARGETS[self.name][3] == "wave47":
             # The opt-in model triggers are read from the case's memory once, before the
             # run, so code under test cannot change its own stubs' behaviour.
@@ -6434,7 +6466,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "mt_send_cb": {0x2e, 0x34, 0x6c, 0x72},  # libespnow: 4 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         "mt_set_pmk": {0x1a, 0x20},  # libespnow: 2 one-way ESP_LOG guards (OS adapter / _log_write NULL), reviewed infeasible (infeasible-review-02, tools/infeasible_sites.json; evidence/c3-snowball-02)
         # 0x12: gWapiSm NULL; retail then loads 4(s1) at 0x2c with s1 = NULL, a load fault on the C3.
-        "wapi_sm_rx_pkt": {0x12},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
         "wapi_sm_set_param": {0xc},  # libwapi: parameter id 0 arm (the only caller passes 3, 1, 2), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_sm_set_ap_wapi_ie": {0x3a},  # libwapi: IE NULL arm (the only caller passes a checked IE), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_get_bssid": {0x4, 0x6},  # libwapi: NULL src/dst arms (six ops+8 call sites pass sm and a stack buffer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
