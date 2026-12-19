@@ -334,6 +334,22 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 ret("wapi_check_uskid.constprop.0.isra.0", 0),
                 ret("wapi_check_addid", 0),
                 ret("wapi_fp_12", send_r)]))
+        # libwapi stub audit: the USKID and ADDID rejections after a matching BKID, on the derived
+        # (real KD-HMAC-SHA256) BKID path, so their arms do not rest on an underived stored BKID.
+        # -1 is what retail wapi_check_uskid and wapi_check_addid return on a mismatch.
+        for auth, uskid_r, addid_r in ((0x2000, -1, 0), (0x1000, 0, -1)):
+            sm_d = bytearray(_u13_sm(state=0, auth=auth, seq=5, extra_len=22))
+            sm_d[12:204] = bytes((i * 7 + 3) & 0xff for i in range(192))
+            sm_d[304:320] = base_key
+            sm_d[204:210] = peer
+            extra.append(((sm_obj, bufs[1], 62), [
+                detail,
+                (sm_obj, bytes(sm_d)),
+                (bufs[3], assoc_ie),
+                (bufs[1], _u13_pkt(flags=0, kid=0, bkid_bytes=_u13_bkid(auth))),
+                ret("wapi_check_uskid.constprop.0.isra.0", uskid_r),
+                ret("wapi_check_addid", addid_r),
+                ret("wapi_fp_12", 0)]))
     if name == "wapi_process_packet_type":
         bkid = bytes(range(0x10, 0x20))
         asue = bytes(range(0x50, 0x70))
