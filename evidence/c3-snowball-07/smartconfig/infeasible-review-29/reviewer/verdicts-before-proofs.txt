@@ -1,0 +1,48 @@
+# Reviewer verdicts written BEFORE reading ~/scratch/infeasible-review-29/proofs/
+# libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf
+# libnet80211.a   sha256 ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290
+#
+# (A) chm_get_band_from_chan == 1 always: CONFIRMED.
+#     wl_chm.o .text.chm_get_band_from_chan = {li a0,1; ret}. Only definition among the 19 C3 archives;
+#     not in esp32c3.rom*.ld (incl. eco3/eco7), not in rev3/rev101 ROM ELF symbols, no --wrap/defsym in esp_wifi.
+#
+# (B) band-mode word s_wifi_nvs+1480 == 1 always: REFUTED as stated. Reachable values are {1, 0}; no writer of 2 or 3 found.
+#     Writers of [1480,1484):
+#       - wifi_nvs_cfg_init memset(s_wifi_nvs,0,1484)                -> 0 (init only; wifi_nvs_load sets 1 before use)
+#       - wifi_nvs_load key 62 (u8 "band_mode", min=max=default=1)   -> raw NVS byte stored, then clamped to 1 (transient raw value, same task)
+#       - wifi_nvs_load restore mode / NVS disabled                   -> default 1
+#       - wifi_set_band_mode_process sw @0x56/@0x84 + wifi_nvs_set(62) -> only value esp_wifi_set_band_mode accepts: 1 (2,3 -> ESP_ERR_INVALID_ARG)
+#       - (redacted) a further writer                                -> 0 (see coordinator for the 0 path)
+#
+# Per-site verdicts (body + offset):
+sc_cmp_bssid_crc 0x194  APPROVE  (needs chm_get_band_from_chan(cfg chan) != 1; (A))
+sc_cmp_bssid_crc 0x16c  APPROVE  never falls through (band==2 needed)
+sc_cmp_bssid_crc 0x198  APPROVE  never falls through (s3 stays 0 by 0x16c; a0==1)
+sc_cmp_bssid_crc 0x1ec  APPROVE  never falls through (band==2 needed)
+sc_cmp_bssid_crc 0x1a4  APPROVE  not reached (only via 0x198 fall-through / 0x1ba loop)
+sc_cmp_bssid_crc 0x1b4  APPROVE  not reached
+sc_cmp_bssid_crc 0x1d0  APPROVE  not reached
+sc_cmp_bssid_crc 0x1f2  APPROVE  not reached (only via 0x1ec fall-through)
+sc_cmp_bssid_crc 0x1fe  APPROVE  not reached
+sc_cmp_bssid_crc 0x20e  APPROVE  not reached
+sc_cmp_bssid_crc 0x222  APPROVE  not reached
+sc_recv_completed 0x228  REJECT   taken when the word is 0: held (private); see coordinator
+sc_recv_completed 0x3ae REJECT   reached when the word is 0; never falls through -- a different, approvable claim
+sc_recv_completed 0x3da APPROVE  not reached (needs 0x3ae fall-through, i.e. mode == 3; no writer of 3)
+sc_recv_completed 0x3f8 APPROVE  not reached (same)
+sc_recv_completed 0x404 APPROVE  not reached (same)
+sc_recv_completed 0x40c APPROVE  not reached (same)
+TOUCH_Deal_with 0x1388  REJECT   taken when the word is 0: held (private); see coordinator
+TOUCH_Deal_with 0x10e0  APPROVE  never falls through (needs mode == 3)
+TOUCH_Deal_with 0x10f2  APPROVE  not reached
+TOUCH_Deal_with 0x10f6  APPROVE  not reached
+TOUCH_Deal_with 0x1104  APPROVE  not reached (only via 0x10fa fall-through and 0x13a4 back-edge inside region)
+TOUCH_Deal_with 0x1116  APPROVE  not reached
+TOUCH_Deal_with 0x1126  APPROVE  not reached
+TOUCH_Deal_with 0x13b6  APPROVE  not reached (.L447 only from 0x10f2/0x10f6)
+TOUCH_Deal_with 0x13bc  APPROVE  not reached
+TOUCH_Deal_with 0x13ca  APPROVE  not reached
+TOUCH_Deal_with 0x13de  APPROVE  not reached
+TOUCH_Deal_with 0x13ee  APPROVE  not reached
+#
+# Basis change for approved mode==3 sites: band mode in {0,1} (see coordinator for the 0 path), not "exactly 1"; no writer of 3.

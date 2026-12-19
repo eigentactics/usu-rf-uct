@@ -1,0 +1,30 @@
+# Approved by independent reviewer (reviewer/), libsmartconfig.a sha256 ed4b637c...
+# body  offset  outcome
+sc_cmp_bssid_crc 0x194 never-taken
+sc_cmp_bssid_crc 0x16c never-falls-through
+sc_cmp_bssid_crc 0x198 never-falls-through
+sc_cmp_bssid_crc 0x1ec never-falls-through
+sc_cmp_bssid_crc 0x1a4 not-reached
+sc_cmp_bssid_crc 0x1b4 not-reached
+sc_cmp_bssid_crc 0x1d0 not-reached
+sc_cmp_bssid_crc 0x1f2 not-reached
+sc_cmp_bssid_crc 0x1fe not-reached
+sc_cmp_bssid_crc 0x20e not-reached
+sc_cmp_bssid_crc 0x222 not-reached
+sc_recv_completed 0x3da not-reached
+sc_recv_completed 0x3f8 not-reached
+sc_recv_completed 0x404 not-reached
+sc_recv_completed 0x40c not-reached
+TOUCH_Deal_with 0x10e0 never-falls-through
+TOUCH_Deal_with 0x10f2 not-reached
+TOUCH_Deal_with 0x10f6 not-reached
+TOUCH_Deal_with 0x1104 not-reached
+TOUCH_Deal_with 0x1116 not-reached
+TOUCH_Deal_with 0x1126 not-reached
+TOUCH_Deal_with 0x13b6 not-reached
+TOUCH_Deal_with 0x13bc not-reached
+TOUCH_Deal_with 0x13ca not-reached
+TOUCH_Deal_with 0x13de not-reached
+TOUCH_Deal_with 0x13ee not-reached
+# Approved on a corrected basis for the sc_recv_completed/TOUCH_Deal_with sites: the band-mode word is in {0,1}
+# (not "exactly 1"); these sites need it to be exactly 3. sc_cmp_bssid_crc sites rest on (A) alone.

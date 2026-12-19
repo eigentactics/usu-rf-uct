@@ -340,7 +340,8 @@ def _w49_stub_domain(name, arena):
     checks = [(cb, w49.RET_MAP[cb] - arena) for cb in called if cb in w49.STUB_RETURNS]
 
     twins = []
-    # g_wifi_nvs->band_mode (+1480) is 1 on the C3 (PROOF-band-mode.md); only these bodies read it.
+    # g_wifi_nvs->band_mode (+1480) is in {0, 1} on the C3 (PROOF-band-mode.md, review 29); only these
+    # bodies read it. A word of 0 reaches held arms: such a case is labelled too (held; see coordinator).
     # A case diff (searched pools) can overwrite the 1 case_families/wave49.py writes.
     band_reader = name in ("TOUCH_Deal_with", "sc_recv_completed")
 
@@ -370,7 +371,9 @@ def _w49_stub_domain(name, arena):
             mem[boff:boff + 4] = (1).to_bytes(4, "little")
         twins.append((args, CaseMemory(bytes(mem))))
         if not bad:
-            return args, domain_label.label(memory, f"g_wifi_nvs band mode {band:#x}: 1 on the C3 (PROOF-band-mode.md)")
+            why = ("g_wifi_nvs band mode 0x0: held (private); see coordinator" if band == 0 else
+                   f"g_wifi_nvs band mode {band:#x}: the word is in {{0, 1}} on the C3 (PROOF-band-mode.md)")
+            return args, domain_label.label(memory, why)
         cb, _, v = bad[0]
         return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
     label.twins = twins

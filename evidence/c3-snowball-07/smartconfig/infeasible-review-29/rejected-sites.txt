@@ -1,0 +1,6 @@
+# Rejected by independent reviewer. Common reason: premise (B) "band-mode word is always exactly 1" is false:
+# the word is in {0, 1} on the C3 (see coordinator for the 0 path).
+# body  offset  claimed  reason
+sc_recv_completed 0x228 never-taken  taken when the word is 0: held (private); see coordinator
+sc_recv_completed 0x3ae not-reached  reached when the word is 0: held (private); see coordinator. "Never falls through" (the word is never 3) is approvable and is re-proposed.
+TOUCH_Deal_with 0x1388 never-taken   taken when the word is 0: held (private); see coordinator. (The proof also misnamed its target: 0x1388 goes to .L432 at 0xffa, not 0x13b6..0x13ee.)
