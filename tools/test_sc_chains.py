@@ -41,7 +41,9 @@ class BuildOptInsAreInert(unittest.TestCase):
 
     def test_only_the_pipeline_passes_them(self):
         users = set()
-        for path in (ROOT / "oracle").rglob("*.py"):
+        # oracle/rv32 only: build() is the RV32 oracle's, and oracle/xtensa uses newer f-string syntax that
+        # Python 3.10 (a CI tier-1 version) cannot parse.
+        for path in (ROOT / "oracle" / "rv32").rglob("*.py"):
             for node in ast.walk(ast.parse(path.read_text(), str(path))):
                 if isinstance(node, ast.Call) and any(k.arg in OPT_INS for k in node.keywords):
                     users.add(path.relative_to(ROOT).as_posix())
