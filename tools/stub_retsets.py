@@ -43,6 +43,14 @@ and --expect reports that difference. A table may drop a derived value only with
 from the callers. It may never add a value the analysis does not derive, unless a marker leaves that
 value open. tools/test_stub_retsets.py checks a known-positive callee and a planted
 wrong-return mutant.
+
+A return set only matters where the caller reads the result. Check that per call site before
+counting a stub result as consumed: an int-returning callee whose result one caller discards (a0
+overwritten before any read) feeds nothing there, even when the stub hands back an unwritten slot
+word. evidence/c3-snowball-08/libcoexist-stubs/a0use.py does this over the retail disassembly; in
+libcoexist, 28 of 108 direct call pairs discard the result. In a fixture audit, also record what the
+stub actually returned (a0 after the stub, not the result slot before the call), because sequence
+models can rewrite the slot and compute the result (evidence/c3-snowball-08/libespnow-stubs/stubdyn.py).
 """
 import argparse
 import importlib.util

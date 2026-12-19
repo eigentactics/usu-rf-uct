@@ -1,0 +1,224 @@
+{
+ "esp_coex_adapter_funcs_md5_check": {
+  "strlen": "used",
+  "strncmp": "used",
+  "coexist_printf": "unused"
+ },
+ "esp_coex_i154_funcs_md5_check": {
+  "strlen": "used",
+  "strncmp": "used",
+  "coexist_printf": "unused"
+ },
+ "esp_coex_adapter_register": {
+  "puts": "unused",
+  "coexist_printf": "used"
+ },
+ "esp_coex_status_bit_set": {
+  "coexist_printf": "used",
+  "coex_schm_status_bit_set": "unused"
+ },
+ "esp_coex_status_bit_clear": {
+  "coexist_printf": "used",
+  "coex_schm_status_bit_clear": "unused"
+ },
+ "coex_event_duration_get": {
+  "coex_core_event_duration_get": "used"
+ },
+ "coex_pti_set": {
+  "coex_core_pti_set": "used"
+ },
+ "coex_pti_get": {
+  "coex_core_pti_get": "used"
+ },
+ "coex_wifi_request": {
+  "coex_core_request": "used"
+ },
+ "coex_wifi_release": {
+  "coex_core_release": "used"
+ },
+ "coex_bt_request": {
+  "coex_core_request": "used"
+ },
+ "coex_bt_release": {
+  "coex_core_release": "used"
+ },
+ "coex_pre_init": {
+  "coexist_printf": "used",
+  "coex_core_pre_init": "used"
+ },
+ "coex_init": {
+  "coex_core_init": "used"
+ },
+ "coex_deinit": {
+  "coex_core_deinit": "used"
+ },
+ "coex_enable": {
+  "coex_core_enable": "used"
+ },
+ "coex_disable": {
+  "coex_core_disable": "used"
+ },
+ "coex_status_get": {
+  "coex_schm_status_bitmap_get": "used",
+  "coex_core_status_get": "used"
+ },
+ "coex_is_running": {
+  "coex_core_status_get": "used"
+ },
+ "coex_register_start_cb": {
+  "coex_core_register_start_cb": "used"
+ },
+ "phy_acquire_grant_protect": {
+  "coex_core_request": "used"
+ },
+ "phy_release_grant_protect": {
+  "coex_core_release": "used"
+ },
+ "ic_set_extern_coex": {
+  "coex_core_enable": "unused",
+  "coex_schm_status_bit_set": "used",
+  "hal_set_extern_coex_gpio": "unused",
+  "hal_set_extern_pti": "used",
+  "hal_enable_extern_coex": "unused"
+ },
+ "ic_stop_extern_coex": {
+  "coex_schm_status_bit_clear": "used",
+  "coex_core_disable": "used",
+  "hal_clr_extern_pti": "used",
+  "hal_disable_extern_coex": "used"
+ },
+ "esp_coex_external_set": {
+  "ic_set_extern_coex": "used"
+ },
+ "esp_coex_external_stop": {
+  "ic_stop_extern_coex": "used"
+ },
+ "coex_core_request": {
+  "coex_core_timer_idx_get": "used",
+  "coex_hw_timer_set": "unused",
+  "coex_hw_timer_enable": "unused"
+ },
+ "coex_core_release": {
+  "coex_core_timer_idx_get": "used",
+  "coex_hw_timer_disable": "unused"
+ },
+ "coex_core_pre_init": {
+  "coexist_printf": "unused",
+  "coex_schm_init": "used",
+  "coex_core_lock": "used",
+  "coex_rom_osi_funcs_init": "used",
+  "coex_core_unlock.isra.0": "used"
+ },
+ "coex_core_enable": {
+  "coex_core_lock": "used",
+  "coex_core_unlock.isra.0": "used"
+ },
+ "coex_core_disable": {
+  "coex_core_lock": "used",
+  "coex_core_unlock.isra.0": "unused"
+ },
+ "coex_core_register_start_cb": {
+  "coex_core_lock": "used",
+  "coex_core_unlock.isra.0": "unused"
+ },
+ "coex_gpio_debug_matrix_init": {
+  "coex_hw_debug_matrix_init": "used"
+ },
+ "coex_gpio_debug_matrix_config": {
+  "coex_hw_debug_matrix_config": "used"
+ },
+ "coex_hw_debug_matrix_config": {
+  "coexist_printf": "used"
+ },
+ "coex_hw_debug_matrix_init": {
+  "coex_hw_debug_matrix_config": "unused"
+ },
+ "coex_rom_osi_funcs_init": {
+  "esp_coex_rom_version_get": "used",
+  "coexist_printf": "used",
+  "coex_rom_data_init": "used"
+ },
+ "coex_schm_change_phase": {
+  "coex_schm_lock": "used",
+  "coex_schm_is_loop_allowed": "used",
+  "coex_schm_unlock": "unused",
+  "coex_dbg_output": "used"
+ },
+ "coex_schm_timeout_process": {
+  "coex_schm_change_phase": "used"
+ },
+ "coex_schm_status_bit_set": {
+  "coex_schm_lock": "used",
+  "coex_schm_is_loop_allowed": "used",
+  "coex_schm_status_change": "used",
+  "coex_schm_unlock": "used",
+  "coex_schm_change_phase": "used"
+ },
+ "coex_schm_status_bit_clear": {
+  "coex_schm_lock": "used",
+  "coex_schm_status_change": "used",
+  "coex_schm_unlock": "used"
+ },
+ "coex_schm_status_get": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_curr_phase_idx_set": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "used"
+ },
+ "coex_schm_curr_phase_idx_get": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_interval_get": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_interval_set": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_curr_period_get": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_curr_phase_get": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_get_phase_by_idx": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_register_callback": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_wifi_channel_set": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "used"
+ },
+ "coex_wifi_channel_get": {
+  "coexist_printf": "unused",
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "used"
+ },
+ "coex_register_wifi_channel_change_callback": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_process_restart": {
+  "coex_schm_change_phase": "used"
+ },
+ "coex_schm_flexible_period_set": {
+  "coex_schm_lock": "used",
+  "coex_schm_unlock": "unused"
+ },
+ "coex_schm_init": {
+  "coexist_printf": "unused"
+ },
+ "hal_set_extern_pti": {
+  "hal_coex_set_wait_time": "used"
+ }
+}
