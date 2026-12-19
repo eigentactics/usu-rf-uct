@@ -1,0 +1,96 @@
+{
+ "KISS_Deal_with_ht20": [
+  "esp_crc8",
+  "esp_wifi_set_promiscuous"
+ ],
+ "KISS_Find_channel_direct": [
+  "esp_wifi_set_channel"
+ ],
+ "KISS_Find_channel_end": [
+  "esp_wifi_set_channel"
+ ],
+ "KISS_Get_sequ_data": [
+  "esp_crc8"
+ ],
+ "TOUCH_Deal_with": [
+  "chm_get_band_from_chan",
+  "esp_crc8",
+  "esp_wifi_set_channel",
+  "esp_wifi_set_promiscuous"
+ ],
+ "TOUCH_Find_sync_ht20": [
+  "esp_wifi_set_channel"
+ ],
+ "TOUCH_Find_sync_ht20_end.constprop.0": [
+  "esp_wifi_set_channel"
+ ],
+ "TOUCH_Find_sync_ht40": [
+  "esp_wifi_set_channel"
+ ],
+ "esp_esptouch_set_timeout": [
+  "esp_wifi_ipc_internal"
+ ],
+ "esp_smartconfig_fast_mode": [
+  "esp_wifi_ipc_internal"
+ ],
+ "esp_smartconfig_internal_start": [
+  "esp_wifi_ipc_internal"
+ ],
+ "esp_smartconfig_internal_stop": [
+  "esp_wifi_ipc_internal"
+ ],
+ "esp_smartconfig_set_type": [
+  "esp_wifi_ipc_internal"
+ ],
+ "esp_smartconfig_start_local": [
+  "esp_wifi_disconnect",
+  "esp_wifi_get_mode",
+  "esp_wifi_set_promiscuous"
+ ],
+ "esp_smartconfig_stop_local": [
+  "esp_wifi_clear_ap_list",
+  "esp_wifi_scan_stop",
+  "esp_wifi_set_promiscuous"
+ ],
+ "ht40_scanning_sync_frame": [
+  "esp_wifi_set_channel"
+ ],
+ "restart_delay_cb": [
+  "esp_wifi_ipc_internal"
+ ],
+ "sc_channel_timer_cb": [
+  "esp_wifi_ipc_internal"
+ ],
+ "sc_cmp_bssid_crc": [
+  "chm_get_band_from_chan",
+  "esp_crc8",
+  "esp_wifi_set_channel"
+ ],
+ "sc_get_ssid_passwd": [
+  "esp_crc8",
+  "esp_wifi_set_channel",
+  "esp_wifi_set_promiscuous"
+ ],
+ "sc_is_sync_frame": [
+  "esp_wifi_set_channel"
+ ],
+ "sc_listen_next_channel": [
+  "esp_wifi_set_channel"
+ ],
+ "sc_recv_completed": [
+  "esp_crc8"
+ ],
+ "sc_smartconfig_restart": [
+  "esp_wifi_ipc_internal"
+ ],
+ "sc_system_init_done": [
+  "esp_wifi_promiscuous_scan_start",
+  "esp_wifi_scan_stop"
+ ],
+ "sc_wifi_scan_done": [
+  "esp_wifi_set_channel",
+  "esp_wifi_set_promiscuous",
+  "esp_wifi_set_promiscuous_filter",
+  "esp_wifi_set_promiscuous_rx_cb"
+ ]
+}

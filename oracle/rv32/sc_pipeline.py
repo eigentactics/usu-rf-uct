@@ -105,18 +105,10 @@ ENTRIES = ("esp_smartconfig_set_type_local", "esp_smartconfig_start_local", "sc_
 # Results a real external callee can return (ESP-IDF v6.1.1): ESP_OK, ESP_FAIL and the errors each
 # documents (ESP_ERR_INVALID_ARG 0x102, ESP_ERR_INVALID_STATE 0x103, ESP_ERR_WIFI_NOT_INIT 0x3001,
 # ESP_ERR_WIFI_NOT_STARTED 0x3002, ESP_ERR_WIFI_IF 0x3005, ESP_ERR_WIFI_STATE 0x3007).
-_WIFI_ERR = (0, 0xffffffff, 0x102, 0x103, 0x3001, 0x3002)
-EXTERNAL_RESULTS = {
-    "esp_wifi_scan_stop": _WIFI_ERR,
-    "esp_wifi_clear_ap_list": _WIFI_ERR,
-    "esp_wifi_disconnect": _WIFI_ERR,
-    "esp_wifi_set_promiscuous": _WIFI_ERR,
-    "esp_wifi_set_promiscuous_filter": _WIFI_ERR,
-    "esp_wifi_set_promiscuous_rx_cb": _WIFI_ERR,
-    "esp_wifi_promiscuous_scan_start": _WIFI_ERR,
-    "esp_wifi_set_channel": _WIFI_ERR,
-    "esp_wifi_ipc_internal": _WIFI_ERR,
-}
+# Stub results each external callee can really return (retail, tools/stub_retsets.py): the wave49
+# fixture's tables, shared so the per-body grading and the pipeline use one set.
+EXTERNAL_RESULTS = W.STUB_RETURNS
+WIFI_MODES = W.WIFI_MODES
 ALLOC_SLOTS = ("osi_slot_360", "osi_slot_368", "osi_slot_372")
 ENTRY_IMAGES = set()  # names with a pipeline image (Pipeline fills it)
 # The pipeline's own heap for those slots (_wifi_malloc, _wifi_calloc, _wifi_zalloc): full-size,
@@ -129,7 +121,10 @@ HEAP_LO, HEAP_HI = 0x3100, 0x3f00
 # 0xd94; the NVS object is 0x1600..0x1a00; LAYOUT starts at 0x2000).
 # bufs[3..5] (0x2c80..0x3100; the pipeline uses bufs[0..2]) join them. The wave49 fixture's own
 # allocator window (0x100..0x580) stays free: a converted case runs under that allocator.
-HEAP_REGIONS = ((0x0e00, 0x1600), (0x1a00, 0x2000), (0x2c80, HEAP_HI))
+# g_wifi_nvs->band_mode lies past the fixture's NVS object, at 0x1600 + 1480 = 0x1bc8: the heap skips
+# that word (BAND_OFF), which pristine() sets to 1 (case_families/wave49.py gives the C3 argument).
+BAND_OFF = 0x1600 + 1480  # 0x1bc8; the heap regions stay 16-aligned around it
+HEAP_REGIONS = ((0x0e00, 0x1600), (0x1a00, BAND_OFF & ~0xf), (0x1bd0, 0x2000), (0x2c80, HEAP_HI))
 _HEAP = {}  # id(machine) -> cursor offset for the running step
 _IPC = {}   # id(machine) -> [(fn address, arg)] posted by the running step (esp_wifi_ipc_internal)
 _NAMES = {}  # id(machine) -> {address: function name} of the running image
@@ -192,12 +187,34 @@ def _install_heap():
         if id(machine) in _HEAP and callback in ALLOC_SLOTS:
             a0, a1 = cpu.reg_read(rvc.UC_RISCV_REG_A0), cpu.reg_read(rvc.UC_RISCV_REG_A1)
             size = a0 * a1 if callback == "osi_slot_368" else a0
-            if int.from_bytes(cpu.mem_read(W.RET_MAP[callback], 4), "little") == 0:
+            h = _HEAP[id(machine)]
+            n = h.step_allocs
+            h.step_allocs = n + 1
+            if int.from_bytes(cpu.mem_read(W.RET_MAP[callback], 4), "little") == 0 or (h.step_fail >> n) & 1:
                 cpu.reg_write(rvc.UC_RISCV_REG_A0, 0)   # allocation failure (in domain)
                 return
             off = _HEAP[id(machine)].alloc(size)
             cpu.mem_write(arena + off, bytes(_HEAP[id(machine)].blocks[off]))
             cpu.reg_write(rvc.UC_RISCV_REG_A0, arena + off)
+            return
+        if id(machine) in _HEAP and callback == "esp_crc8":
+            # the C3 ROM esp_crc8: CRC-8/MAXIM (reflected poly 0x8c, init 0) over a1 bytes at a0
+            a0, a1 = cpu.reg_read(rvc.UC_RISCV_REG_A0), cpu.reg_read(rvc.UC_RISCV_REG_A1)
+            machine.band_calls.append((callback, a0, a1))
+            cpu.reg_write(rvc.UC_RISCV_REG_A0, W._crc8_maxim(bytes(cpu.mem_read(a0, a1))) if a1 else 0)
+            return
+        if id(machine) in _HEAP and callback == "chm_get_band_from_chan":
+            machine.band_calls.append((callback, cpu.reg_read(rvc.UC_RISCV_REG_A0)))
+            cpu.reg_write(rvc.UC_RISCV_REG_A0, 1)   # pure on the C3: always 1 (2.4 GHz)
+            return
+        if id(machine) in _HEAP and callback == "esp_wifi_get_mode":
+            # returns its stub result; on ESP_OK it stores the Wi-Fi mode at *a0 (the chain's mode)
+            a0 = cpu.reg_read(rvc.UC_RISCV_REG_A0)
+            ret = int.from_bytes(cpu.mem_read(W.RET_MAP[callback], 4), "little")
+            machine.band_calls.append((callback, a0))
+            if ret == 0:
+                cpu.mem_write(a0, int(_HEAP[id(machine)].env.get("wifi_mode", 1)).to_bytes(4, "little"))
+            cpu.reg_write(rvc.UC_RISCV_REG_A0, ret)
             return
         if id(machine) in _HEAP and callback == TIME_SLOT:
             # esp_timer_get_time: monotonic microseconds, 100 us per read within a step; the gap
@@ -350,12 +367,17 @@ class Image:
             self._prev = (t, address)
         return hook
 
-    def run(self, args, memory, heap, gap_us=0):
+    def run(self, args, memory, heap, gap_us=0, extras=None):
         """Run one step; returns ((ret, arena, calls), heap cursor, [posted IPC entry names + args])."""
         self.captures, self.edges, self._prev = [], [], None
         self.returns, self._cur, self._pending = {}, {}, {}
         _HEAP[id(self.m)] = heap.copy()
         _HEAP[id(self.m)].now += gap_us
+        # x_alloc_fail: bit n fails the step's n-th allocation (any ALLOC_SLOTS callee), in domain
+        _HEAP[id(self.m)].step_allocs = 0
+        _HEAP[id(self.m)].step_fail = int((extras or {}).get("x_alloc_fail", 0))
+        if extras and "x_wifi_mode" in extras:
+            _HEAP[id(self.m)].env["wifi_mode"] = extras["x_wifi_mode"]
         _IPC[id(self.m)] = []
         _NAMES[id(self.m)] = self.addr_name
         try:
@@ -404,6 +426,7 @@ def pristine(image_dirs):
     for cb, slot in W.RET_MAP.items():
         o = slot - ARENA
         mem[o:o + 4] = (1 if cb in ALLOC_SLOTS else 0).to_bytes(4, "little")
+    mem[BAND_OFF:BAND_OFF + 4] = (1).to_bytes(4, "little")   # band mode: 1 on the C3
     for b in range(0x2800, 0x2800 + 6 * 0x180):
         mem[b] = 0
     return bytes(mem)
@@ -526,6 +549,8 @@ def choose_step(rng, entry, templates, ctx=None):
         results[cb] = values[0] if rng.random() < 0.85 else rng.choice(values)
     for cb in ALLOC_SLOTS:
         results[cb] = 1 if rng.random() < 0.99 else 0   # allocation failure is in domain (rate: search policy)
+    # the Wi-Fi mode esp_wifi_get_mode reports (app configuration; STA mostly), recorded per step
+    results["x_wifi_mode"] = ctx.setdefault("wifi_mode", 1 if rng.random() < 0.8 else rng.choice(WIFI_MODES))
     if entry == "esp_smartconfig_set_type_local":
         args = (rng.choice((0, 1, 2, 3)),)  # SC_TYPE_ESPTOUCH, _AIRKISS, _ESPTOUCH_AIRKISS, _ESPTOUCH_V2
         ctx["sc_type"] = args[0]
@@ -672,20 +697,40 @@ class Pipeline:
         self.root = pristine([work / e for e in self.images])
         self.syms, self.loaded, _ = elf_symbols(work / ENTRIES[0] / "retail.elf")
 
-    def replay_strict(self, chain):
+    def replay_strict(self, chain, fault_last=None):
         """Replay `chain` from the root checking every step is a legal event and every image is
-        unstubbed; returns (state, heap env, captures, edges) of the last step. Fail closed."""
+        unstubbed; returns (state, heap env, captures, edges) of the last step. Fail closed.
+        fault_last: the last step must fault (unmapped access) at exactly this "function+0xoff",
+        and only there (FAULT_TARGETS fault-outcome captures); state is then None."""
         state, bump, queue = self.root, Heap(), []
         caps, edges = [], []
         for i, step in enumerate(chain):
+            if fault_last is not None and i == len(chain) - 1:
+                img = self.images.get(step[0])
+                if img is None or img.stubbed_sc:
+                    raise ChainError(f"step {i}: {step[0]} has no unstubbed pipeline image")
+                check_event(bump.env, queue, step)
+                check_results(step)
+                consume_event(bump.env, step)
+                try:
+                    img.run(step[1], apply_step(state, step), bump, step[3].get("gap_us", 0), step[3])
+                except uc.UcError:
+                    pc = img.m.cpu.reg_read(rv.UC_RISCV_REG_PC)
+                    fn = max((a for a in img.addr_name if a <= pc), default=0)
+                    where = f"{img.addr_name.get(fn, '?')}+{pc - fn:#x}"
+                    if where != fault_last:
+                        raise ChainError(f"last step faults at {where}, not {fault_last}")
+                    return None, bump.env, list(img.captures), list(img.edges)
+                raise ChainError(f"last step does not fault (expected {fault_last})")
             img = self.images.get(step[0])
             if img is None:
                 raise ChainError(f"step {i}: {step[0]} has no pipeline image")
             if img.stubbed_sc:
                 raise ChainError(f"step {i}: {step[0]} image stubs archive bodies {img.stubbed_sc}")
             check_event(bump.env, queue, step)
+            check_results(step)
             consume_event(bump.env, step)
-            (ret, arena, _), bump, posted = img.run(step[1], apply_step(state, step), bump, step[3].get("gap_us", 0))
+            (ret, arena, _), bump, posted = img.run(step[1], apply_step(state, step), bump, step[3].get("gap_us", 0), step[3])
             note_lifecycle(bump.env, step, ret)
             queue.extend(posted)
             state, caps, edges = bytes(arena), list(img.captures), list(img.edges)
@@ -695,15 +740,20 @@ class Pipeline:
         """Fail-closed check of one stored capture: strict replay, then the `occurrence`-th entry
         of `target` in the last step must match the stored arena hash and argument registers."""
         chain = [step_from_json(j) for j in record["chain"]]
-        _, _, caps, _ = self.replay_strict(chain)
-        hits = [c for c in caps if c[0] == record["target"]]
+        _, _, caps, _ = self.replay_strict(chain, record.get("fault_at"))
+        # A record may capture at another body's entry (capture_target) and carry a free argument
+        # in "regs"; then the capture's own registers are "capture_regs".
+        target = record.get("capture_target", record["target"])
+        hits = [c for c in caps if c[0] == target]
         if record["occurrence"] >= len(hits):
-            raise ChainError(f"{record['target']}: occurrence {record['occurrence']} not reached")
+            raise ChainError(f"{target}: occurrence {record['occurrence']} not reached")
         _, snap, regs, _, _ = hits[record["occurrence"]]
         if hashlib.sha256(snap).hexdigest() != record["arena_sha256"]:
-            raise ChainError(f"{record['target']}: arena differs at the capture")
-        if [hex(r) for r in regs] != record["regs"]:
-            raise ChainError(f"{record['target']}: argument registers differ at the capture")
+            raise ChainError(f"{target}: arena differs at the capture")
+        if [hex(r) for r in regs] != record.get("capture_regs", record["regs"]):
+            raise ChainError(f"{target}: argument registers differ at the capture")
+        if "capture_target" in record:
+            return snap, [int(r, 16) for r in record["regs"]]
         return snap, regs
 
     def replay(self, chain, upto=None):
@@ -714,7 +764,7 @@ class Pipeline:
             img = self.images[step[0]]
             mem = apply_step(state, step)
             consume_event(bump.env, step)
-            (ret, arena, _), bump, posted = img.run(step[1], mem, bump, step[3].get("gap_us", 0))
+            (ret, arena, _), bump, posted = img.run(step[1], mem, bump, step[3].get("gap_us", 0), step[3])
             note_lifecycle(bump.env, step, ret)
             state, caps, edges = bytes(arena), list(img.captures), list(img.edges)
         return state, bump, caps, edges
@@ -726,6 +776,16 @@ class ChainError(Exception):
 
 PUBLIC_ENTRIES = {"esp_smartconfig_start_local", "esp_smartconfig_stop_local", "esp_smartconfig_set_type_local",
                   "esp_esptouch_set_timeout_local", "esp_smartconfig_fast_mode_local"}
+
+
+def check_results(step):
+    """Raise ChainError if a recorded stub result is not one the real callee can return
+    (EXTERNAL_RESULTS), or a recorded Wi-Fi mode is not a wifi_mode_t."""
+    for cb, v in step[3].items():
+        if cb in EXTERNAL_RESULTS and v not in EXTERNAL_RESULTS[cb]:
+            raise ChainError(f"{step[0]}: {cb} result {v:#x} is not one the callee returns")
+        if cb == "x_wifi_mode" and v not in WIFI_MODES:
+            raise ChainError(f"{step[0]}: Wi-Fi mode {v} out of range")
 
 
 def check_event(env, queue, step):
@@ -800,7 +860,7 @@ def search(pipe, targets, sites, iters, seed, max_len=24, checkpoint=None):
             img = pipe.images[step[0]]
             consume_event(bump.env, step)
             try:
-                (ret, arena, _), bump, posted = img.run(step[1], apply_step(state, step), bump, step[3].get("gap_us", 0))
+                (ret, arena, _), bump, posted = img.run(step[1], apply_step(state, step), bump, step[3].get("gap_us", 0), step[3])
                 note_lifecycle(bump.env, step, ret)
                 if any(name not in pipe.images for name, _ in posted):
                     raise ValueError(f"IPC post of a function with no pipeline image: {posted}")
@@ -901,15 +961,19 @@ def next_event(rng, env, templates, ctx):
     return rng.choices(options, w)[0][1]()
 
 
-def capture_record(pipe, chain, target, occurrence=0):
+def capture_record(pipe, chain, target, occurrence=0, fault_at=None):
     """The stored form of a capture: the `occurrence`-th entry of `target` in the last step of
-    `chain` (strict replay)."""
-    _, _, caps, _ = pipe.replay_strict(chain)
+    `chain` (strict replay). fault_at: the last step faults there, after the capture (a
+    FAULT_TARGETS fault-outcome case; verify requires the same fault)."""
+    _, _, caps, _ = pipe.replay_strict(chain, fault_at)
     hits = [c for c in caps if c[0] == target]
     _, snap, regs, _, _ = hits[occurrence]
-    return {"target": target, "chain": [step_json(s) for s in chain], "step": len(chain) - 1,
-            "occurrence": occurrence, "regs": [hex(r) for r in regs],
-            "arena_sha256": hashlib.sha256(snap).hexdigest()}
+    rec = {"target": target, "chain": [step_json(s) for s in chain], "step": len(chain) - 1,
+           "occurrence": occurrence, "regs": [hex(r) for r in regs],
+           "arena_sha256": hashlib.sha256(snap).hexdigest()}
+    if fault_at is not None:
+        rec["fault_at"] = fault_at
+    return rec
 
 
 def selftest(pipe, seed=1):
@@ -1086,6 +1150,8 @@ def convert(pipe, records, out_dir):
         t = r["target"]
         snap, regs = pipe.verify(r)
         args0, base_mem = next(iter(T.cases(t, ARENA, V.NVS, V.IC, V.case, base_only=True)))
+        if "capture_target" in r:
+            regs = [int(x, 16) for x in r["regs"]]
         arity = len(args0)
         why = [f"a{i} -> stack" for i, v in enumerate(regs[:arity]) if STACK[0] <= v < STACK[1]]
         why += window_pointers(snap, regs[:arity])[:4]
@@ -1114,6 +1180,9 @@ def convert(pipe, records, out_dir):
                 "regs": r["regs"], "arity": arity, "arena_sha256": r["arena_sha256"], "arena_diff": diff,
                 "ret_map": rets, "multi_valued": multi, "budget": r.get("budget"),
                 "pipeline_new_outcomes": r.get("new", [])}
+        for key in ("capture_target", "capture_regs", "occurrence_note", "provenance", "fault_at"):
+            if key in r:
+                case[key] = r[key]
         by_body.setdefault(t, []).append(case)
     out_dir.mkdir(parents=True, exist_ok=True)
     for t, cases in sorted(by_body.items()):
@@ -1169,7 +1238,8 @@ def fresh_case_edges(body, work):
 def prune(path, edges_path):
     """Keep only the stored cases the grader shows are needed: a case stays if it reaches an
     in-domain (site, outcome) edge that no other case of the body (the generic and searched
-    cases, then the stored cases already kept, richest first) reaches. `edges_path` is
+    cases, then the stored cases already kept, richest first) reaches, or if it is a fault-outcome
+    case (fault_at). `edges_path` is
     verify.py --case-edges output for this body (tools/regress.py --case-edges); the stored cases
     are the body's last cases (targets.sc_chain_cases runs last), and their arguments must match."""
     data = json.loads(path.read_text())
@@ -1184,7 +1254,9 @@ def prune(path, edges_path):
         if [a & 0xffffffff for a in rec["args"]] != [int(r, 16) for r in sc["regs"][:sc["arity"]]]:
             raise SystemExit(f"prune: {path.name}: case {first + i} does not match stored case {i}")
         mine.append((i, edges(rec)))
-    keep = []
+    # A fault-outcome case (fault_at; FAULT_TARGETS) is kept for its fault, which is not an edge.
+    keep = [i for i, _ in mine if "fault_at" in stored[i]]
+    mine = [m for m in mine if m[0] not in keep]
     while True:
         best = max(mine, key=lambda m: len(m[1] - covered), default=None)
         if best is None or not best[1] - covered:
@@ -1235,9 +1307,97 @@ def vendor_windows(paths, archives, window=16):
     return hits
 
 
+CMP_PROVENANCE = {
+    "argument": "free (peer header byte): header[3] of the ESP-Touch v2 header group, chosen by the sender",
+    "state_point": "sc_recv_completed entry. On the !had_bssid path sc_recv_completed writes nothing that "
+                   "sc_cmp_bssid_crc reads between its entry and the call at +0x7ba (decode-path "
+                   "non-interference below), so the state at the call equals the captured entry state.",
+    "read_set": "sc_cmp_bssid_crc loads (section-aware): pAPListHead and its nodes (+49, +84, +88); its "
+                "argument; g_change_ap (byte); lock_type+4; g_config_data -> cfg+0xa36 and cfg+0xaed; "
+                "SnifGlob/SC_TAG/g_osi_funcs_p for logging.",
+    "decode_path_non_interference": "sc_recv_completed 0x0..0xb2, .L108 (0x746..0x758), .L130 "
+                "(0x7b4..0x7ba), and sc_decode_data.part.0, memcmp, memcpy, esp_crc8 on that path, neither "
+                "read nor write g_change_ap, lock_type+4, cfg+0xa36 or cfg+0xaed. Their other writers are "
+                "the sync and lock writers (sc_is_sync_frame, ht40_scanning_sync_frame, "
+                "sc_recv_callback_broadcast, sc_recv_callback_ht40_ctrl, "
+                "sc_ht40_get_qos_auth_group_info), the session lifecycle (TOUCH_v2_init_glob / "
+                "TOUCH_v2_free_glob), sc_recv_completed's band-mode AUTO branch (infeasible on the C3) and "
+                "sc_cmp_bssid_crc itself.",
+    "approval": "coordinator, 2026-12-19 (sc_cmp_bssid_crc reclassified to cases; zero-BSSID relay AP)",
+}
+
+
+def cmp_bssid_records(pipe, iters, seed, max_len, per_chain=3):
+    """sc_cmp_bssid_crc cases (coordinator approval 2026-12-19): v2 chains whose relay AP and
+    frames use the all-zero BSSID (a peer may beacon as 00:00:00:00:00:00), captured at
+    sc_recv_completed's entry while the record's BSSID (cfg+0xaee) is still zero, so a decoded
+    header takes the !had_bssid call. The argument is free: the CRC-8 of each scanned BSSID (the
+    matching branches) and one value no scanned BSSID has."""
+    rng = random.Random(seed)
+    templates = frame_templates()
+    cd_off = W.LAYOUT["g_config_data"][1]
+    head_off = W.LAYOUT["pAPListHead"][1]
+    out, seen = [], set()
+    for it in range(iters):
+        ctx = {"bssid": bytes(6), "clean": True}
+        st = choose_step(rng, "esp_smartconfig_set_type_local", templates, ctx)
+        chain = [(st[0], (3,), st[2], st[3])]
+        ctx["sc_type"] = 3
+        chain.append(choose_step(rng, "esp_smartconfig_start_local", templates, ctx))
+        state, heap, n = pipe.root, Heap(), 0
+        for k in range(max_len):
+            if k >= len(chain):
+                step = next_event(rng, heap.env, templates, ctx)
+                if step is None:
+                    break
+                chain.append(step)
+            step = chain[k]
+            img = pipe.images[step[0]]
+            consume_event(heap.env, step)
+            try:
+                (ret, arena, _), heap, posted = img.run(step[1], apply_step(state, step), heap,
+                                                       step[3].get("gap_us", 0), step[3])
+            except (ValueError, uc.UcError):
+                break
+            note_lifecycle(heap.env, step, ret)
+            for j, (name, arg) in enumerate(posted):
+                forced = choose_step(rng, name, templates, ctx)
+                chain.insert(k + 1 + j, (name, (arg,), forced[2] if name != "sc_PackCallback" else [], forced[3], "ipc"))
+            occ = -1
+            for t, snap, regs, _, _ in img.captures:
+                if t != "sc_recv_completed":
+                    continue
+                occ += 1
+                cfg = int.from_bytes(snap[cd_off:cd_off + 4], "little")
+                if not (ARENA <= cfg < ARENA + ARENA_BYTES) or snap[cfg - ARENA + 0xaee:cfg - ARENA + 0xaf4] != bytes(6):
+                    continue
+                h = hashlib.sha256(snap).hexdigest()
+                if h in seen:
+                    continue
+                seen.add(h)
+                crcs, node = set(), int.from_bytes(snap[head_off:head_off + 4], "little")
+                node = int.from_bytes(snap[node - ARENA + 88:node - ARENA + 92], "little") if node else 0
+                while node and ARENA <= node < ARENA + ARENA_BYTES and len(crcs) < 16:
+                    crcs.add(W._crc8_maxim(bytes(snap[node - ARENA:node - ARENA + 6])))
+                    node = int.from_bytes(snap[node - ARENA + 88:node - ARENA + 92], "little")
+                other = next(b for b in range(256) if b not in crcs)
+                for b in sorted(crcs) + [other]:
+                    out.append({"target": "sc_cmp_bssid_crc", "capture_target": "sc_recv_completed",
+                                "chain": [step_json(x) for x in chain[:k + 1]], "step": k, "occurrence": occ,
+                                "capture_regs": [hex(r) for r in regs], "regs": [hex(b)],
+                                "arena_sha256": h, "provenance": CMP_PROVENANCE,
+                                "budget": {"seed": seed, "iteration": it, "iters": iters, "max_len": max_len, "step": k}})
+                n += 1
+            state = bytes(arena)
+            if n >= per_chain:
+                break
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("search", "selftest", "verify", "convert", "prune", "vendor-check"))
+    ap.add_argument("command", choices=("search", "selftest", "verify", "convert", "prune", "vendor-check",
+                                        "cmpcases"))
     ap.add_argument("--targets", help="search: JSON {body: {site_hex: [outcome_hex, ...]}}: one-way sites and the outcomes already covered")
     ap.add_argument("--iters", type=int, default=50)
     ap.add_argument("--seed", type=int, default=1)
@@ -1272,6 +1432,8 @@ def main(argv=None):
         return
     if a.command == "search" and not (a.targets and a.out):
         ap.error("search needs --targets and --out")
+    if a.command == "cmpcases" and not a.out:
+        ap.error("cmpcases needs --out")
     if a.command in ("verify", "convert") and not a.chains:
         ap.error(f"{a.command} needs --chains")
     sites = {}
@@ -1279,17 +1441,22 @@ def main(argv=None):
         spec = json.loads(Path(a.targets).read_text())
         sites = {t: {int(s, 16): {int(o, 16) for o in outs} for s, outs in d.items()} for t, d in spec.items()}
     with tempfile.TemporaryDirectory() as work:
-        targets = sorted(sites) or ["sc_wifi_scan_done"]
+        targets = sorted(sites) or (["sc_recv_completed"] if a.command == "cmpcases" else ["sc_wifi_scan_done"])
         if a.command in ("verify", "convert"):
             data = json.loads(a.chains.read_text())
             records = expand_records(data)
-            targets = sorted({r["target"] for r in records}) or ["sc_wifi_scan_done"]
+            targets = sorted({r.get("capture_target", r["target"]) for r in records}) or ["sc_wifi_scan_done"]
         pipe = Pipeline(Path(work), targets)
         stubbed = {e: img.stubbed_sc for e, img in pipe.images.items() if img.stubbed_sc}
         if stubbed:
             raise SystemExit(f"archive bodies stubbed in a pipeline image: {stubbed}")
         if a.command == "selftest":
             selftest(pipe, a.seed)
+            return
+        if a.command == "cmpcases":
+            records = cmp_bssid_records(pipe, a.iters, a.seed, a.max_len)
+            a.out.write_text(json.dumps({"kept": records}, indent=1))
+            print(f"cmpcases: {len(records)} records from {len({r['arena_sha256'] for r in records})} captures")
             return
         if a.command == "convert":
             convert(pipe, records, a.cases_dir)

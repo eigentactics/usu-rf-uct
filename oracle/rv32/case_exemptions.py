@@ -167,9 +167,17 @@ def classify(rules, insns, offset, seen):
 
 
 def one_way_sites(receipt):
-    """({site: outcomes seen} for one-way sites that need an exemption, beyond-domain sites)."""
-    beyond = {int(k, 16) for k in receipt.get("beyond_domain_sites", {})}
+    """({site: outcomes seen} for one-way sites that need an exemption, beyond-domain sites).
+
+    A beyond-domain site needs no exemption only when its in-domain outcomes and the outcomes only
+    labelled cases reached are both outcomes together (verify.py's domain_label.completes). A site
+    that only labelled cases reach, one way, still needs one (2026-12-19: KISS_Find_channel_end 0x10c,
+    reached only by out-of-table stub-result cases)."""
     edges = receipt.get("conditional_branch_edges", {})
+    beyond = set()
+    for k, v in receipt.get("beyond_domain_sites", {}).items():
+        if len(set(edges.get(k, [])) | set(v.get("outcomes", []))) == 2:
+            beyond.add(int(k, 16))
     missing = {int(k, 16): {int(v, 16) for v in vs} for k, vs in edges.items()
                if len(vs) != 2 and int(k, 16) >= 0 and int(k, 16) not in beyond}
     return missing, beyond

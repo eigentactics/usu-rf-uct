@@ -100,6 +100,10 @@ class ArchiveConfig:
         """Absolute [lo, hi) ranges where retail may execute (others are data)."""
         return None
 
+    def held(self, name):
+        """Base case indexes the verifier holds out of grading (targets): skipped, not counted."""
+        return ()
+
     def base_cases(self, name):
         return list(T.cases(name, ARENA, V.NVS, V.IC, V.case, base_only=True))
 
@@ -981,7 +985,10 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         corpus = []  # (base_index, args, memory, reads, called_slots[, overlay, ov_reads])
         index = 0
         base_faults = []
+        held = set(cfg.held(name))
         for bi, (args, memory) in enumerate(base):
+            if bi in held:
+                continue
             got = s.try_case(args, memory, index)
             if got is None:
                 if not cfg.overlay:

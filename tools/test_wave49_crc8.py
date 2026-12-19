@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 """wave49's esp_crc8 return models agree with the real C3 ROM esp_crc8.
 
-wave49_callbacks.TARGET_RETURN_MODEL computes esp_crc8 for TOUCH_Deal_with (opt-in
-per case through CRC8_MODEL) and sc_cmp_bssid_crc. Retail and C both call the same
+wave49_callbacks.crc8_rom computes esp_crc8 for every wave49 target. Retail and C both call the same
 stub, so a wrong model would leave the two runs identical and hide behind them.
 This runs the rev3 mask ROM body (esp_crc8 = 0x4004a3ee, executable in
 tools/rom-survey/rom_exec.json) through rom_image.call() on random buffers,
@@ -39,9 +38,6 @@ BUF = 0x3fc90000
 cpu = uc.Uc(uc.UC_ARCH_RISCV, uc.UC_MODE_RISCV32)
 cpu.mem_map(0x400000, 0x4000)                       # arena: esp_crc8's RET slot
 cpu.mem_map(BUF, 0x1000)
-cpu.mem_write(w.RET_MAP["esp_crc8"], w.CRC8_MODEL.to_bytes(4, "little"))
-touch = w.TARGET_RETURN_MODEL["TOUCH_Deal_with"]["esp_crc8"]
-bssid = w.TARGET_RETURN_MODEL["sc_cmp_bssid_crc"]["esp_crc8"]
 lengths = [0, 1, 2, 6, 7, 32, 255, 256, 300] + [rnd.randrange(0, 301) for _ in range(300)]
 for n in lengths:
     data = bytes([rnd.randrange(1, 256)]) + bytes(rnd.getrandbits(8) for _ in range(299))
@@ -49,11 +45,10 @@ for n in lengths:
     rom = r.call("esp_crc8", (BUF, n, *junk), data)[0]
     assert rom == w._crc8_maxim(data[:n]), ("_crc8_maxim", n, rom)
     cpu.mem_write(BUF, data)
-    assert touch(cpu, BUF, n) == rom, ("TOUCH_Deal_with", n)
-    assert bssid(cpu, BUF, n) == rom, ("sc_cmp_bssid_crc", n)
-# Without the opt-in marker the TOUCH_Deal_with model returns the RET slot unchanged.
+    assert w.crc8_rom(cpu, BUF, n) == rom, ("crc8_rom", n)
+# The model ignores the RET slot, including a retired CRC8_MODEL marker.
 cpu.mem_write(w.RET_MAP["esp_crc8"], (0x5a).to_bytes(4, "little"))
-assert touch(cpu, BUF, 6) == 0x5a
+assert w.crc8_rom(cpu, BUF, 0) == 0
 print("ok", len(lengths))
 """
 

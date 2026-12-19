@@ -29,6 +29,15 @@ class OneWaySites(unittest.TestCase):
         self.assertEqual(missing, {0x2c: {0x2e}})
         self.assertEqual(beyond, {0x32})
 
+    def test_site_reached_only_beyond_domain_one_way_needs_an_exemption(self):
+        # KISS_Find_channel_end 0x10c (2026-12-19): no in-domain case reaches the site; a labelled
+        # case reaches one outcome. In-domain plus labelled is still one outcome: keep the exemption.
+        receipt = {"conditional_branch_edges": {"0x10c": []},
+                   "beyond_domain_sites": {"0x10c": {"outcomes": ["0x110"], "reasons": ["stub result"]}}}
+        missing, beyond = case_exemptions.one_way_sites(receipt)
+        self.assertEqual(missing, {0x10c: set()})
+        self.assertEqual(beyond, set())
+
     def test_two_way_and_negative_sites_are_ignored(self):
         receipt = {"conditional_branch_edges": {"0x10": ["0x12", "0x20"], "-0x4": ["0x0"]}}
         self.assertEqual(case_exemptions.one_way_sites(receipt), ({}, set()))

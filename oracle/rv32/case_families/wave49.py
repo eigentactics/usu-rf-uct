@@ -349,6 +349,17 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         [(osi_ptr, pack("<I", osi_tbl)), (nvs_ptr, pack("<I", nvs_obj))]
         + [(osi_tbl + i * 4, pack("<I", w49.ADDR_MAP[f"osi_slot_{i * 4}"])) for i in range(128)]
     )
+    if name in ("TOUCH_Deal_with", "sc_recv_completed"):
+        # g_wifi_nvs->band_mode (+1480), the only g_wifi_nvs word these bodies branch on (TOUCH_Deal_with
+        # 0x10da/0x1382, sc_recv_completed 0x220), is 1 on the C3 on every path: NVS key 62 is
+        # registered with min = max = default = 1 (wifi_nvs_cfg_init) and wifi_nvs_load stores the
+        # default for any other stored value (0x10c `blt`, 0x114 `bltu` -> 0x23a); the only other
+        # writer, wifi_set_band_mode_process, is reached only from esp_wifi_set_band_mode, which
+        # rejects modes 2 and 3 on the C3 (0x4e `andi a5,s0,2` -> 0x102). Written last, over any fill.
+        _case = case
+
+        def case(args, writes=()):
+            return _case(args, [*writes, (nvs_obj + 1480, pack("<I", 1))])
     ccmp_ba = b"".join(pack("<I", w49.ADDR_MAP[f"sc_fp_{i * 4}"]) for i in range(16))
     ptr_globals = {
         "pAKGuideGlob", "pAkTrans", "pAkDiret", "pCHListHead", "pCHListTral",
@@ -1405,7 +1416,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # and yields the frames where the decoder does something new as cases: the
         # pre-state of each is _TouchModel's state after every earlier frame, which
         # evidence/sc-touch/chain_check.py proves equal to retail's own state
-        # carried frame to frame. esp_crc8 returns the ROM CRC-8 (CRC8_MODEL opt-in).
+        # carried frame to frame. esp_crc8 returns the ROM CRC-8 (modelled for every target).
         # Values are the retail .data ones: ET_Multicast_bssid 01:00:5e:13:13:13,
         # g_sync_min 512, g_sync_len_min 574, g_pwd_max_len 64; the band mode
         # (g_wifi_nvs+1480) is 1 (2.4 GHz only, the only band the C3 has) and

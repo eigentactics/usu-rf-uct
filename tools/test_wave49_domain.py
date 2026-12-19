@@ -21,6 +21,7 @@ import _needs  # noqa: E402  (public tree: tier skips, tools/_needs.py)
 _needs.guard_module(__name__)
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -76,12 +77,15 @@ for name in sorted(k for k, t in v.TARGETS.items() if t[3] == "wave49"):
             if lo < w49.ALLOC_END and lo + len(data) > w49.ALLOC_BASE:
                 in_alloc.append([name, i, hex(lo), len(data)])
 print(json.dumps(dict(total=total, cleared=cleared, labelled=labelled, in_alloc=in_alloc,
-                      beyond_osi=w49.BEYOND_OSI)))
+                      beyond_osi=w49.BEYOND_OSI, stub_returns=w49.STUB_RETURNS)))
 """
 
 UV = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4"]
 
 
+# Stub-result labels (targets._w49_stub_domain): "<callee> result 0x<v> is not one the callee returns".
+STUB_LABEL = re.compile(r"(\w+) result (0x[0-9a-f]+) is not one the callee returns")
+BAND_LABEL = re.compile(r"g_wifi_nvs band mode (0x[0-9a-f]+): 1 on the C3 \(PROOF-band-mode\.md\)")
 # Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
 ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
@@ -109,14 +113,33 @@ class Wave49Domain(unittest.TestCase):
         labelled = sorted((n, i) for n, i, why in self.scan["labelled"] if why == self.scan["beyond_osi"])
         self.assertEqual(cleared, labelled)
         other = [(n, i, why) for n, i, why in self.scan["labelled"] if why != self.scan["beyond_osi"]]
+        callers = json.loads((RV / "w49_stub_callers.json").read_text())
+        stub_reasons = set()
         for n, i, why in other:
             with self.subTest(case=(n, i)):
-                self.assertEqual(why, ARGUMENT_LABELS.get(n))
+                b = BAND_LABEL.fullmatch(why)
+                if b is not None:
+                    # targets._w49_stub_domain: band mode is 1 on the C3, for the bodies that read it
+                    self.assertIn(n, ("TOUCH_Deal_with", "sc_recv_completed"))
+                    self.assertNotEqual(int(b.group(1), 16), 1)
+                    stub_reasons.add(why)
+                    continue
+                m = STUB_LABEL.fullmatch(why)
+                if m is None:
+                    self.assertEqual(why, ARGUMENT_LABELS.get(n))
+                    continue
+                # targets._w49_stub_domain: a stub result the real callee cannot return, for a
+                # callee this body calls (C3 snowball 07 stub audit, tools/stub_retsets.py).
+                cb, value = m.group(1), int(m.group(2), 16)
+                self.assertIn(cb, self.scan["stub_returns"])
+                self.assertIn(cb, callers.get(n, []))
+                self.assertNotIn(value, self.scan["stub_returns"][cb])
+                stub_reasons.add(why)
         self.assertLessEqual(pre_init, set(map(tuple, self.scan["cleared"])))
         reasons = {why for _, _, why in self.scan["labelled"]}
         self.assertIn(REASON, reasons)
         # argument labels exist only where their searched cases do (generated pools)
-        self.assertLessEqual(reasons, {REASON, *ARGUMENT_LABELS.values()})
+        self.assertLessEqual(reasons, {REASON, *ARGUMENT_LABELS.values(), *stub_reasons})
         # The 73 shared and per-body NULL-adapter cases (2026-11-29 scan).
         self.assertEqual(len(cleared), 73)
 
