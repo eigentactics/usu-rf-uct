@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Review 27 rejections: none.
+#
+# History: the first proofs/ snapshot of PROOF-glob-null-rechecks.md (987fdd48 text) gave no graded
+# fault-outcome case. On that text alone, the four B sites (TOUCH_Init_guide_glob 0x64;
+# sc_init_sniffer_glob 0x34, 0x3e, 0x44) would have been rejected, because "it would fault first" is
+# not a basis by itself. The coordinator refreshed proofs/ to the 9bdb4263 text, which is
+# byte-identical to the c3-coex commit. That text cites FAULT_TARGETS case 12 for each body. I
+# replayed those cases and mutation-tested them (REVIEW.md B), so the sites are approved. If 9bdb4263
+# is not what gets merged, move the four B sites back here.

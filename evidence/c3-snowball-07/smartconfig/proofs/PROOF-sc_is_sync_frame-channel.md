@@ -55,10 +55,22 @@ The grader agrees: with every in-domain case, 0x292 goes only to 0x294 and 0x1b4
   before the frame is classified. `WDEV_RX_CTRL_CHANNEL_BYTE` is 10 (our C,
   `rate_helpers/wDev_ProcessRxSucData.c`, graded against retail). `wDev_SnifferRxData` then copies
   the rx_ctrl head into the packet it posts to the promiscuous callback without changing it.
-- **`wDevCtrl.channel` has one writer:** `wDev_SetCurChannel` (`wDevCtrl.channel = channel[0]`). In
-  the 13 pinned C3 Wi-Fi/PHY/BT archives its only reference is a call from `ic_set_current_channel`
-  (libpp), and that function's only reference is a call from `chm_set_current_channel` (libnet80211,
-  +0x64). Neither name is bound in the C3 ROM scripts.
+- **The AMPDU sniffer path is dead in the default build** (review 27, gap 2). Only two producers
+  post sniffer events (`pp_post(13, ...)`): `wDev_SnifferRxData` and `wDev_SnifferRxAmpdu`. The
+  second forwards a buffer whose channel byte the driver has not written. It is never reached:
+  `wDev_IndicateAmpdu` is ROM-bound (`esp32c3.rom.ld`) to a `ret` stub in both the rev3 and rev101
+  ROMs (rev0 is excluded by the minimum chip revision), no pinned archive calls it, and no ROM Wi-Fi
+  code reads its `pp_wdev_funcs` slot. (Our own `evidence/c3-snowball-07/strength/wdevslots/NO-CALLER.md`
+  records the same for `wDev_IndicateAmpdu`.)
+- **`wDevCtrl.channel` has one writer:** `wDev_SetCurChannel` (`wDevCtrl.channel = channel[0]`).
+  - Of all 17 pinned C3 archives (`sdk/c3-radio-archives.sha256`), only libpp references `wDevCtrl`;
+    a relocation scan of all 17 finds no other archive.
+  - `wDev_SetCurChannel`'s only reference is a call from `ic_set_current_channel` (libpp), and that
+    function's only reference is a call from `chm_set_current_channel` (libnet80211, +0x64).
+  - Review 27's store scan finds `wDev_SetCurChannel` the only store to the field.
+  - The ROM reaches `wDevCtrl` through `wDevCtrl_ptr` (set by `wdev_data_init`), not by symbol. In
+    the rev3 and rev101 ROMs, no function that loads `wDevCtrl_ptr` stores at +41..45 (review 27's
+    offset scan, `infeasible-review-27/reviewer/tools/storescan.py`).
 - **`chm_set_current_channel`** returns, logging "invalid channel", when `ch_num < 1 || ch_num > 14`,
   before it reaches `ic_set_current_channel`. It has eight callers, all in libnet80211:
   `chm_change_channel`, `chm_init`, `chm_return_home_channel`, `ftm_start_initiator_local`,
@@ -76,9 +88,9 @@ The grader agrees: with every in-domain case, 0x292 goes only to 0x294 and 0x1b4
 
 ## Residuals (stated, not counted)
 
-- A store to `wDevCtrl` through a base register already offset into it would not match the symbol
-  scan. The fields are written by name in every reconstructed libpp body that touches them, and no
-  ROM-bound C3 name writes `wDevCtrl`. The same residual class as review 05's g_osi_funcs_p scan.
+- ROM access to `wDevCtrl` goes through `wDevCtrl_ptr`. Review 27's offset scan of the rev3 and
+  rev101 ROMs (no store at +41..45 by any function that loads the pointer) closes that route. In the
+  archives the field's only store is `wDev_SetCurChannel` (review 27 store scan). Not open.
 - Section 3's last point relies on the promiscuous scan switching channels as `chm_start_op`
   operations, which reach `chm_set_current_channel` through `chm_change_channel`. If a scan could
   finish without switching away from channel 0, the zero-initialised value would survive. That cannot
@@ -94,6 +106,6 @@ riscv32-esp-elf-objdump -dr --disassemble=sc_is_sync_frame $A/libsmartconfig.a  
 riscv32-esp-elf-objdump -dr --disassemble=sc_recv_callback $A/libsmartconfig.a        # §2
 riscv32-esp-elf-objdump -dr --disassemble=sc_recv_callback_broadcast $A/libsmartconfig.a
 riscv32-esp-elf-objdump -dr --disassemble=chm_set_current_channel $A/libnet80211.a    # §3
-for a in $A/*.a; do riscv32-esp-elf-objdump -dr $a | grep -n "wDev_SetCurChannel\|ic_set_current_channel"; done
+for a in $(awk '{print $2}' sdk/c3-radio-archives.sha256); do riscv32-esp-elf-objdump -dr $IDF_PATH/$a | grep -n "wDevCtrl\|wDev_SetCurChannel\|ic_set_current_channel"; done
 grep -n "channel: 4" $IDF_PATH/components/esp_wifi/include/local/esp_wifi_types_native.h
 ```
