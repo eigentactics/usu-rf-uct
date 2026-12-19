@@ -634,6 +634,110 @@ static esp_err_t reach_targeted(const wifi_config_t *station, const uint8_t ap[6
 }
 #endif
 
+#ifdef C3_TXOP_WORKLOADS
+#include "esp_now.h"
+/* Coordinator-approved group D (libpp TXOP/AMPDU/aging/retry limit, 2026-12-19). Uplink IPv4/UDP frames
+ * to the rig AP's own address (TEST-NET-1 addresses, discard port): ieee80211_classify takes the TID
+ * from the IPv4 TOS byte, so TOS 0xa0 and 0xe0 put them on AC_VI and AC_VO, whose EDCA TXOP limit is
+ * nonzero. Retry exhaustion: a handful of unencrypted ESP-NOW frames to the rig AP's address only,
+ * sent on channel 6 while the AP is on the home channel, so nothing acknowledges them. */
+static unsigned reach_uplink_ip(const uint8_t ap[6], const uint8_t mac[6], uint8_t tos, unsigned count, unsigned ms,
+                                uint16_t payload)
+{
+    static uint8_t frame[14 + 20 + 8 + 1200];
+    if (payload > 1200) {
+        payload = 1200;
+    }
+    uint16_t ip_len = (uint16_t)(20 + 8 + payload);
+    memset(frame, 0, sizeof frame);
+    memcpy(frame, ap, 6);
+    memcpy(frame + 6, mac, 6);
+    frame[12] = 0x08;
+    frame[13] = 0x00;
+    uint8_t *ip = frame + 14;
+    static const uint8_t src[4] = {192, 0, 2, 2}, dst[4] = {192, 0, 2, 1};
+    ip[0] = 0x45; ip[1] = tos; ip[2] = ip_len >> 8; ip[3] = ip_len & 0xff;
+    ip[6] = 0x40; ip[8] = 64; ip[9] = 17;
+    memcpy(ip + 12, src, 4); memcpy(ip + 16, dst, 4);
+    uint32_t sum = 0;
+    for (int i = 0; i < 20; i += 2) {
+        sum += (uint32_t)(ip[i] << 8 | ip[i + 1]);
+    }
+    while (sum >> 16) {
+        sum = (sum & 0xffff) + (sum >> 16);
+    }
+    ip[10] = (uint8_t)(~sum >> 8); ip[11] = (uint8_t)~sum;
+    uint8_t *udp = ip + 20;
+    udp[0] = 0x27; udp[1] = 0x10;  /* source port 10000 */
+    udp[3] = 9;                    /* discard */
+    udp[4] = (uint8_t)((8 + payload) >> 8); udp[5] = (uint8_t)(8 + payload);
+    memcpy(udp + 8, "c3-reach-txop", 13);
+    unsigned sent = 0;
+    TickType_t start = xTaskGetTickCount();
+    for (unsigned i = 0; i < count; i++) {
+        sent += esp_wifi_internal_tx(WIFI_IF_STA, frame, (uint16_t)(14 + ip_len)) == 0;
+        if (i % 4 == 3) {
+            vTaskDelay(1);
+        }
+        if (xTaskGetTickCount() - start > pdMS_TO_TICKS(ms)) {
+            break;
+        }
+    }
+    return sent;
+}
+
+static volatile unsigned txop_now_ok, txop_now_fail;
+static void txop_now_sent(const esp_now_send_info_t *info, esp_now_send_status_t status)
+{
+    (void)info;
+    if (status == ESP_NOW_SEND_SUCCESS) {
+        txop_now_ok++;
+    } else {
+        txop_now_fail++;
+    }
+}
+
+static esp_err_t reach_txop(const uint8_t ap[6], const uint8_t mac[6])
+{
+    /* 1: AC_VI and AC_VO bursts (TXOP). */
+    static const struct { uint8_t tos; const char *name; } acs[] = {{0xa0, "vi"}, {0xe0, "vo"}};
+    for (unsigned i = 0; i < 2; i++) {
+        unsigned up = reach_uplink_ip(ap, mac, acs[i].tos, 600, 2000, 600);
+        printf("CANDINFO reach txop %s uplink=%u\n", acs[i].name, up);
+    }
+    /* 2: a sustained burst on one TID, so the station opens a TX block-ack session (AMPDU). */
+    unsigned up = reach_uplink_ip(ap, mac, 0x00, 1500, 3000, 1200);
+    printf("CANDINFO reach txop ampdu uplink=%u\n", up);
+    vTaskDelay(pdMS_TO_TICKS(500));
+    /* 3: frame aging: 1 Mbps fixed while a backlog is queued faster than it can drain. */
+    REACH_SOFT(esp_wifi_internal_set_fix_rate(WIFI_IF_STA, true, WIFI_PHY_RATE_1M_L), "txop fixrate 1M");
+    up = reach_uplink_ip(ap, mac, 0x00, 400, 1500, 1200);
+    vTaskDelay(pdMS_TO_TICKS(4000));
+    REACH_SOFT(esp_wifi_internal_set_fix_rate(WIFI_IF_STA, false, WIFI_PHY_RATE_MCS0_LGI), "txop fixrate off");
+    printf("CANDINFO reach txop aging uplink=%u\n", up);
+    /* 4: retry exhaustion: ESP-NOW to the rig AP's address on channel 6 (the AP is on the home channel). */
+    REACH_CHECK(esp_wifi_disconnect(), "txop disconnect");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_channel(6, WIFI_SECOND_CHAN_NONE), "txop channel 6");
+    REACH_CHECK(esp_now_init(), "txop now init");
+    REACH_CHECK(esp_now_register_send_cb(txop_now_sent), "txop now send cb");
+    esp_now_peer_info_t peer = {.channel = 6, .ifidx = WIFI_IF_STA, .encrypt = false};
+    memcpy(peer.peer_addr, ap, 6);
+    REACH_CHECK(esp_now_add_peer(&peer), "txop now add peer");
+    txop_now_ok = txop_now_fail = 0;
+    static const uint8_t body[8] = "c3-txop";
+    for (int i = 0; i < 5; i++) {
+        REACH_SOFT(esp_now_send(ap, body, sizeof body), "txop now send");
+        vTaskDelay(pdMS_TO_TICKS(300));
+    }
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    printf("CANDINFO reach txop retry-limit ok=%u fail=%u\n", txop_now_ok, txop_now_fail);
+    REACH_CHECK(esp_now_del_peer(ap), "txop now del peer");
+    REACH_CHECK(esp_now_deinit(), "txop now deinit");
+    return reach_reconnect_retry("txop reconnect");
+}
+#endif
+
 esp_err_t reach_sta_workloads(const wifi_config_t *station)
 {
     const uint8_t *ap = station->sta.bssid;
@@ -670,6 +774,11 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
 #ifdef C3_TARGETED_WORKLOADS
     if (err == ESP_OK) {
         err = reach_targeted(station, ap, mac);
+    }
+#endif
+#ifdef C3_TXOP_WORKLOADS
+    if (err == ESP_OK) {
+        err = reach_txop(ap, mac);
     }
 #endif
 #endif

@@ -100,6 +100,7 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     $<$<BOOL:${C3_TARGETED_WORKLOADS}>:C3_TARGETED_WORKLOADS>
     $<$<BOOL:${C3_ESPNOW_SWEEP}>:C3_ESPNOW_SWEEP>
     $<$<BOOL:${C3_PS_WORKLOADS}>:C3_PS_WORKLOADS>
+    $<$<BOOL:${C3_TXOP_WORKLOADS}>:C3_TXOP_WORKLOADS>
     $<$<BOOL:${C3_LIGHT_SLEEP}>:C3_LIGHT_SLEEP>)
 if(C3_PHY_CAL)
     # nvs_flash.h for the PHY calibration-storage setup (evidence/c3-snowball-08/libphy).
