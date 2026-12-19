@@ -799,3 +799,26 @@ The 4 libcore bodies (`libcore-stubs/audit.json`). The stub results they consume
 
 Every credited branch tests one of those results, a global or entry state, never a callee's
 out-parameter (`osi_nvs_open`'s handle is only stored). **No labels, no lowerings, no change.**
+
+## libespnow stub audit (wave48): libespnow stays complete (2026-12-19)
+
+The libwapi pilot's method, applied to libespnow (`libespnow-stubs/`).
+- **Impossible results:** 22 of the 51 bodies consumed stub results the real callee cannot return,
+  mostly the `esp_now_*` wrappers fed 1, 2 or -1 by `mt_*` callees that return 0 or an
+  ESP_ERR_ESPNOW_* code. In 13 bodies, the credit of 46 arms rested only on such cases
+  (`dependence-returns.json`; `stubdyn.py` records what a stub actually returns, a0 after the stub,
+  because wave48's sequence models rewrite their result slots).
+- **Labels and twins:** `wave48_callbacks.STUB_RETURNS` (24 exact sets) and `targets._w48_stub_domain`
+  label such cases beyond domain, each with an in-domain twin. A twin keeps the impossible value's
+  zero-ness, so an error path keeps a real error code.
+- **Real-result cases:** two `mt_send` cases use the vendor-action results 0x3002 and 0x3012.
+- **What remains:** the regrade recovers every arm except four, which the real callees make
+  infeasible (`PROOF-infeasible-4.md`):
+  - `esp_now_deinit` 0xc6 -> 0xd0 (`mt_deinit` only returns 0);
+  - `mt_send` 0x10e -> 0x112 (the vendor-action send never returns -1);
+  - `mt_set_peer_rate_config` 0x134 -> 0x184 and site 0x184 (the band is always 1).
+- **Review:** independent review 31 (`infeasible-review-31/`) approved all four, rejected none, and
+  derived the same return sets. The four sites are in `tools/infeasible_sites.json`.
+- **Result:** coverage `esp_now_deinit` 3/8, `mt_send` 10/15 and `mt_set_peer_rate_config` 36/52
+  (literal), all three strong. **No lowering: libespnow stays complete.** 51 receipts are
+  re-recorded. The never-executed ratchet is unchanged (it counts exemption-table sites).

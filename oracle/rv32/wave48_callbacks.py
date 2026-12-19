@@ -273,3 +273,36 @@ def observe(machine, callback, arena, cpu, rv_mod):
         return
     if callback in RET_MAP:
         cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]))
+
+# Results the real callees return (tools/stub_retsets.py over the pinned retail archives,
+# libespnow stub audit, evidence/c3-snowball-08/libespnow-stubs): exact sets (no load, entry or
+# indirect marker) of callees whose result the caller reads. targets._w48_stub_domain labels a case
+# beyond domain when a body calls one of these with a result outside its set (a slot holding one
+# of the sequence-model tags above is the model's, not a result, and is not checked).
+STUB_RETURNS = {
+    "chm_get_band_from_chan": frozenset({0x1}),
+    "ieee80211_mt_key_is_mask": frozenset({0x0, 0x1}),
+    "ieee80211_mt_key_is_mask_zero": frozenset({0x0, 0x1}),
+    "ieee80211_send_action_vendor_spec": frozenset({0x0, 0x101, 0x3002, 0x3004, 0x3012}),
+    "mt_add_peer": frozenset({0x0, 0x3066, 0x3067, 0x3068, 0x306b}),
+    "mt_deinit": frozenset({0x0}),
+    "mt_fetch_peer": frozenset({0x0, 0x3066, 0x3069}),
+    "mt_get_peer_num": frozenset({0x0, 0x3066}),
+    "mt_get_user_oui": frozenset({0x0, 0x3066}),
+    "mt_get_version": frozenset({0x0, 0x3066}),
+    "mt_init": frozenset({0x0, 0x306a}),
+    "mt_is_peer_exist": frozenset({0x0, 0x1}),
+    "mt_register_recv_cb": frozenset({0x0, 0x306a}),
+    "mt_register_send_cb": frozenset({0x0, 0x306a}),
+    "mt_send": frozenset({0x0, 0x101, 0x3002, 0x3004, 0x3012, 0x3066, 0x3067, 0x3069, 0x306a, 0x306c, 0x306d}),
+    "mt_set_lmk": frozenset({0x0, 0x3068}),
+    "mt_set_pmk": frozenset({0x0, 0x3066}),
+    "mt_set_user_oui": frozenset({0x0}),
+    "mt_set_wake_window": frozenset({0x0}),
+    "pp_unregister_tx_cb": frozenset({0x0, 0x1}),
+    "register_ieee80211_action_vendor_get_key_cb": frozenset({0x0, 0xffffffff}),
+    "register_ieee80211_action_vendor_spec_cb": frozenset({0x0, 0xffffffff}),
+    "wifi_init_completed": frozenset({0x0, 0x1}),
+    "wifi_sta_restore_default_mac": frozenset({0x0, 0x3005}),
+}
+MODEL_TAGS = frozenset({ALLOC_SEQ_TAG >> 16, FETCH_SEQ_TAG >> 16, CALLBITS_TAG >> 16, PEERFILL_TAG >> 16})

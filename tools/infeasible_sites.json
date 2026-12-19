@@ -119,6 +119,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-02, 2026-12-17",
         "reviewed": "2026-12-17",
         "review_notes": "Reviewer re-derived the classification from the site list before reading the proofs: agrees at every site. Approved under the amended domain (write-once registration: a first esp_wifi_init with a custom table would stay live), now in the entry's contract."
+      },
+      {
+        "archive": "libespnow.a",
+        "evidence": "evidence/c3-snowball-08/libespnow-stubs/PROOF-infeasible-4.md; evidence/c3-snowball-08/libespnow-stubs/infeasible-review-31/",
+        "author": "agent/c3-reach",
+        "reviewer": "independent review 31",
+        "reviewed": "2026-12-19",
+        "site": "0xc6",
+        "argument": "bnez a0 right after the call to mt_deinit (0xbc; only mv s0,a0 in between, reached only by fall-through). Retail mt_deinit's only ret (0x1fa) follows li a0,0; its other four exits are self-jumps (the HANG_TARGETS hangs). So a0 is 0 and the 0xd0 arm is infeasible.",
+        "review_notes": "Review 31 derived {0} independently (one ret at 0x1fa after li a0,0; j . at 0x98/0x128/0x176/0x1bc, symtab-checked); no clobber; no ROM binding, weak symbol, --wrap or IDF definition."
       }
     ],
     "esp_now_del_peer": [
@@ -1813,6 +1823,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-02, 2026-12-17",
         "reviewed": "2026-12-17",
         "review_notes": "Reviewer re-derived the classification from the site list before reading the proofs: agrees at every site. Approved under the amended domain (write-once registration: a first esp_wifi_init with a custom table would stay live), now in the entry's contract."
+      },
+      {
+        "archive": "libespnow.a",
+        "evidence": "evidence/c3-snowball-08/libespnow-stubs/PROOF-infeasible-4.md; evidence/c3-snowball-08/libespnow-stubs/infeasible-review-31/",
+        "author": "agent/c3-reach",
+        "reviewer": "independent review 31",
+        "reviewed": "2026-12-19",
+        "site": "0x10e",
+        "argument": "bne a0,-1 after ieee80211_send_action_vendor_spec (0xf8): the 0x112 arm needs the result -1. The callee returns construct's non-zero result {0x101, 0x3004} or tail-calls ieee80211_post_hmac_tx {0, 0x3002, 0x3012}: never -1.",
+        "review_notes": "Review 31: return set {0, 0x101, 0x3002, 0x3004, 0x3012}, constants only with no pass-through; no clobber between 0xfc and 0x112; no C3 ROM binding for send/construct/post_hmac_tx; 5 control mutants all caught."
       }
     ],
     "mt_send_cb": [
@@ -2019,6 +2039,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-02, 2026-12-17",
         "reviewed": "2026-12-17",
         "review_notes": "Reviewer re-derived the classification from the site list before reading the proofs: agrees at every site. Approved under the amended domain (write-once registration: a first esp_wifi_init with a custom table would stay live), now in the entry's contract."
+      },
+      {
+        "archive": "libespnow.a",
+        "evidence": "evidence/c3-snowball-08/libespnow-stubs/PROOF-infeasible-4.md; evidence/c3-snowball-08/libespnow-stubs/infeasible-review-31/",
+        "author": "agent/c3-reach",
+        "reviewer": "independent review 31",
+        "reviewed": "2026-12-19",
+        "site": "0x134",
+        "argument": "bne a0,a4 with a4 = 1 (0x12a) on chm_get_band_from_chan's result (call at 0x106; only a3-a5 written in between). chm_get_band_from_chan is li a0,1; ret on the C3 (review 29 (A)), so the 0x184 arm is infeasible.",
+        "review_notes": "Review 31 confirmed chm_get_band_from_chan = li a0,1; ret (only definition, no C3 ROM binding), agreeing with review 29 (A)."
+      },
+      {
+        "archive": "libespnow.a",
+        "evidence": "evidence/c3-snowball-08/libespnow-stubs/PROOF-infeasible-4.md; evidence/c3-snowball-08/libespnow-stubs/infeasible-review-31/",
+        "author": "agent/c3-reach",
+        "reviewer": "independent review 31",
+        "reviewed": "2026-12-19",
+        "site": "0x184",
+        "argument": "Reached only through 0x134's infeasible arm (the instruction before it is j 0x140; no other relocation references it), so neither arm (0x188, 0x18e) executes: never executed in domain.",
+        "review_notes": "Review 31: rela and label scan show no other reference to .L473; approved infeasible (site never executed)."
       }
     ],
     "mt_set_pmk": [

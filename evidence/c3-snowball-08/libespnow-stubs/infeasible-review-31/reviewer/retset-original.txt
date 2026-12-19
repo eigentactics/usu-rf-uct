@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+  mt_deinit: defined in espnow/manatick.o (nm type T), 163 insns
+  mt_deinit: reached 163/163 insns; hang self-jumps at ['0x1bc', '0x1bc', '0x176', '0x176', '0x128', '0x98']; ret a0 set ['0']; tail calls []
+RETURN SET mt_deinit: 0x0
+  ieee80211_send_action_vendor_spec: defined in net/ieee80211_action_vendor.o (nm type T), 15 insns
+  ieee80211_send_action_vendor_spec: reached 15/15 insns; hang self-jumps at []; ret a0 set ['call:ieee80211_construct_action_vendor_spec']; tail calls ['ieee80211_post_hmac_tx']
+  ieee80211_construct_action_vendor_spec: defined in net/ieee80211_action_vendor.o (nm type T), 310 insns
+  ieee80211_construct_action_vendor_spec: reached 310/310 insns; hang self-jumps at []; ret a0 set ['0', '12292', '257']; tail calls []
+  ieee80211_post_hmac_tx: defined in net/ieee80211_output.o (nm type T), 29 insns
+  ieee80211_post_hmac_tx: reached 29/29 insns; hang self-jumps at []; ret a0 set ['0', '12290', '12306']; tail calls []
+RETURN SET ieee80211_send_action_vendor_spec: 0x0, 0x101, 0x3002, 0x3004, 0x3012
+  chm_get_band_from_chan: defined in net/wl_chm.o (nm type T), 2 insns
+  chm_get_band_from_chan: reached 2/2 insns; hang self-jumps at []; ret a0 set ['1']; tail calls []
+RETURN SET chm_get_band_from_chan: 0x1
+  mt_send: defined in espnow/manatick.o (nm type T), 106 insns
+  mt_send: reached 106/106 insns; hang self-jumps at []; ret a0 set ['12390', '12391', '12393', '12394', '12396', '12397', 'call:ieee80211_send_action_vendor_spec']; tail calls []
+  ieee80211_send_action_vendor_spec: defined in net/ieee80211_action_vendor.o (nm type T), 15 insns
+  ieee80211_send_action_vendor_spec: reached 15/15 insns; hang self-jumps at []; ret a0 set ['call:ieee80211_construct_action_vendor_spec']; tail calls ['ieee80211_post_hmac_tx']
+  ieee80211_construct_action_vendor_spec: defined in net/ieee80211_action_vendor.o (nm type T), 310 insns
+  ieee80211_construct_action_vendor_spec: reached 310/310 insns; hang self-jumps at []; ret a0 set ['0', '12292', '257']; tail calls []
+  ieee80211_post_hmac_tx: defined in net/ieee80211_output.o (nm type T), 29 insns
+  ieee80211_post_hmac_tx: reached 29/29 insns; hang self-jumps at []; ret a0 set ['0', '12290', '12306']; tail calls []
+RETURN SET mt_send: 0x0, 0x101, 0x3002, 0x3004, 0x3012, 0x3066, 0x3067, 0x3069, 0x306a, 0x306c, 0x306d

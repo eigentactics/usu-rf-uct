@@ -180,6 +180,11 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                                  (gmt_addr + 56, pack("<I", 0x00320019))]))
         for result in (257, -1, 0x3004, 0x3005, 256, 258, -2, 5):
             extra.append(_send(result=result))
+        # libespnow stub audit: results retail ieee80211_send_action_vendor_spec really returns above
+        # ESP_ERR_NO_MEM other than 0x3004 (the 0x120 -> 0x5c arm); the out-of-set ones above are
+        # labelled beyond domain (targets._w48_stub_domain).
+        for result in (0x3002, 0x3012):
+            extra.append(_send(result=result))
     if name == "esp_now_set_peer_rate_config":
         extra.append(((bufs[0], 0), []))
         extra.append(((0, bufs[1]), []))

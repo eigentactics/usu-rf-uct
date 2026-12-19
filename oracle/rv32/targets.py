@@ -434,9 +434,9 @@ FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name: its family's cases, then any standing fuzzer-found cases
     (oracle/rv32/fuzz_cases/<name>.json), each a sparse byte diff on one of those cases."""
-    if TARGETS[name][3] == "wave47" and not (base_only or mesh_base_only):
-        # libwapi stub audit: label out-of-table stub results, then their in-domain twins.
-        stub = _w47_stub_domain(name, arena)
+    if TARGETS[name][3] in ("wave47", "wave48") and not (base_only or mesh_base_only):
+        # libwapi/libespnow stub audits: label out-of-table stub results, then their in-domain twins.
+        stub = (_w47_stub_domain if TARGETS[name][3] == "wave47" else _w48_stub_domain)(name, arena)
         yield from map(stub, _cases_with_fuzz(name, arena, nvs, ic, case, mesh_base_only, base_only))
         yield from stub.twins
         return
@@ -471,6 +471,45 @@ def _w47_stub_domain(name, arena):
         for cb, off, _ in bad:
             real = 0 if 0 in w47.STUB_RETURNS[cb] else min(w47.STUB_RETURNS[cb])
             mem[off:off + 4] = real.to_bytes(4, "little")
+        twin = CaseMemory(bytes(mem))
+        twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
+        twins.append((args, twin))
+        cb, _, v = bad[0]
+        return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+    label.twins = twins
+    return label
+
+
+def _w48_stub_domain(name, arena):
+    """As _w47_stub_domain, for wave48 (libespnow): label a case beyond domain when its body calls a
+    stub (w48_stub_callers.json) whose result is not one the real callee returns
+    (wave48_callbacks.STUB_RETURNS), naming the stub and the value; a slot holding a sequence-model tag
+    (wave48_callbacks.MODEL_TAGS) is the model's and is not checked. Each labelled case gets an
+    in-domain twin with real results, yielded after the body's other cases: an impossible non-zero
+    result becomes the callee's smallest real non-zero result (an error stays an error), an impossible
+    zero its smallest real result."""
+    import json
+    from pathlib import Path
+    import domain_label
+    import wave48_callbacks as w48
+    called = json.loads((Path(__file__).resolve().parent / "w48_stub_callers.json").read_text()).get(name, [])
+    checks = [(cb, w48.RET_MAP[cb] - arena) for cb in called if cb in w48.STUB_RETURNS]
+    twins = []
+
+    def label(item):
+        args, memory = item
+        if not checks or domain_label.reason_of(memory):
+            return item
+        bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
+        bad = [b for b in bad if b[2] >> 16 not in w48.MODEL_TAGS and b[2] not in w48.STUB_RETURNS[b[0]]]
+        if not bad:
+            return item
+        mem = bytearray(memory)
+        for cb, off, v in bad:
+            real = w48.STUB_RETURNS[cb]
+            nonzero = [r for r in real if r]
+            pick = min(nonzero) if v and nonzero else min(real)
+            mem[off:off + 4] = pick.to_bytes(4, "little")
         twin = CaseMemory(bytes(mem))
         twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
         twins.append((args, twin))

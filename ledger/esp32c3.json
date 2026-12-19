@@ -42319,7 +42319,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_now_deinit.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "4/8",
+      "branch_coverage": "3/8",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_now_deinit.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
@@ -42329,7 +42329,8 @@
         "0x36",
         "0x3c",
         "0x86",
-        "0x8c"
+        "0x8c",
+        "0xc6"
       ]
     },
     "esp_now_del_peer": {
@@ -43274,13 +43275,14 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_send.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "11/15",
+      "branch_coverage": "10/15",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_send.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_send.json",
       "promoted": "2026-12-06 c3-reach-04: candidate -> whole: coverage observation in c3-reach-04/espnow-20261206T223903 (2026-12-06), caller esp_now_send",
       "infeasible_sites": [
+        "0x10e",
         "0x32",
         "0x38",
         "0xbe",
@@ -43344,15 +43346,17 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c; 0 remaining exec sections in libespnow.a.",
       "evidence": "evidence/gemini-trial-01-wave48-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "38/52",
+      "branch_coverage": "36/52",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mt_set_peer_rate_config.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/mt_set_peer_rate_config.json",
       "promoted": "2026-12-06 c3-reach-07: candidate -> whole: coverage observation in c3-reach-07/espnow-sweep-20261207T001457 (2026-12-07), caller esp_now_set_peer_rate_config",
       "infeasible_sites": [
+        "0x134",
         "0x14a",
         "0x152",
+        "0x184",
         "0x1a6",
         "0x1ae",
         "0x1ee",

@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+libespnow.a(espnow.o) esp_now_deinit 0xc6->0xd0
+libespnow.a(manatick.o) mt_send 0x10e->0x112
+libespnow.a(manatick.o) mt_set_peer_rate_config 0x134->0x184
+libespnow.a(manatick.o) mt_set_peer_rate_config 0x184 (both arms: 0x184->0x188, 0x184->0x18e)

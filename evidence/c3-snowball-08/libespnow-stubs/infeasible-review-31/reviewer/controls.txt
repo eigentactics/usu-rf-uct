@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Instruction encodings removed (no retail bytes tracked): offset and mnemonic only; see REGENERATE.md.
+### M1: post_hmac_tx 0x44 li a5,0 -> li a5,-1 (pp_post==0 path returns -1)
+  44:	li	a5,-1
+RETURN SET ieee80211_send_action_vendor_spec: -1, 0x0, 0x101, 0x3002, 0x3004, 0x3012
+### M2: mt_deinit 0x1f6 li a0,0 -> li a0,1
+ 1f6:	li	a0,1
+RETURN SET mt_deinit: 0x1
+### M3: chm_get_band_from_chan li a0,1 -> li a0,2
+   0:	li	a0,2
+RETURN SET chm_get_band_from_chan: 0x2
+### M4: construct 0xb0 li a0,257 -> li a0,-1 (alloc-failure path)
+  b0:	li	a0,-1
+RETURN SET ieee80211_send_action_vendor_spec: -1, 0x0, 0x3002, 0x3004, 0x3012
+### M5: post_hmac_tx 0x44 li a5,0 -> mv a5,a0 (pass pp_post's result through on the pp_post==0 arm)
+  44:	mv	a5,a0
+  ieee80211_post_hmac_tx: reached 29/29 insns; hang self-jumps at []; ret a0 set ['12290', '12306', 'call:pp_post']; tail calls []
+  pp_post: no definition in given objects
+RETURN SET ieee80211_send_action_vendor_spec: 0x0, 0x101, 0x3002, 0x3004, 0x3012, UNRESOLVED(call:pp_post)

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# infeasible-review-31 reviewer verdicts, written BEFORE reading proofs/ (2026-12-19)
+# archives: libespnow.a 5e122758...c620c226, libnet80211.a ce1d11b7...36791290
+esp_now_deinit 0xc6->0xd0 (bnez a0 after mt_deinit): APPROVE infeasible. mt_deinit has one ret (0x1fa) with li a0,0 at 0x1f6; four other exits are self-jumps j . at 0x98/0x128/0x176/0x1bc (reloc targets .L141-.L144 == own address). No tail calls. a0 at 0xc6 is mt_deinit's a0 (mv s0,a0 only); .L44 only referenced by 0xc6. Sole definition (manatick.o T, GLOBAL), no ROM/ld binding on C3.
+mt_send 0x10e->0x112 (a0 == -1 arm): APPROVE infeasible. ieee80211_send_action_vendor_spec = construct (nonzero returned directly) | tail call ieee80211_post_hmac_tx. construct returns {0,0x101,0x3004} (constants only; alloc NULL -> 0x101). post_hmac_tx returns {0x3002 (cache_eb path), 0, 0x3012} (pp_post result only tested, not passed). Set {0,0x101,0x3002,0x3004,0x3012}; no -1. a0 unclobbered from 0xfc to 0x10e, no labels in between. None of construct/post_hmac_tx/send bound in C3 ROM ld (recycle_cache_eb and set_tx_pti are ROM-bound but their results are discarded).
+mt_set_peer_rate_config 0x134->0x184 (band != 1): APPROVE infeasible. chm_get_band_from_chan (wl_chm.o, GLOBAL T, 4 bytes) is `li a0,1; ret`; sole definition, no C3 ROM binding. a0 not written between 0x10e and 0x134 (path via 0x116->0x120 or fallthrough), a4=1 set at 0x12a.
+mt_set_peer_rate_config 0x184 (both arms): APPROVE infeasible. .L473 (0x184) only referenced by the branch at 0x134; preceding insn 0x182 is `j 0x140` (no fall-through). Unreachable since 0x134 never takes.
