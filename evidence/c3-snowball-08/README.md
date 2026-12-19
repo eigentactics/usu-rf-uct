@@ -1121,3 +1121,18 @@ normal image runs their ROM copy. They belong to the ROM-bound group (c):
 **Corrected counts** (`classification.json`): 83 linked and instrumented C bodies, none entered; 5
 linked but uninstrumented (the JTAG pass reached 2); 31 ROM-bound. Later rounds combine
 `C3_ROM_OVERRIDE` with the targeted workloads for the ROM-bound group (R5 ran only the default chain).
+
+## libpp: two esf_buf default handlers out of domain (2026-12-19)
+
+`esf_buf_alloc_default_handler` and `esf_buf_alloc_dynamic_default_handler` are recorded in
+`libpp/dispositions.json` as out of domain.
+- **Caller types:** every call of `esf_buf_alloc` passes a constant buffer type in
+  {1,3,4,5,7,8,9,10} (`libpp/esf_types_callsites.py` → `esf-types-callsites.json`, with the two
+  forwarding rows read by hand).
+- **ROM paths:** the ROM paths are a pure forwarder (`ic_ebuf_alloc`) or dead (ROM
+  `wDev_IndicateFrame`, `esf_buf_alloc` and `esf_buf_alloc_dynamic`: unbound or eco7-only, their
+  stubs unreferenced).
+- **The dynamic handler's arm:** review 10 approved it infeasible.
+
+`esf_buf_recycle_default_handler` depends on the buffer's own type byte (+26) and waits for the typed
+buffer census.

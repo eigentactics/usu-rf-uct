@@ -2,7 +2,7 @@
  "schema": "c3-dispositions/1",
  "archive": "libpp.a",
  "date": "2026-12-19",
- "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840).",
+ "ruling": "coordinator 2026-12-19: a terminal no-c3-caller disposition, with an anchor-aware reference scan and, for wDev_IndicateAmpdu, the ROM binding; ppResortTxAMPDU goes to the ROM-bound group (c). Coordinator 2026-12-19: no-c3-caller for the 193 libpp candidates with no reference in any pinned archive, ROM or ESP-IDF (reach-20261219T0840). Coordinator 2026-12-19: esf_buf_alloc_default_handler and esf_buf_alloc_dynamic_default_handler out of domain (caller type provenance); esf_buf_recycle_default_handler waits for the typed buffer census.",
  "dispositions": {
   "ppAddTimCount": {
    "member": "pp.o (libpp.a)",
@@ -973,6 +973,16 @@
    "member": "wdev.o (libpp.a)",
    "now": "no-c3-caller",
    "reason_and_attempts": "No reference anywhere a C3 image could take one: 0 relocations outside its own body in the 11 pinned archives (refscan-dead.json; anchor- and addend-aware, control ppTxPkt found), no esp32c3 ROM linker entry and no rev0/rev3/rev101 ROM symbol, no ESP-IDF source or header mention (romidf-dead.json; controls ppRecycleRxPkt rom.ld, esp_wifi_statis_dump esp_wifi.h found). Not linked in the 2026-12-19 reach round's images (reach-20261219T0840/classification.json): --gc-sections drops it."
+  },
+  "esf_buf_alloc_default_handler": {
+   "member": "esf_buf.o (libpp.a)",
+   "now": "out-of-domain",
+   "reason_and_attempts": "Reached only from esf_buf_alloc for a type outside 1..10 (esf_buf_alloc 0x14). Caller provenance of the buffer type (esf-types-callsites.json, esf_types_callsites.py): every call of esf_buf_alloc in the 7 Wi-Fi archives passes a constant in {1,3,4,5,7,8,9,10}, the two non-constant rows read by hand (ic_ebuf_alloc forwards its callers' constants; ieee80211_alloc_tx_buf passes 9). ROM side: ic_ebuf_alloc is rom.ld-bound and its ROM body tail-calls pp_wdev_funcs+392 with a1 unchanged; ROM wDev_IndicateFrame is unbound and only its stub 0x400017c8 references it (nothing jumps to the stub, rev0/rev3/rev101); ROM wDev_IndicateAmpdu is dead (wdevslots/NO-CALLER.md). No received frame supplies the type. Its pp_wdev_funcs slot (+400, review-23 slotmap) is read only by ROM esf_buf_alloc, which is dead in a default build (PROOF-esf-types: binding commented out in esp32c3.rom.ld, bound only by rom.eco7.ld; vector unreferenced)."
+  },
+  "esf_buf_alloc_dynamic_default_handler": {
+   "member": "esf_buf.o (libpp.a)",
+   "now": "out-of-domain",
+   "reason_and_attempts": "Reached only through esf_buf_alloc_dynamic 0xa8's taken arm (type 0, 5 or 6 on the dynamic path), approved infeasible by review 10 (evidence/c3-snowball-07/strength/PROOF-esf-types.md). Its pp_wdev_funcs slot (+404) is read only by ROM esf_buf_alloc_dynamic, bound only by rom.eco7.ld (rom.eco3.ld comments it out); in rev0/rev3/rev101 only its own stub 0x400015c0 jumps to it. Caller provenance of the buffer type (esf-types-callsites.json, esf_types_callsites.py): every call of esf_buf_alloc in the 7 Wi-Fi archives passes a constant in {1,3,4,5,7,8,9,10}, the two non-constant rows read by hand (ic_ebuf_alloc forwards its callers' constants; ieee80211_alloc_tx_buf passes 9). ROM side: ic_ebuf_alloc is rom.ld-bound and its ROM body tail-calls pp_wdev_funcs+392 with a1 unchanged; ROM wDev_IndicateFrame is unbound and only its stub 0x400017c8 references it (nothing jumps to the stub, rev0/rev3/rev101); ROM wDev_IndicateAmpdu is dead (wdevslots/NO-CALLER.md). No received frame supplies the type."
   }
  },
  "group_c": {
