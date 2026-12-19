@@ -963,7 +963,7 @@ def callee_counts(machine):
     return Counter(c[0] for c in machine.band_calls if isinstance(c, tuple) and c and isinstance(c[0], str))
 
 
-def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg=None, strict=False):
+def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg=None, strict=False, target=None):
     cfg = cfg or config_for(name)
     if strict and not getattr(cfg, "strict_ok", False):
         raise SystemExit(f"{name}: --strict-domain is only defined for libbtdm_app")
@@ -1107,6 +1107,9 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
             if all(len(e) == 2 for e in s.m.edges.values()) or stale > STALE[0]:
                 stop = "complete" if stale <= STALE[0] else "stale"
                 break
+            if target is not None and target <= {pc - s.m.entry for pc, e in s.m.edges.items() if len(e) == 2}:
+                stop = "target"  # calibration only (--until-covered): never used for a pinned pool
+                break
             # Prefer recent finds: they tend to sit deeper in the body.
             pick = corpus[-1 - min(int(rng.expovariate(0.15)), len(corpus) - 1)] if rng.random() < 0.6 else rng.choice(corpus)
             if strict:
@@ -1178,6 +1181,8 @@ def main(argv=None, cfg=None, out_default=None):
     p.add_argument("--strict-domain", action="store_true",
                    help="libbtdm_app round 2: per-callback results, no forged pointers, argument classes; "
                         "reject new cases on which retail asserts or loads from .text")
+    p.add_argument("--until-covered", help="calibration only: stop once these offsets (comma-separated hex) "
+                                           "are reached both ways, and report the iteration count")
     p.add_argument("--require-iteration-bound", action="store_true",
                    help="fail (exit 2, write no pool) if the --seconds cap ends the search before its iteration "
                         "budget, stale limit or full coverage: such a pool would depend on host speed")
@@ -1185,8 +1190,9 @@ def main(argv=None, cfg=None, out_default=None):
     cfg = cfg or config_for(a.name)
     out = a.out or HERE / cfg.directory
     STALE[0] = a.stale
+    target = {int(x, 16) for x in a.until_covered.split(",") if x} if a.until_covered else None
     r = search(a.name, a.source, a.iters, a.seed, a.seconds, a.replay, (out / f"{a.name}.json") if a.resume else None, cfg,
-               a.strict_domain)
+               a.strict_domain, target)
     summary = {k: v for k, v in r.items() if k != "cases"}
     summary["new_cases"] = len(r["cases"])
     summary["divergences"] = len(r["divergences"])
