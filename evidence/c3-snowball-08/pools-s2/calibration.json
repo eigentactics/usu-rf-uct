@@ -1,0 +1,32 @@
+{
+ "about": "Stage S2 pool calibration (evidence/c3-snowball-08/README.md).",
+ "stage": "S2 (libpp: its two searched pools, case_search.py)",
+ "host": "the pool-calibration host (24 cores), PYTHONHASHSEED=0; cross-checked on the grading host",
+ "rule": "as S1: per pool, the first iteration of the manifest-seeded search that reaches the coverage it reaches at all (search 'complete' or the stale stop) becomes the pinned budget (--iters N --require-iteration-bound); 2 h calibration ceiling",
+ "before": "both pools existed only as host-local copies (five old checkouts on the pool host, mutually identical, never tracked); the receipts named no pool digest",
+ "pools": {
+  "ppTxFragmentProc": {
+   "generator": "case_search.py",
+   "seed": 2,
+   "pinned_iterations": 2668,
+   "calibration_stop": "complete",
+   "calibration_seconds": 6.9,
+   "cases": 36,
+   "pool_sha256": "80512b818c03dd95af2edeb49cdd23974c5a3204eed10ecb41afa27bf1852a4e",
+   "matches_host_local_copy": true,
+   "regrade": "accepted, 23/23 both ways, 36 cases: equal to the ledger"
+  },
+  "pm_handle_tbtt_interval": {
+   "generator": "case_search.py",
+   "seed": 2,
+   "pinned_iterations": 6,
+   "calibration_stop": "stale at 12180 (1533 s); the one new case (site 0x24) appears at iteration 6 (--until-covered 0x24)",
+   "cases": 8,
+   "pool_sha256": "c0fc66b0da1b9022aefe5693cd33e20c0b51ea33e7261d53e8858aee717afe95",
+   "matches_host_local_copy": false,
+   "host_local_copy_sha256": "e1a254032c6c564893e64e289c6e5b7cb4cff93a3fe4732aae2494030ca9aa74",
+   "regrade": "accepted, 6/8 both ways, 8 cases: equal to the ledger (the search counts 0x24 reached both ways, but the grade credits it one way: the new case's outcomes there do not count)"
+  }
+ },
+ "reproducibility": "two fresh runs of each pinned pool byte-identical on the pool host, and the same sha256 on the grading host"
+}
