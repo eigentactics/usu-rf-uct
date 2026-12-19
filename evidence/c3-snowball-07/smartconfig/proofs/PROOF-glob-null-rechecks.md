@@ -41,6 +41,19 @@ classes), which would make their NULL arms infeasible on their own.
   `sw zero,88(a0)`, then the re-load at 0x32 and 0x34. A NULL result
   reaches 0x34 only after a store to address 88. Allocation failure is in domain, and it is exactly
   the fault outcome the coordinator approved for `FAULT_TARGETS` (2026-12-18).
+- **Each faulting path has its own graded fault-outcome case** (review 27 requirement), so the fault
+  is a graded outcome and not only an argument. Both bodies are in `verify.FAULT_TARGETS`, and
+  `targets.w49_alloc_fail_cases` adds one in-domain case each (case 12 of 13):
+  - sc_init_sniffer_glob: pAPListHead NULL and `_wifi_calloc` failing. Retail's trace ends
+    `('osi_slot_368', 92, 1), ('fault', 'store', 88)`, faulting at +0x2e.
+  - TOUCH_Init_guide_glob: pETGuideGlob and pCHListHead NULL, the first allocation succeeding and the
+    second failing (wave49 opt-in mask `ALLOC_FAIL_*` = 0b10). Retail's trace ends
+    `('osi_slot_368', 92, 1), ('osi_slot_368', 16, 1), ('fault', 'store', 12)`, faulting at +0x5e.
+    Both globals are set and cleared only together (TOUCH_Init_guide_glob / TOUCH_Free_guide_glob), so
+    both NULL is the only real entry state.
+
+  Both bodies are accepted with these cases. The fault marker is part of the compared call trace, so
+  retail and our C fault with the same kind at the same address.
 - **On the C3, addresses 12 and 88 are not writable memory.** The low address space below the
   internal memory regions is unmapped, so the store raises a store access fault and the body does
   not continue (the panic handler takes over). `oracle/rv32/verify.py` models exactly this:

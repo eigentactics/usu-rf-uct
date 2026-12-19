@@ -323,6 +323,36 @@ def sc_chain_cases(name, base, arena):
         yield tuple(int(r, 16) for r in c["regs"][:c["arity"]]), CaseMemory(bytes(mem))
 
 
+def w49_alloc_fail_cases(name, base, arena):
+    """Allocation failure with a fault outcome (verify.FAULT_TARGETS; coordinator approval
+    2026-12-18, review 27 requirement): the body stores through a NULL _wifi_calloc result before it
+    re-checks the global, which faults on the C3. Entry state is the real one before any start:
+    the globals the body allocates are NULL.
+    - sc_init_sniffer_glob: pAPListHead NULL, _wifi_calloc fails: stores 88(NULL) at +0x2e.
+    - TOUCH_Init_guide_glob: pETGuideGlob and pCHListHead NULL; the first allocation (92 bytes)
+      succeeds and the second (16) fails (wave49_callbacks.ALLOC_FAIL_* mask 0b10): stores 12(NULL)
+      at +0x5e. Both globals are set and cleared only together (TOUCH_Init/Free_guide_glob), so
+      both NULL is the only real entry state."""
+    import wave49_callbacks as w49
+    if name not in ("sc_init_sniffer_glob", "TOUCH_Init_guide_glob") or not base:
+        return
+    args, memory = base[0]
+    mem = bytearray(memory)
+    calloc = w49.RET_MAP["osi_slot_368"] - arena
+    if name == "sc_init_sniffer_glob":
+        off = w49.LAYOUT["pAPListHead"][1]
+        mem[off:off + 4] = bytes(4)
+        mem[calloc:calloc + 4] = bytes(4)
+    else:
+        for sym in ("pETGuideGlob", "pCHListHead"):
+            off = w49.LAYOUT[sym][1]
+            mem[off:off + 4] = bytes(4)
+        mem[calloc:calloc + 4] = (1).to_bytes(4, "little")
+        o = w49.ALLOC_FAIL_OFF
+        mem[o:o + 8] = w49.ALLOC_FAIL_MAGIC + (0b10).to_bytes(4, "little")
+    yield args, CaseMemory(bytes(mem))
+
+
 def _family_cases(fam, *args):
     import importlib
     return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
@@ -386,6 +416,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         if family == "wave49":
             yield from map(_w49_domain, sc_extra_cases(name, base))
             yield from w49_pre_init_cases(name, base)
+            yield from w49_alloc_fail_cases(name, base, arena)
             yield from sc_chain_cases(name, base, arena)
         else:
             yield from mesh_extra_cases(name, base)

@@ -171,6 +171,12 @@ FAULT_TARGETS = frozenset({
     # a frame on the Wi-Fi task in between takes the NULL arm (0x12), logs, then loads 4(NULL) at
     # +0x2c. In domain (coordinator ruling 2026-12-18).
     "wapi_sm_rx_pkt",
+    # libsmartconfig allocation failure (coordinator approval 2026-12-18): _wifi_calloc returns NULL
+    # and the body stores through it before its re-check, sc_init_sniffer_glob +0x2e
+    # (sw zero,88(a0)) and TOUCH_Init_guide_glob +0x5e (sw zero,12(a0)). Cases:
+    # targets.w49_alloc_fail_cases (evidence/c3-snowball-07/smartconfig/proofs/PROOF-glob-null-rechecks.md).
+    "sc_init_sniffer_glob",
+    "TOUCH_Init_guide_glob",
 })
 FAULT_REGION = 0x10000
 # Opt-in instruction bounds above the default 500000, per body (tools/leaf-campaign/verify.py): a
@@ -304,7 +310,7 @@ def altfill_exempt(name):
 
 
 # Machine attributes that family callbacks set during a run and must not carry into the next.
-RUN_STATE = ("_w47_bump", "_w48_bump", "_w49_bump", "_w50_bump", "_w51_bump",
+RUN_STATE = ("_w47_bump", "_w48_bump", "_w49_bump", "_w49_alloc_n", "_w50_bump", "_w51_bump",
              "_nwk_frame", "_w48_txinfo", "_w50_ret_hi", "beacon_alloc_len")
 
 
@@ -1438,6 +1444,10 @@ class Machine(shared.Machine):
             self.read_seq, self._read_seq_n = getattr(args[1], "read_seq", None), {}
         self.hang_at = None  # per run: set only by hang_check (HANG_TARGETS bodies)
         self.fault_at = None  # per run: set only by fault_check (FAULT_TARGETS bodies)
+        if TARGETS[self.name][3] == "wave49":
+            # Opt-in per-allocation failure mask (wave49_callbacks.ALLOC_FAIL_*), read once per run.
+            self._w49_alloc_fail = wave49_callbacks.alloc_fail_snapshot(bytes(args[1][:shared.ARENA_BYTES]))
+            self._w49_alloc_n = 0
         if TARGETS[self.name][3] == "wave47":
             # The opt-in model triggers are read from the case's memory once, before the
             # run, so code under test cannot change its own stubs' behaviour.
