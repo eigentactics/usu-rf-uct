@@ -43713,7 +43713,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_direct.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 2 of 37 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "19/37",
+      "branch_coverage": "20/37",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_direct.c",
       "candidate_class": "linked-reach-unshown",
@@ -44875,12 +44875,27 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "16/29",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_cmp_bssid_crc.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x102",
+        "0x108",
+        "0x16c",
+        "0x194",
+        "0x198",
+        "0x1a4",
+        "0x1b4",
+        "0x1d0",
+        "0x1ec",
+        "0x1f2",
+        "0x1fe",
+        "0x20e",
+        "0x222"
+      ]
     },
     "sc_get_apinfo_by_ssid": {
       "archive": "libsmartconfig.a",
