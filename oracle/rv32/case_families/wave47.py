@@ -304,7 +304,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
 
         def _u13_bkid(auth):
             if ((auth - 0x1000) & 0xffffefff) == 0:
-                return w47.detail_bytes(0x4b, base_key + w47.DETAIL_ADDRESS + peer, 16)
+                return w47.kd_hmac_sha256(base_key, w47.DETAIL_ADDRESS + peer, 16)
             return bkid
         for state, auth, flags, kid, ie_len, seq, bkid_flip, send_r in (
             (0, 0x1000, 0x00, 0, 22, 5, None, 0),       # certificate AKM: derived BKID, kid 0

@@ -154,6 +154,27 @@ def _sp(value):
     return "SP" if 0x700000 <= value <= 0x900000 else value
 
 
+def kd_hmac_sha256(key, data, n):
+    """KD-HMAC-SHA256 as retail key_derivation_hmac_sha256 computes it with hmac_sha256_vector set:
+    each full 32-byte block is HMAC-SHA256(key, previous block), the first keyed on data; a shorter
+    tail is the next block's prefix. Checked against retail in the emulator (libwapi stub audit,
+    evidence/c3-snowball-08/libwapi-stubs/kd-check.json)."""
+    out, block_input = b"", data
+    while n > 31:
+        block = _hmac.new(key, block_input, hashlib.sha256).digest()
+        out += block
+        block_input = block
+        n -= 32
+    if n > 0:
+        out += _hmac.new(key, block_input, hashlib.sha256).digest()[:n]
+    return out
+
+
+def mk_mic(key, data):
+    """wapi_mk_mic with hmac_sha256_vector set: the first 20 bytes of HMAC-SHA256(key[0..15], data)."""
+    return _hmac.new(key, data, hashlib.sha256).digest()[:20]
+
+
 def _detail(machine, callback, arena, cpu):
     """Record and answer callback in detail mode; False when the case did not opt in."""
     if not machine.w47_flags["detail"]:
@@ -164,7 +185,8 @@ def _detail(machine, callback, arena, cpu):
         key = bytes(cpu.mem_read(a[0], a[1]))
         data = bytes(cpu.mem_read(a[2], a[3]))
         machine.band_calls.append((callback, "detail", _sp(a[0]), key, data, _sp(a[4]), a[5]))
-        cpu.mem_write(a[4], detail_bytes(0x4b, key + data, a[5]))
+        # The real function of its inputs (libwapi stub audit: a stand-in output is not consistent).
+        cpu.mem_write(a[4], kd_hmac_sha256(key, data, a[5]))
         cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]))
         return True
     if callback == "wapi_fp_8":  # sm->ops->get_address(sm, out[6])
@@ -179,7 +201,7 @@ def _detail(machine, callback, arena, cpu):
         key = bytes(cpu.mem_read(a[0], 16))
         data = bytes(cpu.mem_read(a[1], a[2]))
         machine.band_calls.append((callback, "detail", _sp(a[0]), key, data, a[3] - a[1]))
-        cpu.mem_write(a[3], detail_bytes(0x6d, key + data, 20))
+        cpu.mem_write(a[3], mk_mic(key, data))
         return True
     if callback == "wapi_fp_12" and a[4] <= 0x200:  # sm->ops->send(sm, dst, type, frame, len)
         machine.band_calls.append((callback, "detail", a[0], bytes(cpu.mem_read(a[1], 6)), a[2],
