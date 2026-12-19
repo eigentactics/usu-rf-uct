@@ -822,3 +822,27 @@ The libwapi pilot's method, applied to libespnow (`libespnow-stubs/`).
 - **Result:** coverage `esp_now_deinit` 3/8, `mt_send` 10/15 and `mt_set_peer_rate_config` 36/52
   (literal), all three strong. **No lowering: libespnow stays complete.** 51 receipts are
   re-recorded. The never-executed ratchet is unchanged (it counts exemption-table sites).
+
+## libcoexist stub audit (wave45): no change (2026-12-19)
+
+The method of the earlier stub audits, applied to libcoexist's 96 bodies (`libcoexist-stubs/`).
+- **Result use:** a per-call-site check of the retail code (`a0use.py`) separates calls whose result
+  the caller reads from calls whose result it ignores (28 of 108 direct call pairs ignore it, e.g.
+  `coex_schm_unlock` in `coex_schm_change_phase`). Only the read results count.
+- **Impossible results:** 39 bodies consumed read results the real callee cannot return (callees
+  fed 1, 2, 0xa or unwritten slot words). Credit rested only on such cases in one body,
+  `coex_core_pre_init` (0x62 -> 0x64 and 0x9a -> 0x4c: the failure arms of `coex_schm_init` and
+  `coex_core_lock`, which real failure codes 0x101 / 0x103 also take). 0x2c -> 0x5a is flagged only
+  because its cases later consume an impossible value.
+- **Labels and twins:** `wave45_callbacks.STUB_RETURNS` (18 retail exact sets) and `ADAPTER_RETURNS`
+  (ESP-IDF's semaphore wrappers return pdTRUE/pdFALSE). `targets._w45_stub_domain` checks the slot
+  or, for a SEQ-sequenced callee, every sequenced value, labels the out-of-set cases beyond domain,
+  and adds in-domain twins. `_is_in_isr` is not tabled: it returns the interrupt-nesting count.
+- **OUTP** (`outp-cases.json`): the only arms credited through OUTP are the yield-from-ISR arms of
+  `coex_core_lock` (0x38 -> 0x3a) and `coex_core_unlock.isra.0` (0x34 -> 0x36). Consistent cases
+  (woken = pdTRUE with the semaphore result pdTRUE, as FreeRTOS produces) reach both. Cases with
+  woken = pdTRUE and a failed or out-of-set result are labelled beyond domain, with twins.
+- **Out-parameters:** `coex_core_event_duration_get` and `coex_core_pti_get` are the only stubbed
+  callees with pointer out-parameters. The fill test (0x00, 0xff, random) changes no credited arm of
+  their callers (`dependence-outparams.json`).
+- **Regrade:** all 96 bodies equal the ledger. **No labels lose credit, no lowerings, no change.**

@@ -1,0 +1,164 @@
+{
+ "coex_core_deinit": [
+  "0x0"
+ ],
+ "coex_core_disable": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_core_enable": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_core_event_duration_get": [
+  "0x0",
+  "0xffffffff"
+ ],
+ "coex_core_init": [
+  "0x0"
+ ],
+ "coex_core_lock": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_core_pre_init": [
+  "0x0",
+  "0x101",
+  "0xffffffff"
+ ],
+ "coex_core_pti_get": [
+  "0x0",
+  "0x102"
+ ],
+ "coex_core_pti_set": [
+  "0x0",
+  "0x102"
+ ],
+ "coex_core_register_start_cb": [
+  "0x103",
+  "lw@0x24[lw a0,12(sp)]"
+ ],
+ "coex_core_release": [
+  "0x0",
+  "0x102"
+ ],
+ "coex_core_request": [
+  "0x0",
+  "0x102"
+ ],
+ "coex_core_status_get": [
+  "lw@0x8[lw a0,4(a5)]"
+ ],
+ "coex_core_timer_idx_get": [
+  "0xff",
+  "lbu@0x14[lbu a0,0(a5) # 0 <coex_core_timer_idx_get>]"
+ ],
+ "coex_core_unlock.isra.0": [
+  "ENTRY",
+  "INDIRECT@0x30",
+  "INDIRECT@0x3c",
+  "INDIRECT@0x4e"
+ ],
+ "coex_dbg_output": [
+  "ENTRY",
+  "INDIRECT-TAIL@0xa"
+ ],
+ "coex_hw_debug_matrix_config": [
+  "0x102",
+  "INDIRECT@0x1c"
+ ],
+ "coex_hw_debug_matrix_init": [
+  "0x0"
+ ],
+ "coex_hw_timer_disable": [
+  "slli@0xa[slli a0,a0,0x3]"
+ ],
+ "coex_hw_timer_enable": [
+  "slli@0xa[slli a0,a0,0x3]"
+ ],
+ "coex_hw_timer_set": [
+  "0xf0ffffff"
+ ],
+ "coex_rom_data_init": [
+  "ENTRY"
+ ],
+ "coex_rom_osi_funcs_init": [
+  "0x0",
+  "0x101"
+ ],
+ "coex_schm_change_phase": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_schm_init": [
+  "0x0",
+  "0x101"
+ ],
+ "coex_schm_is_loop_allowed": [
+  "xori@0x36[xori a0,a0,1]"
+ ],
+ "coex_schm_lock": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_schm_status_bit_clear": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_schm_status_bit_set": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coex_schm_status_bitmap_get": [
+  "or@0x3e[or a0,a0,a5]"
+ ],
+ "coex_schm_status_change": [
+  "lhu@0x1e[lhu a0,8(a3)]",
+  "or@0x686[or a0,a0,a5]"
+ ],
+ "coex_schm_unlock": [
+  "0x0",
+  "0x103",
+  "0xffffffff"
+ ],
+ "coexist_printf": [
+  "EXTERNAL:coexist_printf"
+ ],
+ "esp_coex_rom_version_get": [
+  "EXTERNAL:esp_coex_rom_version_get"
+ ],
+ "hal_clr_extern_pti": [
+  "ENTRY"
+ ],
+ "hal_coex_set_wait_time": [
+  "slli@0x10[slli a0,a0,0x10]"
+ ],
+ "hal_disable_extern_coex": [
+  "ENTRY"
+ ],
+ "hal_enable_extern_coex": [
+  "ENTRY"
+ ],
+ "hal_set_extern_coex_gpio": [
+  "andi@0xa[andi a0,a0,7]"
+ ],
+ "hal_set_extern_pti": [
+  "slli@0x10[slli a0,a0,0x10]"
+ ],
+ "ic_set_extern_coex": [
+  "0x0"
+ ],
+ "ic_stop_extern_coex": [
+  "ENTRY"
+ ],
+ "puts": [
+  "EXTERNAL:puts"
+ ]
+}

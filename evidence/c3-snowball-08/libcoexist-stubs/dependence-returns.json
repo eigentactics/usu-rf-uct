@@ -1,0 +1,1314 @@
+{
+ "void_callees": [
+  "coex_core_unlock.isra.0",
+  "coex_dbg_output",
+  "coex_hw_timer_disable",
+  "coex_hw_timer_enable",
+  "coex_hw_timer_set",
+  "coex_rom_data_init",
+  "coex_schm_status_bit_clear",
+  "coex_schm_status_bit_set",
+  "hal_clr_extern_pti",
+  "hal_coex_set_wait_time",
+  "hal_disable_extern_coex",
+  "hal_enable_extern_coex",
+  "hal_set_extern_coex_gpio",
+  "hal_set_extern_pti",
+  "ic_stop_extern_coex"
+ ],
+ "bodies": {
+  "coex_bt_release": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_release=0x1": 3,
+    "coex_core_release=0x2": 1,
+    "coex_core_release=0xffffffff": 1,
+    "coex_core_release=0xa": 1,
+    "coex_core_release=0x5e": 1,
+    "coex_core_release=0x60": 1,
+    "coex_core_release=0x5b": 1,
+    "coex_core_release=0x5c": 1,
+    "coex_core_release=0x5d": 1,
+    "coex_core_release=0x59": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_bt_request": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_request=0x1": 3,
+    "coex_core_request=0x2": 1,
+    "coex_core_request=0xffffffff": 1,
+    "coex_core_request=0xa": 1,
+    "coex_core_request=0x65": 1,
+    "coex_core_request=0x67": 1,
+    "coex_core_request=0x62": 1,
+    "coex_core_request=0x63": 1,
+    "coex_core_request=0x64": 1,
+    "coex_core_request=0x60": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_deinit": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_disable": {
+   "cases": 17,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_lock=0x1": 3,
+    "coex_core_lock=0x2": 1,
+    "coex_core_lock=0xa": 1,
+    "coex_core_lock=0x3b": 1,
+    "coex_core_lock=0x3d": 1,
+    "coex_core_lock=0x38": 1,
+    "coex_core_lock=0x39": 1,
+    "coex_core_lock=0x3a": 1,
+    "coex_core_lock=0x36": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_enable": {
+   "cases": 17,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_lock=0x1": 3,
+    "coex_core_lock=0x2": 1,
+    "coex_core_lock=0xa": 1,
+    "coex_core_lock=0x3b": 1,
+    "coex_core_lock=0x3d": 1,
+    "coex_core_lock=0x38": 1,
+    "coex_core_lock=0x39": 1,
+    "coex_core_lock=0x3a": 1,
+    "coex_core_lock=0x36": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_0 (no set)": 3
+   }
+  },
+  "coex_core_event_duration_get": {
+   "cases": 39,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_init": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_lock": {
+   "cases": 41,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_32 (no set)": 39,
+    "coa_slot_16 (no set)": 30,
+    "coa_slot_24 (no set)": 9,
+    "coa_slot_4 (no set)": 7
+   }
+  },
+  "coex_core_pre_init": {
+   "cases": 17,
+   "impossible_cases": 13,
+   "impossible_values": {
+    "coex_schm_init=0x1": 3,
+    "coex_schm_init=0x2": 1,
+    "coex_schm_init=0xffffffff": 1,
+    "coex_schm_init=0xa": 1,
+    "coex_schm_init=0x17d": 1,
+    "coex_schm_init=0x17f": 1,
+    "coex_schm_init=0x17a": 1,
+    "coex_schm_init=0x17b": 1,
+    "coex_schm_init=0x17c": 1,
+    "coex_schm_init=0x178": 1,
+    "coex_core_lock=0x401000": 1
+   },
+   "losing_arms": [
+    {
+     "site": "0x2c",
+     "arm": "0x5a",
+     "cases": [
+      8
+     ],
+     "values": [
+      "coex_schm_init=0x1"
+     ]
+    },
+    {
+     "site": "0x62",
+     "arm": "0x64",
+     "cases": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "values": [
+      "coex_schm_init=0x1",
+      "coex_schm_init=0x178",
+      "coex_schm_init=0x17a",
+      "coex_schm_init=0x17b",
+      "coex_schm_init=0x17c",
+      "coex_schm_init=0x17d",
+      "coex_schm_init=0x17f",
+      "coex_schm_init=0x2",
+      "coex_schm_init=0xa",
+      "coex_schm_init=0xffffffff"
+     ]
+    },
+    {
+     "site": "0x9a",
+     "arm": "0x4c",
+     "cases": [
+      16
+     ],
+     "values": [
+      "coex_core_lock=0x401000"
+     ]
+    }
+   ],
+   "argue": {
+    "coa_slot_8 (no set)": 2,
+    "coa_slot_44 (no set)": 13,
+    "coa_slot_12 (no set)": 12
+   }
+  },
+  "coex_core_pti_get": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_pti_set": {
+   "cases": 24,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_register_start_cb": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_lock=0x1": 3,
+    "coex_core_lock=0x2": 1,
+    "coex_core_lock=0xa": 1,
+    "coex_core_lock=0x3b": 1,
+    "coex_core_lock=0x3d": 1,
+    "coex_core_lock=0x38": 1,
+    "coex_core_lock=0x39": 1,
+    "coex_core_lock=0x3a": 1,
+    "coex_core_lock=0x36": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_release": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coex_core_timer_idx_get=0x0": 4,
+    "coex_core_timer_idx_get=0x1": 3,
+    "coex_core_timer_idx_get=0x2": 1,
+    "coex_core_timer_idx_get=0xffffffff": 1,
+    "coex_core_timer_idx_get=0xa": 1,
+    "coex_core_timer_idx_get=0x73": 1,
+    "coex_core_timer_idx_get=0x75": 1,
+    "coex_core_timer_idx_get=0x70": 1,
+    "coex_core_timer_idx_get=0x71": 1,
+    "coex_core_timer_idx_get=0x72": 1,
+    "coex_core_timer_idx_get=0x6e": 1
+   }
+  },
+  "coex_core_request": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coex_core_timer_idx_get=0x0": 4,
+    "coex_core_timer_idx_get=0x1": 3,
+    "coex_core_timer_idx_get=0x2": 1,
+    "coex_core_timer_idx_get=0xffffffff": 1,
+    "coex_core_timer_idx_get=0xa": 1,
+    "coex_core_timer_idx_get=0x73": 1,
+    "coex_core_timer_idx_get=0x75": 1,
+    "coex_core_timer_idx_get=0x70": 1,
+    "coex_core_timer_idx_get=0x71": 1,
+    "coex_core_timer_idx_get=0x72": 1,
+    "coex_core_timer_idx_get=0x6e": 1
+   }
+  },
+  "coex_core_status_get": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_timer_idx_get": {
+   "cases": 70,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_core_unlock.isra.0": {
+   "cases": 41,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_32 (no set)": 39,
+    "coa_slot_20 (no set)": 30,
+    "coa_slot_28 (no set)": 9,
+    "coa_slot_4 (no set)": 7
+   }
+  },
+  "coex_dbg_output": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_0 (no set)": 8
+   }
+  },
+  "coex_dbg_set_log_level": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_deinit": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_deinit=0x1": 3,
+    "coex_core_deinit=0x2": 1,
+    "coex_core_deinit=0xffffffff": 1,
+    "coex_core_deinit=0xa": 1,
+    "coex_core_deinit=0x18": 1,
+    "coex_core_deinit=0x1a": 1,
+    "coex_core_deinit=0x15": 1,
+    "coex_core_deinit=0x16": 1,
+    "coex_core_deinit=0x17": 1,
+    "coex_core_deinit=0x13": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_disable": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_disable=0x1": 3,
+    "coex_core_disable=0x2": 1,
+    "coex_core_disable=0xa": 1,
+    "coex_core_disable=0x1f": 1,
+    "coex_core_disable=0x21": 1,
+    "coex_core_disable=0x1c": 1,
+    "coex_core_disable=0x1d": 1,
+    "coex_core_disable=0x1e": 1,
+    "coex_core_disable=0x1a": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_enable": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_enable=0x1": 3,
+    "coex_core_enable=0x2": 1,
+    "coex_core_enable=0xa": 1,
+    "coex_core_enable=0x26": 1,
+    "coex_core_enable=0x28": 1,
+    "coex_core_enable=0x23": 1,
+    "coex_core_enable=0x24": 1,
+    "coex_core_enable=0x25": 1,
+    "coex_core_enable=0x21": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_event_duration_get": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_event_duration_get=0x1": 3,
+    "coex_core_event_duration_get=0x2": 1,
+    "coex_core_event_duration_get=0xa": 1,
+    "coex_core_event_duration_get=0x2d": 1,
+    "coex_core_event_duration_get=0x2f": 1,
+    "coex_core_event_duration_get=0x2a": 1,
+    "coex_core_event_duration_get=0x2b": 1,
+    "coex_core_event_duration_get=0x2c": 1,
+    "coex_core_event_duration_get=0x28": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_gpio_debug_matrix_config": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coex_hw_debug_matrix_config=0x0": 4,
+    "coex_hw_debug_matrix_config=0x1": 3,
+    "coex_hw_debug_matrix_config=0x2": 1,
+    "coex_hw_debug_matrix_config=0xffffffff": 1,
+    "coex_hw_debug_matrix_config=0xa": 1,
+    "coex_hw_debug_matrix_config=0xc0": 1,
+    "coex_hw_debug_matrix_config=0xc2": 1,
+    "coex_hw_debug_matrix_config=0xbd": 1,
+    "coex_hw_debug_matrix_config=0xbe": 1,
+    "coex_hw_debug_matrix_config=0xbf": 1,
+    "coex_hw_debug_matrix_config=0xbb": 1
+   }
+  },
+  "coex_gpio_debug_matrix_init": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_hw_debug_matrix_init=0x1": 3,
+    "coex_hw_debug_matrix_init=0x2": 1,
+    "coex_hw_debug_matrix_init=0xffffffff": 1,
+    "coex_hw_debug_matrix_init=0xa": 1,
+    "coex_hw_debug_matrix_init=0xc7": 1,
+    "coex_hw_debug_matrix_init=0xc9": 1,
+    "coex_hw_debug_matrix_init=0xc4": 1,
+    "coex_hw_debug_matrix_init=0xc5": 1,
+    "coex_hw_debug_matrix_init=0xc6": 1,
+    "coex_hw_debug_matrix_init=0xc2": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_gpio_debug_max_event_get": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_hw_debug_matrix_config": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_68 (no set)": 6,
+    "coa_slot_44 (no set)": 14,
+    "coexist_printf=0x0": 14
+   }
+  },
+  "coex_hw_debug_matrix_init": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_hw_timer_disable": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_hw_timer_enable": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_hw_timer_force": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_hw_timer_set": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_hw_timer_unforce": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_init": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_init=0x1": 3,
+    "coex_core_init=0x2": 1,
+    "coex_core_init=0xffffffff": 1,
+    "coex_core_init=0xa": 1,
+    "coex_core_init=0x34": 1,
+    "coex_core_init=0x36": 1,
+    "coex_core_init=0x31": 1,
+    "coex_core_init=0x32": 1,
+    "coex_core_init=0x33": 1,
+    "coex_core_init=0x2f": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_is_running": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coex_core_status_get=0x0": 4,
+    "coex_core_status_get=0x1": 3,
+    "coex_core_status_get=0x2": 1,
+    "coex_core_status_get=0xffffffff": 1,
+    "coex_core_status_get=0xa": 1,
+    "coex_core_status_get=0x6c": 1,
+    "coex_core_status_get=0x6e": 1,
+    "coex_core_status_get=0x69": 1,
+    "coex_core_status_get=0x6a": 1,
+    "coex_core_status_get=0x6b": 1,
+    "coex_core_status_get=0x67": 1
+   }
+  },
+  "coex_pre_init": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_pre_init=0x1": 3,
+    "coex_core_pre_init=0x2": 1,
+    "coex_core_pre_init=0xa": 1,
+    "coex_core_pre_init=0x42": 1,
+    "coex_core_pre_init=0x44": 1,
+    "coex_core_pre_init=0x3f": 1,
+    "coex_core_pre_init=0x40": 1,
+    "coex_core_pre_init=0x41": 1,
+    "coex_core_pre_init=0x3d": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coexist_printf=0x0": 16
+   }
+  },
+  "coex_preference_set": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_pti_get": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_pti_get=0x1": 3,
+    "coex_core_pti_get=0x2": 1,
+    "coex_core_pti_get=0xffffffff": 1,
+    "coex_core_pti_get=0xa": 1,
+    "coex_core_pti_get=0x49": 1,
+    "coex_core_pti_get=0x4b": 1,
+    "coex_core_pti_get=0x46": 1,
+    "coex_core_pti_get=0x47": 1,
+    "coex_core_pti_get=0x48": 1,
+    "coex_core_pti_get=0x44": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_pti_set": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_pti_set=0x1": 3,
+    "coex_core_pti_set=0x2": 1,
+    "coex_core_pti_set=0xffffffff": 1,
+    "coex_core_pti_set=0xa": 1,
+    "coex_core_pti_set=0x50": 1,
+    "coex_core_pti_set=0x52": 1,
+    "coex_core_pti_set=0x4d": 1,
+    "coex_core_pti_set=0x4e": 1,
+    "coex_core_pti_set=0x4f": 1,
+    "coex_core_pti_set=0x4b": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_register_start_cb": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coex_core_register_start_cb=0x0": 4,
+    "coex_core_register_start_cb=0x1": 3,
+    "coex_core_register_start_cb=0x2": 1,
+    "coex_core_register_start_cb=0xffffffff": 1,
+    "coex_core_register_start_cb=0xa": 1,
+    "coex_core_register_start_cb=0x57": 1,
+    "coex_core_register_start_cb=0x59": 1,
+    "coex_core_register_start_cb=0x54": 1,
+    "coex_core_register_start_cb=0x55": 1,
+    "coex_core_register_start_cb=0x56": 1,
+    "coex_core_register_start_cb=0x52": 1
+   }
+  },
+  "coex_register_wifi_channel_change_callback": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_rom_data_init": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_rom_osi_funcs_deinit": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_40 (no set)": 16
+   }
+  },
+  "coex_rom_osi_funcs_init": {
+   "cases": 18,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "esp_coex_rom_version_get=0x0": 12,
+    "coexist_printf=0x0": 38,
+    "esp_coex_rom_version_get=0x1": 6,
+    "esp_coex_rom_version_get=0x2": 2,
+    "esp_coex_rom_version_get=0xffffffff": 2,
+    "esp_coex_rom_version_get=0xa": 2,
+    "esp_coex_rom_version_get=0x25d": 2,
+    "esp_coex_rom_version_get=0x25f": 2,
+    "esp_coex_rom_version_get=0x25a": 2,
+    "esp_coex_rom_version_get=0x25b": 2,
+    "esp_coex_rom_version_get=0x25c": 2,
+    "esp_coex_rom_version_get=0x258": 2,
+    "coa_slot_36 (no set)": 4,
+    "coa_slot_44 (no set)": 2
+   }
+  },
+  "coex_schm_change_phase": {
+   "cases": 168,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 4,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_52 (no set)": 103,
+    "coa_slot_64 (no set)": 71,
+    "coa_slot_0 (no set)": 20,
+    "coa_slot_12 (no set)": 43,
+    "coex_schm_is_loop_allowed=0x0": 19,
+    "coex_schm_is_loop_allowed=0x1": 25,
+    "coex_schm_is_loop_allowed=0x7": 3,
+    "coex_schm_is_loop_allowed=0x3": 12
+   }
+  },
+  "coex_schm_curr_period_get": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_curr_phase_get": {
+   "cases": 17,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_curr_phase_idx_get": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_curr_phase_idx_set": {
+   "cases": 19,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_0 (no set)": 4
+   }
+  },
+  "coex_schm_deinit": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_56 (no set)": 16
+   }
+  },
+  "coex_schm_flexible_period_get": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_flexible_period_set": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_get_phase_by_idx": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_init": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_8 (no set)": 8,
+    "coa_slot_44 (no set)": 1,
+    "coa_slot_60 (no set)": 15
+   }
+  },
+  "coex_schm_interval_get": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_interval_set": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_is_loop_allowed": {
+   "cases": 92,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_lock": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_24 (no set)": 8
+   }
+  },
+  "coex_schm_process_restart": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_change_phase=0x1": 3,
+    "coex_schm_change_phase=0x2": 1,
+    "coex_schm_change_phase=0xa": 1,
+    "coex_schm_change_phase=0x13e": 1,
+    "coex_schm_change_phase=0x140": 1,
+    "coex_schm_change_phase=0x13b": 1,
+    "coex_schm_change_phase=0x13c": 1,
+    "coex_schm_change_phase=0x13d": 1,
+    "coex_schm_change_phase=0x139": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_register_callback": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_status_bit_clear": {
+   "cases": 23,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coex_schm_status_change=0x0": 5
+   }
+  },
+  "coex_schm_status_bit_set": {
+   "cases": 103,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 4,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coex_schm_is_loop_allowed=0x0": 45,
+    "coex_schm_is_loop_allowed=0x1": 125,
+    "coex_schm_status_change=0x0": 62,
+    "coex_schm_is_loop_allowed=0x2": 2,
+    "coex_schm_is_loop_allowed=0x100": 2,
+    "coex_schm_is_loop_allowed=0x80000000": 2
+   }
+  },
+  "coex_schm_status_bitmap_get": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_status_change": {
+   "cases": 2788,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_status_get": {
+   "cases": 17,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_timeout_process": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_change_phase=0x1": 3,
+    "coex_schm_change_phase=0x2": 1,
+    "coex_schm_change_phase=0xa": 1,
+    "coex_schm_change_phase=0x13e": 1,
+    "coex_schm_change_phase=0x140": 1,
+    "coex_schm_change_phase=0x13b": 1,
+    "coex_schm_change_phase=0x13c": 1,
+    "coex_schm_change_phase=0x13d": 1,
+    "coex_schm_change_phase=0x139": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_schm_unlock": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_28 (no set)": 8
+   }
+  },
+  "coex_set_gpio_debug_cb": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_status_get": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coex_schm_status_bitmap_get=0x0": 4,
+    "coex_schm_status_bitmap_get=0x1": 3,
+    "coex_schm_status_bitmap_get=0x2": 1,
+    "coex_core_status_get=0x1": 2,
+    "coex_schm_status_bitmap_get=0xffffffff": 1,
+    "coex_core_status_get=0xffffffff": 1,
+    "coex_schm_status_bitmap_get=0xa": 1,
+    "coex_core_status_get=0xa": 1,
+    "coex_schm_status_bitmap_get=0x1bc": 1,
+    "coex_core_status_get=0x6c": 1,
+    "coex_schm_status_bitmap_get=0x1be": 1,
+    "coex_core_status_get=0x6e": 1,
+    "coex_schm_status_bitmap_get=0x1b9": 1,
+    "coex_core_status_get=0x69": 1,
+    "coex_schm_status_bitmap_get=0x1ba": 1,
+    "coex_core_status_get=0x6a": 1,
+    "coex_schm_status_bitmap_get=0x1bb": 1,
+    "coex_core_status_get=0x6b": 1,
+    "coex_schm_status_bitmap_get=0x1b7": 1,
+    "coex_core_status_get=0x67": 1
+   }
+  },
+  "coex_update_lpclk_interval": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_0 (no set)": 8
+   }
+  },
+  "coex_version_get": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_version_get_value": {
+   "cases": 17,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_wifi_channel_get": {
+   "cases": 18,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_44 (no set)": 2
+   }
+  },
+  "coex_wifi_channel_set": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_schm_lock=0x1": 3,
+    "coex_schm_lock=0x2": 1,
+    "coex_schm_lock=0xa": 1,
+    "coex_schm_lock=0x199": 1,
+    "coex_schm_lock=0x19b": 1,
+    "coex_schm_lock=0x196": 1,
+    "coex_schm_lock=0x197": 1,
+    "coex_schm_lock=0x198": 1,
+    "coex_schm_lock=0x194": 1
+   },
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_0 (no set)": 3
+   }
+  },
+  "coex_wifi_register_update_lpclk_callback": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_wifi_release": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_release=0x1": 3,
+    "coex_core_release=0x2": 1,
+    "coex_core_release=0xffffffff": 1,
+    "coex_core_release=0xa": 1,
+    "coex_core_release=0x5e": 1,
+    "coex_core_release=0x60": 1,
+    "coex_core_release=0x5b": 1,
+    "coex_core_release=0x5c": 1,
+    "coex_core_release=0x5d": 1,
+    "coex_core_release=0x59": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "coex_wifi_request": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_request=0x1": 3,
+    "coex_core_request=0x2": 1,
+    "coex_core_request=0xffffffff": 1,
+    "coex_core_request=0xa": 1,
+    "coex_core_request=0x65": 1,
+    "coex_core_request=0x67": 1,
+    "coex_core_request=0x62": 1,
+    "coex_core_request=0x63": 1,
+    "coex_core_request=0x64": 1,
+    "coex_core_request=0x60": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_adapter_funcs_md5_check": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_adapter_register": {
+   "cases": 20,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coexist_printf=0x0": 2
+   }
+  },
+  "esp_coex_external_get_wire_type": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_external_set": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "ic_set_extern_coex=0x1": 3,
+    "ic_set_extern_coex=0x2": 1,
+    "ic_set_extern_coex=0xffffffff": 1,
+    "ic_set_extern_coex=0xa": 1,
+    "ic_set_extern_coex=0x29c": 1,
+    "ic_set_extern_coex=0x29e": 1,
+    "ic_set_extern_coex=0x299": 1,
+    "ic_set_extern_coex=0x29a": 1,
+    "ic_set_extern_coex=0x29b": 1,
+    "ic_set_extern_coex=0x297": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_external_set_wire_type": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_external_stop": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_i154_funcs_md5_check": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "esp_coex_status_bit_clear": {
+   "cases": 20,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_44 (no set)": 10,
+    "coexist_printf=0x0": 10
+   }
+  },
+  "esp_coex_status_bit_set": {
+   "cases": 20,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {
+    "coa_slot_44 (no set)": 10,
+    "coexist_printf=0x0": 10
+   }
+  },
+  "hal_clr_extern_pti": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "hal_coex_set_wait_time": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "hal_disable_extern_coex": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "hal_enable_extern_coex": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "hal_set_extern_coex_gpio": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "hal_set_extern_pti": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "ic_set_extern_coex": {
+   "cases": 16,
+   "impossible_cases": 0,
+   "impossible_values": {},
+   "losing_arms": [],
+   "argue": {}
+  },
+  "ic_stop_extern_coex": {
+   "cases": 16,
+   "impossible_cases": 11,
+   "impossible_values": {
+    "coex_core_disable=0x1": 3,
+    "coex_core_disable=0x2": 1,
+    "coex_core_disable=0xa": 1,
+    "coex_core_disable=0x1f": 1,
+    "coex_core_disable=0x21": 1,
+    "coex_core_disable=0x1c": 1,
+    "coex_core_disable=0x1d": 1,
+    "coex_core_disable=0x1e": 1,
+    "coex_core_disable=0x1a": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "phy_acquire_grant_protect": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_request=0x1": 3,
+    "coex_core_request=0x2": 1,
+    "coex_core_request=0xffffffff": 1,
+    "coex_core_request=0xa": 1,
+    "coex_core_request=0x65": 1,
+    "coex_core_request=0x67": 1,
+    "coex_core_request=0x62": 1,
+    "coex_core_request=0x63": 1,
+    "coex_core_request=0x64": 1,
+    "coex_core_request=0x60": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  },
+  "phy_release_grant_protect": {
+   "cases": 16,
+   "impossible_cases": 12,
+   "impossible_values": {
+    "coex_core_release=0x1": 3,
+    "coex_core_release=0x2": 1,
+    "coex_core_release=0xffffffff": 1,
+    "coex_core_release=0xa": 1,
+    "coex_core_release=0x5e": 1,
+    "coex_core_release=0x60": 1,
+    "coex_core_release=0x5b": 1,
+    "coex_core_release=0x5c": 1,
+    "coex_core_release=0x5d": 1,
+    "coex_core_release=0x59": 1
+   },
+   "losing_arms": [],
+   "argue": {}
+  }
+ }
+}
