@@ -2,19 +2,22 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# lmacSetTxFrame: 8 one-way sites infeasible (for review)
+# lmacSetTxFrame: 6 one-way sites infeasible (for review)
 
 `libpp.a` (sha256 `cc2a0cf5…6b8c4b16333`) `lmac.o` `.wifiextrairam.4` `lmacSetTxFrame(void *ac, uint8_t a1)`.
 Ledger before this batch: 18/27, partial. The new in-domain case (trc NULL with lmacConfMib+46 clear)
-closes 0x148, giving 19/27. This proof covers the other 8 sites.
+closes 0x148, giving 19/27. This proof covers 6 sites.
+
+0xa2 and 0xb2 are not covered: they are cases. An earlier draft argued `g_mesh_is_started` is
+always 0. That was wrong: `ieee80211_mesh_quick.o` stores to it through its section anchor
+(`.LANCHOR4`, `.dram1.2`): `ieee80211_mesh_quick_init` +0x164 and `_deinit` +0x80. Review 09's
+lemma M is withdrawn for the same reason.
 
 | Site | Arm the fixture cannot take | Depends on |
 |---|---|---|
 | 0xc | fall-through to 0xe (a1 != 0) | **P1** |
 | 0x76 | fall-through to 0x78 (lmacConfMib+46 != 0) | **P3** |
 | 0x80, 0x8c, 0x1b6 | never executed: reached only through 0x78 | **P3** |
-| 0xa2 | fall-through to 0xa6 (g_mesh_is_started != 0) | **P2** |
-| 0xb2 | never executed: reached only through 0xa6 | **P2** |
 | 0x130 | taken arm to 0x19a | **L** (local) |
 
 The domain rules applied below:
@@ -34,9 +37,6 @@ The domain rules applied below:
 - From 0x78 the body tests +45 (0x80). It then reaches 0x8c (from 0x84) or 0x1ac..0x1b6, then
   rejoins at 0x90/0x94. No other branch targets 0x78..0x8e or 0x1ac..0x1bc, so 0x80, 0x8c and 0x1b6
   run only after 0x76 falls through.
-- 0x9a..0xa2 load `g_mesh_is_started` (byte) and test it. 0xa6..0xb2 are reached only by that
-  fall-through. 0xb2's comparison (`a1 < s0` after the lifetime subtraction) lies on that path alone;
-  0xb8 is also reached from 0x1f4, which is why 0xb8 is not listed.
 
 ## P1: a1 == 0 at every real call
 
@@ -59,17 +59,6 @@ The domain rules applied below:
   +172) from a non-stack base.
 - **Conclusion.** Every real call passes a1 = 0, so 0xc always takes 0x46.
 
-## P2: g_mesh_is_started is always 0
-
-- **Flash.** Across the 17 archives every relocation against `g_mesh_is_started` is a load, a
-  `LO12_I` with `lbu`. That includes `mesh_wifi_event_cb` in libmesh and the pm functions in libpp.
-  There is no `LO12_S` store.
-- **The ROM pointer.** `net80211_data_ptr_init` publishes `&g_mesh_is_started` to the ROM through
-  `g_mesh_is_started_ptr` (0x3fcdf8d8). No flash code other than that store references the pointer.
-- **ROM.** In rev0, rev3 and rev101, each of the 15/15/17 loads of `g_mesh_is_started_ptr`
-  (`-1832(…)`) is followed only by loads through the loaded register. None stores through it.
-- **Conclusion.** The byte keeps its zero `.bss` value, so 0xa2 always takes 0x1be.
-
 ## P3: lmacConfMib+46 is always 0
 
 - **Initialisation.** `lmacInit` fills +0..+16. The audit cited in the case family (snowball 07,
@@ -79,6 +68,9 @@ The domain rules applied below:
     comes from `esp_wifi_set_11b_tx_plcp` (+0xc stores a0 at +46; +0x8 stores a1 at +45).
   - Stores at +44..+46 in functions that also reference `lmacConfMib` are into other objects: for
     example, `ppRxFragmentProc` +0x31a stores through s5, which it loads from `16(s4)`, a buffer.
+  - The scan counts relocation addends. The only other `lmacConfMib+X` base, `+0x18` in
+    `ppTxFragmentProc` (+0x2e/+0x32), feeds a load (`lhu`), not a store base. Its `sh …,22(…)`
+    stores go through frame and descriptor registers.
   - In the ROM, `lmacConfMib_ptr` (0x3fcdf964, `-1692(…)`) is loaded only by functions whose stores
     at +44..+46 go through other registers (`ppRxFragmentProc` in all three revisions, a buffer as
     in flash). The ROM `ppRxFragmentProc` binding is also commented out in rom.ld.
@@ -108,9 +100,9 @@ Run with the ESP-IDF environment (`source $IDF_PATH/export.sh`). No retail listi
 
     L=$IDF_PATH/components/esp_wifi/lib/esp32c3
     for a in $L/*.a; do riscv32-esp-elf-objdump -dr --no-show-raw-insn $a; done > all.s
-    grep -E "R_RISCV.*\s(lmacSetTxFrame|g_mesh_is_started|g_mesh_is_started_ptr|esp_wifi_set_11b_tx_plcp|lmacConfMib(_ptr)?)(\+|$)" all.s
+    grep -E "R_RISCV.*\s(lmacSetTxFrame|esp_wifi_set_11b_tx_plcp|lmacConfMib(_ptr)?)(\+|$)" all.s
     riscv32-esp-elf-ar x $L/libpp.a lmac.o && riscv32-esp-elf-readelf -s lmac.o | grep -E "LANCHOR0|lmacConfMib$"
     for r in rev0 rev3 rev101; do E=~/.espressif/tools/esp-rom-elfs/20260528/esp32c3_${r}_rom.elf
       python3 -I evidence/c3-snowball-07/strength/infeasible-review-25/reviewer/tools/slotscan2.py $E 232
-      riscv32-esp-elf-objdump -d --no-show-raw-insn $E | grep -n -A6 -E -- "-(1832|1692)\("; done
+      riscv32-esp-elf-objdump -d --no-show-raw-insn $E | grep -n -A6 -E -- "-1692\("; done
     grep -rn esp_wifi_set_11b_tx_plcp $IDF_PATH/components --include=*.h --include=*.c   # no output

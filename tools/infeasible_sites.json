@@ -12729,79 +12729,7 @@
         "review_notes": "Reviewer wrote verdicts before opening the proofs, used its own tools (caller enumeration over all 17 archives and the ROM ELFs, a path-sensitive per-function interpreter) and 14 negative controls; agrees at every site. Site 3 under the guarded value + constant ruling; site 1 by the sp+432 chain alone."
       }
     ],
-    "pm_allow_tx": [
-      {
-        "archive": "libpp.a",
-        "site": "0x18",
-        "argument": "beqz a1 on g_mesh_is_started (lbu at 0x4): the flag is always 0 (lemma M), so the branch is always taken. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0x22",
-        "argument": "On 0x1a..0x42, entered only through the fall-through of 0x18 (no labels in that range); never executed under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0x2c",
-        "argument": "On 0x1a..0x42, entered only through the fall-through of 0x18; never executed under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0x30",
-        "argument": "On 0x1a..0x42, entered only through the fall-through of 0x18; never executed under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0x38",
-        "argument": "On 0x1a..0x42, entered only through the fall-through of 0x18; never executed under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      }
-    ],
     "rcReachRetryLimit": [
-      {
-        "archive": "libpp.a",
-        "site": "0x9c",
-        "argument": "beqz a5 on g_mesh_is_started (lbu at 0x90; a5 not redefined at 0x94/0x98): always taken under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0xa4",
-        "argument": "Reachable only through the fall-through of 0x9c (.L516 is reached only from 0xa4/0xa8); never executed under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
       {
         "archive": "libpp.a",
         "site": "0xa",
@@ -12814,16 +12742,6 @@
       }
     ],
     "pm_tbtt_process": [
-      {
-        "archive": "libpp.a",
-        "site": "0x14e",
-        "argument": "bnez a0 on pm_mesh_set_next_tbtt's return, which is the flag itself when it is 0 (beqz s0 -> return s0); the taken arm is dead under lemma M. Neither function is in the C3 ROM ld scripts. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
       {
         "archive": "libpp.a",
         "site": "0xc6",
@@ -12875,28 +12793,6 @@
         "review_notes": "Independent reviewer wrote verdicts before opening the proof; rebuilt review 11's reference graph (identical), computed the exact 14-function window and its 7 indirect sites, re-scanned every +14 writer in libpp and the three ROM revisions, and checked the deinit order. Controls: a planted call edge to pm_stop and a planted assembly body (store to +14, call pm_stop, store to g_pm+12, indirect call) are all flagged. Approved; documentation amendments (exact window, no lemma inheritance, deinit race, fourth direct caller in PROOF-started.md) folded in."
       }
     ],
-    "lmacSetTxFrame": [
-      {
-        "archive": "libpp.a",
-        "site": "0xa2",
-        "argument": "beqz a5 on g_mesh_is_started (lbu at 0x9e): always taken under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0xb2",
-        "argument": "Reachable only through 0xa6..0xb2 after the fall-through of 0xa2; never executed under lemma M. Lemma M (g_mesh_is_started is 0 for the whole run): no store in the 17 pinned C3 archives, mask ROM rev0/rev3/rev101 (control-flow scan, infeasible-review-09/reviewer/romflow.py) or ESP-IDF; initial byte 0 in .dram1.2. Scope: retail code only; assumes no memory corruption and no DMA or debugger writes.",
-        "evidence": "evidence/c3-snowball-07/strength/LEMMA-g_mesh_is_started.md; evidence/c3-snowball-07/strength/infeasible-review-09/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-09",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the lemma with a control-flow-aware ROM scan (positive and mutation controls), a callee arity check over the pp_wdev_funcs table and a section-symbol check; approved all 10 sites."
-      }
-    ],
     "esf_buf_alloc_dynamic": [
       {
         "archive": "libpp.a",
@@ -12920,26 +12816,6 @@
       }
     ],
     "ppTxPkt": [
-      {
-        "archive": "libpp.a",
-        "site": "0x16c",
-        "argument": "bne a0,s2,.L809 with s2 = 1 (0xcc) and a0 = ppMapTxQueue's return (direct call at 0xea): the taken arm needs map not in {0,1}. ppMapTxQueue returns only 0 or 1 to ppTxPkt: its only data-dependent return is pm_on_data_tx(...,1) -> pm_tx_data_process, which returns 0 or the stack byte sp+15, written only with 0/1 off the mesh path; the byte's address escapes only to the mesh callee behind g_mesh_is_started. DEPENDS ON LEMMA M (g_mesh_is_started is 0 for the whole run; infeasible-review-09). Scope: retail code only; no memory corruption.",
-        "evidence": "evidence/c3-snowball-07/strength/txmap/PROOF-txmap.md; evidence/c3-snowball-07/strength/infeasible-review-12/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-12",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the value sets with a constant-set abstract interpreter (absint.py) over the retail objects; 3 byte-patch mutations caught; dropping lemma M makes the arms reachable (dependency shown); checked every relocation for .L809 referrers and ppTxPkt's ROM binding."
-      },
-      {
-        "archive": "libpp.a",
-        "site": "0x1b0",
-        "argument": "li a5,2; bne a0,a5 at 0x1b0 lies in .L809 (0x1ae), entered only by the taken arm of 0x16c (every libpp relocation checked; 0x1ac is j .L818): never executed, both arms. ppMapTxQueue returns only 0 or 1 to ppTxPkt: its only data-dependent return is pm_on_data_tx(...,1) -> pm_tx_data_process, which returns 0 or the stack byte sp+15, written only with 0/1 off the mesh path; the byte's address escapes only to the mesh callee behind g_mesh_is_started. DEPENDS ON LEMMA M (g_mesh_is_started is 0 for the whole run; infeasible-review-09). Scope: retail code only; no memory corruption.",
-        "evidence": "evidence/c3-snowball-07/strength/txmap/PROOF-txmap.md; evidence/c3-snowball-07/strength/infeasible-review-12/REVIEW.md",
-        "author": "claude/c3-coex (C3 snowball 07)",
-        "reviewer": "infeasible-review-12",
-        "reviewed": "2026-12-18",
-        "review_notes": "Independent reviewer re-derived the value sets with a constant-set abstract interpreter (absint.py) over the retail objects; 3 byte-patch mutations caught; dropping lemma M makes the arms reachable (dependency shown); checked every relocation for .L809 referrers and ppTxPkt's ROM binding."
-      },
       {
         "archive": "libpp.a",
         "site": "0x130",
