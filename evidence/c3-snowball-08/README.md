@@ -710,3 +710,21 @@ read-back hash (which also removes the stored calibration and our NVS marker):
 The markers match the C3-only baseline. Every scan result was on channel 1; raw scan lines were
 dropped from the local logs before anything was kept. README recount: libphy 193 whole / 100 candidate;
 C3 2,650 / 5,671.
+
+## Case-pool reproducibility, stage S2: libpp (2026-12-19)
+
+libpp has two searched pools (`case_search.py`, seed 2), `ppTxFragmentProc` and
+`pm_handle_tbtt_interval`. Before this stage, both existed only as host-local copies, in old
+checkouts on the pool host, and the receipts named no pool. The calibration followed S1's rule
+(`pools-s2/calibration.json`):
+- `ppTxFragmentProc`: the seeded search completes (23/23) at iteration 2,668. Its pool is
+  byte-identical to the host-local copy, so the pool behind the current grade is recovered.
+- `pm_handle_tbtt_interval`: the search finds one new case, at iteration 6, then goes stale. Its
+  pool differs from the host-local copy.
+- Two fresh runs of each pinned pool are byte-identical, and the grading host produces the same
+  sha256.
+- Regraded with the pinned pools, both equal the ledger: 23/23, and 6/8 (the new case's outcome at
+  0x24 is not credited). **No lowerings, no raises.** Both receipts are re-recorded at the pinning
+  commit.
+
+Tier 2 adds `pm_handle_tbtt_interval` as a `case_search.py` sample (`oracle/case-pool-pins.json`).
