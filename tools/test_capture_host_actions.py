@@ -218,5 +218,20 @@ class SleepWindowTest(unittest.TestCase):
             self.lines([[b"ordinary line\n", lost], [b"never read\n"]])
 
 
+
+class ReconnectRetriesTest(unittest.TestCase):
+    def test_counts_extra_attempts_per_reconnect(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "source-serial.log"
+            log.write_bytes(b"CANDINFO reach reconnect after restart attempt=1 err=0x0\n"
+                            b"CANDINFO reach reconnect after restart attempt=2 err=0x0\n"
+                            b"CAND reach reconnect after restart connected=1\n"
+                            b"CANDINFO reach ps reconnect listen 3 attempt=1 err=0x0\n"
+                            b"CANDINFO reach ps reconnect after pause attempt=1 err=0x0\n"
+                            b"CANDINFO reach ps reconnect after pause attempt=2 err=0x3007\n"
+                            b"CANDINFO reach ps reconnect after pause attempt=3 err=0x0\n")
+            self.assertEqual(cpp.reconnect_retries(log), {"reconnects": 3, "retries": 3})
+            self.assertEqual(cpp.reconnect_retries(Path(tmp) / "missing.log"), {"reconnects": 0, "retries": 0})
+
 if __name__ == "__main__":
     unittest.main()
