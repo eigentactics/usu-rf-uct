@@ -1,0 +1,607 @@
+{
+ "__adddf3": [
+  "EXTERNAL:__adddf3"
+ ],
+ "__addsf3": [
+  "EXTERNAL:__addsf3"
+ ],
+ "__divdf3": [
+  "EXTERNAL:__divdf3"
+ ],
+ "__divdi3": [
+  "EXTERNAL:__divdi3"
+ ],
+ "__divsf3": [
+  "EXTERNAL:__divsf3"
+ ],
+ "__extendsfdf2": [
+  "EXTERNAL:__extendsfdf2"
+ ],
+ "__fixdfsi": [
+  "EXTERNAL:__fixdfsi"
+ ],
+ "__fixsfsi": [
+  "EXTERNAL:__fixsfsi"
+ ],
+ "__floatsidf": [
+  "EXTERNAL:__floatsidf"
+ ],
+ "__floatsisf": [
+  "EXTERNAL:__floatsisf"
+ ],
+ "__ltsf2": [
+  "EXTERNAL:__ltsf2"
+ ],
+ "__mulsf3": [
+  "EXTERNAL:__mulsf3"
+ ],
+ "__subdf3": [
+  "EXTERNAL:__subdf3"
+ ],
+ "__subsf3": [
+  "EXTERNAL:__subsf3"
+ ],
+ "__truncdfsf2": [
+  "EXTERNAL:__truncdfsf2"
+ ],
+ "ant_btrx_cfg": [
+  "0xff00ffff"
+ ],
+ "ant_bttx_cfg": [
+  "ENTRY"
+ ],
+ "atan": [
+  "EXTERNAL:atan"
+ ],
+ "bb_init": [
+  "ENTRY",
+  "EXTERNAL:phy_set_pwdet_power"
+ ],
+ "bias_dreg_i2c_set": [
+  "INDIRECT-TAIL@0x3a",
+  "INDIRECT-TAIL@0x80"
+ ],
+ "bias_dreg_i2c_set.part.0": [
+  "INDIRECT-TAIL@0x3a"
+ ],
+ "bias_reg_set": [
+  "INDIRECT-TAIL@0x3a",
+  "INDIRECT-TAIL@0x96"
+ ],
+ "bt_chan_pwr_interp": [
+  "srai@0x4c[srai a0,a0,0x18]"
+ ],
+ "bt_tx_gain_init": [
+  "srai@0x4c[srai a0,a0,0x18]"
+ ],
+ "bt_txdc_cal": [
+  "0x3",
+  "0xf",
+  "INDIRECT@0xcc"
+ ],
+ "bt_txiq_cal": [
+  "ENTRY",
+  "INDIRECT-TAIL@0xe4"
+ ],
+ "bt_txpwr_freq": [
+  "srai@0x4c[srai a0,a0,0x18]"
+ ],
+ "btbb_wifi_bb_cfg2": [
+  "ENTRY"
+ ],
+ "chan14_mic_cfg": [
+  "ENTRY"
+ ],
+ "chip726_phyrom_version_num": [
+  "EXTERNAL:chip726_phyrom_version_num"
+ ],
+ "chip_v7_set_chan": [
+  "INDIRECT-TAIL@0x100"
+ ],
+ "chip_v7_set_chan_ana": [
+  "INDIRECT@0x18"
+ ],
+ "chip_v7_set_chan_misc": [
+  "ENTRY"
+ ],
+ "coex_pti_print": [
+  "EXTERNAL:phy_printf"
+ ],
+ "correct_rfpll_offset": [
+  "srai@0x10[srai a0,a0,0x10]"
+ ],
+ "ets_delay_us": [
+  "EXTERNAL:ets_delay_us"
+ ],
+ "force_txrx_off": [
+  "EXTERNAL:ets_delay_us"
+ ],
+ "freq_i2c_data_write": [
+  "0x0",
+  "addi@0x3e0[addi a0,a0,1]"
+ ],
+ "freq_i2c_write_set": [
+  "0x0",
+  "addi@0x3e0[addi a0,a0,1]"
+ ],
+ "gen_rx_gain_table": [
+  "0x55",
+  "zext.b@0x68[zext.b s3,s2]"
+ ],
+ "get_bias_ref_code": [
+  "INDIRECT@0x46"
+ ],
+ "get_power_atten": [
+  "0x0",
+  "0x78",
+  "ENTRY",
+  "srai@0x94[srai s10,s10,0x10]",
+  "srai@0xe4[srai a0,a0,0x10]"
+ ],
+ "get_power_db": [
+  "srai@0x50[srai a0,a0,0x10]"
+ ],
+ "get_rc_dout": [
+  "INDIRECT@0xf0"
+ ],
+ "get_rf_freq_init": [
+  "ENTRY",
+  "zext.b@0xe[zext.b a0,a0]"
+ ],
+ "get_rfcal_rxiq_data": [
+  "or@0xee[or a0,a0,a5]"
+ ],
+ "get_rfrx_sat": [
+  "zext.b@0x24[zext.b a0,a0]"
+ ],
+ "get_sar_sig_ref": [
+  "srli@0x12[srli a0,a0,0x10]",
+  "sub@0x1e[sub a0,a0,a4]"
+ ],
+ "get_temp_init": [
+  "EXTERNAL:phy_get_tsens_value"
+ ],
+ "get_tone_sar_dout": [
+  "srli@0x2c[srli a0,a0,0x10]"
+ ],
+ "get_txcap_data": [
+  "ENTRY"
+ ],
+ "i2c_bbpll_set": [
+  "INDIRECT@0xea"
+ ],
+ "pbus_rx_dco_cal": [
+  "EXTERNAL:phy_printf",
+  "INDIRECT@0x200",
+  "INDIRECT@0x22e",
+  "INDIRECT@0x2ec",
+  "INDIRECT@0x38a"
+ ],
+ "pbus_rx_dco_cal_1step_new": [
+  "INDIRECT@0x27c"
+ ],
+ "phy_delay_cal_phase": [
+  "0x0",
+  "EXTERNAL:__truncdfsf2"
+ ],
+ "phy_enter_critical": [
+  "EXTERNAL:phy_enter_critical"
+ ],
+ "phy_exit_critical": [
+  "EXTERNAL:phy_exit_critical"
+ ],
+ "phy_freq_correct": [
+  "ENTRY",
+  "or@0x4c[or a0,a0,a3]"
+ ],
+ "phy_freq_module_resetn": [
+  "ENTRY"
+ ],
+ "phy_get_i2c_data": [
+  "ENTRY"
+ ],
+ "phy_get_noise_floor": [
+  "ori@0x6[ori a0,a0,-1024]"
+ ],
+ "phy_get_rf_cal_version": [
+  "0x4d3"
+ ],
+ "phy_get_romfunc_addr": [
+  "ENTRY"
+ ],
+ "phy_get_romfuncs": [
+  "EXTERNAL:phy_get_romfuncs"
+ ],
+ "phy_get_sig_phase": [
+  "0x0",
+  "EXTERNAL:__truncdfsf2"
+ ],
+ "phy_get_tsens_value": [
+  "EXTERNAL:phy_get_tsens_value"
+ ],
+ "phy_get_vdd33": [
+  "INDIRECT@0x54",
+  "srli@0x6c[srli s1,s1,0x10]"
+ ],
+ "phy_i2c_bbtop_wakeup": [
+  "INDIRECT-TAIL@0x350",
+  "INDIRECT@0x442"
+ ],
+ "phy_i2c_enter_critical": [
+  "EXTERNAL:phy_i2c_enter_critical"
+ ],
+ "phy_i2c_exit_critical": [
+  "EXTERNAL:phy_i2c_exit_critical"
+ ],
+ "phy_i2c_init2": [
+  "INDIRECT-TAIL@0x350"
+ ],
+ "phy_param_track_tot": [
+  "INDIRECT-TAIL@0xa8"
+ ],
+ "phy_printf": [
+  "EXTERNAL:phy_printf"
+ ],
+ "phy_rfcal_data_check": [
+  "0x0",
+  "0x1",
+  "ENTRY"
+ ],
+ "phy_rfcal_data_check_value": [
+  "0x0",
+  "srli@0x13c[srli s0,s0,0x10]",
+  "srli@0x15a[srli s0,s0,0x10]",
+  "srli@0x188[srli s0,s0,0x10]",
+  "srli@0x1a6[srli s0,s0,0x10]",
+  "srli@0x1f4[srli s0,s0,0x10]",
+  "srli@0x212[srli s0,s0,0x10]",
+  "srli@0x260[srli s0,s0,0x10]",
+  "srli@0x27e[srli s0,s0,0x10]",
+  "srli@0x2c6[srli s0,s0,0x10]",
+  "srli@0x2e6[srli s0,s0,0x10]",
+  "srli@0x310[srli s0,s0,0x10]",
+  "srli@0x33c[srli s0,s0,0x10]",
+  "srli@0x368[srli s0,s0,0x10]"
+ ],
+ "phy_set_most_tpw": [
+  "ENTRY"
+ ],
+ "phy_set_pwdet_power": [
+  "EXTERNAL:phy_set_pwdet_power"
+ ],
+ "phy_set_tsens_power": [
+  "EXTERNAL:phy_set_tsens_power"
+ ],
+ "phy_tx_gain_print": [
+  "EXTERNAL:phy_printf"
+ ],
+ "phy_version_print": [
+  "EXTERNAL:phy_printf"
+ ],
+ "phy_wifi_enable_set": [
+  "ENTRY"
+ ],
+ "pwdet_code_cal": [
+  "ENTRY",
+  "INDIRECT-TAIL@0x38"
+ ],
+ "pwdet_ref_code": [
+  "srli@0x2c[srli a0,a0,0x10]"
+ ],
+ "ram1_bt_track_pll_cap": [
+  "INDIRECT-TAIL@0xa8"
+ ],
+ "ram1_fe_i2c_reg_renew": [
+  "INDIRECT@0x656"
+ ],
+ "ram1_phy_close_rf": [
+  "INDIRECT-TAIL@0x2de"
+ ],
+ "ram1_phy_wakeup_init": [
+  "INDIRECT-TAIL@0x294"
+ ],
+ "ram1_wifi_set_tx_gain": [
+  "ENTRY"
+ ],
+ "ram2_rfpll_cap_correct": [
+  "0x0",
+  "srai@0x1ca[srai s6,s6,0x10]"
+ ],
+ "ram2_rfpll_cap_track": [
+  "INDIRECT@0x3e",
+  "INDIRECT@0xb2"
+ ],
+ "ram_tx_pwctrl_background": [
+  "INDIRECT-TAIL@0xa8"
+ ],
+ "rc_cal": [
+  "ENTRY",
+  "EXTERNAL:__fixdfsi"
+ ],
+ "read_hw_noisefloor": [
+  "srai@0x16[srai a0,a0,0x2]"
+ ],
+ "register_chipv7_phy_init_param": [
+  "ENTRY"
+ ],
+ "restart_cal": [
+  "INDIRECT-TAIL@0x6e"
+ ],
+ "rf_cal_data_backup": [
+  "0x0"
+ ],
+ "rf_cal_data_recovery": [
+  "EXTERNAL:memcpy"
+ ],
+ "rf_cal_level_check": [
+  "ENTRY"
+ ],
+ "rf_init": [
+  "0x0",
+  "addi@0x3e0[addi a0,a0,1]"
+ ],
+ "rfcal_pwrctrl": [
+  "ENTRY"
+ ],
+ "rfcal_rxiq": [
+  "ENTRY"
+ ],
+ "rfcal_track": [
+  "INDIRECT-TAIL@0xc8",
+  "INDIRECT@0x3e"
+ ],
+ "rfcal_txcap": [
+  "ENTRY"
+ ],
+ "rfcal_txiq": [
+  "INDIRECT-TAIL@0x38",
+  "INDIRECT@0x15c"
+ ],
+ "rfpll_cap_init_cal": [
+  "or@0xca[or a0,a0,s1]"
+ ],
+ "rfrx_sat_rst": [
+  "ENTRY"
+ ],
+ "rfrx_sat_rst.part.1": [
+  "ENTRY"
+ ],
+ "rom1_bt_set_tx_gain": [
+  "ENTRY"
+ ],
+ "rom1_get_chan_target_power": [
+  "lbu@0x7c[lbu a0,535(a3) # 217 <.L66+0x113>]"
+ ],
+ "rom1_i2c_master_reset": [
+  "EXTERNAL:phy_i2c_exit_critical"
+ ],
+ "rom1_phy_i2c_init1": [
+  "EXTERNAL:phy_i2c_exit_critical"
+ ],
+ "rom1_tsens_temp_read": [
+  "EXTERNAL:phy_get_tsens_value"
+ ],
+ "rom1_txpwr_cal_track": [
+  "ENTRY",
+  "INDIRECT@0x82",
+  "srai@0x10[srai a0,a0,0x18]"
+ ],
+ "rom1_wifi_tx_dig_gain": [
+  "ENTRY"
+ ],
+ "rom2_get_tx_gain_value1": [
+  "ENTRY"
+ ],
+ "rom2_pll_cap_mem_update": [
+  "ENTRY"
+ ],
+ "rom2_read_pll_cap": [
+  "srli@0x42[srli a0,a0,0x10]"
+ ],
+ "rom2_temp_to_power1": [
+  "srai@0x10[srai a0,a0,0x18]"
+ ],
+ "rom2_tsens_read_init1": [
+  "EXTERNAL:phy_set_tsens_power"
+ ],
+ "rom2_ulp_code_track": [
+  "EXTERNAL:phy_printf",
+  "INDIRECT-TAIL@0x5e",
+  "INDIRECT-TAIL@0x74",
+  "INDIRECT@0x40"
+ ],
+ "rom2_ulp_ext_code_set": [
+  "INDIRECT-TAIL@0x5e",
+  "INDIRECT-TAIL@0x74"
+ ],
+ "rom2_write_pll_cap": [
+  "INDIRECT-TAIL@0x44"
+ ],
+ "rom_bt_filter_reg": [
+  "ENTRY"
+ ],
+ "rom_bt_track_tx_power": [
+  "ENTRY",
+  "INDIRECT@0x82",
+  "srai@0x10[srai a0,a0,0x18]"
+ ],
+ "rom_bt_tx_dig_gain": [
+  "ENTRY"
+ ],
+ "rom_i2c_sar2_init_code": [
+  "INDIRECT-TAIL@0x44"
+ ],
+ "rom_phy_ant_init": [
+  "ENTRY"
+ ],
+ "rom_phy_bbpll_cal": [
+  "ENTRY"
+ ],
+ "rom_phy_dig_reg_backup": [
+  "0x15"
+ ],
+ "rom_phy_freq_mem_backup": [
+  "ENTRY"
+ ],
+ "rom_phy_param_addr": [
+  "ENTRY"
+ ],
+ "rom_phy_reg_init": [
+  "INDIRECT-TAIL@0x10c"
+ ],
+ "rom_set_chan_reg": [
+  "INDIRECT-TAIL@0xfe",
+  "INDIRECT@0xd8"
+ ],
+ "rom_wifi_agc_sat_gain": [
+  "ENTRY"
+ ],
+ "rom_wifi_track_tx_power": [
+  "ENTRY",
+  "INDIRECT@0x82",
+  "srai@0x10[srai a0,a0,0x18]"
+ ],
+ "rx_11b_opt": [
+  "ENTRY"
+ ],
+ "rx_agc_reg_opt": [
+  "ENTRY"
+ ],
+ "rx_table_track": [
+  "EXTERNAL:ets_delay_us"
+ ],
+ "rxdc_est_min_new": [
+  "INDIRECT@0x44"
+ ],
+ "rxiq_set_reg": [
+  "0x1f",
+  "ENTRY",
+  "div@0xa[div a0,a0,a5]",
+  "srai@0x1c[srai a0,a0,0x18]",
+  "srai@0x44[srai a0,a0,0x18]"
+ ],
+ "save_pbus_reg": [
+  "ENTRY"
+ ],
+ "set_adc_rand": [
+  "EXTERNAL:phy_printf",
+  "INDIRECT@0x200",
+  "INDIRECT@0x22e",
+  "INDIRECT@0x2ec",
+  "INDIRECT@0x38a",
+  "INDIRECT@0xd0"
+ ],
+ "set_chan_freq_hw_init": [
+  "0x0",
+  "addi@0x3e0[addi a0,a0,1]"
+ ],
+ "set_chan_freq_sw_start": [
+  "srli@0x42[srli a0,a0,0x10]"
+ ],
+ "set_channel_rfpll_freq": [
+  "INDIRECT@0x18"
+ ],
+ "set_pbus_mem": [
+  "ENTRY"
+ ],
+ "set_rfpll_freq": [
+  "or@0xca[or a0,a0,s1]"
+ ],
+ "set_rx_gain_cal_dc": [
+  "INDIRECT@0xde"
+ ],
+ "set_rx_gain_cal_iq": [
+  "INDIRECT@0x2c8"
+ ],
+ "set_rx_gain_param": [
+  "INDIRECT-TAIL@0x13c"
+ ],
+ "set_rx_gain_table": [
+  "EXTERNAL:memcpy",
+  "INDIRECT@0x272"
+ ],
+ "start_tx_tone_step": [
+  "0xf0000000"
+ ],
+ "stop_tx_tone": [
+  "ENTRY"
+ ],
+ "tsens_dac_to_index": [
+  "0x0",
+  "0x1",
+  "0x2",
+  "0x3",
+  "0x4",
+  "0x5"
+ ],
+ "tsens_temp_read1": [
+  "INDIRECT@0x5e"
+ ],
+ "tx_cap_init": [
+  "ENTRY",
+  "INDIRECT-TAIL@0x38"
+ ],
+ "tx_pwctrl_init": [
+  "ENTRY",
+  "INDIRECT-TAIL@0x38"
+ ],
+ "tx_pwctrl_init_cal": [
+  "lb@0x106[lb a0,0(s0)]",
+  "sub@0x154[sub a0,a5,a0]"
+ ],
+ "tx_state_set": [
+  "or@0x38[or a0,a0,a4]"
+ ],
+ "txcal_gain_check": [
+  "sub@0xec[sub a0,a0,a7]"
+ ],
+ "txcal_work_mode": [
+  "INDIRECT-TAIL@0x38"
+ ],
+ "txdc_cal_init": [
+  "INDIRECT-TAIL@0x108"
+ ],
+ "txdc_cal_v70": [
+  "INDIRECT@0x17c"
+ ],
+ "txiq_cal_init": [
+  "ENTRY",
+  "INDIRECT-TAIL@0x38",
+  "INDIRECT@0x15c"
+ ],
+ "txiq_cover": [
+  "0x1f",
+  "0xf",
+  "ENTRY",
+  "srai@0x38[srai a0,a0,0x18]"
+ ],
+ "txiq_get_mis_pwr": [
+  "srai@0x48[srai s0,s0,0x10]"
+ ],
+ "txiq_set_reg": [
+  "0x1f",
+  "0xf",
+  "ENTRY",
+  "srai@0x38[srai a0,a0,0x18]"
+ ],
+ "txtone_linear_pwr": [
+  "srai@0x48[srai s0,s0,0x10]"
+ ],
+ "wait_freq_set_busy": [
+  "0x0",
+  "0x1"
+ ],
+ "wifi_rifs_mode_en": [
+  "andi@0x8[andi a0,a0,1]"
+ ],
+ "wr_rf_freq_mem": [
+  "zext.b@0xe[zext.b a0,a0]"
+ ],
+ "wr_rx_gain_mem": [
+  "EXTERNAL:memcpy",
+  "INDIRECT@0x272"
+ ],
+ "write_rfpll_sdm": [
+  "INDIRECT-TAIL@0x7e"
+ ]
+}

@@ -444,11 +444,11 @@ FUZZ_CASES = "fuzz_cases"  # standing fuzzer-found cases (oracle/rv32/fuzz_cases
 def cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
     """Every fixture case of name: its family's cases, then any standing fuzzer-found cases
     (oracle/rv32/fuzz_cases/<name>.json), each a sparse byte diff on one of those cases."""
-    if TARGETS[name][3] in ("wave45", "wave47", "wave48") and not (base_only or mesh_base_only):
-        # libcoexist/libwapi/libespnow stub audits: label out-of-table stub results, then their
-        # in-domain twins.
-        stub = {"wave45": _w45_stub_domain, "wave47": _w47_stub_domain,
-                "wave48": _w48_stub_domain}[TARGETS[name][3]](name, arena)
+    if TARGETS[name][3] in ("wave43", "wave44", "wave45", "wave47", "wave48") and not (base_only or mesh_base_only):
+        # libphy/libcoexist/libwapi/libespnow stub audits: label out-of-table stub results, then
+        # their in-domain twins.
+        stub = {"wave43": _phy_stub_domain, "wave44": _phy_stub_domain, "wave45": _w45_stub_domain,
+                "wave47": _w47_stub_domain, "wave48": _w48_stub_domain}[TARGETS[name][3]](name, arena)
         yield from map(stub, _cases_with_fuzz(name, arena, nvs, ic, case, mesh_base_only, base_only))
         yield from stub.twins
         return
@@ -522,6 +522,45 @@ def _w48_stub_domain(name, arena):
             nonzero = [r for r in real if r]
             pick = min(nonzero) if v and nonzero else min(real)
             mem[off:off + 4] = pick.to_bytes(4, "little")
+        twin = CaseMemory(bytes(mem))
+        twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
+        twins.append((args, twin))
+        cb, _, v = bad[0]
+        return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
+    label.twins = twins
+    return label
+
+
+def _phy_stub_domain(name, arena):
+    """As _w48_stub_domain, for libphy's wave43/wave44 families: a case whose body calls a stub
+    (phy_stub_callers.json) with a result outside phy_stub_returns.STUB_RETURNS is labelled beyond
+    domain, naming the stub and the value, and gets an in-domain twin (an impossible non-zero result
+    becomes the smallest real non-zero result, an impossible zero the smallest real result). Bodies
+    whose stubs use sequence models (SEQUENCE_MODEL_BODIES) are not checked."""
+    import importlib
+    import json
+    from pathlib import Path
+    import domain_label
+    import phy_stub_returns as phy
+    module = importlib.import_module(f"{TARGETS[name][3]}_callbacks")
+    called = json.loads((Path(__file__).resolve().parent / "phy_stub_callers.json").read_text()).get(name, [])
+    checks = [] if name in phy.SEQUENCE_MODEL_BODIES else \
+        [(cb, module.RET_MAP[cb] - arena) for cb in called if cb in phy.STUB_RETURNS and cb in module.RET_MAP]
+    twins = []
+
+    def label(item):
+        args, memory = item
+        if not checks or domain_label.reason_of(memory):
+            return item
+        bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
+        bad = [b for b in bad if b[2] not in phy.STUB_RETURNS[b[0]]]
+        if not bad:
+            return item
+        mem = bytearray(memory)
+        for cb, off, v in bad:
+            real = phy.STUB_RETURNS[cb]
+            nonzero = [r for r in real if r]
+            mem[off:off + 4] = (min(nonzero) if v and nonzero else min(real)).to_bytes(4, "little")
         twin = CaseMemory(bytes(mem))
         twin.__dict__.update(getattr(memory, "__dict__", {}))  # e.g. a fault outcome; never a label here
         twins.append((args, twin))

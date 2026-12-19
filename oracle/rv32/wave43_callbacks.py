@@ -164,6 +164,24 @@ POINTER_FILL = {
 }
 
 
+def sar_sig_ref_model(cpu, a0, a1, a2, word):
+    """get_sar_sig_ref(code, *ref, *sig) as the retail callee computes it (libphy stub audit,
+    evidence/c3-snowball-08/libphy-stubs). It is void and writes both int16 outputs on every path:
+    with t = phy_param halfword 218 and u = halfword 220, *ref = (u16)(code + 40) - t, or 0 when
+    (u16)(code + 40) < t; *sig = u - t, or 0 when u < t. The case chooses t and u through the
+    stub's otherwise unused result word (t = low half, u = high half), so every output pair is one
+    the callee produces. Before this model the stub left both outputs as uninitialised stack (the
+    harness fills it with the case index), which decided the callers' branch on *sig."""
+    t, u = word & 0xFFFF, word >> 16
+    r = (a0 + 40) & 0xFFFF
+    ref = r - t if r >= t else 0
+    sig = u - t if u >= t else 0
+    for p, v in ((a1, ref), (a2, sig)):
+        if 0x400000 <= p <= 0x900000 - 2:
+            cpu.mem_write(p, v.to_bytes(2, "little"))
+    cpu.reg_write(rv.UC_RISCV_REG_A0, ref)  # retail leaves a0 = the *ref value (unsigned)
+
+
 def arg_word(cpu, k):
     """Integer argument k at a call (a0..a7, then the caller's stack words)."""
     if k < 8:
@@ -509,6 +527,8 @@ def handle(machine, callback, cpu, arena):
     if callback in RET_MAP:
         fill_pointer_args(callback, cpu, _u32(cpu, RET_MAP[callback]))
         cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP[callback]) if seq_value is None else seq_value)
+    if callback == "get_sar_sig_ref":
+        sar_sig_ref_model(cpu, a0, a1, a2, _u32(cpu, RET_MAP[callback]))
 
 
 def observe(machine, callback, arena, cpu, rv_mod):

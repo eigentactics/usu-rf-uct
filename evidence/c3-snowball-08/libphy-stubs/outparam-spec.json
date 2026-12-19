@@ -1,0 +1,29 @@
+{
+ "correct_rfpll_offset": {
+  "a2": 2
+ },
+ "get_iq_value": {
+  "a0": 2
+ },
+ "get_sar_sig_ref": {
+  "a1": 2,
+  "a2": 2
+ },
+ "phy_set_mac_data": {
+  "a0": 4
+ },
+ "rfpll_set_freq": {
+  "a3": 3
+ },
+ "rom2_get_tx_gain_value1": {
+  "a1": 1,
+  "a2": 2,
+  "a3": 2
+ },
+ "rom_phy_dig_reg_backup": {
+  "a1": 84
+ },
+ "rom_phy_freq_mem_backup": {
+  "a1": 8
+ }
+}
