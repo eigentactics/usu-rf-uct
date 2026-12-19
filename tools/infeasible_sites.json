@@ -13551,6 +13551,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x156",
+        "argument": "blez on the int16 count at pAKGuideGlob+8 right after this body increments it. Its writers are the zero-filling calloc (KISS_Init_guide_glob, 34 bytes), the reset in KISS_Find_channel_end (0xc0), and this body's increment (0x146) and reset (0x212), which every non-taken path reaches. The variable-index stores that could alias +8 (trans 0x14e, direct 0x12c) are excluded by the same reset invariant. All writers run on the Wi-Fi task, so the count is 0 at entry and 1 at 0x156.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-KISS_Find_channel_trans-count.md; evidence/c3-snowball-07/smartconfig/infeasible-review-28/REVIEW.md",
+        "author": "claude/c3-coex",
+        "reviewer": "infeasible-review-28",
+        "reviewed": "2026-12-18",
+        "review_notes": "Approved independently. Controls: a skipped reset on one path and an added timer writer at glob+8 are both flagged. The proof text was corrected for the review: the 34-byte guide block, direct's 0x12c aliasing, the vprintf-hook stop/start case, and the ppTask RX call site."
       }
     ],
     "KISS_Get_sequ_data": [

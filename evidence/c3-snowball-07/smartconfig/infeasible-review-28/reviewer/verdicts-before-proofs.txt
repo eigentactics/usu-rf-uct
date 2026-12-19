@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+Reviewer verdict written BEFORE reading ~/scratch/infeasible-review-28/proofs/ (2026-12-18)
+Archive: libsmartconfig.a sha256 ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf
+Site: sc_airkiss.o .text.KISS_Find_channel_trans +0x156  blez s3,.L312  (taken arm = missing arm)
+
+VERDICT: AGREE - infeasible (taken arm unreachable under the stated domain, default sdkconfig).
+
+Object: pAKGuideGlob (.bss.pAKGuideGlob, = .LANCHOR0 in sc_airkiss.o), a pointer to a
+34-byte block from g_osi_funcs_p->_wifi_calloc(34,1) (osi offset 368 on C3; zeroed) in
+KISS_Init_guide_glob. Counter = int16 at +8. Trans also stores an int16 array element at
++8+2*cnt (0x14e) and KISS_Find_channel_direct keeps a second int16 counter at +0 with its
+array at +0+2*cnt (0x12c).
+
+Writers of bytes +8..+9 (whole archive, relocation/section aware; only sc_airkiss.o and
+sc_sniffer.o mention the pointer; no data relocations take its address; no other C3
+blob references the symbol):
+  1. calloc in KISS_Init_guide_glob -> 0 (Init keeps an existing block, never re-zeroes it,
+     but no rest state is non-zero, so that does not matter)
+  2. trans +0x146 increment-and-store
+  3. trans +0x212 sh zero,8 (reset)  - reached by every non-taken path from 0x15a
+  4. KISS_Find_channel_end +0xc0 sh zero,8 (unconditional in End; End is only tail-called
+     from trans .L321)
+  Aliasing candidates, both excluded by the same invariant: trans 0x14e hits +8 only if
+  cnt==0 after the increment (entry -1); direct 0x12c hits +8 only if its +0 counter
+  reaches 4, but direct's +0 counter is reset at 0x19a on every non-taken path (same shape).
+  sc_channel_timer_cb_local writes only +29; smartconfig_get_status only reads.
+
+Invariant: whenever trans is not between 0x146 and 0x212, glob+8 == 0 (or the pointer is
+NULL). Entry 0 -> store 1 -> reload 1 at 0x152 (no call or other store to +8/+9 between
+0x146 and 0x152) -> blez not taken. Counter never exceeds 1, so it cannot wrap.
+
+Task context: every writer runs on the Wi-Fi task (ppTask). The promiscuous RX cb
+(sc_PackCallback, via ppProcessRxPktHdr) runs in ppTask. start/stop/restart and the
+channel timer go through esp_wifi_ipc_internal -> ieee80211_ioctl, which runs inline when
+the caller is the Wi-Fi task and pp_post(6)s otherwise. So queued restarts and timers
+are serialized between frames. Free/realloc mid-sequence yields a fresh zeroed block
+and keeps the invariant.
+
+Logging hooks between 0x15a and 0x20e (osi _log_write, enabled only when SnifGlob+24==1)
+could in theory let an app vprintf hook call esp_smartconfig_stop() inline. That frees
+the block and nulls the pointer, so 0x20e/0x212 then stores to NULL+8 (a fault, not the
+arm). A stop+start inside the hook gives a fresh zero block. Neither reaches the arm.
+
+Controls (tools/check.py, tools/mutate.py, binary mutants of the extracted members):
+  baseline                -> PASS (expected writer set, 0 escaping paths)
+  skip-reset-one-path     (trans+0x3ba c.j .L317 -> c.j .L312) -> FLAG, escape via 0x2b6 tail memset
+  timer-writer            (sc_channel_timer_cb_local+0xba sb a3,29(a4) -> sh a3,8(a4)) -> FLAG, unexpected writer
+
+Side observations (memory safety, NOT reachability of this arm):
+  A. Allocation failure in KISS_Init_Glob_Trans (calloc 216) inside KISS_Find_channel_end:
+     Init calls sc_smartconfig_restart(0) and returns with pAkTrans NULL. End then does
+     sb s0,24(s1) with s1=NULL (End+0xb8). The same shape appears in
+     KISS_Find_channel_direct+0x184 after KISS_Init_Glob_Diret. It is a NULL write on an
+     in-domain alloc-failure path (crash), so it gives no control.
+  B. A KISS_Init_guide_glob calloc failure leaves pAKGuideGlob NULL while promiscuous RX is
+     already enabled. A later frame would make trans load from NULL+30 at 0x40. Not
+     fully traced (depends on restart recursion and the delay flag).

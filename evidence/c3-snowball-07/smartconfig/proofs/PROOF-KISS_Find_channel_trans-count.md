@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # KISS_Find_channel_trans 0x156 (taken): the AirKiss guide count after its increment
 
-Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3 `libsmartconfig.a`
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. Archive: the pinned C3 `libsmartconfig.a`
 (`sdk/c3-radio-archives.sha256`), member `sc_airkiss.o`; offsets are from `KISS_Find_channel_trans`.
 
 ## Claim
@@ -13,9 +13,11 @@ Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3
 increments it (0x136 `lhu a5,8(s0)`, 0x140 `addi a5,a5,1`, 0x146 `sh a5,8(s0)`, 0x152 `lh s3,8(s0)`).
 On every path the count is 0 before the increment, so it is exactly 1 at 0x156: the taken arm
 (count ≤ 0) is unreachable in the domain. This also bounds the array store at 0x14e
-(`sh s3,8(a5)` with a5 = s0 + 2·count) to `pAKGuideGlob+10`, inside the 216-byte allocation.
+(`sh s3,8(a5)` with a5 = s0 + 2·count) to `pAKGuideGlob+10`, inside the 34-byte guide block
+(`KISS_Init_guide_glob`: `_wifi_calloc(34, 1)`; the 216-byte allocation is `pAkTrans`, made by
+`KISS_Init_Glob_Trans`).
 
-The coordinator's requirement (2026-12-19) is that a reset or cap bounds the count on every path,
+The coordinator's requirement (2026-12-18) is that a reset or cap bounds the count on every path,
 counting what a peer can send. Here the count never reaches 2: every invocation that increments it
 also resets it before returning, whatever the frames are.
 
@@ -32,11 +34,17 @@ In the 17 pinned C3 archives, `pAKGuideGlob` is referenced by name only in `sc_s
 bytes at +24..+31: `sb` at +26 and +29, `lbu` at +24, +25, +26, +28 and +31. Through `.LANCHOR0`, it
 is referenced by `KISS_Init_guide_glob`, `KISS_Free_guide_glob`, `KISS_Find_channel_end`,
 `KISS_Find_channel_trans` and `KISS_Find_channel_direct`. Their stores at +8 are:
-- `KISS_Init_guide_glob`: the allocation `_wifi_calloc(1, 216)`, which zero-fills (no explicit store);
+- `KISS_Init_guide_glob`: the allocation `_wifi_calloc(34, 1)`, which zero-fills (no explicit store);
 - `KISS_Find_channel_end` 0xc0: `sh zero,8(a5)`;
 - `KISS_Find_channel_trans` 0x146 (the increment) and 0x212 (`sh zero,8(a5)`, a5 reloaded from
   `.LANCHOR0` at 0x20e). The `sw zero,8(s2)` at 0x21a writes an AP-list node (s2), not the glob;
-- `KISS_Free_guide_glob` and `KISS_Find_channel_direct`: none.
+- `KISS_Free_guide_glob`: none.
+- `KISS_Find_channel_direct`: no store at +8 by name, but one variable-index store,
+  `sh s0,0(a5)` at 0x12c with a5 = glob + 2·(its own int16 count at +0). It reaches +8 only if
+  that count is 4, and direct resets the count at 0x19a on every path past its own `blez`, the same
+  invariant as here.
+- This body's own variable-index store at 0x14e reaches +8 only with a count of -1 at entry, which
+  the invariant excludes.
 
 So outside this body the count is only ever 0 (allocation) or set to 0.
 
@@ -55,14 +63,24 @@ If 0x156 is not taken, execution continues at 0x15a, and every path from there r
 - `.L315` (0x1a8) goes to `.L317` at 0x1ae / 0x1ba / 0x1c0, or after the log call at 0x20c falls
   into `.L317` at 0x20e.
 
-The calls between 0x146 and 0x212 are memcmp, memcpy, the OS log-timestamp slot (+340) and the log
-writer (+332). None of them touches `pAKGuideGlob` (libc and the OS adapter).
+The window from the increment (0x146) to the reload at 0x152 contains no call. Between 0x152 and
+the reset at 0x212 the calls are memcmp, memcpy, the OS log-timestamp slot (+340) and the log writer
+(+332). The log writer runs only when `SnifGlob+24 == 1`. Through ESP-IDF's `_log_write` it can run
+an application vprintf hook (`esp_log_set_vprintf`) on the Wi-Fi task, and such a hook could call
+`esp_smartconfig_stop()` / `esp_smartconfig_start()` inline. Neither outcome reaches the arm:
+- stop alone leaves `pAKGuideGlob` NULL, and the reset at 0x20e/0x212 then stores to NULL+8 and
+  faults;
+- stop then start gives a fresh zero-filled block.
+The count at 0x156 was read before any of these calls.
 
 ## 4. No interleaving
 
-All five functions with access to `pAKGuideGlob` run on the Wi-Fi task. They are frame processing
-(the promiscuous RX callback, `pp_post(13)`), timer callbacks posted through `esp_wifi_ipc_internal`,
-and the start/stop IPC handlers (`ieee80211_ioctl`: `current_task_is_wifi_task`, else `pp_post`).
+All five functions with access to `pAKGuideGlob` run on the Wi-Fi task:
+- frame processing: the promiscuous RX callback `sc_PackCallback`, reached through
+  `ppProcessRxPktHdr`, which is called only from `ppTask`;
+- timer callbacks posted through `esp_wifi_ipc_internal`;
+- the start/stop IPC handlers. `ieee80211_ioctl` runs them inline when `current_task_is_wifi_task()`
+  is true, and posts them to the Wi-Fi task with `pp_post(6, ...)` otherwise.
 So no other writer runs between the increment and the reset. This relies on the pinned default
 sdkconfig.
 

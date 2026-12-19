@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Sites approved by independent reviewer (infeasible-review-28), 2026-12-18
+# archive sha256 | member | section | offset | arm | basis
+ed4b637c1cbeb2167132dd7ca960660c8db33fd1ff2cfbbfacfda96617ac9caf | sc_airkiss.o | .text.KISS_Find_channel_trans | 0x156 | blez taken (count<=0) | count at pAKGuideGlob+8 is 0 at every entry, so 1 after the increment; corrections to the proof text are in REVIEW.md
