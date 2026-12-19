@@ -5,6 +5,10 @@
 
     jtag_breakpoints.py ELF SYMBOL=IMPL [SYMBOL=IMPL ...] > reach.gdb
 
+SYMBOL=SYMBOL breakpoints a plain linked body once (jtag_reach.py --plain). With --attach the script
+halts the running target instead of resetting it, so a run another tool has started (and whose
+serial log it is recording) carries on under the breakpoints.
+
 For each pair it sets a hardware breakpoint at SYMBOL (the naked trampoline) and at IMPL (the C body
 it tail-jumps to), at their addresses in ELF. Each is a temporary hardware breakpoint (thbreak): gdb
 deletes it on its first hit, so later calls never halt the CPU again (a command-list `disable` did
@@ -19,14 +23,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from coverage_report import symbols  # noqa: E402
 
 
-def script(table, pairs):
+def script(table, pairs, attach=False):
     address = {}
     for start, _, name in table:
         address.setdefault(name, start)
     lines = ["set pagination off", "set confirm off", "target extended-remote :3333",
-             "monitor reset halt", "maintenance flush register-cache"]
+             "monitor halt" if attach else "monitor reset halt", "maintenance flush register-cache"]
+    seen = set()
     for symbol, impl in pairs:
-        for name in (symbol, impl):
+        # SYMBOL=SYMBOL (a plain linked body, jtag_reach.py --plain) needs one breakpoint, not two
+        for name in dict.fromkeys((symbol, impl)):
+            if name in seen:
+                continue
+            seen.add(name)
             if name not in address:
                 raise SystemExit(f"{name}: not in the ELF's symbol table")
             lines += [f"thbreak *0x{address[name]:08x}", "commands", "silent",
@@ -38,10 +47,11 @@ def script(table, pairs):
 
 
 def main():
-    if len(sys.argv) < 3:
+    args = [a for a in sys.argv[1:] if a != "--attach"]
+    if len(args) < 2:
         raise SystemExit(__doc__)
-    pairs = [tuple(x.split("=", 1)) for x in sys.argv[2:]]
-    sys.stdout.write(script(symbols(sys.argv[1]), pairs))
+    pairs = [tuple(x.split("=", 1)) for x in args[1:]]
+    sys.stdout.write(script(symbols(args[0]), pairs, attach="--attach" in sys.argv[1:]))
 
 
 if __name__ == "__main__":
