@@ -1,0 +1,36 @@
+{
+ "schema": "c3-snowball-dispositions/1 (superseding record)",
+ "archive": "libsmartconfig.a",
+ "date": "2026-12-18",
+ "ruling": "owner, via the coordinator 2026-12-18 (COORDINATOR-NOTES.md): if our rig can't reach a function, we can skip it. Bodies or arms that need hardware or radio conditions this rig cannot produce get the terminal disposition rig-gap, recording the reason and the attempts made, and count as complete.",
+ "supersedes": "evidence/c3-snowball-06/dispositions.json (gap-rig entries, which were open debt)",
+ "dispositions": {
+  "rig-gap": "terminal: reachable on the C3, but needs radio conditions this rig cannot produce (reason and attempts per body)"
+ },
+ "bodies": {
+  "KISS_Find_channel_direct": {
+   "member": "sc_airkiss.o",
+   "was": "gap-rig (open debt)",
+   "now": "rig-gap",
+   "reason_and_attempts": "As KISS_Init_Glob_Diret: needs ToDS frames with a broadcast addr3, which this rig cannot put on air. One development run entered it, apparently from someone else's ToDS broadcast; that run is not used, and its log kept nothing of the frame (the board counted only our own phone address)."
+  },
+  "KISS_Init_Glob_Diret": {
+   "member": "sc_airkiss.o",
+   "was": "gap-rig (open debt)",
+   "now": "rig-gap",
+   "reason_and_attempts": "AirKiss direct path: KISS_Find_channel calls KISS_Find_channel_direct (which calls this body) for ToDS frames whose addr3 is broadcast (a phone's own transmission). ToDS frames injected through the rig card's monitor interface never reached the board: a development-only counter on the board (frames whose transmitter or source is our own phone address; nothing else counted or stored) read 0 in every ToDS phase, with addr1 = our BSSID or an unused locally administered address, while FromDS frames transmitted as our AP's own address arrived (5135 in one phase)."
+  },
+  "TOUCH_Find_sync_ht40": {
+   "member": "sc_esptouch.o",
+   "was": "gap-rig (open debt)",
+   "now": "rig-gap",
+   "reason_and_attempts": "sc_PackCallback sends it only packets of promiscuous type 3 (WIFI_PKT_MISC: frames the C3 cannot fully decode, such as HT40 or MIMO frames). The AR9271 is 1x1 on 20 MHz, and a 40 MHz transmission would span channel 11's band, which this lane never uses."
+  },
+  "sc_set_dst_chan": {
+   "member": "sc_esptouch_v2.o",
+   "was": "gap-rig (open debt)",
+   "now": "rig-gap",
+   "reason_and_attempts": "sc_is_sync_frame calls it when a v2 sync frame is heard on a channel other than its AP's channel in the scan list ('fix channel'). Tried (coordinator's route): beacons for a second locally administered BSSID with a DS Parameter Set naming channel 5, then v2 frames from it, all on channel 6 (phase 'd' of c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-log-beaconB-20261218T072143): no 'fix channel' and no reach in any image; frames whose transmitter is not the rig AP interface's own address do not reach the air on this rig (as for ToDS above). Otherwise only adjacent-channel reception would trigger it."
+  }
+ }
+}
