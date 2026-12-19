@@ -352,6 +352,12 @@ def _w49_stub_domain(name, arena):
     # bodies read it. A word of 0 reaches held arms: such a case is labelled too (held; see coordinator).
     # A case diff (searched pools) can overwrite the 1 case_families/wave49.py writes.
     band_reader = name in ("TOUCH_Deal_with", "sc_recv_completed")
+    # g_change_ap (sc_esptouch_v2.o, .LANCHOR3) is 0 in domain: its only non-zero store,
+    # sc_recv_completed 0x3ce, is in the block review 29 approved unreachable (band mode 3), and its
+    # other store (sc_get_ssid_passwd 0x4ca) writes 0 (PROOF-g_change_ap.md). Only these bodies read
+    # it; a fixture-filled non-zero byte is labelled, with a cleared twin (coordinator 2026-12-19).
+    flag_reader = name in ("sc_get_ssid_passwd", "sc_cmp_bssid_crc")
+    flag_off = w49.LAYOUT["g_change_ap"][1]
 
     def band_off(memory):
         ptr = int.from_bytes(bytes(memory[0x810:0x814]), "little")   # g_wifi_nvs (wave49 nvs_ptr)
@@ -360,13 +366,14 @@ def _w49_stub_domain(name, arena):
 
     def label(item):
         args, memory = item
-        if not (checks or band_reader) or domain_label.reason_of(memory):
+        if not (checks or band_reader or flag_reader) or domain_label.reason_of(memory):
             return item
         bad = [(cb, off, int.from_bytes(bytes(memory[off:off + 4]), "little")) for cb, off in checks]
         bad = [b for b in bad if b[2] not in w49.STUB_RETURNS[b[0]]]
         boff = band_off(memory) if band_reader else None
         band = int.from_bytes(bytes(memory[boff:boff + 4]), "little") if boff is not None else 1
-        if not bad and band == 1:
+        flag = memory[flag_off] if flag_reader else 0
+        if not bad and band == 1 and flag == 0:
             return item
         # The in-domain twin: every out-of-table result replaced by the callee's first non-zero real
         # result (an impossible value was always non-zero: 0 is in every table). Twins run after all
@@ -377,7 +384,12 @@ def _w49_stub_domain(name, arena):
             mem[off:off + 4] = real.to_bytes(4, "little")
         if band != 1:
             mem[boff:boff + 4] = (1).to_bytes(4, "little")
+        if flag:
+            mem[flag_off] = 0
         twins.append((args, CaseMemory(bytes(mem))))
+        if not bad and band == 1:
+            return args, domain_label.label(memory, "band-mode flag (g_change_ap) set only for band AUTO; "
+                                                    "out of domain on C3, review 29 (PROOF-g_change_ap.md)")
         if not bad:
             why = ("g_wifi_nvs band mode 0x0: held (private); see coordinator" if band == 0 else
                    f"g_wifi_nvs band mode {band:#x}: the word is in {{0, 1}} on the C3 (PROOF-band-mode.md)")
@@ -501,6 +513,41 @@ def w49_ht40_ctrl_cases(name, base):
         args = list(args18)
         args[1] = rssi & 0xFFFFFFFF
         yield tuple(args), CaseMemory(bytes(mem))
+
+
+def w49_received_table_cases(name, base, arena):
+    """sc_get_ssid_passwd over a decode table whose slots have all been received (C3 snowball 07).
+    The body's sc_decode_data is the retail body (wave49_callbacks.KEEP_REAL): it fails a group when
+    any of its slots has count 0 (slot entry +42). The fixture fills the table like other memory, so
+    most base cases hold count-0 slots and every decode on them fails, leaving the success arms
+    unreached. Each case here is a base case (held ones excluded) with every count-0 slot of the
+    argument's table, the 312 entries at g_config_data's table + 40 + 1248 * a0 (a0 in {0, 1}),
+    set to 1; data words and every other field are the base's. 1 is a count real transitions
+    write: sc_recv_completed sets a group's eight counts to 101 (0x51c..0x53c), and the in-place
+    halving loops (sc_recv_completed 0x19e, 0x3a2, 0x7aa, 0x998; sc_get_ssid_passwd 0x858, 0x9ba)
+    take it through 50, 25, 12, 6, 3 and 1. Seeds g_config_data's table directly (counts only).
+    g_change_ap is cleared, as in domain (PROOF-g_change_ap.md)."""
+    import wave49_callbacks as w49
+    if name != "sc_get_ssid_passwd":
+        return
+    held = _W49_HELD.get(name, ())
+    flag = w49.LAYOUT["g_change_ap"][1]
+    for k, (args, memory) in enumerate(base):
+        if k in held or (args[0] & 0xffffffff) not in (0, 1):
+            continue
+        mem = bytearray(memory)
+        tab = int.from_bytes(mem[w49.LAYOUT["g_config_data"][1]:][:4], "little") - arena
+        first = tab + 42 + 4 * 312 * args[0]
+        assert first + 4 * 312 <= tab + 0xa3b, "entries overlap the table's scalar fields"
+        changed = False
+        for o in range(first, first + 4 * 312, 4):
+            if mem[o] == 0:
+                mem[o] = 1
+                changed = True
+        if not changed:
+            continue
+        mem[flag] = 0
+        yield args, CaseMemory(bytes(mem))
 
 
 def _family_cases(fam, *args):
@@ -766,6 +813,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             yield from map(stub, w49_alloc_fail_cases(name, base, arena))
             yield from map(stub, w49_mode_cases(name, base, arena))
             yield from map(stub, w49_ht40_ctrl_cases(name, base))
+            yield from map(stub, w49_received_table_cases(name, base, arena))
             yield from map(stub, sc_chain_cases(name, base, arena))
             yield from stub.twins   # in-domain twins of the out-of-table cases above
         else:

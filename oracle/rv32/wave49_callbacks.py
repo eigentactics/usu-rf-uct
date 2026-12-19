@@ -180,6 +180,23 @@ TARGET_CALL_BYTES = {
     "KISS_Get_sequ_data": {"esp_crc8": 8},
 }
 
+# Per-target real callees (target name -> callee names): for the listed target only, these
+# libsmartconfig callees are linked as the retail bodies, not stubbed, in both images
+# (verify.build: retail.o keeps their sections; the candidate gets the same retail sections from
+# w49real.o), so the grade stays on the target's own body (C3 snowball 07, coordinator approval
+# 2026-12-19).
+#  sc_get_ssid_passwd -> sc_decode_data (+ .part.0, both in sc_esptouch_v2.o, sc_get_ssid_passwd its
+#    only caller): pure over g_config_data's table and its arguments. It fills the caller's group
+#    buffer that the CRC checks at +0x7ba, +0x966 and +0xe60 read; a stub that writes nothing leaves
+#    that buffer zero, whose CRC-8 is 0, so those checks could never fail.
+KEEP_REAL = {
+    "sc_get_ssid_passwd": frozenset({"sc_decode_data", "sc_decode_data.part.0"}),
+}
+KEEP_REAL_SECTIONS = {
+    "sc_get_ssid_passwd": (".text.sc_decode_data", ".text.sc_decode_data.part.0", ".bss.g_config_data"),
+}
+
+
 def stub_asm(selected):
     lines = ['.section .wave49_callbacks, "ax", @progbits']
     for i, name in enumerate(CALLBACKS):

@@ -3479,8 +3479,17 @@ def build(directory, name, candidate, candidate_object=None, retail_object=None,
             sections.append(f"PROVIDE({sym_n} = {shared.ARENA + off:#x});")
         sections.append(f".w50_data {shared.ARENA + 0x2400:#x} : {{ *(.data .data.* .bss .bss.* COMMON) }}")
     if family == "wave49":
-        selected = set(wave49_callbacks.CALLBACKS) - {name} - set(keep_real)
+        target_real = wave49_callbacks.KEEP_REAL.get(name, frozenset())
+        selected = set(wave49_callbacks.CALLBACKS) - {name} - set(keep_real) - target_real
         obj_path = directory / "retail.o"
+        if target_real:
+            # The candidate links without retail.o; give it the same retail callee bodies (and the
+            # section their relocations name), so both images run identical callee bytes.
+            real_obj = directory / "w49real.o"
+            real_obj.write_bytes(obj_path.read_bytes())
+            subprocess.run([tool("objcopy"), *(f"--only-section={s}" for s in wave49_callbacks.KEEP_REAL_SECTIONS[name]),
+                            real_obj], check=True)
+            candidate_only.append("w49real.o")
         image = bytearray(obj_path.read_bytes())
         with obj_path.open("rb") as stream:
             elf = shared.ELFFile(stream)
@@ -6367,7 +6376,12 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppResortTxAMPDU": {0x76},  # libpp: (a) assert/hang exit 0x76
         "ppAddTimCount": {0x120, 0x142, 0x164},  # libpp: 3 one-way, not reached by case_search.py search
         "ppRxFragmentProc": {0x404},  # libpp: 0x404 held (private); see coordinator
-        "sc_get_ssid_passwd": {0xf6, 0xfc, 0x224, 0x22a, 0x2b0, 0x2b6, 0x3a4, 0x3aa, 0x3f4, 0x3fa, 0x484, 0x530, 0x536, 0x68a, 0x692, 0x7ba, 0x7e8, 0x7f0, 0x85c, 0x866, 0x874, 0x87c, 0x922, 0x966, 0x974, 0x97a, 0xa5a, 0xa62, 0xb4a, 0xb50, 0xba6, 0xbac, 0xc0e, 0xc3a, 0xc40, 0xce8, 0xcf0, 0xd2a, 0xd32, 0xe60, 0xe94, 0xe9c, 0xf56, 0xf64, 0xf6a},  # libsmartconfig: 6 never executed; 39 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x484, 0x4a2, 0x4bc, 0xf3a, 0xf56 (and 0x474's non-zero arm, reached only by labelled
+        # cases) proposed infeasible (PROOF-g_change_ap.md, for review). 0xc0e proposed infeasible
+        # (PROOF-sc_get_ssid_passwd-crypto-slot.md, for review). 0x1ac, 0x92c, 0xa52, 0xb3e, 0xc2e, 0xcdc: one-way since
+        # sc_decode_data runs as the retail body (wave49_callbacks.KEEP_REAL; C3 snowball 07); the stub
+        # reported success on tables with unreceived slots.
+        "sc_get_ssid_passwd": {0xf6, 0xfc, 0x1ac, 0x224, 0x22a, 0x2b0, 0x2b6, 0x3a4, 0x3aa, 0x3f4, 0x3fa, 0x484, 0x4a2, 0x4bc, 0x530, 0x536, 0x68a, 0x692, 0x7e8, 0x7f0, 0x874, 0x87c, 0x922, 0x92c, 0x966, 0x974, 0x97a, 0xa52, 0xa5a, 0xa62, 0xb3e, 0xb4a, 0xb50, 0xba6, 0xbac, 0xc0e, 0xc2e, 0xc3a, 0xc40, 0xcdc, 0xce8, 0xcf0, 0xd2a, 0xd32, 0xe94, 0xe9c, 0xf3a, 0xf56, 0xf64, 0xf6a},  # libsmartconfig: 7 never executed; 43 one-way, not reached by fixture cases (no case_search.py config)
         # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
         # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
@@ -6408,7 +6422,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # libsmartconfig: 0x16c, 0x194, 0x198, 0x1ec and 0x1a4..0x222 proven infeasible, review 29
         # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md). 0x102, 0x108: class A/B log
         # guards, review 26 (reviewer/omitted-by-proof.txt).
-        "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 7 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
+        "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 11 never executed; 2 one-way, not reached by fixture cases (no case_search.py config)
         # libsmartconfig: 0x244 and 0x2ae proven infeasible, review 36 (PROOF-sc_wifi_scan_done-list.md;
         # in domain: the esp_timer OBSS-scan path needs the private HT2040-coex ioctl).
         "sc_wifi_scan_done": {0x5e, 0x64, 0x1cc, 0x1d2, 0x244, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)

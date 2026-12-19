@@ -235,6 +235,39 @@ def equalize(rng, args, memory, memcmps, guard):
     return tuple(args), bytes(mem)
 
 
+# Targets whose search credits only in-domain outcomes (C3 snowball 07, coordinator 2026-12-19): a
+# case targets._w49_stub_domain labels beyond domain (an out-of-table stub result, a band-mode word
+# other than 1, a set g_change_ap) is run but never credited or kept, and a labelled base case's
+# in-domain twin seeds the corpus instead. Opt-in, so every other pinned pool regenerates unchanged.
+SCREENED = frozenset({"sc_get_ssid_passwd"})
+
+
+class _Screen:
+    def __init__(self, name):
+        import domain_label
+        self._reason = domain_label.reason_of
+        self._name = name
+
+    def _label(self):
+        return M.T._w49_stub_domain(self._name, M.ARENA)
+
+    def beyond(self, args, memory):
+        _, labelled = self._label()((tuple(args), M.T.CaseMemory(bytes(memory))))
+        return bool(self._reason(labelled))
+
+    def twin(self, args, memory):
+        lab = self._label()
+        lab((tuple(args), M.T.CaseMemory(bytes(memory))))
+        if not lab.twins:          # labelled by an earlier rule, which adds no twin
+            return None
+        targs, tmem = lab.twins[0]
+        return tuple(targs), bytes(tmem)
+
+
+def screen_for(name):
+    return _Screen(name) if name in SCREENED else None
+
+
 def search(name, source, seconds, seed, resume=None, iterations=None, target=None):
     import random
     import tempfile
@@ -257,6 +290,8 @@ def search(name, source, seconds, seed, resume=None, iterations=None, target=Non
         corpus, divergences, accepted = [], [], []
         index = 0
         held = set(s.cfg.held(name))   # base cases the verifier holds out of grading: not run, not counted
+        screen = screen_for(name)
+        twins = []
         for bi, (args, memory) in enumerate(base):
             if bi in held:
                 continue
@@ -266,8 +301,24 @@ def search(name, source, seconds, seed, resume=None, iterations=None, target=Non
             d = s.commit_candidate(args, memory, index, got[3]) if s.cand else None
             if d:
                 divergences.append(dict(case=index, diagnostic=d))
-            corpus.append((bi, args, memory, dict(s.reads), slots(), dict(s.pairs), list(s.memcmps)))
+            if screen is not None and screen.beyond(args, memory):
+                # Run as the verifier does (its allocator state carries), but its outcomes do not
+                # count there, so they do not count here; its in-domain twin seeds the corpus.
+                s.m.edges = got[1]
+                twin = screen.twin(args, memory)
+                if twin is not None:
+                    twins.append((bi, *twin))
+            else:
+                corpus.append((bi, args, memory, dict(s.reads), slots(), dict(s.pairs), list(s.memcmps)))
             index += 1
+        for bi, args, memory in twins:
+            # The verifier runs the twins after every other case; credit their outcomes now and
+            # leave the machine state as it was.
+            got = s.try_case(args, memory, index)
+            if got is None:
+                raise SystemExit(f"in-domain twin of base case {bi} fails on retail")
+            s.restore(s.m, got[2])
+            corpus.append((bi, args, memory, dict(s.reads), slots(), dict(s.pairs), list(s.memcmps)))
         total = len(s.m.edges)
         start_both = sum(len(e) == 2 for e in s.m.edges.values())
         stored = []
@@ -330,6 +381,9 @@ def search(name, source, seconds, seed, resume=None, iterations=None, target=Non
             if got is None:
                 continue
             new, before, saved, result = got
+            if screen is not None and new and screen.beyond(args2, mem2):
+                s.m.edges = before      # labelled beyond domain at grading: never credited or kept
+                new = 0
             if not new:
                 s.restore(s.m, saved)
                 continue
