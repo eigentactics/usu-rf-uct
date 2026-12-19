@@ -8,9 +8,8 @@ Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Archive: the pinned C3
 (`sdk/c3-radio-archives.sha256`), member `sc_sniffer.o`. Offsets are from `sc_wifi_scan_done`
 unless named.
 
-**Status: premise open; not for counting yet.** §1 and §2 are complete. §3's serialisation
-premise holds on every path except one that hasn't been settled: libpp's deferred off-channel
-callback (link 1 in §3). Until it is closed, the sites stay one-way and the proof is not submitted.
+**Status: for review.** The task premise (§3) was settled on 2026-12-19, after an earlier draft
+left the deferred off-channel path open.
 
 ## Claim
 
@@ -79,22 +78,31 @@ member:
   `chm_end_op_timeout_process`, every root is a registration: all 34 `esp_wifi_*`, mesh and
   ESP-NOW registrars pass their handler through `ieee80211_ioctl` or `esp_wifi_ipc_internal`, and
   timer handlers go through `pp_post` to `ppTask`.
-- **Open: the deferred off-channel callback.** `scan_pm_offchan` +0x26 can defer the scan's start
-  handler through libpp `pm_offchan_ready_or_defer`, which stores it in `pm.o`
-  `g_offchan_ready_cb`/`_ctx` (`.LANCHOR8`/`.LANCHOR10`).
-  - Only `pm_offchan_execute_ready_cb` calls the stored handler. Its callers are libnet80211
-    `offchan_txop_end`, `roc_op_end` and `scan_done`, and libpp `pm_tx_null_data_done_process` +0xa2.
-  - There is a direct-call chain from the TX path:
-    `ppTxPkt` +0xea → `ppMapTxQueue` +0xa2 → `pm_on_data_tx` → `pm_tx_data_process` +0x184 →
-    `pm_go_to_wake` +0xc4 → `pm_tx_null_data_done_process` +0xa2.
-  - `ppTxPkt` is also entered from application and tcpip tasks (`ieee80211_output_process`,
-    `ieee80211_output_raw_process`; PROOF-started.md). A deferred scan start handler that ran there
-    would reach `scan_next_channel` → `scan_done` → `sc_wifi_scan_done` on that task.
-  - Not yet settled:
-    - whether that chain's branch conditions can hold while a scan's off-channel request is
-      deferred;
-    - the task that runs `pm_on_tsf_timer`/`pm_on_tbtt` (`wdev_funcs_init` slots), which reach
-      `pm_tbtt_process` +0x16e.
+- **The deferred off-channel callback.**
+  - `scan_pm_offchan` runs its handler inline (+0x18) or defers it through libpp
+    `pm_offchan_ready_or_defer` (+0x26). The deferred handler (`scan_start_handler` or
+    `scan_enter_oper_channel_handler`) can reach `scan_done` synchronously at the end of a scan, on
+    whatever task calls `pm_offchan_execute_ready_cb`.
+  - That function's callers are libnet80211 `scan_done`, `roc_op_end` and `offchan_txop_end`, and
+    libpp `pm_tx_null_data_done_process` +0xa2.
+  - `tools/backwalk.py` (direct calls, back from `pm_offchan_execute_ready_cb` over every pinned
+    archive) ends at one of these roots:
+    - an IPC/ioctl handler that its `esp_wifi_*`, mesh or ESP-NOW registrar passes to
+      `ieee80211_ioctl`/`esp_wifi_ipc_internal`;
+    - a TX, RX or timer callback registered with libpp/libnet80211;
+    - a timer-table entry dispatched by `ieee80211_timer_do_process` or `pp_timer_do_process`, which
+      only `ppTask` calls;
+    - `ppTask` itself;
+    - one of the four mesh pm entries in `esp_mesh_quick_funcs`. That table is published through
+      `g_esp_mesh_quick_funcs_ptr` to the pm code, whose own callers the same walk roots on `ppTask`.
+  - **The TX path does not run on application tasks.** `esp_wifi_internal_tx` → `ieee80211_output_do`
+    → `ieee80211_post_hmac_tx` → `pp_post`, and `esp_wifi_80211_tx` posts the same way.
+    `ieee80211_output_process` is libpp's registered TX callback, so `ppTxPkt` runs on `ppTask`.
+  - **`pm_on_tsf_timer` and `pm_on_tbtt`** (wdev slots 740 and 560) are called directly by libpp
+    `ppTask` (+0x1f6, +0x1ea). In the rev0, rev3 and rev101 ROMs, `pp_wdev_funcs` slot 560/740 loads
+    are only in `ppTask`; the other loads at those displacements are BLE, crypto and PLL code on other
+    bases. `g_pp_timer_info` is read only by `pp_timer_do_process`, called from `ppTask` (+0xba).
+  - So under the pinned default sdkconfig, `sc_wifi_scan_done` runs only on the Wi-Fi task.
 
 The list's only freer, `sc_free_sniffer_glob`, runs only from `esp_smartconfig_stop_local`, an
 `esp_wifi_ipc_internal` handler, also on the Wi-Fi task (PROOF-glob-null-rechecks). So no free or
@@ -107,3 +115,4 @@ other writer interleaves with §1's path.
     riscv32-esp-elf-objdump -dr --disassemble=sc_wifi_scan_done sc_sniffer.o
     python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/cfgq.py sc_sniffer.o sc_wifi_scan_done \
         238:s3 2a2:s3 238:s0 --preds 196 1c6 2a2 290 268 --avoid 13a 238 2a2
+    python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/backwalk.py <the 16 pinned archives> pm_offchan_execute_ready_cb
