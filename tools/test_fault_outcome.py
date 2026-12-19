@@ -125,6 +125,24 @@ class FaultCheck(unittest.TestCase):
         self.assertIsNone(fault)
 
 
+class PerRunReset(unittest.TestCase):
+    def test_fault_at_reset_unconditionally_beside_hang_at(self):
+        # A fault in one case must not leak into the next case on the same Machine: run() resets
+        # fault_at with a top-level (unconditional) statement, next to hang_at's reset.
+        text = (RV / "verify.py").read_text()
+        resets = {}
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, ast.FunctionDef) and node.name == "run":
+                for stmt in node.body:          # top level of run(): not under any condition
+                    if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Constant) and stmt.value.value is None:
+                        for t in stmt.targets:
+                            if isinstance(t, ast.Attribute) and t.attr in ("hang_at", "fault_at"):
+                                resets[t.attr] = stmt.lineno
+        self.assertIn("hang_at", resets)
+        self.assertIn("fault_at", resets)
+        self.assertEqual(resets["fault_at"], resets["hang_at"] + 1)
+
+
 class RunLoopGate(unittest.TestCase):
     def test_marker_only_when_fault_at_is_set(self):
         text = (ROOT / "tools/leaf-campaign/verify.py").read_text()
