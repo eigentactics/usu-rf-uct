@@ -93,10 +93,10 @@ REACHED = {
     "evidence/romov-board-01/reached-p6-restarts.json": "wifi",  # AP-restart soak, p6
     "evidence/romov-board-01/reached-k6b-modem-ba.json": "wifi",  # modem-sleep + BA, k6b
     "evidence/romov-board-01/reached-k6b-modem-ba-c.json": "wifi",  # same, C table image
-    "evidence/c3-snowball-07/reached-romov-libpp.json": "wifi",  # snowball 07 batch 1: cumulative Wi-Fi pair, override + coverage
-    "evidence/c3-snowball-07/reached-romov-libpp-feat.json": "wifi",  # snowball 07 feature batch: pp-features SAE round
     "evidence/romov-coex-02/reached-p6-coex-rom.json": "wifi",  # Wi-Fi + BLE scan, p6
     "evidence/romov-coex-02/reached-p6-coex-c.json": "wifi",  # same, C table image
+    # (evidence/c3-snowball-07/reached-romov-libpp*.json are not listed: they hold only flash (not
+    # ROM-bound) libpp bodies that ran in an override image, which is reach evidence, not board_reached.)
     "evidence/c3-snowball-03/coex-d-romov-cov-20261218T023952/reached.json": "wifi",  # snowball 03 round D2: coex-station, C3_ROM_OVERRIDE_ONLY hw_timer_set/disable, coverage
     "evidence/c3-snowball-07/coex-romov-6-20261218T234521/reached.json": "wifi",  # snowball 07: coex-station, C3_ROM_OVERRIDE_ONLY the six coex pairs + hw_timer_set/disable, coverage
 }
