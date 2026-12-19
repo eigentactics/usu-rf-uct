@@ -651,6 +651,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (0, 0x00000008, 0, 100, 0, 2, 5, 1, 0, 1, 500, 0, 1, 0, 0, 0, 0),
             (0, 0x00000008, 0x0100, 100, 0, 2, 5, 1, 1, 1, 500, 0, 1, 1, 1000, 0, 0xff000),
             (0, 0x00000000, 0, 100, 1, 2, 5, 1, 1, 1, 500, 0, 1, 1, 10, 0, 0x100000),
+            # trc NULL (eb+36 == 0) on the TXOP-request path, in domain (mib+46 clear): 0x148 -> 0x19a.
+            (0, 0x00000008, 0, 100, 0, 2, 5, 0, 0, 1, 500, 0, 0, 1, 0, 0, 0),
         ):
             yield dom(case((ac_arr, a1), [
                 *lmac_base,
