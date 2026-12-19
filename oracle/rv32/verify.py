@@ -1514,11 +1514,19 @@ class Machine(shared.Machine):
         return None if self.void else value, arena, calls
 
 
-def build(directory, name, candidate, candidate_object=None):
+def build(directory, name, candidate, candidate_object=None, retail_object=None, keep_real=frozenset(),
+          extra_roots=()):
+    """retail_object / keep_real: opt-in, wave49 pipeline harness only (sc_pipeline.py): link these
+    object bytes as retail.o instead of the body's archive member, and leave the wave49 callbacks
+    named in keep_real unstubbed (their real definitions in retail_object link instead). Both off by
+    default: every other build is unchanged.
+    extra_roots: opt-in, pipeline harness only: further gc roots (--undefined), so images entered
+    at different functions retain the same sections and share one layout."""
     member = TARGETS[name][0]
     _, arch_rel, _ = archive_for(member, TARGETS[name][3])
     arch_path = shared.sdk_archive().parents[4] / arch_rel
-    (directory / "retail.o").write_bytes(subprocess.check_output(["ar", "p", arch_path, member]))
+    (directory / "retail.o").write_bytes(retail_object if retail_object is not None
+                                         else subprocess.check_output(["ar", "p", arch_path, member]))
     tool = shared.tool
     candidate_only = []
     sections = [f".text {shared.CODE:#x} : {{ *(.text .text.* .iram1 .iram1.* .coexiram.* .wifi0iram.* .wifirxiram.* .wifiextrairam.* .wifislprxiram.* .wifislpiram.* .wifiorslpiram.*) }}",
@@ -3444,7 +3452,7 @@ def build(directory, name, candidate, candidate_object=None):
             sections.append(f"PROVIDE({sym_n} = {shared.ARENA + off:#x});")
         sections.append(f".w50_data {shared.ARENA + 0x2400:#x} : {{ *(.data .data.* .bss .bss.* COMMON) }}")
     if family == "wave49":
-        selected = set(wave49_callbacks.CALLBACKS) - {name}
+        selected = set(wave49_callbacks.CALLBACKS) - {name} - set(keep_real)
         obj_path = directory / "retail.o"
         image = bytearray(obj_path.read_bytes())
         with obj_path.open("rb") as stream:
@@ -5196,6 +5204,7 @@ def build(directory, name, candidate, candidate_object=None):
     (directory / "layout.ld").write_text("SECTIONS {\n" + "\n".join(sections) + "\n}\n")
     ld = [tool("ld"), "-melf32lriscv", "--no-relax", "--gc-sections", "--require-defined", name,
           "-e", name, "-T", "layout.ld"]
+    ld += [f"--undefined={root}" for root in extra_roots]
     subprocess.run([*ld, "retail.o", *support, "-o", "retail.elf"], cwd=directory, check=True)
     if candidate is None and candidate_object is None:
         return 0, ""
