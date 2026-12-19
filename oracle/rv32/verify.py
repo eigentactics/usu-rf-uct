@@ -6369,8 +6369,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "ppRxFragmentProc": {0x404},  # libpp: 1 one-way, not reached by case_search.py search
         "sc_get_ssid_passwd": {0xf6, 0xfc, 0x224, 0x22a, 0x2b0, 0x2b6, 0x3a4, 0x3aa, 0x3f4, 0x3fa, 0x484, 0x530, 0x536, 0x68a, 0x692, 0x7ba, 0x7e8, 0x7f0, 0x85c, 0x866, 0x874, 0x87c, 0x922, 0x966, 0x974, 0x97a, 0xa5a, 0xa62, 0xb4a, 0xb50, 0xba6, 0xbac, 0xc0e, 0xc3a, 0xc40, 0xce8, 0xcf0, 0xd2a, 0xd32, 0xe60, 0xe94, 0xe9c, 0xf56, 0xf64, 0xf6a},  # libsmartconfig: 6 never executed; 39 one-way, not reached by fixture cases (no case_search.py config)
         # libsmartconfig: 0x3da, 0x3f8, 0x404, 0x40c proven infeasible, review 29 (the band-mode word is
-        # in {0, 1}, never 3; PROOF-band-mode.md). 0x228 and 0x3ae: held (private); see coordinator
-        # (0x3ae "never falls through" re-proposed in proof revision 2).
+        # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
+        # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
         "sc_recv_completed": {0xd4, 0xda, 0x14c, 0x158, 0x15e, 0x1a2, 0x1ac, 0x1b4, 0x1bc, 0x2ba, 0x2dc, 0x2e8, 0x2ee, 0x330, 0x33c, 0x344, 0x350, 0x356, 0x404, 0x40c, 0x460, 0x472, 0x47c, 0x488, 0x490, 0x4c8, 0x4d4, 0x4da, 0x54a, 0x59c, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x758, 0x764, 0x76a, 0x7ae, 0x810, 0x816, 0x8ba, 0x8dc, 0x8e8, 0x8ee, 0x930, 0x93c, 0x944, 0x956, 0x95c, 0x9a6, 0x9b8, 0x9c2, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 32 never executed; 30 one-way, not reached by fixture cases (no case_search.py config)
         "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
@@ -6401,7 +6401,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   is always taken in-domain, so 0x1f2 and the band-1 loop (0x1fe, 0x20e, 0x222) are
         #   never reached in-domain.
         # libsmartconfig: 0x16c, 0x194, 0x198, 0x1ec and 0x1a4..0x222 proven infeasible, review 29
-        # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md).
+        # (chm_get_band_from_chan is `li a0,1; ret`; PROOF-band-mode.md). 0x102, 0x108: class A/B log
+        # guards, review 26 (reviewer/omitted-by-proof.txt).
         "sc_cmp_bssid_crc": {0x102, 0x108, 0x16c, 0x194, 0x198, 0x1a4, 0x1b4, 0x1d0, 0x1ec, 0x1f2, 0x1fe, 0x20e, 0x222},  # libsmartconfig: 7 never executed; 6 one-way, not reached by fixture cases (no case_search.py config)
         "sc_wifi_scan_done": {0x5e, 0x64, 0xa8, 0x1cc, 0x1d2, 0x244, 0x268, 0x26e, 0x274, 0x2ae, 0x2dc, 0x2e4, 0x462, 0x468},  # libsmartconfig: 2 never executed; 12 one-way, not reached by fixture cases (no case_search.py config)
         # KISS_Find_channel_end (sc_airkiss.o): the 14 remaining edges are the seven log guards'
@@ -6419,8 +6420,8 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   before smartconfig starts, and the body calls through it unconditionally (0x228 calloc,
         #   0x590.. timers). 0x1a2, 0x218 and 0x57c: held (private); see coordinator.
         "TOUCH_Find_sync_ht20": {0x1a2, 0x1d0, 0x1d6, 0x218, 0x310, 0x316, 0x396, 0x39c, 0x57c, 0x66a, 0x670, 0x6a8, 0x6ae, 0x742, 0x748, 0x798, 0x79e, 0x800, 0x806, 0x85c, 0x862, 0x8ac, 0x8b2, 0x90c, 0x912},  # libsmartconfig: 25 one-way, not reached by fixture cases (no case_search.py config)
-        "TOUCH_Find_sync_ht40": {0x124, 0x1c6, 0x20c, 0x224, 0x22a, 0x308, 0x30e, 0x346, 0x34c, 0x388, 0x38e, 0x46e},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
-        "esp_smartconfig_start_local": {0x1e, 0x24, 0x78, 0x7e, 0xaa, 0xb4, 0xba, 0xf6, 0xfc, 0x172, 0x178, 0x1c8, 0x1ce, 0x25a},  # libsmartconfig: 2 never executed; 12 one-way, not reached by fixture cases (no case_search.py config)
+        "TOUCH_Find_sync_ht40": {0x20c, 0x224, 0x22a, 0x308, 0x30e, 0x346, 0x34c, 0x388, 0x38e, 0x46e},  # libsmartconfig: 10 one-way, not reached by fixture cases (no case_search.py config)
+        "esp_smartconfig_start_local": {0x1e, 0x24, 0x78, 0x7e, 0xb4, 0xba, 0xf6, 0xfc, 0x172, 0x178, 0x1c8, 0x1ce},  # libsmartconfig: 12 one-way, not reached by fixture cases (no case_search.py config)
         "sc_ieee80211_data_extract": {0xb6, 0xea, 0xf2, 0x100, 0x106, 0x11a, 0x128, 0x12c, 0x138, 0x13e},  # libsmartconfig: 8 never executed; 2 one-way, not reached by fixture cases (no case_search.py config)
         "sc_init_sniffer_glob": {0x34, 0x3e, 0x44},  # libsmartconfig: proven infeasible, review 27 (0x34 NULL re-check after a faulting store, FAULT_TARGETS case 12; 0x3e/0x44 only inside it)
         # KISS_Get_sequ_data: the six one-way edges are the g_osi_funcs_p == NULL and log-slot
@@ -6431,13 +6432,16 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   starts; the same adapter contract argued for ht40_scanning_sync_frame above.
         "KISS_Get_sequ_data": {0x194, 0x19a, 0x348, 0x350, 0x45c, 0x462},  # libsmartconfig: 6 one-way, not reached by fixture cases (no case_search.py config)
         # libsmartconfig: 0x10e0 and the region behind its fall-through (0x10f2..0x1126, 0x13b6..0x13ee)
-        # proven infeasible, review 29 (band-mode word never 3; PROOF-band-mode.md). 0x1388: held
-        # (private); see coordinator.
+        # proven infeasible, review 29 (band-mode word never 3; PROOF-band-mode.md). 0x135e, review 30
+        # (PROOF-band-mode-2.md); 0x3a0, 0x4d6, 0xe10, review 30 (PROOF-TOUCH_Deal_with-bounds.md).
+        # 0x1388: held (private); see coordinator.
         "TOUCH_Deal_with": {0x1f2, 0x1f8, 0x2ce, 0x2d4, 0x3a0, 0x470, 0x47c, 0x484, 0x48c, 0x4d6, 0x57c, 0x582, 0x594, 0x5ca, 0x632, 0x6ea, 0x86c, 0x872, 0x8a0, 0x8a6, 0x8da, 0x8e0, 0x936, 0x93c, 0xa56, 0xa5c, 0xb62, 0xb68, 0xbaa, 0xbb0, 0xe10, 0xe38, 0xe3e, 0xf3c, 0xf42, 0x1094, 0x109a, 0x10f2, 0x10f6, 0x1104, 0x1116, 0x1126, 0x11a6, 0x11ac, 0x11e0, 0x11e6, 0x1316, 0x131c, 0x135e, 0x13b6, 0x13bc, 0x13ca, 0x13de, 0x13ee, 0x15a4, 0x15aa, 0x15d6, 0x15dc, 0x160e, 0x1614, 0x1668, 0x166e, 0x177e, 0x1784, 0x188e, 0x1894, 0x18d6, 0x18dc},  # libsmartconfig: 10 never executed; 58 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Diret": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "KISS_Init_Glob_Trans": {0x3a},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
         "TOUCH_Init_guide_glob": {0x64},  # libsmartconfig: proven infeasible, review 27 (NULL re-check after a faulting store, FAULT_TARGETS case 12)
         "TOUCH_v2_init_glob": {0x30},  # libsmartconfig: 1 one-way, not reached by fixture cases (no case_search.py config)
+        # libsmartconfig: 0x286 (never falls through) and 0x31a (not reached) proposed infeasible,
+        # PROOF-snifglob-state.md (SnifGlob+20 is never 2), pending review.
         "esp_smartconfig_stop_local": {0x22, 0x28, 0x70, 0x76, 0x286, 0x31a},  # libsmartconfig: 1 never executed; 5 one-way, not reached by fixture cases (no case_search.py config)
         # ht40_scanning_sync_frame: 0xa2 (`bnez a4`, a4 = matched flag, `li a4,0` at 0x72, set only at 0x1ae
         #   after a match) needs two (index, qos) pairs with the same length in one call. The loop at .L20 (0x1ba)
@@ -6450,7 +6454,7 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         #   0xaa/0xb0, 0x11e/0x126, 0x232/0x238: g_osi_funcs_p and its log-write slot are NULL; esp_wifi_init
         #   installs both before smartconfig starts. 0x162: the locked channel byte is 0, but the channel is
         #   the rx channel or SnifGlob[1], which sc_listen_next_channel sets to 1..14 before promiscuous rx.
-        "ht40_scanning_sync_frame": {0xa2, 0xaa, 0xb0, 0x11e, 0x126, 0x162, 0x232, 0x238},  # libsmartconfig: 8 one-way, not reached by fixture cases (no case_search.py config)
+        "ht40_scanning_sync_frame": {0xa2, 0xaa, 0xb0, 0x11e, 0x126, 0x232, 0x238},  # libsmartconfig: 7 one-way, not reached by fixture cases (no case_search.py config)
         # sc_is_sync_frame: 0x292 (`beqz s1`, s1 = a4) and 0x1b4 (reached with the channel lock clear
         #   only through 0x292) need a4 == 0. a4 is the RX channel: sc_recv_callback+0x1e stores
         #   `lhu 10(packet) & 15` (wifi_pkt_rx_ctrl_t's primary channel, 1..14) at record + 21, which

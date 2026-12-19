@@ -386,7 +386,17 @@ def w49_mode_cases(name, base, arena):
     import wave49_callbacks as w49
     if name != "esp_smartconfig_start_local" or not base:
         return
-    args, memory = base[0]
+    # From the first in-domain base case that reaches esp_wifi_get_mode's ESP_OK path: a config (a
+    # NULL config returns first), get_mode returning 0, and every tabled stub result in its table.
+    def usable(c):
+        mem = c[1]
+        ok = lambda cb: int.from_bytes(bytes(mem[w49.RET_MAP[cb] - arena:w49.RET_MAP[cb] - arena + 4]), "little")
+        return (c[0] and c[0][0] and ok("esp_wifi_get_mode") == 0
+                and all(ok(cb) in w49.STUB_RETURNS[cb] for cb in w49.STUB_RETURNS))
+    found = next((c for c in base if usable(c)), None)
+    if found is None:
+        return
+    args, memory = found
     for mode in (0, 2, 3):
         mem = bytearray(memory)
         mem[w49.MODE_OFF:w49.MODE_OFF + 8] = w49.MODE_MAGIC + mode.to_bytes(4, "little")

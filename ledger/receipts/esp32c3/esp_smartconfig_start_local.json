@@ -6,7 +6,7 @@
   "offset": 0,
   "section": ".text.esp_smartconfig_start_local"
  },
- "branch_coverage": "10/24",
+ "branch_coverage": "12/24",
  "coverage": "whole",
  "date": "2026-12-19",
  "engines": {
@@ -17,17 +17,17 @@
    "unicorn"
   ]
  },
- "evidence_strength": "partial",
+ "evidence_strength": "strong",
  "fixture": {
-  "cases": 26,
+  "cases": 27,
   "digest": null
  },
  "historical": false,
  "ledger_key": "esp_smartconfig_start_local",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "68b1ec768239d758d5e40f910fe8821e6060ff204fcaafe4323815c8eb137ebd",
-  "recorded_in_commit": "757a267d070ed7764e0bfdba5e39efda6dc8a0d6"
+  "oracle_files_sha256": "d45ce8ef132bb8549ec6506c11859afe389d633d16432f7eb80c86b94f8a0c25",
+  "recorded_in_commit": "d3294eca8f2bf4b4649cb25a5a1aa7823701f868"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

@@ -44150,13 +44150,25 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht40.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "25/37",
-      "evidence_strength": "partial",
+      "branch_coverage": "27/37",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht40.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x20c",
+        "0x224",
+        "0x22a",
+        "0x308",
+        "0x30e",
+        "0x346",
+        "0x34c",
+        "0x388",
+        "0x38e",
+        "0x46e"
+      ]
     },
     "TOUCH_Deal_with": {
       "archive": "libsmartconfig.a",
@@ -44809,7 +44821,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/ht40_scanning_sync_frame.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "12/20",
+      "branch_coverage": "13/20",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/ht40_scanning_sync_frame.c",
       "candidate_class": "linked-reach-unshown",
@@ -45245,12 +45257,26 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 9 of 24 branch sites",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "10/24",
-      "evidence_strength": "partial",
+      "branch_coverage": "12/24",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_start_local.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_smartconfig_start_local.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process",
+      "infeasible_sites": [
+        "0x172",
+        "0x178",
+        "0x1c8",
+        "0x1ce",
+        "0x1e",
+        "0x24",
+        "0x78",
+        "0x7e",
+        "0xb4",
+        "0xba",
+        "0xf6",
+        "0xfc"
+      ]
     },
     "esp_smartconfig_internal_stop": {
       "archive": "libsmartconfig.a",
