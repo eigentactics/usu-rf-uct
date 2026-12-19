@@ -67,7 +67,10 @@ class OptIn(unittest.TestCase):
             shared = V.shared
         except ImportError as exc:  # pragma: no cover
             self.skipTest(f"oracle not importable here: {exc}")
-        with_hook = list(targets.cases(name, shared.ARENA, V.NVS, V.IC, V.case))
+        try:  # building the case list reads the pinned ESP-IDF archives (absent on hermetic tier-1 runners)
+            with_hook = list(targets.cases(name, shared.ARENA, V.NVS, V.IC, V.case))
+        except FileNotFoundError as exc:
+            self.skipTest(f"pinned ESP-IDF archive not present here: {exc.filename}")
         with mock.patch.object(targets, "mesh_board_cases", lambda name, base: iter(())), \
                 mock.patch.object(targets, "mesh_ret_cases", lambda name, base: iter(())):
             without = list(targets.cases(name, shared.ARENA, V.NVS, V.IC, V.case))
