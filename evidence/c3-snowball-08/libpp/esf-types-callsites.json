@@ -1,0 +1,144 @@
+{
+ "calls": [
+  {
+   "archive": "libpp.a",
+   "caller": "ic_ebuf_alloc",
+   "callee": "esf_buf_alloc",
+   "a1_setter": null,
+   "type": null
+  },
+  {
+   "archive": "libpp.a",
+   "caller": "ppTxFragmentProc",
+   "callee": "esf_buf_alloc",
+   "a1_setter": "li a1,10",
+   "type": 10
+  },
+  {
+   "archive": "libpp.a",
+   "caller": "ppPrepareBarFrame",
+   "callee": "esf_buf_alloc",
+   "a1_setter": "li a1,5",
+   "type": 5
+  },
+  {
+   "archive": "libpp.a",
+   "caller": "wDev_IndicateFrame",
+   "callee": "esf_buf_alloc",
+   "a1_setter": "li a1,7",
+   "type": 7
+  },
+  {
+   "archive": "libpp.a",
+   "caller": "wDev_IndicateFrame",
+   "callee": "esf_buf_alloc",
+   "a1_setter": "li a1,8",
+   "type": 8
+  },
+  {
+   "archive": "libpp.a",
+   "caller": "wDev_IndicateAmpdu",
+   "callee": "esf_buf_alloc",
+   "a1_setter": "li a1,7",
+   "type": 7
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_alloc_tx_buf",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,9",
+   "type": 9
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_alloc_tx_buf",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": null,
+   "type": null
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_alloc_tx_buf",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,1",
+   "type": 1
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_wapi_alloc_tx_buf",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,1",
+   "type": 1
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "esp_wifi_80211_tx",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,1",
+   "type": 1
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_output_process",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,1",
+   "type": 1
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_encap_keep_alive_data",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,3",
+   "type": 3
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_getmgtframe",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,3",
+   "type": 3
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_getbcnframe",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,4",
+   "type": 4
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_decap_amsdu",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": "li a1,7",
+   "type": 7
+  }
+ ],
+ "constant_types": [
+  1,
+  3,
+  4,
+  5,
+  7,
+  8,
+  9,
+  10
+ ],
+ "non_constant": [
+  {
+   "archive": "libpp.a",
+   "caller": "ic_ebuf_alloc",
+   "callee": "esf_buf_alloc",
+   "a1_setter": null,
+   "type": null,
+   "read_by_hand": "forwards its own a1 (its callers are the ic_ebuf_alloc rows); ic_ebuf_alloc is rom.ld-bound (0x40001880) and its ROM body is a pure tail call to pp_wdev_funcs+392 with a0-a2 unchanged"
+  },
+  {
+   "archive": "libnet80211.a",
+   "caller": "ieee80211_alloc_tx_buf",
+   "callee": "ic_ebuf_alloc",
+   "a1_setter": null,
+   "type": null,
+   "read_by_hand": "a1 = 9: the call at +0x56 is reached only by the beqz s2 at +0x1e, after li a1,9 at +0x1c"
+  }
+ ]
+}

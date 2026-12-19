@@ -1101,9 +1101,65 @@ uninstrumented (startup-hang exclusions).
     registry: `pm_sleep` (from `pp_timer_sleep_delay`) and `pm_rx_data_process` (from
     `ppRxProtoProc`).
   - **Not hit (3):** `lmacProcessTxseckiderr` (a key-id error path), and the connectionless
-    wake-window and send-wake-null-on-channel bodies. The workload's `esp_restart` step reset the
-    chip mid-run, and hardware breakpoints do not survive a reset, so they were watched only up to
-    it.
+    wake-window and send-wake-null-on-channel bodies. A host-side USB core reset (gdb reset cause 21)
+    ended the armed window during the source run, so they were watched only up to it. That
+    correction is in `round.json`.
 
 Evidence: `libpp/jtag7-20261219T104525/` (`reached.json`, `round.json`, and the redacted
 `outcome.json`). README: libpp 551 whole / 369 candidate; total 2,650 / 5,671.
+
+## Correction to the reach round's classification (2026-12-19)
+
+The round counted a candidate as linked when its symbol appeared in the source ELF. **31 of the 119
+names counted that way are absolute (`A`) symbols** bound by active esp32c3 rom.ld entries, so a
+normal image runs their ROM copy. They belong to the ROM-bound group (c):
+- the 29 among the round's "linked, not entered" list (e.g. pm_mac_sleep/wakeup, the wdev MAC
+  sleep/bank/register helpers, the lmac retry and TXOP-queue helpers, ppRecycleAmpdu,
+  ppResortTxAMPDU, ppGetTxQFirstAvail_Locked, wDev_GetNoiseFloor);
+- ic_ebuf_recycle_tx and lmacRxDone.
+
+**Corrected counts** (`classification.json`): 83 linked and instrumented C bodies, none entered; 5
+linked but uninstrumented (the JTAG pass reached 2); 31 ROM-bound. Later rounds combine
+`C3_ROM_OVERRIDE` with the targeted workloads for the ROM-bound group (R5 ran only the default chain).
+
+## libpp: two esf_buf default handlers out of domain (2026-12-19)
+
+`esf_buf_alloc_default_handler` and `esf_buf_alloc_dynamic_default_handler` are recorded in
+`libpp/dispositions.json` as out of domain.
+- **Caller types:** every call of `esf_buf_alloc` passes a constant buffer type in
+  {1,3,4,5,7,8,9,10} (`libpp/esf_types_callsites.py` → `esf-types-callsites.json`, with the two
+  forwarding rows read by hand).
+- **ROM paths:** the ROM paths are a pure forwarder (`ic_ebuf_alloc`) or dead (ROM
+  `wDev_IndicateFrame`, `esf_buf_alloc` and `esf_buf_alloc_dynamic`: unbound or eco7-only, their
+  stubs unreferenced).
+- **The dynamic handler's arm:** review 10 approved it infeasible.
+
+`esf_buf_recycle_default_handler` depends on the buffer's own type byte (+26) and waits for the typed
+buffer census.
+
+## libpp image 1: the targeted reach round (2026-12-19)
+
+This round used the opt-in `C3_TARGETED_WORKLOADS` image with `C3_COVERAGE=libpp.a`. It ran on one board against our own throwaway AP at the bench card's TX floor. Conditions:
+- channels 1 and 6, HT20;
+- C3 TX capped at 10 dBm;
+- no stored captures;
+- factory image checked before the round and restored after it, with a matching read-back hash.
+
+The promiscuous and CSI callbacks only count frames; the image logs no frame contents and no neighbour identity.
+
+**Result:** the source image passed. The retail image failed at the default chain's "reconnect after restart" step, which is a link flake: try 1 failed at the same step in both images.
+
+Evidence is in `libpp/tw1-20261219T121447/` (`run.json`, the redacted `outcome.json`, `coverage.json`, `reached.json` and `round.json`). The JTAG run is registered in `tools/reach_receipts.py` `JTAG_PLAIN_RUNS`.
+
+- **Promoted candidate → whole (3):**
+  - `pp_timer_connectionless_wake_window` (caller `pp_timer_do_process`, coverage);
+  - `pm_connectionless_wake_window_timeout` (caller `timer_process_alarm`, coverage);
+  - `pm_connectionless_wake_window_timeout_process` (caller `pp_timer_connectionless_wake_window`, JTAG).
+
+  README counts: libpp 554 whole / 366 candidate; total 2,653 / 5,668.
+- **Entered but not promoted:**
+  - `chm_set_snd_chan` (wl_chm.o) belongs to libnet80211, which is outside this lane.
+  - `offchan_in_progress@lmac.o` falls under the receipts tool's fail-closed rule for static names defined in two objects, so it needs a JTAG check on the linked `lmac_offchan_in_progress`.
+- **Not hit:** `lmacProcessTxseckiderr` and `pm_enable_send_wake_null_on_channel`.
+- **G1:** the round saw no AMPDU frames, so `wDev_SnifferRxAmpdu` needs sustained downlink to the C3. That is open: a host-side UDP stream through our AP, at minimum power and on our own link only, in a later image.
+- **Dropped step:** the Wi-Fi deinit/reinit step was removed. A reinit after deinit returned 0x1101 because the diagnostic's own Wi-Fi init cannot be recreated mid-run. It needs its own image, with deinit as the last step.

@@ -1,0 +1,22 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
+  "retail": "b487b03075b8fdecc207dc33aa3dfbe7291e4a4ec0de84b8fbcda5238456310f"
+ },
+ "elf_sha256": "e64482a91dbad5851f70b40b5dae960b46694fc93d2e5899435eb224aae06982",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card)",
+  "channel=1 (6 in the channel/CSA steps; SoftAP started on 6)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_TARGETED_WORKLOADS (image 1: promiscuous/ctrl/CSI count-only, ESP-NOW wake window to the rig AP, SoftAP CSA 6->1)"
+ ]
+}

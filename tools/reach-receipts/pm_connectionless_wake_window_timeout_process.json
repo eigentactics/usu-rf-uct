@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "pm_connectionless_wake_window_timeout_process",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "pm.o",
+  "section": ".wifislpiram.43",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "jtag",
+   "image_sha256": "fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
+   "caller": "pp_timer_connectionless_wake_window",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/tw1-20261219T121447",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/tw1-20261219T121447/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

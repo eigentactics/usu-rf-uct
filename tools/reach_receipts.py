@@ -90,6 +90,10 @@ JTAG_PLAIN_RUNS = {
         "jtag7": ("56ef80b3197f2995aa637655d83d8f525c39d7af871569a836086c68f0596c1d",
                   "c3-snowball-08/libpp/jtag7-20261219T104525", "pass"),
     },
+    "evidence/c3-snowball-08/libpp/tw1-20261219T121447/reached.json": {
+        "tw1": ("fe81bc9f2b5c4aa74fc0522b9c926a72181fadff82185e94e226ea600339068b",
+                "c3-snowball-08/libpp/tw1-20261219T121447", "pass"),
+    },
 }
 
 # ROM-override reach files (rom_override.REACHED) and, per run label (the "caller_LABEL" key),

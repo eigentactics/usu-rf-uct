@@ -18,7 +18,7 @@
   "ic_ebuf_recycle_tx": "ROM-bound in a normal image (A symbol at the rom.ld stub 0x40001848): group (c)",
   "lmacRxDone": "ROM-bound in a normal image (A symbol at the rom.ld stub 0x40001624): group (c)"
  },
- "caveat": "the workload's restart step (esp_restart) reset the chip during the source run; hardware breakpoints do not survive a reset, so the three bodies not hit were watched only up to it",
+ "caveat": "the chip was reset during the source run (gdb: 'Hart unexpectedly reset', reset cause 21, USB (UART) core reset, i.e. a host-side reset; corrected 2026-12-19, first written as the workload's restart step, which is only esp_wifi_stop/start); hardware breakpoints do not survive a reset, so the three bodies not hit were watched only up to it",
  "outcome": {
   "source": "passed",
   "retail": "passed"
