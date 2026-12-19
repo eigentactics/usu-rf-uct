@@ -38,10 +38,13 @@ So 0x5c needs the allocator at `g_osi_funcs_p`+360 to return a pointer that is n
 - **Heap poisoning.** With heap poisoning enabled, the returned pointer follows an 8-byte
   `poison_head_t` (`multi_heap_poisoning.c`: `uint32_t head_canary; size_t alloc_size`), so it stays
   4-aligned.
-- **A replaced osi table.** If an application passes its own `osi_funcs` table, `_wifi_malloc` keeps
-  `malloc` semantics: it must return storage aligned for any object, which on rv32 ilp32 is at least
-  4 bytes. A table that breaks this breaks the C contract every libpp allocation relies on, not just
-  this site.
+- **A replaced osi table.** By the existing ruling (`COORDINATOR-NOTES.md`, "2026-12-18 ruling:
+  hand-written wifi_init_config_t"), hand-written `wifi_init_config_t` fields are in
+  domain except `osi_funcs` and the crypto table, which are pinned to their defaults. There is also
+  a supporting point (review 34): `wifi_osi_funcs_t` is only forward-declared in the public
+  `esp_wifi.h`, and its definition lives only in `esp_private/wifi_os_adapter.h`, which is not
+  public API. So the only public value for `osi_funcs` is `&g_wifi_osi_funcs`, the value
+  `WIFI_INIT_CONFIG_DEFAULT` gives.
 
 **Conclusion.** s0 is 4-aligned on both paths, so 0x5a always branches to 0x94.
 

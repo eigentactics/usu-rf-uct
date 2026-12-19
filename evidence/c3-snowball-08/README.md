@@ -962,3 +962,34 @@ symbol, its section symbol or a `.LANCHORn` alias, with addends that land inside
 data relocations too. Its controls (`ppTxPkt`, five callers plus `wdev_funcs_init`; the anchor
 writes to `g_mesh_is_started` and `g_offchan_packet_lifetime`) are all found. Output:
 `libpp/refscan.json`.
+
+## libpp gaps: review 34 (2026-12-19)
+
+The record is in `libpp-gaps/infeasible-review-34/`. Listings, extracted objects and the mutant
+controls are not shipped; `reviewer/REGENERATE.md` rebuilds them. The reviewer's anchor-aware
+`writers.py` found the `.LANCHOR4` mesh writes that name-only greps missed.
+
+**Approved and added to `tools/infeasible_sites.json` (10 sites):**
+- lmacSetTxFrame 0xc, 0x76, 0x80, 0x8c, 0x1b6 and 0x130;
+- ppTxPkt 0x16c and 0x1b0 (M');
+- ppRxFragmentProc 0x66;
+- hal_crypto_set_key_entry 0x5a.
+
+ppTxPkt 0x130 was already approved by review 14 (`PROOF-kick`).
+
+**Approved on the static argument but not added:** ppCalTxAMPDULength 0x46. It waits until the
+coordinator's residual is closed: can another task clear `eb`+36 between `ppProcessTxQ`'s NULL test
+and the call?
+
+**Proof corrections made:**
+- The 0x46 ROM side now rests on ROM `ppProcessTxQ` being dead. The rev0/rev3 copies do not test
+  `eb`+36.
+- `lmacConfMib` is `.data`, `lmacInit` writes up to +39, and the recipe is now anchor-aware.
+- The hal_crypto osi-table point now cites the 2026-12-18 `wifi_init_config_t` ruling and the
+  opaque `wifi_osi_funcs_t`.
+
+**Method note from the reviewer:** window-based ROM slot scans missed a back-edge reader. Use
+flow-insensitive scans.
+
+**ledger_sync:** lmacSetTxFrame goes partial → strong (21 cased plus 6 approved infeasible, 27/27).
+Its receipt and the README libpp row are updated.

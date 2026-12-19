@@ -61,8 +61,9 @@ The domain rules applied below:
 
 ## P3: lmacConfMib+46 is always 0
 
-- **Initialisation.** `lmacInit` fills +0..+16. The audit cited in the case family (snowball 07,
-  `strength/AUDIT.md`) records the values. +46 starts at 0 (`.bss`).
+- **Initialisation.** `lmacConfMib` is in `.data.lmacConfMib` (PROGBITS), and byte +46 is 0 in the
+  section contents. `lmacInit` writes only up to +39 (`sw` +20/+36, `sh` +24/+28) and does not touch
+  +44..+47 (review 34).
 - **Writers.**
   - The only store covering byte 46 that is based on `lmacConfMib` or on `lmac.o`'s `.LANCHOR0`
     comes from `esp_wifi_set_11b_tx_plcp` (+0xc stores a0 at +46; +0x8 stores a1 at +45).
@@ -102,6 +103,8 @@ Run with the ESP-IDF environment (`source $IDF_PATH/export.sh`). No retail listi
     for a in $L/*.a; do riscv32-esp-elf-objdump -dr --no-show-raw-insn $a; done > all.s
     grep -E "R_RISCV.*\s(lmacSetTxFrame|esp_wifi_set_11b_tx_plcp|lmacConfMib(_ptr)?)(\+|$)" all.s
     riscv32-esp-elf-ar x $L/libpp.a lmac.o && riscv32-esp-elf-readelf -s lmac.o | grep -E "LANCHOR0|lmacConfMib$"
+    # anchor-aware store scan (review 34's tool; objects extracted as in its reviewer/REGENERATE.md):
+    python3 -I evidence/c3-snowball-08/libpp-gaps/infeasible-review-34/reviewer/tools/writers.py lmacConfMib 46 pp/*.o net/*.o mesh/*.o other/*/*.o
     for r in rev0 rev3 rev101; do E=~/.espressif/tools/esp-rom-elfs/20260528/esp32c3_${r}_rom.elf
       python3 -I evidence/c3-snowball-07/strength/infeasible-review-25/reviewer/tools/slotscan2.py $E 232
       riscv32-esp-elf-objdump -d --no-show-raw-insn $E | grep -n -A6 -E -- "-1692\("; done
