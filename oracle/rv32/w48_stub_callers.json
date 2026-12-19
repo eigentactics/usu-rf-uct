@@ -1,0 +1,78 @@
+{
+ "esp_now_add_peer": [
+  "mt_add_peer"
+ ],
+ "esp_now_deinit": [
+  "mt_deinit"
+ ],
+ "esp_now_fetch_peer": [
+  "mt_fetch_peer"
+ ],
+ "esp_now_get_peer_num": [
+  "mt_get_peer_num"
+ ],
+ "esp_now_get_user_oui": [
+  "mt_get_user_oui"
+ ],
+ "esp_now_get_version": [
+  "mt_get_version"
+ ],
+ "esp_now_init": [
+  "mt_init"
+ ],
+ "esp_now_is_peer_exist": [
+  "mt_is_peer_exist"
+ ],
+ "esp_now_register_recv_cb": [
+  "mt_register_recv_cb"
+ ],
+ "esp_now_register_send_cb": [
+  "mt_register_send_cb"
+ ],
+ "esp_now_remain_on_channel": [
+  "wifi_init_completed"
+ ],
+ "esp_now_send": [
+  "mt_fetch_peer",
+  "mt_send"
+ ],
+ "esp_now_set_pmk": [
+  "mt_set_pmk"
+ ],
+ "esp_now_set_user_oui": [
+  "mt_set_user_oui"
+ ],
+ "esp_now_set_wake_window": [
+  "mt_set_wake_window"
+ ],
+ "esp_now_switch_channel_tx": [
+  "wifi_init_completed"
+ ],
+ "mt_add_peer": [
+  "mt_is_peer_exist",
+  "mt_set_lmk"
+ ],
+ "mt_deinit": [
+  "ieee80211_mt_key_is_mask_zero",
+  "pp_unregister_tx_cb"
+ ],
+ "mt_get_key_idx.constprop.0": [
+  "ieee80211_mt_key_is_mask"
+ ],
+ "mt_init": [
+  "register_ieee80211_action_vendor_get_key_cb",
+  "register_ieee80211_action_vendor_spec_cb"
+ ],
+ "mt_mod_peer": [
+  "mt_set_lmk"
+ ],
+ "mt_send": [
+  "ieee80211_send_action_vendor_spec"
+ ],
+ "mt_set_peer_rate_config": [
+  "chm_get_band_from_chan"
+ ],
+ "wifi_sta_restore_default_mac_wrapper": [
+  "wifi_sta_restore_default_mac"
+ ]
+}
