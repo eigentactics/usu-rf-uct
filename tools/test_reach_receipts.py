@@ -12,6 +12,8 @@ import copy
 import json
 import sys
 import tempfile
+import contextlib
+import io
 import unittest
 from pathlib import Path
 
@@ -192,6 +194,63 @@ class Classification(unittest.TestCase):
             for field, value in before["entries"][key].items():
                 if field != "coverage":
                     self.assertEqual(ledger["entries"][key][field], value, (key, field))
+
+
+class DryRun(Fixture):
+    """--dry-run writes nothing: ledger, receipts and the classification file are byte-identical
+    afterwards (2026-12-19: apply ignored --dry-run and rewrote a working tree's ledger)."""
+
+    def snapshot(self):
+        return {str(p.relative_to(self.root)): p.read_bytes() for p in sorted(self.root.rglob("*")) if p.is_file()}
+
+    def run_main(self, argv):
+        ledger_path = self.root / "ledger/esp32c3.json"
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        if not ledger_path.exists():
+            # foo stays whole with its receipt; bar has no observation (demoted); old.json is stale
+            ledger = {"entries": {"foo": dict(ENTRY, reach_receipt="tools/reach-receipts/foo.json",
+                                              notes="board reach not shown"),
+                                  "bar": dict(ENTRY, section=".text.bar", notes="reach not shown")}}
+            ledger_path.write_text(json.dumps(ledger, indent=2) + "\n")
+            self.write(rr.make_receipt("foo", ENTRY, [observation()]), "old.json")
+        saved = (rr.LEDGER, rr.RECEIPTS, rr.CLASSIFICATION, rr.collect, rr.ROOT)
+        rr.LEDGER, rr.RECEIPTS, rr.ROOT = ledger_path, self.root / "tools/reach-receipts", self.root
+        rr.CLASSIFICATION = self.root / "evidence/ledger-reach-01/classification.json"
+        rr.collect = lambda entries, *a, **k: {"foo": [observation()]}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(rr.main(argv), 0)
+        finally:
+            rr.LEDGER, rr.RECEIPTS, rr.CLASSIFICATION, rr.collect, rr.ROOT = saved
+        return out.getvalue()
+
+    def test_apply_dry_run_writes_nothing(self):
+        self.run_main(["classify"])  # creates the fixture ledger
+        before = self.snapshot()
+        out = self.run_main(["apply", "--dry-run"])
+        self.assertEqual(self.snapshot(), before)
+        self.assertIn("dry run", out)
+        self.assertIn("'demoted reach-unclear': 1", out)
+        self.assertIn("'stale receipts removed': 1", out)
+
+    def test_notes_dry_run_writes_nothing(self):
+        self.run_main(["classify"])
+        before = self.snapshot()
+        out = self.run_main(["notes", "--dry-run"])
+        self.assertEqual(self.snapshot(), before)
+        self.assertIn("(dry run): 1", out)
+        self.run_main(["notes"])  # control: without --dry-run the stale note is rewritten
+        self.assertNotEqual(self.snapshot(), before)
+
+    def test_apply_without_dry_run_does_write(self):
+        # control: the same call without --dry-run changes the tree
+        self.run_main(["classify"])
+        before = self.snapshot()
+        self.run_main(["apply"])
+        after = self.snapshot()
+        self.assertNotEqual(after, before)
+        self.assertNotIn("tools/reach-receipts/old.json", after)
+        self.assertIn("evidence/ledger-reach-01/classification.json", after)
 
 
 class LedgerSync(unittest.TestCase):

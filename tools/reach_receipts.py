@@ -53,6 +53,7 @@ BSSIDs, MACs, host names, IPs and local paths. check() scans for them:
    "observations_total": N}
 """
 import argparse
+import copy
 import collections
 import json
 import re
@@ -449,9 +450,12 @@ def make_receipt(key, entry, observations):
             "observations": obs[:MAX_OBSERVATIONS], "observations_total": len(obs)}
 
 
-def apply(ledger, rows, found, receipts=RECEIPTS, today=TODAY):
+def apply(ledger, rows, found, receipts=RECEIPTS, today=TODAY, dry_run=False):
+    """Write class (a) receipts, demote (b)/(c) in LEDGER (the dict), remove stale receipts. With
+    dry_run, count all of it (stale receipts included) and touch no file."""
     receipts = Path(receipts)
-    receipts.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        receipts.mkdir(parents=True, exist_ok=True)
     names = {}
     counts = collections.Counter()
     for key, row in rows.items():
@@ -461,7 +465,8 @@ def apply(ledger, rows, found, receipts=RECEIPTS, today=TODAY):
             if name in names and names[name] != key:
                 raise SystemExit(f"receipt name collision: {key} and {names[name]}")
             names[name] = key
-            (receipts / name).write_text(json.dumps(make_receipt(key, entry, found[key]), indent=1) + "\n")
+            if not dry_run:
+                (receipts / name).write_text(json.dumps(make_receipt(key, entry, found[key]), indent=1) + "\n")
             entry["reach_receipt"] = f"tools/reach-receipts/{name}"
             counts["receipts"] += 1
         else:
@@ -477,7 +482,8 @@ def apply(ledger, rows, found, receipts=RECEIPTS, today=TODAY):
     for path in receipts.glob("*.json"):
         if path.name not in names and not any(e.get("reach_receipt", "").endswith("/" + path.name)
                                               for e in ledger["entries"].values() if e["coverage"] == "whole"):
-            path.unlink()
+            if not dry_run:
+                path.unlink()
             counts["stale receipts removed"] += 1
     return counts
 
@@ -638,7 +644,8 @@ def main(argv=None):
     parser.add_argument("--archive", action="append", default=[], help="promote: an archive to promote in")
     parser.add_argument("--date", help="promote: the date for the promoted note (YYYY-MM-DD)")
     parser.add_argument("--label", help="promote: the lane label for the promoted note")
-    parser.add_argument("--dry-run", action="store_true", help="promote: count, write nothing")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="promote, apply, notes: report what would change, write nothing")
     args = parser.parse_args(argv)
     ledger = json.loads(LEDGER.read_text())
     if args.command == "promote":
@@ -670,10 +677,10 @@ def main(argv=None):
               ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + f"; EFR32MG21 whole {rail_whole}; ESP32-S3 whole {s3_whole}")
         return 1 if violations else 0
     if args.command == "notes":
-        changed = reconcile_notes(ledger)
-        if changed:
+        changed = reconcile_notes(ledger, receipts_root=ROOT)
+        if changed and not args.dry_run:
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
-        print(f"notes reconciled: {len(changed)}", *changed)
+        print(f"notes reconciled{' (dry run)' if args.dry_run else ''}: {len(changed)}", *changed)
         return 0
     found = collect(ledger["entries"])
     rows = classify(ledger, found)
@@ -683,6 +690,12 @@ def main(argv=None):
     for (k, c), n in sorted(by_class.items(), key=lambda t: (t[0][0], str(t[0][1]))):
         print(f"  ({k}) {c or 'reach shown'}: {n}")
     if args.command == "classify":
+        return 0
+    if args.dry_run:
+        # Everything apply would do, counted on a copy of the ledger: no ledger, receipt or
+        # classification file is written or removed.
+        counts = apply(copy.deepcopy(ledger), rows, found, receipts=RECEIPTS, dry_run=True)
+        print("applied (dry run):", dict(counts))
         return 0
     CLASSIFICATION.parent.mkdir(parents=True, exist_ok=True)
     # A later run classifies only what is whole then; earlier demotions keep their rows.
@@ -697,7 +710,7 @@ def main(argv=None):
         "summary": {"a": total["a"], "b": total["b"], "c": total["c"]},
         "by_candidate_class": dict(sorted(by_merged.items())),
         "entries": merged}, indent=1, sort_keys=True) + "\n")
-    counts = apply(ledger, rows, found)
+    counts = apply(ledger, rows, found, receipts=RECEIPTS)
     LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
     print("applied:", dict(counts))
     return 0
