@@ -789,3 +789,13 @@ The libwapi pilot's method, applied to libbtbb's 35 bodies (`libbtbb-stubs/audit
 - **Out-parameters:** wave46 stubs write no memory. The one pointer-taking callee is a tail call.
 - **No credited arm depends on a stub result or an out-parameter: no labels, no lowerings, no
   change.**
+
+## libcore stub audit (wave31 subset): no change (2026-12-19)
+
+The 4 libcore bodies (`libcore-stubs/audit.json`). The stub results they consume are realistic:
+- `misc_nvs_load`/`misc_nvs_deinit` results are inside their retail sets;
+- `osi_malloc_internal` returns NULL or a pointer;
+- `osi_nvs_open` returns ESP_OK or ESP_ERR_NVS_NOT_FOUND.
+
+Every credited branch tests one of those results, a global or entry state, never a callee's
+out-parameter (`osi_nvs_open`'s handle is only stored). **No labels, no lowerings, no change.**

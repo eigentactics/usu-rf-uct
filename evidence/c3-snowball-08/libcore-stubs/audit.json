@@ -1,0 +1,32 @@
+{
+ "about": "libcore (wave31 subset: the 4 libcore bodies) stub audit: stub results and out-parameters",
+ "bodies": [
+  "misc_nvs_deinit",
+  "misc_nvs_init",
+  "misc_nvs_load",
+  "misc_nvs_restore"
+ ],
+ "results_consumed": {
+  "misc_nvs_init": {
+   "misc_nvs_load": "0x0, 0x101 (retail set {0x0, 0x101} + INDIRECT)",
+   "misc_nvs_deinit": "0x0 (retail set {0x0})"
+  },
+  "misc_nvs_load": {
+   "osi_malloc_internal": "NULL or a pointer (realistic)",
+   "osi_nvs_open (OSI slot +292)": "0x0 ESP_OK, 0x1102 ESP_ERR_NVS_NOT_FOUND (real nvs_open results)"
+  },
+  "misc_nvs_deinit": {
+   "osi_free, osi_nvs_close": "results not read"
+  }
+ },
+ "credited_branches": {
+  "misc_nvs_init 0x14, 0x28": "the in-set results of misc_nvs_load / misc_nvs_deinit",
+  "misc_nvs_load 0x10, 0x26": "the malloc result and entry state",
+  "misc_nvs_load 0x68": "a global configuration word (lw 36(a5)), case state",
+  "misc_nvs_load 0x86": "osi_nvs_open's result (realistic values)",
+  "misc_nvs_deinit 0x16, 0x26, 0x2a": "globals and entry state"
+ },
+ "out_parameters": "osi_nvs_open's handle (free: any handle) is stored for later use by other bodies; no credited branch in these four reads a callee's out-parameter",
+ "result": "no credited arm depends on an impossible stub result or an out-parameter: no labels, no lowerings, no change",
+ "method": "as libwapi-stubs and libbtbb-stubs (retail relocations, tools/stub_retsets.py, per-body grade with --case-edges recording each stub call and its result)"
+}
