@@ -162,6 +162,17 @@ class JtagRuns(unittest.TestCase):
     def test_jtag_is_a_receipt_method(self):
         self.assertIn("jtag", rr.METHODS)
 
+    def test_renamed_static_maps_to_its_member_key_only_from_its_own_source(self):
+        key = "offchan_in_progress@lmac.o"
+        keys = {("offchan_in_progress", "wifi"): "offchan_in_progress", (key, "wifi"): key}
+        own = {key: {"source": "targets/esp32c3/baseline/main/rate_helpers/lmac_offchan_in_progress.c"}}
+        self.assertEqual(rr.jtag_key("lmac_offchan_in_progress", keys, own), key)
+        self.assertEqual(rr.jtag_key("offchan_in_progress", keys, own), "offchan_in_progress")
+        other = {key: {"source": "targets/esp32c3/baseline/main/rate_helpers/offchan_in_progress.c"}}
+        self.assertIsNone(rr.jtag_key("lmac_offchan_in_progress", keys, other))
+        self.assertIsNone(rr.jtag_key("lmac_offchan_in_progress", keys, {}))
+        self.assertIsNone(rr.jtag_key("not_a_body", keys, own))
+
 
 class Classification(unittest.TestCase):
     def test_classes(self):

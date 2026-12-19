@@ -29,6 +29,19 @@ class ConfigTextTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             security_ap.config_text("wpa2-hostapd", "wlan0", 11, "S", FAKE_PSK)
 
+    def test_wpa2_psk_profile_and_dtim(self):
+        text = security_ap.config_text("wpa2-plain", "wlan0", 1, "S", FAKE_PSK, dtim=3)
+        for line in ("wpa_key_mgmt=WPA-PSK", "rsn_pairwise=CCMP", "dtim_period=3", "wpa_passphrase=" + FAKE_PSK):
+            self.assertIn(line + "\n", text)
+        for absent in ("ieee80211w", "ieee8021x", "eap_server", "wps_state", "sae_pwe"):
+            self.assertNotIn(absent, text)
+        self.assertNotIn("dtim_period", security_ap.config_text("wpa2-plain", "wlan0", 1, "S", FAKE_PSK))
+        self.assertNotIn("dtim_period", security_ap.config_text("wpa3-sae", "wlan0", 1, "S", FAKE_PSK))
+        with self.assertRaises(ValueError):
+            security_ap.config_text("wpa2-plain", "wlan0", 1, "S", "")
+        with self.assertRaises(ValueError):
+            security_ap.config_text("wpa2-plain", "wlan0", 1, "S", FAKE_PSK, dtim=11)
+
     def test_csa_stays_on_rig_channels(self):
         self.assertEqual(security_ap.csa_channel(11), 6)
         self.assertEqual(security_ap.csa_channel(1), 6)

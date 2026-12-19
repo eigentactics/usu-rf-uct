@@ -1,0 +1,23 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "8fd7680dfdde92737dab1c8814048a1b784c32706895d603ad4a60e3c8736973",
+  "retail": "db2c51011cf0d2ef8e46e61240dd7701683f324ab64a4b6d8aeb348052e563f1"
+ },
+ "elf_sha256": "1e313142840175023d90798f86ceb636f14cd2c2d47a49b5397d7148a7c742ea",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card, NetworkManager)",
+  "channel=1 (6 in the home-channel steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_TARGETED_WORKLOADS (image 1)",
+  "JTAG hardware breakpoint on lmac_offchan_in_progress (jtag_breakpoints.py --attach)"
+ ]
+}

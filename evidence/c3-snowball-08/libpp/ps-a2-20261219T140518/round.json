@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "a2",
+ "image": {
+  "bin_sha256": "8412b9502d0c587e418a9f117857aa19ffd6eb77f6087b859b68e60455c7d6a4",
+  "elf_sha256": "1d10c573b05c26298975f9f0195de4a6418919037b98c28e2fe7383a401f62b9"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channels 1/6, HT20, C3 TX cap 10 dBm, no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "note": "override image: only the 13 class-A ROM-bound bodies link from C (C3_ROM_OVERRIDE_ONLY; none pending or in a hazard set; pm_enable_sleep_delay_timer stays on ROM, triage-02 hazard 2). reached.json is romov_reach.py's report. The override image's coverage of linked C bodies is not shipped and gives no receipt."
+}

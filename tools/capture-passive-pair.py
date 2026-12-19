@@ -469,6 +469,9 @@ class HostActions:
       csa, csa-back hostapd channel switch announcement to the rig's second channel and back
                     (security_ap.csa_channel; candidates-03, wpa2-hostapd profile)
       wps-pbc, wps-cancel  hostapd's internal WPS registrar: push button, then cancel
+      beacon-pause      stop beaconing, at most 3 s, resume (C3 libpp power-save round): hostapd_cli
+                        stop_ap/update_beacon (disable/enable fallback), or on the NetworkManager AP
+                        wpa_cli STOP_AP/UPDATE_BEACON on its wpa_supplicant (nmcli down/up fallback)
     hostapd actions are skipped (and logged) on the default NetworkManager AP.
 
     Any other action that does not complete (a helper exiting non-zero, a missing helper, a bad
@@ -477,8 +480,8 @@ class HostActions:
     public tree and every traffic step exited 2 unnoticed).
     """
 
-    def __init__(self, interface, hostapd, log):
-        self.interface, self.hostapd, self.log = interface, hostapd, log
+    def __init__(self, interface, hostapd, log, ap=None):
+        self.interface, self.hostapd, self.log, self.ap = interface, hostapd, log, ap
         self.threads = []
         self.failures = []
 
@@ -522,6 +525,19 @@ class HostActions:
                 self._note(f"{action} {peer}: exit {result.returncode}\n{result.stdout.strip()}")
                 if result.returncode:
                     self._fail(f"{action}: exit {result.returncode}")
+            elif action == "beacon-pause":
+                # The test AP stops beaconing for up to 3 s, then resumes (C3 libpp power-save round).
+                # hostapd profiles: hostapd_cli stop_ap / update_beacon, disable/enable as fallback. The
+                # default NetworkManager AP: the same commands through NetworkManager's wpa_supplicant
+                # control socket, nmcli down/up of the AP profile as fallback (that deauthenticates).
+                # The log says which ran.
+                seconds = min(float(options.get("seconds", 2)), 3)
+                if self.hostapd:
+                    self._beacon_pause_hostapd(seconds)
+                elif isinstance(self.ap, NetworkManagerAP):
+                    self._beacon_pause_supplicant(seconds)
+                else:
+                    self._fail("beacon-pause: needs a hostapd profile or the NetworkManager AP")
             elif action in {"sa-query", "bss-tm", "bcast-deauth", "csa", "csa-back", "wps-pbc", "wps-cancel"}:
                 if not self.hostapd:
                     self._note(f"{action}: skipped, no hostapd profile")
@@ -540,6 +556,47 @@ class HostActions:
                 self._fail(f"unknown action {action}")
         except (subprocess.SubprocessError, OSError, ValueError) as exc:
             self._fail(f"{action}: {exc}")
+
+    def _beacon_pause_hostapd(self, seconds):
+        status, text = self.hostapd.cli("stop_ap")
+        self._note(f"beacon-pause stop_ap: exit {status} {text}")
+        if status:
+            self._fail(f"beacon-pause: stop_ap exit {status}")
+            return
+        time.sleep(seconds)
+        status, text = self.hostapd.cli("update_beacon")
+        self._note(f"beacon-pause update_beacon: exit {status} {text}")
+        if status:
+            status, text = self.hostapd.cli("disable")
+            self._note(f"beacon-pause fallback disable: exit {status} {text}")
+            status, text = self.hostapd.cli("enable")
+            self._note(f"beacon-pause fallback enable: exit {status} {text}")
+            if status:
+                self._fail(f"beacon-pause: enable exit {status}")
+
+    def _supplicant(self, command):
+        """One raw wpa_supplicant control command; wpa_cli exits 0 even on FAIL, so the reply decides."""
+        result = subprocess.run(["sudo", "-n", "wpa_cli", "-p", "/run/wpa_supplicant", "-i", self.interface,
+                                 "raw", command], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                timeout=15)
+        reply = result.stdout.strip()
+        self._note(f"beacon-pause {command}: exit {result.returncode} {reply}")
+        return result.returncode == 0 and reply.splitlines()[-1:] == ["OK"]
+
+    def _beacon_pause_supplicant(self, seconds):
+        if not self._supplicant("STOP_AP"):
+            self._fail("beacon-pause: STOP_AP failed")
+            return
+        time.sleep(seconds)
+        if self._supplicant("UPDATE_BEACON"):
+            return
+        self._note("beacon-pause fallback: nmcli down/up of the AP profile")
+        try:
+            with self.log.open("a") as stream:
+                self.ap.down(stream)
+                self.ap.up(stream)
+        except (subprocess.SubprocessError, OSError, RuntimeError) as exc:
+            self._fail(f"beacon-pause: nmcli fallback: {exc}")
 
     def _fail(self, text):
         self._note("FAILED " + text)
@@ -620,7 +677,7 @@ def capture_scenario(name, image, args, ap, sta_profile, update, hostapd=None):
         update(f"Capturing {name} firmware")
         joiner = SoftapJoiner(ap, sta_profile, args.output / f"{name}-softap.log") \
             if sta_profile else None
-        host = HostActions(args.interface, hostapd, args.output / f"{name}-host-actions.log")
+        host = HostActions(args.interface, hostapd, args.output / f"{name}-host-actions.log", ap)
 
         def on_line(line):
             host(line)
@@ -697,6 +754,8 @@ def main():
     parser.add_argument("--security", default="transition",
                         choices=("open", "wpa2-ccmp", "transition", *security_ap.PROFILES),
                         help="test AP security; the security_ap.py profiles run hostapd instead of NetworkManager")
+    parser.add_argument("--ap-dtim", type=int, default=None,
+                        help="DTIM period of a security_ap.py hostapd AP (1-10; hostapd's default 2 when omitted)")
     parser.add_argument("--ssid", default="C3-Prime-Oracle")
     parser.add_argument("--hidden", action="store_true", help="suppress the SSID in AP beacons")
     parser.add_argument("--psk", default=os.environ.get("C3_AP_PSK") or None,
@@ -737,6 +796,8 @@ def main():
         parser.error("--softap-client needs --probe-ssid and --probe-psk (or C3_PROBE_SSID/C3_PROBE_PSK)")
     if args.soak_seconds and args.soak_seconds < 30:
         parser.error("--soak-seconds must be at least 30 when supplied")
+    if args.ap_dtim is not None and (args.security not in security_ap.PROFILES or not 1 <= args.ap_dtim <= 10):
+        parser.error("--ap-dtim needs a security_ap.py hostapd profile and a period of 1-10")
     order = ["retail", "mixed", "source"]
     if args.source_first:
         order.reverse()
@@ -774,7 +835,7 @@ def main():
                 if args.security in security_ap.PROFILES:
                     clear_stale_profiles(args.interface)
                     hostapd = security_ap.SecurityAP(stack, args.security, args.interface, args.channel, args.ssid,
-                                                     BSSID, args.psk, args.output, RigError)
+                                                     BSSID, args.psk, args.output, RigError, args.ap_dtim)
                     ap = HostapdAP(hostapd)
                 else:
                     ap = NetworkManagerAP(add_access_point(stack, args.interface, args.channel, args.security,

@@ -72,6 +72,62 @@ class HostActionsTest(unittest.TestCase):
         self.assertEqual(run.call_count, 0)
         self.assertIn("skipped, no hostapd profile", self.log.read_text())
 
+    def test_beacon_pause_stops_then_updates_and_is_capped(self):
+        hostapd = mock.Mock(channel=1)
+        hostapd.cli.return_value = (0, "OK")
+        with mock.patch.object(cpp.time, "sleep") as sleep:
+            host, _ = self.run_line(f"CANDHOST beacon-pause peer={PEER} seconds=9", hostapd=hostapd)
+        self.assertEqual([c.args for c in hostapd.cli.call_args_list], [("stop_ap",), ("update_beacon",)])
+        sleep.assert_called_once_with(3)
+        self.assertEqual(host.failures, [])
+
+    def test_beacon_pause_falls_back_to_disable_enable(self):
+        hostapd = mock.Mock(channel=1)
+        hostapd.cli.side_effect = [(0, "OK"), (1, "FAIL"), (0, "OK"), (0, "OK")]
+        with mock.patch.object(cpp.time, "sleep"):
+            host, _ = self.run_line(f"CANDHOST beacon-pause peer={PEER} seconds=2", hostapd=hostapd)
+        self.assertEqual([c.args[0] for c in hostapd.cli.call_args_list], ["stop_ap", "update_beacon", "disable", "enable"])
+        self.assertEqual(host.failures, [])
+        self.assertIn("beacon-pause fallback disable", self.log.read_text())
+
+    def test_beacon_pause_without_an_ap_it_can_drive_is_a_failure(self):
+        host, _ = self.run_line(f"CANDHOST beacon-pause peer={PEER} seconds=2")
+        self.assertEqual(host.failures, ["beacon-pause: needs a hostapd profile or the NetworkManager AP"])
+
+    def supplicant_pause(self, replies):
+        ap = mock.Mock(spec=cpp.NetworkManagerAP)
+        host = cpp.HostActions("wlan-test", None, self.log, ap)
+        runs = [subprocess.CompletedProcess([], 0, stdout=r, stderr="") for r in replies]
+        with mock.patch.object(cpp.subprocess, "run", side_effect=runs) as run, mock.patch.object(cpp.time, "sleep") as sleep:
+            host(f"CANDHOST beacon-pause peer={PEER} seconds=2".encode())
+            host.finish()
+        return host, ap, run, sleep
+
+    def test_beacon_pause_on_the_networkmanager_ap_uses_its_supplicant(self):
+        host, ap, run, sleep = self.supplicant_pause(["OK\n", "OK\n"])
+        commands = [c.args[0] for c in run.call_args_list]
+        self.assertEqual([c[-1] for c in commands], ["STOP_AP", "UPDATE_BEACON"])
+        for argv in commands:
+            self.assertEqual(argv[:6], ["sudo", "-n", "wpa_cli", "-p", "/run/wpa_supplicant", "-i"])
+            self.assertEqual(argv[6], "wlan-test")
+        sleep.assert_called_once_with(2)
+        ap.down.assert_not_called()
+        self.assertEqual(host.failures, [])
+
+    def test_failed_update_beacon_falls_back_to_nmcli_down_up(self):
+        host, ap, _, _ = self.supplicant_pause(["OK\n", "FAIL\n"])
+        ap.down.assert_called_once()
+        ap.up.assert_called_once()
+        self.assertEqual(host.failures, [])
+        self.assertIn("beacon-pause fallback: nmcli down/up", self.log.read_text())
+
+    def test_failed_stop_ap_is_a_failure_and_touches_nothing_else(self):
+        host, ap, run, sleep = self.supplicant_pause(["FAIL\n"])
+        self.assertEqual(host.failures, ["beacon-pause: STOP_AP failed"])
+        self.assertEqual(run.call_count, 1)
+        sleep.assert_not_called()
+        ap.down.assert_not_called()
+
     def test_failed_hostapd_cli_is_a_failure(self):
         hostapd = mock.Mock(channel=1)
         hostapd.cli.return_value = (1, "FAIL")

@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "wdev_mac_reg_store",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "wdev.o",
+  "section": ".wifi0iram.6",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "override",
+   "image_sha256": "8412b9502d0c587e418a9f117857aa19ffd6eb77f6087b859b68e60455c7d6a4",
+   "caller": "wdev_mac_sleep",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/ps-a2-20261219T140518",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/ps-a2-20261219T140518/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

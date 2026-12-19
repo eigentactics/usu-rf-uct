@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "offchan_in_progress@lmac.o",
+ "body": {
+  "archive": "libpp.a",
+  "archive_sha256": "cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333",
+  "member": "lmac.o",
+  "section": ".text.offchan_in_progress",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "jtag",
+   "image_sha256": "8fd7680dfdde92737dab1c8814048a1b784c32706895d603ad4a60e3c8736973",
+   "caller": "lmacTxFrame",
+   "site": null,
+   "workload": "c3-snowball-08/libpp/oc-jtag-20261219T141517",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libpp/oc-jtag-20261219T141517/reached.json"
+  }
+ ],
+ "observations_total": 1
+}

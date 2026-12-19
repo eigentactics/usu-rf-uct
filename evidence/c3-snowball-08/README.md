@@ -1163,3 +1163,51 @@ Evidence is in `libpp/tw1-20261219T121447/` (`run.json`, the redacted `outcome.j
 - **Not hit:** `lmacProcessTxseckiderr` and `pm_enable_send_wake_null_on_channel`.
 - **G1:** the round saw no AMPDU frames, so `wDev_SnifferRxAmpdu` needs sustained downlink to the C3. That is open: a host-side UDP stream through our AP, at minimum power and on our own link only, in a later image.
 - **Dropped step:** the Wi-Fi deinit/reinit step was removed. A reinit after deinit returned 0x1101 because the diagnostic's own Wi-Fi init cannot be recreated mid-run. It needs its own image, with deinit as the last step.
+
+## libpp group A: power save, and the offchan JTAG check (2026-12-19)
+
+These rounds follow the design the coordinator approved. The first finding was that all 14 class-A bodies are ROM-bound in a normal image, so they need an override image. Their gate is `CONFIG_ESP_PHY_MAC_BB_PD`: with it, ESP-IDF registers `pm_mac_sleep` as the MAC/baseband power-down callback, and light sleep runs the store and reload chain.
+
+All rounds ran on one board with our own throwaway AP, under these conditions:
+- NetworkManager AP at the bench card's TX floor; channels 1/6, HT20; C3 capped at 10 dBm.
+- No stored captures.
+- Factory image checked before each round and restored after, with a matching read-back hash.
+- Credentials and builds deleted afterwards.
+
+In all three rounds both images passed.
+
+### Rounds
+- **A1** (`libpp/ps-a1-20261219T135513/`): a normal image built with `C3_LIGHT_SLEEP` and `C3_PS_WORKLOADS`, which adds MAC/BB power-down, beacon-lost optimisation and BSS max idle. The workload:
+  - the light-sleep phase;
+  - listen interval 3 under max modem sleep;
+  - 15 s idle, past the keep-alive time;
+  - a 2 s beacon pause through the AP's wpa_supplicant (`STOP_AP` / `UPDATE_BEACON`; the board stayed associated);
+  - automatic light sleep at that listen interval.
+- **A2** (`libpp/ps-a2-20261219T140518/`): the same image, plus `C3_ROM_OVERRIDE_ONLY` set to the 13 class-A ROM-bound bodies.
+  - None of the 13 is pending or in a hazard set. `pm_enable_sleep_delay_timer` stays on ROM under triage-02 hazard 2 and stays candidate.
+  - `reached.json` is `romov_reach.py`'s report.
+  - The override image's coverage of linked C bodies is not shipped and gives no receipt.
+- **oc** (`libpp/oc-jtag-20261219T141517/`): the image-1 configuration with a JTAG breakpoint on `lmac_offchan_in_progress`. That is the linked name of `offchan_in_progress@lmac.o`, mapped by `reach_receipts.JTAG_LINK_NAMES` only because the entry's own source file carries that name.
+
+### Promoted candidate → whole (25, libpp)
+- **A1, coverage (13):**
+  - `pm_beacon_monitor_tbtt_start`, `pm_beacon_monitor_tbtt_timeout`, `pm_beacon_monitor_tbtt_timeout_process`, `pp_timer_beacon_monitor_tbtt`;
+  - `tsf_hal_get_time`, `tsf_hal_get_counter_value`, `empty_func_p_u32_r_void` (caller `pm_update_next_tbtt`);
+  - `ic_get_keep_alive_time`, `pm_get_keep_alive_time`;
+  - `pm_mac_sleep_init`, `pm_mac_sleep_deinit`, `wdev_mac_sleep_init`, `wdev_mac_sleep_deinit`.
+- **A2, override coverage (11):**
+  - `pm_mac_sleep` (caller `mac_bb_power_down_cb_execute`) and `pm_mac_wakeup` (caller `mac_bb_power_up_cb_execute`);
+  - `wdev_mac_sleep`, `wdev_mac_wakeup`;
+  - `wdev_mac_reg_store`/`_load`, `wdev_mac_special_reg_store`/`_load`, `wdev_bank_store`/`_load`;
+  - `wdev_is_data_in_rxlist`.
+- **oc, JTAG (1):** `offchan_in_progress@lmac.o` (caller `lmacTxFrame`).
+
+README counts: libpp 579 whole / 341 candidate; total 2,678 / 5,643.
+
+### Not reached, and not promoted
+- **Not reached in A2:** `pm_disable_dream_timer` and `pm_is_waked`.
+- **Entered but outside this lane:** `chm_set_snd_chan` (libnet80211), entered again in oc.
+
+### Changes and bench notes
+- **Reconnect retry:** the reconnect after `esp_wifi_stop`/`start` now retries up to three times. The attempt count is CANDINFO; the outcome stays CAND. Before the retry, a single rejected authentication failed 3 of 5 runs. In oc, retail needed a second attempt.
+- **Bench note (rig quirk):** on the rig's MT7921 bench card, a hostapd BSS (the `wpa2-plain` profile) beacons but never answered the board's authentication: the board went auth → init (0x200), and hostapd logged no station frames. The NetworkManager AP on the same card, with the same cloned BSSID, works. The power-save rounds therefore use the NetworkManager AP, with DTIM at wpa_supplicant's default of 2. The `wpa2-plain` profile and `--ap-dtim` remain for other rigs.

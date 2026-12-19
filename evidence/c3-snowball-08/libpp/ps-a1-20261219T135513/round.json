@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "a1",
+ "image": {
+  "bin_sha256": "6a0813775bf5e334c5d9725e7397c87866f48a691f18a04c35aed44ab95e1b7c",
+  "elf_sha256": "99aee0949299070a3dd85fce89d8b6b7f4e8ed88c272396173038bda977a69b5"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channels 1/6, HT20, C3 TX cap 10 dBm, no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ }
+}
