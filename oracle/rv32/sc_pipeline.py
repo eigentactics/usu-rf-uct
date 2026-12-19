@@ -529,6 +529,19 @@ def sender_lengths(rng, ctx=None):
     elif kind == "v2":
         sched = S.v2_schedule(ssid, pwd, bssid, aes_key=ctx.get("v2_key") if ctx.get("v2_crypt") else None)
     else:
+        # AirKiss (search guidance, per chain): sometimes credentials the device must reject or
+        # cannot match: a password length outside what KISS_Deal_with_ht20 accepts (> 64) or with
+        # (length + 1) % 4 == 0, an SSID longer than 32 bytes or empty, or the SSID of an AP the
+        # scan never heard. The phone can send any of these; the frames stay free input.
+        shape = ctx.setdefault("ak_shape", rng.choice(("relay",) * 4 + ("pwd", "long", "empty", "other")))
+        if shape == "pwd":
+            pwd = bytes(rng.choice(b"abcdefghijklmnop0123456789") for _ in range(rng.choice((3, 7, 11, 63, 64, 65, 90))))
+        elif shape == "long":
+            ssid = bytes(rng.choice(b"abcdefgh0123") for _ in range(rng.randint(33, 40)))
+        elif shape == "empty":
+            ssid = b""
+        elif shape == "other":
+            ssid = bytes(rng.choice(b"qrstuvwxyz") for _ in range(rng.randint(1, 32)))
         sched = S.airkiss_schedule(ssid, pwd, rng.getrandbits(8))
     out = []
     for part in sched:
@@ -643,6 +656,13 @@ def choose_step(rng, entry, templates, ctx=None):
             ctx["ap_meta"] = [(relay_ssid(rng, ctx) if i == 0 else bytes(rng.choice(b"abcdefgh0123") for _ in range(rng.randint(1, 32))),
                                3 if i == 0 else rng.choice((0, 2, 3, 4, 5)),
                                4 if i == 0 else rng.choice((0, 1, 2, 3, 4))) for i in range(len(aps))]
+            # Sometimes a second AP carries the relay SSID under another BSSID (an extended network),
+            # ahead of or behind the relay AP in the list: AirKiss's SSID walk then meets an SSID
+            # match whose BSSID is not the one it locked on. Search guidance; scan data stay free.
+            if rng.random() < 0.25:
+                at = rng.randint(0, len(aps))
+                aps.insert(at, (bytes([0x02, 0xc3, 0x5c, 0, 3, rng.randint(1, 250)]), rng.randint(1, 13)))
+                ctx["ap_meta"].insert(at, (ctx["ap_meta"][0][0], rng.choice((0, 2, 3, 4, 5)), rng.choice((0, 1, 2, 3, 4))))
         heard = [i for i in range(len(aps)) if rng.random() < 0.8] or [0]
         n = len(heard)
         blob = bytearray(APLIST_SIZE)
@@ -1258,19 +1278,27 @@ def prune(path, edges_path):
     cases, then the stored cases already kept, richest first) reaches, or if it is a fault-outcome
     case (fault_at). `edges_path` is
     verify.py --case-edges output for this body (tools/regress.py --case-edges); the stored cases
-    are the body's last cases (targets.sc_chain_cases runs last), and their arguments must match."""
+    come last (targets.sc_chain_cases), followed only by the in-domain twins of the body's labelled
+    cases (targets._w49_stub_domain), in labelling order, and their arguments must match. A stored
+    case that is itself labelled is credited with its twin's edges."""
     data = json.loads(path.read_text())
     stored = data["cases"]
     per_case = json.loads(Path(edges_path).read_text())["cases"]
-    first = len(per_case) - len(stored)
     edges = lambda c: {(s, o) for s, outs in c["edges"].items() for o in outs} if c.get("beyond_domain") is None else set()
-    covered = set().union(*(edges(c) for c in per_case[:first]))
-    mine = []
-    for i, sc in enumerate(stored):
-        rec = per_case[first + i]
-        if [a & 0xffffffff for a in rec["args"]] != [int(r, 16) for r in sc["regs"][:sc["arity"]]]:
-            raise SystemExit(f"prune: {path.name}: case {first + i} does not match stored case {i}")
-        mine.append((i, edges(rec)))
+    want = [[int(r, 16) for r in sc["regs"][:sc["arity"]]] for sc in stored]
+    args = lambda k: [a & 0xffffffff for a in per_case[k]["args"]]
+    labelled = lambda ks: [k for k in ks if per_case[k].get("beyond_domain") is not None]
+    # The block start: the twins after it are one per labelled case of the whole body.
+    first = next((k for k in range(len(per_case) - len(stored), -1, -1)
+                  if all(args(k + i) == w for i, w in enumerate(want))
+                  and len(per_case) - k - len(stored) == len(labelled(range(k + len(stored))))), None)
+    if first is None:
+        raise SystemExit(f"prune: {path.name}: the stored cases are not the body's last cases before its twins")
+    end = first + len(stored)
+    own = labelled(range(first, end))           # their twins are the last len(own) cases
+    twin_of = dict(zip(own, range(len(per_case) - len(own), len(per_case))))
+    covered = set().union(*(edges(c) for c in per_case[:first] + per_case[end:len(per_case) - len(own)]))
+    mine = [(i, edges(per_case[twin_of.get(first + i, first + i)])) for i in range(len(stored))]
     # A fault-outcome case (fault_at; FAULT_TARGETS) is kept for its fault, which is not an edge.
     keep = [i for i, _ in mine if "fault_at" in stored[i]]
     mine = [m for m in mine if m[0] not in keep]

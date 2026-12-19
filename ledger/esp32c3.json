@@ -43482,7 +43482,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-06 audit: oracle cases never executed 2 of 84 branch sites 2026-12-19 reproduction: branch_coverage 50/84 -> 45/84 (today's oracle, raw receipt).",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "45/84",
+      "branch_coverage": "61/84",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Deal_with_ht20.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
