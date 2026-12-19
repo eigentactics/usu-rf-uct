@@ -2,9 +2,9 @@
 SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
-# libsmartconfig: 248 class A/B logging-guard sites are one-way in domain
+# libsmartconfig: 248 class A/B logging-guard sites (247 approved by review 26)
 
-For independent review. Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. This applies the
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-18. This applies the
 classes that reviews 05 and 06 approved for libmesh
 (`evidence/c3-snowball-08/infeasible-review-0{5,6}/`) to `libsmartconfig.a` (sha256
 `ed4b637c1cbeb216…`, as pinned in `sdk/c3-radio-archives.sha256`), using those reviews' own tools.
@@ -16,6 +16,12 @@ The review 05–08 sentence:
 > After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip
 > reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs =
 > &g_wifi_osi_funcs), and the call containing the site was entered after that return.
+
+**Correction (review 26).** That last clause does not exclude a public API called directly before
+`esp_wifi_init()`: such calls are in domain (coordinator ruling, 2026-12-18). Each site here is
+proved only for paths reached after `esp_wifi_init()` returned. A public entry that can run its guard
+before init needs a pre-init case instead. One site was such an entry, `esp_smartconfig_get_rvd_data`
+0x28: review 26 rejected it, and it now has an in-domain pre-init case (`targets.w49_pre_init_cases`).
 
 ## The classes
 

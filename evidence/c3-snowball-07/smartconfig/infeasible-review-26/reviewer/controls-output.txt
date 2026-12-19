@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+baseline (no mutation) still A                                         173/173
+M1 value from a different global (LO12_I -> SC_TAG)                    346/346
+M2 G load displacement 0->4                                            346/346
+M3 call inserted before test (caller-saved reg) rejects                178/178
+M4 spill, partial overwrite of slot, reload rejects                    346/346
+M4+ spill, clobber reg, reload (slot intact) still accepted            346/346
+M4c spill, stack address escapes to a call, reload rejects             346/346
+M5 merge with a path giving a different value rejects                  346/346
+M8 A: HI20 symbol changed to another global rejects                    173/173
+baseline (no mutation) still B                                         173/173
+M3s call inserted before test (callee-saved reg) still accepted (psABI) 168/168
+M6 B: slot offset 332 -> 336 rejects (becomes other-slot)              173/173
+M7 B: slot load from a different base reg rejects                      173/173
