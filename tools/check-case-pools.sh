@@ -10,6 +10,20 @@ cd "$(dirname "$0")/.."
 : "${IDF_PATH:?check-case-pools needs ESP-IDF: source export.sh first}"
 command -v uv >/dev/null || { echo "check-case-pools: needs uv" >&2; exit 1; }
 export PYTHONHASHSEED=0
+# The searches read generated oracle tables (oracle/README.md, "Generated tables"). In a clean
+# clone they are absent: build the RV32 ones the generators need, in dependency order, from the
+# diagnostic image tier 2's earlier step built (tools/check-wifi-workloads.sh).
+elf=local/cumulative-check/removed/c3_diagnostic.elf
+run() { uv run --quiet --with unicorn==2.1.4 --with pyelftools==0.32 python3 -B "$@"; }
+need() { [[ -f $1 ]] || { echo "check-case-pools: generating $1"; shift; run "$@"; }; }
+[[ -f oracle/rv32/calleeargs_live.json && -f oracle/rv32/calleeargs_slots.json ]] || {
+    [[ -f $elf ]] || { echo "check-case-pools: $elf missing (run tier 2's diagnostic build first)" >&2; exit 1; }
+    run oracle/rv32/calleeargs_live.py --osi-elf "$elf"; }
+need oracle/rv32/calleeargs_btdm.json oracle/rv32/btdm_live_args.py --calleeargs
+need oracle/rv32/calleeargs_links.json oracle/rv32/table_links.py
+need tools/rom-survey/rom_tables.json tools/rom-survey/generate_rom_tables.py
+need tools/rom-survey/rom_functions.json tools/rom-survey/generate_rom_functions.py
+need tools/rom-survey/rom_exec.json tools/rom-survey/classify_rom_exec.py
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 python3 - "$tmp" <<'PY'
 import hashlib, json, subprocess, sys
