@@ -352,6 +352,7 @@ def main():
     p.add_argument("--until-covered", help="calibration only: stop once these offsets (comma-separated hex) "
                                            "are reached both ways, and report the iteration count")
     p.add_argument("--summary", type=Path, help="write the run summary (JSON) here")
+    p.add_argument("--out", type=Path, default=OUT, help="pool directory (default: sc_cases/ beside this script)")
     p.add_argument("--resume", action="store_true", help="replay sc_cases/<name>.json first and append to it")
     p.add_argument("--divergences", type=Path)
     p.add_argument("--replay", action="store_true", help="only re-run the stored cases and report divergences")
@@ -375,8 +376,8 @@ def main():
     if a.divergences:
         a.divergences.write_text(json.dumps(r["divergences"], default=str) + "\n")
     if a.write and r["cases"]:
-        OUT.mkdir(exist_ok=True)
-        (OUT / f"{a.name}.json").write_text(json.dumps(
+        a.out.mkdir(exist_ok=True)
+        (a.out / f"{a.name}.json").write_text(json.dumps(
             dict(function=a.name, seed=a.seed, generator="sc_cases.py", cases=r["cases"]), separators=(",", ":")) + "\n")
 
 
