@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "phy_freq_correct",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_reg.o",
+  "section": ".text.phy_freq_correct",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "46695002e037504e2e4d726fd04def37c09b6f722932cf66e978a1ad6368f712",
+   "caller": "chip_v7_set_chan_offset",
+   "site": null,
+   "workload": "c3-snowball-08/libphy/phyc-c3-boot1-20261219T065421",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libphy/phyc-c3-boot1-20261219T065421/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

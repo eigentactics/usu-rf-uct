@@ -691,3 +691,22 @@ C3-only marker baseline) reached it from `rom_wifi_track_tx_power` (itself from
 Promoted candidate -> whole by `tools/reach_receipts.py promote`: `rom_set_chan_reg`,
 `rom_bt_filter_reg`, `rom_phy_ant_init` (jtag) and `rom1_txpwr_cal_track` (coverage). README recount:
 libphy 188 whole / 105 candidate; C3 2,645 / 5,676. Grades and strength are unchanged.
+
+## libphy C: calibration states, 5 bodies candidate -> whole (2026-12-18)
+
+All five group-C bodies sit behind `register_chipv7_phy`'s stored-calibration and init-data gates.
+Our images had turned calibration storage off (`sdkconfig.defaults`), which is why none had been
+reached; ESP-IDF's default is on, and the coordinator ruled the states an app can produce in domain.
+Rounds on one C3 (no AP, channel 1, 10 dBm cap), whole flash saved first and restored with an equal
+read-back hash (which also removes the stored calibration and our NVS marker):
+- `phyc-c1-boot1`: `C3_PHY_CAL` + `C3_PHY_CAL_ERASE` (CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y,
+  CONFIG_ESP_PHY_CALIBRATION_MODE=0, `esp_phy_erase_cal_data_in_nvs()` once): ESP-IDF logs the failed
+  load, calibrates fully and stores.
+- `phyc-c1-boot2`: stored data, mode PARTIAL: `phy_rfcal_data_check_value` (from
+  `register_chipv7_phy`), `rf_cal_data_recovery` and `get_iq_value` (from `phy_rfcal_data_check_value`).
+- `phyc-c3-boot1`: plus CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION=y with developer-supplied init data that
+  differs from ESP-IDF's only in params[75] = 1 (`libphy/phy-init-custom.py`; offset bytes 73-74 stay
+  0): `chip_v7_set_chan_offset` (from `register_chipv7_phy`) and `phy_freq_correct`.
+The markers match the C3-only baseline. Every scan result was on channel 1; raw scan lines were
+dropped from the local logs before anything was kept. README recount: libphy 193 whole / 100 candidate;
+C3 2,650 / 5,671.
