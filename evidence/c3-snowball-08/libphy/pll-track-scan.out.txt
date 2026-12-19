@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# pll-track flag scan (evidence/c3-snowball-08/libphy/pll-track-scan.py)
+# archives: 17 pinned (sdk/c3-radio-archives.sha256), each sha256-checked
+
+## components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a
+  ref   arch_main.o .text.btdm_controller_init -> r_plf_funcs_ro
+  ref   plf_funcs.o .rodata.r_plf_funcs_ro -> r_sdk_cfg_priv_opts_ext_get
+  call  API_vhci_host_send_packet: slot 10 (r_btdm_task_post, table) a0=2
+  call  ble_txpwr_set: slot 10 (r_btdm_task_post, table) a0=11
+  call  btdm_controller_deinit: slot 10 (r_btdm_task_post, table) a0=8
+  call  btdm_controller_disable: slot 10 (r_btdm_task_post, table) a0=10
+  call  btdm_controller_enable: slot 10 (r_btdm_task_post, table) a0=9
+  call  btdm_controller_init: slot 10 (r_btdm_task_post, table) a0=7
+  call  btdm_in_wakeup_requesting_set: slot 10 (r_btdm_task_post, table) a0=6
+  call  btdm_hci_tl_io_event_post: slot 11 (r_btdm_task_post_from_isr, table) a0=1
+  call  r_bt_bb_isr_hack: slot 11 (r_btdm_task_post_from_isr, table) a0=5
+  call  r_h4tl_eif_io_event_post: slot 11 (r_btdm_task_post_from_isr, table) a0=1
+  call  r_rwbtdm_isr_wrapper_hack: slot 11 (r_btdm_task_post_from_isr, table) a0=0
+  call  r_rwip_wakeup_end_hack: slot 11 (r_btdm_task_post_from_isr, table) a0=3
+  call  ble_txpwr_set_inter: slot 61 (r_sdk_cfg_priv_opts_ext_get, table) a0=-
+  call  btdm_rw_run: slot 61 (r_sdk_cfg_priv_opts_ext_get, table) a0=-
+  call  r_bt_rtp_get_txpwr_idx_by_act_hack: slot 61 (r_sdk_cfg_priv_opts_ext_get, table) a0=-
+  call  sdk_config_extend_set_pll_track: slot 61 (r_sdk_cfg_priv_opts_ext_get, table) a0=-
+  anchor sdk_config.o r_sdk_cfg_priv_opts_ext_get uses .LANCHOR0 (getter's anchor): address only
+  init  sdk_cfg_priv_opts_extend .data bytes: 0100
+
+## components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a
+  ref   arch_main.o .text.btdm_rw_run -> r_sdk_cfg_priv_opts_ext_get
+  ref   plf_funcs.o .rodata.r_plf_funcs_ro -> r_sdk_cfg_priv_opts_ext_get
+  ref   rf_txpwr.o .text.ble_txpwr_set_inter -> r_sdk_cfg_priv_opts_ext_get
+  ref   rf_txpwr.o .text.r_bt_rtp_get_txpwr_idx_by_act_hack -> r_sdk_cfg_priv_opts_ext_get
+  call  API_vhci_host_send_packet: slot 10 (r_btdm_task_post, direct) a0=2
+  call  ble_txpwr_set: slot 10 (r_btdm_task_post, direct) a0=11
+  call  btdm_controller_deinit: slot 10 (r_btdm_task_post, direct) a0=8
+  call  btdm_controller_disable: slot 10 (r_btdm_task_post, direct) a0=10
+  call  btdm_controller_enable: slot 10 (r_btdm_task_post, direct) a0=9
+  call  btdm_controller_init: slot 10 (r_btdm_task_post, direct) a0=7
+  call  btdm_in_wakeup_requesting_set: slot 10 (r_btdm_task_post, direct) a0=6
+  call  r_btdm_task_post_hack: slot 10 (r_btdm_task_post, direct) a0=-
+  call  r_btdm_vnd_offload_post: slot 10 (r_btdm_task_post, direct) a0=13
+  call  btdm_hci_tl_io_event_post: slot 11 (r_btdm_task_post_from_isr, direct) a0=1
+  call  r_bt_bb_isr_hack: slot 11 (r_btdm_task_post_from_isr, direct) a0=5
+  call  r_btdm_task_post_from_isr_hack: slot 11 (r_btdm_task_post_from_isr, direct) a0=-
+  call  r_btdm_vnd_offload_post_from_isr: slot 11 (r_btdm_task_post_from_isr, direct) a0=13
+  call  r_h4tl_eif_io_event_post: slot 11 (r_btdm_task_post_from_isr, direct) a0=1
+  call  r_rwbtdm_isr_wrapper_hack: slot 11 (r_btdm_task_post_from_isr, direct) a0=0
+  call  r_rwip_wakeup_end_hack: slot 11 (r_btdm_task_post_from_isr, direct) a0=3
+  call  ble_txpwr_set_inter: slot 61 (r_sdk_cfg_priv_opts_ext_get, direct) a0=-
+  call  btdm_rw_run: slot 61 (r_sdk_cfg_priv_opts_ext_get, direct) a0=-
+  call  r_bt_rtp_get_txpwr_idx_by_act_hack: slot 61 (r_sdk_cfg_priv_opts_ext_get, direct) a0=-
+  anchor sdk_config.o r_sdk_cfg_priv_opts_ext_get uses .LANCHOR0 (getter's anchor): address only
+  anchor sdk_config.o sdk_config_extend_set_pll_track uses .LANCHOR0 (getter's anchor): sb 0(a5)
+  init  sdk_cfg_priv_opts_extend .data bytes: 0100
+
+## ROM (esp32c3_rev3_rom.elf): 2 calls through slots [10, 11, 61]
+  call  r_bt_bb_isr: slot 11 (r_btdm_task_post_from_isr, table) a0=5
+  call  r_h4tl_eif_io_event_post: slot 11 (r_btdm_task_post_from_isr, table) a0=1
+
+# ROM has no symbol for sdk_cfg_priv_opts_extend (an app .data object); it can reach the flag only through slot 61.

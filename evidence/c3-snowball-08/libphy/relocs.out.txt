@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Output of: IDF_PATH=<pinned ESP-IDF> evidence/c3-snowball-08/libphy/relocs.sh rom_noise_check_loop rom_phy_xpd_tsens rom_phy_freq_mem_backup phy_freq_mem_backup rom_set_chan_reg rom_agc_reg_init rom_bb_reg_init rom_open_i2c_xpd rom_set_tx_dig_gain rom_tsens_code_read rom_write_txrate_power_offset rom1_get_rate_fcc_index
+# rom_set_chan_reg is the known positive (referenced by name from image code).
+rom_noise_check_loop: 0 relocation(s) in 19 archives
+rom_phy_xpd_tsens: 0 relocation(s) in 19 archives
+rom_phy_freq_mem_backup <- libphy.a:<phy_freq_mem_backup>: R_RISCV_CALL
+rom_phy_freq_mem_backup: 1 relocation(s) in 19 archives
+phy_freq_mem_backup <- librftest.a:<run_rftest_case>: R_RISCV_CALL
+phy_freq_mem_backup: 1 relocation(s) in 19 archives
+rom_set_chan_reg <- libphy.a:<chip_v7_set_chan_misc>: R_RISCV_CALL
+rom_set_chan_reg <- libphy.a:<ram1_phy_wakeup_init>: R_RISCV_CALL
+rom_set_chan_reg: 2 relocation(s) in 19 archives
+rom_agc_reg_init <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom_agc_reg_init <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom_agc_reg_init: 2 relocation(s) in 19 archives
+rom_bb_reg_init <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom_bb_reg_init <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom_bb_reg_init: 2 relocation(s) in 19 archives
+rom_open_i2c_xpd <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom_open_i2c_xpd <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom_open_i2c_xpd: 2 relocation(s) in 19 archives
+rom_set_tx_dig_gain <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom_set_tx_dig_gain <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom_set_tx_dig_gain: 2 relocation(s) in 19 archives
+rom_tsens_code_read <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom_tsens_code_read <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom_tsens_code_read: 2 relocation(s) in 19 archives
+rom_write_txrate_power_offset <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom_write_txrate_power_offset <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom_write_txrate_power_offset: 2 relocation(s) in 19 archives
+rom1_get_rate_fcc_index <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_HI20
+rom1_get_rate_fcc_index <- libphy.a:<phy_get_romfunc_addr>: R_RISCV_LO12_I
+rom1_get_rate_fcc_index: 2 relocation(s) in 19 archives
