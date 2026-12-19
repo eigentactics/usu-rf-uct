@@ -1107,3 +1107,17 @@ uninstrumented (startup-hang exclusions).
 
 Evidence: `libpp/jtag7-20261219T104525/` (`reached.json`, `round.json`, and the redacted
 `outcome.json`). README: libpp 551 whole / 369 candidate; total 2,650 / 5,671.
+
+## Correction to the reach round's classification (2026-12-19)
+
+The round counted a candidate as linked when its symbol appeared in the source ELF. **31 of the 119
+names counted that way are absolute (`A`) symbols** bound by active esp32c3 rom.ld entries, so a
+normal image runs their ROM copy. They belong to the ROM-bound group (c):
+- the 29 among the round's "linked, not entered" list (e.g. pm_mac_sleep/wakeup, the wdev MAC
+  sleep/bank/register helpers, the lmac retry and TXOP-queue helpers, ppRecycleAmpdu,
+  ppResortTxAMPDU, ppGetTxQFirstAvail_Locked, wDev_GetNoiseFloor);
+- ic_ebuf_recycle_tx and lmacRxDone.
+
+**Corrected counts** (`classification.json`): 83 linked and instrumented C bodies, none entered; 5
+linked but uninstrumented (the JTAG pass reached 2); 31 ROM-bound. Later rounds combine
+`C3_ROM_OVERRIDE` with the targeted workloads for the ROM-bound group (R5 ran only the default chain).
