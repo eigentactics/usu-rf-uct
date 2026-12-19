@@ -67,8 +67,16 @@ object.
 - **In-domain twins.** Each labelled case also yields an in-domain twin: every out-of-table result is
   replaced by the callee's first non-zero real result. Twins run after all the body's other cases.
   Without them, 29 sites that only impossible results reached would become never executed in
-  domain, which the strength audit's never-executed ratchet rejects. With them, the count is 1,223
-  against a ratchet of 1,229.
+  domain, which the strength audit's never-executed ratchet rejects. After the band-mode label (next
+  bullet), the count is 1,228 against a ratchet of 1,229.
+
+  Twins are derived, not searched. `targets._w49_stub_domain` builds each twin from one labelled
+  case. It is the same bytes, except that every out-of-table stub slot holds
+  `min(v for v in STUB_RETURNS[callee] if v)`, and for the band-mode bodies the band word is 1.
+  A twin is a complete in-domain case in its own right: every result is one the callee returns, and
+  the band word is the C3's. So the branch outcomes it reaches are legitimate coverage. Twins run
+  after all the body's generic, extra, searched and stored cases. They are not in any searched pool
+  or `sc_chains` file, and a reviewer regenerating pools will not find them there.
 - **Band mode.** `g_wifi_nvs->+1480` is set to 1 for `TOUCH_Deal_with` and `sc_recv_completed`,
   the only libsmartconfig bodies that read a `g_wifi_nvs` field (6 references, all to +1480). The
   argument is `proofs/PROOF-band-mode.md` (§2: NVS key 62, min = max = default = 1, the
