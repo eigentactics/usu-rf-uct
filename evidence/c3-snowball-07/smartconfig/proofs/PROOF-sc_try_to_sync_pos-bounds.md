@@ -35,7 +35,9 @@ The reaching definitions below are from review 05's `rd.py`.
 
 ## 0x14c: the slot loop exits before a2 can equal s2 + 9
 
-- **.L77 (0x124) sets up the loop .L88 once.**
+- **Every entry to .L77 (0x124) sets up the loop .L88 afresh.** .L77 has four entries (0xf8, 0x11c,
+  0x120, 0x1be). .L88 (0x148) is entered only from that setup (0x144) and its own back-edge (0x196),
+  and it exits only to .L84, which returns.
   - a2 = s2 + 1 (0x132), t4 = s2 + 9 (0x138), and s3 = s3₀ + s2 (0x13e).
   - s3₀'s reaching definitions are 0x42 `li s3,8`, 0x1b8 `li s3,8` and 0xb2 `addi s3,t5,-1`.
   - At 0xb2, t5 is in 1..9: .L70 is reached from 0xd0 inside the loop, with t5 ≤ 8, or by the loop
@@ -59,5 +61,7 @@ searched for cases.
     ar x "$IDF_PATH/components/esp_wifi/lib/esp32c3/libsmartconfig.a" sc_broadcast.o
     riscv32-esp-elf-objdump -dr --disassemble=sc_try_to_sync_pos sc_broadcast.o
 
-Reaching definitions: review 05's `rd.py` `analyse()`, for ra at 0x10c, a2 at 0xae/0xba,
-s3 at 0x13e/0x148, a2 at 0x148, and t4 at 0x14c.
+Reaching definitions and predecessors (`proofs/tools/cfgq.py`, on review 05's `rd.py`):
+
+    python3 <repo>/evidence/c3-snowball-07/smartconfig/proofs/tools/cfgq.py sc_broadcast.o sc_try_to_sync_pos \
+        10c:ra ae:a2 ba:a2 13e:s3 148:s3 148:a2 14c:t4 --preds 124 148
