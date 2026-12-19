@@ -43596,12 +43596,18 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/6",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_Glob_Diret.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x3a",
+        "0x40",
+        "0x7c",
+        "0x82"
+      ]
     },
     "KISS_Free_Glob_Trans": {
       "archive": "libsmartconfig.a",
@@ -44819,12 +44825,18 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "14/18",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_ht40_get_qos_auth_group_info.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "infeasible_sites": [
+        "0x1aa",
+        "0x1b0",
+        "0xbe",
+        "0xc4"
+      ]
     },
     "sc_recv_callback_ht40_ctrl": {
       "archive": "libsmartconfig.a",

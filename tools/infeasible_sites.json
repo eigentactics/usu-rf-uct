@@ -14802,6 +14802,46 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0xb4",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_start_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 338, class A; reviewer/verdicts-before-proofs.txt line 338: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xba",
+        "argument": "Class B logging guard (beqz s1,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_start_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 339, class B; reviewer/verdicts-before-proofs.txt line 339: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xf6",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_start_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 340, class A; reviewer/verdicts-before-proofs.txt line 340: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xfc",
+        "argument": "Class B logging guard (beqz s1,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_start_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 341, class B; reviewer/verdicts-before-proofs.txt line 341: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x172",
         "argument": "Class A logging guard (beqz a5,1ac <.L310>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -14819,6 +14859,26 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1c8",
+        "argument": "Class A logging guard (beqz a5,1fa): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_start_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 344, class A; reviewer/verdicts-before-proofs.txt line 344: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1ce",
+        "argument": "Class B logging guard (beqz s4,1fa): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_start_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 345, class B; reviewer/verdicts-before-proofs.txt line 345: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
       }
     ],
     "sc_add_bss": [
@@ -15067,6 +15127,26 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x974",
+        "argument": "Class A logging guard (beqz a5,9aa): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_get_ssid_passwd is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 258, class A; reviewer/verdicts-before-proofs.txt line 258: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x97a",
+        "argument": "Class B logging guard (beqz s2,9aa): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_get_ssid_passwd is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 259, class B; reviewer/verdicts-before-proofs.txt line 259: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
       },
       {
         "archive": "libsmartconfig.a",
@@ -15476,6 +15556,26 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x2e8",
+        "argument": "Class A logging guard (beqz a5,31e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 206, class A; reviewer/verdicts-before-proofs.txt line 206: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x2ee",
+        "argument": "Class B logging guard (beqz s5,31e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 207, class B; reviewer/verdicts-before-proofs.txt line 207: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x350",
         "argument": "Class A logging guard (beqz a5,390 <.L125>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -15536,6 +15636,66 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x488",
+        "argument": "Class A logging guard (beqz a5,5c): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 212, class A; reviewer/verdicts-before-proofs.txt line 212: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x490",
+        "argument": "Class B logging guard (beqz s1,5c): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 213, class B; reviewer/verdicts-before-proofs.txt line 213: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x4d4",
+        "argument": "Class A logging guard (beqz a5,510): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 214, class A; reviewer/verdicts-before-proofs.txt line 214: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x4da",
+        "argument": "Class B logging guard (beqz s1,510): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 215, class B; reviewer/verdicts-before-proofs.txt line 215: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x5a8",
+        "argument": "Class A logging guard (beqz a5,5f8): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 216, class A; reviewer/verdicts-before-proofs.txt line 216: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x5ae",
+        "argument": "Class B logging guard (beqz s1,5f8): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 217, class B; reviewer/verdicts-before-proofs.txt line 217: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x662",
         "argument": "Class A logging guard (beqz a5,6a0 <.L149>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -15576,6 +15736,26 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x764",
+        "argument": "Class A logging guard (beqz a5,798): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 222, class A; reviewer/verdicts-before-proofs.txt line 222: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x76a",
+        "argument": "Class B logging guard (beqz s2,798): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 223, class B; reviewer/verdicts-before-proofs.txt line 223: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x810",
         "argument": "Class A logging guard (beqz a5,862 <.L134>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -15596,6 +15776,26 @@
       },
       {
         "archive": "libsmartconfig.a",
+        "site": "0x8e8",
+        "argument": "Class A logging guard (beqz a5,91e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 226, class A; reviewer/verdicts-before-proofs.txt line 226: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x8ee",
+        "argument": "Class B logging guard (beqz s4,91e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 227, class B; reviewer/verdicts-before-proofs.txt line 227: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
         "site": "0x956",
         "argument": "Class A logging guard (beqz a4,986 <.L135>): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer in the 17 pinned C3 archives is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs); the site lies on a path reached only after that return (it is not a public API's direct entry before init; review 26 ruled such calls in domain). Scope: retail code only; no memory corruption.",
         "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md",
@@ -15613,6 +15813,26 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x9ce",
+        "argument": "Class A logging guard (beqz a5,5c): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 230, class A; reviewer/verdicts-before-proofs.txt line 230: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x9d6",
+        "argument": "Class B logging guard (beqz s1,5c): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_completed is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 231, class B; reviewer/verdicts-before-proofs.txt line 231: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
       },
       {
         "archive": "libsmartconfig.a",
@@ -15783,6 +16003,66 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1cc",
+        "argument": "Class A logging guard (beqz a5,204): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_wifi_scan_done is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 324, class A; reviewer/verdicts-before-proofs.txt line 324: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1d2",
+        "argument": "Class B logging guard (beqz s1,204): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_wifi_scan_done is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 325, class B; reviewer/verdicts-before-proofs.txt line 325: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x26e",
+        "argument": "Class A logging guard (beqz a5,204): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_wifi_scan_done is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 326, class A; reviewer/verdicts-before-proofs.txt line 326: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x274",
+        "argument": "Class B logging guard (beqz s1,204): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_wifi_scan_done is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 327, class B; reviewer/verdicts-before-proofs.txt line 327: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x2dc",
+        "argument": "Class A logging guard (beqz a5,142): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_wifi_scan_done is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 328, class A; reviewer/verdicts-before-proofs.txt line 328: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x2e4",
+        "argument": "Class B logging guard (beqz s1,142): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_wifi_scan_done is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 329, class B; reviewer/verdicts-before-proofs.txt line 329: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
       },
       {
         "archive": "libsmartconfig.a",
@@ -15979,6 +16259,662 @@
         "reviewer": "infeasible-review-29",
         "reviewed": "2026-12-19",
         "review_notes": "Approved independently (26 of 29). The proof's premise that the band-mode word is exactly 1 was refuted: the word is in {0, 1} (see coordinator for the 0 path); these sites need it to be 3 (sc_cmp_bssid_crc: on (A) alone). Proof revised (revision 2); its write scans were replaced by the reviewer's nvsscan.py and loadclamp.py."
+      }
+    ],
+    "KISS_Init_Glob_Diret": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x3a",
+        "argument": "Class A logging guard (beqz a5,66): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Init_Glob_Diret is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 16, class A; reviewer/verdicts-before-proofs.txt line 16: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x40",
+        "argument": "Class B logging guard (beqz s0,66): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Init_Glob_Diret is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 17, class B; reviewer/verdicts-before-proofs.txt line 17: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x7c",
+        "argument": "Class A logging guard (beqz a5,ac): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Init_Glob_Diret is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 18, class A; reviewer/verdicts-before-proofs.txt line 18: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x82",
+        "argument": "Class B logging guard (beqz s2,ac): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Init_Glob_Diret is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 19, class B; reviewer/verdicts-before-proofs.txt line 19: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "KISS_Find_channel_direct": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x152",
+        "argument": "Class A logging guard (beqz a5,180): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 42, class A; reviewer/verdicts-before-proofs.txt line 42: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x158",
+        "argument": "Class B logging guard (beqz s5,180): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 43, class B; reviewer/verdicts-before-proofs.txt line 43: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x234",
+        "argument": "Class A logging guard (beqz a5,4e6): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 44, class A; reviewer/verdicts-before-proofs.txt line 44: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x23c",
+        "argument": "Class B logging guard (beqz s0,4e6): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 45, class B; reviewer/verdicts-before-proofs.txt line 45: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x318",
+        "argument": "Class A logging guard (beqz a5,346): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 46, class A; reviewer/verdicts-before-proofs.txt line 46: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x31e",
+        "argument": "Class B logging guard (beqz s5,346): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 47, class B; reviewer/verdicts-before-proofs.txt line 47: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x34a",
+        "argument": "Class A logging guard (beqz a5,396): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 48, class A; reviewer/verdicts-before-proofs.txt line 48: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x350",
+        "argument": "Class B logging guard (beqz s5,396): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 49, class B; reviewer/verdicts-before-proofs.txt line 49: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x39a",
+        "argument": "Class A logging guard (beqz a5,3e6): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 50, class A; reviewer/verdicts-before-proofs.txt line 50: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x3a0",
+        "argument": "Class B logging guard (beqz s5,3e6): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 51, class B; reviewer/verdicts-before-proofs.txt line 51: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x3f4",
+        "argument": "Class A logging guard (bnez a5,470): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 52, class A; reviewer/verdicts-before-proofs.txt line 52: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x3fa",
+        "argument": "Class A logging guard (bnez a5,4aa): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 53, class A; reviewer/verdicts-before-proofs.txt line 53: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x400",
+        "argument": "Class A logging guard (beqz a5,434): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 54, class A; reviewer/verdicts-before-proofs.txt line 54: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x406",
+        "argument": "Class B logging guard (beqz s0,434): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 55, class B; reviewer/verdicts-before-proofs.txt line 55: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x474",
+        "argument": "Class B logging guard (beqz s6,3f6): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 56, class B; reviewer/verdicts-before-proofs.txt line 56: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x4ae",
+        "argument": "Class B logging guard (beqz s0,3fc): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). KISS_Find_channel_direct is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 57, class B; reviewer/verdicts-before-proofs.txt line 57: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "TOUCH_Find_sync_ht40": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x20c",
+        "argument": "Class A logging guard (bnez a5,46a): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 134, class A; reviewer/verdicts-before-proofs.txt line 134: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x224",
+        "argument": "Class A logging guard (beqz a5,252): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 135, class A; reviewer/verdicts-before-proofs.txt line 135: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x22a",
+        "argument": "Class B logging guard (beqz s4,252): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 136, class B; reviewer/verdicts-before-proofs.txt line 136: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x308",
+        "argument": "Class A logging guard (beqz a5,342): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 137, class A; reviewer/verdicts-before-proofs.txt line 137: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x30e",
+        "argument": "Class B logging guard (beqz s2,342): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 138, class B; reviewer/verdicts-before-proofs.txt line 138: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x346",
+        "argument": "Class A logging guard (beqz a5,384): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 139, class A; reviewer/verdicts-before-proofs.txt line 139: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x34c",
+        "argument": "Class B logging guard (beqz s2,384): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 140, class B; reviewer/verdicts-before-proofs.txt line 140: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x388",
+        "argument": "Class A logging guard (beqz a5,3c2): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 141, class A; reviewer/verdicts-before-proofs.txt line 141: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x38e",
+        "argument": "Class B logging guard (beqz s2,3c2): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 142, class B; reviewer/verdicts-before-proofs.txt line 142: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x46e",
+        "argument": "Class B logging guard (beqz s7,210): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). TOUCH_Find_sync_ht40 is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 143, class B; reviewer/verdicts-before-proofs.txt line 143: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "ht40_scanning_sync_frame": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xaa",
+        "argument": "Class A logging guard (beqz a5,da): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). ht40_scanning_sync_frame is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 280, class A; reviewer/verdicts-before-proofs.txt line 280: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xb0",
+        "argument": "Class B logging guard (beqz s1,da): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). ht40_scanning_sync_frame is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 281, class B; reviewer/verdicts-before-proofs.txt line 281: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x11e",
+        "argument": "Class A logging guard (beqz a5,156): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). ht40_scanning_sync_frame is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 282, class A; reviewer/verdicts-before-proofs.txt line 282: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x126",
+        "argument": "Class B logging guard (beqz a6,156): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). ht40_scanning_sync_frame is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 283, class B; reviewer/verdicts-before-proofs.txt line 283: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x232",
+        "argument": "Class A logging guard (beqz a5,26a): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). ht40_scanning_sync_frame is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 284, class A; reviewer/verdicts-before-proofs.txt line 284: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x238",
+        "argument": "Class B logging guard (beqz s2,26a): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). ht40_scanning_sync_frame is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 285, class B; reviewer/verdicts-before-proofs.txt line 285: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "sc_ht40_get_qos_auth_group_info": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xbe",
+        "argument": "Class A logging guard (beqz a5,f6): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_ht40_get_qos_auth_group_info is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 286, class A; reviewer/verdicts-before-proofs.txt line 286: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xc4",
+        "argument": "Class B logging guard (beqz s9,f6): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_ht40_get_qos_auth_group_info is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 287, class B; reviewer/verdicts-before-proofs.txt line 287: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1aa",
+        "argument": "Class A logging guard (beqz a5,1f6): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_ht40_get_qos_auth_group_info is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 288, class A; reviewer/verdicts-before-proofs.txt line 288: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1b0",
+        "argument": "Class B logging guard (beqz s0,1f6): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_ht40_get_qos_auth_group_info is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 289, class B; reviewer/verdicts-before-proofs.txt line 289: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "sc_recv_callback_ht40_ctrl": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x72",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 290, class A; reviewer/verdicts-before-proofs.txt line 290: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x78",
+        "argument": "Class B logging guard (beqz s0,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 291, class B; reviewer/verdicts-before-proofs.txt line 291: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0xfe",
+        "argument": "Class A logging guard (beqz a5,12a): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 292, class A; reviewer/verdicts-before-proofs.txt line 292: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x104",
+        "argument": "Class B logging guard (beqz s1,12a): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 293, class B; reviewer/verdicts-before-proofs.txt line 293: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1d6",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 294, class A; reviewer/verdicts-before-proofs.txt line 294: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x1de",
+        "argument": "Class B logging guard (beqz s0,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 295, class B; reviewer/verdicts-before-proofs.txt line 295: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x22c",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 296, class A; reviewer/verdicts-before-proofs.txt line 296: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x234",
+        "argument": "Class B logging guard (beqz s1,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 297, class B; reviewer/verdicts-before-proofs.txt line 297: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x294",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 298, class A; reviewer/verdicts-before-proofs.txt line 298: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x29c",
+        "argument": "Class B logging guard (beqz s0,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 299, class B; reviewer/verdicts-before-proofs.txt line 299: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x330",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 300, class A; reviewer/verdicts-before-proofs.txt line 300: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x338",
+        "argument": "Class B logging guard (beqz s0,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 301, class B; reviewer/verdicts-before-proofs.txt line 301: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x38e",
+        "argument": "Class A logging guard (beqz a5,3cc): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 302, class A; reviewer/verdicts-before-proofs.txt line 302: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x394",
+        "argument": "Class B logging guard (beqz s0,3cc): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 303, class B; reviewer/verdicts-before-proofs.txt line 303: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x412",
+        "argument": "Class A logging guard (beqz a5,450): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 304, class A; reviewer/verdicts-before-proofs.txt line 304: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x418",
+        "argument": "Class B logging guard (beqz s8,450): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 305, class B; reviewer/verdicts-before-proofs.txt line 305: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x568",
+        "argument": "Class A logging guard (beqz a4,598): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 306, class A; reviewer/verdicts-before-proofs.txt line 306: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x56e",
+        "argument": "Class B logging guard (beqz s0,598): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_recv_callback_ht40_ctrl is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 307, class B; reviewer/verdicts-before-proofs.txt line 307: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "sc_ieee80211_data_extract": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x138",
+        "argument": "Class A logging guard (beqz a5,164): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_ieee80211_data_extract is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 310, class A; reviewer/verdicts-before-proofs.txt line 310: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x13e",
+        "argument": "Class B logging guard (beqz s1,164): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). sc_ieee80211_data_extract is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 311, class B; reviewer/verdicts-before-proofs.txt line 311: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      }
+    ],
+    "esp_smartconfig_stop_local": [
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x22",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_stop_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 314, class A; reviewer/verdicts-before-proofs.txt line 314: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x28",
+        "argument": "Class B logging guard (beqz s1,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_stop_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 315, class B; reviewer/verdicts-before-proofs.txt line 315: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x70",
+        "argument": "Class A logging guard (beqz a5,4e): every reaching definition of the tested register is a load of g_osi_funcs_p; the NULL arm (taken) needs g_osi_funcs_p == NULL. g_osi_funcs_p's only writer is wifi_osi_funcs_register (libnet80211 ieee80211_api.o), and esp_wifi_init installs &g_wifi_osi_funcs. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_stop_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 316, class A; reviewer/verdicts-before-proofs.txt line 316: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x76",
+        "argument": "Class B logging guard (beqz s1,4e): every reaching definition of the tested register is the +332 _log_write slot of a g_osi_funcs_p load, paired with a class A guard on the same load; the NULL arm (taken) needs a NULL _log_write in the installed default adapter, whose _log_write is non-NULL. Domain: after esp_wifi_init() has returned ESP_OK with ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs). esp_smartconfig_stop_local is reached only from smartconfig callbacks (promiscuous RX, scan done, timers) or IPC handlers posted through esp_wifi_ipc_internal, which returns ESP_ERR_WIFI_NOT_INIT before init; no public smartconfig API reaches it by direct call (R_RISCV_CALL closure of every public entry in libsmartconfig.a). Scope: retail code only; no memory corruption.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/logguards/PROOF-logguards.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/REVIEW.md; evidence/c3-snowball-07/smartconfig/infeasible-review-26/reviewer/omitted-by-proof.txt",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-26",
+        "reviewed": "2026-12-18",
+        "review_notes": "Independently scanned and approved by review 26 (reviewer/scan.tsv row 317, class B; reviewer/verdicts-before-proofs.txt line 317: APPROVE). The site was not in the proof's pool then and is listed in reviewer/omitted-by-proof.txt; cited without a new review on coordinator ruling 2026-12-19."
       }
     ]
   }
