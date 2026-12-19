@@ -58,7 +58,8 @@ class ChainsReplayFailClosed(unittest.TestCase):
                               capture_output=True, text=True, timeout=1800)
         self.assertEqual(proc.returncode, 0, proc.stdout[-2000:] + proc.stderr[-2000:])
         out = proc.stdout
-        for label in ("mutated state word", "stubbed sc_* step", "frame before sniffing", "unarmed timer"):
+        for label in ("mutated state word", "stubbed sc_* step", "frame before sniffing", "unarmed timer",
+                      "pointer into the allocator window"):
             self.assertIn(f"selftest: {label}: rejected", out)
         self.assertTrue(out.rstrip().endswith("selftest: ok"), out[-500:])
 

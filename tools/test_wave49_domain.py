@@ -75,10 +75,15 @@ for name in sorted(k for k, t in v.TARGETS.items() if t[3] == "wave49"):
             lo = addr - A
             if lo < w49.ALLOC_END and lo + len(data) > w49.ALLOC_BASE:
                 in_alloc.append([name, i, hex(lo), len(data)])
-print(json.dumps(dict(total=total, cleared=cleared, labelled=labelled, in_alloc=in_alloc)))
+print(json.dumps(dict(total=total, cleared=cleared, labelled=labelled, in_alloc=in_alloc,
+                      beyond_osi=w49.BEYOND_OSI)))
 """
 
 UV = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4"]
+
+
+# Labels for in-adapter cases whose arguments are beyond domain (targets.sc_extra_cases).
+ARGUMENT_LABELS = {"sc_is_sync_frame": "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14"}
 
 
 @unittest.skipUnless(shutil.which("uv"), "needs uv")
@@ -97,12 +102,21 @@ class Wave49Domain(unittest.TestCase):
         # Pre-init public-API cases (targets.w49_pre_init_cases; review 26 and coordinator ruling
         # 2026-12-18) leave the adapter NULL because that is the real state before esp_wifi_init:
         # they are the only unlabelled NULL-adapter cases, and they come last in their body's list.
+        # Argument-domain labels (targets.sc_extra_cases) mark cases beyond domain for another
+        # reason than the adapter; they are checked by name below, not counted as adapter cases.
         pre_init = {("esp_smartconfig_get_rvd_data", 12)}
         cleared = sorted(set(map(tuple, self.scan["cleared"])) - pre_init)
-        labelled = sorted((n, i) for n, i, _ in self.scan["labelled"])
+        labelled = sorted((n, i) for n, i, why in self.scan["labelled"] if why == self.scan["beyond_osi"])
         self.assertEqual(cleared, labelled)
+        other = [(n, i, why) for n, i, why in self.scan["labelled"] if why != self.scan["beyond_osi"]]
+        for n, i, why in other:
+            with self.subTest(case=(n, i)):
+                self.assertEqual(why, ARGUMENT_LABELS.get(n))
         self.assertLessEqual(pre_init, set(map(tuple, self.scan["cleared"])))
-        self.assertEqual({why for _, _, why in self.scan["labelled"]}, {REASON})
+        reasons = {why for _, _, why in self.scan["labelled"]}
+        self.assertIn(REASON, reasons)
+        # argument labels exist only where their searched cases do (generated pools)
+        self.assertLessEqual(reasons, {REASON, *ARGUMENT_LABELS.values()})
         # The 73 shared and per-body NULL-adapter cases (2026-11-29 scan).
         self.assertEqual(len(cleared), 73)
 
