@@ -1,0 +1,1486 @@
+{
+ "DefFreqCalTimerCB": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "RC_GetAckRate": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "RC_GetRtsRate": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "RxNodeNum": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "SigSpaceFree": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "SigSpaceMalloc": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "TxNodeNum": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_ebuf_loc_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_his_lmac_eb_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_his_lmac_event_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_his_lmac_int_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_his_lmac_rx_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_his_lmac_tx_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_lmac_get_acs": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_perf_path_set": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_perf_path_show": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "dbg_perf_throughput_cal": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "emul_timeout": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "esp_wifi_internal_get_mib": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "esp_wifi_internal_get_rts": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld"
+  ]
+ },
+ "esp_wifi_internal_set_rts": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld"
+  ]
+ },
+ "esp_wifi_set_11b_tx_plcp": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_crypto_get_using_key_idx": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_disable_tsf_timer": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_disable_tsf_timer_wakeup": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_enable_sta_dump_beacon": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_enable_tsf_timer": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "hal_enable_tsf_timer_wakeup": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_get_sta_next_tbtt": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_mac_clr_bssid": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_mac_interrupt_clr_watchdog": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_mac_is_txq_enabled": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld"
+  ]
+ },
+ "hal_mac_rx_get_end_info": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_mac_rx_get_end_state": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_mac_tsf_get_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_now": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_sniffer_rx_clr_statistics": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld"
+  ]
+ },
+ "hal_tsf_clear_soc_wakeup_request": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "hal_tsf_timer_get_target": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "hal_tsf_timer_set_target": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "ic_bb_check_noise_init": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ic_get_80211_tx_rate_config": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ic_get_G6M_sched": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ic_get_rssi": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ic_is_pure_sta": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ic_pp_post": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ic_tx_is_idle": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "lmacProcessLongFrameSuccess": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "lmacProcessShortFrameSuccess": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "lmacProcessTBSuccess": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "lmacProcessTxopSuccess": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "mac_rxbuf_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "offchan_in_progress@lmac.o": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_allow_to_enable_bcn_filter": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_beacon_loss_info_clean": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_beacon_loss_info_get": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_clear_wakeup_signal": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.eco3.ld",
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.eco4.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "pm_get_beacon_duration": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_get_idle_wait_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_is_hw_beacon_filter_active": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_parse_beacon_trace": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_scan_lock": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_scan_unlock": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pm_try_scan_unlock": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppAdd2AMPDUTail": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "ppAddTimCount": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppDiscardMPDU": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppFetchTxQFirstAvail": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppMessageInQ": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppProcessWaitQ": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppRecycleTxBuf": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppRollBackTxQ": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pp_can_cut_evt": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pp_can_cut_sevt": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pp_set_cut_evt": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pp_set_cut_rx": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pwr_hal_clear_intr_status": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_clear_mac_modem_beacon_miss_intr_filter": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_clear_mac_modem_rx_beacon_info": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_clear_mac_modem_rx_beacon_miss_counter": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_clear_mac_modem_rx_beacon_sleep_counter": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_clear_mac_modem_state_wakeup_protect_signal": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_intr_raw_signal": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_intr_status": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_mac_modem_rx_beacon_location_state": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_mac_modem_rx_beacon_valid_state": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_get_tbtt_target": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pwr_hal_reset_mac_beacon_memory_tag_start_offset": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pwr_hal_set_beacon_filter_abort_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_abort_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_abort_length": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_broadcast_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_broadcast_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_force_dump_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_force_dump_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_force_dump_limit": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_force_sync_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_force_sync_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_force_sync_limit": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_frame_crc_state": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_unicast_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_beacon_filter_unicast_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_lpclk_cycle_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_lpclk_sync_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_lpclk_sync_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_beacon_memory_tag_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pwr_hal_set_mac_beacon_memory_tag_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pwr_hal_set_mac_beacon_memory_tag_start_offset": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_intr_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_intr_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_limit": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_timeout": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_state_sleep_limit": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_state_wakeup_protect_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_state_wakeup_protect_early_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_state_wakeup_protect_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_tbtt_auto_period_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_tbtt_auto_period_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_mac_modem_tbtt_auto_period_interval": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_modem_state_interface": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "pwr_hal_set_modem_state_rxend_exit_code": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "rc_get_mask": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "rc_get_sta_trc": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "rc_get_trc_default": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "rc_only_sta_trc": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "rotl": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "trc_NeedRTS": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "trc_isAmpduOn": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "trc_onDisconnect": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "trc_onScanDone": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "trc_onScanStart": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "tsf_hal_clear_mac_modem_rf_power_state": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_clear_soc_wakeup_request": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_get_mac_modem_rf_power_state": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_get_timer_target": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_is_tsf_enabled": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_map_tbtt_target_to_rx_frame": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_select_rx_start_default_tsf": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "tsf_hal_set_modem_close_rf_delay_cycles": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "tsf_hal_set_modem_wakeup_early_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_rx_control_timestamp_use_tsf_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "tsf_hal_set_rx_control_timestamp_use_tsf_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "tsf_hal_set_tbtt_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_early_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_interval": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_intr_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_intr_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_modem_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_modem_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_rf_ctrl_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_rf_ctrl_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_rf_ctrl_wait_cycles": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_soc_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_soc_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tbtt_start_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.eco4.ld",
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_time": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_intr_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_intr_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_modem_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_modem_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_rf_ctrl_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_rf_ctrl_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_rf_ctrl_wait_cycles": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_soc_wakeup_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_soc_wakeup_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_timer_target": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tsf_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tsf_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tsf_time_deviation": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tsf_time_deviation_sync_disable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_set_tsf_time_deviation_sync_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "tsf_hal_unmap_tbtt_target_to_rx_frame": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld"
+  ]
+ },
+ "wDev_FetchFirstDesc": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "wDev_is_low_rate_enable": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "wdev_set_promis_misc_buf": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [],
+  "idf_other_chips_rom_ld": []
+ },
+ "ppTxPkt": {
+  "rom_ld": [
+   {
+    "file": "esp32c3.rom.ld",
+    "line": "//ppTxPkt = 0x40001724;",
+    "active": false
+   }
+  ],
+  "rom_elf": [
+   "rev0",
+   "rev3",
+   "rev101"
+  ],
+  "idf": [
+   "esp_rom/esp32c3/ld/esp32c3.rom.ld"
+  ],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s3/ld/esp32s3.rom.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "ppRecycleRxPkt": {
+  "rom_ld": [
+   {
+    "file": "esp32c3.rom.ld",
+    "line": "ppRecycleRxPkt = 0x400016f8;",
+    "active": true
+   }
+  ],
+  "rom_elf": [
+   "rev0",
+   "rev3",
+   "rev101"
+  ],
+  "idf": [
+   "esp_rom/esp32c3/ld/esp32c3.rom.ld"
+  ],
+  "idf_other_chips_rom_ld": [
+   "esp_rom/esp32c2/ld/esp32c2.rom.ld",
+   "esp_rom/esp32c5/ld/esp32c5.rom.pp.ld",
+   "esp_rom/esp32c6/ld/esp32c6.rom.pp.ld",
+   "esp_rom/esp32c61/ld/esp32c61.rom.pp.ld",
+   "esp_rom/esp32s3/ld/esp32s3.rom.ld",
+   "esp_rom/esp32s31/ld/esp32s31.rom.pp.ld"
+  ]
+ },
+ "esp_wifi_statis_dump": {
+  "rom_ld": [],
+  "rom_elf": [],
+  "idf": [
+   "esp_wifi/include/esp_wifi.h",
+   "esp_wifi/remote/esp_wifi_with_remote.c",
+   "esp_wifi/remote/include/injected/esp_wifi.h"
+  ],
+  "idf_other_chips_rom_ld": []
+ }
+}

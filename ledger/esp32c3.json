@@ -44195,7 +44195,7 @@
       "member": "sc_esptouch_v2.o",
       "section": ".text.sc_decode_data.part.0",
       "offset": 0,
-      "coverage": "whole",
+      "coverage": "candidate",
       "contract": "Wave 49: retired whole sc_esptouch_v2.o(sc_decode_data.part.0) from libsmartconfig.a; RV32 differential oracle; the paired ESP32-C3 board run of wave49 linked this C (reach not shown).",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_decode_data.part.0.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
@@ -44203,9 +44203,11 @@
       "branch_coverage": "5/5",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_decode_data.part.0.c",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "reach_receipt": "tools/reach-receipts/sc_decode_data.part.0.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_get_ssid_passwd"
+      "demoted": "2026-12-19 coverage-report-audit: whole -> candidate: its only reach observations came from coverage_report.py's pre-fix name lookup, which credited the hit on sc_decode_data to sc_decode_data.part.0; the recorded caller sc_get_ssid_passwd calls only sc_decode_data in retail (coverage_report attribution audit, evidence/c3-snowball-08/README.md)",
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_get_ssid_passwd",
+      "candidate_class": "reach-unclear",
+      "candidate_reason": "its only reach observations came from coverage_report.py's pre-fix name lookup, which credited the hit on sc_decode_data to sc_decode_data.part.0; the recorded caller sc_get_ssid_passwd calls only sc_decode_data in retail (coverage_report attribution audit, evidence/c3-snowball-08/README.md)",
+      "candidate_evidence": "evidence/c3-snowball-08/README.md"
     },
     "sc_uptime_ms": {
       "archive": "libsmartconfig.a",
@@ -50952,7 +50954,7 @@
       "member": "mesh_parent.o",
       "section": ".text.esp_mesh_clear_parent.part.0",
       "offset": 0,
-      "coverage": "whole",
+      "coverage": "candidate",
       "contract": "Wave 51: retired whole mesh_parent.o(esp_mesh_clear_parent.part.0) from libmesh.a; RV32 differential oracle; the paired ESP32-C3 board run of wave51 linked this C (reach not shown). Domain (infeasible-review-05/06): After esp_wifi_init() has returned ESP_OK, where every esp_wifi_init() call since the last chip reset passed ESP-IDF's default, unmodified OS adapter (WIFI_INIT_CONFIG_DEFAULT: osi_funcs = &g_wifi_osi_funcs), and the call containing the site was entered after that return. Every arm counted both ways is in domain per evidence/c3-snowball-08/domain-notes/.",
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_clear_parent.part.0.c; 0 remaining exec sections in entire libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
@@ -50960,12 +50962,14 @@
       "branch_coverage": "4/5",
       "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_clear_parent.part.0.c",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "reach_receipt": "tools/reach-receipts/esp_mesh_clear_parent.part.0.json",
+      "demoted": "2026-12-19 coverage-report-audit: whole -> candidate: its only reach observations came from coverage_report.py's pre-fix name lookup, which credited the hit on esp_mesh_clear_parent to esp_mesh_clear_parent.part.0; the recorded caller esp_mesh_nwk_task_deinit calls only esp_mesh_clear_parent in retail (coverage_report attribution audit, evidence/c3-snowball-08/README.md)",
       "promoted": "2026-12-06 c3-reach-06: candidate -> whole: coverage observation in c3-reach-06/libmesh-root-20261206T235109 (2026-12-06), caller esp_mesh_nwk_task_deinit",
       "infeasible_sites": [
         "0x36"
-      ]
+      ],
+      "candidate_class": "reach-unclear",
+      "candidate_reason": "its only reach observations came from coverage_report.py's pre-fix name lookup, which credited the hit on esp_mesh_clear_parent to esp_mesh_clear_parent.part.0; the recorded caller esp_mesh_nwk_task_deinit calls only esp_mesh_clear_parent in retail (coverage_report attribution audit, evidence/c3-snowball-08/README.md)",
+      "candidate_evidence": "evidence/c3-snowball-08/README.md"
     },
     "esp_mesh_clear_parent.constprop.0.isra.0": {
       "archive": "libmesh.a",

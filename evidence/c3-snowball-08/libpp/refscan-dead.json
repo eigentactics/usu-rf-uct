@@ -1,0 +1,1429 @@
+{
+ "DefFreqCalTimerCB": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "RC_GetAckRate": {
+  "defined_in": [
+   "libpp.a(rate_control.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "RC_GetRtsRate": {
+  "defined_in": [
+   "libpp.a(rate_control.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "RxNodeNum": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "SigSpaceFree": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "SigSpaceMalloc": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "TxNodeNum": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_ebuf_loc_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_his_lmac_eb_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_his_lmac_event_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_his_lmac_int_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_his_lmac_rx_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_his_lmac_tx_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_lmac_get_acs": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_perf_path_set": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_perf_path_show": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "dbg_perf_throughput_cal": {
+  "defined_in": [
+   "libpp.a(pp_debug.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "emul_timeout": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "esp_wifi_internal_get_mib": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "esp_wifi_internal_get_rts": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "esp_wifi_internal_set_rts": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "esp_wifi_set_11b_tx_plcp": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_crypto_get_using_key_idx": {
+  "defined_in": [
+   "libpp.a(hal_crypto.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_disable_tsf_timer": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_disable_tsf_timer_wakeup": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_enable_sta_dump_beacon": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_enable_tsf_timer": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_enable_tsf_timer_wakeup": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_get_sta_next_tbtt": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_mac_clr_bssid": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_mac_interrupt_clr_watchdog": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_mac_is_txq_enabled": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_mac_rx_get_end_info": {
+  "defined_in": [
+   "libpp.a(hal_mac_rx.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_mac_rx_get_end_state": {
+  "defined_in": [
+   "libpp.a(hal_mac_rx.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_mac_tsf_get_time": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_now": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_sniffer_rx_clr_statistics": {
+  "defined_in": [
+   "libpp.a(hal_sniffer.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_tsf_clear_soc_wakeup_request": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_tsf_timer_get_target": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "hal_tsf_timer_set_target": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_bb_check_noise_init": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_get_80211_tx_rate_config": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_get_G6M_sched": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_get_rssi": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_is_pure_sta": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_pp_post": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ic_tx_is_idle": {
+  "defined_in": [
+   "libpp.a(if_hwctrl.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "lmacProcessLongFrameSuccess": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "lmacProcessShortFrameSuccess": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "lmacProcessTBSuccess": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "lmacProcessTxopSuccess": {
+  "defined_in": [
+   "libpp.a(lmac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "mac_rxbuf_disable": {
+  "defined_in": [
+   "libpp.a(hal_mac.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "offchan_in_progress@lmac.o": {
+  "defined_in": [],
+  "references": [],
+  "self": []
+ },
+ "pm_allow_to_enable_bcn_filter": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_beacon_loss_info_clean": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_beacon_loss_info_get": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_clear_wakeup_signal": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_get_beacon_duration": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_get_idle_wait_time": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_is_hw_beacon_filter_active": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_parse_beacon_trace": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_scan_lock": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_scan_unlock": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pm_try_scan_unlock": {
+  "defined_in": [
+   "libpp.a(pm.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppAdd2AMPDUTail": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppAddTimCount": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppDiscardMPDU": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppFetchTxQFirstAvail": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppMessageInQ": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppProcessWaitQ": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppRecycleTxBuf": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppRollBackTxQ": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pp_can_cut_evt": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pp_can_cut_sevt": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pp_set_cut_evt": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pp_set_cut_rx": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_clear_intr_status": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_clear_mac_modem_beacon_miss_intr_filter": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_clear_mac_modem_rx_beacon_info": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_clear_mac_modem_rx_beacon_miss_counter": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_clear_mac_modem_rx_beacon_sleep_counter": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_clear_mac_modem_state_wakeup_protect_signal": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_intr_raw_signal": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_intr_status": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_mac_modem_rx_beacon_location_state": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_mac_modem_rx_beacon_valid_state": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_get_tbtt_target": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_reset_mac_beacon_memory_tag_start_offset": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_abort_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_abort_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_abort_length": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_broadcast_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_broadcast_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_force_dump_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_force_dump_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_force_dump_limit": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_force_sync_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_force_sync_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_force_sync_limit": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_frame_crc_state": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_unicast_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_beacon_filter_unicast_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_lpclk_cycle_time": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_lpclk_sync_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_lpclk_sync_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_beacon_memory_tag_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_beacon_memory_tag_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_beacon_memory_tag_start_offset": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_intr_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_intr_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_limit": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_beacon_miss_timeout": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_state_sleep_limit": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_state_wakeup_protect_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_state_wakeup_protect_early_time": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_state_wakeup_protect_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_tbtt_auto_period_disable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_tbtt_auto_period_enable": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_mac_modem_tbtt_auto_period_interval": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_modem_state_interface": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "pwr_hal_set_modem_state_rxend_exit_code": {
+  "defined_in": [
+   "libpp.a(hal_pwr.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "rc_get_mask": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "rc_get_sta_trc": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "rc_get_trc_default": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "rc_only_sta_trc": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "rotl": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "trc_NeedRTS": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "trc_isAmpduOn": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "trc_onDisconnect": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "trc_onScanDone": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "trc_onScanStart": {
+  "defined_in": [
+   "libpp.a(trc.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_clear_mac_modem_rf_power_state": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_clear_soc_wakeup_request": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_get_mac_modem_rf_power_state": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_get_timer_target": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_is_tsf_enabled": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_map_tbtt_target_to_rx_frame": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_select_rx_start_default_tsf": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_modem_close_rf_delay_cycles": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_modem_wakeup_early_time": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_control_timestamp_use_tsf_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_rx_control_timestamp_use_tsf_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_early_time": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_interval": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_intr_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_intr_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_modem_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_modem_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_rf_ctrl_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_rf_ctrl_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_rf_ctrl_wait_cycles": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_soc_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_soc_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tbtt_start_time": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_time": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_intr_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_intr_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_modem_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_modem_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_rf_ctrl_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_rf_ctrl_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_rf_ctrl_wait_cycles": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_soc_wakeup_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_soc_wakeup_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_timer_target": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tsf_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tsf_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tsf_time_deviation": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tsf_time_deviation_sync_disable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_set_tsf_time_deviation_sync_enable": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "tsf_hal_unmap_tbtt_target_to_rx_frame": {
+  "defined_in": [
+   "libpp.a(hal_tsf.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "wDev_FetchFirstDesc": {
+  "defined_in": [
+   "libpp.a(wdev.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "wDev_is_low_rate_enable": {
+  "defined_in": [
+   "libpp.a(wdev.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "wdev_set_promis_misc_buf": {
+  "defined_in": [
+   "libpp.a(wdev.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppTxPkt": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.text.ieee80211_output_pending_eb",
+    "offset": "00000044",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.text.ieee80211_output_raw_process",
+    "offset": "00000160",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.wifi0iram.8",
+    "offset": "0000026e",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.text.ieee80211_pm_tx_null_process",
+    "offset": "0000008e",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libpp.a",
+    "member": "if_hwctrl.o",
+    "in": ".rela.text.ic_tx_pkt",
+    "offset": "00000002",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libpp.a",
+    "member": "wdev.o",
+    "in": ".rela.text.wdev_funcs_init",
+    "offset": "00000244",
+    "type": "R_RISCV_HI20",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libpp.a",
+    "member": "wdev.o",
+    "in": ".rela.text.wdev_funcs_init",
+    "offset": "00000248",
+    "type": "R_RISCV_LO12_I",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ }
+}
