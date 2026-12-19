@@ -590,3 +590,17 @@ mt_add_peer is listed in `HANG_TARGETS` too. wave48 has four cases on the insert
 Graded at 682b0500: 16/48 -> 20/48, partial -> strong. The 8 never-executed log guards in those
 paths now run, so the never-executed ratchet drops 1240 -> 1232. The 28 one-way sites left are
 reviewed log guards. **libespnow is complete: 51/51 whole and strong.**
+
+## libwapi: validate_pdu rig-gap; key_neg_complete partial -> strong (2026-12-18)
+
+- **wapi_validate_pdu** is terminal `rig-gap` (owner ruling), recorded in
+  `libwapi/dispositions-supersede-04.json`.
+  - Five archive-out fragmented-WAI rounds left no round in which every image connected.
+  - A diagnostic round reached the body on silicon.
+- **wapi_supplicant_key_neg_complete**:
+  - Its cipher-word arms (0x26, 0x40: pairwise / group = 1) come from the AP's WAPI IE, and
+    nothing on the association / WAI path rejects a non-1024 value (coordinator ruling).
+  - wave47 now runs (1,1), (1,1024), (1024,1) and (1024,1024).
+  - Graded at fa32fe74: 0/4 -> 4/4, partial -> strong. The exemption entry is removed.
+- **wapi_sm_rx_pkt** (0x12) stays partial until the oracle can express a fault outcome
+  (coordinator ruling: in domain).

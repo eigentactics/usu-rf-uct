@@ -6437,7 +6437,6 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         "wapi_sm_rx_pkt": {0x12},  # libwapi: 1 one-way, not reached by fixture cases (no case_search.py config)
         "wapi_sm_set_param": {0xc},  # libwapi: parameter id 0 arm (the only caller passes 3, 1, 2), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_sm_set_ap_wapi_ie": {0x3a},  # libwapi: IE NULL arm (the only caller passes a checked IE), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
-        "wapi_supplicant_key_neg_complete": {0x26, 0x40},  # libwapi: cipher word 1 arms; in-domain reachability not settled (evidence/c3-snowball-04)
         "wapi_get_bssid": {0x4, 0x6},  # libwapi: NULL src/dst arms (six ops+8 call sites pass sm and a stack buffer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_mk_mic.constprop.0.isra.0": {0x2c},  # libwapi: NULL hmac_sha256_vector arm (default wpa_crypto_funcs), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)
         "wapi_parse_wapi_ie": {0x14},  # libwapi: out NULL arm (both slot-4 callers pass a stack buffer), reviewed infeasible (infeasible-review-03, tools/infeasible_sites.json; evidence/c3-snowball-04)

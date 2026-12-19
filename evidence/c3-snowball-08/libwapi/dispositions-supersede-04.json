@@ -1,0 +1,18 @@
+{
+ "schema": "c3-snowball-dispositions/1 (superseding record)",
+ "archive": "libwapi.a",
+ "date": "2026-12-18",
+ "ruling": "owner, via the coordinator 2026-12-18 (COORDINATOR-NOTES.md): if our rig can't reach a function, we can skip it. Bodies or arms that need hardware or radio conditions this rig cannot produce get the terminal disposition rig-gap, recording the reason and the attempts made, and count as complete.",
+ "supersedes": "evidence/c3-snowball-04/dispositions.json (the blocked-wapi-peer entry for wapi_validate_pdu, which was open debt)",
+ "dispositions": {
+  "rig-gap": "terminal: reachable on the C3, but needs radio conditions this rig cannot produce (reason and attempts per body)"
+ },
+ "bodies": {
+  "wapi_validate_pdu": {
+   "member": "wapi.o",
+   "was": "blocked-wapi-peer (open debt)",
+   "now": "rig-gap",
+   "reason_and_attempts": "wapi_process_packet_type calls it only for the second and later fragments of a fragmented WAI packet. The bench AE (evidence/c3-snowball-04/wai_peer.py --fragment-11 2) splits the multicast key announcement into two fragments. A receipt needs a paired archive-out round in which every image (retail, removed-plain, removed-traced) associates and completes the exchange; the bench AP's intermittent receive (evidence/c3-snowball-04/README.md, 'Bench limits') is worse with the longer fragmented exchange. Attempts, as peer-log event counts: diagnostic wapi-diag-F-234536: no peer activity; diagnostic wapi-diag-F-234656: 1 association, 1 fragmented announcement sent, WAI checks passed (the body is reachable on silicon; not an archive-out round, so no receipt); archive-out wapi-ao-F-234802: 4 association requests, 3 associations, 2 fragmented announcements, not every image connected; wapi-ao-F-235507: no association; wapi-ao-F-000206: 5 association requests, 3 associations, 1 fragmented announcement, not every image connected; wapi-ao-F-000913: no association; wapi-ao-F-001642: no association. Five archive-out attempts, none with every image connected."
+  }
+ }
+}
