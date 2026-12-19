@@ -379,3 +379,25 @@ def _hmac_model(machine, cpu, arena):
         machine.band_calls.append(("hmac_sha256_vector", "fault", type(exc).__name__,
                                    key, key_len, num, addr, lens, mac))
     cpu.reg_write(rv.UC_RISCV_REG_A0, _u32(cpu, RET_MAP["wapi_fp_8"]))
+
+# Results the real callees return (tools/stub_retsets.py over the pinned retail archives,
+# libwapi stub audit, evidence/c3-snowball-08/libwapi-stubs): only exact sets (no load, entry or
+# indirect marker) of callees whose result the caller reads. targets._w47_stub_domain labels a case
+# beyond domain when a body calls one of these with a result outside its set.
+STUB_RETURNS = {
+    "esp_wifi_auth_done_internal": frozenset({0x1}),
+    "esp_wifi_sta_is_running_internal": frozenset({0x0, 0x1}),
+    "ieee80211_register_wapi_cb": frozenset({0x1}),
+    "ieee80211_unregister_wapi_cb": frozenset({0x0}),
+    "wapi_sm_check_header": frozenset({0x0, 0xffffffff}),
+    "wapi_sm_deinit": frozenset({0x0, 0xffffffff}),
+    "wapi_sm_init": frozenset({0x0, 0xfffffffd, 0xfffffffe, 0xffffffff}),
+    "wapi_sm_parse_wapi_ie": frozenset({0x0, 0xffffffff}),
+    "wapi_sm_set_ap_wapi_ie": frozenset({0x0, 0xffffffff}),
+    "wapi_sm_set_assoc_wapi_ie_default": frozenset({0x0, 0xffffffff}),
+    "wapi_sm_set_param": frozenset({0x0, 0xffffffff}),
+    "wapi_sm_wpi_crypt.part.0": frozenset({0x0}),
+    "wapi_sm_wpi_encrypt": frozenset({0x0, 0x1}),
+    "wapi_validate_pdu": frozenset({0x0, 0xffffffff}),
+    "wifi_get_macaddr": frozenset({0x0, 0x1}),
+}
