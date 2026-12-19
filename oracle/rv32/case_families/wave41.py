@@ -434,7 +434,8 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # Domain (C3 snowball 07; checked in libpp/libnet80211): every caller (ic_tx_pkt and
         # ieee80211_output_process / _raw_process / _pending_eb / pm_tx_null_process) passes a1 = 1;
         # TX buffers carry esf type 1, 3, 4 or 9 (ic_ebuf_alloc's callers), never 0; ppMapTxQueue
-        # returns 0 or 1 here, 2 only through pm_tx_data_process's mesh branch, dead under lemma M;
+        # returns 0 or 1 here, also on pm_tx_data_process's mesh branch (esp_mesh_pm_tx_data_process
+        # stores only 0/1; snowball 08 PROOF-ppTxPkt M');
         # TID and AC must be one of retail's own pairs (any other reaches the 0x8c hang), and TID >= 8
         # is labelled too. Cases outside that are labelled beyond-domain (labels only under-count).
         import domain_label
@@ -443,7 +444,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         def dom(item, f4, map_r, a1, e26):
             tid, ac = f4 & 15, (f4 >> 4) & 15
             why = [w for w, bad in (("a1 != 1: every caller passes 1", a1 != 1),
-                                    ("ppMapTxQueue result >= 2: mesh branch only (lemma M)", map_r not in (0, 1)),
+                                    ("ppMapTxQueue result >= 2: every return is 0/1, mesh callback included", map_r not in (0, 1)),
                                     ("TID/AC not a pair retail accepts below TID 8", PAIRS.get(tid) != ac),
                                     ("esf type not a TX buffer type (1/3/4/9)", e26 not in (1, 3, 4, 9))) if bad]
             return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item

@@ -621,16 +621,19 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         # Domain (C3 snowball 07 audit, strength/AUDIT.md): lmacConfMib +0/+4/+8/+12/+16 hold
         # lmacInit's 1536/1024/1024/512/512, with +8 = 768 or 1280 and +16 = 512 after
         # ieee80211_mesh_quick_init (esp_wifi_internal_set_msdu_lifetime's only caller). Cases with
-        # a1 != 0 (the only caller, lmacTxFrame, passes 0), mesh set (g_mesh_is_started is never
-        # written) or mib+46 set (only the uncalled esp_wifi_set_11b_tx_plcp writes it) are
-        # labelled beyond-domain.
+        # a1 != 0 (the only caller, lmacTxFrame, passes 0) or mib+46 set (only the uncalled
+        # esp_wifi_set_11b_tx_plcp writes it) are labelled beyond-domain. g_mesh_is_started set is in
+        # domain (libpp gap audit, snowball 08: ieee80211_mesh_quick_init stores it through its
+        # section anchor; review 09's lemma M is withdrawn), but mesh_quick_init also calls
+        # esp_wifi_internal_set_msdu_lifetime, so mesh set with mib+8 still 1024 is labelled.
         import domain_label
 
         def mib(l8=1024):
             return (arena + 0x2000, pack("<IIIII", 1536, 1024, l8, 512, 512))
 
-        def dom(item, a1, mesh, m46):
-            why = [w for w, bad in (("a1 != 0: lmacTxFrame passes 0", a1), ("g_mesh_is_started set: never written", mesh),
+        def dom(item, a1, mesh, m46, l8):
+            why = [w for w, bad in (("a1 != 0: lmacTxFrame passes 0", a1),
+                                    ("g_mesh_is_started set but lmacConfMib+8 not set by mesh_quick_init", mesh and l8 == 1024),
                                     ("lmacConfMib+46 set: its only writer has no caller", m46)) if bad]
             return (item[0], domain_label.label(item[1], "; ".join(why))) if why else item
         for a1, f0, a12, a24, a28, c12, m45, m46, mesh, req, dur, q0, has_trc, t130, life, has_nxt, t24 in (
@@ -671,7 +674,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (tx_ctrl + 24, pack("<I", t24)),
                 (w39.RET_MAP["lmacRequestTxopQueue"], pack("<I", req)),
                 (w39.RET_MAP["ppCalTxopDur"], pack("<I", dur)),
-            ]), a1, mesh, m46)
+            ]), a1, mesh, m46, {0: 1024, 10: 768, 1000: 1280}[life])
         # Boundary and field-placement cases. Defaults reach the TXOP request
         # (ac+12 clear, ac+24 != 0, ac+28 == 0, queue byte 0, flags & 0x40088 == 8,
         # peer byte 130 == 1). Unlike the cases above, the descriptor carries a
@@ -724,7 +727,7 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                     (arena + 0x20c0 + 4, pack("<I", eb_alt)),
                     (ac_arr, pack("<I", eb_alt)),
                 ]
-            return dom(case((ac_arr, a1), writes), a1, mesh, m46)
+            return dom(case((ac_arr, a1), writes), a1, mesh, m46, life1)
 
         # Wait-queue head is our_wait_eb[0], not [1] or ac[0].
         yield stf(a1=1)
@@ -786,6 +789,12 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
         yield stf(f0=0x80, mesh=1, t24=now - (500 << 10))
         yield stf(f0=0x80, mesh=1, t24=now - (1024 << 10))
         yield stf(f0=0x80, mesh=1, t24=now - (1025 << 10))
+        # In-domain mesh witnesses (lemma M withdrawn): g_mesh_is_started set with the mib+8 value
+        # ieee80211_mesh_quick_init leaves (768 or 1280); elapsed inside and past the lifetime, so
+        # 0xa2 falls through and 0xb2 goes both ways.
+        for life1 in (768, 1280):
+            yield stf(f0=0x80, mesh=1, life1=life1, t24=now - (500 << 10))
+            yield stf(f0=0x80, mesh=1, life1=life1, t24=now - ((life1 + 1) << 10))
         return
     if name == "lmacTxFrame":
         for ac_i, busy, offch, f0, a8, a9, is_l, c5, m42 in (
