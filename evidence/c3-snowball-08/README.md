@@ -1054,3 +1054,34 @@ libnet80211's.
   it stays candidate.
 - `coverage_report.py` matches keys by name with the member suffix stripped, so it never looked up
   the renamed symbol. The next round needs that mapping, or a JTAG breakpoint.
+
+## coverage_report.py attribution audit and fix (2026-12-19)
+
+`tools/coverage_report.py` credited a probe hit to every ledger key whose name matched once suffixes
+were stripped. The audit:
+- **Suffixed keys:** 26 ledger keys carry an `@member` suffix, and all are `candidate`. The one whole
+  key with such a sibling, `offchan_in_progress`, rests on trace receipts from a libnet80211 caller.
+  lmac.o's copy is static there, so those receipts are unambiguous.
+- **Split-body pairs:** keys like `X` beside `X.part.N`, where the source labels the split body with
+  its dotted name. The old lookup tried the stripped name first, so a hit on `X` credited
+  `X.part.N`. Each pair was checked against the retail callers (`libpp/refscan.py`):
+  - `rfrx_sat_rst.part.1` and `esp_mesh_set_ie.constprop.0.isra.0`: the receipt caller is a real
+    retail caller of the split body. Confirmed.
+  - `bias_dreg_i2c_set.part.0`: a trace receipt, not affected.
+  - **`sc_decode_data.part.0`** (caller `sc_get_ssid_passwd`) and **`esp_mesh_clear_parent.part.0`**
+    (caller `esp_mesh_nwk_task_deinit`): the caller calls only the base in retail. Not
+    attributable.
+- **Demoted whole → candidate** with `reach_receipts.demote` and a dated note: those two receipts are
+  removed. Their coverage.json rows (two snowball-06 smartconfig rounds and the reach-06 libmesh
+  round) are moved to an `ambiguous` list with the reason. README: libmesh 272 whole / 288
+  candidate, libsmartconfig 80/22, total 2,648 / 5,673. Strength is unchanged.
+
+**The fix:**
+- A `key@member` is looked up by its own source's linked symbol (the source stem, e.g.
+  `lmac_offchan_in_progress`).
+- A split key is looked up by its exact dotted name first. The stripped name is a fallback only when
+  no ledger key has that name.
+- A symbol two keys would claim, or that the image defines twice, credits no key: it goes to
+  `ambiguous`. That includes the ble_mesh normal and log-compressed twins.
+- `tools/test_coverage_report.py` covers the duplicate-name controls. The pre-fix lookup fails 4 of
+  its 5 tests.

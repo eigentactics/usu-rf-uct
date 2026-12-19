@@ -4,7 +4,7 @@
   "functions": 647,
   "overflow": 0
  },
- "reached": 425,
+ "reached": 424,
  "reached_bodies": [
   {
    "caller": "wifi_start_process",
@@ -287,12 +287,6 @@
    "coverage": "candidate",
    "key": "esp_mesh_check_vnd_ie",
    "member": "mesh_quick.o"
-  },
-  {
-   "caller": "esp_mesh_nwk_task_deinit",
-   "coverage": "candidate",
-   "key": "esp_mesh_clear_parent.part.0",
-   "member": "mesh_parent.o"
   },
   {
    "caller": "mesh_nwk_task_deinit",
@@ -2561,5 +2555,15 @@
   "candidate": 186,
   "whole": 239
  },
- "schema": "c3-reach-coverage/1"
+ "schema": "c3-reach-coverage/1",
+ "candidates_with_board_caller": [],
+ "ambiguous": [
+  {
+   "caller": "esp_mesh_nwk_task_deinit",
+   "coverage": "candidate",
+   "key": "esp_mesh_clear_parent.part.0",
+   "member": "mesh_parent.o",
+   "note": "withdrawn 2026-12-19 (coverage_report attribution audit): the pre-fix tool looked esp_mesh_clear_parent.part.0 up by its stripped name esp_mesh_clear_parent first, so this row is the hit on esp_mesh_clear_parent; the recorded caller esp_mesh_nwk_task_deinit calls only esp_mesh_clear_parent in retail, never esp_mesh_clear_parent.part.0 (libpp/refscan.py). Not attributable."
+  }
+ ]
 }

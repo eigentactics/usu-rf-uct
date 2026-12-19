@@ -6,7 +6,7 @@
   "overflow": 0
  },
  "entered": 122,
- "reached": 73,
+ "reached": 72,
  "reached_by_status": {
   "candidate": 73
  },
@@ -169,12 +169,6 @@
    "member": "sc_esptouch.o",
    "coverage": "candidate",
    "caller": "sc_PackCallback"
-  },
-  {
-   "key": "sc_decode_data.part.0",
-   "member": "sc_esptouch_v2.o",
-   "coverage": "candidate",
-   "caller": "sc_get_ssid_passwd"
   },
   {
    "key": "sc_uptime_ms",
@@ -611,12 +605,6 @@
    "caller": "sc_PackCallback"
   },
   {
-   "key": "sc_decode_data.part.0",
-   "member": "sc_esptouch_v2.o",
-   "coverage": "candidate",
-   "caller": "sc_get_ssid_passwd"
-  },
-  {
    "key": "sc_uptime_ms",
    "member": "sc_esptouch_v2.o",
    "coverage": "candidate",
@@ -902,5 +890,14 @@
  "unreached_by_status": {
   "whole": 2331,
   "candidate": 5917
- }
+ },
+ "ambiguous": [
+  {
+   "key": "sc_decode_data.part.0",
+   "member": "sc_esptouch_v2.o",
+   "coverage": "candidate",
+   "caller": "sc_get_ssid_passwd",
+   "note": "withdrawn 2026-12-19 (coverage_report attribution audit): the pre-fix tool looked sc_decode_data.part.0 up by its stripped name sc_decode_data first, so this row is the hit on sc_decode_data; the recorded caller sc_get_ssid_passwd calls only sc_decode_data in retail, never sc_decode_data.part.0 (libpp/refscan.py). Not attributable."
+  }
+ ]
 }
