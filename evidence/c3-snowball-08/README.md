@@ -559,3 +559,34 @@ Graded at f4935f44 (mesh_nwk_io_process narrowed to its two one-way reviewed sit
 
 mesh_set_router had been set back to partial by hand in the callee-return pass 2 commit. Its ledger
 notes now record the return to strong. Domain notes: `domain-notes/group-5.md`.
+
+## libespnow: mt_deinit partial -> strong via hang-outcome cases (2026-12-18)
+
+Under the owner's archive-by-archive refocus, libespnow's two open bodies are mt_deinit and
+mt_add_peer. In both, every log-adapter guard is already reviewed. The open arms are the
+invariant checks that log and spin (`j .`) when the peer list, the peer counters (g_mt+36,
+g_mt+40) or the libnet80211 key masks disagree.
+
+The coordinator ruled (2026-12-18) that concurrent esp_now_* calls can leave those states, so the
+arms are in domain and need cases, not a proof.
+
+mt_deinit is listed in `HANG_TARGETS` (oracle/rv32/verify.py). wave48 has six cases:
+- count high and count low, for the peer count (0x5e) and the encrypted count (0xee);
+- key mask 0 set (0x13c);
+- key mask 1 set with mask 0 clear (0x186).
+
+Each case is a state a concurrent esp_now_* writer can leave. Retail and the C match through the
+log call and the hang. The C previously ended the invariant path in `__builtin_trap()`; it now
+spins as retail does.
+
+Graded first at fafc0aeb (before the rebase onto 72d92a4e); the receipt is re-recorded at 682b0500, where the oracle files equal the handover's: 3/17 -> 7/17, partial -> strong. The ten one-way sites left are the reviewed
+log guards, and the exemption entry is narrowed to them.
+
+mt_add_peer is listed in `HANG_TARGETS` too. wave48 has four cases on the insert path:
+- head 0 with tail set (an empty-list add stores tail before head): 0x306;
+- empty list with peer count 1 / encrypted count 1 (lost decrements): 0x346 / 0x386;
+- head set with tail 0 (mt_del_peer of the only peer clears tail before head): 0x3f0.
+
+Graded at 682b0500: 16/48 -> 20/48, partial -> strong. The 8 never-executed log guards in those
+paths now run, so the never-executed ratchet drops 1240 -> 1232. The 28 one-way sites left are
+reviewed log guards. **libespnow is complete: 51/51 whole and strong.**

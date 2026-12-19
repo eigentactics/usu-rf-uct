@@ -292,6 +292,30 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
             (second, pack("<IIBB6sIII", 0, peer_node, 6, 0,
                           bytes.fromhex("02 11 22 33 44 56"), 0, 0, 0)),
         ]))
+    if name == "mt_deinit":
+        # HANG_TARGETS cases (coordinator ruling 2026-12-18): states that concurrent esp_now_*
+        # calls can leave, each reaching an invariant-failure log and `j .` in both images.
+        # g_mt: +28 head, +32 tail, +36 peer count, +40 encrypted count.
+        node, key, rate = bufs[:3]
+        unkeyed = pack("<IIBB6sIII", 0, 0, 6, 0, bytes.fromhex("02 11 22 33 44 57"), 0, 0, 0)
+        keyed = pack("<IIBB6sIII", 0, 0, 6, 0, bytes.fromhex("02 11 22 33 44 58"), 0, key, rate)
+        # 0x5e, count high: two overlapping removals lose one decrement (list empty, count 1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", 0, 0, 1, 0))]))
+        # 0x5e, count low: two overlapping additions lose one increment (one peer, count 0;
+        # the walk takes it to -1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", node, node, 0, 0)), (node, unkeyed)]))
+        # 0xee, encrypted count high: overlapping removals of encrypted peers (list empty, 1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", 0, 0, 0, 1))]))
+        # 0xee, encrypted count low: overlapping additions of encrypted peers (one encrypted
+        # peer, encrypted count 0; the walk takes it to -1).
+        extra.append(((), [(gmt_addr + 28, pack("<IIii", node, node, 1, 0)), (node, keyed)]))
+        # 0x13c: an addition for an interface-0 peer has set its key-mask bit (mt_set_lmk) but
+        # not yet linked the peer when deinit runs: list and counts agree, mask 0 is not zero.
+        extra.append(((), [(arena + w48.CALLBITS_OFF, pack("<I", 0b00)),
+                           ret("ieee80211_mt_key_is_mask_zero", w48.call_bits())]))
+        # 0x186: the same for an interface-1 peer: mask 0 is zero, mask 1 is not.
+        extra.append(((), [(arena + w48.CALLBITS_OFF, pack("<I", 0b01)),
+                           ret("ieee80211_mt_key_is_mask_zero", w48.call_bits())]))
     if name == "mt_get_peer_num":
         # The existing list has one unencrypted peer. Distinct counters let
         # the memory comparison distinguish the two output fields.
@@ -549,6 +573,22 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 ret("ieee80211_regdomain_check_channel", 1),
                 ret("mt_is_peer_exist", 0), ret("osi_slot_360", bufs[2]),
                 ret("mt_set_lmk", lmk_r)]))
+        # HANG_TARGETS cases (coordinator ruling 2026-12-18): list states that concurrent
+        # esp_now_* writers leave on the insert path, each reaching a log and `j .` in both images.
+        # g_mt: +28 head, +32 tail, +36 peer count, +40 encrypted count.
+        for head, tail, cnt, ecnt in (
+            (0, peer_node, 0, 0),          # 0x306: an empty-list add stores tail before head
+            (0, 0, 1, 0),                  # 0x346: overlapping removals lost a peer-count decrement
+            (0, 0, 0, 1),                  # 0x386: ... an encrypted-count decrement
+            (peer_node, 0, 1, 0),          # 0x3f0: mt_del_peer of the only peer stores tail = 0 before head = 0
+        ):
+            extra.append(((bufs[0],), [
+                (gmt_addr + 28, pack("<IIII", head, tail, cnt, ecnt)),
+                (menu_addr + 80, pack("<I", 6)),
+                (bufs[0], _add_info(b0=2, chan=6, ifidx=1, enc=0)),
+                ret("ieee80211_regdomain_check_channel", 1),
+                ret("mt_is_peer_exist", 0), ret("osi_slot_360", bufs[2]),
+                ret("mt_set_lmk", 0)]))
         # Limits: the 20th peer (count 19) is accepted, as is an encrypted
         # peer one below the menuconfig limit, and an unencrypted multicast.
         for cnt, ecnt, b0, enc in ((19, 0, 2, 0), (5, 5, 2, 1), (1, 0, 1, 0)):

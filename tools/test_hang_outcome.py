@@ -29,7 +29,13 @@ import test_read_seq as base_test
 
 ROOT = Path(__file__).resolve().parent.parent
 RV = ROOT / "oracle/rv32"
-CHANGED = {"oracle/rv32/verify.py", "tools/leaf-campaign/verify.py", "oracle/rv32/case_families/wave31.py"}
+CHANGED = {"oracle/rv32/verify.py", "tools/leaf-campaign/verify.py", "oracle/rv32/case_families/wave31.py",
+           # mt_deinit (libespnow, wave48), coordinator ruling 2026-12-18
+           "oracle/rv32/case_families/wave48.py", "targets/esp32c3/baseline/main/rate_helpers/mt_deinit.c",
+           "tools/test_hang_outcome.py"}
+# Families whose bodies may be listed in HANG_TARGETS: libpp's, plus wave48 for mt_deinit and
+# mt_add_peer (libespnow).
+HANG_FAMILIES = set(base_test.LIBPP_FAMILIES) | {"wave48"}
 
 
 def hang_targets():
@@ -61,11 +67,13 @@ class FakeCpu:
 
 
 class OptIn(unittest.TestCase):
-    def test_only_libpp_bodies_opt_in(self):
+    def test_only_allowed_families_opt_in(self):
         targets = hang_targets()
         self.assertTrue(targets)
         for name in targets:
-            self.assertIn(base_test.catalog_family(name), base_test.LIBPP_FAMILIES, name)
+            self.assertIn(base_test.catalog_family(name), HANG_FAMILIES, name)
+        # the non-libpp bodies listed are the ruled ones
+        self.assertEqual({n for n in targets if base_test.catalog_family(n) not in base_test.LIBPP_FAMILIES}, {"mt_deinit", "mt_add_peer"})
 
     def test_hang_check_matches_only_self_jumps(self):
         namespace = {}
