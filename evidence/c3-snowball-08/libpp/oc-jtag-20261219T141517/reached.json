@@ -1,0 +1,21 @@
+{
+ "listing": "plain",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 1,
+ "reached_count": 1,
+ "runs": {
+  "oc": {
+   "elf": "build/removed/c3_diagnostic.elf",
+   "log": "gdb.log",
+   "reached": 1,
+   "armed": true,
+   "not_counted": {}
+  }
+ },
+ "reached": {
+  "lmac_offchan_in_progress": {
+   "caller_oc": "lmacTxFrame"
+  }
+ },
+ "unreached": []
+}

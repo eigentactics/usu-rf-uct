@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "oc",
+ "image": {
+  "bin_sha256": "8fd7680dfdde92737dab1c8814048a1b784c32706895d603ad4a60e3c8736973",
+  "elf_sha256": "1e313142840175023d90798f86ceb636f14cd2c2d47a49b5397d7148a7c742ea"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channels 1/6, HT20, C3 TX cap 10 dBm, no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "note": "jtag_breakpoints.py --attach on lmac_offchan_in_progress, the linked name of ledger key offchan_in_progress@lmac.o (reach_receipts.JTAG_LINK_NAMES). An earlier try hit it too but its source run failed at the reconnect after restart (no retry then) and gives no receipt."
+}
