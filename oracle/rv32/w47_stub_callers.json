@@ -1,0 +1,45 @@
+{
+ "esp_wifi_internal_wapi_deinit": [
+  "wapi_sm_deinit"
+ ],
+ "esp_wifi_internal_wapi_init": [
+  "wapi_sm_init"
+ ],
+ "wapi_neg_complete": [
+  "esp_wifi_auth_done_internal"
+ ],
+ "wapi_parse_wapi_ie": [
+  "wapi_sm_parse_wapi_ie",
+  "wapi_sm_set_param"
+ ],
+ "wapi_process_packet_type": [
+  "wapi_sm_check_header",
+  "wapi_sm_wpi_encrypt",
+  "wapi_validate_pdu"
+ ],
+ "wapi_set_ap_wapi_ie": [
+  "wapi_sm_set_ap_wapi_ie"
+ ],
+ "wapi_set_assoc_wapi_ie": [
+  "wapi_sm_set_assoc_wapi_ie_default"
+ ],
+ "wapi_sm_deinit": [
+  "ieee80211_unregister_wapi_cb"
+ ],
+ "wapi_sm_init": [
+  "ieee80211_register_wapi_cb",
+  "wifi_get_macaddr"
+ ],
+ "wapi_sm_wpi_decrypt": [
+  "wapi_sm_wpi_crypt.part.0"
+ ],
+ "wapi_sm_wpi_encrypt": [
+  "wapi_sm_wpi_crypt.part.0"
+ ],
+ "wapi_supplicant_key_neg_complete": [
+  "esp_wifi_auth_done_internal"
+ ],
+ "wapi_txcb": [
+  "esp_wifi_sta_is_running_internal"
+ ]
+}

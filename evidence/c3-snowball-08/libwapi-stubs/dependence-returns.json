@@ -1,0 +1,415 @@
+{
+ "esp_wifi_internal_wapi_deinit": {
+  "cases": 12,
+  "impossible_cases": 4,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "esp_wifi_internal_wapi_init": {
+  "cases": 12,
+  "impossible_cases": 4,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "key_derivation_hmac_sha256": {
+  "cases": 19,
+  "impossible_cases": 0,
+  "credited_both_ways": 4,
+  "both_ways_if_dropped": 4,
+  "losing_arms": [],
+  "argue": {
+   "wapi_fp_8 (no set: table slot / not analysed)": 19
+  }
+ },
+ "sms4_crypt": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "sms4_key_expansion": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 3,
+  "both_ways_if_dropped": 3,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_check_addid": {
+  "cases": 17,
+  "impossible_cases": 0,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {
+   "wapi_fp_8 (no set: table slot / not analysed)": 17
+  }
+ },
+ "wapi_check_mic": {
+  "cases": 21,
+  "impossible_cases": 0,
+  "credited_both_ways": 3,
+  "both_ways_if_dropped": 3,
+  "losing_arms": [],
+  "argue": {
+   "wapi_fp_8 (no set: table slot / not analysed)": 15
+  }
+ },
+ "wapi_check_uskid.constprop.0.isra.0": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_derive_base_key": {
+  "cases": 16,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {
+   "hexstr2bin=0x1 (set [] + ['EXTERNAL:hexstr2bin'])": 3,
+   "key_derivation_hmac_sha256=0x1 (set [] + ['ENTRY', 'EXTERNAL:memcpy', 'INDIRECT@0x9a'])": 6,
+   "hexstr2bin=0x0 (set [] + ['EXTERNAL:hexstr2bin'])": 6,
+   "key_derivation_hmac_sha256=0x0 (set [] + ['ENTRY', 'EXTERNAL:memcpy', 'INDIRECT@0x9a'])": 6,
+   "hexstr2bin=0xffffffff (set [] + ['EXTERNAL:hexstr2bin'])": 1,
+   "key_derivation_hmac_sha256=0xffffffff (set [] + ['ENTRY', 'EXTERNAL:memcpy', 'INDIRECT@0x9a'])": 1,
+   "hexstr2bin=0x2 (set [] + ['EXTERNAL:hexstr2bin'])": 1,
+   "key_derivation_hmac_sha256=0x2 (set [] + ['ENTRY', 'EXTERNAL:memcpy', 'INDIRECT@0x9a'])": 1
+  }
+ },
+ "wapi_get_bssid": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_mk_mic.constprop.0.isra.0": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {
+   "wapi_fp_8 (no set: table slot / not analysed)": 12
+  }
+ },
+ "wapi_neg_complete": {
+  "cases": 12,
+  "impossible_cases": 9,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_parse_wapi_ie": {
+  "cases": 12,
+  "impossible_cases": 4,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_process_packet_type": {
+  "cases": 65,
+  "impossible_cases": 4,
+  "credited_both_ways": 29,
+  "both_ways_if_dropped": 29,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_176 (no set: table slot / not analysed)": 16,
+   "osi_slot_360 (no set: table slot / not analysed)": 13,
+   "wapi_unicast_1_3=0x0 (set ['0xfffffffc', '0xfffffffd', '0xfffffffe', '0xffffffff'] + ['INDIRECT@0x2ba'])": 2,
+   "wapi_check_uskid.constprop.0.isra.0=0x1 (set ['0xffffffff'] + ['andi@0x2[andi a0,a0,-2]'])": 2,
+   "wapi_check_uskid.constprop.0.isra.0=0x0 (set ['0xffffffff'] + ['andi@0x2[andi a0,a0,-2]'])": 31,
+   "wapi_check_addid=0x1 (set ['0xffffffff'] + ['EXTERNAL:memcmp'])": 1,
+   "wapi_check_addid=0x0 (set ['0xffffffff'] + ['EXTERNAL:memcmp'])": 9,
+   "wapi_check_mic=0x1 (set ['0xfffffffe', '0xffffffff'] + ['EXTERNAL:memcmp'])": 2,
+   "wapi_check_mic=0x0 (set ['0xfffffffe', '0xffffffff'] + ['EXTERNAL:memcmp'])": 13,
+   "wapi_fp_8 (no set: table slot / not analysed)": 11,
+   "wapi_fp_4 (no set: table slot / not analysed)": 5,
+   "key_derivation_hmac_sha256=0x1 (set [] + ['ENTRY', 'EXTERNAL:memcpy', 'INDIRECT@0x9a'])": 6,
+   "wapi_fp_12 (no set: table slot / not analysed)": 6
+  }
+ },
+ "wapi_put_be32": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_selector_to_bitfield": {
+  "cases": 29,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_set_ap_wapi_ie": {
+  "cases": 12,
+  "impossible_cases": 4,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_set_assoc_wapi_ie": {
+  "cases": 12,
+  "impossible_cases": 4,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {
+   "ic_register_tx_cb=0x0 (set ['0x1'] + ['and@0x1e[and a0,a5,a7]'])": 7
+  }
+ },
+ "wapi_set_bssid": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_set_key": {
+  "cases": 14,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {
+   "ppInstallKey=0x1 (set ['0x0', '0x101'] + ['ENTRY'])": 5,
+   "ppInstallKey=0xffffffff (set ['0x0', '0x101'] + ['ENTRY'])": 1,
+   "ppInstallKey=0x2 (set ['0x0', '0x101'] + ['ENTRY'])": 1
+  }
+ },
+ "wapi_sm_asue_challenge": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_316 (no set: table slot / not analysed)": 12
+  }
+ },
+ "wapi_sm_check_header": {
+  "cases": 40,
+  "impossible_cases": 0,
+  "credited_both_ways": 7,
+  "both_ways_if_dropped": 7,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_deinit": {
+  "cases": 12,
+  "impossible_cases": 5,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_176 (no set: table slot / not analysed)": 55
+  }
+ },
+ "wapi_sm_ether_send": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_360 (no set: table slot / not analysed)": 12,
+   "ieee80211_output=0x1 (set ['0x0', '0x101', '0x102', '0x300f'] + ['lw@0xba[lw a0,12(sp)]'])": 3,
+   "osi_slot_176 (no set: table slot / not analysed)": 6,
+   "ieee80211_output=0xffffffff (set ['0x0', '0x101', '0x102', '0x300f'] + ['lw@0xba[lw a0,12(sp)]'])": 1,
+   "ieee80211_output=0x2 (set ['0x0', '0x101', '0x102', '0x300f'] + ['lw@0xba[lw a0,12(sp)]'])": 1
+  }
+ },
+ "wapi_sm_get_param": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_init": {
+  "cases": 20,
+  "impossible_cases": 3,
+  "credited_both_ways": 5,
+  "both_ways_if_dropped": 5,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_372 (no set: table slot / not analysed)": 45,
+   "osi_slot_176 (no set: table slot / not analysed)": 11
+  }
+ },
+ "wapi_sm_notify_assoc": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_parse_wapi_ie": {
+  "cases": 37,
+  "impossible_cases": 0,
+  "credited_both_ways": 21,
+  "both_ways_if_dropped": 21,
+  "losing_arms": [],
+  "argue": {
+   "wapi_selector_to_bitfield=0x400 (set ['0x1'] + ['slli@0x38[slli a0,a0,0xa]'])": 9,
+   "wapi_selector_to_bitfield=0x0 (set ['0x1'] + ['slli@0x38[slli a0,a0,0xa]'])": 2
+  }
+ },
+ "wapi_sm_rx_pkt": {
+  "cases": 30,
+  "impossible_cases": 0,
+  "credited_both_ways": 7,
+  "both_ways_if_dropped": 7,
+  "losing_arms": [],
+  "argue": {
+   "esp_wifi_deauthenticate_internal=0x1 (set ['0x0'] + ['ENTRY'])": 11,
+   "esp_wifi_deauthenticate_internal=0xffffffff (set ['0x0'] + ['ENTRY'])": 1,
+   "esp_wifi_deauthenticate_internal=0x2 (set ['0x0'] + ['ENTRY'])": 1,
+   "wapi_process_packet_type=0x1 (set ['0x0', '0xfffffffc', '0xfffffffd', '0xfffffffe', '0xffffffff'] + ['EXTERNAL:memcmp', 'INDIRECT@0x2ba'])": 1
+  }
+ },
+ "wapi_sm_set_ap_wapi_ie": {
+  "cases": 17,
+  "impossible_cases": 0,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_176 (no set: table slot / not analysed)": 15,
+   "osi_slot_360 (no set: table slot / not analysed)": 13
+  }
+ },
+ "wapi_sm_set_assoc_wapi_ie_default": {
+  "cases": 24,
+  "impossible_cases": 0,
+  "credited_both_ways": 7,
+  "both_ways_if_dropped": 7,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_360 (no set: table slot / not analysed)": 3
+  }
+ },
+ "wapi_sm_set_header": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_set_own_addr": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 0,
+  "both_ways_if_dropped": 0,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_set_param": {
+  "cases": 16,
+  "impossible_cases": 0,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_wpi_calc_mic": {
+  "cases": 12,
+  "impossible_cases": 0,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_wpi_crypt.part.0": {
+  "cases": 14,
+  "impossible_cases": 0,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_wpi_decrypt": {
+  "cases": 12,
+  "impossible_cases": 5,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_sm_wpi_encrypt": {
+  "cases": 12,
+  "impossible_cases": 5,
+  "credited_both_ways": 1,
+  "both_ways_if_dropped": 1,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_supplicant_key_neg_complete": {
+  "cases": 16,
+  "impossible_cases": 9,
+  "credited_both_ways": 4,
+  "both_ways_if_dropped": 4,
+  "losing_arms": [],
+  "argue": {}
+ },
+ "wapi_txcb": {
+  "cases": 17,
+  "impossible_cases": 2,
+  "credited_both_ways": 2,
+  "both_ways_if_dropped": 2,
+  "losing_arms": [],
+  "argue": {
+   "wapi_fp_8 (no set: table slot / not analysed)": 9,
+   "wapi_fp_4 (no set: table slot / not analysed)": 9
+  }
+ },
+ "wapi_unicast_1_3": {
+  "cases": 32,
+  "impossible_cases": 0,
+  "credited_both_ways": 11,
+  "both_ways_if_dropped": 11,
+  "losing_arms": [],
+  "argue": {
+   "wapi_fp_8 (no set: table slot / not analysed)": 16,
+   "key_derivation_hmac_sha256=0x1 (set [] + ['ENTRY', 'EXTERNAL:memcpy', 'INDIRECT@0x9a'])": 16,
+   "wapi_check_uskid.constprop.0.isra.0=0x1 (set ['0xffffffff'] + ['andi@0x2[andi a0,a0,-2]'])": 1,
+   "wapi_check_uskid.constprop.0.isra.0=0x0 (set ['0xffffffff'] + ['andi@0x2[andi a0,a0,-2]'])": 12,
+   "wapi_check_addid=0x1 (set ['0xffffffff'] + ['EXTERNAL:memcmp'])": 1,
+   "wapi_check_addid=0x0 (set ['0xffffffff'] + ['EXTERNAL:memcmp'])": 11,
+   "wapi_sm_asue_challenge=0x1 (set [] + ['ENTRY', 'INDIRECT@0x10', 'INDIRECT@0xb8'])": 9,
+   "wapi_fp_12 (no set: table slot / not analysed)": 9
+  }
+ },
+ "wapi_validate_pdu": {
+  "cases": 30,
+  "impossible_cases": 0,
+  "credited_both_ways": 6,
+  "both_ways_if_dropped": 6,
+  "losing_arms": [],
+  "argue": {
+   "osi_slot_176 (no set: table slot / not analysed)": 26
+  }
+ }
+}

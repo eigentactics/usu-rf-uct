@@ -724,7 +724,56 @@ checkouts on the pool host, and the receipts named no pool. The calibration foll
 - Two fresh runs of each pinned pool are byte-identical, and the grading host produces the same
   sha256.
 - Regraded with the pinned pools, both equal the ledger: 23/23, and 6/8 (the new case's outcome at
-  0x24 is not credited). **No lowerings, no raises.** Both receipts are re-recorded at the pinning
+  0x24 is not credited: that case sets the stored DTIM period, g_pm+11, to 0, which no writer stores after
+  pm_attach, so domain_label.py marks it beyond-domain and the grade rolls back its outcomes).
+  **No lowerings, no raises.** Both receipts are re-recorded at the pinning
   commit.
 
 Tier 2 adds `pm_handle_tbtt_interval` as a `case_search.py` sample (`oracle/case-pool-pins.json`).
+
+## libwapi stub audit (pilot): stub results and out-parameters (2026-12-19)
+
+The pilot of the cross-wave stub audit (coordinator plan, 2026-12-19). Does wave47 give its callee
+stubs only results the real callees can return, and does it model their writes through
+out-parameters? Evidence is in `libwapi-stubs/`.
+
+- **Step 1, return sets:** `tools/stub_retsets.py` derives the 36 direct callees' return sets
+  (`retsets.json`).
+- **Step 2, case values:** every generic wave47 case writes one value from {0, 1, 2, -1} into every
+  stub's result slot.
+- **Step 3, dependence:**
+  - `w47dyn.py` regrades each body with `--case-edges` and records, per retail case, every stub the
+    body called and the result it got.
+  - In 13 of the 42 bodies, in-domain cases consumed a result the callee cannot return. Examples:
+    1 or 2 from callees that return {0, -1}, or anything but 1 from `esp_wifi_auth_done_internal`.
+  - **No credited branch arm depends only on such cases** (`dependence-returns.json`), so nothing
+    is lowered.
+  - Values outside sets that carry markers are left to argue, not counted.
+- **Labels:** `wave47_callbacks.STUB_RETURNS` tables the 15 exact sets, and
+  `targets._w47_stub_domain` (as wave49's) labels such cases beyond domain, naming callee and value,
+  each with an in-domain twin. Regraded at bab267a0, all 42 bodies equal the ledger, and their
+  receipts are re-recorded.
+- **Step 4, out-parameters:** 19 direct calls reach callees with pointer out-parameters
+  (`out-parameters.json`). No stub writes them by default; 7 have opt-in models. Each callee is
+  classed deterministic (output fixed by its inputs) or free.
+  - Fill test (`w47outfill.py`, `analyse47out.py`): each of the 10 bodies with such calls is
+    regraded with the out-buffer filled with 0x00, 0xff and seeded random bytes after the call,
+    unless a model wrote it. An arm depends on the buffer if its reaching cases change with the fill.
+  - Only `wapi_unicast_1_3` has dependent credited arms (7): the BKID compare and everything after
+    it (`dependence-outparams-before.json`).
+  - Six were reached only through detail mode, whose key-derivation and MIC outputs were a
+    synthetic stand-in, not the real functions. One, the bad-USKID exit (0xea -> 0xec), was reached
+    only by a case whose stored BKID matched because the key-derivation stub wrote nothing.
+  - Fix (coordinator rulings 2026-12-19): detail mode now returns the real KD-HMAC-SHA256
+    (`wave47_callbacks.kd_hmac_sha256`; equal to retail in the emulator on the five real-HMAC
+    fixture cases, `kd-check.json`) and the real truncated HMAC-SHA256 MIC. The detail cases derive
+    the AP's BKID with it, and two new derived-BKID cases cover the USKID and ADDID rejections.
+  - After the fix, every dependent arm is reached by a case whose buffer is the real function of
+    its inputs (`dependence-outparams-after.json`). Regraded at 57f9fabd, all 42 bodies equal the
+    ledger: **no lowerings; libwapi stays complete.** 42 receipts are re-recorded.
+  - Rule going forward (every wave): a stand-in or other synthetic output earns credit only where
+    the fill test shows the arm does not depend on the buffer's value, or a real model reaches it.
+
+To regenerate, put `retsets.json` (as `w47-retsets.json`) and `w47dyn.py`'s per-body
+`*.calls.json`, `*.edges.json` and `*.receipt.json` under `libwapi-stubs/work/`, then run
+`analyse47.py`. `extract47.py` gives step 2's per-slot values.

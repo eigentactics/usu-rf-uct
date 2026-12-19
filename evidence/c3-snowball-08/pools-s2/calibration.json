@@ -25,7 +25,7 @@
    "pool_sha256": "c0fc66b0da1b9022aefe5693cd33e20c0b51ea33e7261d53e8858aee717afe95",
    "matches_host_local_copy": false,
    "host_local_copy_sha256": "e1a254032c6c564893e64e289c6e5b7cb4cff93a3fe4732aae2494030ca9aa74",
-   "regrade": "accepted, 6/8 both ways, 8 cases: equal to the ledger (the search counts 0x24 reached both ways, but the grade credits it one way: the new case's outcomes there do not count)"
+   "regrade": "accepted, 6/8 both ways, 8 cases: equal to the ledger. Site 0x24's second arm (0x24 -> 0x28) is reached only by the searched case (case 7), which domain_label.py marks beyond-domain: \"g_pm+11 (stored DTIM period) 0: no writer stores 0 after pm_attach (pm_attach/pm_stop store 1, pm_parse_beacon 1..255)\". The grade rolls its outcomes back, so 0x24 is credited one way (0x24 -> 0x52, cases 1 and 2); 0x28 stays one way. verify.py --case-edges on the grading host at the pinned pool."
   }
  },
  "reproducibility": "two fresh runs of each pinned pool byte-identical on the pool host, and the same sha256 on the grading host"
