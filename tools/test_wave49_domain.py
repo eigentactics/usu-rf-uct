@@ -77,7 +77,8 @@ for name in sorted(k for k, t in v.TARGETS.items() if t[3] == "wave49"):
             if lo < w49.ALLOC_END and lo + len(data) > w49.ALLOC_BASE:
                 in_alloc.append([name, i, hex(lo), len(data)])
 print(json.dumps(dict(total=total, cleared=cleared, labelled=labelled, in_alloc=in_alloc,
-                      beyond_osi=w49.BEYOND_OSI, stub_returns=w49.STUB_RETURNS)))
+                      beyond_osi=w49.BEYOND_OSI, stub_returns=w49.STUB_RETURNS,
+                      keep_real={k: sorted(v) for k, v in w49.KEEP_REAL.items()})))
 """
 
 UV = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4"]
@@ -131,7 +132,7 @@ class Wave49Domain(unittest.TestCase):
                 if why == FLAG_LABEL:
                     # targets._w49_stub_domain: g_change_ap is 0 in domain (PROOF-g_change_ap.md); only
                     # the bodies that read it label a set byte (coordinator, 2026-12-19)
-                    self.assertIn(n, ("sc_get_ssid_passwd", "sc_cmp_bssid_crc"))
+                    self.assertIn(n, ("sc_get_ssid_passwd", "sc_cmp_bssid_crc", "sc_recv_completed"))
                     stub_reasons.add(why)
                     continue
                 m = STUB_LABEL.fullmatch(why)
@@ -142,7 +143,8 @@ class Wave49Domain(unittest.TestCase):
                 # callee this body calls (C3 snowball 07 stub audit, tools/stub_retsets.py).
                 cb, value = m.group(1), int(m.group(2), 16)
                 self.assertIn(cb, self.scan["stub_returns"])
-                self.assertIn(cb, callers.get(n, []))
+                # the body's own stub calls and those of its real callees (wave49_callbacks.KEEP_REAL)
+                self.assertIn(cb, {c for m in (n, *self.scan["keep_real"].get(n, [])) for c in callers.get(m, [])})
                 self.assertNotIn(value, self.scan["stub_returns"][cb])
                 stub_reasons.add(why)
         self.assertLessEqual(pre_init, set(map(tuple, self.scan["cleared"])))

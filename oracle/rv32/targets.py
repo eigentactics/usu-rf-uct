@@ -303,13 +303,14 @@ def w49_pre_init_cases(name, base):
 SC_CHAINS = "sc_chains"  # stored libsmartconfig chain cases (sc_pipeline.py convert)
 
 
-def sc_chain_cases(name, base, arena):
+def sc_chain_cases(name, base, arena, only=None):
     """libsmartconfig cases captured on real chains of retail transitions (sc_pipeline.py;
     coordinator approval 2026-12-18): the body's entry state (arena + argument registers) at one
     invocation inside a stored chain, with the archive callees' stub results set to what the real
     callees returned there. The arena is the body's base case plus a stored diff; it must hash to
     the capture's sha256 or loading fails. Tier 2 (tools/check-case-pools.sh) replays every chain.
-    Not passed through _w49_domain: the OS adapter and log slot are the chain's real ones."""
+    Not passed through _w49_domain: the OS adapter and log slot are the chain's real ones.
+    only: a predicate on the stored case entry (e.g. w49_recv_header_cases' "header_base")."""
     import hashlib
     import json
     from pathlib import Path
@@ -319,6 +320,8 @@ def sc_chain_cases(name, base, arena):
         return
     base_args, base_mem = base[0]
     for c in json.loads(path.read_text())["cases"]:
+        if only is not None and not only(c):
+            continue
         mem = bytearray(bytes(base_mem))
         for off, data in c["arena_diff"]:
             o, d = int(off, 16), bytes.fromhex(data)
@@ -333,6 +336,61 @@ def sc_chain_cases(name, base, arena):
 
 _W49_HELD = {"sc_get_ssid_passwd": (24, 25)}
 
+# sc_ciper_type_transfer's results (sc_esptouch_v2.o: its 6-byte table 0, 1, 1, 2, 3, 4, else 255),
+# the values sc_add_bss stores at a scan node's +48 and +49.
+_W49_CIPHER = frozenset({0, 1, 2, 3, 4, 255})
+LIST_REPAIRED = "w49_list_repaired"   # attribute on a case memory whose scan list was emptied
+
+
+def _w49_scan_list_problem(mem, arena):
+    """Why the scan list reachable from pAPListHead in case memory `mem` is not one sc_add_bss
+    builds (sc_sniffer.o: nodes linked through +88, next 0 on append, +48/+49 from
+    sc_ciper_type_transfer), or None when it is. A pAPListHead that is not a node in the arena is
+    not judged here (returns None)."""
+    import wave49_callbacks as w49
+    ok = lambda p: p % 4 == 0 and w49.ALLOC_END <= p - arena and p - arena + 92 <= len(mem)
+    head_off = w49.LAYOUT["pAPListHead"][1]
+    head = int.from_bytes(mem[head_off:head_off + 4], "little")
+    if not ok(head):
+        return None
+    seen, node = set(), int.from_bytes(mem[head - arena + 88:head - arena + 92], "little")
+    while node:
+        o = node - arena
+        if not ok(node):
+            return f"link {node:#x} is not a node in the arena outside the allocator window"
+        if node in seen:
+            return f"cycle at {node:#x}"
+        if len(seen) >= 32:
+            return "more than 32 nodes"
+        if mem[o + 48] not in _W49_CIPHER or mem[o + 49] not in _W49_CIPHER:
+            return f"node {node:#x} cipher types {mem[o + 48]}/{mem[o + 49]}"
+        seen.add(node)
+        node = int.from_bytes(mem[o + 88:o + 92], "little")
+    return None
+
+
+def _w49_scan_list_domain(item, arena):
+    """The scan list a real sc_cmp_bssid_crc walks (wave49_callbacks.KEEP_REAL). Fixture memory
+    fills pAPListHead's words like any other, so most base cases' "next" words are not links any
+    transition stores. When the list is not one sc_add_bss builds (_w49_scan_list_problem), the
+    case's list is emptied (the head's +88 set to 0): the state before any scan result arrives
+    (coordinator approval 2026-12-19). The repaired memory carries LIST_REPAIRED ("list repaired:
+    <reason>"), so no repair is silent."""
+    args, memory = item
+    mem = bytes(memory)
+    why = _w49_scan_list_problem(mem, arena)
+    if why is None:
+        return item
+    import wave49_callbacks as w49
+    head = int.from_bytes(mem[w49.LAYOUT["pAPListHead"][1]:][:4], "little")
+    out = bytearray(mem)
+    out[head - arena + 88:head - arena + 92] = bytes(4)
+    cls = CaseMemory if type(memory) in (bytes, bytearray) else type(memory)
+    repaired = cls(bytes(out))
+    repaired.__dict__.update(getattr(memory, "__dict__", {}))
+    setattr(repaired, LIST_REPAIRED, f"list repaired: {why}")
+    return args, repaired
+
 
 def _w49_stub_domain(name, arena):
     """Label a wave49 case beyond domain when its body calls a stub whose result in the case is not
@@ -344,7 +402,9 @@ def _w49_stub_domain(name, arena):
     from pathlib import Path
     import domain_label
     import wave49_callbacks as w49
-    called = json.loads((Path(__file__).resolve().parent / "w49_stub_callers.json").read_text()).get(name, [])
+    callers = json.loads((Path(__file__).resolve().parent / "w49_stub_callers.json").read_text())
+    # A real callee's own stub calls (wave49_callbacks.KEEP_REAL) run inside the target too.
+    called = sorted({cb for n in (name, *sorted(w49.KEEP_REAL.get(name, ()))) for cb in callers.get(n, [])})
     checks = [(cb, w49.RET_MAP[cb] - arena) for cb in called if cb in w49.STUB_RETURNS]
 
     twins = []
@@ -356,7 +416,7 @@ def _w49_stub_domain(name, arena):
     # sc_recv_completed 0x3ce, is in the block review 29 approved unreachable (band mode 3), and its
     # other store (sc_get_ssid_passwd 0x4ca) writes 0 (PROOF-g_change_ap.md). Only these bodies read
     # it; a fixture-filled non-zero byte is labelled, with a cleared twin (coordinator 2026-12-19).
-    flag_reader = name in ("sc_get_ssid_passwd", "sc_cmp_bssid_crc")
+    flag_reader = name in ("sc_get_ssid_passwd", "sc_cmp_bssid_crc") or "sc_cmp_bssid_crc" in w49.KEEP_REAL.get(name, ())
     flag_off = w49.LAYOUT["g_change_ap"][1]
 
     def band_off(memory):
@@ -364,7 +424,11 @@ def _w49_stub_domain(name, arena):
         off = ptr - arena + 1480
         return off if 0 <= off <= len(memory) - 4 else None
 
+    list_walker = "sc_cmp_bssid_crc" in w49.KEEP_REAL.get(name, ())
+
     def label(item):
+        if list_walker:
+            item = _w49_scan_list_domain(item, arena)
         args, memory = item
         if not (checks or band_reader or flag_reader) or domain_label.reason_of(memory):
             return item
@@ -386,7 +450,10 @@ def _w49_stub_domain(name, arena):
             mem[boff:boff + 4] = (1).to_bytes(4, "little")
         if flag:
             mem[flag_off] = 0
-        twins.append((args, CaseMemory(bytes(mem))))
+        twin = CaseMemory(bytes(mem))
+        if getattr(memory, LIST_REPAIRED, None):
+            setattr(twin, LIST_REPAIRED, getattr(memory, LIST_REPAIRED))
+        twins.append((args, twin))
         if not bad and band == 1:
             return args, domain_label.label(memory, "band-mode flag (g_change_ap) set only for band AUTO; "
                                                     "out of domain on C3, review 29 (PROOF-g_change_ap.md)")
@@ -602,6 +669,112 @@ def w49_received_header_cases(name, base, arena):
             elif change == "wrong":
                 mem[group[0]] ^= 1
             yield args, CaseMemory(bytes(mem))
+
+
+def _w49_header_bytes(mem, tab, a0):
+    """The six header bytes b40..b45 sc_decode_data.part.0 (a1 = 1, a3 = 0) assembles from group
+    1 of the argument's table: bit j of byte i is bit 5 - i of entry j + 1's data word."""
+    out = [0] * 6
+    for j in range(8):
+        o = tab + 40 + 4 * (312 * a0 + 1 + j)
+        word = int.from_bytes(mem[o:o + 2], "little")
+        for i in range(6):
+            out[i] |= ((word >> (5 - i)) & 1) << j
+    return bytes(out)
+
+
+def _w49_put_header(mem, tab, a0, head):
+    for j in range(8):
+        o = tab + 40 + 4 * (312 * a0 + 1 + j)
+        word = int.from_bytes(mem[o:o + 2], "little") & ~0x3f
+        for i in range(6):
+            word |= ((head[i] >> j) & 1) << (5 - i)
+        mem[o:o + 2] = word.to_bytes(2, "little")
+
+
+def _w49_cmp_candidate(mem, tab, arena, crc):
+    """Selection only: a scan node whose BSSID CRC-8 is `crc` and whose +49 (group cipher type) is
+    the table's +0xaed, so the real sc_cmp_bssid_crc can return a node for this header."""
+    import wave49_callbacks as w49
+    off = w49.LAYOUT["pAPListHead"][1]
+    head = int.from_bytes(mem[off:off + 4], "little") - arena
+    node = int.from_bytes(mem[head + 88:head + 92], "little") if 0 <= head < len(mem) - 92 else 0
+    for _ in range(32):
+        o = node - arena
+        if not node or not 0 <= o < len(mem) - 92:
+            return False
+        if w49._crc8_maxim(bytes(mem[o:o + 6])) == crc and mem[o + 49] == mem[tab + 0xaed]:
+            return True
+        node = int.from_bytes(mem[o + 88:o + 92], "little")
+    return False
+
+
+def w49_recv_header_bases(name, base, arena, per_kind=2):
+    """Indices of the stored chain cases w49_recv_header_cases uses as bases (sc_pipeline.py
+    mark-header-bases writes "header_base" on them, and prune keeps them): stored cases whose header
+    is still to be decoded (cfg+0xa38 = 0) and whose group 1 is complete (eight non-zero counts,
+    the +0x56 loop), up to `per_kind` for each stored-BSSID kind (zero or not) and log flag
+    (SnifGlob+24 is 1 or not); a zero-BSSID base also needs a scan node sc_cmp_bssid_crc can match
+    (_w49_cmp_candidate)."""
+    import wave49_callbacks as w49
+    cd = w49.LAYOUT["g_config_data"][1]
+    log = w49.LAYOUT["SnifGlob"][1] + 24
+    taken, out = {}, []
+    for i, (args, memory) in enumerate(sc_chain_cases(name, base, arena)):
+        a0 = args[0] & 0xffffffff
+        mem = bytes(memory)
+        tab = int.from_bytes(mem[cd:cd + 4], "little") - arena
+        if a0 not in (0, 1) or mem[tab + 0xa38] != 0:
+            continue
+        if any(mem[tab + 42 + 4 * (312 * a0 + k)] == 0 for k in range(1, 9)):
+            continue
+        zero = mem[tab + 0xaee:tab + 0xaf4] == bytes(6)
+        if zero and not _w49_cmp_candidate(mem, tab, arena, _w49_header_bytes(mem, tab, a0)[3]):
+            continue
+        kind = (zero, mem[log] == 1)
+        if taken.get(kind, 0) >= per_kind:
+            continue
+        taken[kind] = taken.get(kind, 0) + 1
+        out.append(i)
+    return out
+
+
+def w49_recv_header_cases(name, base, arena):
+    """sc_recv_completed over a received header the phone did not send as the sender would (C3
+    snowball 07, coordinator 2026-12-19). The header bytes are received bytes, in domain at every
+    value. Bases are the body's stored chain cases marked "header_base" (w49_recv_header_bases;
+    sc_chain_cases: real chains, the scan list and lock state as retail built them; a zero stored
+    BSSID there comes from a peer beaconing as 00:00:00:00:00:00, sc_pipeline.cmp_bssid_records).
+    Each base gives these cases, rewriting only the low six bits of group 1's eight data words
+    (sc_decode_data.part.0 reads only those; bit 6 stays, as sc_data_frame requires), with b43
+    (the BSSID CRC sc_cmp_bssid_crc is called with) unchanged:
+      1. b45 is not the CRC-8 of b40..b44 (bit 0 flipped);
+      2. band field (b44 >> 1) & 3 = 2, CRC correct;
+      3. band field 3, CRC correct;
+      4. b41 & 0x7f = 65 (> 64), CRC correct;
+      5. b42 & 0x7f = 65, CRC correct;
+      6. b40 & 0x7f = 0 (outside 1..32), CRC correct."""
+    import wave49_callbacks as w49
+    if name != "sc_recv_completed":
+        return
+    cd = w49.LAYOUT["g_config_data"][1]
+    for args, memory in sc_chain_cases(name, base, arena, only=lambda c: c.get("header_base")):
+        a0 = args[0] & 0xffffffff
+        mem = bytearray(memory)
+        tab = int.from_bytes(mem[cd:cd + 4], "little") - arena
+        head = _w49_header_bytes(mem, tab, a0)
+        crc = lambda h: h[:5] + bytes([w49._crc8_maxim(h[:5])])
+        variants = [head[:5] + bytes([w49._crc8_maxim(head[:5]) ^ 1]),
+                    crc(head[:4] + bytes([(head[4] & 0xf9) | 2 << 1])),
+                    crc(head[:4] + bytes([(head[4] & 0xf9) | 3 << 1])),
+                    crc(head[:1] + bytes([(head[1] & 0x80) | 65]) + head[2:5]),
+                    crc(head[:2] + bytes([(head[2] & 0x80) | 65]) + head[3:5]),
+                    crc(bytes([head[0] & 0x80]) + head[1:5])]
+        for h in variants:
+            out = bytearray(mem)
+            _w49_put_header(out, tab, a0, h)
+            assert _w49_header_bytes(out, tab, a0) == h
+            yield args, CaseMemory(bytes(out))
 
 
 def _family_cases(fam, *args):
@@ -869,6 +1042,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
             yield from map(stub, w49_ht40_ctrl_cases(name, base))
             yield from map(stub, w49_received_table_cases(name, base, arena))
             yield from map(stub, w49_received_header_cases(name, base, arena))
+            yield from map(stub, w49_recv_header_cases(name, base, arena))
             yield from map(stub, sc_chain_cases(name, base, arena))
             yield from stub.twins   # in-domain twins of the out-of-table cases above
         else:

@@ -4,7 +4,9 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # The AirKiss lock flag is 0 or 1: KISS_Deal_with_ht20 0x79a
 
-Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Draft for independent review. Archives:
+Author: C3 snowball 07 lane (claude/c3-coex), 2026-12-19. Approved in independent review 38
+(`../infeasible-review-38/`); revision 2 adds its two required amendments (§3 bounds, §5
+concurrency) and its corrections. Archives:
 the pinned C3 archives (`sdk/c3-radio-archives.sha256`). Offsets are from the named function, all in
 `libsmartconfig.a` `sc_airkiss.o`.
 
@@ -56,12 +58,25 @@ or a register derived from it, was followed:
 - `KISS_Find_channel_direct` 0x184: `sb zero,24(s0)`. **Stores 0.** Its other stores through s0:
   +20, +22 (a halfword: bytes 22..23) and 6-byte `memcpy` to +5 and +11.
 - `KISS_Deal_with_ht20`: every store with base g is at +0 (word), +18, +26, +28, +30, +32, +34,
-  +68, +70..+88 (none covers +24). Its bulk writes into g: `memset`/`memcpy` at g+35 (the stored
-  SSID, 0x642/0x65a), at g+90+len+1 (0xc4), and `memset(g+70, 0, 8)` (0x41a). The others write the
-  stack.
+  +68, +70..+88 (none covers +24). Its bulk writes into g, all above +24 and inside the 216-byte
+  object:
+  - `memset`/`memcpy` of the stored SSID at g+35 (0x642/0x65a), length `strlen` of a scan node's
+    SSID. `sc_add_bss` copies exactly 32 bytes into the 92-byte calloc'd node at +51, so the node's
+    +83 stays 0 and the length is at most 32 (g+35..g+66). Nothing writes g+67, so `strlen(g+35)`
+    is at most 32 as well;
+  - the 0xc4 `memcpy` to g+91+g[78] of `strlen(g+35)` ≤ 32 bytes. g[78] ≤ 64 is enforced at 0x54e
+    before state 3 or 4 can be entered, so the copy ends at or below g+186;
+  - `memset(g+70, 0, 8)`, the tail call at 0x420 (a0 = g+70 at 0x3fc).
+  The other calls write the stack.
 - `KISS_Get_sequ_data`: stores with base g at +0, +30, +32, +198, +210, `memmove`/`memset` at
-  +188 and +200 (10 bytes each), and byte stores at g+90+4k..g+93+4k, where k is an unsigned
-  halfword (`lhu`), a right-shifted halfword (`srli`), or `andi 127` of one: never negative.
+  +188 and +200 (10 bytes each), and byte stores at g+90+4i..g+93+4i with i = g[190] & 127. The
+  gate at 0x110 bounds i ≤ 25 (g[18] ≤ 25, g[88] in {0, 1}); the 16-bit shift test that follows
+  bounds i ≤ 15, so these stores lie in g+90..g+153.
+- The `pAKGuideGlob` table stores (`KISS_Find_channel_direct` +2·cnt, `KISS_Find_channel_trans`
+  +8+2·cnt) have cnt in {0, 1}: every path that does not fault resets the count
+  (`PROOF-KISS_Find_channel_trans-count.md`). They stay inside that object's 34 bytes.
+
+So no write runs off another object into a g's +24.
 
 `KISS_Find_channel_trans` also stores at +24 (0x19c, 0x2fa), but through `pAKGuideGlob`
 (`.LANCHOR0`), a different object; it never loads `pAkTrans` or `pAkDiret`.
@@ -86,15 +101,43 @@ So g+24 holds 0 or 1.
 ## 4. The pinned branch
 
 With g+24 in {0, 1}, 0x666 sends only the value 1 to 0x79a, and `bne a5,s7` with s7 = 1 never
-branches. `tools/pinned_cfg.py sc_airkiss.o KISS_Deal_with_ht20 79a:fall` (with `RD_TOOLS` as in `PROOF-g_change_ap.md`) lists no other
-unreachable site.
+branches. The tracked `tools/pinned_cfg.py` (`RD_TOOLS` =
+`evidence/c3-snowball-07/smartconfig/logguards/tools/review-05`):
 
-## 5. Assumptions
+    python3 tools/pinned_cfg.py sc_airkiss.o KISS_Deal_with_ht20 79a:fall
 
+lists no site other than 0x79a: 0x7b8 is still reached from 0x678 and 0x7ac (review 38 checked
+this independently).
+
+## 5. Concurrency and assumptions
+
+g cannot be freed or reused while a `KISS_Deal_with_ht20` call holds it. Only
+`KISS_Free_Glob_Trans` and `KISS_Free_Glob_Diret` free the objects (both called from
+`esp_smartconfig_stop_local`), and each stores NULL. Reallocation happens only in `Init_Glob_*`
+(calloc, so +24 = 0). Every code path that reaches these functions or `KISS_Deal_with_ht20` runs on
+the Wi-Fi task:
+- start, stop, restart and the channel timer go through `esp_wifi_ipc_internal` to
+  `ieee80211_ioctl`, which runs the request inline when `current_task_is_wifi_task()` is true and
+  otherwise posts it to the Wi-Fi task with `pp_post(6, ...)`;
+- `sc_PackCallback`, the promiscuous RX callback, is called from `ppTask` (`ppTask` →
+  `ppProcessRxPktHdr` → the callback that `ppRegisterPromisRxCallback` stores).
+So no free interleaves with an ht20 call already running, and ht20 calls nothing that frees g.
+A free and re-calloc between two calls yields +24 = 0, then 1 at 0xb8 before the object's state
+becomes 1 (0xee); state 2 is reachable only from state 1.
+
+Assumptions:
+- The Wi-Fi task that `ieee80211_ioctl` tests for is the `ppTask` that `ic_create_wifi_task`
+  creates. This is the standard ESP-IDF architecture; review 38 did not trace the handle store byte
+  by byte.
+- This proof's serialisation premise, that smartconfig's callbacks and handlers run only on the
+  Wi-Fi task (ppTask), holds in domain. One path runs smartconfig scan code on another task: the
+  OBSS-scan timer `cnx_obss_scan_timeout`, an esp_timer callback gated by `g_ic`+572 bit 0, which
+  only `esp_wifi_internal_ioctl(WIFI_IOCTL_SET_STA_HT2040_COEX)` sets from `esp_private/wifi.h`.
+  Private headers are not public API, so that path is out of domain (coordinator ruling,
+  2026-12-19; `PROOF-sc_wifi_scan_done-list.md` §3).
 - The pinned default `osi_funcs` (`calloc` zeroes; per the domain rule for `wifi_init_config_t`).
-- The writer set is the anchor-aware scan of §2 with every address register followed (§3). A write
-  that reaches g only by running past the end of another object is not a writer here; that would be
-  a defect of its own.
+- The writer set is the anchor-aware scan of §2 with every address register followed (§3), and
+  every bulk or computed write into these objects is bounded above (§3).
 - No other lock-flag value is reachable through the fixture: wave49 case memory that fills g+24
   with another value has no in-domain writer.
 
