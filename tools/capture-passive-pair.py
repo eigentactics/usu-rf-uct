@@ -469,6 +469,8 @@ class HostActions:
       csa, csa-back hostapd channel switch announcement to the rig's second channel and back
                     (security_ap.csa_channel; candidates-03, wpa2-hostapd profile)
       wps-pbc, wps-cancel  hostapd's internal WPS registrar: push button, then cancel
+      beacon-pause      hostapd stop_ap, at most 3 s, update_beacon (disable/enable if that fails);
+                        needs a hostapd profile (wpa2-plain; C3 libpp power-save round)
     hostapd actions are skipped (and logged) on the default NetworkManager AP.
 
     Any other action that does not complete (a helper exiting non-zero, a missing helper, a bad
@@ -522,6 +524,29 @@ class HostActions:
                 self._note(f"{action} {peer}: exit {result.returncode}\n{result.stdout.strip()}")
                 if result.returncode:
                     self._fail(f"{action}: exit {result.returncode}")
+            elif action == "beacon-pause":
+                # The test AP stops beaconing for up to 3 s, then resumes (C3 libpp power-save round):
+                # hostapd stop_ap, then update_beacon. If update_beacon does not restart the BSS, the
+                # fallback is disable/enable, which deauthenticates the board; the log says which ran.
+                if not self.hostapd:
+                    self._fail("beacon-pause: needs a hostapd profile")
+                    return
+                seconds = min(float(options.get("seconds", 2)), 3)
+                status, text = self.hostapd.cli("stop_ap")
+                self._note(f"beacon-pause stop_ap: exit {status} {text}")
+                if status:
+                    self._fail(f"beacon-pause: stop_ap exit {status}")
+                    return
+                time.sleep(seconds)
+                status, text = self.hostapd.cli("update_beacon")
+                self._note(f"beacon-pause update_beacon: exit {status} {text}")
+                if status:
+                    status, text = self.hostapd.cli("disable")
+                    self._note(f"beacon-pause fallback disable: exit {status} {text}")
+                    status, text = self.hostapd.cli("enable")
+                    self._note(f"beacon-pause fallback enable: exit {status} {text}")
+                    if status:
+                        self._fail(f"beacon-pause: enable exit {status}")
             elif action in {"sa-query", "bss-tm", "bcast-deauth", "csa", "csa-back", "wps-pbc", "wps-cancel"}:
                 if not self.hostapd:
                     self._note(f"{action}: skipped, no hostapd profile")
@@ -697,6 +722,8 @@ def main():
     parser.add_argument("--security", default="transition",
                         choices=("open", "wpa2-ccmp", "transition", *security_ap.PROFILES),
                         help="test AP security; the security_ap.py profiles run hostapd instead of NetworkManager")
+    parser.add_argument("--ap-dtim", type=int, default=None,
+                        help="DTIM period of a security_ap.py hostapd AP (1-10; hostapd's default 2 when omitted)")
     parser.add_argument("--ssid", default="C3-Prime-Oracle")
     parser.add_argument("--hidden", action="store_true", help="suppress the SSID in AP beacons")
     parser.add_argument("--psk", default=os.environ.get("C3_AP_PSK") or None,
@@ -737,6 +764,8 @@ def main():
         parser.error("--softap-client needs --probe-ssid and --probe-psk (or C3_PROBE_SSID/C3_PROBE_PSK)")
     if args.soak_seconds and args.soak_seconds < 30:
         parser.error("--soak-seconds must be at least 30 when supplied")
+    if args.ap_dtim is not None and (args.security not in security_ap.PROFILES or not 1 <= args.ap_dtim <= 10):
+        parser.error("--ap-dtim needs a security_ap.py hostapd profile and a period of 1-10")
     order = ["retail", "mixed", "source"]
     if args.source_first:
         order.reverse()
@@ -774,7 +803,7 @@ def main():
                 if args.security in security_ap.PROFILES:
                     clear_stale_profiles(args.interface)
                     hostapd = security_ap.SecurityAP(stack, args.security, args.interface, args.channel, args.ssid,
-                                                     BSSID, args.psk, args.output, RigError)
+                                                     BSSID, args.psk, args.output, RigError, args.ap_dtim)
                     ap = HostapdAP(hostapd)
                 else:
                     ap = NetworkManagerAP(add_access_point(stack, args.interface, args.channel, args.security,

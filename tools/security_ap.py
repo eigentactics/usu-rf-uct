@@ -12,6 +12,9 @@ profiles run one hostapd BSS on the same card, SSID, BSSID and channel instead:
   wpa2-hostapd         WPA-PSK and WPA-EAP on one BSS, no PMF (fixtures/candidates-03): hostapd's
                        internal EAP server (PEAP/TTLS-MSCHAPv2, a throwaway self-signed certificate
                        made per run) and internal WPS registrar (push button), plus CSA from cli()
+  wpa2-plain           WPA-PSK/CCMP only, no PMF, no EAP or WPS: the default NetworkManager AP's security
+                       on hostapd, for host-side beacon control (stop_ap/update_beacon) and a DTIM
+                       period (C3 libpp power-save round, evidence/c3-snowball-08)
 
 The card is taken from NetworkManager for the AP's lifetime, as owe_pair.py does for its
 spare card. stop()/start() hand it back and forth so the SoftAP client phase can join the
@@ -26,7 +29,7 @@ import time
 
 import owe_pair
 
-PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd")
+PROFILES = ("wpa3-transition-pmf", "wpa3-sae", "owe", "wpa2-hostapd", "wpa2-plain")
 PROCESS_TAG = "c3-security-hostapd"
 CTRL_DIR = "/run/c3-security-hostapd"
 
@@ -35,6 +38,7 @@ KEY_MGMT = {
     "wpa3-sae": "SAE",
     "owe": "OWE",
     "wpa2-hostapd": "WPA-PSK WPA-EAP",
+    "wpa2-plain": "WPA-PSK",
 }
 # The candidates-03 PEAP/TTLS test account (not a secret: the BSS is the rig's own isolated net).
 EAP_USERS = ('"c3cand3" PEAP,TTLS\n"anonymous" PEAP,TTLS\n'
@@ -61,9 +65,11 @@ def csa_channel(home):
     return 1 if home == 6 else 6
 
 
-def config_text(profile, interface, channel, ssid, psk, eap=None):
+def config_text(profile, interface, channel, ssid, psk, eap=None, dtim=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown security profile {profile}")
+    if dtim is not None and not 1 <= int(dtim) <= 10:
+        raise ValueError(f"DTIM period {dtim} outside 1..10")
     lines = [
         f"# {PROCESS_TAG}: generated per run, see tools/security_ap.py",
         f"interface={interface}",
@@ -75,6 +81,7 @@ def config_text(profile, interface, channel, ssid, psk, eap=None):
         "ieee80211n=1",
         "wmm_enabled=1",
         "beacon_int=100",
+        *([f"dtim_period={int(dtim)}"] if dtim is not None else []),
         f"ssid={ssid}",
         "ignore_broadcast_ssid=0",
         "wpa=2",
@@ -90,6 +97,10 @@ def config_text(profile, interface, channel, ssid, psk, eap=None):
             f"ca_cert={cert}", f"server_cert={cert}", f"private_key={key}",
             "wps_state=2", "config_methods=push_button", "device_name=C3 rig AP",
         ]) + "\n"
+    if profile == "wpa2-plain":
+        if not psk:
+            raise ValueError(f"{profile} needs a passphrase")
+        return "\n".join(lines + [f"wpa_passphrase={psk}"]) + "\n"
     lines += ["group_mgmt_cipher=AES-128-CMAC", "ieee80211w=2"]
     if profile != "owe":
         if not psk:
@@ -101,12 +112,13 @@ def config_text(profile, interface, channel, ssid, psk, eap=None):
 class SecurityAP:
     """One hostapd BSS on the rig's primary card; the caller holds the interface lock."""
 
-    def __init__(self, stack, profile, interface, channel, ssid, bssid, psk, directory, rig_error=RuntimeError):
+    def __init__(self, stack, profile, interface, channel, ssid, bssid, psk, directory, rig_error=RuntimeError,
+                 dtim=None):
         self.profile, self.interface, self.channel = profile, interface, channel
         self.ssid, self.bssid, self.directory, self.rig_error = ssid, bssid.lower(), directory, rig_error
         self.conf = directory / f"{PROCESS_TAG}-{interface}.conf"
         eap = eap_files(directory) if profile == "wpa2-hostapd" else None
-        self.conf.write_text(config_text(profile, interface, channel, ssid, psk, eap))
+        self.conf.write_text(config_text(profile, interface, channel, ssid, psk, eap, dtim))
         self.pidfile = directory / f"{PROCESS_TAG}-{interface}.pid"
         self.log_path = directory / "security-hostapd.log"
         self.process = None

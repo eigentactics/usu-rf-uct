@@ -96,6 +96,26 @@ JTAG_PLAIN_RUNS = {
     },
 }
 
+# Plain JTAG breakpoints name the linked symbol. A ledger key NAME@member whose body links under a
+# renamed symbol (a static the reconstruction renames to keep it apart from another object's static)
+# is listed here: linked symbol -> key. jtag_key() accepts the alias only when the entry's own source
+# file is named after the linked symbol, so the breakpointed address is that entry's body (fail closed).
+JTAG_LINK_NAMES = {
+    "lmac_offchan_in_progress": "offchan_in_progress@lmac.o",
+}
+
+
+def jtag_key(symbol, keys, entries):
+    """The ledger key a plain JTAG hit on SYMBOL (Wi-Fi family) is evidence for, or None."""
+    key = keys.get((symbol, "wifi"))
+    if key:
+        return key
+    alias = JTAG_LINK_NAMES.get(symbol)
+    if alias and Path(str(entries.get(alias, {}).get("source", ""))).stem == symbol:
+        return alias
+    return None
+
+
 # ROM-override reach files (rom_override.REACHED) and, per run label (the "caller_LABEL" key),
 # the flashed image's SHA-256, workload id and outcome as the fixture's README records them.
 # A run whose image hash the fixture does not record yields no observation (fail closed):
@@ -390,7 +410,7 @@ def collect(entries, root=ROOT, dates=None):
             continue
         _, runs = override_runs(report, registered)
         for symbol, row in report.get("reached", {}).items():
-            key = keys.get((symbol, "wifi"))
+            key = jtag_key(symbol, keys, entries)
             if not key:
                 continue
             for label, caller in row.items():

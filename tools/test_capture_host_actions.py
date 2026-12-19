@@ -72,6 +72,28 @@ class HostActionsTest(unittest.TestCase):
         self.assertEqual(run.call_count, 0)
         self.assertIn("skipped, no hostapd profile", self.log.read_text())
 
+    def test_beacon_pause_stops_then_updates_and_is_capped(self):
+        hostapd = mock.Mock(channel=1)
+        hostapd.cli.return_value = (0, "OK")
+        with mock.patch.object(cpp.time, "sleep") as sleep:
+            host, _ = self.run_line(f"CANDHOST beacon-pause peer={PEER} seconds=9", hostapd=hostapd)
+        self.assertEqual([c.args for c in hostapd.cli.call_args_list], [("stop_ap",), ("update_beacon",)])
+        sleep.assert_called_once_with(3)
+        self.assertEqual(host.failures, [])
+
+    def test_beacon_pause_falls_back_to_disable_enable(self):
+        hostapd = mock.Mock(channel=1)
+        hostapd.cli.side_effect = [(0, "OK"), (1, "FAIL"), (0, "OK"), (0, "OK")]
+        with mock.patch.object(cpp.time, "sleep"):
+            host, _ = self.run_line(f"CANDHOST beacon-pause peer={PEER} seconds=2", hostapd=hostapd)
+        self.assertEqual([c.args[0] for c in hostapd.cli.call_args_list], ["stop_ap", "update_beacon", "disable", "enable"])
+        self.assertEqual(host.failures, [])
+        self.assertIn("beacon-pause fallback disable", self.log.read_text())
+
+    def test_beacon_pause_without_hostapd_is_a_failure(self):
+        host, _ = self.run_line(f"CANDHOST beacon-pause peer={PEER} seconds=2")
+        self.assertEqual(host.failures, ["beacon-pause: needs a hostapd profile"])
+
     def test_failed_hostapd_cli_is_a_failure(self):
         hostapd = mock.Mock(channel=1)
         hostapd.cli.return_value = (1, "FAIL")

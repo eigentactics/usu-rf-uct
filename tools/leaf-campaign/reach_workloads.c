@@ -452,6 +452,54 @@ static esp_err_t reach_light_sleep(const uint8_t ap[6], const uint8_t mac[6])
     REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "ls ps none");
     return ESP_OK;
 }
+
+#ifdef C3_PS_WORKLOADS
+/* Coordinator-approved group A (libpp power save, 2026-12-19). The image is built with
+ * CONFIG_ESP_PHY_MAC_BB_PD, CONFIG_ESP_WIFI_SLP_BEACON_LOST_OPT and CONFIG_ESP_WIFI_BSS_MAX_IDLE_SUPPORT.
+ * Our own AP (hostapd wpa2-plain profile, DTIM 3) only: listen interval 3 under max modem sleep, an idle
+ * stretch past the keep-alive time, a host-side beacon pause of at most 3 s, then automatic light sleep
+ * at that listen interval. Lines that depend on radio timing are CANDINFO. */
+static esp_err_t reach_ps_join(const wifi_config_t *config, const char *what)
+{
+    REACH_CHECK(esp_wifi_disconnect(), "ps disconnect");
+    vTaskDelay(pdMS_TO_TICKS(500));
+    REACH_CHECK(esp_wifi_set_config(WIFI_IF_STA, (wifi_config_t *)config), "ps sta config");
+    return reach_reconnect(what);
+}
+
+static esp_err_t reach_ps_workloads(const wifi_config_t *station, const uint8_t ap[6], const uint8_t mac[6])
+{
+    wifi_config_t slow = *station;
+    slow.sta.listen_interval = 3;
+    ESP_RETURN_ON_ERROR(reach_ps_join(&slow, "ps reconnect listen 3"), "reach", "listen interval join");
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_MAX_MODEM), "ps max-modem");
+    vTaskDelay(pdMS_TO_TICKS(15000));  /* idle past the 10 s keep-alive time */
+    unsigned up = reach_uplink(ap, mac, 20, 1000, 200);
+    wifi_ap_record_t info;
+    printf("CANDINFO reach ps idle associated=%d uplink=%u\n", esp_wifi_sta_get_ap_info(&info) == ESP_OK, up);
+    reach_disconnected = false;
+    reach_host("beacon-pause", mac, 2);
+    vTaskDelay(pdMS_TO_TICKS(15000));
+    bool associated = esp_wifi_sta_get_ap_info(&info) == ESP_OK;
+    printf("CANDINFO reach ps beacon pause associated=%d disconnected=%d\n", associated, reach_disconnected);
+    if (!associated) {
+        ESP_RETURN_ON_ERROR(reach_reconnect("ps reconnect after pause"), "reach", "reconnect after pause");
+    }
+    esp_pm_config_t pm = {.max_freq_mhz = 160, .min_freq_mhz = 40, .light_sleep_enable = true};
+    printf("SLEEPWINDOW ms=%d\n", 12000 + 300);
+    fflush(stdout);
+    vTaskDelay(pdMS_TO_TICKS(50));
+    esp_err_t on = esp_pm_configure(&pm);
+    vTaskDelay(pdMS_TO_TICKS(12000));
+    pm.light_sleep_enable = false;
+    esp_err_t off = esp_pm_configure(&pm);
+    vTaskDelay(pdMS_TO_TICKS(REACH_USB_BACK_MS));
+    printf("CAND reach ps auto on err=0x%x off err=0x%x\n", (unsigned)on, (unsigned)off);
+    printf("CANDINFO reach ps auto associated=%d\n", esp_wifi_sta_get_ap_info(&info) == ESP_OK);
+    REACH_CHECK(esp_wifi_set_ps(WIFI_PS_NONE), "ps none");
+    return reach_ps_join(station, "ps reconnect default listen");
+}
+#endif
 #endif
 
 #ifdef C3_TARGETED_WORKLOADS
@@ -575,6 +623,11 @@ esp_err_t reach_sta_workloads(const wifi_config_t *station)
     REACH_CHECK(esp_event_handler_register(WIFI_EVENT, WIFI_EVENT_STA_DISCONNECTED, reach_on_event, NULL), "disconnected handler");
 #if defined(C3_LIGHT_SLEEP)
     esp_err_t err = reach_light_sleep(ap, mac);
+#ifdef C3_PS_WORKLOADS
+    if (err == ESP_OK) {
+        err = reach_ps_workloads(station, ap, mac);
+    }
+#endif
 #elif defined(C3_ESPNOW_SWEEP)
     esp_err_t err = reach_espnow_sweep();
     (void)ap;
