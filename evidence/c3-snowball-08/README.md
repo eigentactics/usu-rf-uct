@@ -659,3 +659,35 @@ an in-body branch at 0x52. The recorded check is the per-section one.
 The entries stay, because the oracle skips those out-of-body sites through them; they are relabelled
 "(x)"-only. The never-executed ratchet drops 1232 -> 1229. Regraded at 0793d266, all three are set
 strong by ledger_sync.
+
+## libphy: dispositions, A3 JTAG reach and E (2026-12-18)
+
+Open libphy bodies after group D: 28 in groups A-E. Coordinator rulings of 2026-12-18 throughout.
+
+Terminal dispositions (`libphy/dispositions.json`, 15 bodies):
+- rig-gap (6): g_phyFuns bodies installed only on the rev0 ROM path (`phy_get_romfunc_addr` +0x44);
+  the rig has no rev0 C3. Relocation search: `libphy/relocs.sh`, `relocs.out.txt`.
+- rom-internal-only (2), cert-test-only (1).
+- disabled-by-esp-idf (6 pll/rx-table tracking bodies): the gate flag (byte 0 of
+  `sdk_cfg_priv_opts_extend`, r_plf_funcs slot 61) starts at 01, but ESP-IDF clears it in
+  `esp_bt_controller_enable` before `btdm_controller_enable` posts message 9, the only message that
+  puts the controller task in the state that reaches the gate. `libphy/pll-track-scan.py` checks
+  every writer, poster and slot call in the 17 pinned archives and the ROM, with known positives.
+
+A3, the four naked ROM-bound trampolines that C3_COVERAGE cannot instrument:
+- JTAG hardware breakpoints on each trampoline and its C body (`tools/rom-override/README.md`), on the
+  A3 coverage round's image: `rom_set_chan_reg` (from `chip_v7_set_chan_misc`), `rom_bt_filter_reg`
+  and `rom_phy_ant_init` (from `rom_phy_reg_init`) reached. The markers equal the coverage round's.
+  Round: `libphy/a3-jtag-20261219T054435`; receipts use the new `jtag` method.
+- `rom_i2c_sar2_init_code` is the fallback for a zero ADC_SAR2_INITIAL_CODE. That register reads
+  0x678 on warm boots and 0x000 after power-on; the cold-boot measurement is still pending.
+
+E: `rom1_txpwr_cal_track` is ROM-bound only in `esp32c3.rom.eco7.ld`, so on this eco3 build it is
+plain C, and its callers are override bodies. The A3 coverage round (`libphy/a3-cov-20261219T032531`,
+C3-only marker baseline) reached it from `rom_wifi_track_tx_power` (itself from
+`phy_param_track_tot`). The old blocked-rom-equiv record is superseded
+(`libphy/dispositions-supersede-05.json`).
+
+Promoted candidate -> whole by `tools/reach_receipts.py promote`: `rom_set_chan_reg`,
+`rom_bt_filter_reg`, `rom_phy_ant_init` (jtag) and `rom1_txpwr_cal_track` (coverage). README recount:
+libphy 188 whole / 105 candidate; C3 2,645 / 5,676. Grades and strength are unchanged.

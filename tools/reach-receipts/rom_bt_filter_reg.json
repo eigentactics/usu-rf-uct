@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "rom_bt_filter_reg",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_reg.o",
+  "section": ".iram1",
+  "offset": 1126
+ },
+ "observations": [
+  {
+   "method": "jtag",
+   "image_sha256": "5c587f156ab85ba0bf5abbf316ccd6f83c075537db68e2805956672d39a8aa0b",
+   "caller": "rom_phy_reg_init",
+   "site": null,
+   "workload": "c3-snowball-08/libphy/a3-jtag-20261219T054435",
+   "result": "pass",
+   "date": "2026-12-18",
+   "evidence": "evidence/c3-snowball-08/libphy/a3-jtag-20261219T054435/reached.json"
+  }
+ ],
+ "observations_total": 1
+}
