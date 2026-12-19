@@ -1,0 +1,18 @@
+{
+ "order": [
+  "retail",
+  "source"
+ ],
+ "scenarios": {
+  "retail": {
+   "outcome": "inconclusive",
+   "detail": "host action failed: traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds"
+  },
+  "source": {
+   "outcome": "inconclusive",
+   "detail": "host action failed: traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds; traffic: Command '['sudo', '-n', '~/.cache/uv/environments-v2/capture-passive-pair-47405c807853a42f/bin/python3', '-I', '~/work/c3-snowball/tools/rig_traffic.py', 'send', '<redacted>', '<mac>', '1.0']' timed out after 30 seconds"
+  }
+ },
+ "rig_error": null,
+ "seconds": 362.0
+}

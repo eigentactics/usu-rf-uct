@@ -1,0 +1,18 @@
+{
+ "order": [
+  "retail",
+  "source"
+ ],
+ "scenarios": {
+  "retail": {
+   "outcome": "failed",
+   "detail": "diagnostic failed, see R4/capture/retail-serial.log"
+  },
+  "source": {
+   "outcome": "passed",
+   "detail": null
+  }
+ },
+ "rig_error": null,
+ "seconds": 157.0
+}

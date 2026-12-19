@@ -1,0 +1,692 @@
+{
+ "schema": "c3-libpp-candidate-reach/1",
+ "candidates": 371,
+ "linked_in_source_image": {
+  "R1": 119,
+  "R5": 118
+ },
+ "reached_by_any_image": [],
+ "linked_not_entered": [
+  "empty_func_p_pconfg_r_void",
+  "empty_func_p_pvoid_r_void",
+  "empty_func_p_u32_r_void",
+  "empty_func_p_u8_r_void",
+  "empty_func_p_u8_u8_float_float_pparams_r_void",
+  "empty_func_p_u8_u8_pu16_pfloat_r_void",
+  "empty_func_p_void_r_float",
+  "esf_buf_alloc_default_handler",
+  "esf_buf_alloc_dynamic_default_handler",
+  "esf_buf_recycle_default_handler",
+  "getle32",
+  "hal_ba_session_restore_by_hw_index",
+  "hal_crypto_is_key_valid",
+  "hal_crypto_mgmt_rx_enabled",
+  "hal_mac_enable_low_rate",
+  "hal_mac_fill_hwtxop",
+  "hal_mac_ftm_get_t3",
+  "hal_mac_is_low_rate_enabled",
+  "hal_mac_rx_set_base",
+  "hal_rx_enable_bssid_check",
+  "hal_set_sta_tbtt_ahead_time",
+  "hal_set_sta_tbtt_interval",
+  "ic_ebuf_recycle_tx",
+  "ic_get_keep_alive_time",
+  "ic_get_next_bcnoffset",
+  "ic_is_mgmt_hwdecr_enabled",
+  "ic_obtain_key",
+  "ic_reset_rx_ba",
+  "ic_rx_enable_bssid_check",
+  "ic_set_bssid",
+  "ic_update_trc_params",
+  "is_off_channel",
+  "lmacDiscardAgedMSDU",
+  "lmacProcessTxopQComplete",
+  "lmacProcessTxseckiderr",
+  "lmacReachLongLimit",
+  "lmacReachShortLimit",
+  "lmacReleaseTxopQueue",
+  "lmacRequestTxopQueue",
+  "lmacRxDone",
+  "lmacStopTransmit",
+  "lmac_record_txtime",
+  "lmac_update_tx_statistic",
+  "pm_beacon_misc_process",
+  "pm_beacon_monitor_tbtt_start",
+  "pm_beacon_monitor_tbtt_timeout",
+  "pm_beacon_monitor_tbtt_timeout_process",
+  "pm_coex_customized_wifi_time_slice",
+  "pm_coex_go_to_sleep",
+  "pm_connectionless_wake_window_timeout",
+  "pm_connectionless_wake_window_timeout_process",
+  "pm_disable_dream_timer",
+  "pm_enable_send_wake_null_on_channel",
+  "pm_enable_sleep_delay_timer",
+  "pm_get_keep_alive_time",
+  "pm_illegal_beacon_logger",
+  "pm_is_waked",
+  "pm_mac_sleep",
+  "pm_mac_wakeup",
+  "pm_noise_check_process",
+  "pm_on_probe_resp_rx",
+  "pm_on_tsf_timer",
+  "pm_pend_noise_check",
+  "pm_rx_data_process",
+  "pm_sleep",
+  "ppAssembleMicHdr",
+  "ppCalTkipMic",
+  "ppCalTxopDur",
+  "ppCheckTxQIdle",
+  "ppDirectRecycleAmpdu",
+  "ppGetTxQFirstAvail_Locked",
+  "ppRecycleAmpdu",
+  "ppResortTxAMPDU",
+  "ppTxFragmentProc",
+  "pp_default_event_handler",
+  "pp_delete_task_manually",
+  "pp_gettid",
+  "pp_timer_beacon_monitor_tbtt",
+  "pp_timer_connectionless_wake_window",
+  "pp_timer_noise_check",
+  "pp_timer_resample",
+  "pp_timer_tbtt",
+  "putle32",
+  "rc11BRate2SchedIdx",
+  "rc11GRate2SchedIdx",
+  "rcClearCurStat",
+  "rcGet11BHighestRateIdx",
+  "rcGet11GHighestRateIdx",
+  "rcGet11NHighestRateIdx",
+  "rcLoRaRate2SchedIdx",
+  "rssi_margin",
+  "trc_SetTxAmpduState",
+  "tsf_hal_get_counter_value",
+  "tsf_hal_get_time",
+  "wDev_GetNoiseFloor",
+  "wDev_Get_Next_BcnOffset",
+  "wDev_IndicateAmpdu",
+  "wDev_IndicateCtrlFrame",
+  "wDev_SnifferRxAmpdu",
+  "wDev_enable_low_rate",
+  "wDev_ftm_record_t1t4",
+  "wDev_ftm_record_t2t3",
+  "wDev_ftm_set_t1t4",
+  "wDev_record_ftm_data",
+  "wDev_record_ftm_data_local",
+  "wdev_bank_load",
+  "wdev_bank_store",
+  "wdev_csi_hw_bug_check",
+  "wdev_dump_rx_linked_list",
+  "wdev_is_data_in_rxlist",
+  "wdev_is_mgmt_hwdecr_enabled",
+  "wdev_mac_reg_load",
+  "wdev_mac_reg_store",
+  "wdev_mac_sleep",
+  "wdev_mac_special_reg_load",
+  "wdev_mac_special_reg_store",
+  "wdev_mac_wakeup",
+  "wdev_process_tsf_timer",
+  "xswap"
+ ],
+ "unlinked_no_reference": {
+  "dead": [
+   "DefFreqCalTimerCB",
+   "RC_GetAckRate",
+   "RC_GetRtsRate",
+   "RxNodeNum",
+   "SigSpaceFree",
+   "SigSpaceMalloc",
+   "TxNodeNum",
+   "dbg_ebuf_loc_show",
+   "dbg_his_lmac_eb_show",
+   "dbg_his_lmac_event_show",
+   "dbg_his_lmac_int_show",
+   "dbg_his_lmac_rx_show",
+   "dbg_his_lmac_tx_show",
+   "dbg_lmac_get_acs",
+   "dbg_perf_path_set",
+   "dbg_perf_path_show",
+   "dbg_perf_throughput_cal",
+   "emul_timeout",
+   "esp_wifi_internal_get_mib",
+   "esp_wifi_internal_get_rts",
+   "esp_wifi_internal_set_rts",
+   "esp_wifi_set_11b_tx_plcp",
+   "hal_crypto_get_using_key_idx",
+   "hal_disable_tsf_timer",
+   "hal_disable_tsf_timer_wakeup",
+   "hal_enable_sta_dump_beacon",
+   "hal_enable_tsf_timer",
+   "hal_enable_tsf_timer_wakeup",
+   "hal_get_sta_next_tbtt",
+   "hal_mac_clr_bssid",
+   "hal_mac_interrupt_clr_watchdog",
+   "hal_mac_is_txq_enabled",
+   "hal_mac_rx_get_end_info",
+   "hal_mac_rx_get_end_state",
+   "hal_mac_tsf_get_time",
+   "hal_now",
+   "hal_sniffer_rx_clr_statistics",
+   "hal_tsf_clear_soc_wakeup_request",
+   "hal_tsf_timer_get_target",
+   "hal_tsf_timer_set_target",
+   "ic_bb_check_noise_init",
+   "ic_get_80211_tx_rate_config",
+   "ic_get_G6M_sched",
+   "ic_get_rssi",
+   "ic_is_pure_sta",
+   "ic_pp_post",
+   "ic_tx_is_idle",
+   "lmacProcessLongFrameSuccess",
+   "lmacProcessShortFrameSuccess",
+   "lmacProcessTBSuccess",
+   "lmacProcessTxopSuccess",
+   "mac_rxbuf_disable",
+   "offchan_in_progress@lmac.o",
+   "pm_allow_to_enable_bcn_filter",
+   "pm_beacon_loss_info_clean",
+   "pm_beacon_loss_info_get",
+   "pm_clear_wakeup_signal",
+   "pm_get_beacon_duration",
+   "pm_get_idle_wait_time",
+   "pm_is_hw_beacon_filter_active",
+   "pm_parse_beacon_trace",
+   "pm_scan_lock",
+   "pm_scan_unlock",
+   "pm_try_scan_unlock",
+   "ppAdd2AMPDUTail",
+   "ppAddTimCount",
+   "ppDiscardMPDU",
+   "ppFetchTxQFirstAvail",
+   "ppMessageInQ",
+   "ppProcessWaitQ",
+   "ppRecycleTxBuf",
+   "ppRollBackTxQ",
+   "pp_can_cut_evt",
+   "pp_can_cut_sevt",
+   "pp_set_cut_evt",
+   "pp_set_cut_rx",
+   "pwr_hal_clear_intr_status",
+   "pwr_hal_clear_mac_modem_beacon_miss_intr_filter",
+   "pwr_hal_clear_mac_modem_rx_beacon_info",
+   "pwr_hal_clear_mac_modem_rx_beacon_miss_counter",
+   "pwr_hal_clear_mac_modem_rx_beacon_sleep_counter",
+   "pwr_hal_clear_mac_modem_state_wakeup_protect_signal",
+   "pwr_hal_get_intr_raw_signal",
+   "pwr_hal_get_intr_status",
+   "pwr_hal_get_mac_modem_beacon_miss_limit_exceeded_status",
+   "pwr_hal_get_mac_modem_rx_beacon_location_state",
+   "pwr_hal_get_mac_modem_rx_beacon_valid_state",
+   "pwr_hal_get_mac_modem_state_sleep_limit_exceeded_status",
+   "pwr_hal_get_tbtt_target",
+   "pwr_hal_reset_mac_beacon_memory_tag_start_offset",
+   "pwr_hal_set_beacon_filter_abort_disable",
+   "pwr_hal_set_beacon_filter_abort_enable",
+   "pwr_hal_set_beacon_filter_abort_length",
+   "pwr_hal_set_beacon_filter_broadcast_wakeup_disable",
+   "pwr_hal_set_beacon_filter_broadcast_wakeup_enable",
+   "pwr_hal_set_beacon_filter_disable",
+   "pwr_hal_set_beacon_filter_enable",
+   "pwr_hal_set_beacon_filter_force_dump_disable",
+   "pwr_hal_set_beacon_filter_force_dump_enable",
+   "pwr_hal_set_beacon_filter_force_dump_limit",
+   "pwr_hal_set_beacon_filter_force_sync_disable",
+   "pwr_hal_set_beacon_filter_force_sync_enable",
+   "pwr_hal_set_beacon_filter_force_sync_limit",
+   "pwr_hal_set_beacon_filter_frame_crc_state",
+   "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_disable",
+   "pwr_hal_set_beacon_filter_soc_wakeup_and_intr_enable",
+   "pwr_hal_set_beacon_filter_unicast_wakeup_disable",
+   "pwr_hal_set_beacon_filter_unicast_wakeup_enable",
+   "pwr_hal_set_lpclk_cycle_time",
+   "pwr_hal_set_lpclk_sync_disable",
+   "pwr_hal_set_lpclk_sync_enable",
+   "pwr_hal_set_mac_beacon_memory_tag_disable",
+   "pwr_hal_set_mac_beacon_memory_tag_enable",
+   "pwr_hal_set_mac_beacon_memory_tag_start_offset",
+   "pwr_hal_set_mac_modem_beacon_miss_intr_disable",
+   "pwr_hal_set_mac_modem_beacon_miss_intr_enable",
+   "pwr_hal_set_mac_modem_beacon_miss_limit",
+   "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_disable",
+   "pwr_hal_set_mac_modem_beacon_miss_limit_exceeded_wakeup_enable",
+   "pwr_hal_set_mac_modem_beacon_miss_timeout",
+   "pwr_hal_set_mac_modem_state_sleep_limit",
+   "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_disable",
+   "pwr_hal_set_mac_modem_state_sleep_limit_exceeded_wakeup_enable",
+   "pwr_hal_set_mac_modem_state_wakeup_protect_disable",
+   "pwr_hal_set_mac_modem_state_wakeup_protect_early_time",
+   "pwr_hal_set_mac_modem_state_wakeup_protect_enable",
+   "pwr_hal_set_mac_modem_tbtt_auto_period_disable",
+   "pwr_hal_set_mac_modem_tbtt_auto_period_enable",
+   "pwr_hal_set_mac_modem_tbtt_auto_period_interval",
+   "pwr_hal_set_modem_state_interface",
+   "pwr_hal_set_modem_state_rxend_exit_code",
+   "rc_get_mask",
+   "rc_get_sta_trc",
+   "rc_get_trc_default",
+   "rc_only_sta_trc",
+   "rotl",
+   "trc_NeedRTS",
+   "trc_isAmpduOn",
+   "trc_onDisconnect",
+   "trc_onScanDone",
+   "trc_onScanStart",
+   "tsf_hal_clear_mac_modem_rf_power_state",
+   "tsf_hal_clear_soc_wakeup_request",
+   "tsf_hal_get_mac_modem_rf_power_state",
+   "tsf_hal_get_timer_target",
+   "tsf_hal_is_tsf_enabled",
+   "tsf_hal_map_tbtt_target_to_rx_frame",
+   "tsf_hal_select_rx_start_default_tsf",
+   "tsf_hal_set_modem_close_rf_delay_cycles",
+   "tsf_hal_set_modem_wakeup_early_time",
+   "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_disable",
+   "tsf_hal_set_rx_beacon_abort_tsf_time_deviation_sync_enable",
+   "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_disable",
+   "tsf_hal_set_rx_beacon_fail_tsf_time_deviation_sync_enable",
+   "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_disable",
+   "tsf_hal_set_rx_beacon_success_tsf_time_deviation_sync_enable",
+   "tsf_hal_set_rx_control_timestamp_use_tsf_disable",
+   "tsf_hal_set_rx_control_timestamp_use_tsf_enable",
+   "tsf_hal_set_tbtt_disable",
+   "tsf_hal_set_tbtt_early_time",
+   "tsf_hal_set_tbtt_enable",
+   "tsf_hal_set_tbtt_interval",
+   "tsf_hal_set_tbtt_intr_disable",
+   "tsf_hal_set_tbtt_intr_enable",
+   "tsf_hal_set_tbtt_modem_wakeup_disable",
+   "tsf_hal_set_tbtt_modem_wakeup_enable",
+   "tsf_hal_set_tbtt_rf_ctrl_disable",
+   "tsf_hal_set_tbtt_rf_ctrl_enable",
+   "tsf_hal_set_tbtt_rf_ctrl_wait_cycles",
+   "tsf_hal_set_tbtt_soc_wakeup_disable",
+   "tsf_hal_set_tbtt_soc_wakeup_enable",
+   "tsf_hal_set_tbtt_start_time",
+   "tsf_hal_set_time",
+   "tsf_hal_set_timer_disable",
+   "tsf_hal_set_timer_enable",
+   "tsf_hal_set_timer_intr_disable",
+   "tsf_hal_set_timer_intr_enable",
+   "tsf_hal_set_timer_modem_wakeup_disable",
+   "tsf_hal_set_timer_modem_wakeup_enable",
+   "tsf_hal_set_timer_rf_ctrl_disable",
+   "tsf_hal_set_timer_rf_ctrl_enable",
+   "tsf_hal_set_timer_rf_ctrl_wait_cycles",
+   "tsf_hal_set_timer_soc_wakeup_disable",
+   "tsf_hal_set_timer_soc_wakeup_enable",
+   "tsf_hal_set_timer_target",
+   "tsf_hal_set_tsf_disable",
+   "tsf_hal_set_tsf_enable",
+   "tsf_hal_set_tsf_time_deviation",
+   "tsf_hal_set_tsf_time_deviation_sync_disable",
+   "tsf_hal_set_tsf_time_deviation_sync_enable",
+   "tsf_hal_unmap_tbtt_target_to_rx_frame",
+   "wDev_FetchFirstDesc",
+   "wDev_is_low_rate_enable",
+   "wdev_set_promis_misc_buf"
+  ],
+  "rom_elf_only": [
+   "hal_mac_rx_disable",
+   "hal_mac_rx_enable",
+   "hal_mac_rx_read_rxdscrlast"
+  ],
+  "esp_idf_mentions": {
+   "rotr": [
+    "./wpa_supplicant/src/crypto/aes_i.h"
+   ],
+   "wifi_pm_sleep_lock_acquire": [
+    "./esp_wifi/esp32/esp_adapter.c",
+    "./esp_wifi/esp32c2/esp_adapter.c",
+    "./esp_wifi/esp32c3/esp_adapter.c",
+    "./esp_wifi/esp32c5/esp_adapter.c",
+    "./esp_wifi/esp32c6/esp_adapter.c",
+    "./esp_wifi/esp32c61/esp_adapter.c",
+    "./esp_wifi/esp32p4/esp_adapter.c",
+    "./esp_wifi/esp32s2/esp_adapter.c",
+    "./esp_wifi/esp32s3/esp_adapter.c",
+    "./esp_wifi/esp32s31/esp_adapter.c",
+    "./esp_wifi/linker.lf",
+    "./esp_wifi/src/wifi_init.c"
+   ],
+   "wifi_pm_sleep_lock_release": [
+    "./esp_wifi/esp32/esp_adapter.c",
+    "./esp_wifi/esp32c2/esp_adapter.c",
+    "./esp_wifi/esp32c3/esp_adapter.c",
+    "./esp_wifi/esp32c5/esp_adapter.c",
+    "./esp_wifi/esp32c6/esp_adapter.c",
+    "./esp_wifi/esp32c61/esp_adapter.c",
+    "./esp_wifi/esp32p4/esp_adapter.c",
+    "./esp_wifi/esp32s2/esp_adapter.c",
+    "./esp_wifi/esp32s3/esp_adapter.c",
+    "./esp_wifi/esp32s31/esp_adapter.c",
+    "./esp_wifi/linker.lf",
+    "./esp_wifi/src/wifi_init.c"
+   ],
+   "esp_mesh_set_6m_rate": [
+    "./esp_wifi/include/esp_mesh_internal.h",
+    "./esp_wifi/remote/include/injected/esp_mesh_internal.h"
+   ],
+   "esp_wifi_enable_easy_fragment": [
+    "./esp_wifi/include/esp_private/wifi.h"
+   ],
+   "wifi_set_gpio_debug_cb": [
+    "./esp_coex/include/private/esp_coexist_debug.h",
+    "./esp_coex/src/coexist_debug.c"
+   ],
+   "wifi_gpio_debug_max_event_get": [
+    "./esp_coex/include/private/esp_coexist_debug.h",
+    "./esp_coex/src/coexist_debug.c"
+   ]
+  }
+ },
+ "unlinked_referenced_in_archives": {
+  "bb_intr_handl": [
+   [
+    "if_hwctrl.o",
+    "ic_bb_check_noise_init"
+   ]
+  ],
+  "dbg_lmac_diag_statis_dump": [
+   [
+    "pp_debug.o",
+    "dbg_lmac_statis_dump"
+   ]
+  ],
+  "dbg_lmac_hw_statis_dump": [
+   [
+    "pp_debug.o",
+    "dbg_lmac_statis_dump"
+   ]
+  ],
+  "dbg_lmac_ps_statis_dump": [
+   [
+    "pp_debug.o",
+    "dbg_lmac_statis_dump"
+   ]
+  ],
+  "dbg_lmac_rxtx_statis_dump": [
+   [
+    "pp_debug.o",
+    "dbg_lmac_statis_dump"
+   ]
+  ],
+  "dbg_lmac_statis_dump": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_statis_dump"
+   ]
+  ],
+  "esf_buf_statis_dump": [
+   [
+    "pp_debug.o",
+    "dbg_lmac_statis_dump"
+   ]
+  ],
+  "hal_agreement_clr_rx_ba": [
+   [
+    "if_hwctrl.o",
+    "ic_reset_rx_ba"
+   ]
+  ],
+  "hal_ba_session_restore": [
+   [
+    "wdev.o",
+    ".wifi0iram.7"
+   ]
+  ],
+  "hal_ba_session_store": [
+   [
+    "wdev.o",
+    ".wifi0iram.8"
+   ]
+  ],
+  "hal_beacon_ie_crc_get": [
+   [
+    "wdev.o",
+    ".wifi0iram.8"
+   ]
+  ],
+  "hal_beacon_ie_crc_set": [
+   [
+    "wdev.o",
+    ".wifi0iram.7"
+   ]
+  ],
+  "hal_disable_mac": [
+   [
+    "wdev.o",
+    ".wifi0iram.13"
+   ]
+  ],
+  "hal_enable_mac": [
+   [
+    "wdev.o",
+    ".wifi0iram.11"
+   ]
+  ],
+  "hal_rx_disable_bssid_check": [
+   [
+    "if_hwctrl.o",
+    "ic_rx_disable_bssid_check"
+   ]
+  ],
+  "ic_beacon_offset_set_rx_beacon_standard": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_beacon_offset_set_rx_beacon_standard"
+   ]
+  ],
+  "ic_register_ftm_callbacks": [
+   [
+    "ieee80211_ftm.o",
+    "ieee80211_ftm_attach"
+   ]
+  ],
+  "ic_register_pp_tx_done_cb": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_set_tx_done_cb"
+   ]
+  ],
+  "ic_rx_disable_bssid_check": [
+   [
+    "ieee80211_ftm.o",
+    "ftm_start_initiator_local"
+   ]
+  ],
+  "ic_set_bar_rate": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_config_11b_rate"
+   ]
+  ],
+  "ic_trc_update_def_rate": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_config_11b_rate"
+   ]
+  ],
+  "ic_update_tsf_tick_interval": [
+   [
+    "ieee80211_ioctl.o",
+    "wifi_update_tsf_tick_interval_process"
+   ]
+  ],
+  "pm_beacon_offset_configure": [
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_beacon_offset_get_average": [
+   [
+    "pm_beacon_offset.o",
+    ".wifislpiram.3"
+   ],
+   [
+    "pm_beacon_offset.o",
+    ".wifislpiram.4"
+   ],
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_beacon_offset_get_expect": [
+   [
+    "pm_beacon_offset.o",
+    ".wifislpiram.4"
+   ],
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_beacon_offset_get_params": [
+   [
+    "pm_beacon_offset.o",
+    ".wifislpiram.9"
+   ],
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_beacon_offset_get_rx_beacon_success_rate": [
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_check"
+   ],
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_beacon_offset_resample_timeout": [
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_init"
+   ]
+  ],
+  "pm_beacon_offset_resample_timeout_process": [
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_beacon_offset_set_rx_beacon_standard": [
+   [
+    "pm_beacon_offset.o",
+    "pm_beacon_offset_funcs_init"
+   ]
+  ],
+  "pm_coex_pwr_configure": [
+   [
+    "ieee80211_ioctl.o",
+    "wifi_coex_pwr_process"
+   ]
+  ],
+  "pm_is_dream": [
+   [
+    "mesh_sleep.o",
+    "esp_mesh_pm_tbtt_timeout_process"
+   ]
+  ],
+  "pm_mac_sleep_deinit": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_internal_set_mac_sleep"
+   ]
+  ],
+  "pm_mac_sleep_init": [
+   [
+    "ieee80211_api.o",
+    "esp_wifi_internal_set_mac_sleep"
+   ]
+  ],
+  "pm_tbtt_quick_wake_configure": [
+   [
+    "ieee80211_ioctl.o",
+    "wifi_tbtt_quick_wake_configure_process"
+   ]
+  ],
+  "pm_update_modem_sleep_default_params": [
+   [
+    "if_hwctrl.o",
+    "ic_update_modem_sleep_default_params"
+   ]
+  ],
+  "pm_update_tsf_tick_interval": [
+   [
+    "if_hwctrl.o",
+    "ic_update_tsf_tick_interval"
+   ]
+  ],
+  "ppRegisterTxDoneUserActionCallback": [
+   [
+    "if_hwctrl.o",
+    "ic_register_pp_tx_done_cb"
+   ]
+  ],
+  "ppSetBarRate": [
+   [
+    "if_hwctrl.o",
+    "ic_set_bar_rate"
+   ]
+  ],
+  "rcSetBarRate": [
+   [
+    "pp.o",
+    "ppSetBarRate"
+   ]
+  ],
+  "rc_get_G6M_sched": [
+   [
+    "if_hwctrl.o",
+    "ic_get_G6M_sched"
+   ]
+  ],
+  "trc_get_80211_tx_rate_config": [
+   [
+    "if_hwctrl.o",
+    "ic_get_80211_tx_rate_config"
+   ]
+  ],
+  "trc_update_def_rate": [
+   [
+    "if_hwctrl.o",
+    "ic_trc_update_def_rate"
+   ]
+  ],
+  "tsf_hal_set_counter_value": [
+   [
+    "hal_tsf.o",
+    ".wifislpiram.17"
+   ]
+  ],
+  "wDev_RxSecError": [
+   [
+    "wdev.o",
+    ".wifirxiram.19"
+   ]
+  ],
+  "wdev_ftm_set_callbacks": [
+   [
+    "if_hwctrl.o",
+    "ic_register_ftm_callbacks"
+   ]
+  ],
+  "wdev_mac_sleep_deinit": [
+   [
+    "pm.o",
+    "pm_mac_sleep_deinit"
+   ]
+  ],
+  "wdev_mac_sleep_init": [
+   [
+    "pm.o",
+    "pm_mac_sleep_init"
+   ]
+  ]
+ },
+ "method": "linked = symbol present in the source ELF (C3_LINK_GROUP pulls a replacement only when referenced); references = libpp/refscan.py over the 11 pinned archives (anchor- and addend-aware); ROM = esp32c3 rom*.ld and the rev0/rev3/rev101 ROM ELF symbol tables; ESP-IDF = grep -w over components/**/*.{c,h,S,ld,lf}, other chips' ROM ld excluded."
+}

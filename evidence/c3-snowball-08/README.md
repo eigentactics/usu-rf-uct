@@ -993,3 +993,38 @@ flow-insensitive scans.
 
 **ledger_sync:** lmacSetTxFrame goes partial → strong (21 cased plus 6 approved infeasible, 27/27).
 Its receipt and the README libpp row are updated.
+
+## libpp reach round on the bench board (2026-12-19): no candidate reached; 194 bodies dead in any C3 build
+
+Coordinator-approved design: one session, five images, `C3_COVERAGE=libpp.a`. Results are in
+`libpp/reach-20261219T0840/`: per image `run.json`, `outcome.json` and `coverage.json`, with the AP
+identity, MACs and host paths redacted.
+- **Radio:**
+  - our own throwaway AP on the bench host's card (channel 1, HT20, TX power at the card's floor,
+    reported 3 dBm);
+  - the C3 at ≤10 dBm, with the new opt-in `C3_REACH_HOME_CHANNELS` keeping the channel phase and
+    the SoftAP channel switch on channels 1 and 6;
+  - no captures stored.
+- **Afterwards:** the board's flash was restored to its factory image (read-back hash equal), the
+  card was returned to managed and disconnected, and the session's build outputs were deleted.
+- **Images:**
+  - R1: reach chain (PS modes, TX-power steps, fixed rates, channels 1/6, restart);
+  - R2: light sleep;
+  - R3: PS broadcast probe. Inconclusive: the host traffic helper timed out on this card.
+  - R4: SoftAP with the card as client. Source passed; the retail image failed its own diagnostic.
+  - R5: R1 with `C3_ROM_OVERRIDE`.
+- **Coverage:** every image completed its coverage dump, with no overflow.
+
+**Result: 0 of the 371 libpp candidates were entered, in any image.** `classification.json` explains
+why:
+- **119 are linked but never entered.** These need targeted workloads.
+- **252 are not in the image at all.** `C3_LINK_GROUP` links a replacement only when something
+  references it.
+  - **194 have no reference anywhere:** none in the 11 pinned archives (`libpp/refscan.py`), no
+    `esp32c3` ROM linker entry or ROM symbol, and no C3-relevant ESP-IDF source mention. They are
+    no-c3-caller candidates (hal_tsf 58, hal_pwr 55, pp 19, pm 11, lmac 10, pp_debug 9, trc 9, …).
+  - 3 exist only as ROM-internal symbols.
+  - The rest are referenced from code this firmware does not link: debug dumps behind
+    `esp_wifi_statis_dump`, `esp_wifi_config_11b_rate`, `pm_beacon_offset_funcs_init`, and the
+    CONFIG_PM-gated `wifi_pm_sleep_lock_*` slots in `esp_adapter.c`. These need the API or
+    configuration that pulls them in.

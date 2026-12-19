@@ -1,0 +1,22 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "retail": "cbce1abe07738a52f82bb93fa4aafc0741d1fd4afade51304513659dea2aa7d6",
+  "source": "3846f5f3c8f2d72d3849a475df0abba487e6f9b82cfb3cdf635ebf501b1a476b"
+ },
+ "elf_sha256": "86ca0221d9f89f94d2f2b3aed24b09ae5cbbd1b35a1f3f57162e05cc0591b3fa",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card)",
+  "channel=1 (6 in the channel/CSA steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "reach default chain with C3_ROM_OVERRIDE"
+ ]
+}
