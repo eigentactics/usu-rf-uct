@@ -209,6 +209,20 @@ def stub_asm(selected):
 # case data. No wave49 case writes this window (test_wave49_domain.py).
 ALLOC_BASE, ALLOC_END = 0x100, 0x580
 
+# Opt-in per-allocation failure (C3 snowball 07; coordinator approval 2026-12-19): when the case's
+# arena holds ALLOC_FAIL_MAGIC at ALLOC_FAIL_OFF, the next word is a mask and the allocation stubs
+# (osi slots 360/368/372) fail the n-th allocation of the run (n from 0) when bit n is set, whatever
+# their result slot says. Allocation failure is in domain per call (callee returns are real values,
+# resource exhaustion included). Read once per run (verify.Machine.run), so code under test cannot
+# change it. No case without the magic is affected (none of the 2243 wave49 cases holds it).
+ALLOC_FAIL_OFF, ALLOC_FAIL_MAGIC = 0x2368, b"W49F"
+
+
+def alloc_fail_snapshot(memory):
+    if bytes(memory[ALLOC_FAIL_OFF:ALLOC_FAIL_OFF + 4]) != ALLOC_FAIL_MAGIC:
+        return 0
+    return int.from_bytes(memory[ALLOC_FAIL_OFF + 4:ALLOC_FAIL_OFF + 8], "little")
+
 
 # Coordinator domain ruling (2026-11-29): g_osi_funcs_p == NULL and a NULL _log_write slot
 # (+332) are outside every libsmartconfig body's domain. esp_wifi_init installs both, with a
@@ -311,6 +325,10 @@ def observe(machine, callback, arena, cpu, rv_mod):
     machine.band_calls.append((callback, *regs))
     if callback in ("osi_slot_360", "osi_slot_368", "osi_slot_372"):
         base = _u32(cpu, RET_MAP[callback])
+        n = getattr(machine, "_w49_alloc_n", 0)
+        machine._w49_alloc_n = n + 1
+        if n < 32 and (getattr(machine, "_w49_alloc_fail", 0) >> n) & 1:
+            base = 0
         if base == 0:
             cpu.reg_write(rv.UC_RISCV_REG_A0, 0)
         else:

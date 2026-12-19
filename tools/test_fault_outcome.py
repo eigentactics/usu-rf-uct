@@ -7,7 +7,8 @@ NULL region (below FAULT_REGION) ends the run with a ("fault", kind, data addres
 comes from the Unicorn hook type (read / write), never from the instruction. Fetch faults are not
 admitted. Any other unmapped access still raises.
 
-- Hermetic: only wapi_sm_rx_pkt (wave47) opts in; fault_check, on a real Unicorn RV32 CPU, records
+- Hermetic: only the approved bodies opt in (APPROVED: wapi_sm_rx_pkt in wave47; sc_init_sniffer_glob
+  and TOUCH_Init_guide_glob in wave49); fault_check, on a real Unicorn RV32 CPU, records
   load and store faults in the NULL region with their data address, records nothing for an unmapped
   access above it (which still raises), and never fires for a low page a fixture maps; no fetch hook
   is registered; the shared run loop returns the marker only when fault_at is set.
@@ -29,7 +30,10 @@ ROOT = Path(__file__).resolve().parent.parent
 RV = ROOT / "oracle/rv32"
 CHANGED = {"oracle/rv32/verify.py", "tools/leaf-campaign/verify.py", "oracle/rv32/case_families/wave47.py",
            "tools/test_fault_outcome.py", "tools/test_hang_outcome.py"}
-FAULT_FAMILIES = {"wave47"}
+FAULT_FAMILIES = {"wave47", "wave49"}
+# Opted-in bodies, each by a coordinator ruling: wapi_sm_rx_pkt (2026-12-18); sc_init_sniffer_glob and
+# TOUCH_Init_guide_glob (libsmartconfig allocation failure, 2026-12-18; review 27 cases).
+APPROVED = {"wapi_sm_rx_pkt", "sc_init_sniffer_glob", "TOUCH_Init_guide_glob"}
 
 
 def fault_targets():
@@ -67,8 +71,8 @@ CODE = 0x100000
 
 
 class OptIn(unittest.TestCase):
-    def test_only_wapi_sm_rx_pkt_opts_in(self):
-        self.assertEqual(fault_targets(), {"wapi_sm_rx_pkt"})
+    def test_only_approved_bodies_opt_in(self):
+        self.assertEqual(fault_targets(), APPROVED)
         for name in fault_targets():
             self.assertIn(base_test.catalog_family(name), FAULT_FAMILIES, name)
 
