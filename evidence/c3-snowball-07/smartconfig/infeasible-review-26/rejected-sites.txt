@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# body site class reason
+esp_smartconfig_get_rvd_data 0x28 A	Reachable with g_osi_funcs_p == NULL by a public API call made before esp_wifi_init(). esp_smartconfig_get_rvd_data is called directly (not through esp_wifi_ipc_internal, so there is no wifi_init_completed gate). Its entry test reads g_SC_Select, whose .data initial value is 2 and whose only writer is esp_smartconfig_set_type_local (IPC, post-init), so the "not ESPTouch v2" log path at 0x1e always runs before init, loads g_osi_funcs_p (0 until wifi_osi_funcs_register) and takes the beqz to 0x56 (returns -1). Deterministic, not a race. Approvable ONLY under the proof's domain clause "the call containing the site was entered after that return"; rejected under the review brief's domain ("a normally booted app calling public APIs"). Its pair 0x2e (class B) is approved.

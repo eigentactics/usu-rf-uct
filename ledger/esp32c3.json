@@ -43497,11 +43497,19 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "47/53",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Get_sequ_data.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/KISS_Get_sequ_data.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Deal_with_ht20"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Deal_with_ht20",
+      "infeasible_sites": [
+        "0x194",
+        "0x19a",
+        "0x348",
+        "0x350",
+        "0x45c",
+        "0x462"
+      ]
     },
     "KISS_Deal_with_ht20": {
       "archive": "libsmartconfig.a",
@@ -43533,11 +43541,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/4",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_guide_glob.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/KISS_Init_guide_glob.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local",
+      "infeasible_sites": [
+        "0x48",
+        "0x4e"
+      ]
     },
     "KISS_Free_guide_glob": {
       "archive": "libsmartconfig.a",
@@ -43569,11 +43581,17 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/6",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Init_Glob_Trans.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/KISS_Init_Glob_Trans.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel_end"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel_end",
+      "infeasible_sites": [
+        "0x3a",
+        "0x40",
+        "0x7c",
+        "0x82"
+      ]
     },
     "KISS_Init_Glob_Diret": {
       "archive": "libsmartconfig.a",
@@ -43642,11 +43660,27 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "8/22",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/KISS_Find_channel_end.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/KISS_Find_channel_end.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel_trans"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller KISS_Find_channel_trans",
+      "infeasible_sites": [
+        "0x10c",
+        "0x114",
+        "0x15e",
+        "0x164",
+        "0x190",
+        "0x196",
+        "0x1ea",
+        "0x1f0",
+        "0x2e2",
+        "0x2e8",
+        "0x318",
+        "0x31e",
+        "0x54",
+        "0x5a"
+      ]
     },
     "KISS_Find_channel_trans": {
       "archive": "libsmartconfig.a",
@@ -43732,7 +43766,7 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/sc_is_sync_frame.c; 0 remaining exec sections in libsmartconfig.a. 2026-12-07 reproduction: evidence_strength partial -> unreproduced (pool: infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x20c']). 2026-12-17 snowball 06: evidence_strength unreproduced -> partial (coordinator ruling): the 'pool' failure was a harness bug (oracle/rv32/sc_cases.py never set the s.fixed_args/s.null_words that case_search.mutate() reads, so every search raised AttributeError; fixed in 28d99b44); with the pool regenerated (seed 1) regress.py accepts the body, 16/24 branch sites both ways.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "16/24",
+      "branch_coverage": "14/24",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_is_sync_frame.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
@@ -43858,11 +43892,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "2/4",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_set_key.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_set_key.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local",
+      "infeasible_sites": [
+        "0x1e",
+        "0x24"
+      ]
     },
     "sc_get_key": {
       "archive": "libsmartconfig.a",
@@ -43893,11 +43931,27 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "10/24",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_Find_sync_ht20_end.constprop.0.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/TOUCH_Find_sync_ht20_end.constprop.0.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller TOUCH_Find_sync_ht20"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller TOUCH_Find_sync_ht20",
+      "infeasible_sites": [
+        "0x242",
+        "0x248",
+        "0x288",
+        "0x28e",
+        "0x2fa",
+        "0x300",
+        "0x340",
+        "0x346",
+        "0x3a0",
+        "0x3a6",
+        "0x56",
+        "0x5c",
+        "0xb6",
+        "0xbc"
+      ]
     },
     "restart_delay_cb_local": {
       "archive": "libsmartconfig.a",
@@ -44408,11 +44462,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_dec_to_bin.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_dec_to_bin.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-log-beaconB-20261218T072143 (2026-12-18), caller sc_recv_completed"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-log-beaconB-20261218T072143 (2026-12-18), caller sc_recv_completed",
+      "infeasible_sites": [
+        "0x20",
+        "0x26"
+      ]
     },
     "sc_get_encode_len": {
       "archive": "libsmartconfig.a",
@@ -44497,11 +44555,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "4/6",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/TOUCH_v2_init_glob.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/TOUCH_v2_init_glob.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local",
+      "infeasible_sites": [
+        "0x30",
+        "0x36"
+      ]
     },
     "TOUCH_v2_free_glob": {
       "archive": "libsmartconfig.a",
@@ -44586,11 +44648,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_ciper_type_transfer.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_ciper_type_transfer.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_add_bss"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_add_bss",
+      "infeasible_sites": [
+        "0x22",
+        "0x30"
+      ]
     },
     "sc_recv_callback": {
       "archive": "libsmartconfig.a",
@@ -44640,11 +44706,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_sniffer_cb.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_sniffer_cb.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_pack_handle"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_pack_handle",
+      "infeasible_sites": [
+        "0x6e",
+        "0x74"
+      ]
     },
     "sc_pack_handle": {
       "archive": "libsmartconfig.a",
@@ -44897,11 +44967,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "1/3",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_smartconfig_restart_local.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_smartconfig_restart_local.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller wifi_ipc_process",
+      "infeasible_sites": [
+        "0x7c",
+        "0x82"
+      ]
     },
     "sc_channel_timer_cb": {
       "archive": "libsmartconfig.a",
@@ -45040,11 +45114,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "4/6",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_add_bss.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_add_bss.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_wifi_scan_done"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: coverage observation in c3-snowball-06/sc-cov-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller sc_wifi_scan_done",
+      "infeasible_sites": [
+        "0x2c",
+        "0x32"
+      ]
     },
     "sc_system_init_done": {
       "archive": "libsmartconfig.a",
@@ -45058,11 +45136,15 @@
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
       "branch_coverage": "3/5",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/sc_system_init_done.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/sc_system_init_done.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller esp_smartconfig_start_local",
+      "infeasible_sites": [
+        "0x72",
+        "0x78"
+      ]
     },
     "sc_wifi_scan_done": {
       "archive": "libsmartconfig.a",
@@ -45285,12 +45367,17 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_rvd_data.c; 0 remaining exec sections in libsmartconfig.a.",
       "evidence": "evidence/gemini-trial-01-wave49-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "4/8",
-      "evidence_strength": "partial",
+      "branch_coverage": "5/8",
+      "evidence_strength": "strong",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_smartconfig_get_rvd_data.c",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/esp_smartconfig_get_rvd_data.json",
-      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller on_event"
+      "promoted": "2026-12-17 C3 snowball 06: candidate -> whole: trace observation in c3-snowball-06/sc-trace-guard-ch1-6-injected-fromds-20261218T065504 (2026-12-18), caller on_event",
+      "infeasible_sites": [
+        "0x2e",
+        "0x8c",
+        "0x92"
+      ]
     },
     "esp_smartconfig_internal_set_encrypt": {
       "archive": "libsmartconfig.a",

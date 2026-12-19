@@ -94,9 +94,14 @@ class Wave49Domain(unittest.TestCase):
         self.assertGreater(self.scan["total"], 1000)
 
     def test_adapter_cases_are_exactly_the_labelled_ones(self):
-        cleared = sorted(map(tuple, self.scan["cleared"]))
+        # Pre-init public-API cases (targets.w49_pre_init_cases; review 26 and coordinator ruling
+        # 2026-12-18) leave the adapter NULL because that is the real state before esp_wifi_init:
+        # they are the only unlabelled NULL-adapter cases, and they come last in their body's list.
+        pre_init = {("esp_smartconfig_get_rvd_data", 12)}
+        cleared = sorted(set(map(tuple, self.scan["cleared"])) - pre_init)
         labelled = sorted((n, i) for n, i, _ in self.scan["labelled"])
         self.assertEqual(cleared, labelled)
+        self.assertLessEqual(pre_init, set(map(tuple, self.scan["cleared"])))
         self.assertEqual({why for _, _, why in self.scan["labelled"]}, {REASON})
         # The 73 shared and per-body NULL-adapter cases (2026-11-29 scan).
         self.assertEqual(len(cleared), 73)

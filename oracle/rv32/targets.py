@@ -196,8 +196,16 @@ def mesh_ret_cases(name, base):
 
 
 def sc_extra_cases(name, base):
-    """Searched libsmartconfig cases (sc_cases.py) applied as byte diffs to their base case."""
-    yield from searched_cases("sc_cases", name, base)
+    """Searched libsmartconfig cases (sc_cases.py) applied as byte diffs to their base case.
+    Argument domain (C3 snowball 07): sc_is_sync_frame's a4 is the RX channel, which
+    sc_recv_callback stores from wifi_pkt_rx_ctrl_t's primary channel (1..14) and
+    sc_recv_callback_broadcast+0x3e passes; a searched case with channel 0 is labelled
+    beyond-domain (it still runs and compares; its outcomes do not count)."""
+    import domain_label
+    for args, memory in searched_cases("sc_cases", name, base):
+        if name == "sc_is_sync_frame" and len(args) > 4 and args[4] == 0 and not domain_label.reason_of(memory):
+            memory = domain_label.label(memory, "sc_is_sync_frame a4 (RX channel) 0: the primary channel is 1..14")
+        yield args, memory
 
 
 # libbtdm_app families whose generic cases are followed by searched cases in btdm_cases/.
@@ -265,6 +273,25 @@ def _w49_domain(item):
     return item
 
 
+def w49_pre_init_cases(name, base):
+    """Public libsmartconfig APIs called directly before esp_wifi_init() (in domain; review 26 and
+    coordinator ruling 2026-12-18). g_osi_funcs_p is still 0 (wifi_osi_funcs_register has not run)
+    and every libsmartconfig global still has its linked initial value. These cases are not passed
+    through _w49_domain: a NULL adapter is the real pre-init state here, not a cleared one.
+    - esp_smartconfig_get_rvd_data(buf, len): its first test reads g_SC_Select (.data initial value 2,
+      written only by esp_smartconfig_set_type_local after init); 2 != 3 takes the log path, which
+      loads g_osi_funcs_p (0) at 0x22 and returns -1 at 0x28/0x56. That path reads nothing else."""
+    import wave49_callbacks as w49
+    if name != "esp_smartconfig_get_rvd_data" or not base:
+        return
+    args, memory = base[0]
+    mem = bytearray(memory)
+    mem[w49.OSI_PTR_OFF:w49.OSI_PTR_OFF + 4] = bytes(4)
+    off = w49.LAYOUT["g_SC_Select"][1]
+    mem[off:off + 4] = (2).to_bytes(4, "little")
+    yield args, CaseMemory(bytes(mem))
+
+
 def _family_cases(fam, *args):
     import importlib
     return (yield from importlib.import_module(f"case_families.{fam}").cases(*args))
@@ -327,6 +354,7 @@ def _cases(name, arena, nvs, ic, case, mesh_base_only=False, base_only=False):
         yield from base
         if family == "wave49":
             yield from map(_w49_domain, sc_extra_cases(name, base))
+            yield from w49_pre_init_cases(name, base)
         else:
             yield from mesh_extra_cases(name, base)
             # Topology, root and PS state in domain for the bodies that read it (mesh_state_cases.py).
