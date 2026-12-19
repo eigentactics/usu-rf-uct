@@ -435,12 +435,14 @@ class BoardQueueTest(unittest.TestCase):
         exports = boardq.rig_env(self.rig)
         self.assertIn("export C3_OWE_OPEN_SSID=Rig-1-OWE-Open", exports)
         self.assertIn("export C3_OWE_SSID=Rig-1-OWE", exports)
+        self.assertIn("export C3_OWE_BSSID=02:43:33:50:52:42", exports)
 
     def test_rig_without_owe_pair_builds_and_captures_without_it(self):
         self.submit()
         self.run_queue([["passed", "passed"]])
         self.assertNotIn("--owe-interface", self.calls_made()[0]["argv"])
         self.assertIn("export C3_OWE_OPEN_SSID=''", boardq.rig_env(self.rig))
+        self.assertIn("export C3_OWE_BSSID=''", boardq.rig_env(self.rig))
 
     @staticmethod
     def phy_image(dbm):

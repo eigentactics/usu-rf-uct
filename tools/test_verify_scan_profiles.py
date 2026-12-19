@@ -25,6 +25,9 @@ def log(profiles, owe=True):
         cap = 2 if name == "eviction" else 0
         lines.append(f"SCANPROF begin profile={name} type=passive show_hidden=0 cap={cap} ssid_hex=")
         for i, (bssid, ssid, rssi, auth) in enumerate(aps):
+            if bssid is None:  # the firmware's redacted record for a BSS that is not the rig's own
+                lines.append(f"SCANPROF ap profile={name} index={i} other channel=11 rssi={rssi}")
+                continue
             lines.append(f"SCANPROF ap profile={name} index={i} bssid={bssid} ssid_hex={ssid} channel=11 "
                          f"rssi={rssi} authmode={auth} pairwise=4 group=4")
         lines.append(f"SCANPROF end profile={name} count={len(aps)} records={len(aps)} status=ESP_OK")
@@ -50,6 +53,29 @@ class VerifyScanProfilesTest(unittest.TestCase):
         result = self.compare(log({}), log({"active_wildcard": moved}))
         self.assertEqual(result["verdict"], "pass", result)
         self.assertEqual(result["owe"]["status"], "compared")
+
+    def test_hidden_owe_bss_missing_from_both_images_fails(self):
+        # A profile that must return the hidden OWE BSS, reported by neither image: not a silent pass.
+        without = [ap for ap in VISIBLE if ap[0] != HIDDEN]
+        result = self.compare(log({"passive_hidden": without}), log({"passive_hidden": without}))
+        self.assertEqual(result["verdict"], "fail")
+        self.assertIn("passive_hidden: owe_hidden 02:43:33:45:58:12 reported by neither image", result["differences"])
+
+    def test_hidden_owe_bss_absent_where_not_expected_is_fine(self):
+        without = [ap for ap in VISIBLE if ap[0] != HIDDEN]
+        result = self.compare(log({"passive_visible": without}), log({"passive_visible": without}))
+        self.assertEqual(result["verdict"], "pass", result)
+
+    def test_redacted_other_records_parse_count_and_rank(self):
+        # Firmware since the on-board redaction: a BSS that is not the rig's prints no identity.
+        redacted = [ap if ap[0] != OTHER else (None, None, -80, None) for ap in VISIBLE]
+        rounds = {name: redacted for name in verify.REQUIRED if name != "eviction"}
+        result = self.compare(log(rounds), log(rounds))
+        self.assertEqual(result["verdict"], "pass", result)
+        self.assertEqual(result["profiles"]["passive_visible"]["counts"], {"retail": 4, "removed": 4})
+        profiles, _, _ = verify.parse(self.root / "r.log")
+        other = profiles["passive_visible"]["aps"][3]
+        self.assertEqual(other, {"index": 3, "bssid": None, "channel": 11, "rssi": -80})
 
     def test_wrong_authmode_on_a_controlled_bss_fails(self):
         # Negative control: an implementation that drops the OWE BSS's RSN classification.

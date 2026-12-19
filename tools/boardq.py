@@ -1023,7 +1023,9 @@ def rig_env(rig):
               # Optional TX power cap for every image built for the rig; empty builds at the default.
               "C3_MAX_TX_POWER_DBM": rig.get("max_tx_power_dbm", ""),
               # Optional OWE-transition pair on a spare card; empty when the rig has none.
-              "C3_OWE_OPEN_SSID": owe.get("open_ssid", ""), "C3_OWE_SSID": owe.get("ssid", "")}
+              "C3_OWE_OPEN_SSID": owe.get("open_ssid", ""), "C3_OWE_SSID": owe.get("ssid", ""),
+              # The hidden OWE BSS's BSSID: the diagnostic keeps that BSS's identity as the rig's own.
+              "C3_OWE_BSSID": owe.get("bssid", "")}
     return "\n".join(f"export {k}={shlex.quote(str(v))}" for k, v in values.items())
 
 
