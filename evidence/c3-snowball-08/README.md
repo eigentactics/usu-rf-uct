@@ -602,5 +602,10 @@ reviewed log guards. **libespnow is complete: 51/51 whole and strong.**
     nothing on the association / WAI path rejects a non-1024 value (coordinator ruling).
   - wave47 now runs (1,1), (1,1024), (1024,1) and (1024,1024).
   - Graded at fa32fe74: 0/4 -> 4/4, partial -> strong. The exemption entry is removed.
-- **wapi_sm_rx_pkt** (0x12) stays partial until the oracle can express a fault outcome
-  (coordinator ruling: in domain).
+- **wapi_sm_rx_pkt**: 6/7 -> 7/7, partial -> strong, graded at 8a698acc.
+  - Its NULL-state arm (0x12) is in domain (coordinator ruling).
+  - It is covered by the new opt-in fault outcome (`FAULT_TARGETS` in oracle/rv32/verify.py;
+    tools/test_fault_outcome.py). Both images log, then fault loading 4(NULL), which the oracle
+    records as ("fault", "load", 0x4).
+- libwapi is complete. Every entry is strong, except the two no-caller bodies (terminal) and
+  wapi_validate_pdu (rig-gap).
