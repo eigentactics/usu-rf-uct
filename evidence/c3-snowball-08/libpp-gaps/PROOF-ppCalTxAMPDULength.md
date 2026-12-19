@@ -24,17 +24,23 @@ The other open site, 0x210 (the `ppCalSubFrameLength` mismatch assert), is not c
     `trc_tid_isTxAmpduOperational`. Both take the trc pointer, not the frame, and nothing on the
     path stores to `36(s0)`.
 - **Address taken.** `out/slotmap.txt` gives `pp_wdev_funcs` **+196** = `ppCalTxAMPDULength`.
-  `out/scan3x-*.tsv` lists one reader per ROM revision: ROM `ppProcessTxQ`. `out/escapes-*.tsv`
-  has no slot-196 entry. Each ROM copy reaches its slot load only after a non-NULL test of
-  `lw a0,36(s0)` on the same frame:
-  - rev0: +0xac load, +0xb6 `bnez` into the +0x12c block holding the call;
-  - rev3: +0xac load, +0xb6 `bnez` into +0x12c;
-  - rev101: +0x4c / +0x5c, then again +0xb4 / +0xc2 (`beqz` away) before +0xca.
+  `out/scan3x-*.tsv` lists one reader per ROM revision: ROM `ppProcessTxQ`. `out/escapes-*.tsv` has
+  no slot-196 entry. ROM `ppProcessTxQ` is dead in the linked image:
+  - `esp32c3.rom.ld` comments out its binding (`/*ppProcessTxQ = 0x400016e4;*/`), so flash code
+    calls the flash copy.
+  - In rev0, rev3 and rev101, the only reference to its body is its own jump stub
+    `__call_ppProcessTxQ` (0x400016e4).
+  - No ROM jump or branch targets the stub or the body.
+  - No word in any PROGBITS section holds either address.
+  - (Review 34 notes that the rev0 and rev3 copies would reach the slot without testing eb+36: the
+    `bltz` at +0x6c goes to the slot-20 call. So the dead-code fact, not a test, closes the ROM side.)
 - **Flash table calls.** No flash function that references `pp_wdev_funcs` loads `…,196(reg)` from a
   non-stack base.
 
 **Conclusion.** `eb`+36 is non-NULL on entry, and the body does not write it before 0x46. So 0x46
-always falls through to 0x4a.
+always falls through to 0x4a. Review 34 approved this on the static argument. It left one residual
+for the coordinator to close: whether another task can clear `eb`+36 between `ppProcessTxQ`'s test
+and the call.
 
 ## Reproduce
 

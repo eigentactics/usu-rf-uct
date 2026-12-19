@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Reviewer 34 approvals. libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333
+# member  function  site  arm  (notes in REVIEW.md)
+lmac.o  lmacSetTxFrame  0xc    fall-through to 0xe (a1 != 0) infeasible
+lmac.o  lmacSetTxFrame  0x76   fall-through to 0x78 (lmacConfMib+46 != 0) infeasible   [writer esp_wifi_set_11b_tx_plcp not public API]
+lmac.o  lmacSetTxFrame  0x80   never executed (only via 0x78)
+lmac.o  lmacSetTxFrame  0x8c   never executed (only via 0x78)
+lmac.o  lmacSetTxFrame  0x1b6  never executed (only via 0x78 -> 0x80 -> 0x1ac)
+lmac.o  lmacSetTxFrame  0x130  taken arm to 0x19a infeasible (intraprocedural)
+pp.o    ppTxPkt         0x130  fall-through to 0x132 (kick == 0) infeasible
+pp.o    ppTxPkt         0x16c  taken arm to 0x1ae infeasible (ppMapTxQueue returns only 0/1)
+pp.o    ppTxPkt         0x1b0  both arms never executed
+pp.o    ppCalTxAMPDULength  0x46  taken arm to 0x54 (eb+36 == NULL) infeasible   [proof's ROM statement needs correction; see REVIEW.md]
+pp.o    ppRxFragmentProc    0x66  fall-through to 0x6a (eb == NULL) infeasible
+hal_crypto.o  hal_crypto_set_key_entry  0x5a  fall-through to 0x5c (misaligned s0) infeasible   [basis for custom osi table differs; see REVIEW.md]

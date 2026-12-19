@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# Independent verdicts, written BEFORE reading the proof arguments (only site lists read).
+# libpp.a sha256 cc2a0cf532757f799aa1ff12c5dcf5f192988c32ae263050e35df6b8c4b16333
+# Tools: reviewer/tools/{slots,writers,romslots,romptr,romctx,constset}.py; disassembly via riscv32-esp-elf-objdump -dr --no-show-raw-insn on members extracted under reviewer/{pp,net,mesh,other}.
+
+lmacSetTxFrame 0xc  fall-through (a1!=0): INFEASIBLE (approve)
+  callers: lmac.o lmacTxFrame-path .L195 +0x264 `li a1,0`; pp_wdev_funcs slot +232 (derived by register
+  tracking in wdev_funcs_init: a4=a5+128 at 0x1da, sw 104(a4) at 0x2e2 -> 232; no other slot store, no
+  other app reader of pp_wdev_funcs) read in ROM only by lmacTxFrame (rev0/3/101), each `li a1,0`.
+  No section-symbol (.wifiextrairam.4) references anywhere. ROM's own lmacSetTxFrame is commented out in ld.
+lmacSetTxFrame 0x76 fall-through (lmacConfMib+46 != 0): INFEASIBLE in domain (approve)
+  .LANCHOR0 in lmac.o = .data.lmacConfMib+0; initial byte +46 = 0. Anchor-aware writer scan over every
+  object of every esp32c3 archive: the only store covering +46 is esp_wifi_set_11b_tx_plcp+0xc
+  (sb a0,46(.LANCHOR0)). That symbol appears in no IDF header/source/doc (grep -rI of the whole tree) and
+  nothing references it -> not public API. lmacConfMib_ptr (set by wdev_data_init) is only READ at +46 in ROM
+  (ROM lmacSetTxFrame); no ROM store via lmacConfMib_ptr at +46. Other escapes are memcpy-source reads or
+  stale a4/a5 at calls whose callees don't read them.
+lmacSetTxFrame 0x80, 0x8c, 0x1b6: UNREACHABLE (approve) - 0x78..0x8c straight-line after 0x76; 0x1ac (.L33)
+  only targeted from 0x80; 0x1b6 in .L33.
+lmacSetTxFrame 0x130 taken (to 0x19a): INFEASIBLE, intraprocedural (approve)
+  a7=0x400000 set at 0x2e, never rewritten; 0x130 reachable only via 0x3e->0x4c->0x50->0xf0 where
+  (a5 & 0x400000)==0 and a5 is unchanged; a4=a5&0x480000 has bit22 clear, so a4!=a7.
+
+ppTxPkt 0x130 fall-through (kick==0): INFEASIBLE (approve)
+  callers: if_hwctrl ic_tx_pkt `li a1,1` (tail); ieee80211_output.o 4 call sites `li a1,1` with no
+  intervening a1 write; pp_wdev_funcs slot +172 read in ROM by ieee80211_output_process (all revs) and
+  ieee80211_output_pending_eb (rev101), each `li a1,1`. ROM ppTxPkt commented out in ld.
+ppTxPkt 0x16c taken (ppMapTxQueue result not in {0,1}): INFEASIBLE (approve)
+ppTxPkt 0x1b0 both arms: UNREACHABLE (approve)
+  ppMapTxQueue (libpp pp.o; ROM copy not linked) returns {0,1} U ret(pm_on_data_tx) (constset.py with
+  branch refinement). pm_on_data_tx tail-calls pm_tx_data_process -> {0, byte at 15(sp)}; in-function
+  stores to 15(sp) are {0,1}; the only escape of &15(sp) is esp_mesh_quick_funcs+0x80, whose only writers
+  (anchor-aware) are esp_mesh_quick_funcs_init (=esp_mesh_pm_tx_data_process) and _deinit memset (NULL);
+  no ROM store via g_esp_mesh_quick_funcs_ptr. esp_mesh_pm_tx_data_process stores only {0,1}.
+
+ppCalTxAMPDULength 0x46 taken (eb+36 == NULL): INFEASIBLE (approve, with a concurrency note)
+  Only live caller: libpp ppProcessTxQ +0xae, reached only via 0x48 `bnez a0` with a0=eb+36 (no other
+  edge into 0x90..0xae). Slot +196 reader is ROM ppProcessTxQ, which has no NULL check but is dead:
+  __call_ppProcessTxQ (0x400016e4) is commented out in ld, no ROM jal/data reference to it; the app's
+  ppProcessTxQ is libpp's (slot +176). Concurrency: no pp/net80211 store to offset 36 of a queued eb
+  found (offset-36 stores are pre-queue tx-desc setup, rx path, or other structs). Not fully proven for
+  every writer type, so residual risk is a race clearing eb+36 between 0x40 and callee 0x34.
+ppRxFragmentProc 0x66 fall-through (eb == NULL): INFEASIBLE (approve)
+  Only live caller libpp ppRxPkt +0x8c: s0 from ppDequeueRxq_Locked, guarded by bnez at 0x3c, s0 not
+  rewritten before 0x8a, single edge into .L513. Slot +432 reader is ROM ppRxPkt, dead (__call_ppRxPkt
+  commented out in ld; libpp ppRxPkt is in slot +360).
+hal_crypto_set_key_entry 0x5a fall-through (s0 misaligned): INFEASIBLE (approve, with a domain note)
+  s0 is either a1 with (a1&3)==0 (0x24->0x17e) or non-NULL return of g_osi_funcs_p slot 360.
+  For C3 the wifi_osi_funcs_t layout (#if-aware) gives 360=_wifi_malloc (cross-checks: 352=_calloc_internal
+  matches `calloc(1,784)` in wdev_funcs_init; 176=_free; 264=esp_timer_get_time 64-bit; _magic at 476 checked
+  by wifi_osi_funcs_register; size 480). esp32c3/esp_adapter.c wifi_malloc -> malloc ->
+  heap_caps_malloc_default -> multi_heap -> TLSF (IDF copy; C3 has no ROM TLSF), ALIGN_SIZE=4,
+  tlsf_add_pool rejects unaligned pools; default HEAP_POISONING_DISABLED (poison head would be 8 bytes
+  anyway). Note: g_osi_funcs_p comes from wifi_init_config_t.osi_funcs (public struct field), but
+  wifi_osi_funcs_t is opaque in public headers, so the only public value is &g_wifi_osi_funcs.

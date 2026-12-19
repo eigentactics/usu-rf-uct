@@ -1784,7 +1784,12 @@ static esp_err_t rate_probe_body(void)
     vTaskDelay(pdMS_TO_TICKS(400));
     puts("RATE beacon workload passed");
     // Request an ordinary channel change while this diagnostic owns the AP.
+#if defined(C3_REACH_HOME_CHANNELS)
+    /* Bench radio rule: switch only between channels 1 and 6. */
+    access_point.ap.channel = C3_SCAN_CHANNEL == 1 ? 6 : 1;
+#else
     access_point.ap.channel = C3_SCAN_CHANNEL == 11 ? 10 : C3_SCAN_CHANNEL + 1;
+#endif
     access_point.ap.csa_count = 3;
     ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &access_point), "rates", "switch AP channel");
     vTaskDelay(pdMS_TO_TICKS(750));

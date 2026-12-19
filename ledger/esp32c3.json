@@ -27672,11 +27672,19 @@
       "contract": "RV32-verified replacement for lmacSetTxFrame in libpp.a(lmac.o) (Wave 39); the paired ESP32-C3 board run of wave39 linked this C (reach not shown).",
       "strict_logs": true,
       "branch_coverage": "21/27",
-      "evidence_strength": "partial",
+      "evidence_strength": "strong",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
       "reach_receipt": "tools/reach-receipts/lmacSetTxFrame.json",
       "promoted": "2026-12-06 c3-reach-01: candidate -> whole: coverage observation in c3-reach-01/open-20261206T185723 (2026-12-06), caller lmacTxFrame",
-      "notes": "2026-12-18 reproduction: branch_coverage 26/27 -> 18/27 (today's oracle, raw receipt)."
+      "notes": "2026-12-18 reproduction: branch_coverage 26/27 -> 18/27 (today's oracle, raw receipt).",
+      "infeasible_sites": [
+        "0x130",
+        "0x1b6",
+        "0x76",
+        "0x80",
+        "0x8c",
+        "0xc"
+      ]
     },
     "lmacProcessTxSuccess": {
       "archive": "libpp.a",

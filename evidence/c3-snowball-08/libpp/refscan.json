@@ -1,0 +1,87 @@
+{
+ "ppAddTimCount": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "wDev_IndicateAmpdu": {
+  "defined_in": [
+   "libpp.a(wdev.o)"
+  ],
+  "references": [],
+  "self": []
+ },
+ "ppTxPkt": {
+  "defined_in": [
+   "libpp.a(pp.o)"
+  ],
+  "references": [
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.text.ieee80211_output_pending_eb",
+    "offset": "00000044",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.text.ieee80211_output_raw_process",
+    "offset": "00000160",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.wifi0iram.8",
+    "offset": "0000026e",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libnet80211.a",
+    "member": "ieee80211_output.o",
+    "in": ".rela.text.ieee80211_pm_tx_null_process",
+    "offset": "0000008e",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libpp.a",
+    "member": "if_hwctrl.o",
+    "in": ".rela.text.ic_tx_pkt",
+    "offset": "00000002",
+    "type": "R_RISCV_CALL",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libpp.a",
+    "member": "wdev.o",
+    "in": ".rela.text.wdev_funcs_init",
+    "offset": "00000244",
+    "type": "R_RISCV_HI20",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   },
+   {
+    "archive": "libpp.a",
+    "member": "wdev.o",
+    "in": ".rela.text.wdev_funcs_init",
+    "offset": "00000248",
+    "type": "R_RISCV_LO12_I",
+    "sym": "ppTxPkt",
+    "addend": "+ 0"
+   }
+  ],
+  "self": []
+ }
+}

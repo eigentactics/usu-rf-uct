@@ -945,3 +945,86 @@ commit):**
 **Dispositions to rule on:**
 - ppAddTimCount and wDev_IndicateAmpdu have no caller. The latter's active binding is a ROM `ret`.
 - ppResortTxAMPDU runs its ROM copy, so it belongs to the ROM-bound group (c).
+
+## libpp dispositions: two no-c3-caller bodies; ppResortTxAMPDU to the ROM-bound group (2026-12-19)
+
+These follow the coordinator's ruling of 2026-12-19 and are recorded in `libpp/dispositions.json`.
+- **`ppAddTimCount`:** no reference outside its own body in the 11 pinned archives, no ROM symbol, no
+  `pp_wdev_funcs` slot.
+- **`wDev_IndicateAmpdu`:** `rom.ld` binds it to the ROM stub (0x400017c4). The stub jumps to a bare
+  `ret` in rev3 and rev101, and nothing calls it in any revision. The libpp body has no reference
+  (as in snowball 07's `wdevslots/NO-CALLER.md`).
+- **`ppResortTxAMPDU`:** runs its ROM copy in both images, so it is handled with the ROM-bound
+  bodies.
+
+`libpp/refscan.py` is the anchor- and addend-aware reference scan. It counts relocations naming the
+symbol, its section symbol or a `.LANCHORn` alias, with addends that land inside the function, and
+data relocations too. Its controls (`ppTxPkt`, five callers plus `wdev_funcs_init`; the anchor
+writes to `g_mesh_is_started` and `g_offchan_packet_lifetime`) are all found. Output:
+`libpp/refscan.json`.
+
+## libpp gaps: review 34 (2026-12-19)
+
+The record is in `libpp-gaps/infeasible-review-34/`. Listings, extracted objects and the mutant
+controls are not shipped; `reviewer/REGENERATE.md` rebuilds them. The reviewer's anchor-aware
+`writers.py` found the `.LANCHOR4` mesh writes that name-only greps missed.
+
+**Approved and added to `tools/infeasible_sites.json` (10 sites):**
+- lmacSetTxFrame 0xc, 0x76, 0x80, 0x8c, 0x1b6 and 0x130;
+- ppTxPkt 0x16c and 0x1b0 (M');
+- ppRxFragmentProc 0x66;
+- hal_crypto_set_key_entry 0x5a.
+
+ppTxPkt 0x130 was already approved by review 14 (`PROOF-kick`).
+
+**Approved on the static argument but not added:** ppCalTxAMPDULength 0x46. It waits until the
+coordinator's residual is closed: can another task clear `eb`+36 between `ppProcessTxQ`'s NULL test
+and the call?
+
+**Proof corrections made:**
+- The 0x46 ROM side now rests on ROM `ppProcessTxQ` being dead. The rev0/rev3 copies do not test
+  `eb`+36.
+- `lmacConfMib` is `.data`, `lmacInit` writes up to +39, and the recipe is now anchor-aware.
+- The hal_crypto osi-table point now cites the 2026-12-18 `wifi_init_config_t` ruling and the
+  opaque `wifi_osi_funcs_t`.
+
+**Method note from the reviewer:** window-based ROM slot scans missed a back-edge reader. Use
+flow-insensitive scans.
+
+**ledger_sync:** lmacSetTxFrame goes partial → strong (21 cased plus 6 approved infeasible, 27/27).
+Its receipt and the README libpp row are updated.
+
+## libpp reach round on the bench board (2026-12-19): no candidate reached; 194 bodies dead in any C3 build
+
+Coordinator-approved design: one session, five images, `C3_COVERAGE=libpp.a`. Results are in
+`libpp/reach-20261219T0840/`: per image `run.json`, `outcome.json` and `coverage.json`, with the AP
+identity, MACs and host paths redacted.
+- **Radio:**
+  - our own throwaway AP on the bench host's card (channel 1, HT20, TX power at the card's floor,
+    reported 3 dBm);
+  - the C3 at ≤10 dBm, with the new opt-in `C3_REACH_HOME_CHANNELS` keeping the channel phase and
+    the SoftAP channel switch on channels 1 and 6;
+  - no captures stored.
+- **Afterwards:** the board's flash was restored to its factory image (read-back hash equal), the
+  card was returned to managed and disconnected, and the session's build outputs were deleted.
+- **Images:**
+  - R1: reach chain (PS modes, TX-power steps, fixed rates, channels 1/6, restart);
+  - R2: light sleep;
+  - R3: PS broadcast probe. Inconclusive: the host traffic helper timed out on this card.
+  - R4: SoftAP with the card as client. Source passed; the retail image failed its own diagnostic.
+  - R5: R1 with `C3_ROM_OVERRIDE`.
+- **Coverage:** every image completed its coverage dump, with no overflow.
+
+**Result: 0 of the 371 libpp candidates were entered, in any image.** `classification.json` explains
+why:
+- **119 are linked but never entered.** These need targeted workloads.
+- **252 are not in the image at all.** `C3_LINK_GROUP` links a replacement only when something
+  references it.
+  - **194 have no reference anywhere:** none in the 11 pinned archives (`libpp/refscan.py`), no
+    `esp32c3` ROM linker entry or ROM symbol, and no C3-relevant ESP-IDF source mention. They are
+    no-c3-caller candidates (hal_tsf 58, hal_pwr 55, pp 19, pm 11, lmac 10, pp_debug 9, trc 9, …).
+  - 3 exist only as ROM-internal symbols.
+  - The rest are referenced from code this firmware does not link: debug dumps behind
+    `esp_wifi_statis_dump`, `esp_wifi_config_11b_rate`, `pm_beacon_offset_funcs_init`, and the
+    CONFIG_PM-gated `wifi_pm_sleep_lock_*` slots in `esp_adapter.c`. These need the API or
+    configuration that pulls them in.
