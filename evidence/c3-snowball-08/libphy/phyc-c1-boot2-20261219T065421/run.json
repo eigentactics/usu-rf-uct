@@ -1,0 +1,23 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "c3-only-no-ap",
+ "images": {
+  "source": "fd5a075cf392fc1433fe68109e87e58bf1503136c8c9ba208160f0b3e928bd2f"
+ },
+ "elf_sha256": "2b71eea6fcf02a2ebc68d055f0cc9111e5f9c415e0bb3ab6e6476964920d19b3",
+ "case": "C-1 boot 2: valid stored calibration data, mode PARTIAL: register_chipv7_phy takes the stored-data path (phy_rfcal_data_check_value -> rf_cal_data_recovery, get_iq_value).",
+ "workload_flags": [
+  "c3-only (one board, no AP, no peer)",
+  "channel=1",
+  "wifi-tx<=10dBm (CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10)",
+  "C3_ROM_OVERRIDE",
+  "C3_COVERAGE=libphy.a",
+  "bt-controller-not-enabled",
+  "CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y",
+  "CONFIG_ESP_PHY_CALIBRATION_MODE=0 (PHY_RF_CAL_PARTIAL)",
+  "stored calibration data from boot 1 (no erase on this boot)"
+ ]
+}

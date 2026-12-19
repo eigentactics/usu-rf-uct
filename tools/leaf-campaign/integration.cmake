@@ -6040,3 +6040,14 @@ if(C3_COVERAGE)
         target_link_options(${main_lib} INTERFACE "LINKER:--wrap=app_main")
     endif()
 endif()
+# C3_SAR2_PROBE (opt-in, evidence/c3-snowball-08/libphy): log, from rom-override/sar2_probe.c, the
+# ADC_SAR2_INITIAL_CODE field at the first rom1_phy_i2c_init1 call and whether its fallback ran.
+# Wraps the two bodies at link time; the graded sources compile unchanged.
+if(C3_SAR2_PROBE)
+    if(NOT C3_COVERAGE OR NOT C3_ROM_OVERRIDE)
+        message(FATAL_ERROR "C3_SAR2_PROBE requires C3_COVERAGE=ON and C3_ROM_OVERRIDE=ON")
+    endif()
+    target_sources(${main_lib} PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../rom-override/sar2_probe.c")
+    target_link_options(${main_lib} INTERFACE "LINKER:--wrap=rom1_phy_i2c_init1"
+                        "LINKER:--wrap=rom_i2c_sar2_init_code")
+endif()

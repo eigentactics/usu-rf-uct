@@ -1,0 +1,19 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "c3-only-no-ap",
+ "images": {
+  "source": "5c587f156ab85ba0bf5abbf316ccd6f83c075537db68e2805956672d39a8aa0b"
+ },
+ "elf_sha256": "cc15cea67b08801d29e8b1b7dc899a6df76c7daee6f3135f741e27a6627ec656",
+ "workload_flags": [
+  "c3-only (one board, no AP, no peer)",
+  "channel=1",
+  "wifi-tx<=10dBm",
+  "C3_ROM_OVERRIDE",
+  "C3_COVERAGE=libphy.a",
+  "bt-controller-not-enabled"
+ ]
+}

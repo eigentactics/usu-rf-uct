@@ -1,0 +1,31 @@
+{
+ "listing": "bodies.json",
+ "method": "jtag-hardware-breakpoints",
+ "bodies": 4,
+ "reached_count": 3,
+ "runs": {
+  "phyA_jtag": {
+   "elf": "local/phyA/removed/c3_diagnostic.elf",
+   "log": "local/phyA-runs/jtag-20261219T054435/gdb.log",
+   "reached": 3,
+   "armed": true,
+   "not_counted": {
+    "rom_i2c_sar2_init_code": "no hit"
+   }
+  }
+ },
+ "reached": {
+  "rom_bt_filter_reg": {
+   "caller_phyA_jtag": "rom_phy_reg_init"
+  },
+  "rom_phy_ant_init": {
+   "caller_phyA_jtag": "rom_phy_reg_init"
+  },
+  "rom_set_chan_reg": {
+   "caller_phyA_jtag": "chip_v7_set_chan_misc"
+  }
+ },
+ "unreached": [
+  "rom_i2c_sar2_init_code"
+ ]
+}

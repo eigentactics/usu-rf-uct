@@ -98,6 +98,13 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     $<$<BOOL:${C3_PS_BCAST_PROBE}>:C3_PS_BCAST_PROBE>
     $<$<BOOL:${C3_ESPNOW_SWEEP}>:C3_ESPNOW_SWEEP>
     $<$<BOOL:${C3_LIGHT_SLEEP}>:C3_LIGHT_SLEEP>)
+if(C3_PHY_CAL)
+    # nvs_flash.h for the PHY calibration-storage setup (evidence/c3-snowball-08/libphy).
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE C3_PHY_CAL $<$<BOOL:${C3_PHY_CAL_ERASE}>:C3_PHY_CAL_ERASE>)
+    target_link_libraries(${COMPONENT_LIB} PRIVATE idf::nvs_flash)
+elseif(C3_PHY_CAL_ERASE)
+    message(FATAL_ERROR "C3_PHY_CAL_ERASE requires C3_PHY_CAL=ON")
+endif()
 if(C3_MESH_SCENARIOS)
     string(REPLACE ":" ",0x" c3_scen_id "0x${C3_MESH_SCEN_ID}")
     string(TOUPPER "${C3_MESH_SCENARIO}" c3_scen)

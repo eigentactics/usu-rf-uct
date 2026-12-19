@@ -659,3 +659,54 @@ an in-body branch at 0x52. The recorded check is the per-section one.
 The entries stay, because the oracle skips those out-of-body sites through them; they are relabelled
 "(x)"-only. The never-executed ratchet drops 1232 -> 1229. Regraded at 0793d266, all three are set
 strong by ledger_sync.
+
+## libphy: dispositions, A3 JTAG reach and E (2026-12-18)
+
+Open libphy bodies after group D: 28 in groups A-E. Coordinator rulings of 2026-12-18 throughout.
+
+Terminal dispositions (`libphy/dispositions.json`, 15 bodies):
+- rig-gap (6): g_phyFuns bodies installed only on the rev0 ROM path (`phy_get_romfunc_addr` +0x44);
+  the rig has no rev0 C3. Relocation search: `libphy/relocs.sh`, `relocs.out.txt`.
+- rom-internal-only (2), cert-test-only (1).
+- disabled-by-esp-idf (6 pll/rx-table tracking bodies): the gate flag (byte 0 of
+  `sdk_cfg_priv_opts_extend`, r_plf_funcs slot 61) starts at 01, but ESP-IDF clears it in
+  `esp_bt_controller_enable` before `btdm_controller_enable` posts message 9, the only message that
+  puts the controller task in the state that reaches the gate. `libphy/pll-track-scan.py` checks
+  every writer, poster and slot call in the 17 pinned archives and the ROM, with known positives.
+
+A3, the four naked ROM-bound trampolines that C3_COVERAGE cannot instrument:
+- JTAG hardware breakpoints on each trampoline and its C body (`tools/rom-override/README.md`), on the
+  A3 coverage round's image: `rom_set_chan_reg` (from `chip_v7_set_chan_misc`), `rom_bt_filter_reg`
+  and `rom_phy_ant_init` (from `rom_phy_reg_init`) reached. The markers equal the coverage round's.
+  Round: `libphy/a3-jtag-20261219T054435`; receipts use the new `jtag` method.
+- `rom_i2c_sar2_init_code` is the fallback for a zero ADC_SAR2_INITIAL_CODE. That register reads
+  0x678 on warm boots and 0x000 after power-on; the cold-boot measurement is still pending.
+
+E: `rom1_txpwr_cal_track` is ROM-bound only in `esp32c3.rom.eco7.ld`, so on this eco3 build it is
+plain C, and its callers are override bodies. The A3 coverage round (`libphy/a3-cov-20261219T032531`,
+C3-only marker baseline) reached it from `rom_wifi_track_tx_power` (itself from
+`phy_param_track_tot`). The old blocked-rom-equiv record is superseded
+(`libphy/dispositions-supersede-05.json`).
+
+Promoted candidate -> whole by `tools/reach_receipts.py promote`: `rom_set_chan_reg`,
+`rom_bt_filter_reg`, `rom_phy_ant_init` (jtag) and `rom1_txpwr_cal_track` (coverage). README recount:
+libphy 188 whole / 105 candidate; C3 2,645 / 5,676. Grades and strength are unchanged.
+
+## libphy C: calibration states, 5 bodies candidate -> whole (2026-12-18)
+
+All five group-C bodies sit behind `register_chipv7_phy`'s stored-calibration and init-data gates.
+Our images had turned calibration storage off (`sdkconfig.defaults`), which is why none had been
+reached; ESP-IDF's default is on, and the coordinator ruled the states an app can produce in domain.
+Rounds on one C3 (no AP, channel 1, 10 dBm cap), whole flash saved first and restored with an equal
+read-back hash (which also removes the stored calibration and our NVS marker):
+- `phyc-c1-boot1`: `C3_PHY_CAL` + `C3_PHY_CAL_ERASE` (CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y,
+  CONFIG_ESP_PHY_CALIBRATION_MODE=0, `esp_phy_erase_cal_data_in_nvs()` once): ESP-IDF logs the failed
+  load, calibrates fully and stores.
+- `phyc-c1-boot2`: stored data, mode PARTIAL: `phy_rfcal_data_check_value` (from
+  `register_chipv7_phy`), `rf_cal_data_recovery` and `get_iq_value` (from `phy_rfcal_data_check_value`).
+- `phyc-c3-boot1`: plus CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION=y with developer-supplied init data that
+  differs from ESP-IDF's only in params[75] = 1 (`libphy/phy-init-custom.py`; offset bytes 73-74 stay
+  0): `chip_v7_set_chan_offset` (from `register_chipv7_phy`) and `phy_freq_correct`.
+The markers match the C3-only baseline. Every scan result was on channel 1; raw scan lines were
+dropped from the local logs before anything was kept. README recount: libphy 193 whole / 100 candidate;
+C3 2,650 / 5,671.

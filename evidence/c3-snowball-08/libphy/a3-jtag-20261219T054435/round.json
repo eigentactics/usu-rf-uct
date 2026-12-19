@@ -1,0 +1,20 @@
+{
+ "schema": "c3-jtag-reach-round/1",
+ "method": "JTAG hardware breakpoints (tools/rom-override/jtag_breakpoints.py, jtag_reach.py; README there)",
+ "image": {
+  "bin_sha256": "5c587f156ab85ba0bf5abbf316ccd6f83c075537db68e2805956672d39a8aa0b",
+  "elf_sha256": "cc15cea67b08801d29e8b1b7dc899a6df76c7daee6f3135f741e27a6627ec656",
+  "same_image_as": "evidence/c3-snowball-08/libphy/a3-cov-20261219T032531 (its C3_COVERAGE round)"
+ },
+ "conditions": "one C3 board, no AP, no peer; channel 1; Wi-Fi TX cap 10 dBm; BT controller not enabled",
+ "breakpoints": {
+  "rom_set_chan_reg": "rom_set_chan_reg_impl",
+  "rom_bt_filter_reg": "rom_bt_filter_reg_impl",
+  "rom_phy_ant_init": "rom_phy_ant_init_impl",
+  "rom_i2c_sar2_init_code": "sar2_init_from_a0"
+ },
+ "halts": 6,
+ "markers": "identical to the coverage round's (timing fields masked), read from the boot after openocd's reset; both openocd resets precede the armed line and every hit",
+ "result": "pass",
+ "reached": "reached.json (jtag_reach.py): 3 of 4; rom_i2c_sar2_init_code not hit (its gate reads a non-zero ADC_SAR2_INITIAL_CODE on warm boots; cold-boot test pending)"
+}

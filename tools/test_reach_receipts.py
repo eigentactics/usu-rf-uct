@@ -136,6 +136,31 @@ class Invariant(Fixture):
         self.assertIn("receipt not referenced by any whole entry", self.problems())
 
 
+class JtagRuns(unittest.TestCase):
+    """jtag_reach.py reports (coordinator ruling 2026-12-18): only armed runs give receipts."""
+    RUNS = {"r1": ("ab" * 32, "fixture/r1", "pass")}
+
+    def report(self, armed):
+        run = {"elf": "x.elf", "log": "gdb.log", "reached": 1}
+        if armed is not None:
+            run["armed"] = armed
+        return {"method": "jtag-hardware-breakpoints", "runs": {"r1": run},
+                "reached": {"rom_x": {"caller_r1": "caller_fn"}}, "unreached": []}
+
+    def test_armed_run_counts_as_jtag(self):
+        self.assertEqual(rr.override_runs(self.report(True), self.RUNS), ("jtag", self.RUNS))
+
+    def test_run_without_the_armed_line_gives_no_receipt(self):
+        for armed in (False, None):
+            self.assertEqual(rr.override_runs(self.report(armed), self.RUNS), ("jtag", {}))
+
+    def test_coverage_reports_are_unchanged(self):
+        self.assertEqual(rr.override_runs({"reached": {}}, self.RUNS), ("override", self.RUNS))
+
+    def test_jtag_is_a_receipt_method(self):
+        self.assertIn("jtag", rr.METHODS)
+
+
 class Classification(unittest.TestCase):
     def test_classes(self):
         self.assertEqual(rr.classify_entry(ENTRY, [observation()])[0], "a")

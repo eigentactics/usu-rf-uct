@@ -1,0 +1,90 @@
+{
+ "schema": "c3-snowball-dispositions/1",
+ "archive": "libphy.a",
+ "date": "2026-12-18",
+ "ruling": "coordinator 2026-12-18 (owner rig-gap ruling, COORDINATOR-NOTES.md): the rev0-only bodies are rig-gap; bodies with ROM-internal callers only, or reached only through a cert-test-only body, are terminal. Group B (coordinator 2026-12-18): the six pll/rx-table tracking bodies are disabled-by-esp-idf, after the single-writer scan and the controller-task ordering check.",
+ "dispositions": {
+  "rig-gap": "terminal: reachable on some C3, but needs hardware this rig does not have (reason per body)",
+  "rom-internal-only": "terminal: no relocation in any pinned ESP32-C3 archive names the body, and no ESP-IDF source references it; only ROM code reaches it",
+  "cert-test-only": "terminal (as evidence/c3-snowball-05): reached only from the certification/RF-test path",
+  "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it"
+ },
+ "search": "evidence/c3-snowball-08/libphy/relocs.sh over every ESP32-C3 prebuilt archive of the pinned ESP-IDF (19 archives); output libphy/relocs.out.txt, with rom_set_chan_reg as the known positive (2 relocations, chip_v7_set_chan_misc and ram1_phy_wakeup_init). ESP-IDF sources and linker fragments: rom_noise_check_loop and rom_phy_xpd_tsens appear only as address assignments in esp_rom's esp32c3.rom.eco3.ld (the ROM export table). Group B (pll tracking): evidence/c3-snowball-08/libphy/pll-track-scan.py over the 17 pinned archives (sdk/c3-radio-archives.sha256) and the rev3 ROM ELF; output libphy/pll-track-scan.out.txt.",
+ "bodies": {
+  "rom_bb_reg_init": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only on the rev0 ROM path (phy_rom_version_byte == 0); this rig has no rev0 C3 silicon (our recorded C3s are v0.3/v0.4-class, none v0.0). Its only reference in any pinned archive is phy_get_romfunc_addr's store of its address into g_phyFuns, which runs only when the version byte is 0: `bnez` at phy_get_romfunc_addr +0x44 skips it otherwise (chip726_phyrom_version_num; on rev3 ROM returns 2 and the image installs a different five slots, +648/+588/+572/+652/+584, keeping ROM's own functions in these). Precedent: tools/rom-override/rom_override.py HISTORICAL_REACHED records the same rev0-only status for seven other g_phyFuns bodies (e.g. rom_agc_reg_init, 'reached only via rev0 path (pre-1a391dca)'). Relocations: libphy/relocs.out.txt. Reopens if a v0.0 board turns up. Attempt: the snowball-05 C3_ROM_OVERRIDE round ran on rev3; the body was not entered."
+  },
+  "rom_open_i2c_xpd": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only on the rev0 ROM path (phy_rom_version_byte == 0); this rig has no rev0 C3 silicon (our recorded C3s are v0.3/v0.4-class, none v0.0). Its only reference in any pinned archive is phy_get_romfunc_addr's store of its address into g_phyFuns, which runs only when the version byte is 0: `bnez` at phy_get_romfunc_addr +0x44 skips it otherwise (chip726_phyrom_version_num; on rev3 ROM returns 2 and the image installs a different five slots, +648/+588/+572/+652/+584, keeping ROM's own functions in these). Precedent: tools/rom-override/rom_override.py HISTORICAL_REACHED records the same rev0-only status for seven other g_phyFuns bodies (e.g. rom_agc_reg_init, 'reached only via rev0 path (pre-1a391dca)'). Relocations: libphy/relocs.out.txt. Reopens if a v0.0 board turns up. Attempt: the snowball-05 C3_ROM_OVERRIDE round ran on rev3; the body was not entered."
+  },
+  "rom_set_tx_dig_gain": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only on the rev0 ROM path (phy_rom_version_byte == 0); this rig has no rev0 C3 silicon (our recorded C3s are v0.3/v0.4-class, none v0.0). Its only reference in any pinned archive is phy_get_romfunc_addr's store of its address into g_phyFuns, which runs only when the version byte is 0: `bnez` at phy_get_romfunc_addr +0x44 skips it otherwise (chip726_phyrom_version_num; on rev3 ROM returns 2 and the image installs a different five slots, +648/+588/+572/+652/+584, keeping ROM's own functions in these). Precedent: tools/rom-override/rom_override.py HISTORICAL_REACHED records the same rev0-only status for seven other g_phyFuns bodies (e.g. rom_agc_reg_init, 'reached only via rev0 path (pre-1a391dca)'). Relocations: libphy/relocs.out.txt. Reopens if a v0.0 board turns up. Attempt: the snowball-05 C3_ROM_OVERRIDE round ran on rev3; the body was not entered."
+  },
+  "rom_tsens_code_read": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only on the rev0 ROM path (phy_rom_version_byte == 0); this rig has no rev0 C3 silicon (our recorded C3s are v0.3/v0.4-class, none v0.0). Its only reference in any pinned archive is phy_get_romfunc_addr's store of its address into g_phyFuns, which runs only when the version byte is 0: `bnez` at phy_get_romfunc_addr +0x44 skips it otherwise (chip726_phyrom_version_num; on rev3 ROM returns 2 and the image installs a different five slots, +648/+588/+572/+652/+584, keeping ROM's own functions in these). Precedent: tools/rom-override/rom_override.py HISTORICAL_REACHED records the same rev0-only status for seven other g_phyFuns bodies (e.g. rom_agc_reg_init, 'reached only via rev0 path (pre-1a391dca)'). Relocations: libphy/relocs.out.txt. Reopens if a v0.0 board turns up. Attempt: the snowball-05 C3_ROM_OVERRIDE round ran on rev3; the body was not entered."
+  },
+  "rom_write_txrate_power_offset": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only on the rev0 ROM path (phy_rom_version_byte == 0); this rig has no rev0 C3 silicon (our recorded C3s are v0.3/v0.4-class, none v0.0). Its only reference in any pinned archive is phy_get_romfunc_addr's store of its address into g_phyFuns, which runs only when the version byte is 0: `bnez` at phy_get_romfunc_addr +0x44 skips it otherwise (chip726_phyrom_version_num; on rev3 ROM returns 2 and the image installs a different five slots, +648/+588/+572/+652/+584, keeping ROM's own functions in these). Precedent: tools/rom-override/rom_override.py HISTORICAL_REACHED records the same rev0-only status for seven other g_phyFuns bodies (e.g. rom_agc_reg_init, 'reached only via rev0 path (pre-1a391dca)'). Relocations: libphy/relocs.out.txt. Reopens if a v0.0 board turns up. Attempt: the snowball-05 C3_ROM_OVERRIDE round ran on rev3; the body was not entered."
+  },
+  "rom1_get_rate_fcc_index": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only on the rev0 ROM path (phy_rom_version_byte == 0); this rig has no rev0 C3 silicon (our recorded C3s are v0.3/v0.4-class, none v0.0). Its only reference in any pinned archive is phy_get_romfunc_addr's store of its address into g_phyFuns, which runs only when the version byte is 0: `bnez` at phy_get_romfunc_addr +0x44 skips it otherwise (chip726_phyrom_version_num; on rev3 ROM returns 2 and the image installs a different five slots, +648/+588/+572/+652/+584, keeping ROM's own functions in these). Precedent: tools/rom-override/rom_override.py HISTORICAL_REACHED records the same rev0-only status for seven other g_phyFuns bodies (e.g. rom_agc_reg_init, 'reached only via rev0 path (pre-1a391dca)'). Relocations: libphy/relocs.out.txt. Reopens if a v0.0 board turns up. (Previously listed with the calibration-data group; it is the same rev0 table entry, +296.)"
+  },
+  "rom_noise_check_loop": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rom-internal-only",
+   "reason": "ROM-internal callers only (no image relocation in any pinned archive; libphy/relocs.out.txt: 0 relocations in 19 archives); esp_rom's linker script only exports its ROM address."
+  },
+  "rom_phy_xpd_tsens": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "rom-internal-only",
+   "reason": "ROM-internal callers only (no image relocation in any pinned archive; libphy/relocs.out.txt: 0 relocations in 19 archives); esp_rom's linker script only exports its ROM address."
+  },
+  "rom_phy_freq_mem_backup": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "cert-test-only",
+   "reason": "Its only image reference is phy_freq_mem_backup (libphy, R_RISCV_CALL), whose only reference is librftest run_rftest_case (libphy/relocs.out.txt). phy_freq_mem_backup is cert-test-only in evidence/c3-snowball-05/dispositions.json, so this body inherits it."
+  },
+  "rfcal_track": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "disabled-by-esp-idf",
+   "reason": "Reached only through the BT controller's pll-tracking path: btdm_rw_run -> ble_try_turn_on_pll_track -> bt_track_pll_cap (-> the tracking bodies), gated in btdm_rw_run by byte 0 of sdk_cfg_priv_opts_extend (libbtdm_app sdk_config.o, returned by r_sdk_cfg_priv_opts_ext_get, r_plf_funcs slot 61) and by controller-task state 2. The byte's initial value is 01 (tracking enabled) in both controller variants, so the clear's timing matters: ESP-IDF's esp_bt_controller_enable calls sdk_config_extend_set_pll_track(false) unconditionally (components/bt/controller/esp32c3/bt.c:2120) before btdm_controller_enable (bt.c:2122), and that is the only call in ESP-IDF; there is no public API to set it. Task state 2 is set only by message 9, which only btdm_controller_enable posts (init posts 7 -> state 1, disable 10 -> 1, deinit 8 -> 0; ISR and ROM posts are 0/1/3/5, which leave the state unchanged), so the gate never sees byte 0 = 1 with state 2; re-enable clears again before posting 9, and re-init does not reload .data. The only store to byte 0 in the 17 pinned archives is sdk_config_extend_set_pll_track; ROM cannot address the app .data object and makes no slot-61 call. Evidence: libphy/pll-track-scan.py and pll-track-scan.out.txt (known positives: the setter and the btdm_rw_run gate)."
+  },
+  "rx_table_track": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "disabled-by-esp-idf",
+   "reason": "Reached only through the BT controller's pll-tracking path: btdm_rw_run -> ble_try_turn_on_pll_track -> bt_track_pll_cap (-> the tracking bodies), gated in btdm_rw_run by byte 0 of sdk_cfg_priv_opts_extend (libbtdm_app sdk_config.o, returned by r_sdk_cfg_priv_opts_ext_get, r_plf_funcs slot 61) and by controller-task state 2. The byte's initial value is 01 (tracking enabled) in both controller variants, so the clear's timing matters: ESP-IDF's esp_bt_controller_enable calls sdk_config_extend_set_pll_track(false) unconditionally (components/bt/controller/esp32c3/bt.c:2120) before btdm_controller_enable (bt.c:2122), and that is the only call in ESP-IDF; there is no public API to set it. Task state 2 is set only by message 9, which only btdm_controller_enable posts (init posts 7 -> state 1, disable 10 -> 1, deinit 8 -> 0; ISR and ROM posts are 0/1/3/5, which leave the state unchanged), so the gate never sees byte 0 = 1 with state 2; re-enable clears again before posting 9, and re-init does not reload .data. The only store to byte 0 in the 17 pinned archives is sdk_config_extend_set_pll_track; ROM cannot address the app .data object and makes no slot-61 call. Evidence: libphy/pll-track-scan.py and pll-track-scan.out.txt (known positives: the setter and the btdm_rw_run gate)."
+  },
+  "rom2_ulp_code_track": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "disabled-by-esp-idf",
+   "reason": "Reached only through the BT controller's pll-tracking path: btdm_rw_run -> ble_try_turn_on_pll_track -> bt_track_pll_cap (-> the tracking bodies), gated in btdm_rw_run by byte 0 of sdk_cfg_priv_opts_extend (libbtdm_app sdk_config.o, returned by r_sdk_cfg_priv_opts_ext_get, r_plf_funcs slot 61) and by controller-task state 2. The byte's initial value is 01 (tracking enabled) in both controller variants, so the clear's timing matters: ESP-IDF's esp_bt_controller_enable calls sdk_config_extend_set_pll_track(false) unconditionally (components/bt/controller/esp32c3/bt.c:2120) before btdm_controller_enable (bt.c:2122), and that is the only call in ESP-IDF; there is no public API to set it. Task state 2 is set only by message 9, which only btdm_controller_enable posts (init posts 7 -> state 1, disable 10 -> 1, deinit 8 -> 0; ISR and ROM posts are 0/1/3/5, which leave the state unchanged), so the gate never sees byte 0 = 1 with state 2; re-enable clears again before posting 9, and re-init does not reload .data. The only store to byte 0 in the 17 pinned archives is sdk_config_extend_set_pll_track; ROM cannot address the app .data object and makes no slot-61 call. Evidence: libphy/pll-track-scan.py and pll-track-scan.out.txt (known positives: the setter and the btdm_rw_run gate)."
+  },
+  "rom2_ulp_ext_code_set": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "disabled-by-esp-idf",
+   "reason": "Reached only through the BT controller's pll-tracking path: btdm_rw_run -> ble_try_turn_on_pll_track -> bt_track_pll_cap (-> the tracking bodies), gated in btdm_rw_run by byte 0 of sdk_cfg_priv_opts_extend (libbtdm_app sdk_config.o, returned by r_sdk_cfg_priv_opts_ext_get, r_plf_funcs slot 61) and by controller-task state 2. The byte's initial value is 01 (tracking enabled) in both controller variants, so the clear's timing matters: ESP-IDF's esp_bt_controller_enable calls sdk_config_extend_set_pll_track(false) unconditionally (components/bt/controller/esp32c3/bt.c:2120) before btdm_controller_enable (bt.c:2122), and that is the only call in ESP-IDF; there is no public API to set it. Task state 2 is set only by message 9, which only btdm_controller_enable posts (init posts 7 -> state 1, disable 10 -> 1, deinit 8 -> 0; ISR and ROM posts are 0/1/3/5, which leave the state unchanged), so the gate never sees byte 0 = 1 with state 2; re-enable clears again before posting 9, and re-init does not reload .data. The only store to byte 0 in the 17 pinned archives is sdk_config_extend_set_pll_track; ROM cannot address the app .data object and makes no slot-61 call. Evidence: libphy/pll-track-scan.py and pll-track-scan.out.txt (known positives: the setter and the btdm_rw_run gate)."
+  },
+  "bt_track_pll_cap": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "disabled-by-esp-idf",
+   "reason": "Reached only through the BT controller's pll-tracking path: btdm_rw_run -> ble_try_turn_on_pll_track -> bt_track_pll_cap (-> the tracking bodies), gated in btdm_rw_run by byte 0 of sdk_cfg_priv_opts_extend (libbtdm_app sdk_config.o, returned by r_sdk_cfg_priv_opts_ext_get, r_plf_funcs slot 61) and by controller-task state 2. The byte's initial value is 01 (tracking enabled) in both controller variants, so the clear's timing matters: ESP-IDF's esp_bt_controller_enable calls sdk_config_extend_set_pll_track(false) unconditionally (components/bt/controller/esp32c3/bt.c:2120) before btdm_controller_enable (bt.c:2122), and that is the only call in ESP-IDF; there is no public API to set it. Task state 2 is set only by message 9, which only btdm_controller_enable posts (init posts 7 -> state 1, disable 10 -> 1, deinit 8 -> 0; ISR and ROM posts are 0/1/3/5, which leave the state unchanged), so the gate never sees byte 0 = 1 with state 2; re-enable clears again before posting 9, and re-init does not reload .data. The only store to byte 0 in the 17 pinned archives is sdk_config_extend_set_pll_track; ROM cannot address the app .data object and makes no slot-61 call. Evidence: libphy/pll-track-scan.py and pll-track-scan.out.txt (known positives: the setter and the btdm_rw_run gate)."
+  },
+  "ram1_bt_track_pll_cap": {
+   "member": "phy_*.o (libphy.a)",
+   "now": "disabled-by-esp-idf",
+   "reason": "Reached only through the BT controller's pll-tracking path: btdm_rw_run -> ble_try_turn_on_pll_track -> bt_track_pll_cap (-> the tracking bodies), gated in btdm_rw_run by byte 0 of sdk_cfg_priv_opts_extend (libbtdm_app sdk_config.o, returned by r_sdk_cfg_priv_opts_ext_get, r_plf_funcs slot 61) and by controller-task state 2. The byte's initial value is 01 (tracking enabled) in both controller variants, so the clear's timing matters: ESP-IDF's esp_bt_controller_enable calls sdk_config_extend_set_pll_track(false) unconditionally (components/bt/controller/esp32c3/bt.c:2120) before btdm_controller_enable (bt.c:2122), and that is the only call in ESP-IDF; there is no public API to set it. Task state 2 is set only by message 9, which only btdm_controller_enable posts (init posts 7 -> state 1, disable 10 -> 1, deinit 8 -> 0; ISR and ROM posts are 0/1/3/5, which leave the state unchanged), so the gate never sees byte 0 = 1 with state 2; re-enable clears again before posting 9, and re-init does not reload .data. The only store to byte 0 in the 17 pinned archives is sdk_config_extend_set_pll_track; ROM cannot address the app .data object and makes no slot-61 call. Evidence: libphy/pll-track-scan.py and pll-track-scan.out.txt (known positives: the setter and the btdm_rw_run gate)."
+  }
+ }
+}

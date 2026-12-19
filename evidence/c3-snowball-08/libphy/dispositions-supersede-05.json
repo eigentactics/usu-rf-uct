@@ -1,0 +1,14 @@
+{
+ "schema": "c3-snowball-dispositions/1 (superseding record)",
+ "archive": "libphy.a",
+ "date": "2026-12-18",
+ "supersedes": "evidence/c3-snowball-05/dispositions.json (rom1_txpwr_cal_track, blocked-rom-equiv)",
+ "bodies": {
+  "rom1_txpwr_cal_track": {
+   "was": "blocked-rom-equiv",
+   "now": "reached (C caller)",
+   "why_the_old_disposition_was_wrong": "The snowball-05 record treated the body as entered only by a tail jump from mask-ROM rom_wifi_track_tx_power / rom_bt_track_tx_power. On this rig's chips the image links esp32c3.rom.eco3.ld, which binds those two callers to ROM (0x40001c2c, 0x40001c28) but does not bind rom1_txpwr_cal_track: it appears only in esp32c3.rom.eco7.ld (0x40001c08). So rom1_txpwr_cal_track is ordinary libphy C in our images, and its callers are ROM-override bodies (tools/rom-override/bodies.json, phy_track.o) whose C replaces the mask-ROM copy in a C3_ROM_OVERRIDE image, so the caller is attributable C.",
+   "reach": "the libphy A3 C3_ROM_OVERRIDE + libphy coverage round (C3-only, channel 1, 10 dBm cap, no AP): COVER fn=rom1_txpwr_cal_track caller=rom_wifi_track_tx_power, whose own first caller is phy_param_track_tot. Receipt and log: see the libphy README section."
+  }
+ }
+}

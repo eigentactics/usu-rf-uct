@@ -41,6 +41,11 @@ extern esp_err_t rate_probe(void);
 #ifdef C3_GETTER_PILOT
 #include "scan_getter_probe.h"
 #endif
+#ifdef C3_PHY_CAL
+#include "esp_phy_init.h"
+#include "nvs.h"
+#include "nvs_flash.h"
+#endif
 
 static void print_identity(void)
 {
@@ -444,8 +449,49 @@ static esp_err_t run_scan_profiles(void)
 }
 #endif
 
+#ifdef C3_PHY_CAL
+/* C3_PHY_CAL (opt-in, evidence/c3-snowball-08/libphy): with CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE,
+ * ESP-IDF loads PHY calibration data from NVS at PHY init and stores it after a full calibration; that
+ * needs NVS initialised before Wi-Fi starts. C3_PHY_CAL_ERASE erases the stored data once through the
+ * public esp_phy_erase_cal_data_in_nvs(), on the first boot only (marker in our own namespace), so
+ * that boot calibrates fully and stores, and the next boot takes the stored-data path. */
+static void phy_cal_prepare(void)
+{
+    esp_err_t err = nvs_flash_init();
+    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        err = nvs_flash_erase();
+        if (err == ESP_OK)
+            err = nvs_flash_init();
+    }
+    printf("PHYCAL nvs_init=%s\n", esp_err_to_name(err));
+#ifdef C3_PHY_CAL_ERASE
+    nvs_handle_t handle;
+    uint8_t done = 0;
+    err = nvs_open("c3phycal", NVS_READWRITE, &handle);
+    if (err == ESP_OK) {
+        nvs_get_u8(handle, "erased", &done);
+        if (done) {
+            puts("PHYCAL erase=skipped (already erased on an earlier boot)");
+        } else {
+            esp_err_t erase = esp_phy_erase_cal_data_in_nvs();
+            err = nvs_set_u8(handle, "erased", 1);
+            if (err == ESP_OK)
+                err = nvs_commit(handle);
+            printf("PHYCAL erase=%s marker=%s\n", esp_err_to_name(erase), esp_err_to_name(err));
+        }
+        nvs_close(handle);
+    } else {
+        printf("PHYCAL erase=not-run nvs_open=%s\n", esp_err_to_name(err));
+    }
+#endif
+}
+#endif
+
 static bool check_wifi(void)
 {
+#ifdef C3_PHY_CAL
+    phy_cal_prepare();
+#endif
     wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
 #ifdef C3_GETTER_PILOT
     scan_getter_probe_init(&init);

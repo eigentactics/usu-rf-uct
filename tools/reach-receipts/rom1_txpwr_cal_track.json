@@ -1,0 +1,24 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "rom1_txpwr_cal_track",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_track.o",
+  "section": ".text.rom1_txpwr_cal_track",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "coverage",
+   "image_sha256": "5c587f156ab85ba0bf5abbf316ccd6f83c075537db68e2805956672d39a8aa0b",
+   "caller": "rom_wifi_track_tx_power",
+   "site": null,
+   "workload": "c3-snowball-08/libphy/a3-cov-20261219T032531",
+   "result": "pass",
+   "date": "2026-12-19",
+   "evidence": "evidence/c3-snowball-08/libphy/a3-cov-20261219T032531/coverage.json"
+  }
+ ],
+ "observations_total": 1
+}

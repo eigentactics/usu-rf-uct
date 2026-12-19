@@ -1,0 +1,25 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "c3-only-no-ap",
+ "images": {
+  "source": "46695002e037504e2e4d726fd04def37c09b6f722932cf66e978a1ad6368f712"
+ },
+ "elf_sha256": "1eef64e816732f5cd4366014843876a4eb298e59a43b1e857740299ceed9135d",
+ "case": "C-3: custom PHY init data (params[75] = 1, offset 0) makes register_chipv7_phy call chip_v7_set_chan_offset(0), which calls phy_freq_correct.",
+ "workload_flags": [
+  "c3-only (one board, no AP, no peer)",
+  "channel=1",
+  "wifi-tx<=10dBm (CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10)",
+  "C3_ROM_OVERRIDE",
+  "C3_COVERAGE=libphy.a",
+  "bt-controller-not-enabled",
+  "CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=y",
+  "CONFIG_ESP_PHY_CALIBRATION_MODE=0 (PHY_RF_CAL_PARTIAL)",
+  "CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION=y",
+  "phy_init partition: developer-supplied init data, ESP-IDF default except params[75] = 1 (phy-init-custom.py; default 83ea70d7..., custom 4bd33e68...)",
+  "stored calibration data from C-1 (no erase)"
+ ]
+}

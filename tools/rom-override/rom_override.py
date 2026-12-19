@@ -99,6 +99,7 @@ REACHED = {
     # ROM-bound) libpp bodies that ran in an override image, which is reach evidence, not board_reached.)
     "evidence/c3-snowball-03/coex-d-romov-cov-20261218T023952/reached.json": "wifi",  # snowball 03 round D2: coex-station, C3_ROM_OVERRIDE_ONLY hw_timer_set/disable, coverage
     "evidence/c3-snowball-07/coex-romov-6-20261218T234521/reached.json": "wifi",  # snowball 07: coex-station, C3_ROM_OVERRIDE_ONLY the six coex pairs + hw_timer_set/disable, coverage
+    "evidence/c3-snowball-08/libphy/a3-jtag-20261219T054435/reached.json": "wifi",  # snowball 08 libphy A3: JTAG hardware breakpoints on the naked trampolines and their C bodies (jtag_reach.py)
 }
 # These bodies did execute in the named historical captures, but only because an older override
 # image still selected a C copy that has since been proved non-retail. Preserve that history in the
@@ -773,6 +774,9 @@ def reached_keys(ledger_path=LEDGER):
         # romov_reach.py retains run and overflow totals around the symbol map. Older fixtures
         # predate that report shape and contain the symbol map directly.
         symbols = report.get("reached", report)
+        if report.get("method") == "jtag-hardware-breakpoints" and not any(
+                run.get("armed") is True for run in (report.get("runs") or {}).values()):
+            continue  # jtag_reach.py: no run had every breakpoint armed
         for symbol in symbols:
             if (symbol, family) in HISTORICAL_REACHED:
                 continue
