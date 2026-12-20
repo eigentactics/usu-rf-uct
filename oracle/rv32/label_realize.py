@@ -34,6 +34,9 @@ The decoder covers RV32IMC, the libmesh retail encoding.
 """
 LOG_CALLEES = ("wifi_log", "mesh_printf", "osi_slot_332")
 ARG_REGS = tuple(range(10, 18))
+# Variadic fixture callees: they read a0..a7 as their format demands, so every argument register counts,
+# but they are not unknown (int sprintf(char *, const char *, ...), C library)
+VARIADIC_CALLEES = ("sprintf", "snprintf")
 # libmesh's fixture callees with a 64-bit result (a0:a1): the two hiword.py leaves to wave50/51
 WIDE_STUBS = ("hal_get_tsf_time", "__extendsfdf2")
 LOAD_WIDTH = {0: 1, 1: 2, 2: 4, 4: 1, 5: 2}

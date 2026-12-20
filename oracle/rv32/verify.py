@@ -934,8 +934,12 @@ class Machine(shared.Machine):
         # review 47 R-B: the registers each callee reads (mesh_live_args.json) and the body's returned ones
         live = json.loads((HERE / "mesh_live_args.json").read_text())
         self._arity = {address: tuple(10 + k for k in live[cb]) for cb, address in module.ADDR_MAP.items() if cb in live}
+        self._arity.update({module.ADDR_MAP[cb]: label_realize.ARG_REGS for cb in label_realize.VARIADIC_CALLEES
+                            if cb in module.ADDR_MAP})
         self._callee_names = {address: cb for cb, address in module.ADDR_MAP.items()}
-        self._returns = label_realize.returns_of(TARGETS[name][1])
+        # a0 at `ret` is a use only when some caller reads the result (mesh_ret_unused.json; coordinator)
+        unused = set(json.loads((HERE / "mesh_ret_unused.json").read_text()))
+        self._returns = () if name in unused else label_realize.returns_of(TARGETS[name][1])
         self._lr = label_realize
         self._session = None
 
@@ -7467,6 +7471,7 @@ def main():
         # topology/root state cases (libmesh-layout-01) and the NULL-argument cases of the
         # retail prototypes (libmesh-arity-01).
         tools += [path for path in (HERE / "mesh_cases" / f"{args.name}.json", HERE / "mesh_live_args.json",
+                                    HERE / "mesh_ret_unused.json",
                                     HERE / "wave50_callbacks.py", HERE / "wave51_callbacks.py",
                                     HERE / "mesh_state_cases.py", HERE / "mesh_null_args.py") if path.is_file()]
     if TARGETS[args.name][3] == "scan_beacon":
