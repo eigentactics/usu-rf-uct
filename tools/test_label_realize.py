@@ -213,6 +213,8 @@ class DecoderAgainstObjdump(unittest.TestCase):
 class Integration(unittest.TestCase):
     """The realization end to end on a real body (base cases only, so no generated pools are needed)."""
 
+    @unittest.skipUnless((ROOT / "oracle/rv32/calleeargs_live.json").is_file(),
+                         "needs the generated calleeargs tables (oracle/rv32/calleeargs_live.json)")
     def test_mesh_select_parent_empty_list_is_in_domain(self):
         # review 45's counterexample: base case 2 has an empty candidate list; retail reads it, returns 0 and
         # calls nothing, so its s_layer_backoff_times condition is attached but never realized
@@ -228,8 +230,6 @@ class Integration(unittest.TestCase):
 
     def test_image_load_ranges_from_a_built_image(self):
         # review 45 R6: from_elf on a linked retail image: its executable sections are code
-        import sys
-        sys.path.insert(0, str(ROOT / "oracle/rv32"))
         import importlib.util
         spec = importlib.util.spec_from_file_location("image_load_t", ROOT / "oracle/rv32/image_load.py")
         il = importlib.util.module_from_spec(spec)

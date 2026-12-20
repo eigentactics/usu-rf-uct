@@ -67,3 +67,24 @@ in the pinned libmesh.a.
 
 See `report.json`. The regrade was made from a clean tree at the code commit, on the pinned pools; the
 baseline is step 1's grade.
+
+**Outcomes:**
+- 78 accepted bodies gain both-ways sites, 276 in all.
+- `esp_mesh_process_options` goes infrastructure_failure → accepted.
+- 2 accepted bodies lose sites to realized R4 labels:
+  - `_mesh_find_root_competitor`, 46 → 42: `esp_mesh_ap_list_find_expire` delivers a pointer, but its
+    set is {0,1};
+  - `esp_mesh_flush_scan_result`, 1 → 0: the scan feed's `esp_wifi_scan_get_cur_ap_record` returns 1,
+    which no path returns.
+- The other 479 are unchanged. Labelled mismatches are still reported in 8 bodies, all realized.
+
+**Against review 45's list of 1,267 unrealized cases:**
+- 989 are now unlabelled;
+- 269 lie in bodies that fail, whose receipts list no labels;
+- 9 are labelled by a different, realized condition (R4, or a screen-(iv) code load).
+
+**Ledger:**
+- The 2 lowerings are applied, with receipts from `grade_reproduce` at the code commit. One is
+  `esp_mesh_flush_scan_result` strong → partial, with an audit note.
+- The 79 raises are held for per-body approval (`report.json` `held_raises`; each body's `ledger` row gives
+  the change). As before, nothing is applied to bodies that stay failing.
