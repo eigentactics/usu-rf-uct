@@ -86,13 +86,50 @@ def permanent_address(interface):
     return match[1]
 
 
+def tagged_hostapd_pids(tag, interface, proc=Path("/proc")):
+    """PIDs of hostapd processes whose command line names this tag and interface (read-only, from /proc).
+
+    Never a pattern kill (rig rule: kill only verified exact PIDs): callers signal these PIDs one by
+    one with kill_hostapd_pid, which checks the command line again."""
+    want = f"{tag}-{interface}".encode()
+    pids = []
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            argv = (entry / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if argv and Path(argv[0].decode(errors="replace")).name == "hostapd" and any(want in a for a in argv[1:]):
+            pids.append(int(entry.name))
+    return sorted(pids)
+
+
+def kill_hostapd_pid(pid, tag, interface, signal="TERM", proc=Path("/proc")):
+    """Signal one exact PID, only if it is still our tagged hostapd. Returns whether it was signalled."""
+    if int(pid) not in tagged_hostapd_pids(tag, interface, proc):
+        return False
+    run("sudo", "kill", f"-{signal}", str(int(pid)), check=False)
+    return True
+
+
+def clear_tagged_hostapd(tag, interface, proc=Path("/proc")):
+    """Stop what a killed run left of our hostapd on this interface: TERM, then KILL, each by exact PID."""
+    for signal in ("TERM", "KILL"):
+        pids = tagged_hostapd_pids(tag, interface, proc)
+        for pid in pids:
+            kill_hostapd_pid(pid, tag, interface, signal, proc)
+        for _ in range(20):
+            if not tagged_hostapd_pids(tag, interface, proc):
+                return
+            time.sleep(0.25)
+    if tagged_hostapd_pids(tag, interface, proc):
+        raise RuntimeError(f"a stale {tag} hostapd on {interface} survived TERM and KILL")
+
+
 def clear_stale(interface):
     """Remove what a killed run left: our hostapd, its secondary BSS interface and a changed MAC."""
-    run("sudo", "pkill", "-f", f"[h]ostapd .*{PROCESS_TAG}-{interface}", check=False)
-    for _ in range(20):
-        if run("pgrep", "-f", f"[h]ostapd .*{PROCESS_TAG}-{interface}", check=False).returncode != 0:
-            break
-        time.sleep(0.25)
+    clear_tagged_hostapd(PROCESS_TAG, interface)
     if Path(f"/sys/class/net/{SECONDARY}").exists():
         run("sudo", "iw", "dev", SECONDARY, "del", check=False)
     if NM_RUNTIME_CONF.exists():
@@ -154,7 +191,8 @@ def start(stack, interface, channel, pair, directory, rig_error=RuntimeError, ti
         try:
             process.wait(10)
         except subprocess.TimeoutExpired:
-            run("sudo", "pkill", "-KILL", "-f", f"[h]ostapd .*{PROCESS_TAG}-{interface}", check=False)
+            for stale in tagged_hostapd_pids(PROCESS_TAG, interface):
+                kill_hostapd_pid(stale, PROCESS_TAG, interface, "KILL")
             process.wait(5)
         if Path(f"/sys/class/net/{SECONDARY}").exists():
             run("sudo", "iw", "dev", SECONDARY, "del", check=False)

@@ -128,11 +128,8 @@ class SecurityAP:
         self.start()
 
     def clear_stale(self):
-        owe_pair.run("sudo", "pkill", "-f", f"[h]ostapd .*{PROCESS_TAG}-{self.interface}", check=False)
-        for _ in range(20):
-            if owe_pair.run("pgrep", "-f", f"[h]ostapd .*{PROCESS_TAG}-{self.interface}", check=False).returncode:
-                break
-            time.sleep(0.25)
+        """A killed earlier run's hostapd on this card: stopped by exact, re-verified PID (never a pattern kill)."""
+        owe_pair.clear_tagged_hostapd(PROCESS_TAG, self.interface)
 
     def start(self, attempts=3):
         """Bring the BSS up; NetworkManager can still hold the card just after stop(), so retry."""
@@ -178,7 +175,8 @@ class SecurityAP:
         try:
             self.process.wait(10)
         except subprocess.TimeoutExpired:
-            owe_pair.run("sudo", "pkill", "-KILL", "-f", f"[h]ostapd .*{PROCESS_TAG}-{self.interface}", check=False)
+            for stale in owe_pair.tagged_hostapd_pids(PROCESS_TAG, self.interface):
+                owe_pair.kill_hostapd_pid(stale, PROCESS_TAG, self.interface, "KILL")
             self.process.wait(5)
         self.process = None
 
