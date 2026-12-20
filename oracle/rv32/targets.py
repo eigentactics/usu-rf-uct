@@ -925,7 +925,15 @@ def _phy_stub_domain(name, arena):
 
 
 def _w5x_stub_domain(name, arena, family):
-    """libmesh domain screen (i) (C3 snowball 08, coordinator approval 2026-12-19). A case whose
+    """libmesh domain screens (i)-(iii), path-sensitive since review 45 (R1; coordinator approval
+    2026-12-20): the checks below no longer label a case. They attach conditions
+    (domain_label.conditional; label_realize.py), and the retail run decides which happen: a checked
+    stub's delivered a0 out of set (R4: scripts and feeds included), a screened global field read with an
+    out-of-set value, arguments no real call site passes that the body uses (R5: log-only uses do not
+    count; image addresses count as addresses). Only a realized condition labels the case. Twins are
+    still made from the static checks, as before.
+
+    Screen (i) (C3 snowball 08, coordinator approval 2026-12-19). A case whose
     stub result is not one the real callee returns is labelled beyond domain, naming callee and
     value. That holds for the RET_MAP slot, and for each scripted ret_by_cb value. The check applies
     to the callees the body calls directly and whose result it reads after a call site
@@ -1004,7 +1012,9 @@ def _w5x_stub_domain(name, arena, family):
         # "addr": the caller passes a symbol's or stack slot's address there. The case's value must
         # point into the case's memory (a real address is never NULL and never unmapped, so 0x24
         # does not stand in for one); it is still counted unconstrained in the report.
-        return v in real or ("addr" in real and arena <= v < arena + size)
+        # review 45 R5: real callers also pass the address of a .rodata or function symbol (__func__), so an
+        # image address counts as an address too
+        return v in real or ("addr" in real and (arena <= v < arena + size or 0x10000 <= v < 0x30000))
 
     def arg_fix(args, size):
         """None when a real call site matches ARGS, else (register, value, fixed args or None).
@@ -1030,6 +1040,24 @@ def _w5x_stub_domain(name, arena, family):
         fixed = type(args)(fixed[:max(len(args), max(wrong) + 1)])
         return wrong[0], vals[wrong[0]], fixed
 
+    def conditions(args, memory):
+        """Review 45 R1: the candidate labels, as conditions the retail run realizes or not
+        (label_realize.py): every checked stub (its delivered a0, R4), every screened global field, and,
+        when no real call site matches the arguments, the registers in which the case differs from each
+        site (R5: log-only uses do not count)."""
+        conds = [{"kind": "stub", "cb": cb, "real": sorted(real)} for cb, real in sorted(checked.items())]
+        conds += [{"kind": "global", "name": g, "off": off, "at": at, "width": w, "values": sorted(values)}
+                  for g, off, w, at, values in gfields]
+        if sites:
+            vals = [(a & 0xffffffff) for a in args] + [0] * (8 - len(args))
+            # register numbers (a0 = x10), as label_realize.Realizer tracks them
+            wrong = [[10 + k for k, real in sorted(site.items()) if not admits(real, vals[k], len(memory))]
+                     for site in sites]
+            if all(wrong):
+                conds.append({"kind": "arg", "wrong": wrong,
+                              "values": {str(r): vals[r - 10] for w in wrong for r in w}})
+        return conds
+
     def label(item):
         args, memory = item
         if (not checked and not sites and not gfields) or domain_label.reason_of(memory):
@@ -1051,7 +1079,7 @@ def _w5x_stub_domain(name, arena, family):
                         bad.append((cb, None, v & 0xffffffff))
                         break
         if not bad and afix is None and gbad is None:
-            return item
+            return args, domain_label.conditional(memory, conditions(args, memory))
         if gbad is None and not any(cb in untwinnable for cb, _, _ in bad) and not (afix and afix[2] is None) \
                 and (bad or afix):
             mem = bytearray(memory)
@@ -1062,13 +1090,7 @@ def _w5x_stub_domain(name, arena, family):
             keep = {k: v for k, v in getattr(memory, "__dict__", {}).items() if not (bad and k == "ret_by_cb")}
             twin.__dict__.update(keep)
             twins.append((afix[2] if afix else args, twin))
-        if bad:
-            cb, _, v = bad[0]
-            return args, domain_label.label(memory, f"{cb} result {v:#x} is not one the callee returns")
-        if afix:
-            k, v, _ = afix
-            return args, domain_label.label(memory, f"argument a{k} = {v:#x}: no real call site passes these arguments")
-        return args, domain_label.label(memory, gbad)
+        return args, domain_label.conditional(memory, conditions(args, memory))
     label.twins = twins
     return label
 

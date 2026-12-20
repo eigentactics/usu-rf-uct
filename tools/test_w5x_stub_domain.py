@@ -45,6 +45,36 @@ GLOBALS = json.loads((RV32 / "w5x_global_writers.json").read_text())
 MODULES = {"wave50": wave50_callbacks, "wave51": wave51_callbacks} if HAVE_UNICORN else {}
 
 
+def candidate_reason(out, name):
+    """The label a case would carry if its attached conditions were realized (review 45 R1: screens (i)-(iii)
+    now attach conditions, and the retail run decides; label_realize.py and test_label_realize.py cover the
+    realization). Evaluated statically on the case memory, so these tests keep checking that the screens pick
+    the right candidates. A static label (other mechanisms) is returned as is."""
+    static = domain_label.reason_of(out)
+    if static:
+        return static
+    module = MODULES[targets.TARGETS[name][3]]
+    arena = min(module.RET_MAP.values())
+    for c in domain_label.conditions_of(out):
+        if c["kind"] == "stub":
+            off = module.RET_MAP[c["cb"]] - arena
+            v = int.from_bytes(bytes(out[off:off + 4]), "little")
+            script = (getattr(out, "ret_by_cb", None) or {}).get(c["cb"])
+            vals = [v] + [x[0] if isinstance(x, (list, tuple)) else x for x in
+                          (script if isinstance(script, (list, tuple)) else ([script] if script is not None else []))]
+            bad = next((x & 0xFFFFFFFF for x in vals if isinstance(x, int) and (x & 0xFFFFFFFF) not in c["real"]), None)
+            if bad is not None:
+                return f"{c['cb']} result {bad:#x} is not one the callee returns"
+        elif c["kind"] == "global":
+            v = int.from_bytes(bytes(out[c["at"]:c["at"] + c["width"]]), "little")
+            if v not in c["values"]:
+                return f"global {c['name']}+{c['off']} = {v:#x}: no in-domain writer stores it"
+        else:
+            r = c["wrong"][0][0]
+            return f"argument a{r - 10} = {c['values'][str(r)]:#x}: no real call site passes these arguments"
+    return None
+
+
 def checked(name):
     module = MODULES[targets.TARGETS[name][3]]
     return {cb for cb, used in CALLERS.get(name, {}).items() if used and cb in EXACT and cb in module.RET_MAP}
@@ -134,22 +164,22 @@ class Twins(unittest.TestCase):
     def test_twinnable_callee_labels_and_twins(self):
         name, cb = find(lambda n, c: c not in untwinnable(n))
         out, twins, off = run_one(name, cb, out_of_set(cb))
-        self.assertIn(cb, domain_label.reason_of(out))
+        self.assertIn(cb, candidate_reason(out, name))
         self.assertEqual(len(twins), 1)
         twin = twins[0][1]
-        self.assertIsNone(domain_label.reason_of(twin))
+        self.assertIsNone(candidate_reason(twin, name))
         self.assertIn(int.from_bytes(twin[off:off + 4], "little"), EXACT[cb])
 
     def test_coupled_callee_labels_without_twin(self):
         name, cb = find(lambda n, c: c in COUPLING["coupled"])
         out, twins, _ = run_one(name, cb, out_of_set(cb))
-        self.assertIn(cb, domain_label.reason_of(out))
+        self.assertIn(cb, candidate_reason(out, name))
         self.assertEqual(twins, [])
 
     def test_iterator_callee_labels_without_twin(self):
         name, cb = find(lambda n, c: c in COUPLING["in_loop"].get(n, []) and c not in COUPLING["coupled"])
         out, twins, _ = run_one(name, cb, out_of_set(cb))
-        self.assertIn(cb, domain_label.reason_of(out))
+        self.assertIn(cb, candidate_reason(out, name))
         self.assertEqual(twins, [])
 
     def run_args(self, name, args):
@@ -169,16 +199,16 @@ class Twins(unittest.TestCase):
         name = "_mesh_check_window_close_expire"
         self.assertEqual(sorted({s["a"][0][0] for s in CALLSITES[name]["sites"]}), [0, 1])
         _, out, twins = self.run_args(name, [5, 0x1234])
-        self.assertIn("argument a0 = 0x5", domain_label.reason_of(out))
+        self.assertIn("argument a0 = 0x5", candidate_reason(out, name))
         self.assertEqual(len(twins), 1)
         self.assertEqual(list(twins[0][0]), [0, 0x1234])
-        self.assertIsNone(domain_label.reason_of(twins[0][1]))
+        self.assertIsNone(candidate_reason(twins[0][1], name))
 
     def test_argument_a_caller_passes_is_untouched(self):
         name = "_mesh_check_window_close_expire"
         for a0 in (0, 1):
             _, out, twins = self.run_args(name, [a0, 0xdead])
-            self.assertIsNone(domain_label.reason_of(out))
+            self.assertIsNone(candidate_reason(out, name))
             self.assertEqual(twins, [])
 
     def test_address_site_admits_non_null_and_gives_no_twin(self):
@@ -190,11 +220,11 @@ class Twins(unittest.TestCase):
         module = MODULES[targets.TARGETS[name][3]]
         inside = min(module.RET_MAP.values()) + 0x40  # an address inside the case memory
         _, out, _ = self.run_args(name, [0x80, 0, inside, inside])
-        self.assertIsNone(domain_label.reason_of(out))  # matches the address site: a1 = 0, a2/a3 mapped
+        self.assertIsNone(candidate_reason(out, name))  # matches the address site: a1 = 0, a2/a3 mapped
         _, out, _ = self.run_args(name, [0x80, 0, inside, 0x24])  # 0x24 is no address
-        self.assertIn("argument a", domain_label.reason_of(out))
+        self.assertIn("argument a", candidate_reason(out, name))
         _, out, twins = self.run_args(name, [0x80, 0, 0, 0x40])
-        self.assertIn("argument a", domain_label.reason_of(out))
+        self.assertIn("argument a", candidate_reason(out, name))
         for args, twin in twins:  # any twin matches a site fully: the first one (a2 = a3 = 0)
             self.assertEqual(list(args)[2:4], [0, 0])
 
@@ -243,10 +273,10 @@ class Twins(unittest.TestCase):
         body, at, width, values = self.screened_global()
         bad = next(v for v in (0x5a, 0x77, 0x3) if v not in values)
         out, twins = self.global_case(body, at, width, bad)
-        self.assertIn("no in-domain writer stores it", domain_label.reason_of(out) or "")
+        self.assertIn("no in-domain writer stores it", candidate_reason(out, body) or "")
         self.assertEqual(twins, [])
         out, twins = self.global_case(body, at, width, min(values))
-        self.assertNotIn("in-domain writer", domain_label.reason_of(out) or "")
+        self.assertNotIn("in-domain writer", candidate_reason(out, body) or "")
 
     def test_stub_twin_withheld_when_a_global_is_out_of_set(self):
         body, at, width, values = self.screened_global(need_twinnable_stub=True)
@@ -256,20 +286,20 @@ class Twins(unittest.TestCase):
         out, twins = self.global_case(body, at, width, min(values), stub_value=bad_ret, stub_cb=cb)
         self.assertEqual(len(twins), 1)  # the global is fine: the stub twin is made
         out, twins = self.global_case(body, at, width, bad, stub_value=bad_ret, stub_cb=cb)
-        self.assertIsNotNone(domain_label.reason_of(out))
+        self.assertIsNotNone(candidate_reason(out, body))
         self.assertEqual(twins, [])
 
     def test_unconstrained_body_never_labels_arguments(self):
         name = next(n for n, v in sorted(CALLSITES.items()) if "public" in v["unconstrained"]
                     and n in targets.TARGETS and targets.TARGETS[n][3] in MODULES and not checked(n))
         _, out, twins = self.run_args(name, [0x5a5a5a5a] * 8)
-        self.assertIsNone(domain_label.reason_of(out))
+        self.assertIsNone(candidate_reason(out, name))
         self.assertEqual(twins, [])
 
     def test_in_set_value_is_untouched(self):
         name, cb = find(lambda n, c: True)
         out, twins, _ = run_one(name, cb, min(EXACT[cb]))
-        self.assertIsNone(domain_label.reason_of(out))
+        self.assertIsNone(candidate_reason(out, name))
         self.assertEqual(twins, [])
 
 
