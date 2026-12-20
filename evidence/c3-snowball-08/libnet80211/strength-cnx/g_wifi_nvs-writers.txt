@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 # Writers of the word g_wifi_nvs (field 0, width 4): fieldflow.py (evidence/c3-snowball-07/strength/lemma-Q/)
 # over `objdump -dr --no-show-raw-insn` of all 17 pinned C3 archives (tools/c3-radio-archives.sha256),
 # with ieee80211_nvs.o's anchor .LANCHOR5 (section .data.g_wifi_nvs) as an alias in that member only.
