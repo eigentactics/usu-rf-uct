@@ -266,5 +266,26 @@ class SecurityProfilesTest(unittest.TestCase):
         self.assertNotIn("802-11-wireless-security.pmf", plain)
         self.assertEqual(pmf[pmf.index("802-11-wireless-security.pmf") + 1], "required")
 
+
+class SoftapLeaveRejoinTest(unittest.TestCase):
+    def test_leave_then_rejoin_after_the_first_join(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            joiner = cpp.SoftapJoiner(mock.Mock(), "sta-profile", Path(tmp) / "softap.log")
+            joiner.thread = mock.Mock()  # the first join, already finished
+            with mock.patch.object(cpp, "run", side_effect=lambda *a, **k: calls.append(a)), \
+                    mock.patch.object(cpp.time, "sleep"):
+                joiner(b"RATE softap leave-rejoin")
+                joiner.thread.join(10)
+            self.assertEqual([c[:3] for c in calls], [("nmcli", "connection", "down"), ("nmcli", "--wait", "15")])
+            self.assertIn("rejoined on attempt 1", (Path(tmp) / "softap.log").read_text())
+            self.assertIsNone(joiner.error)
+
+    def test_leave_rejoin_before_any_join_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            joiner = cpp.SoftapJoiner(mock.Mock(), "sta-profile", Path(tmp) / "softap.log")
+            joiner(b"RATE softap leave-rejoin")
+            self.assertIsNone(joiner.thread)
+
 if __name__ == "__main__":
     unittest.main()

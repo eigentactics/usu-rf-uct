@@ -1795,6 +1795,13 @@ static esp_err_t rate_probe_body(void)
     ESP_RETURN_ON_ERROR(esp_wifi_start(), "rates", "AP start");
     vTaskDelay(pdMS_TO_TICKS(400));
     puts("RATE beacon workload passed");
+    uint8_t primary;
+    wifi_second_chan_t secondary;
+#ifdef C3_SOFTAP_STAY
+    /* Group C2: the SoftAP stays on the scan channel (no channel change); the host joins it there. */
+    ESP_RETURN_ON_ERROR(esp_wifi_get_channel(&primary, &secondary), "rates", "read AP channel");
+    printf("RATE AP stayed on channel %u\n", primary);
+#else
     // Request an ordinary channel change while this diagnostic owns the AP.
 #if defined(C3_REACH_HOME_CHANNELS)
     /* Bench radio rule: switch only between channels 1 and 6. */
@@ -1805,11 +1812,10 @@ static esp_err_t rate_probe_body(void)
     access_point.ap.csa_count = 3;
     ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_AP, &access_point), "rates", "switch AP channel");
     vTaskDelay(pdMS_TO_TICKS(750));
-    uint8_t primary;
-    wifi_second_chan_t secondary;
     ESP_RETURN_ON_ERROR(esp_wifi_get_channel(&primary, &secondary), "rates", "read AP channel");
     ESP_RETURN_ON_FALSE(primary == access_point.ap.channel, ESP_FAIL, "rates", "AP channel mismatch");
     printf("RATE AP changed channel from %u to %u\n", C3_SCAN_CHANNEL, primary);
+#endif
 #ifdef C3_SOFTAP_CLIENT
     // The host now leaves its own AP and joins this SoftAP as a WPA2 station.
     printf("RATE softap ready channel=%u\n", primary);
@@ -1824,6 +1830,24 @@ static esp_err_t rate_probe_body(void)
     ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "rates", "station list");
     ESP_RETURN_ON_FALSE(stations.num == 1, ESP_FAIL, "rates", "station left the SoftAP");
     printf("RATE softap client passed rssi=%d\n", stations.sta[0].rssi);
+#ifdef C3_SOFTAP_STAY
+    /* Group C2: the host leaves on its own (a protected deauth under C3_SOFTAP_PMF) and rejoins. */
+    puts("RATE softap leave-rejoin");
+    for (unsigned i = 0; i < 300 && stations.num != 0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "rates", "station list");
+    }
+    printf("CAND softap host left=%d\n", stations.num == 0);
+    for (unsigned i = 0; i < 900 && stations.num == 0; i++) {
+        vTaskDelay(pdMS_TO_TICKS(100));
+        ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "rates", "station list");
+    }
+    ESP_RETURN_ON_FALSE(stations.num == 1, ESP_FAIL, "rates", "host did not rejoin the SoftAP");
+    vTaskDelay(pdMS_TO_TICKS(4000));
+    ESP_RETURN_ON_ERROR(esp_wifi_ap_get_sta_list(&stations), "rates", "station list");
+    ESP_RETURN_ON_FALSE(stations.num == 1, ESP_FAIL, "rates", "station left after rejoining");
+    puts("CAND softap host rejoined");
+#endif
 #ifdef C3_CANDIDATE_WORKLOADS
     ESP_RETURN_ON_ERROR(cand_ap_workloads(), "rates", "candidate SoftAP workloads");
 #endif

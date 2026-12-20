@@ -633,6 +633,32 @@ class SoftapJoiner:
         if line.startswith(b"RATE softap ready") and self.thread is None:
             self.thread = threading.Thread(target=self._join, daemon=True)
             self.thread.start()
+        elif line.startswith(b"RATE softap leave-rejoin") and self.thread is not None:
+            # C3_SOFTAP_STAY (group C2): leave the board's SoftAP (a protected deauth when PMF is in
+            # use), then rejoin it, after the first join has finished.
+            first = self.thread
+            self.thread = threading.Thread(target=self._leave_rejoin, args=(first,), daemon=True)
+            self.thread.start()
+
+    def _leave_rejoin(self, first):
+        first.join(130)
+        if self.error:
+            return
+        try:
+            with self.log.open("a") as stream:
+                run("nmcli", "connection", "down", self.sta_profile, log=stream)
+                stream.write("left the SoftAP\n")
+                time.sleep(3)
+                for attempt in range(6):
+                    try:
+                        run("nmcli", "--wait", "15", "connection", "up", self.sta_profile, log=stream)
+                        stream.write(f"rejoined on attempt {attempt + 1}\n")
+                        return
+                    except subprocess.CalledProcessError:
+                        time.sleep(2)
+                raise RigError("host could not rejoin the board SoftAP")
+        except Exception as exc:  # reported by finish()
+            self.error = exc
 
     def _join(self):
         try:

@@ -116,6 +116,8 @@ downlink_workloads=${C3_DOWNLINK_WORKLOADS:-OFF}
 # SoftAP requires PMF; the host joins with --softap-pmf.
 security_workloads=${C3_SECURITY_WORKLOADS:-OFF}
 softap_pmf=${C3_SOFTAP_PMF:-OFF}
+# C3_SOFTAP_STAY=ON (with C3_SOFTAP_CLIENT=ON): the SoftAP keeps the scan channel; the host leaves and rejoins once.
+softap_stay=${C3_SOFTAP_STAY:-OFF}
 [[ $ps_workloads == OFF || $light_sleep == ON ]] || { echo "C3_PS_WORKLOADS needs C3_LIGHT_SLEEP=ON" >&2; exit 2; }
 # C3_UART_CONSOLE=ON (opt-in): UART0 is the primary console and USB-Serial-JTAG the secondary, in both
 # images, so a USB-UART adapter on GPIO21/20 sees the console through light sleep. With
@@ -183,6 +185,7 @@ boardq_submit_args() {
     if [[ $downlink_workloads == ON ]]; then workload+=+downlink; fi
     if [[ $security_workloads == ON ]]; then workload+=+security; fi
     if [[ $softap_pmf == ON ]]; then workload+=+softappmf; fi
+    if [[ $softap_stay == ON ]]; then workload+=+softapstay; fi
     if [[ -n $peer_sta || -n $peer_ap ]]; then workload+=+peer; fi
     if [[ $peer_mesh == ON ]]; then workload+=+mesh; fi
     if [[ $mesh_scenarios == ON ]]; then workload+=+meshscen-$mesh_scenario; fi
@@ -244,7 +247,7 @@ set_kconfig() {
 }
 common=(-D "C3_SCAN_CHANNEL=$channel" -D "C3_AP_SSID=$ap_ssid" -D "C3_AP_BSSID=$C3_AP_BSSID"
         -D "C3_PROBE_SSID=$probe_ssid" -D "C3_AP_PSK=$C3_AP_PSK" -D "C3_PROBE_PSK=$C3_PROBE_PSK"
-        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_REACH_HOME_CHANNELS=$home_channels" -D "C3_TARGETED_WORKLOADS=$targeted" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PS_WORKLOADS=$ps_workloads" -D "C3_TXOP_WORKLOADS=$txop_workloads" -D "C3_DOWNLINK_WORKLOADS=$downlink_workloads" -D "C3_SECURITY_WORKLOADS=$security_workloads" -D "C3_SOFTAP_PMF=$softap_pmf" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D "C3_OWE_BSSID=$C3_OWE_BSSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
+        -D "C3_SOFTAP_CLIENT=$softap_client" -D "C3_PHY_CAL=$phy_cal" -D "C3_PHY_CAL_ERASE=$phy_cal_erase" -D "C3_COVERAGE=$coverage" -D "C3_LINK_GROUP=${C3_LINK_GROUP:-ON}" -D "C3_COVERAGE_ARCHIVES=$coverage_archives" -D "C3_EXTRA_WORKLOADS=$extra" -D "C3_CANDIDATE_WORKLOADS=$candidates" -D "C3_CANDIDATE2_WORKLOADS=$candidates2" -D "C3_CANDIDATE3_WORKLOADS=$candidates3" -D "C3_REACH_WORKLOADS=$reach" -D "C3_PS_BCAST_PROBE=$ps_bcast" -D "C3_REACH_HOME_CHANNELS=$home_channels" -D "C3_TARGETED_WORKLOADS=$targeted" -D "C3_ESPNOW_SWEEP=$espnow_sweep" -D "C3_LIGHT_SLEEP=$light_sleep" -D "C3_PS_WORKLOADS=$ps_workloads" -D "C3_TXOP_WORKLOADS=$txop_workloads" -D "C3_DOWNLINK_WORKLOADS=$downlink_workloads" -D "C3_SECURITY_WORKLOADS=$security_workloads" -D "C3_SOFTAP_PMF=$softap_pmf" -D "C3_SOFTAP_STAY=$softap_stay" -D "C3_PEER_STA_MAC=$peer_sta" -D "C3_PEER_AP_MAC=$peer_ap" -D "C3_PEER_MESH=$peer_mesh" -D "C3_MESH_CHILDREN=$mesh_children" -D "C3_MESH_SCENARIOS=$mesh_scenarios" -D "C3_MESH_SCENARIO=$mesh_scenario" -D "C3_AP_SECURITY=$ap_security" -D "C3_API_LINK_SMOKE=$api_smoke" -D "C3_SCAN_PROFILES=$scan_profiles" -D "C3_OWE_OPEN_SSID=$C3_OWE_OPEN_SSID" -D "C3_OWE_SSID=$C3_OWE_SSID" -D "C3_OWE_BSSID=$C3_OWE_BSSID" -D C3_FREE_BSS_PROBE=ON -D C3_CLEAR_BSS_PROBE=ON -D C3_RATE_PROBE=ON)
 registry=$(python3 -B tools/leaf-campaign/integration_targets.py)
 mapfile -t symbols <<< "$registry"
 selection=$(IFS=';'; echo "${symbols[*]}")
