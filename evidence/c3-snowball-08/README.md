@@ -1348,3 +1348,61 @@ Both need a non-root mesh node in mesh power save:
 - The ROM readers of their table slots are unbound ROM copies.
 
 The rig can build a two-node mesh (the meshscen rounds), so this is a matter of board availability, not a rig gap. They ride on the libmesh mesh power-save round.
+
+## libmesh domain screen (i): stub results (2026-12-19)
+
+A libmesh case is in domain only if each stub result the body reads is one the real callee can
+return. The rest of the case still runs and compares, but it is labelled beyond domain
+(`domain_label.py`), so its branch outcomes don't count. Code: `targets._w5x_stub_domain`. Test:
+`tools/test_w5x_stub_domain.py`, including a negative control: with the no-twin rule removed, the
+coupled and iterator tests fail.
+
+- Screened: a callee the body calls and whose result it reads after the call
+  (`w5x_stub_callers.json`, `tools/mesh_stub_callers.py`) and whose result set is exact
+  (`w5x_stub_returns.json`, `tools/mesh_stub_returns.py`). 206 callees.
+- Unconstrained: a stubbed callee whose result set is not exact. 218 callees. Their results stay
+  as the cases set them, and they are listed per body. They are not counted as screened, and
+  neither are the contents a coupled callee writes through its pointer arguments.
+- Twins: a labelled case gets an in-domain copy with the slot set to a real result, unless a
+  labelled callee is:
+  - coupled: it stores through an argument pointer or into a global, transitively
+    (`w5x_stub_coupling.json` "coupled", `tools/mesh_stub_coupling.py`; 193 of the 206 screened
+    callees);
+  - an iterator: the body calls it inside a loop, where the per-call sequence matters ("in_loop".
+    25 bodies have a screened callee that is an iterator without being coupled).
+  Setting only the return of such a callee is not a real callee outcome. Two first-pass twins
+  showed this:
+  - `mesh_xon_task_main`: xon_task_main returns 0 only on a path that also clears the caller's
+    running flag through its third argument, and the caller then takes its stop path. A
+    twin returning 0 with the flag still set read through NULL. That was a fixture gap, not a
+    retail path.
+  - `esp_mesh_scan_done_vote`: a constant ESP_OK from the scan record getters never ends the
+    AP walk.
+  Both bodies are accepted under the rule.
+
+Regrade of all 560 libmesh bodies at the code commit, against the pinned-pool run (`pools-s3`).
+The run was made twice, once as a desk run and once from a clean tree, with identical results.
+- 2,030 cases labelled beyond domain, in 177 bodies;
+- 390 bodies unchanged and 44 failing as before;
+- 125 accepted bodies lose 870 both-ways sites in all, and none gain; `mesh_nwk_task_main` loses
+  the most (293 → 5);
+- `esp_mesh_process_options` goes from accepted to infrastructure_failure: without the
+  out-of-domain cases, its fixture no longer reaches both outcomes of its branches.
+
+Per body, `screen-1/report.json` gives:
+- the screened, unconstrained and no-twin (coupled or iterator) callees;
+- the cases labelled out;
+- the outcome and both-ways count, before and after.
+
+Ledger: only the 102 lowerings in screen-changed bodies are applied. 101 `branch_coverage` values
+go down, with these strength and coverage changes:
+- esp_mesh_get_rssi_threshold and esp_mesh_set_rssi_threshold go strong → partial;
+- esp_mesh_process_options goes candidate → unverified (receipt: unreproduced).
+
+Not applied, and listed with `held` in the report:
+- 14 raises in screen-changed bodies: the ledger value is older and lower than even the screened
+  value;
+- 86 raises in other bodies;
+- the 44 bodies already failing before the screen.
+Raises need approval body by body. `strength_hold` entries stay partial. Screens (ii), arguments,
+and (iii), globals, follow.

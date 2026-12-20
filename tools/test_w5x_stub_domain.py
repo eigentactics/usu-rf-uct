@@ -14,7 +14,10 @@
 import _needs  # noqa: E402  (public tree: tier skips, tools/_needs.py)
 _needs.guard_module(__name__)
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import unittest
 
 import syspath_guard
@@ -22,8 +25,12 @@ import syspath_guard
 with syspath_guard.rv32_capacity():
     import domain_label
     import targets
-    import wave50_callbacks
-    import wave51_callbacks
+    try:  # the callback modules import unicorn; without it, TwinsUnderUv reruns Twins with it
+        import wave50_callbacks
+        import wave51_callbacks
+        HAVE_UNICORN = True
+    except ImportError:
+        HAVE_UNICORN = False
 
 setUpModule = syspath_guard.enter
 tearDownModule = syspath_guard.leave
@@ -32,7 +39,7 @@ RV32 = Path(__file__).resolve().parent / "rv32-capacity"
 CALLERS = json.loads((RV32 / "w5x_stub_callers.json").read_text())
 EXACT = json.loads((RV32 / "w5x_stub_returns.json").read_text())["exact"]
 COUPLING = json.loads((RV32 / "w5x_stub_coupling.json").read_text())
-MODULES = {"wave50": wave50_callbacks, "wave51": wave51_callbacks}
+MODULES = {"wave50": wave50_callbacks, "wave51": wave51_callbacks} if HAVE_UNICORN else {}
 
 
 def checked(name):
@@ -85,6 +92,7 @@ class CouplingTable(unittest.TestCase):
             self.assertTrue(set(callees) <= set(CALLERS.get(body, {})), body)
 
 
+@unittest.skipUnless(HAVE_UNICORN, "unicorn not importable here (TwinsUnderUv runs these with it)")
 class Twins(unittest.TestCase):
     def test_twinnable_callee_labels_and_twins(self):
         name, cb = find(lambda n, c: c not in untwinnable(n))
@@ -112,6 +120,22 @@ class Twins(unittest.TestCase):
         out, twins, _ = run_one(name, cb, min(EXACT[cb]))
         self.assertIsNone(domain_label.reason_of(out))
         self.assertEqual(twins, [])
+
+
+@unittest.skipIf(HAVE_UNICORN, "Twins ran in this process")
+class TwinsUnderUv(unittest.TestCase):
+    def test_twins_with_pinned_unicorn(self):
+        uv = shutil.which("uv")
+        if not uv:
+            self.skipTest("needs uv (pinned unicorn) or unicorn importable")
+        here = Path(__file__).resolve().parent
+        p = subprocess.run([uv, "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4",
+                            "python", "-B", "-m", "unittest", "test_w5x_stub_domain.Twins"],
+                           cwd=here, capture_output=True, text=True, timeout=900,
+                           env=dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(here), os.environ.get("PYTHONPATH")]))))
+        self.assertEqual(p.returncode, 0, p.stderr[-2000:])
+        self.assertIn("Ran 4 tests", p.stderr)
+        self.assertNotIn("skipped", p.stderr)
 
 
 if __name__ == "__main__":
