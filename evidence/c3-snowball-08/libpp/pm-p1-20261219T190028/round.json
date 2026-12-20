@@ -1,0 +1,31 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "p1",
+ "image": {
+  "bin_sha256": "57fa7316c66f1198ba5bdf9e4362e6f8f88669e2338460d0dadc14b530568a59",
+  "elf_sha256": "f00949e01c8a5fcd3f4f1414ceab0972010dd1822f877bd13a3cffc82584e816"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channel 1, C3 TX cap 10 dBm; broadcasts only from our AP's own interface on our own BSS; no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "reconnect": {
+  "source": {
+   "reconnects": 0,
+   "retries": 0
+  },
+  "retail": {
+   "reconnects": 0,
+   "retries": 0
+  }
+ },
+ "retry_flag": null,
+ "override": {
+  "only": [
+   "pm_disable_dream_timer"
+  ],
+  "tables": "rom",
+  "note": "the override image's linked-C coverage is not shipped and gives no receipt"
+ }
+}
