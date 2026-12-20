@@ -1,0 +1,13 @@
+{
+ "images": {
+  "source": "3bbe7691991186ef00020795af6daf9f6a2dbbd2da46cf83cc425b36ea981379",
+  "retail": "cf0827bc63a9ea9d460d8248efd86da572a0308de039f5f0a5bb3ac54e67bfc7",
+  "sender": "9200fe7835f4cc7d626d663cc097e64bf63325ccf9e56b0d7fbf3456def30527"
+ },
+ "elf_sha256": "121d6af0e9b7966fee33129533772d04c953225a8c21dbff004a3bfaa6df999d",
+ "workload_flags": [
+  "C3_MESH_SCENARIOS, C3_MESH_SCENARIO=q (encrypted ESP-NOW receiver; the peer board ran scenario r, the sender, retail image)",
+  "C3_COVERAGE, C3_COVERAGE_ARCHIVES=libnet80211.a;!ieee80211_sta_new_state (receiver only)",
+  "flashed with the project partition table (factory app 0x280000): bootloader, partition table and app"
+ ]
+}

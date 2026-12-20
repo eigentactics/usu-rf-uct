@@ -515,3 +515,17 @@ Eleven more bodies take their only caller's disposition transitively:
 candidates.
 
 README counts: libnet80211 whole 878 / candidate 344; total whole 2,792 / candidate 5,527.
+
+
+## Round apiq (2026-12-20): encrypted unicast ESP-NOW, scenarios q and r
+
+**Setup.** Two of our own C3 boards, both unconnected stations on channel 1 with TX capped at 10 dBm.
+Each adds the other as an encrypted ESP-NOW peer, using a per-round random PMK and LMK that are
+deleted after the round. The sender (scenario r, retail image) sends one 32-byte unicast frame every
+500 ms. The measured receiver (scenario q) counts frames for 30 s. Both boards' images were read back
+before the first flash and restored and read back afterwards.
+
+**Result.** Retail and source both passed, and each received 60 frames.
+
+**Promotions.** None. `ieee80211_decrypt_espnow_pkt` was not entered, so the encrypted unicast
+frames were received without it. It stays a candidate.

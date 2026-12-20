@@ -1,0 +1,13 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiq (encrypted ESP-NOW)",
+ "image": {
+  "bin_sha256": "3bbe7691991186ef00020795af6daf9f6a2dbbd2da46cf83cc425b36ea981379",
+  "elf_sha256": "121d6af0e9b7966fee33129533772d04c953225a8c21dbff004a3bfaa6df999d"
+ },
+ "conditions": "two of our own C3 boards, both unconnected stations on channel 1 with TX capped at 10 dBm and read back; each adds the other as an encrypted ESP-NOW peer (per-round random PMK and LMK, deleted with the builds and build logs after the round); the sender board sends one 32-byte unicast frame every 500 ms to the receiver only; the measured receiver counts frames for 30 s and prints counts only; nothing foreign logged; the receiver's full 4 MB factory image and the sender's as-found image read back before the first flash and written back and read back afterwards (hash equal)",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}
