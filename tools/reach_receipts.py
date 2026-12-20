@@ -140,6 +140,11 @@ OVERRIDE_RUNS = {
         "a2": ("8412b9502d0c587e418a9f117857aa19ffd6eb77f6087b859b68e60455c7d6a4",
                "c3-snowball-08/libpp/ps-a2-20261219T140518", "pass"),
     },
+    # libpp group D2: C3_ROM_OVERRIDE_ONLY the 9 group-D bodies with C3_ROM_OVERRIDE_TABLES=c (run.json).
+    "evidence/c3-snowball-08/libpp/txop-d2-20261219T152303/reached.json": {
+        "d2": ("853f455dd9648c940442f187937c0cce24a1e43703d4e9d9b594a570ae8ee293",
+               "c3-snowball-08/libpp/txop-d2-20261219T152303", "pass"),
+    },
     "evidence/romov-cov-01/reached.json": {
         "http-wpa2": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-wpa2", "pass"),
         "http-sae": ("fcafb7a1286561ab7a5ff7fc983039298c85234f9ac2041b68920f65870b17ed", "romov-cov-01/http1-sae", "pass"),

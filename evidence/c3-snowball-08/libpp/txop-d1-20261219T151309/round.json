@@ -1,0 +1,24 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "d1",
+ "image": {
+  "bin_sha256": "5e913093ab35e14bcba364d90ce8fe4840e23d72ffb56abec8e7f39dc1a7dc12",
+  "elf_sha256": "066ad5840b0a9e17ddddaa29da0507a806f5c034b25641e7e77b0a28e6042ad6"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channels 1/6, HT20, C3 TX cap 10 dBm; ESP-NOW only to the rig AP's address, 5 frames, on channel 6; no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "reconnect": {
+  "source": {
+   "reconnects": 2,
+   "retries": 0
+  },
+  "retail": {
+   "reconnects": 2,
+   "retries": 0
+  }
+ },
+ "retry_flag": null
+}

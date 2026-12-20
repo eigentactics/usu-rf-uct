@@ -1211,3 +1211,37 @@ README counts: libpp 579 whole / 341 candidate; total 2,678 / 5,643.
 ### Changes and bench notes
 - **Reconnect retry:** the reconnect after `esp_wifi_stop`/`start` now retries up to three times. The attempt count is CANDINFO; the outcome stays CAND. Before the retry, a single rejected authentication failed 3 of 5 runs. In oc, retail needed a second attempt.
 - **Bench note (rig quirk):** on the rig's MT7921 bench card, a hostapd BSS (the `wpa2-plain` profile) beacons but never answered the board's authentication: the board went auth → init (0x200), and hostapd logged no station frames. The NetworkManager AP on the same card, with the same cloned BSSID, works. The power-save rounds therefore use the NetworkManager AP, with DTIM at wpa_supplicant's default of 2. The `wpa2-plain` profile and `--ap-dtim` remain for other rigs.
+
+## libpp group D: TXOP, AMPDU, aging, retry exhaustion (2026-12-19)
+
+These rounds follow the coordinator-approved design. As with group A, the 11 bodies first listed are ROM-bound:
+- 9 are overridable;
+- `rssi_margin` and `ppResortTxAMPDU` are `rom_override.ROM_ONLY` and stay candidate.
+
+### Rounds
+- **D1** (`libpp/txop-d1-20261219T151309/`) is a normal image with `C3_TXOP_WORKLOADS`. After the default chain it runs:
+  - AC_VI and AC_VO uplink;
+  - a single-TID burst;
+  - a 1 Mbps aging backlog;
+  - five unencrypted ESP-NOW frames to the rig AP's address only, on channel 6 while the AP is on the home channel. All five failed for lack of an ACK, which is the intent.
+- **D2** (`libpp/txop-d2-20261219T152303/`) is the same image with `C3_ROM_OVERRIDE_ONLY` set to the 9 overridable bodies and `C3_ROM_OVERRIDE_TABLES=c`.
+  - The tables mode is needed because four of the nine are reached only through `pp_wdev_funcs`. Only the selected slots point at the C; every other slot stays ROM.
+  - The tables mode is recorded in `run.json` and `round.json`.
+  - The override image's linked-C coverage is not shipped.
+
+Both rounds passed in both images, under the usual board and radio conditions. Reconnect retries were 0 per image in D1 and 1 per image in D2, so neither round is flagged.
+
+### Promoted candidate → whole (2, libpp; D2 override coverage)
+- `rcClearCurStat`
+- `trc_SetTxAmpduState`
+
+Both were called from ROM code through the C table. README counts are now libpp 581 whole / 339 candidate; total 2,680 / 5,641.
+
+### Not reached
+- **D2:**
+  - `lmacReachLongLimit` and `lmacReachShortLimit`: retry exhaustion did happen.
+  - `lmacRequestTxopQueue` and `lmacReleaseTxopQueue`.
+  - `lmacDiscardAgedMSDU`, `ppRecycleAmpdu` and `ic_reset_rx_ba`.
+- **D1:** none of the linked TXOP/AMPDU bodies was entered.
+
+`lmacSetTxFrame` reaches the TXOP queue request only for frames whose descriptor flags and per-node state meet conditions that AC_VI/AC_VO uplink alone did not. Finding which writer sets them is open.

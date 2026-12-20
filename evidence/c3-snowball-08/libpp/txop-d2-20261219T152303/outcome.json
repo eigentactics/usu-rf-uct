@@ -1,0 +1,26 @@
+{
+ "order": [
+  "source",
+  "retail"
+ ],
+ "scenarios": {
+  "source": {
+   "outcome": "passed",
+   "detail": null,
+   "reconnect": {
+    "reconnects": 2,
+    "retries": 1
+   }
+  },
+  "retail": {
+   "outcome": "passed",
+   "detail": null,
+   "reconnect": {
+    "reconnects": 2,
+    "retries": 1
+   }
+  }
+ },
+ "rig_error": null,
+ "seconds": 177.1
+}

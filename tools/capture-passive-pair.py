@@ -665,6 +665,24 @@ def interrupt(_signum, _frame):
     raise KeyboardInterrupt
 
 
+RETRY_LINE = re.compile(rb"^CANDINFO reach (.+) attempt=(\d+) err=")
+
+
+def reconnect_retries(serial_log):
+    """Reconnect attempts the reach workloads needed (reach_reconnect_retry's CANDINFO lines): the
+    number of reconnects and the extra attempts beyond the first. Coordinator ruling 2026-12-19: a
+    round where either image needed more than one retry in all is flagged in outcome.json, so the
+    retry cannot quietly hide a real regression."""
+    attempts = {}
+    if serial_log.is_file():
+        for line in serial_log.read_bytes().splitlines():
+            match = RETRY_LINE.match(line)
+            if match:
+                what = match.group(1).decode(errors="replace")
+                attempts[what] = max(attempts.get(what, 0), int(match.group(2)))
+    return {"reconnects": len(attempts), "retries": sum(n - 1 for n in attempts.values())}
+
+
 def capture_scenario(name, image, args, ap, sta_profile, update, hostapd=None):
     """Flash and capture one image; return (outcome, detail) instead of raising on test failures.
 
@@ -886,7 +904,11 @@ def main():
                     outcome["sniffer_error"] = str(exc)  # a missing recording never voids a run
             for name, image in scenarios.items():
                 result, detail = capture_scenario(name, image, args, ap, sta_profile, update, hostapd)
-                outcome["scenarios"][name] = {"outcome": result, "detail": detail}
+                outcome["scenarios"][name] = {"outcome": result, "detail": detail,
+                                              "reconnect": reconnect_retries(args.output / f"{name}-serial.log")}
+            flagged = [name for name, s in outcome["scenarios"].items() if s["reconnect"]["retries"] > 1]
+            if flagged:
+                outcome["retry_flag"] = f"more than one reconnect retry in {', '.join(flagged)}: check for a regression"
             if args.soak_seconds and outcome["scenarios"]["source"]["outcome"] == "passed":
                 update("Running source soak")
                 soak(args.port, args.output, args.soak_seconds, args.channel)

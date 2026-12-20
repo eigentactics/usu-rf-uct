@@ -1,0 +1,22 @@
+{
+ "schema": "c3-reach-run/1",
+ "channel": 1,
+ "ble_peer": null,
+ "softap_client": false,
+ "security": "wpa2-ccmp",
+ "images": {
+  "source": "5e913093ab35e14bcba364d90ce8fe4840e23d72ffb56abec8e7f39dc1a7dc12",
+  "retail": "19eac7c68bd416c0c931b16a8768525c6e88183ba1ec05f67cbe6f423c9e48fa"
+ },
+ "elf_sha256": "066ad5840b0a9e17ddddaa29da0507a806f5c034b25641e7e77b0a28e6042ad6",
+ "workload_flags": [
+  "c3 + own throwaway AP (bench card, NetworkManager)",
+  "channel=1 (6 in the home-channel steps)",
+  "HT20",
+  "wifi-tx<=10dBm",
+  "ap-tx-power reported 3.0 dBm",
+  "C3_COVERAGE=libpp.a",
+  "C3_REACH_HOME_CHANNELS",
+  "C3_TXOP_WORKLOADS (AC_VI/AC_VO uplink, single-TID burst, 1 Mbps aging backlog, 5 ESP-NOW frames to the rig AP's address on channel 6: retry exhaustion)"
+ ]
+}
