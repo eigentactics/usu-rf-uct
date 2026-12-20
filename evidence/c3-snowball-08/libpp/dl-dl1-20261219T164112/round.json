@@ -1,0 +1,25 @@
+{
+ "schema": "c3-libpp-round/1",
+ "variant": "dl1",
+ "image": {
+  "bin_sha256": "b6b900c15750d5a35a658ae47dd541931168f95a5767cb732df98b689d6ac16a",
+  "elf_sha256": "e5ca506257510a839d00bbbdd54c3275338b5ed86621a3c229f114048e69d180"
+ },
+ "conditions": "one C3 board with our own throwaway AP (bench card at its TX floor, NetworkManager), channels 1/6, HT20 (11b/g for the legacy step), C3 TX cap 10 dBm; host downlink only on our own link (ordinary Ethernet frames from the AP's interface to the board); promiscuous callback counts only; no stored captures; factory image checked before and restored after (read-back hash equal); credentials and build deleted after",
+ "outcome": {
+  "source": "passed",
+  "retail": "passed"
+ },
+ "reconnect": {
+  "source": {
+   "reconnects": 4,
+   "retries": 0
+  },
+  "retail": {
+   "reconnects": 4,
+   "retries": 0
+  }
+ },
+ "retry_flag": null,
+ "lowheap_teardown": "both images: restore, stop and deinit returned 0 with about 300 bytes of heap left; pp_delete_task_manually not reached"
+}
