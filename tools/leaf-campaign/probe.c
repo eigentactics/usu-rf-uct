@@ -2070,6 +2070,7 @@ static esp_err_t transition_disable_lm(void)
     cfg.sta.threshold.authmode = WIFI_AUTH_WPA3_PSK;
     cfg.sta.sae_pwe_h2e = WPA3_SAE_PWE_BOTH;
 #else
+    cfg.sta.owe_enabled = 1;  /* without it the station refuses an OWE threshold ("OWE is not enabled") */
     cfg.sta.threshold.authmode = WIFI_AUTH_OWE;
 #endif
     H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
