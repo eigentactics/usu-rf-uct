@@ -195,7 +195,7 @@ Smoke chain after the corrections: init, set_config and start return 0, the beac
 as before, and the queue probe still blocks and releases its poster. `guards` now lists the two vif pointers.
 Review 42's memory-safety lead is held (private).
 
-## 4. Review 44 corrections
+## 4. Review 44 corrections (for review 48)
 
 Review 44 (`../infeasible-review-44/REVIEW.md`) found 18 of review 42's 20 findings fixed. Its remaining
 items are corrected test-first: each fact below failed on the uncorrected model.
@@ -215,3 +215,21 @@ Review 44's N1–N20 are now in `tools/mesh_chain_mutants.py`, re-anchored where
 code. With review 41's and 42's, that makes 44 tracked mutants, all required to be killed, plus 2 retail-correct
 controls (N21, N22) that must survive. Review 44's memory-safety lead is held (private); the model refuses
 the frames concerned without describing them.
+
+## 5. Review 48 corrections
+
+Review 48 (`../infeasible-review-48/REVIEW.md`) checked section 4. Its required changes are below. The new facts
+failed on the uncorrected model. Its mutants M1-M22 are in the suite, and every one is killed. C1 and C2 are
+retail-correct controls, re-targeted to the corrected model. Review 44's N8 is retired, because it became
+equivalent. A kill counts only when a test outside `NegativeControls` fails.
+
+| Review 48 | Correction | Test |
+|---|---|---|
+| C1 channel range | `chm_check_channel_is_valid` and the scan-start check accept 1..14: the 2.4 GHz band bit, and regdomain 1..14 under policy AUTO (the first-boot default). `esp_wifi_set_country` ends the chain as unmodelled. Generated beacons stay on 1..13, an under-approximation | `chm_channels`, `scan_start_channel` (15 rejected, 14 accepted) |
+| Send axis | The prose in `DISCONNECT_REASON_MODEL`, the table's `encoding`, P4 section 2 and N22 now say: the event is deferred when `ieee80211_send_mgmt` returns 0 (queued), and posted at once when it fails (1) | unchanged rows; N22 control |
+| Reason domain | `disconnect_outcome` refuses mesh off and a missing BSS node (`mesh_on`, `bss_node`). A deferred event's fields are snapshots taken at new_state time | `disconnect_outcome` |
+| S5 alloc_fail | Scan start returns 257 after taking the id. A post with data returns ESP_ERR_NO_MEM. The harness's own copies (event data, frames, bases) never fail | `alloc_fail_scope` |
+| E2' (M2-M4, M6) | Fake-level retry checks; a run() probe on a real chain with a poster below the loop task: the app blocks on the full queue, then its retry readies the loop, which takes the item before the post returns | `poster_wake`, Smoke `queue_probe_low` |
+| B1' (M7, M8, M10, M11) | A beacon()-level probe during MNWK's scan: the override wins; a hidden override, and one that reaches past its IE, are refused; above 32 bytes it is dropped. crc32_le is a stub (0), so a generated mesh IE carries a zero trailer | Smoke `override_probe` |
+| INVALID_ARG (M18, M20, M21) | ANY_BASE with id 0 is rejected; on a full queue an invalid post still returns INVALID_ARG; (ANY, ANY) is accepted. Unregister returns NOT_FOUND and INVALID_ARG as retail does | `event_invalid_arg` |
+| beacon() raising | A chain is discarded after beacon() raises, never continued | `BEACON_MODEL` prose |

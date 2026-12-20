@@ -60,7 +60,8 @@ chooses a 16-bit code. The connect and disconnect steps that use it come in late
 **An outcome** is three things:
 - the events posted now, in order ("stale" is the pending event, posted first at the INIT entry,
   +0x16e..0x192);
-- a deferred event, when the send failed. new_state copies it to .LANCHOR2 and sets .LANCHOR1 (+0x4c0).
+- a deferred event, when `ieee80211_send_mgmt` returns 0 (the deauthentication was queued; it returns 1 on
+  failure, +0x9c, and the event is then posted at once). new_state copies it to .LANCHOR2 and sets .LANCHOR1 (+0x4c0).
   It is posted later by the TX-done callback, `wifi_station_stop`, or the next new_state(INIT);
 - whether new_state went to the next AP candidate (+0x45e..0x462, `cnx_connect_next_ap`, no event).
 
@@ -71,8 +72,8 @@ chooses a 16-bit code. The connect and disconnect steps that use it come in late
 | root and next_ap | any | no event; next AP |
 | otherwise | 5, deauth/disassoc | the low byte |
 | otherwise | 2, deauth/disassoc | 0→3, 2→2, 5→5, 17→5, 100..111 kept, else 202 |
-| otherwise | 3, deauth/disassoc | 4→4, 5→5, 100..111 kept, else 202; 0→3 and 39→39, deferred when the send fails |
-| otherwise | 3, assoc_resp | 17→5, 53→49, 208→208, else 203; 0 and 39 → 203, deferred when the send fails |
+| otherwise | 3, deauth/disassoc | 4→4, 5→5, 100..111 kept, else 202; 0→3 and 39→39, deferred when the send is queued (returns 0) |
+| otherwise | 3, assoc_resp | 17→5, 53→49, 208→208, else 203; 0 and 39 → 203, deferred when the send is queued (returns 0) |
 
 In every row, a pending event is posted first. `root` alone and `next_ap` alone change nothing. This
 matches review 44's hand derivation; `tools/test_mesh_chain_models.py` `expected_disconnect` encodes it

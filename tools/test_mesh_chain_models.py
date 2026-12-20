@@ -84,7 +84,7 @@ class Fake:
     def reg(self, i):
         return self.regs[i]
 
-    def alloc(self, n):
+    def alloc(self, n, internal=False):
         p = self.heap
         self.heap += (n + 15) & ~15
         return p
@@ -423,6 +423,15 @@ def f_event_invalid_arg(mc):
     ok &= c.a0 == 0x102 and c.evq == []
     mc.post_event(c, 5, 0xFFFFFFFF, 0, 0, 0)
     ok &= c.a0 == 0x102 and c.evq == []
+    ok &= mc.g_event_register(c, [0, 0, 0x300, 0]) == 0x102                # review 48 M18: id 0 with ANY_BASE
+    ok &= mc.g_event_register(c, [0, 0xFFFFFFFF, 0x310, 0]) == 0 and len(c.handlers) == 1   # M21: (ANY, ANY)
+    c.evq = [(5, i, b"") for i in range(32)]
+    mc.post_event(c, 0, 1, 0, 0, 0)
+    ok &= c.a0 == 0x102                                 # M20: invalid on a full queue is still INVALID_ARG
+    c.evq = []
+    ok &= mc.g_event_unregister(c, [5, 1, 0x999, 0]) == 0x105              # not registered: NOT_FOUND (391-405)
+    ok &= mc.g_event_unregister(c, [0, 1, 0x310, 0]) == 0x102              # ANY_BASE with an id (937-940)
+    c.handlers = []
     mc.g_event_register(c, [5, 1, 0x300, 0])
     mc.g_event_register(c, [6, 1, 0x400, 0])
     mc.g_event_register(c, [5, 1, 0x300, 9])
@@ -477,6 +486,11 @@ def f_poster_wake(mc):
     ok &= c2.a0 == 0 and c2.evq[-1] == (5, 7, b"")
     c2.running = None
     ok &= not mc.Chain._retry_post(c2, c2.app) and c2.app.state == "blocked" and c2.app.waiting[0] == "evq"
+    ok &= c2.app.waiting[2] == (5, 98, b"") and c2.app.retry is None        # review 48 M2, M6
+    # review 48 M3: a retried post into an empty queue readies the loop blocked waiting for a post
+    c3 = Fake(mc)
+    c3.app.retry, c3.event_task.state, c3.event_task.waiting = (5, 1, b""), "blocked", None
+    ok &= mc.Chain._retry_post(c3, c3.app) and c3.event_task.state == "ready" and c3.app.retry is None
     return bool(ok)
 
 
@@ -602,17 +616,44 @@ def f_memory_guards(mc):
 
 
 def f_scan_start_channel(mc):
-    # review 44 S4: esp_wifi_scan_start takes a scan id (+0x42..0x74), then a non-zero channel that fails
-    # ieee80211_regdomain_check_channel (the default country: 1..13) returns 258 (+0x78..0xb0); no scan starts
+    # review 44 S4 / review 48 C1: esp_wifi_scan_start takes a scan id (+0x42..0x74), then a non-zero channel that
+    # fails ieee80211_regdomain_check_channel (1..14: the 2.4 GHz band bit and policy AUTO) returns 258 (+0x78..0xb0)
     c = Fake(mc)
     cfg = bytearray(44)
-    cfg[8] = 14
+    cfg[8] = 15
     c.mu.mem_write(0x600, bytes(cfg))
     r = mc.g_scan_start(c, [0x600])
     ok = r == 258 and not c.scan["active"] and c.scan["starts"] == 1 and c.scan["scan_id"] == 0
-    cfg[8] = 13
+    cfg[8] = 14                                         # review 48 C1: 1..14 under policy AUTO
     c.mu.mem_write(0x600, bytes(cfg))
     ok &= mc.g_scan_start(c, [0x600]) == 0 and c.scan["active"] and c.scan["scan_id"] == 1
+    return bool(ok)
+
+
+def f_chm_channels(mc):
+    # review 48 C1: chm_check_channel_is_valid (wl_chm.o +0x0..0x20) accepts 1..14 with the 2.4 GHz band bit
+    f = mc.MODELS["chm_check_channel_is_valid"][1]
+    return [f(None, [ch]) for ch in (0, 1, 13, 14, 15)] == [0, 1, 1, 1, 0]
+
+
+def f_alloc_fail_scope(mc):
+    # review 48 S5: with alloc_fail, scan_start returns 257 after taking the id; a post with data returns
+    # ESP_ERR_NO_MEM; the harness's own copies (taking an event's data) never fail
+    c = Fake(mc)
+    c.alloc_fail = True
+    ok = mc.g_scan_start(c, [0]) == 257 and c.scan["starts"] == 1 and not c.scan["active"]
+    c.running, c.app.state, c.wifi.state = c.wifi, "blocked", "running"
+    c.mu.mem_write(0x500, b"abcd")
+    mc.post_event(c, 5, 1, 0x500, 4, 0)
+    ok &= c.a0 == mc.ESP_ERR_NO_MEM and c.evq == []
+    mc.post_event(c, 5, 2, 0, 0, 0)                     # no data: nothing to copy
+    ok &= c.a0 == 0 and len(c.evq) == 1
+    c.heap = 0x800000
+    c.alloc = lambda n, internal=False: mc.Chain.alloc(c, n, internal)
+    ok &= c.alloc(8) == 0 and c.alloc(8, internal=True) != 0
+    c.evq = [(5, 3, b"xy")]
+    c.running, c.event_task.state = None, "ready"
+    ok &= mc.Chain._take_event(c, c.event_task) is True
     return bool(ok)
 
 
@@ -706,6 +747,12 @@ def f_disconnect_outcome(mc):
                 if r(ctx, st, f, code) != expected_disconnect(ctx, st, f, code & 0xFF):
                     return False
     ctx = ctxs[0]
+    for kw in ({"mesh_on": False}, {"bss_node": False}):    # review 48: outside the swept state
+        try:
+            r(ctx, 5, "deauth", 1, **kw)
+            return False
+        except ValueError:
+            pass
     for bad in ((5, "assoc_resp", 1), (4, "deauth", 1), (4, "disassoc", 1), (3, "assoc_resp", 0), (5, "deauth", 0x10000)):
         try:
             r(ctx, *bad)
@@ -748,10 +795,12 @@ MUTANTS = [
     ("self_post", "        timeout = 0                                # esp_event_post_to", "        pass                                       # esp_event_post_to"),
     ("poster_wake", "            poster.retry = poster.waiting[2]\n", "            self.evq.append(poster.waiting[2])\n            poster.retry = poster.waiting[2]\n"),
     ("loop_yields_without_handlers", "                if self._loop_yields(t):\n                    return \"yield\"", "                if False:\n                    return \"yield\""),
+    ("chm_channels", "lambda h, a: 1 if 1 <= a[0] <= 14 else 0", "lambda h, a: 1 if 1 <= a[0] <= 13 else 0"),
+    ("alloc_fail_scope", "    if data and size and chain.alloc_fail:\n        return chain.set_a0(ESP_ERR_NO_MEM)", "    if False:\n        return chain.set_a0(ESP_ERR_NO_MEM)"),
     ("post_preempts_poster", "            if chain.sched.preempts(ev, chain.running):\n                return chain._yield_to(0)", "            if False:\n                return chain._yield_to(0)"),
     ("override_ssid", "    return n, bytes(read(ie + 9, n))", "    return n, bytes(read(ie + 8, n))"),
     ("event_invalid_arg", "        return ESP_ERR_INVALID_ARG                  # esp_event.c 862-866", "        pass                                        # esp_event.c 862-866"),
-    ("scan_start_channel", "    if cfg[\"channel\"] and not 1 <= cfg[\"channel\"] <= 13:\n        return 258", "    if False:\n        return 258"),
+    ("scan_start_channel", "    if cfg[\"channel\"] and not 1 <= cfg[\"channel\"] <= 14:\n        return 258", "    if cfg[\"channel\"] and not 1 <= cfg[\"channel\"] <= 13:\n        return 258"),
     ("model_post_preempts", "    st[\"mode\"] = new\n    return _model_posted(chain, 0)", "    st[\"mode\"] = new\n    return 0"),
     ("set_mode_mixed", "    if st[\"started\"]:\n        if chain.scan[\"active\"]:", "    if True:\n        if chain.scan[\"active\"]:"),
     ("mesh_send_event", "    post_event(chain, base, a[0], a[1], a[2], 0)\n    return None", "    post_event(chain, base, a[0], a[1], a[2], PORT_MAX_DELAY)\n    return None"),

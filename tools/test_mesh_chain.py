@@ -225,6 +225,27 @@ class Smoke(unittest.TestCase):
         self.assertEqual((q["result"], q["outcome"], q["left_at_return"], q["fault"]), (0, "app", 32, None))
         self.assertEqual((q["quiesce"], q["left"]), ("idle", 0))
 
+    def test_low_priority_poster_yields_to_the_loop(self):
+        # review 48 M4: the app (1) posts to a full queue; the loop drains it, the app's retry queues its item
+        # and readies the loop, which outranks the app and takes it before the post returns: 33 events taken
+        q = self.out["queue_probe_low"]
+        self.assertEqual((q["first"], q["blocked_first"]), ("idle", True))   # the app blocked on the full queue
+        self.assertEqual((q["result"], q["outcome"], q["left_at_return"], q["taken"], q["fault"]), (0, "app", 0, 33, None))
+        self.assertTrue(q["taken_before_return"])
+
+    def test_mesh_ssid_override_through_beacon(self):
+        # review 48 M7, M8, M10, M11: the override, classified by libmesh's real is_esp_mesh_ssid (slot 84), wins
+        # after the SSID IE; a hidden override and one whose length reaches past its IE are refused; an override
+        # above 32 bytes is dropped, even behind a short SSID IE
+        o = self.out["override_probe"]
+        self.assertTrue(o["scan_active"])
+        self.assertEqual(o["override_wins"], {"dropped": None, "classified": 1, "ssid": "meshnet"})
+        self.assertIn("hidden SSID", o["hidden_override"]["refused"])
+        self.assertIn("outside its IE", o["override_past_ie"]["refused"])
+        self.assertEqual((o["override_too_long"]["dropped"], o["override_too_long"]["ssid"]),
+                         ("parse_beacon: SSID length above 32", None))
+        self.assertIsNone(o["fault"])
+
     def test_scan_done_bypass_requires_an_empty_queue(self):
         outcome, fault = self.out["scan_done_guard"]
         self.assertEqual(outcome, "fault")
