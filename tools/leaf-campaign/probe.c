@@ -1617,17 +1617,55 @@ static esp_err_t mesh_scenario_f(void)
     return ESP_OK;
 }
 
+#ifdef C3_MESH_SCENARIO_G
+// Scenario g (coordinator-approved 2026-12-19): mesh power save on a NON-ROOT node. This board is the
+// child of the peer's fixed root (as in b). It enables PS before start (the API allows it only then) but
+// joins with PS stopped (device duty 100, set right after start; the peer root runs without PS), then
+// sets a demand device duty of 10, exchanges data under PS with idle stretches between batches (so the
+// PS sleep path runs on a non-root node), then stops PS again (duty 100).
+static esp_err_t mesh_scenario_g(void)
+{
+    printf("CAND scen-g join duty 100 err=0x%x\n", (unsigned)esp_mesh_set_active_duty_cycle(100, MESH_PS_DEVICE_DUTY_DEMAND));
+    bool joined = scen_wait(&scen_parent, true, 900);
+    printf("CAND scen-g parent joined=%d\n", joined);
+    ESP_RETURN_ON_FALSE(joined, ESP_FAIL, "scen", "no parent");
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    printf("CAND scen-g duty demand err=0x%x\n", (unsigned)esp_mesh_set_active_duty_cycle(10, MESH_PS_DEVICE_DUTY_DEMAND));
+    int dev = -1, dev_type = -1;
+    esp_err_t e = esp_mesh_get_active_duty_cycle(&dev, &dev_type);
+    printf("CAND scen-g duty err=0x%x dev=%d type=%d ps=%d\n", (unsigned)e, dev, dev_type, esp_mesh_is_ps_enabled());
+    unsigned pongs = 0;
+    for (unsigned batch = 0; batch < 4; batch++) {
+        pongs += scen_root_pings(batch * 10, 3) > 0;
+        scen_child_queries("ps");
+        printf("CANDINFO scen-g ps running=%d active=%d\n", esp_mesh_get_running_active_duty_cycle(),
+               esp_mesh_is_device_active());
+        vTaskDelay(pdMS_TO_TICKS(12000));  /* idle under PS */
+    }
+    printf("CAND scen-g ps pongs=%d\n", pongs == 4);
+    printf("CAND scen-g duty stop err=0x%x\n", (unsigned)esp_mesh_set_active_duty_cycle(100, MESH_PS_DEVICE_DUTY_DEMAND));
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    unsigned after = scen_root_pings(50, 3);
+    printf("CAND scen-g after-ps pongs=%d\n", after > 0);
+    scen_child_queries("end");
+    printf("CANDINFO scen-g parent joins=%u losses=%u no_parent=%u\n", scen_parent_joins, scen_parent_losses,
+           scen_no_parent);
+    ESP_RETURN_ON_FALSE(pongs == 4 && after, ESP_FAIL, "scen", "scenario g incomplete");
+    return ESP_OK;
+}
+#endif
+
 static esp_err_t mesh_scenario_body(void)
 {
     ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
     SCEN_CHECK(esp_mesh_init(), "scen mesh init");
     ESP_RETURN_ON_ERROR(esp_event_handler_register(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh, NULL), "scen", "events");
-#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F)  // b, f: this board is the child of the peer's fixed root
+#if !defined(C3_MESH_SCENARIO_B) && !defined(C3_MESH_SCENARIO_F) && !defined(C3_MESH_SCENARIO_G)  // b, f, g: this board is the child of the peer's fixed root
     SCEN_CHECK(esp_mesh_set_type(MESH_ROOT), "scen mesh root");
 #endif
     SCEN_CHECK(esp_mesh_fix_root(true), "scen mesh fix root");
     SCEN_CHECK(esp_mesh_set_max_layer(2), "scen mesh max layer");
-#if defined(C3_MESH_SCENARIO_C)
+#if defined(C3_MESH_SCENARIO_C) || defined(C3_MESH_SCENARIO_G)
     SCEN_CHECK(esp_mesh_enable_ps(), "scen mesh ps on");
     SCEN_CHECK(esp_mesh_set_ap_assoc_expire(60), "scen mesh assoc expire");  // longer under PS (IDF example)
 #else
@@ -1665,6 +1703,8 @@ static esp_err_t mesh_scenario_body(void)
     status = mesh_scenario_e();
 #elif defined(C3_MESH_SCENARIO_F)
     status = mesh_scenario_f();
+#elif defined(C3_MESH_SCENARIO_G)
+    status = mesh_scenario_g();
 #endif
     SCEN_CHECK(esp_mesh_stop(), "scen mesh stop");
     esp_event_handler_unregister(MESH_EVENT, ESP_EVENT_ANY_ID, scen_on_mesh);
