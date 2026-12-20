@@ -107,19 +107,54 @@ class Smoke(unittest.TestCase):
 
     def test_five_tasks_with_retail_priorities_all_blocked(self):
         tasks = {name: (prio, state, waiting) for name, prio, state, waiting in self.out["tasks"]}
-        self.assertEqual({n: p for n, (p, _, _) in tasks.items() if n != "app"},
+        callers = {"app", "wifi", "event"}   # caller tasks: blocked while idle
+        self.assertEqual({n: p for n, (p, _, _) in tasks.items() if n not in callers},
                          {"MTXBLK": 7, "MTX": 13, "MTXON": 13, "MRX": 13, "MNWK": 15})
+        self.assertEqual(tasks["wifi"][0], 23)   # libpp pp_create_task: configMAX_PRIORITIES - 2
+        self.assertEqual(tasks["event"][0], 20)  # esp_task.h ESP_TASKD_EVENT_PRIO: configMAX_PRIORITIES - 5
         for n, (_, state, waiting) in tasks.items():
-            if n != "app":
+            if n not in callers:
                 self.assertEqual((state, waiting), ("blocked", "recv"), n)
         self.assertEqual(self.out["quiesce"], "idle")
 
     def test_network_task_requests_a_scan(self):
-        self.assertEqual(self.out["outside_calls"].get("esp_wifi_scan_start"), 1)
+        # once after start, and again after the scan-done event found no mesh AP to join
+        self.assertEqual(self.out["outside_calls"].get("esp_wifi_scan_start"), 2)
 
     def test_models_used_are_recorded(self):
         self.assertEqual(set(self.out["models"]), {"_nvs_open", "_nvs_get", "chm_check_channel_is_valid",
-                                                   "g_wifi_global_lock", "g_log_level", "esp_wifi_vnd_mesh_init"})
+                                                   "g_wifi_global_lock", "g_log_level", "esp_wifi_vnd_mesh_init",
+                                                   "beacon_rx", "event bases", "esp_event_handler_register",
+                                                   "esp_wifi_scan_start", "scan_list", "scan_done_event",
+                                                   "esp_wifi_scan_get_cur_ap_info", "esp_wifi_scan_get_cur_ap_record"})
+
+    def test_scan_done_reaches_libmesh_once_through_its_registered_handler(self):
+        # MNWK's esp_wifi_scan_start made the scan active; the beacon added one AP; WIFI_EVENT and
+        # WIFI_MESH_EVENT are distinct non-NULL bases (NULL would be ESP_EVENT_ANY_BASE); the scan-done
+        # event runs mesh_wifi_event_cb once on the event task, and MNWK then reads the list
+        self.assertEqual(self.out["scan_entries"], 1)
+        bases = {h[0] for h in self.out["handlers"]}
+        self.assertEqual(len(bases), 2)
+        self.assertNotIn(0, bases)
+        self.assertEqual(self.out["scan_done"], [["mesh_wifi_event_cb+0x0", "app"]])
+        self.assertIsNone(self.out["fault_after_scan_done"])
+        self.assertEqual(self.out["quiesce_after_scan_done"], "idle")
+        self.assertGreaterEqual(self.out["outside_calls"].get("esp_wifi_scan_get_cur_ap_record", 0), 1)
+
+    def test_outside_data_with_relocated_initial_values_is_known(self):
+        # raw bytes of a pointer-valued initializer read as 0; each such object needs a model:
+        # WIFI_MESH_EVENT (event base, modelled); g_wifi_nvs (open item, not yet dereferenced)
+        self.assertEqual(self.out["relocated_data"], ["WIFI_MESH_EVENT", "g_wifi_nvs"])
+
+    def test_plain_beacon_reaches_parse_beacon_without_classification(self):
+        # mesh on (set by the real ieee80211_mesh_quick_init); no IE is a mesh IE, so no field is
+        # filled; esp_mesh_parse_beacon still runs (not connected), and nothing faults
+        b = self.out["beacon"]
+        self.assertTrue(b["mesh_on"])
+        self.assertEqual(b["classified"], [])
+        self.assertEqual(b["parse_beacon"], [0, "app"])
+        self.assertIsNone(self.out["fault_after_beacon"])
+        self.assertEqual(self.out["quiesce_after_beacon"], "idle")
 
     def test_outside_written_globals_come_from_real_code(self):
         # esp_mesh_start -> esp_wifi_vnd_mesh_init -> (modelled ioctl) -> real ieee80211_mesh_quick_init

@@ -50,6 +50,14 @@
    "rom": false,
    "strength_now": "strong"
   },
+  "esp_mesh_pm_rx_beacon_process": {
+   "callers_found": "Its only reference is its address, stored at esp_mesh_quick_funcs+124 by esp_mesh_quick_funcs_init (libmesh). No code loads or calls offset 124 of that table: (1) no direct call in any pinned C3 archive; (2) loads of the table by name plus offset, followed to the indirect call, strict and permissive passes over every libnet80211/libpp/libcore/libespnow/libmesh/libphy member (the permissive hits at 124 in sta_recv_mgmt and sta_recv_assoc load from sp, not the table); (3) relocations naming the table with an addend (libpp uses +0x80..+0x94, libnet80211 +0x98..+0xa4): none is +0x7c; (4) anchor-aware: in ieee80211_mesh_quick.o, which defines the table, no .LANCHOR0 or .bss.esp_mesh_quick_funcs reference in code or data; no other archive (libcoexist, libcore, libespnow, the BT and PHY archives) references the table at all; (5) C3 ROM rev0/rev3/rev101: the only loads through g_esp_mesh_quick_funcs_ptr are at +28, +40 (ROM sta_input) and +148 (ROM pm_on_beacon_rx), and both ROM functions are dead on the C3 (their esp32c3.rom.ld / rom.eco3.ld / rom.eco7.ld bindings are commented out, nothing in ROM calls them or their __call_ stubs, and no ROM word holds their addresses); (6) no ESP-IDF C source or ROM linker script names the body.",
+   "coverage_now": "candidate",
+   "disposition": "no-c3-caller",
+   "note": "Not a strength_hold body. The disposition only closes reach: strength stays as the libmesh domain screens leave it (partial, 3/5). Found while mapping esp_mesh_quick_funcs for the chain harness (2026-12-19).",
+   "rom": false,
+   "strength_now": "partial"
+  },
   "esp_mesh_print_route_table": {
    "callers_found": "reloc-search.txt: 0 relocations in any section (text, rodata, data, srodata, init arrays) of the 17 pinned C3 archives name the body or its own section (data-table controls sms4_encap and agg_cli_init found); census.json: no ESP-IDF reference in components/ or examples/, no C3 ROM linker-script line, no ROM ELF address.",
    "coverage_now": "candidate",
