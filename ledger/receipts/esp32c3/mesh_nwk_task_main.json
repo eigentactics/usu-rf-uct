@@ -6,9 +6,9 @@
   "offset": 0,
   "section": ".text.mesh_nwk_task_main"
  },
- "branch_coverage": "1/385",
+ "branch_coverage": "38/385",
  "coverage": "whole",
- "date": "2026-12-19",
+ "date": "2026-12-07",
  "engines": {
   "identities": {
    "unicorn": "2.1.4"
@@ -20,14 +20,14 @@
  "evidence_strength": "partial",
  "fixture": {
   "cases": 223,
-  "digest": "c7cd2cb90c8fed71820a21d03b9b576d628e5d070fb74cca038f8af73fda85cc"
+  "digest": "46e99961375ce5473ca90df85060a26c67a07badf8948d3c5e6c7b6783ad39bb"
  },
  "historical": false,
  "ledger_key": "mesh_nwk_task_main",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "c7cd2cb90c8fed71820a21d03b9b576d628e5d070fb74cca038f8af73fda85cc",
-  "recorded_in_commit": "1c12e8826166c0116c7a62f3f88e2806e16c0f95"
+  "oracle_files_sha256": "46e99961375ce5473ca90df85060a26c67a07badf8948d3c5e6c7b6783ad39bb",
+  "recorded_in_commit": "e278dc911117cbc3e940b738096e79b22a9fc154"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",

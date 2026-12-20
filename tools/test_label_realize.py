@@ -257,11 +257,40 @@ CANDIDATE_MUTANTS = [
 ]
 
 
-@unittest.skipUnless(os.environ.get("IDF_PATH") and shutil.which("riscv32-esp-elf-gcc")
-                     and (ROOT / "oracle/rv32/calleeargs_live.json").is_file()
-                     and all((ROOT / f"oracle/rv32/mesh_cases/{n}.json").is_file() for _, n, _, _ in CANDIDATE_MUTANTS),
-                     "needs ESP-IDF, the generated calleeargs tables and the searched libmesh pools")
+UV_PY = ["uv", "run", "-q", "--no-project", "--with", "pyelftools==0.33", "--with", "unicorn==2.1.4", "python", "-B"]
+OSI_ELF = ROOT / "local/cumulative-check/removed/c3_diagnostic.elf"
+
+
+def _prepare_tier2():
+    """Tier 2: make the generated tables and the two searched pools these controls need, deterministically
+    (oracle/regenerate-cases.py, PYTHONHASHSEED=0). Raises AssertionError when anything is missing: a negative
+    control must not skip silently in CI (coordinator ruling, 2026-12-20)."""
+    if not shutil.which("uv"):
+        raise AssertionError("tier 2: uv is required to run the Mutant A/B controls")
+    env = {**os.environ, "PYTHONHASHSEED": "0"}
+    if not (ROOT / "oracle/rv32/calleeargs_live.json").is_file():
+        if not OSI_ELF.is_file():
+            raise AssertionError(f"tier 2: {OSI_ELF} missing (tier 2's C3 diagnostic build makes it)")
+        for cmd in (["oracle/rv32/calleeargs_live.py", "--osi-elf", str(OSI_ELF)],
+                    ["oracle/rv32/btdm_live_args.py", "--calleeargs"], ["oracle/rv32/table_links.py"]):
+            p = subprocess.run(UV_PY + cmd, cwd=ROOT, capture_output=True, text=True, timeout=3600, env=env)
+            if p.returncode:
+                raise AssertionError(f"tier 2: {cmd[0]} failed: {p.stderr[-1500:]}")
+    for _, name, _, _ in CANDIDATE_MUTANTS:
+        if not (ROOT / f"oracle/rv32/mesh_cases/{name}.json").is_file():
+            p = subprocess.run(UV_PY + ["oracle/regenerate-cases.py", "--target", "rv32", "--only", name, "--no-tables"],
+                               cwd=ROOT, capture_output=True, text=True, timeout=7200, env=env)
+            if p.returncode or not (ROOT / f"oracle/rv32/mesh_cases/{name}.json").is_file():
+                raise AssertionError(f"tier 2: regenerating the {name} pool failed: {p.stdout[-800:]} {p.stderr[-800:]}")
+
+
+@unittest.skipUnless(os.environ.get("IDF_PATH"), "tier 1: the Mutant A/B controls run at tier 2 (they need ESP-IDF, "
+                     "the generated calleeargs tables and the searched libmesh pools, which tier 2 makes)")
 class CandidateMutantsFail(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        _prepare_tier2()
+
     def test_each_mutant_fails(self):
         for mid, name, find, repl in CANDIDATE_MUTANTS:
             with self.subTest(mutant=mid):
@@ -271,8 +300,9 @@ class CandidateMutantsFail(unittest.TestCase):
                     c = Path(d, f"{name}.c")
                     c.write_text(src.replace(find, repl))
                     r = Path(d, "r.json")
-                    subprocess.run(["python3", "-B", str(ROOT / "oracle/rv32/verify.py"), name, str(c), "--receipt", str(r)],
-                                   capture_output=True, text=True, timeout=900)
+                    p = subprocess.run(["uv", "run", "-q", "--script", str(ROOT / "oracle/rv32/verify.py"), name, str(c),
+                                        "--receipt", str(r)], cwd=ROOT, capture_output=True, text=True, timeout=900)
+                    self.assertTrue(r.is_file(), p.stderr[-2000:])
                     outcome = __import__("json").loads(r.read_text())["outcome"]
                 self.assertNotEqual(outcome, "accepted", f"mutant {mid} accepted")
 
