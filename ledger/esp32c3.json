@@ -28699,7 +28699,7 @@
       "candidate_reason": "a normal link runs the mask-ROM copy, and no ROM-override board run with a recorded image hash showed this C reached from a real caller",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
       "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
-      "notes": " 2026-12-18 C3 snowball 07: retail links the mask-ROM copy (esp32c3.rom.ld); libpp body discarded in retail. Graded against the pinned libpp body (coordinator ruling); reach stays override-only."
+      "notes": " 2026-12-18 C3 snowball 07: retail links the mask-ROM copy (esp32c3.rom.ld); libpp body discarded in retail. Graded against the pinned libpp body (coordinator ruling); reach stays override-only. || 2026-12-19 c3-reach: strength work not pursued: no-c3-caller (terminal); see evidence/c3-snowball-08/libpp/dispositions.json"
     },
     "wDev_ProcessRxSucData": {
       "archive": "libpp.a",
@@ -29094,7 +29094,7 @@
       "coverage": "candidate",
       "evidence": "evidence/gemini-trial-01-wave41-board/link-audit.json",
       "contract": "RV32IMC ABI preserved for ppAddTimCount (libpp.a(pp.o)); verified by RV32 differential oracle and paired ESP32-C3 board check.",
-      "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (reach not shown))",
+      "notes": "Wave 41 (libpp.a/pp.o, 112 functions, 110/112 first-pass + 2/112 v2 RV32; the paired ESP32-C3 board run of wave41 linked this C (reach not shown)) || 2026-12-19 c3-reach: strength work not pursued: no-c3-caller (terminal); see evidence/c3-snowball-08/libpp/dispositions.json",
       "strict_logs": true,
       "branch_coverage": "22/25",
       "evidence_strength": "partial",
