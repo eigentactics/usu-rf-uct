@@ -29,6 +29,12 @@ class Receipts(unittest.TestCase):
         self.assertEqual(len(gr.claim_problems("x", {"evidence_strength": "partial", "coverage": "candidate"}, row)), 1)
         self.assertEqual(gr.claim_problems("x", {"evidence_strength": "partial", "coverage": "candidate"},
                                            dict(row, promoted="2026-12-06 c3-reach-06: candidate -> whole")), [])
+        # ledger_sync's unverified record: prior_coverage must be the receipt's, with a reason
+        unv = dict(row, coverage="unverified", prior_coverage="candidate", unverified_reason="infrastructure_failure: x")
+        cand = {"evidence_strength": "partial", "coverage": "candidate"}
+        self.assertEqual(gr.claim_problems("x", cand, unv), [])
+        self.assertEqual(len(gr.claim_problems("x", cand, dict(unv, prior_coverage="whole"))), 1)
+        self.assertEqual(len(gr.claim_problems("x", cand, dict(unv, unverified_reason=""))), 1)
 
     def test_raw_fields_are_refused(self):
         receipt = {"schema": gr.SCHEMA, "negative_control": {"was": "sext a11, a3, 7"},

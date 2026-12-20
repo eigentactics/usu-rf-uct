@@ -372,7 +372,8 @@ STRENGTH_CHANGE = r"(?:audit|reproduction)[^.]*evidence_strength [\w-]+ -> {}\b"
 def claim_problems(name, receipt, row):
     """A non-historical C3 receipt states the ledger's strength and coverage, unless the ledger records the
     change: its notes name the audit or reproduction that set the current strength, and its `promoted` or
-    `demoted` field the coverage change (claims audit R13, 2026-12-07)."""
+    `demoted` field the coverage change (claims audit R13, 2026-12-07), or, for an unverified entry,
+    its `prior_coverage` (the receipt's) and `unverified_reason`."""
     problems = []
     strength, coverage = row.get("evidence_strength"), row.get("coverage")
     if receipt.get("evidence_strength") != strength and not re.search(
@@ -380,7 +381,11 @@ def claim_problems(name, receipt, row):
         problems.append(f"{name}: receipt says {receipt.get('evidence_strength')}, the ledger {strength}, "
                         "and no audit note names the change")
     if receipt.get("coverage") != coverage and not (
-            (coverage == "whole" and row.get("promoted")) or (coverage == "candidate" and row.get("demoted"))):
+            (coverage == "whole" and row.get("promoted")) or (coverage == "candidate" and row.get("demoted"))
+            # ledger_sync.py: an oracle that stops passing makes the entry unverified, keeping the
+            # receipt's coverage in prior_coverage and the reason in unverified_reason
+            or (coverage == "unverified" and row.get("prior_coverage") == receipt.get("coverage")
+                and row.get("unverified_reason"))):
         problems.append(f"{name}: receipt says coverage {receipt.get('coverage')}, the ledger {coverage}, "
                         "and no promoted/demoted record names the change")
     return problems

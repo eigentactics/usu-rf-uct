@@ -45,14 +45,17 @@ class OptIn(unittest.TestCase):
                     self.assertTrue(case["domain"])
 
     def test_board_cases_come_last(self):
-        """The hook is the last generator of the libmesh branch, so a body's earlier cases (and the
-        callback state they leave) are byte-identical with or without a board-case file."""
+        """The hook is the last case generator of the libmesh branch, so a body's earlier cases (and the
+        callback state they leave) are byte-identical with or without a board-case file. Only the
+        screen (i) twins follow (targets._w5x_stub_domain): copies of labelled cases, appended after
+        all of them."""
         tree = ast.parse((RV32 / "targets.py").read_text())
         fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_cases")
         branch = next(n for n in ast.walk(fn) if isinstance(n, ast.If) and "wave50" in ast.unparse(n.test))
         mesh = next(n for n in branch.body if isinstance(n, ast.If) and "wave49" in ast.unparse(n.test))
         tail = [ast.unparse(s) for s in mesh.orelse]
-        self.assertEqual(tail[-2:], ["yield from mesh_board_cases(name, base)", "yield from mesh_ret_cases(name, base)"])
+        self.assertEqual(tail[-3:], ["yield from map(stub, mesh_board_cases(name, base))",
+                                     "yield from map(stub, mesh_ret_cases(name, base))", "yield from stub.twins"])
 
     def test_cases_identical_without_file(self):
         """Full case list of a libmesh body with no board-case file equals the list with the hook stubbed."""
