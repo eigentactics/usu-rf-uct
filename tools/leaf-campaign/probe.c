@@ -1794,7 +1794,7 @@ static esp_err_t api_sweep_h(void)
 }
 #endif
 
-#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
+#if defined(C3_MESH_SCENARIO_I) || defined(C3_MESH_SCENARIO_K) || defined(C3_MESH_SCENARIO_L) || defined(C3_MESH_SCENARIO_M) || defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O) || defined(C3_MESH_SCENARIO_P)
 // Scenario i (coordinator-approved 2026-12-20): the libnet80211 timer handlers on ordinary events with
 // the rig's own NetworkManager AP (channel 1, BSSID 02:43:33:50:52:01). The AP's SSID and PSK arrive as
 // C3_MESH_SCEN_ROUTER / C3_MESH_SCEN_PSK (per-round random, never committed); no mesh is used. Host
@@ -2164,6 +2164,100 @@ static esp_err_t legacy_cipher_no(void)
 }
 #endif
 
+#ifdef C3_MESH_SCENARIO_P
+// Scenario p (coordinator-approved 2026-12-20, libnet80211 group G): ordinary public-API variants that
+// earlier rounds did not take, with the rig's own NetworkManager AP (as scenario i: channel 1, BSSID
+// 02:43:33:50:52:01, per-round random C3_MESH_SCEN_ROUTER/_PSK, TX capped). Steps: band mode and band set
+// to 2.4 GHz; the STA protocol changed while started; a join with the AP's BSSID and channel fixed (no
+// scan) and the negotiated PHY mode read; a passive scan of channels 1 and 6 while connected with a
+// home-channel dwell; then APSTA with the board's own SoftAP started on channel 6 and the station joining
+// the AP on channel 1, so the SoftAP follows to channel 1 (channel switch announcement).
+static const uint8_t scen_p_bssid[6] = {0x02, 0x43, 0x33, 0x50, 0x52, 0x01};
+static esp_err_t scen_p_cap(const char *what)
+{
+    SCEN_CHECK(esp_wifi_set_max_tx_power(C3_MESH_SCEN_TX_DBM * 4), what);
+    int8_t power = 0;
+    esp_wifi_get_max_tx_power(&power);
+    printf("CAND scen-p %s readback_qdbm=%d cap_qdbm=%d ok=%d\n", what, power, C3_MESH_SCEN_TX_DBM * 4,
+           power <= C3_MESH_SCEN_TX_DBM * 4);
+    ESP_RETURN_ON_FALSE(power <= C3_MESH_SCEN_TX_DBM * 4, ESP_FAIL, "scen", "TX power above cap");
+    return ESP_OK;
+}
+
+static esp_err_t api_variants_p(void)
+{
+    ESP_RETURN_ON_ERROR(scen_p_cap("tx power"), "scen", "cap");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi, NULL), "scen", "events");
+
+    /* 1. Band mode and band, both 2.4 GHz (the only band the C3 has). */
+    H_CALL(esp_wifi_set_band_mode(WIFI_BAND_MODE_2G_ONLY), "set_band_mode 2g");
+    H_CALL(esp_wifi_set_band(WIFI_BAND_2G), "set_band 2g");
+
+    /* 2. The STA protocol changed while started, then restored. */
+    H_CALL(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G), "set_protocol bg");
+    H_CALL(esp_wifi_set_protocol(WIFI_IF_STA, WIFI_PROTOCOL_11B | WIFI_PROTOCOL_11G | WIFI_PROTOCOL_11N), "set_protocol bgn");
+
+    /* 3. Join with BSSID and channel fixed, read the negotiated PHY mode. */
+    wifi_config_t cfg = {0};
+    memcpy(cfg.sta.ssid, C3_MESH_SCEN_ROUTER, sizeof C3_MESH_SCEN_ROUTER - 1);
+    memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    cfg.sta.channel = 1;
+    cfg.sta.bssid_set = true;
+    memcpy(cfg.sta.bssid, scen_p_bssid, 6);
+    cfg.sta.failure_retry_cnt = 1;
+    H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config bssid+channel");
+    unsigned conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect bssid+channel");
+    bool joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-p joined=%d\n", joined);
+    if (joined) {
+        wifi_phy_mode_t mode = 0;
+        H_CALL(esp_wifi_sta_get_negotiated_phymode(&mode), "negotiated phymode");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+        /* 4. Passive scan of channels 1 and 6 while connected, with a home-channel dwell. */
+        wifi_scan_config_t scan = {.scan_type = WIFI_SCAN_TYPE_PASSIVE, .scan_time.passive = 120,
+                                   .home_chan_dwell_time = 50,
+                                   .channel_bitmap.ghz_2_channels = (1u << 1) | (1u << 6)};
+        H_CALL(esp_wifi_scan_start(&scan, true), "scan passive ch1+6 connected dwell");
+        uint16_t found = 0;
+        esp_wifi_scan_get_ap_num(&found);
+        printf("CANDINFO scen-p connected scan count=%u\n", (unsigned)found);
+        H_CALL(esp_wifi_clear_ap_list(), "clear_ap_list");
+        H_CALL(esp_wifi_disconnect(), "disconnect");
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+
+    /* 5. APSTA: the board's SoftAP on channel 6, then the station joins the AP on channel 1. */
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA), "scen-p apsta");
+    wifi_config_t ap = {0};
+    static const char ap_ssid[] = C3_MESH_SCEN_ROUTER "-s";
+    memcpy(ap.ap.ssid, ap_ssid, sizeof ap_ssid - 1);
+    ap.ap.ssid_len = sizeof ap_ssid - 1;
+    memcpy(ap.ap.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
+    ap.ap.channel = 6;
+    ap.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    ap.ap.max_connection = 1;
+    SCEN_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap), "scen-p ap config ch6");
+    ESP_RETURN_ON_ERROR(scen_p_cap("tx power apsta"), "scen", "cap");
+    vTaskDelay(pdMS_TO_TICKS(3000));
+    conn = scen_i_conn;
+    H_CALL(esp_wifi_connect(), "connect apsta");
+    joined = scen_i_wait(&scen_i_conn, conn, 30);
+    printf("CAND scen-p apsta joined=%d\n", joined);
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    uint8_t primary = 0;
+    wifi_second_chan_t second = 0;
+    esp_wifi_get_channel(&primary, &second);
+    printf("CANDINFO scen-p apsta channel=%u\n", (unsigned)primary);
+    H_CALL(esp_wifi_disconnect(), "disconnect apsta");
+    SCEN_CHECK(esp_wifi_set_mode(WIFI_MODE_STA), "scen-p back to sta");
+
+    esp_event_handler_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID, scen_i_on_wifi);
+    puts("CAND scen-p sweep done");
+    return ESP_OK;
+}
+#endif
+
 #ifdef C3_MESH_SCENARIO_J
 // Scenario j (coordinator-approved 2026-12-20): the random-MAC auto-reset timer. Wi-Fi is re-initialised
 // with the public wifi_init_config_t fields privacy_enhancements = true and rmac_auto_reset_int = 1
@@ -2194,6 +2288,13 @@ static esp_err_t rmac_idle_j(void)
 
 static esp_err_t mesh_scenario_body(void)
 {
+#ifdef C3_MESH_SCENARIO_P
+    static volatile bool scen_p_only = true;  /* as scenario h: the body below stays linked */
+    if (scen_p_only) {
+        ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), "scen", "storage");
+        return api_variants_p();
+    }
+#endif
 #if defined(C3_MESH_SCENARIO_N) || defined(C3_MESH_SCENARIO_O)
     static volatile bool scen_no_only = true;  /* as scenario h: the body below stays linked */
     if (scen_no_only) {
