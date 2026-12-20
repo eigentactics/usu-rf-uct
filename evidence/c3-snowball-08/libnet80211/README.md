@@ -638,3 +638,84 @@ instrumented except `ieee80211_sta_new_state`. All radio limits stay as for apii
   unconditionally through `esp_wifi_ipc_internal`. The body that ran was retail's.
 - Once the coordinator decides how that source joins the integration, run apip step 3 again, or a
   JTAG plain-reach run.
+
+
+## Desk A2 (2026-12-20): `disabled-by-esp-idf` re-audit under the hand-written config ruling
+
+The 2026-12-18 ruling on a hand-written `wifi_init_config_t` puts every field in domain except
+`osi_funcs` and `wpa_crypto_funcs`, including values that no Kconfig option produces. The arms those
+fields drive are in domain. This section re-checks each of the 64 `disabled-by-esp-idf` entries
+against that ruling. Each gate falls into one of two classes:
+- **K (stands):** every caller is ESP-IDF source compiled out by a non-default Kconfig option, the
+  declaration exists only under such an option or in `esp_private`, or the code that would call the
+  body is absent from the image.
+- **F (withdrawn):** the gate is a runtime value that an app sets through a public struct field.
+
+### The pinned config path
+
+`esp_wifi_init` (`components/esp_wifi/src/wifi_init.c`) passes the struct to
+`esp_wifi_init_internal`, which calls `wifi_menuconfig_init`. That function validates only these:
+- the magic number (+156);
+- the size (52) and version (1) of `wpa_crypto_funcs`;
+- the RX, TX and management buffer counts;
+- the BA window.
+
+It copies `csi_enable` (+88), `amsdu_tx_enable` (+100) and `feature_caps` (+128) into
+`g_wifi_menuconfig` unmasked, at +24, +76 and +64. `esp_wifi_init` rejects none of these values:
+- its only FTM edit is a C6 rev ≤ 1 mask under `CONFIG_ESP_WIFI_FTM_ENABLE`;
+- its only A-MSDU check is a warning under `CONFIG_SPIRAM_IGNORE_NOTFOUND`.
+
+### F: 27 dispositions withdrawn
+
+The withdrawn entries move to `withdrawn` in `dispositions.json`. Each keeps its previous gate and a
+reason. They are board candidates again.
+
+| Group | Bodies | Gate | Hand-written config that opens it |
+|---|---:|---|---|
+| FTM responder and initiator | 21 | `ftm_is_responder_supported` / `ftm_is_initiator_supported`: `feature_caps` bit 3 / bit 2 | `feature_caps \|= (1<<3)` (responder, SoftAP) and `\|= (1<<2)` (initiator, STA) |
+| CSI | 2 (`wifi_set_csi`, `wifi_csi_set_config`) | `esp_wifi_set_csi(_config)` returns early unless `csi_enable` | `csi_enable = 1` |
+| A-MSDU TX helpers | 4 | `ieee80211_encap_amsdu` returns at once unless `amsdu_tx_enable` | `amsdu_tx_enable = 1`; Kconfig pairs it with the cache-TX buffers (`cache_tx_buf_num >= 2`, `feature_caps` bit 1) |
+
+The 21 FTM entries are all of group D (the 2026-12-20 FTM ruling), including
+`cnx_is_any_node_connected` and `cnx_is_any_node_connecting`.
+
+**Proposed board scenarios** (for the coordinator to approve):
+- **FTM.** Use two of our C3s on channel 1 at 10 dBm, with a default sdkconfig and hand-written
+  `feature_caps`.
+  - **F1, responder.** The measured board runs its own SoftAP with the responder bit set. The peer, a
+    station with the initiator bit set, calls `esp_wifi_ftm_initiate_session` against it.
+  - **F2, initiator.** The roles are swapped.
+  - **F3, initiator timeout.** The initiator calls the same API against a responder whose bit is
+    clear. This covers the request timeout (`ftm_request_timeout`, `ieee80211_ftm_req_timeout*`).
+- **FTM whole entries.** The 29 FTM entries already `whole` reached the board only in the opt-in
+  `ftm-fix-01` images (`C3_FTM=ON`), and their ledger notes say so. Under this ruling, the same
+  reach is in domain with a default sdkconfig and a hand-written `feature_caps`. The coordinator can
+  decide whether those notes change after F1 and F2.
+- **CSI.** One board with `csi_enable = 1`: `esp_wifi_set_csi_config`, `esp_wifi_set_csi(true)`,
+  then a join to the rig AP. These are the same calls as scenario h, which returned at the gate.
+- **A-MSDU.** Init with `amsdu_tx_enable = 1`, `cache_tx_buf_num = 16` and `feature_caps` bit 1,
+  then join our rig AP (HT) and send the same data burst as rounds n and o.
+  - A-MSDU TX needs an ordinary BA session with our own AP. The embargo allows this only as
+    standards-conforming traffic, and no case or note may describe it.
+  - If no A-MSDU forms on this rig, that becomes a rig-gap question. The desk has not shown the
+    conditions under which `ieee80211_encap_amsdu` aggregates.
+
+### K: 37 dispositions stand
+
+| Group | Bodies | Why K |
+|---|---:|---|
+| Declared only under a non-default option (`esp_phy_apply_phy_init_data`, `esp_wifi_beacon_offset_sample_beacon`, `esp_wifi_coex_pwr_configure`) and their handlers (`wifi_sample_beacon_process`, `wifi_coex_pwr_process`) | 5 | Without the option there is no declaration, and headerless exports are not public API. No struct field reaches them. |
+| PM hooks (`esp_wifi_beacon_monitor_configure`, `esp_wifi_beacon_offset_configure`, `esp_wifi_internal_*` ×5, `esp_wifi_update_tsf_tick_interval`) and `wifi_update_tsf_tick_interval_process` | 9 | Each is declared only in `esp_private/wifi.h`. Every caller in `wifi_init.c` is compiled out by its option. |
+| Supplicant hooks: WNM/RRM/MBO/11R/DPP (`esp_wifi_is_{btm,rm,ft,mbo}_enabled_internal`, `esp_wifi_op_class_supported_internal`, `esp_wifi_sta_get_bss_channel_internal` and its handler, `esp_wifi_sta_notify_dpp_config_set_internal`), `esp_wifi_internal_ioctl` with `wifi_internal_ioctl_process` and `wifi_ioctl_ht2040_get`, and `esp_wifi_sta_disable_sae_pk_internal` (inverted gate) | 12 | The callers are supplicant source compiled out (`CONFIG_WNM`, `_RRM`, `_MBO`, `_IEEE80211R`, `_DPP`, or `#ifndef CONFIG_SAE_PK`). The STA config's `btm_enabled`, `rm_enabled`, `mbo_enabled` and `ft_enabled` fields only feed these bodies' results; they do not create a caller. |
+| WAPI (`ieee80211_register_wapi_cb`, `ieee80211_unregister_wapi_cb`, `esp_wifi_sta_is_running_internal`, `sms4_encap`, `sms4_decap`) | 5 | The WAPI supplicant runs only through `esp_wifi_internal_wapi_init` under `CONFIG_ESP_WIFI_WAPI_PSK`, and that function is not public API. Setting a WAPI authmode in the STA config installs no SMS4 key. |
+| GCMP (`gcmp_encap`, `gcmp_decap`) | 2 | Key algorithm 9 comes only from `wpa_cipher_to_alg`. Its GCMP cases are inside `#ifdef CONFIG_GCMP` (`src/common/wpa_common.c:1605`), so an app's `WIFI_CIPHER_TYPE_GCMP` (SoftAP config, `esp_hostap.c:152`) installs `WIFI_WPA_ALG_NONE`. The `feature_caps` bit 4 (`WIFI_ENABLE_GCMP`) does not change that compiled-out mapping. |
+| Coexistence callbacks (`esp_wifi_internal_on_coex_start`, `_schm_phase`, and their handlers) | 4 | The OS adapter registers them only under `CONFIG_SW_COEXIST_ENABLE \|\| CONFIG_EXTERNAL_COEX_ENABLE` (`esp_adapter.c:510-535`). No struct field registers them. |
+
+### Corrections to desk A
+
+- **B0 is public API.** `esp_mesh_set_beacon_interval` is declared in
+  `components/esp_wifi/include/esp_mesh_internal.h`, which is in a public include directory, not
+  `esp_private` (coordinator, 2026-12-20). Scenario B0 stands as proposed.
+- **The mesh rounds had no libnet80211 coverage.** Rounds `meshscen-a` to `meshscen-f` were built with
+  `coverage=libmesh.a` (desk A, above). A libnet80211 body those rounds appear not to have entered
+  is unmeasured, not unreached.
