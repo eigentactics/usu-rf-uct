@@ -15513,6 +15513,16 @@
         "reviewer": "infeasible-review-26",
         "reviewed": "2026-12-18",
         "review_notes": "Independent reviewer re-derived every site with its own scanner (scan.py), site for site; its libmesh known positive matches review 06 exactly; 247 of 248 approved (esp_smartconfig_get_rvd_data 0x28 rejected: a pre-init public call reaches it, now an in-domain case)."
+      },
+      {
+        "archive": "libsmartconfig.a",
+        "site": "0x69a",
+        "argument": "bnez a3 on the tested slot's flag (sc_recv_callback_broadcast region 0x3ca..0x6a4): the flag is 0 at 0x340 on every path to 0x696 and no store in the region or its callees reaches it (PROOF-broadcast-slot-flag.md). An application log hook that stops smartconfig inside the region (in domain) leaves g_config_data NULL, or NULL again after a restart that does not re-allocate; that path faults before 0x696 and is graded as FAULT_TARGETS fault outcomes outside the proof basis. A restart that re-allocates gives a fresh zeroed table, on which 0x69a is not taken.",
+        "evidence": "evidence/c3-snowball-07/smartconfig/proofs/PROOF-broadcast-slot-flag.md; evidence/c3-snowball-07/smartconfig/infeasible-review-33/REVIEW.md; evidence/c3-snowball-07/smartconfig/log-hook/README.md",
+        "author": "claude/c3-coex (C3 snowball 07)",
+        "reviewer": "infeasible-review-33",
+        "reviewed": "2026-12-19",
+        "review_notes": "Approved conditionally in review 33 (the NULL-g_config_data case must stay outside the proof basis). The condition is met by the re-entrant log-hook fixture: stop-only and non-reallocating restart hooks are FAULT_TARGETS fault-outcome cases (coordinator, 2026-12-19)."
       }
     ],
     "sc_recv_completed": [

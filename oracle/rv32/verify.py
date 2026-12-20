@@ -6423,9 +6423,9 @@ def evaluate(directory, name, candidate, receipt, candidate_object=None):
         # in {0, 1}, never 3; PROOF-band-mode.md). 0x3ae never falls through, review 30
         # (PROOF-band-mode-2.md). 0x228: held (private); see coordinator.
         "sc_recv_completed": {0x92, 0xd4, 0xda, 0x158, 0x15e, 0x1b4, 0x1bc, 0x2e8, 0x2ee, 0x350, 0x356, 0x3da, 0x3f8, 0x404, 0x40c, 0x472, 0x488, 0x490, 0x4d4, 0x4da, 0x5a8, 0x5ae, 0x662, 0x668, 0x704, 0x70c, 0x764, 0x76a, 0x810, 0x816, 0x8e8, 0x8ee, 0x956, 0x95c, 0x9b8, 0x9ce, 0x9d6, 0xa76, 0xa7c, 0xb6e, 0xb74, 0xbee, 0xbf4},  # libsmartconfig: 43 one-way: 40 approved (infeasible_sites.json); 0x472, 0x9b8 pending review (PROOF-sc_recv_completed-header-paths.md); 0x92 held (see coordinator)
-        # libsmartconfig: 0x69a not counted. Review 33 approved PROOF-broadcast-slot-flag.md only
-        # conditionally: the NULL-g_config_data path (re-entrant log hook) faults first, and no fixture
-        # models the hook.
+        # libsmartconfig: 0x69a, review 33 (conditional on the NULL-g_config_data path staying outside
+        # the proof basis): the re-entrant log-hook fixture grades that path as FAULT_TARGETS fault
+        # outcomes (wave49_callbacks.LOG_HOOK_TARGETS; evidence/c3-snowball-07/smartconfig/log-hook/).
         "sc_recv_callback_broadcast": {0xc0, 0xc6, 0x16c, 0x172, 0x410, 0x416, 0x5fa, 0x600, 0x69a},  # libsmartconfig: 9 one-way, not reached by fixture cases (no case_search.py config)
         # TOUCH_Find_sync_ht20_end.constprop.0: the 14 remaining edges are the seven
         # g_osi_funcs_p == NULL tests (0x56, 0xb6, 0x242, 0x288, 0x2fa, 0x340, 0x3a0) and
