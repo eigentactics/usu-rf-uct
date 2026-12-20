@@ -511,3 +511,15 @@ The child joins at device duty 100 and then sets 10. With the scenario's non-blo
 - **gover** (`libpp/meshg-gover-20261219T233930/`; `C3_ROM_OVERRIDE_ONLY=pm_is_waked`, ROM tables, instruments `libpp.a@5/8`): `pm_is_waked` entered, caller `ppProcessTxQ`.
 
 **Counts.** README counts are now libpp 588 whole / 332 candidate; total 2,687 / 5,631.
+
+## libpp strength: esf_buf_alloc_dynamic partial -> strong (2026-12-19)
+
+**The open site.** 0x1d6 is the zero arm of the failure undo: an allocation that incremented the used counter, then failed, finds the counter at 0. The census answered how that can happen:
+- **An unmatched decrement: impossible.** Every runtime write of a limit is nonzero: init writes the configured value or a default, and mesh start writes 64 or 128. So a limit never changes from 0 at runtime.
+- **The counter reset: possible.** `esf_buf_free_static` resets the counter to 0. It runs only from Wi-Fi deinit (after `esp_wifi_stop`) or an init failure. An application task's socket TX can still be inside the allocation when another task's stop and deinit reach that reset.
+
+**Ruling.** The coordinator ruled the race in domain (2026-12-19).
+
+**The case.** `oracle/rv32/case_families/wave31.py` adds the witness: a type-2 allocation (limit 32) that fails, with `read_seq` modelling the reset (the counter reads 0 before the increment and 0 again at the undo). The outcome is a skipped decrement only.
+
+**Result.** 9/11 both ways. The two remaining one-way sites (0x166, 0xa8) already had approved infeasibility proofs, so the body is now strong (`tools/ledger_sync.py`; receipt reproduced after the 0x1d6 exemption entry was removed). README counts: libpp strong 904 / partial 16; total strong 6,127 / partial 1,787.

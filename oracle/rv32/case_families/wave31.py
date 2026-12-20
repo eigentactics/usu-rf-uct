@@ -940,6 +940,20 @@ def cases(name, arena, nvs, ic, case, params, family, base_only, mesh_base_only)
                 (w31.RET_MAP["osi_malloc"], pack("<I", alloc_ret)),
                 (w31.RET_MAP["esf_buf_alloc_dynamic_default_handler"], pack("<I", 0)),
             ])
+        # 0x1d6's zero arm (C3 snowball 08, coordinator ruling 2026-12-19, in domain): an application
+        # task's socket TX allocates a type-2 buffer (limit 32, used 0 -> 1 under g_wifi_global_lock)
+        # while another task's esp_wifi_stop + esp_wifi_deinit runs esf_buf_free_static, which stores 0
+        # to the used counter; the allocation then fails (in domain) and the undo finds 0. read_seq:
+        # the counter reads 0 at 0x3c and 0 again at 0x1ca. Outcome: a skipped decrement only.
+        d = pack("<IIBBHHHHI", 0, 0, 2, 0, 0, 0, 0, 32, 0)[:20]
+        yield _targets.with_read_seq(case((desc, 64, 0), [
+            *base,
+            (desc, d),
+            (src_buf, bytes(range(64))),
+            (w31.RET_MAP["osi_malloc_internal"], pack("<I", 0)),
+            (w31.RET_MAP["osi_malloc"], pack("<I", 0)),
+            (w31.RET_MAP["esf_buf_alloc_dynamic_default_handler"], pack("<I", 0)),
+        ]), {desc + 14: [0, 0]})
         return
     if name == "esf_buf_alloc":
         eb = arena + 0x1000
