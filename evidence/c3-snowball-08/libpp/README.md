@@ -528,3 +528,15 @@ The child joins at device duty 100 and then sets 10. With the scenario's non-blo
 lemma M. It replaces only PROOF-started's mesh slot 132 step: slot 132 clears `started` only on a
 TX-done status other than 0 or 1, and those statuses come only from ppTask's registered TX callbacks.
 The HT20/40 OBSS scan timer path is named as out of domain. Ledger unchanged until review.
+
+## libpp strength: pm_allow_tx partial -> strong (2026-12-20)
+
+0x38 (the re-read of `g_mesh_is_root`) is reached both ways by wave42's read_seq race case, which
+now counts (coordinator ruling, 2026-12-20). The writer is a caller of the public
+`esp_mesh_set_parent`/`esp_mesh_set_type` during `esp_mesh_start`'s window: `g_mesh_is_started` is
+already 1, but the mesh network task (priority 15) has not yet run. In that window both APIs write
+directly in the caller's task. The case comment cites each precondition, including the stated
+assumption that app tasks at priorities 16-22 keep the network task waiting through the
+association and the first doze. The outcome is benign. 6/6 both ways (`tools/ledger_sync.py`;
+receipt reproduced at the case commit). README counts: libpp strong 905 / partial 15; total strong
+6,128 / partial 1,786.
