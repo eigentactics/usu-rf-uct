@@ -1306,3 +1306,27 @@ These rounds follow the coordinator-approved design. Group C bodies are all link
   - `lmacProcessTxseckiderr`.
   - `ppTxFragmentProc`, `ppAssembleMicHdr`, `getle32`, `putle32` and `xswap`. Transmit fragmentation is not configurable through the public API.
   - `ic_is_mgmt_hwdecr_enabled`, `wdev_is_mgmt_hwdecr_enabled` and `hal_crypto_mgmt_rx_enabled`. They were not entered in C1 or C2.
+
+## Pools S3 (libmesh): pinned iteration budgets for all 443 mesh_cases pools (2026-12-19)
+
+- `case-manifest.json`: each of the 443 manifest `mesh_cases.py` entries now carries
+  `--iters N --seconds 7200 --require-iteration-bound`. N is the last iteration of the
+  manifest-seeded search that accepts a case, plus one. It is calibrated on the pool-calibration host with
+  PYTHONHASHSEED=0 and a 2 h ceiling that no pool reached: 176 searches stopped complete and 266
+  stale. `case_search.py`'s run summary now records `last_gain_iteration`; the pool bytes are
+  unchanged.
+- Every pool regenerated with its pinned budget is byte-identical to its calibration pool: 430
+  pools. 13 bodies gain no case, so they have no pool. Per-pool record: `pools-s3/calibration.json`.
+- Regrade of all 560 libmesh bodies with the pinned pools, against the development pools:
+  - 555 identical (outcome and both-ways count);
+  - 5 better, none worse: mesh_remove_myself_from_forwarding 10→11 and esp_mesh_compute_my_votes
+    7→8; esp_mesh_remove_nonassociated_children (the open item above), mesh_fill_rmv_sub_child and
+    esp_mesh_process_redundant_subchildren go from infrastructure_failure to accepted.
+  - All 5 carry `strength_hold`: the pools are pinned now, but not yet domain-screened.
+  - The ledger records only these 5. libmesh's `branch_coverage` counts are still unscreened. The
+    other libmesh values a full sync would change (141 coverage raises) wait for the domain screen's
+    per-body report, so each number is shown with its screened/unconstrained split.
+- Tier-2 sample: `mesh_select_is_better_parent` (`case-pool-pins.json`).
+  `tools/check-case-pools.sh` passes `--source` to `mesh_cases.py`, as it does to `sc_cases.py`.
+- The 181 holds of the 2026-12-19 claims audit (`claims-audit/`) stay in place. Pinning makes the
+  pools reproducible from a clean clone; lifting a hold also needs the libmesh domain screen.

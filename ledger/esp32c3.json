@@ -48056,13 +48056,14 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_remove_myself_from_forwarding.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "7/14",
+      "branch_coverage": "11/14",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_remove_myself_from_forwarding.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on mesh_cases search pools that are pinned (pools S3) but not yet domain-screened (2026-12-19 audit); restore after the libmesh domain screen"
     },
     "esp_mesh_delivery_toDS": {
       "archive": "libmesh.a",
@@ -48673,13 +48674,14 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/mesh_fill_rmv_sub_child.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-07 reproduction: evidence_strength partial -> unreproduced (pool: infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of retail branch(es) ['0x24c']).",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "16/24",
-      "evidence_strength": "unreproduced",
+      "branch_coverage": "20/24",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/mesh_fill_rmv_sub_child.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on mesh_cases search pools that are pinned (pools S3) but not yet domain-screened (2026-12-19 audit); restore after the libmesh domain screen"
     },
     "mesh_malloc_rmv_announcement": {
       "archive": "libmesh.a",
@@ -48846,13 +48848,14 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_remove_nonassociated_children.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "8/18",
+      "branch_coverage": "13/18",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_remove_nonassociated_children.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on mesh_cases search pools that are pinned (pools S3) but not yet domain-screened (2026-12-19 audit); restore after the libmesh domain screen"
     },
     "esp_mesh_copy_mgmt_announce": {
       "archive": "libmesh.a",
@@ -48883,13 +48886,14 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_process_redundant_subchildren.c; 0 remaining exec sections in all 12 Wave 50 members of libmesh.a. 2026-12-06 audit: oracle cases never executed 12 of 31 branch sites 2026-12-06 audit: evidence_strength partial -> unreproduced (pool regenerates but lacks cases/outcomes: mesh_cases/esp_mesh_process_redundant_subchildren.json regenerated from the manifest does not reproduce the recorded grade (infrastructure_failure: fixture lacks cases, mutant detection, or both outcomes of r))",
       "evidence": "evidence/gemini-trial-01-wave50-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "10/31",
-      "evidence_strength": "unreproduced",
+      "branch_coverage": "25/31",
+      "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_process_redundant_subchildren.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on mesh_cases search pools that are pinned (pools S3) but not yet domain-screened (2026-12-19 audit); restore after the libmesh domain screen"
     },
     "esp_mesh_combine_multi_redundant_ack": {
       "archive": "libmesh.a",
@@ -51126,13 +51130,14 @@
       "notes": "GPT-6.2 Sol candidate in targets/esp32c3/baseline/main/rate_helpers/esp_mesh_compute_my_votes.c; 0 remaining exec sections in entire libmesh.a.",
       "evidence": "evidence/gemini-trial-01-wave51-board/link-audit.json",
       "strict_logs": true,
-      "branch_coverage": "2/9",
+      "branch_coverage": "8/9",
       "evidence_strength": "partial",
       "source": "targets/esp32c3/baseline/main/rate_helpers/esp_mesh_compute_my_votes.c",
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on mesh_cases search pools that are pinned (pools S3) but not yet domain-screened (2026-12-19 audit); restore after the libmesh domain screen"
     },
     "mesh_nwk_change_layer": {
       "archive": "libmesh.a",

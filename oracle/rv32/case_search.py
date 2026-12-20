@@ -1106,6 +1106,7 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         t0 = time.monotonic()
         stale = 0
         it = -1
+        last_gain = -1   # calibration: the last iteration that accepted a case
         stop = "iterations"  # why the search ended: iterations, complete, stale or time
         for it in range(iters):
             if time.monotonic() - t0 > time_limit:
@@ -1142,6 +1143,7 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
                 stale += 1
                 continue
             stale = 0
+            last_gain = it
             called2 = cfg.called_slots(s.m, cb)
             reads2 = {**reads, **s.reads}
             if cfg.overlay:
@@ -1165,7 +1167,7 @@ def search(name, source, iters, seed, time_limit, replay=False, resume=None, cfg
         out = dict(function=name, base_cases=len(base), total=total, both_before=start_both, both_after=both,
                    resumed_cases=resumed, both_resumed=resumed_both,
                    cases=accepted, unreached=unreached, divergences=base_divergences + divergences,
-                   iterations=it + 1, seconds=round(time.monotonic() - t0, 1), stop=stop)
+                   iterations=it + 1, last_gain_iteration=last_gain, seconds=round(time.monotonic() - t0, 1), stop=stop)
         if cfg.overlay:
             out.update(rejected=rejected, base_faults=base_faults)
         return out

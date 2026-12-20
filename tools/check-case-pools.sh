@@ -64,7 +64,7 @@ for s in pins:
         out.mkdir(parents=True, exist_ok=True)
         cmd = ["uv", "run", "--quiet", "--script", f"oracle/rv32/{s['generator']}", s["function"],
                "--seed", str(e["seed"]), *args, "--out", str(out), "--write"]
-        if s["generator"] == "sc_cases.py":
+        if s["generator"] in ("sc_cases.py", "mesh_cases.py"):
             cmd += ["--source", ledger[s["function"]]["source"].split(":", 1)[-1]]
         r = subprocess.run(cmd, capture_output=True, text=True)
         pool = tmp / run / s["file"]
