@@ -7,7 +7,20 @@
   "no-c3-caller": "no caller exists in any ESP32-C3 configuration of the pinned ESP-IDF v6.1.1",
   "disabled-by-esp-idf": "terminal: the body runs only behind a flag that ESP-IDF clears before the path can be taken, and no public API sets it; here (coordinator 2026-12-20) the public declaration exists only under a non-default Kconfig option of the pinned ESP-IDF v6.1.1"
  },
- "dead_roots": {},
+ "dead_roots": {
+  "esp_wifi_restart": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_wifi_set_auto_connect": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_wifi_set_home_channel": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_wifi_tbtt_quick_wake_configure": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_wifi_update_listen_interval": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_wifi_internal_band_get_config_channel": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "wifi_ant_update": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_mesh_get_parent_candidate": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_mesh_get_parent_monitor_config": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_mesh_ps_get_ext_duty": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "esp_wifi_vnd_roots_get": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)",
+  "wifi_set_phy_2nd_chan_process": "no-c3-caller in this file (no relocation in any pinned archive, no ESP-IDF reference, not ROM-bound)"
+ },
  "bodies": {
   "cannel_scan_connect_state": {
    "member": "ieee80211_scan.o",
@@ -775,6 +788,210 @@
    "roots": [],
    "disposition": "disabled-by-esp-idf",
    "gate": "components/esp_phy/include/esp_phy_init.h declares it only under `#if CONFIG_ESP_PHY_MULTIPLE_INIT_DATA_BIN`, which the default sdkconfig leaves unset; no other ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_restart_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_restart"
+   ],
+   "roots": [
+    "esp_wifi_restart"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_restart, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_set_auto_connect_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_set_auto_connect"
+   ],
+   "roots": [
+    "esp_wifi_set_auto_connect"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_set_auto_connect, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_set_home_channel_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_set_home_channel"
+   ],
+   "roots": [
+    "esp_wifi_set_home_channel"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_set_home_channel, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_tbtt_quick_wake_configure_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_tbtt_quick_wake_configure"
+   ],
+   "roots": [
+    "esp_wifi_tbtt_quick_wake_configure"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_tbtt_quick_wake_configure, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_update_listen_interval_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_update_listen_interval"
+   ],
+   "roots": [
+    "esp_wifi_update_listen_interval"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_update_listen_interval, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "esp_wifi_band_get_config_channel_local": {
+   "member": "ieee80211_api.o",
+   "census_callers": [
+    "esp_wifi_internal_band_get_config_channel"
+   ],
+   "roots": [
+    "esp_wifi_internal_band_get_config_channel"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_internal_band_get_config_channel, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_ant_config_check": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "wifi_ant_update"
+   ],
+   "roots": [
+    "wifi_ant_update"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is wifi_ant_update, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_mesh_parent_candidate_get_progress": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_mesh_get_parent_candidate"
+   ],
+   "roots": [
+    "esp_mesh_get_parent_candidate"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_mesh_get_parent_candidate, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_mesh_parent_monitor_get_progress": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_mesh_get_parent_monitor_config"
+   ],
+   "roots": [
+    "esp_mesh_get_parent_monitor_config"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_mesh_get_parent_monitor_config, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_mesh_ps_duty_ext_get_process": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_mesh_ps_get_ext_duty"
+   ],
+   "roots": [
+    "esp_mesh_ps_get_ext_duty"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_mesh_ps_get_ext_duty, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_mesh_roots_ie_get_progress": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "esp_wifi_vnd_roots_get"
+   ],
+   "roots": [
+    "esp_wifi_vnd_roots_get"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is esp_wifi_vnd_roots_get, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "ieee80211_phy_2nd_chan_is_valid": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "roots": [
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is wifi_set_phy_2nd_chan_process, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "ieee80211_set_phy_2nd_chan": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "roots": [
+    "wifi_set_phy_2nd_chan_process"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: the only reference to it, from any section of any pinned C3 archive, is wifi_set_phy_2nd_chan_process, itself no-c3-caller in this file; no ESP-IDF source references it.",
+   "rom": false
+  },
+  "wifi_nvs_set_sta_listen_interval": {
+   "member": "ieee80211_nvs.o",
+   "census_callers": [
+    "ic_update_listen_interval"
+   ],
+   "roots": [
+    "esp_wifi_update_listen_interval"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: referenced only from ic_update_listen_interval, which is referenced only from wifi_update_listen_interval_process, whose only reference is the no-c3-caller esp_wifi_update_listen_interval; no ESP-IDF reference.",
+   "rom": false
+  },
+  "wifi_ioctl_ht2040_set": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    ".data.s_ioctl_table"
+   ],
+   "roots": [
+    "esp_wifi_internal_ioctl"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Referenced only from .data.s_ioctl_table, the esp_private ioctl dispatch table (esp_wifi_internal_ioctl); no ESP-IDF source passes WIFI_IOCTL_SET_STA_HT2040_COEX (components/esp_wifi/include/esp_private/wifi_types.h).",
+   "rom": false
+  },
+  "cnx_stop_obss_scan": {
+   "member": "wl_cnx.o",
+   "census_callers": [
+    "wifi_ioctl_ht2040_set"
+   ],
+   "roots": [
+    "esp_wifi_internal_ioctl"
+   ],
+   "disposition": "no-c3-caller",
+   "gate": "Transitive: referenced only from wifi_ioctl_ht2040_set, itself no-c3-caller in this file.",
+   "rom": false
+  },
+  "wifi_ioctl_ht2040_get": {
+   "member": "ieee80211_ioctl.o",
+   "census_callers": [
+    ".data.s_ioctl_table"
+   ],
+   "roots": [
+    "esp_wifi_internal_ioctl"
+   ],
+   "disposition": "disabled-by-esp-idf",
+   "gate": "Referenced only from .data.s_ioctl_table (esp_wifi_internal_ioctl). Its only ESP-IDF caller, get_extended_caps_ie in components/wpa_supplicant/esp_supplicant/src/esp_common.c (WIFI_IOCTL_GET_STA_HT2040_COEX), is compiled only under CONFIG_WNM, which wpa_supplicant/CMakeLists.txt defines only with CONFIG_ESP_WIFI_WNM_SUPPORT; that depends on CONFIG_ESP_WIFI_11KV_SUPPORT (default n).",
    "rom": false
   }
  }

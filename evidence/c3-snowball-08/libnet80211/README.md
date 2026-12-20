@@ -146,3 +146,24 @@ The keys:
 - `wifi_set_protocol_process`
 
 README counts: libnet80211 whole 830 / candidate 392; total whole 2,744 / candidate 5,574.
+
+## Dispatch-handler group, desk dispositions (2026-12-20)
+
+Of the census's 40 "table or dispatch only" bodies, `dispositions.json` now covers 17:
+- **13 transitive `no-c3-caller`.** Each one's only reference, from any section of any pinned
+  archive, is a root that is itself `no-c3-caller` in this file. Examples are the ioctl
+  `*_process` handlers behind `esp_wifi_restart`, `esp_wifi_set_auto_connect`,
+  `esp_wifi_set_home_channel`, `esp_wifi_tbtt_quick_wake_configure`,
+  `esp_wifi_update_listen_interval`, the four mesh `*_get_progress` handlers, and the PHY
+  second-channel pair.
+- **`wifi_nvs_set_sta_listen_interval`:** transitive `no-c3-caller`, through
+  `ic_update_listen_interval` and `wifi_update_listen_interval_process`.
+- **`wifi_ioctl_ht2040_set`:** `no-c3-caller`. It sits in the `esp_private` ioctl table, and no
+  ESP-IDF source passes its command.
+- **`cnx_stop_obss_scan`:** transitive `no-c3-caller`, through `wifi_ioctl_ht2040_set`.
+- **`wifi_ioctl_ht2040_get`:** `disabled-by-esp-idf`. Its only ESP-IDF caller is compiled only under
+  `CONFIG_WNM`, which needs `CONFIG_ESP_WIFI_WNM_SUPPORT`, which in turn depends on
+  `CONFIG_ESP_WIFI_11KV_SUPPORT` (default n).
+
+The other 23 are the `g_timer_info` timer handlers and their `*_process` bodies, plus
+`wifi_clear_ap_list_process`. Their board round comes next.
