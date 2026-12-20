@@ -2129,7 +2129,8 @@ static esp_err_t legacy_cipher_no(void)
     cfg.sta.threshold.authmode = WIFI_AUTH_WEP;
 #else
     memcpy(cfg.sta.password, C3_MESH_SCEN_PSK, sizeof C3_MESH_SCEN_PSK - 1);
-    cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
+    /* the station rates a TKIP-only RSN as WPA-PSK ("downgrading WPA2-PSK to WPA-PSK") */
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA_PSK;
 #endif
     H_CALL(esp_wifi_set_config(WIFI_IF_STA, &cfg), "config");
     unsigned conn = scen_i_conn;
