@@ -167,3 +167,58 @@ Of the census's 40 "table or dispatch only" bodies, `dispositions.json` now cove
 
 The other 23 are the `g_timer_info` timer handlers and their `*_process` bodies, plus
 `wifi_clear_ap_list_process`. Their board round comes next.
+
+
+## Round apii (2026-12-20): timer handlers on ordinary events, scenario i
+
+**Setup.** One C3 as a station and the rig's own NetworkManager AP: WPA2-CCMP, PMF disabled, channel
+1, per-round random SSID and PSK. Host steps `ap-down` and `ap-up` bring that AP profile down and up
+with `nmcli` (`capture-passive-pair.py` HostActions). The image setup is as in apih: the whole of
+libnet80211 instrumented except `ieee80211_sta_new_state`, and the project partition table. The
+factory image was read back before and restored and read back afterwards.
+
+**Steps:**
+1. a passive scan of channels 1 and 6, then `esp_wifi_clear_ap_list`;
+2. a connect with a wrong PSK;
+3. a connect, modem sleep on, then the AP goes away;
+4. a connect and a normal disconnect, then the AP goes away and the board joins again.
+
+**Result.** Retail and source both passed, and every step ran in both. All 14 logged return codes
+are identical.
+- **Targets entered:** 5 of the group's 23. They are `ieee80211_beacon`, `ieee80211_probe_send`,
+  `mgd_probe_send_timeout_process`, `ieee80211_cnx_connect_next_ap` and
+  `cnx_connect_next_ap_timeout_process`.
+- **Not entered:**
+  - `ieee80211_handshake` / `cnx_handshake_timeout_process`: the AP ends a wrong-PSK handshake itself.
+  - `ieee80211_scan_inter_chan`: no home channel during an unconnected scan.
+  - the auth and assoc timeouts.
+  - `ieee80211_timer_connect` and the retry/wake-null handlers.
+  - `wifi_clear_ap_list_process`: called and returned `ESP_OK`, but its source is in `main/`,
+    which is not instrumented. It waits for the JTAG plain-reach batch.
+
+**Promotions.** `promote` moved 22 bodies from candidate to whole:
+
+- `cnx_beacon_timeout`
+- `cnx_beacon_timeout_process`
+- `cnx_connect_next_ap`
+- `cnx_connect_next_ap_timeout`
+- `cnx_connect_next_ap_timeout_process`
+- `cnx_get_next_rc`
+- `cnx_probe_rc`
+- `cnx_probe_rc_tx_cb`
+- `cnx_remove_from_blacklist`
+- `cnx_sta_pm.part.0`
+- `cnx_traverse_rc_lis_done`
+- `esp_wifi_deauthenticate_internal`
+- `esp_wifi_internal_issue_disconnect`
+- `esp_wifi_send_deauth_local`
+- `ieee80211_beacon`
+- `ieee80211_cnx_connect_next_ap`
+- `ieee80211_probe_send`
+- `mgd_probe_send_timeout`
+- `mgd_probe_send_timeout_process`
+- `scan_bitmap_to_channel_list`
+- `send_ap_probe`
+- `update_ic_params_using_bss.part.0`
+
+README counts: libnet80211 whole 852 / candidate 370; total whole 2,766 / candidate 5,552.
