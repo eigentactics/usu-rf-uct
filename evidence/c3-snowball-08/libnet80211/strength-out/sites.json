@@ -1,0 +1,412 @@
+{
+ "schema": "strength-out census v1",
+ "archive": "libnet80211.a",
+ "archive_sha256": "ce1d11b74e544258c206275be6176366a24528e53190dd8fa310f78436791290",
+ "graded_at": "origin/main bd890504 (tools/regress.py --case-edges, 22 bodies, all accepted)",
+ "classes": {
+  "case": "in-domain case to add",
+  "proof": "PROOF-*.md written, for independent review",
+  "proof (not written)": "proof route identified, not written in this pass",
+  "proof (blocked)": "proof route needs a census this pass could not close",
+  "held": "not worked: embargo, private lead or a line this lane stopped",
+  "not attempted": "no route chosen"
+ },
+ "bodies": {
+  "ieee80211_setup_phy_mode": {
+   "member": "ieee80211_input.o",
+   "branch_coverage": "8/10",
+   "one_way_sites": [
+    {
+     "site": "0xa",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "callers: hostap_recv_mgmt, sta_recv_assoc, cnx_update_bss_more; argchain-style proof as in PROOF-ni-guarded-args is the next step"
+    },
+    {
+     "site": "0x12",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_crypto_encap": {
+   "member": "ieee80211_crypto.o",
+   "branch_coverage": "5/6",
+   "one_way_sites": [
+    {
+     "site": "0x6",
+     "arm": "ni == NULL arm of the entry assert",
+     "class": "proof (not written)",
+     "note": "address-taken: net80211_funcs_init stores it in the funcs table; caller set includes ROM readers of that slot (ROM-bound caller ruling); not attempted"
+    }
+   ]
+  },
+  "ieee80211_crypto_decap": {
+   "member": "ieee80211_crypto.o",
+   "branch_coverage": "8/9",
+   "one_way_sites": [
+    {
+     "site": "0x6",
+     "arm": "ni == NULL arm of the entry assert",
+     "class": "proof (not written)",
+     "note": "address-taken via net80211_funcs_init, as crypto_encap; not attempted"
+    }
+   ]
+  },
+  "ieee80211_parse_beacon": {
+   "member": "ieee80211_input.o",
+   "branch_coverage": "77/80",
+   "one_way_sites": [
+    {
+     "site": "0x1e",
+     "arm": "(not described)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x24",
+     "arm": "(not described)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x188",
+     "arm": "(not described)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_parse_rsn": {
+   "member": "ieee80211_input.o",
+   "branch_coverage": "143/146",
+   "one_way_sites": [
+    {
+     "site": "0x596",
+     "arm": "(not described)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x618",
+     "arm": "(not described)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x820",
+     "arm": "(not described)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "esp_wifi_mesh_tx": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "4/5",
+   "one_way_sites": [
+    {
+     "site": "0x4c",
+     "arm": "jump-table bound on ieee80211_output_do's return",
+     "class": "proof",
+     "note": "PROOF-esp_wifi_mesh_tx-0x4c.md"
+    }
+   ]
+  },
+  "ieee80211_add_extcap": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "9/10",
+   "one_way_sites": [
+    {
+     "site": "0x1a",
+     "arm": "ni (a1) == NULL arm of the entry assert",
+     "class": "proof",
+     "note": "PROOF-ni-guarded-args.md"
+    }
+   ]
+  },
+  "ieee80211_alloc_proberesp": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "24/27",
+   "one_way_sites": [
+    {
+     "site": "0x24",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "only caller ieee80211_send_proberesp (+guard at 0x8); same method as PROOF-ni-guarded-args"
+    },
+    {
+     "site": "0x2c",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x316",
+     "arm": "frame-length assert after the IE writers (wifi_log, then j .)",
+     "class": "not attempted",
+     "note": "needs a bound of every IE writer against the allocation size; memory-safety adjacent; coordinator to assign"
+    }
+   ]
+  },
+  "ieee80211_assoc_req_construct": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "54/57",
+   "one_way_sites": [
+    {
+     "site": "0x24",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "only caller ieee80211_send_mgmt"
+    },
+    {
+     "site": "0x2c",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x4fe",
+     "arm": "frame-length assert after the IE writers (wifi_log, then j .)",
+     "class": "not attempted",
+     "note": "as alloc_proberesp 0x316"
+    }
+   ]
+  },
+  "ieee80211_assoc_resp_construct": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "29/32",
+   "one_way_sites": [
+    {
+     "site": "0x12",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "only caller ieee80211_send_mgmt"
+    },
+    {
+     "site": "0x18",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x35a",
+     "arm": "frame-length assert after the IE writers (wifi_log, then j .)",
+     "class": "not attempted",
+     "note": "as alloc_proberesp 0x316"
+    }
+   ]
+  },
+  "ieee80211_auth_construct": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "33/34",
+   "one_way_sites": [
+    {
+     "site": "0x118",
+     "arm": "re-read of vap+312 (opmode), 0 at +0xc; only the leaf sta_is_wpa3_enabled runs between",
+     "class": "proof (blocked)",
+     "note": "needs a writer census of vap+312 for live heap vaps; displacement scan done (only wifi_create_sta/softap on fresh allocations; ROM none), but ~1,100 block copies (memset/memcpy/memmove) in the Wi-Fi archives are not classified"
+    }
+   ]
+  },
+  "ieee80211_beacon_alloc": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "17/20",
+   "one_way_sites": [
+    {
+     "site": "0x22",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "callers: ieee80211_hostap_attach (x2), ieee80211_hostap_send_beacon_process"
+    },
+    {
+     "site": "0x2a",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x1c4",
+     "arm": "frame-length assert after the IE writers (wifi_log, then j .)",
+     "class": "not attempted",
+     "note": "beacon_construct length vs allocation; as alloc_proberesp 0x316"
+    }
+   ]
+  },
+  "ieee80211_encap_amsdu": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "14/15",
+   "one_way_sites": [
+    {
+     "site": "0xde",
+     "arm": "eb->desc (eb+4) NULL re-check before the length update",
+     "class": "proof (blocked)",
+     "note": "any proof must not rest on the earlier dereferences (faults-first ruling); needs a writer census of eb+4 (libpp esf_buf) or a case; not attempted"
+    }
+   ]
+  },
+  "ieee80211_encap_esfbuf": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "55/57",
+   "one_way_sites": [
+    {
+     "site": "0x36",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "address-taken via net80211_funcs_init (ROM slot readers); callers incl. ieee80211_encap_keep_alive_data, .wifi0iram.8"
+    },
+    {
+     "site": "0x3e",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_getcapinfo": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "6/8",
+   "one_way_sites": [
+    {
+     "site": "0x0",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof",
+     "note": "PROOF-ni-guarded-args.md"
+    },
+    {
+     "site": "0x4",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_mgmt_output": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "21/23",
+   "one_way_sites": [
+    {
+     "site": "0x12",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "5 callers: ht_action_output, wifi_send_mgmt_frame, ieee80211_send_sa_query, ieee80211_send_mgmt, cnx_obss_scan_done_cb"
+    },
+    {
+     "site": "0x1a",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_send_deauth_no_bss": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "3/5",
+   "one_way_sites": [
+    {
+     "site": "0x46",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x4a",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_send_mgmt": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "11/13",
+   "one_way_sites": [
+    {
+     "site": "0xc",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x12",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_send_nulldata": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "2/4",
+   "one_way_sites": [
+    {
+     "site": "0x10",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x18",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_send_proberesp": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "2/4",
+   "one_way_sites": [
+    {
+     "site": "0x8",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "proof (not written)",
+     "note": "only caller hostap_recv_mgmt"
+    },
+    {
+     "site": "0xe",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_send_setup": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "4/6",
+   "one_way_sites": [
+    {
+     "site": "0x18",
+     "arm": "ni == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    },
+    {
+     "site": "0x46",
+     "arm": "ni->vap (ni+0) == NULL arm of the entry assert (wifi_log, then j .)",
+     "class": "held",
+     "note": "held (private); see coordinator"
+    }
+   ]
+  },
+  "ieee80211_tx_mgt_cb": {
+   "member": "ieee80211_output.o",
+   "branch_coverage": "26/28",
+   "one_way_sites": [
+    {
+     "site": "0x6a",
+     "arm": "re-read of the TX descriptor word 4 interface bit (bit 19), tested set at 0x34",
+     "class": "proof (blocked)",
+     "note": "between the reads: hostap list helpers, cnx_node_search, cnx_node_leave, create_new_bss_for_sa_query_failed_sta; needs a writer census of txdesc word 4 through those call trees (libpp, ROM)"
+    },
+    {
+     "site": "0x16e",
+     "arm": "same bit 19 re-read",
+     "class": "proof (blocked)",
+     "note": "as 0x6a"
+    }
+   ]
+  }
+ }
+}
