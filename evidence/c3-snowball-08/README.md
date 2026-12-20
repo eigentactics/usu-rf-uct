@@ -1468,3 +1468,69 @@ Held, and listed in the report:
 - 72 raises in other bodies;
 - the 45 bodies already failing.
 All raises wait for screen (iii), then per-body approval.
+
+## libmesh domain screen (iii): globals (2026-12-19)
+
+Each field a libmesh body loads from a global must hold a value some in-domain writer stores. This
+applies on top of screens (i) and (ii), with the same labelling. Code: `targets._w5x_stub_domain`.
+Test: `tools/test_w5x_stub_domain.py`, including a negative control: with the globals screen
+disabled, the globals test fails.
+
+- Writer census: `tools/mesh_global_writers.py` (`oracle/rv32/w5x_global_writers.json`) runs a
+  forward dataflow over every function in the pinned Wi-Fi and PHY archives. Registers carry a data
+  object's address plus an offset, resolved through `.LANCHORn` and section-symbol aliases with
+  addr-alias following, as in `anchorrefs.py`. A static with no symbol of its own (such as
+  `mesh_tx_task`) is the section, named after it. The census records each store (offset, width,
+  constants or unknown, writer) and each escape. 425 bodies read 162 objects.
+- Escape makes the whole object unconstrained. Its address is:
+  - passed to an indirect call, to a function outside the archives, or to a function that writes
+    through that argument (`tools/mesh_stub_coupling.py --args-only`);
+  - the destination of memcpy, memset and similar;
+  - stored as a value (stack spills included), returned, or combined with a non-constant;
+  - referenced from data.
+  An object is also unconstrained when ESP-IDF C source names it, or when a C3 ROM linker script
+  (any revision) names it: reason `rom`, since the census reads no ROM code.
+- Fields: for each field a body loads (offset, width), the value set is zero plus the constants of
+  the stores that cover exactly that field. It is checked only for `.bss` objects at a fixed arena
+  offset, meaning the family's LAYOUT entry by symbol or by section. A field is unconstrained when a
+  writer stores a non-constant, when stores of another width overlap it, when it is initialized
+  data (the image's bytes are loaded there, not the case's), or when its object links at a floating
+  address.
+- Of the 921 distinct fields loaded, 14 are screened. 800 escape, 94 have a non-constant writer and
+  13 are initialized data. Counted per body and field: 107 screened, 2,023 escape, 454
+  non-constant, 46 initialized data.
+- No twins. Writers set fields together, so changing one field could make a state no writer
+  produces. A screen-(i) or screen-(ii) twin is withheld when the case also fails this screen.
+- **Limit: "screened" means each field is individually realizable, not that the state is
+  realizable.** Fields are judged one at a time. A case can combine values that are each stored
+  by some writer but never coexist, and this screen cannot catch an arm that depends on such a
+  correlation. Per the coordinator's rule, an arm counts as screened only if every field it reads
+  is screened. There is no arm-to-field dataflow, so the report marks a body `fully_screened` only
+  when every stub result, argument register and global field it reads is screened. 28 bodies
+  qualify, listed under `summary.bodies_fully_screened`.
+
+Regrade of all 560 libmesh bodies against the screen (ii) run. The run was made twice, once as a
+desk run and once from a clean tree, with identical results.
+- 796 more cases labelled beyond domain, all by globals, in 70 bodies;
+- 456 bodies unchanged and 46 failing as before;
+- 57 accepted bodies lose 299 both-ways sites in all, and none gain;
+- `esp_mesh_clear_parent.constprop.0.isra.0` goes from accepted to infrastructure_failure: its
+  fixture no longer reaches both outcomes of its branches. Its receipt, like any failed one, lists
+  no labelled cases, hence the −4 stub labels in the report's totals.
+
+Per body, `screen-3/report.json` adds the global fields read, each screened (with its values) or
+unconstrained with a reason (`escape`, `rom`, `idf_source`, `non_constant`, `mixed_width`,
+`initialized_data`, `floating`), and `fully_screened`.
+
+Ledger: only the 56 lowerings in screen-changed bodies are applied. 55 `branch_coverage` values go
+down, with these strength and coverage changes:
+- mesh_bcn_change_timeout_process goes strong → partial;
+- esp_mesh_clear_parent.constprop.0.isra.0 goes candidate → unverified (receipt: unreproduced).
+
+Held, and listed in the report: 1 raise in a screen-changed body (esp_mesh_set_config 23→25/43),
+66 raises in other bodies, and the 46 bodies already failing. With the three screens done, raises
+go to the coordinator body by body.
+
+What this means for libmesh: with 800 of 921 fields escaping, few bodies can ever be fully
+screened. In-domain state has to come from real transitions: the next step is a chain harness, as
+`sc_pipeline` is for libsmartconfig.
