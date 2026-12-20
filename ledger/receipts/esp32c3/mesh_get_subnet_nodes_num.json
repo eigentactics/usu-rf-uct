@@ -7,7 +7,7 @@
   "section": ".text.mesh_get_subnet_nodes_num"
  },
  "branch_coverage": "8/10",
- "coverage": "candidate",
+ "coverage": "whole",
  "date": "2026-12-07",
  "engines": {
   "identities": {
@@ -17,17 +17,17 @@
    "unicorn"
   ]
  },
- "evidence_strength": "partial",
+ "evidence_strength": "strong",
  "fixture": {
   "cases": 19,
-  "digest": "e4a2aebaf1dc7ce5d78f597fd9d9144fcfb56313e4ba89c5c8673a16066f5aad"
+  "digest": "5eb82039893b5e8794391b13a12c9e2ebf6a19466cc68da4f97c349f08f629e2"
  },
  "historical": false,
  "ledger_key": "mesh_get_subnet_nodes_num",
  "mutation_sweep": null,
  "oracle": {
-  "oracle_files_sha256": "a51ef1284ab6f257c16503f5ddc1c11abf77f7f5b97fc71e7515ac02cf9a07c1",
-  "recorded_in_commit": "449e6814e0c5d4de5caf7761f441f8af02725b3b"
+  "oracle_files_sha256": "5eb82039893b5e8794391b13a12c9e2ebf6a19466cc68da4f97c349f08f629e2",
+  "recorded_in_commit": "738d82eaa911c71d70bf8d63d543275fe4e80cf4"
  },
  "outcome": "accepted",
  "schema": "usu-grade-receipt/1",
